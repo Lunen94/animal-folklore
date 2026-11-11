@@ -1,0 +1,15 @@
+{
+  "itemGroup.animalfolklore": "Animal Folklore",
+  "entity.animalfolklore.chupacabra": "Chupacabra",
+  "item.animalfolklore.chupacabra_spawn_egg": "Chupacabra Spawn Egg",
+  "item.animalfolklore.chupacabra_fang": "Chupacabra Fang",
+  "entity.animalfolklore.haetae": "Haetae",
+  "item.animalfolklore.haetae_spawn_egg": "Haetae Spawn Egg",
+  "block.animalfolklore.giwa_tiles": "Giwa Roof Tiles",
+  "block.animalfolklore.giwa_tile_stairs": "Giwa Tile Stairs",
+  "block.animalfolklore.giwa_tile_slab": "Giwa Tile Slab",
+  "block.animalfolklore.thatch": "Thatch",
+  "block.animalfolklore.thatch_stairs": "Thatch Stairs",
+  "block.animalfolklore.thatch_slab": "Thatch Slab",
+  "item.animalfolklore.straw": "Straw"
+}

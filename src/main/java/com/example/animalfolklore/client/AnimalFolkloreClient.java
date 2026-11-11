@@ -1,0 +1,31 @@
+package com.example.animalfolklore.client;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.model.ChupacabraModel;
+import com.example.animalfolklore.client.model.HaetaeModel;
+import com.example.animalfolklore.client.renderer.ChupacabraRenderer;
+import com.example.animalfolklore.client.renderer.HaetaeRenderer;
+import com.example.animalfolklore.registry.ModEntities;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+/** 클라이언트 전용: 모델 레이어와 렌더러 등록. 몹을 추가하면 여기에 한 줄씩 추가한다. */
+@Mod(value = AnimalFolklore.MODID, dist = Dist.CLIENT)
+@EventBusSubscriber(modid = AnimalFolklore.MODID, value = Dist.CLIENT)
+public class AnimalFolkloreClient {
+
+    @SubscribeEvent
+    static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ChupacabraModel.LAYER, ChupacabraModel::createBodyLayer);
+        event.registerLayerDefinition(HaetaeModel.LAYER, HaetaeModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.CHUPACABRA.get(), ChupacabraRenderer::new);
+        event.registerEntityRenderer(ModEntities.HAETAE.get(), HaetaeRenderer::new);
+    }
+}

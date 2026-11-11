@@ -1,0 +1,15 @@
+{
+  "itemGroup.animalfolklore": "동물설화",
+  "entity.animalfolklore.chupacabra": "추파카브라",
+  "item.animalfolklore.chupacabra_spawn_egg": "추파카브라 생성 알",
+  "item.animalfolklore.chupacabra_fang": "추파카브라 송곳니",
+  "entity.animalfolklore.haetae": "해태",
+  "item.animalfolklore.haetae_spawn_egg": "해태 생성 알",
+  "block.animalfolklore.giwa_tiles": "기와",
+  "block.animalfolklore.giwa_tile_stairs": "기와 계단",
+  "block.animalfolklore.giwa_tile_slab": "기와 반 블록",
+  "block.animalfolklore.thatch": "초가",
+  "block.animalfolklore.thatch_stairs": "초가 계단",
+  "block.animalfolklore.thatch_slab": "초가 반 블록",
+  "item.animalfolklore.straw": "짚"
+}

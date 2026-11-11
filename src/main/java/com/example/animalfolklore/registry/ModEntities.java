@@ -1,0 +1,54 @@
+package com.example.animalfolklore.registry;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.entity.ChupacabraEntity;
+import com.example.animalfolklore.entity.HaetaeEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** 모든 몹의 엔티티 타입, 능력치, 자연 스폰 규칙. */
+public final class ModEntities {
+    public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(AnimalFolklore.MODID);
+
+    // ---- 적대 ----
+
+    /** 추파카브라: 작고 빠른 흡혈 짐승. 히트박스 0.7 x 1.4 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<ChupacabraEntity>> CHUPACABRA =
+            ENTITY_TYPES.registerEntityType("chupacabra", ChupacabraEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.7f, 1.4f).eyeHeight(1.2f).clientTrackingRange(8));
+
+    // ---- 중립 ----
+
+    /** 해태: 한옥 마을 대문을 지키는 수호수. 자연 스폰 없이 한옥 마을 구조물에만 석상으로 배치된다. */
+    public static final DeferredHolder<EntityType<?>, EntityType<HaetaeEntity>> HAETAE =
+            ENTITY_TYPES.registerEntityType("haetae", HaetaeEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(1.2f, 1.6f).eyeHeight(1.35f).fireImmune().clientTrackingRange(10));
+
+    private ModEntities() {}
+
+    public static void register(IEventBus modEventBus) {
+        ENTITY_TYPES.register(modEventBus);
+        modEventBus.addListener(ModEntities::registerAttributes);
+        modEventBus.addListener(ModEntities::registerSpawnPlacements);
+    }
+
+    private static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(CHUPACABRA.get(), ChupacabraEntity.createAttributes().build());
+        event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
+    }
+
+    private static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        // 일반 몬스터와 같은 규칙: 땅 위, 충분히 어두운 곳(=밤 또는 동굴).
+        // 어떤 바이옴에 나올지는 data/animalfolklore/neoforge/biome_modifier/ 의 JSON이 정한다.
+        event.register(CHUPACABRA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+}

@@ -1,0 +1,33 @@
+package com.example.animalfolklore;
+
+import com.example.animalfolklore.registry.ModBlocks;
+import com.example.animalfolklore.registry.ModEntities;
+import com.example.animalfolklore.registry.ModItems;
+import com.example.animalfolklore.registry.ModVillagers;
+import com.mojang.logging.LogUtils;
+import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+
+/**
+ * 동물설화 (Animal Folklore) - 세계의 전설·구전 속 생물을 추가하는 모드.
+ * 몹을 추가할 때는 registry 패키지에 등록하고, entity / client 패키지에 클래스를 만든다.
+ */
+@Mod(AnimalFolklore.MODID)
+public class AnimalFolklore {
+    public static final String MODID = "animalfolklore";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public AnimalFolklore(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.register(modEventBus);
+        ModEntities.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModVillagers.register(modEventBus);
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
+    }
+}

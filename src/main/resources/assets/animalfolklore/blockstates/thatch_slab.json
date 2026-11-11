@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "animalfolklore:block/thatch_slab"
+    },
+    "type=double": {
+      "model": "animalfolklore:block/thatch"
+    },
+    "type=top": {
+      "model": "animalfolklore:block/thatch_slab_top"
+    }
+  }
+}

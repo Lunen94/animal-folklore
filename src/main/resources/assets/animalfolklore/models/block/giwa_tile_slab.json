@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "animalfolklore:block/giwa_tiles",
+    "side": "animalfolklore:block/giwa_tiles",
+    "top": "animalfolklore:block/giwa_tiles"
+  }
+}

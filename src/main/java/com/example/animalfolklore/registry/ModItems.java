@@ -1,0 +1,93 @@
+package com.example.animalfolklore.registry;
+
+import com.example.animalfolklore.AnimalFolklore;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** 아이템과 크리에이티브 탭. */
+public final class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(AnimalFolklore.MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AnimalFolklore.MODID);
+
+    // ---- 재료 ----
+
+    /** 추파카브라 송곳니. 지금은 재료일 뿐이지만, 나중에 총기 모드의 특수탄 재료 등으로 쓸 수 있다. */
+    public static final DeferredItem<Item> CHUPACABRA_FANG = ITEMS.registerSimpleItem("chupacabra_fang");
+
+    /** 짚: 밀에서 얻는다. 초가 지붕의 재료. */
+    public static final DeferredItem<Item> STRAW = ITEMS.registerSimpleItem("straw");
+
+    // ---- 한옥 건축 블록 ----
+
+    public static final DeferredItem<BlockItem> GIWA_TILES = ITEMS.registerSimpleBlockItem("giwa_tiles", ModBlocks.GIWA_TILES);
+    public static final DeferredItem<BlockItem> GIWA_TILE_STAIRS = ITEMS.registerSimpleBlockItem("giwa_tile_stairs", ModBlocks.GIWA_TILE_STAIRS);
+    public static final DeferredItem<BlockItem> GIWA_TILE_SLAB = ITEMS.registerSimpleBlockItem("giwa_tile_slab", ModBlocks.GIWA_TILE_SLAB);
+    public static final DeferredItem<BlockItem> THATCH = ITEMS.registerSimpleBlockItem("thatch", ModBlocks.THATCH);
+    public static final DeferredItem<BlockItem> THATCH_STAIRS = ITEMS.registerSimpleBlockItem("thatch_stairs", ModBlocks.THATCH_STAIRS);
+    public static final DeferredItem<BlockItem> THATCH_SLAB = ITEMS.registerSimpleBlockItem("thatch_slab", ModBlocks.THATCH_SLAB);
+
+    // ---- 생성 알 (엔티티 타입은 람다 안에서 꺼내야 등록 순서 문제가 없다) ----
+
+    public static final DeferredItem<SpawnEggItem> CHUPACABRA_SPAWN_EGG =
+            ITEMS.registerItem("chupacabra_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.CHUPACABRA.get())));
+
+    /** 해태 생성 알: 놓은 자리를 석단 삼아 석상 상태로 생긴다. */
+    public static final DeferredItem<SpawnEggItem> HAETAE_SPAWN_EGG =
+            ITEMS.registerItem("haetae_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.HAETAE.get())));
+
+    // ---- 동물설화 전용 탭 ----
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.animalfolklore"))
+            .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
+            .icon(() -> CHUPACABRA_FANG.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(HAETAE_SPAWN_EGG.get());
+                output.accept(CHUPACABRA_SPAWN_EGG.get());
+                output.accept(CHUPACABRA_FANG.get());
+                output.accept(STRAW.get());
+                output.accept(GIWA_TILES.get());
+                output.accept(GIWA_TILE_STAIRS.get());
+                output.accept(GIWA_TILE_SLAB.get());
+                output.accept(THATCH.get());
+                output.accept(THATCH_STAIRS.get());
+                output.accept(THATCH_SLAB.get());
+            })
+            .build());
+
+    private ModItems() {}
+
+    public static void register(IEventBus modEventBus) {
+        ITEMS.register(modEventBus);
+        TABS.register(modEventBus);
+        modEventBus.addListener(ModItems::addToVanillaTabs);
+    }
+
+    private static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(HAETAE_SPAWN_EGG);
+            event.accept(CHUPACABRA_SPAWN_EGG);
+        } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(CHUPACABRA_FANG);
+            event.accept(STRAW);
+        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(GIWA_TILES);
+            event.accept(GIWA_TILE_STAIRS);
+            event.accept(GIWA_TILE_SLAB);
+            event.accept(THATCH);
+            event.accept(THATCH_STAIRS);
+            event.accept(THATCH_SLAB);
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "animalfolklore:block/giwa_tile_slab"
+    },
+    "type=double": {
+      "model": "animalfolklore:block/giwa_tiles"
+    },
+    "type=top": {
+      "model": "animalfolklore:block/giwa_tile_slab_top"
+    }
+  }
+}

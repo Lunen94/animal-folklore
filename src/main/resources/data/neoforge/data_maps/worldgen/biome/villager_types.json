@@ -1,0 +1,16 @@
+{
+  "values": {
+    "minecraft:forest": {
+      "villager_type": "animalfolklore:hanok"
+    },
+    "minecraft:flower_forest": {
+      "villager_type": "animalfolklore:hanok"
+    },
+    "minecraft:birch_forest": {
+      "villager_type": "animalfolklore:hanok"
+    },
+    "minecraft:sunflower_plains": {
+      "villager_type": "animalfolklore:hanok"
+    }
+  }
+}
