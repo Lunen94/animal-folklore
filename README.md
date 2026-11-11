@@ -33,10 +33,16 @@
 | 넉백 저항 | 100% | 100% |
 | 샷건(10) 몇 발? | 약 21발 | 10발 |
 
-### 한옥 마을 — 구조물
-- 2칸 높이 **돌담**으로 둘러싸인 51x51 마을. **남·북 대문 2개**, 대문마다 **해태 석상 2개**.
-- 기와집(안채), 초가집 3채, 대장간, 외양간(소·닭), 텃밭, 우물과 종, 연못 정자, 장독대.
-- 주민 6명과 침대 6개, 직업 블록(독서대·지도 제작대·용광로·대장장이 작업대·퇴비통·베틀·훈연기·통).
+### 한옥 마을 — 구조물 (무작위)
+- 마을마다 **크기·건물 구성·배치·장식이 다릅니다.** 11가지 마을 중 하나가 무작위로 골라지고, 방향도 무작위로 돌아갑니다.
+  - 작은 마을(약 43x43, 36%): 초가집 3~4채, 기와집은 가끔
+  - 중간 마을(약 53x53, 40%): 기와집 1채 + 초가집 5채, 대장간이나 외양간
+  - 큰 마을(약 65x65, 24%): 기와집 1~2채 + 초가집 6~7채, 연못 정자, 대장간, 외양간
+- 놓일 때마다 조약돌·석재 벽돌 일부가 **이끼 끼거나 금 간 돌**로 바뀌어 같은 마을도 조금씩 달라 보입니다.
+- 공통: 2칸 높이 **돌담**, **남·북 대문 2개**, 대문마다 **해태 석상 2개**, 가운데 우물과 종.
+- 모든 집은 남향(배산임수). 집마다 침대·직업 블록·등롱이 있고, 침대 수만큼 주민(최대 12명)이 삽니다.
+- 텃밭 작물, 나무 종류(참나무·자작나무·벚나무), 장독대, 툇마루 화분, 이끼 무늬도 무작위.
+- 마을 다시 만들기: `tools/hanok_gen.py` (Python) → `src/main/resources/data/animalfolklore/structure/hanok_village/*.nbt`
 - 생성 바이옴: 숲, 꽃 숲, 자작나무 숲, 해바라기 평원 (모두 바닐라 마을이 생기지 않는 곳).
   `data/animalfolklore/tags/worldgen/biome/has_structure/hanok_village.json`에서 바꿀 수 있어요.
 - 찾기: `/locate structure animalfolklore:hanok_village`
@@ -116,7 +122,8 @@ src/main/resources/data/animalfolklore/
 ├── tags/entity_type/chupacabra_prey.json            노리는 가축 목록
 ├── loot_table/entities/chupacabra.json              드롭
 ├── neoforge/biome_modifier/add_chupacabra_spawns.json  출현 바이옴·빈도
-├── structure/hanok_village/village.nbt              한옥 마을 템플릿
+├── structure/hanok_village/*.nbt                    한옥 마을 템플릿 11종 (small/medium/large)
+├── worldgen/processor_list/hanok_weathering.json    이끼·금 간 돌 무작위 변환
 ├── worldgen/structure, structure_set, template_pool  마을 생성 규칙 (간격 40청크 격자)
 └── tags/worldgen/biome/has_structure/hanok_village.json  마을이 생기는 바이옴
 ```
