@@ -34,6 +34,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -48,7 +49,8 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li><b>석상 상태</b>: 한옥 마을 대문 앞 석단 위에 앉아 있다. 움직이지 않고 어떤 공격도 통하지 않는다.</li>
  *   <li><b>각성</b>: 마을(석단 반경 32블록) 안의 주민·철 골렘·가축·반려동물이 공격당하거나,
- *       누군가 석상을 때리면 깨어나 공격자를 쫓는다.
+ *       누군가 석상을 때리면 깨어나 공격자를 쫓는다. 마을(석단 반경 28블록)에 보이는 몬스터도 먼저 공격한다.
+ *       목표가 죽거나 석단에서 48블록 넘게 멀어지면 포기한다.
  *       깨어난 해태는 주변 해태도 함께 깨운다.</li>
  *   <li><b>복귀</b>: 위협이 사라지고 10초가 지나면 석단으로 돌아가 다시 석상이 된다.</li>
  *   <li><b>불막이</b>: 불에 타지 않고, 주변 12블록의 불을 주기적으로 꺼 준다.</li>
@@ -74,6 +76,13 @@ public class HaetaeEntity extends PathfinderMob {
     /** 해태가 지키는 대상: 주민, 철 골렘, 마을 가축과 반려동물. data/animalfolklore/tags/entity_type/haetae_protects.json */
     public static final TagKey<EntityType<?>> PROTECTS =
             TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("haetae_protects"));
+    /** 먼저 공격하지 않는 몬스터(크리퍼·엔더맨 등). data/animalfolklore/tags/entity_type/haetae_ignores.json */
+    public static final TagKey<EntityType<?>> IGNORES =
+            TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("haetae_ignores"));
+    /** 이 범위 안에 보이는 몬스터는 먼저 공격한다 (석단 기준). */
+    private static final double MONSTER_RADIUS = 28.0;
+    /** 석단에서 이보다 멀리까지는 쫓지 않고 돌아온다. */
+    private static final double LEASH_RADIUS = 48.0;
     private static final int FIRE_RADIUS = 12;
 
     // ---- 돌진 ----
@@ -209,6 +218,11 @@ public class HaetaeEntity extends PathfinderMob {
             this.homePos = this.blockPosition();
             this.homeYaw = this.getYRot();
         }
+        // 죽었거나 사라졌거나 너무 멀리 간 목표는 놓아준다 (안 그러면 화가 영영 안 풀린다)
+        LivingEntity current = this.getTarget();
+        if (current != null && !this.isWorthChasing(current)) {
+            this.setTarget(null);
+        }
         if (this.tickCount % 10 == 0 && this.getTarget() == null) {
             this.checkVillageUnderAttack();
         }
@@ -257,6 +271,32 @@ public class HaetaeEntity extends PathfinderMob {
             this.setTarget(attacker);
             return;
         }
+        // 마을에 들어온 몬스터도 먼저 공격한다 (철 골렘처럼). 크리퍼·엔더맨 등은 제외.
+        Mob nearest = null;
+        double best = Double.MAX_VALUE;
+        for (Mob monster : this.level().getEntitiesOfClass(Mob.class,
+                new AABB(center).inflate(MONSTER_RADIUS, 6.0, MONSTER_RADIUS),
+                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(IGNORES))) {
+            double d = this.distanceToSqr(monster);
+            if (d < best && this.hasLineOfSight(monster)) {
+                best = d;
+                nearest = monster;
+            }
+        }
+        if (nearest != null) {
+            this.setTarget(nearest);
+        }
+    }
+
+    private boolean isWorthChasing(LivingEntity target) {
+        if (!target.isAlive() || target.isRemoved() || target.level() != this.level()) {
+            return false;
+        }
+        if (target instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            return false;
+        }
+        return this.homePos == null
+                || target.distanceToSqr(this.homePos.getX() + 0.5, this.homePos.getY(), this.homePos.getZ() + 0.5) < LEASH_RADIUS * LEASH_RADIUS;
     }
 
     private void awaken() {
