@@ -37,11 +37,13 @@ import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -55,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>복귀</b>: 위협이 사라지고 10초가 지나면 석단으로 돌아가 다시 석상이 된다.</li>
  *   <li><b>불막이</b>: 불에 타지 않고, 주변 12블록의 불을 주기적으로 꺼 준다.</li>
  *   <li><b>돌진</b>: 처음 마주치면 바로, 그 뒤로는 8초마다 이동 속도보다 훨씬 빠르게 돌진한다.
- *       벽에 부딪히면 잠시 기절한다.</li>
+ *       나뭇잎·덤불·풀은 부수며 지나가고 1칸 턱은 그냥 넘는다. 나무 줄기나 벽에 박으면 잠시 기절한다.</li>
  *   <li><b>뿔 꿰기 + 할퀴기</b>: 돌진에 맞은 상대는 외뿔에 꿰여 머리 앞에 붙잡히고,
  *       3초 동안 앞발로 연속 할퀴기를 당한다. 붙잡힌 동안 해태에게 25 이상 피해를 주면 풀려난다.</li>
  *   <li><b>도약</b>: 4칸 높이까지의 벽은 뛰어넘는다.</li>
@@ -79,6 +81,9 @@ public class HaetaeEntity extends PathfinderMob {
     /** 먼저 공격하지 않는 몬스터(크리퍼·엔더맨 등). data/animalfolklore/tags/entity_type/haetae_ignores.json */
     public static final TagKey<EntityType<?>> IGNORES =
             TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("haetae_ignores"));
+    /** 돌진하며 부수고 지나가는 블록(나뭇잎·덤불·풀·꽃 등). data/animalfolklore/tags/block/haetae_charge_breaks.json */
+    public static final TagKey<Block> CHARGE_BREAKS =
+            TagKey.create(Registries.BLOCK, AnimalFolklore.id("haetae_charge_breaks"));
     /** 이 범위 안에 보이는 몬스터는 먼저 공격한다 (석단 기준). */
     private static final double MONSTER_RADIUS = 28.0;
     /** 석단에서 이보다 멀리까지는 쫓지 않고 돌아온다. */
@@ -130,7 +135,8 @@ public class HaetaeEntity extends PathfinderMob {
                 .add(Attributes.ATTACK_DAMAGE, 16.0)       // 평소 앞발 공격
                 .add(Attributes.ATTACK_KNOCKBACK, 0.8)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.FOLLOW_RANGE, 32.0)
+                .add(Attributes.STEP_HEIGHT, 1.0);         // 파괴수처럼 1칸 턱은 그냥 넘어간다
     }
 
     // ------------------------------------------------------------------ 상태
@@ -428,6 +434,24 @@ public class HaetaeEntity extends PathfinderMob {
         }
     }
 
+    /**
+     * 돌진 앞길의 나뭇잎·덤불·풀을 부수며 지나간다 (파괴수처럼).
+     * "몹 지형 파괴(mobGriefing)" 게임 규칙이 꺼져 있으면 부수지 않는다.
+     */
+    private void smashObstacles(ServerLevel level, Vec3 direction) {
+        if (!EventHooks.canEntityGrief(level, this)) {
+            return;
+        }
+        AABB ahead = this.getBoundingBox().move(direction.x * 0.8, 0.0, direction.z * 0.8).inflate(0.2, 0.0, 0.2);
+        for (BlockPos pos : BlockPos.betweenClosed(
+                Mth.floor(ahead.minX), Mth.floor(ahead.minY), Mth.floor(ahead.minZ),
+                Mth.floor(ahead.maxX), Mth.floor(ahead.maxY), Mth.floor(ahead.maxZ))) {
+            if (level.getBlockState(pos).is(CHARGE_BREAKS)) {
+                level.destroyBlock(pos, true, this);
+            }
+        }
+    }
+
     /** 붙잡은 상대를 뿔 끝(머리 앞)에 고정한다. */
     private void holdPinned(LivingEntity target) {
         Vec3 f = this.facing();
@@ -549,6 +573,7 @@ public class HaetaeEntity extends PathfinderMob {
             Vec3 want = new Vec3(to.x, 0.0, to.z).normalize();
             this.direction = this.direction.scale(0.88).add(want.scale(0.12)).normalize();
             haetae.faceDirection(this.direction);
+            haetae.smashObstacles(level, this.direction);
             haetae.setDeltaMovement(this.direction.x * CHARGE_SPEED, haetae.getDeltaMovement().y, this.direction.z * CHARGE_SPEED);
 
             if (haetae.getBoundingBox().inflate(0.4).intersects(target.getBoundingBox())) {
@@ -559,7 +584,7 @@ public class HaetaeEntity extends PathfinderMob {
                 }
                 this.ticks = CHARGE_MAX_TICKS;
             } else if (this.ticks > 3 && haetae.horizontalCollision) {
-                // 벽에 박았다: 잠시 기절
+                // 부술 수 없는 것(나무 줄기·벽·2칸 이상 단차)에 박았다: 잠시 기절
                 haetae.stunTicks = WALL_STUN_TICKS;
                 haetae.setDeltaMovement(this.direction.x * -0.3, 0.2, this.direction.z * -0.3);
                 haetae.playSound(SoundEvents.RAVAGER_HURT, 1.2f, 0.6f);
