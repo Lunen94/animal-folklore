@@ -3,6 +3,7 @@ package com.example.animalfolklore;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
+import com.example.animalfolklore.registry.ModStructures;
 import com.example.animalfolklore.registry.ModVillagers;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
@@ -25,6 +26,7 @@ public class AnimalFolklore {
         ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
         ModVillagers.register(modEventBus);
+        ModStructures.register(modEventBus);
     }
 
     public static Identifier id(String path) {

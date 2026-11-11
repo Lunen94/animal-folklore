@@ -29,7 +29,8 @@ jobs:
       - name: Build with Gradle
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee build.log
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
@@ -38,15 +39,16 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Publish jar to builds branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Publish jar and build log to builds branch
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          mkdir -p /tmp/out && cp build/libs/*.jar /tmp/out/
+          mkdir -p /tmp/out
+          cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
+          cp build.log /tmp/out/ 2>/dev/null || echo "no build log" > /tmp/out/build.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan builds
           git rm -rfq .
-          cp /tmp/out/*.jar .
-          git add *.jar
-          git commit -m "Build ${GITHUB_SHA::7}"
+          for f in /tmp/out/*; do cp "$f" . && git add -f "$(basename "$f")"; done
+          git commit -m "Build ${GITHUB_SHA::7} (${{ job.status }})"
           git push -f origin builds

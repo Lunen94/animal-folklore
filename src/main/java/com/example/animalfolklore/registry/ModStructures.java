@@ -1,0 +1,32 @@
+package com.example.animalfolklore.registry;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.worldgen.HanokVillagePiece;
+import com.example.animalfolklore.worldgen.HanokVillageStructure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** 구조물 종류와 구조물 조각 종류. */
+public final class ModStructures {
+    public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES =
+            DeferredRegister.create(Registries.STRUCTURE_TYPE, AnimalFolklore.MODID);
+    public static final DeferredRegister<StructurePieceType> PIECE_TYPES =
+            DeferredRegister.create(Registries.STRUCTURE_PIECE, AnimalFolklore.MODID);
+
+    public static final DeferredHolder<StructureType<?>, StructureType<HanokVillageStructure>> HANOK_VILLAGE =
+            STRUCTURE_TYPES.register("hanok_village", () -> () -> HanokVillageStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> HANOK_VILLAGE_PIECE =
+            PIECE_TYPES.register("hanok_village", () -> (StructurePieceType.StructureTemplateType) HanokVillagePiece::new);
+
+    private ModStructures() {}
+
+    public static void register(IEventBus modEventBus) {
+        STRUCTURE_TYPES.register(modEventBus);
+        PIECE_TYPES.register(modEventBus);
+    }
+}
