@@ -84,7 +84,8 @@ public class HanokVillagePiece extends TemplateStructurePiece {
 
     /**
      * 마을 바닥 아래의 빈 곳(공기·물·풀)을 메운다.
-     * 가장자리 두 줄은 돌로 쌓은 석축, 안쪽은 위 3칸 흙 + 그 아래 돌.
+     * 담장 바깥 여백은 템플릿에 들어 있지 않아 자연 지형 그대로이므로, 마을 바닥이 실제로 놓인 칸 아래만 메운다.
+     * 담장 줄과 그 바깥(테두리에서 3칸 이내)은 돌로 쌓은 석축, 안쪽은 위 3칸 흙 + 그 아래 돌.
      */
     private void fillFoundation(WorldGenLevel level, RandomSource random, BoundingBox chunkBox) {
         BoundingBox box = this.boundingBox;
@@ -96,7 +97,11 @@ public class HanokVillagePiece extends TemplateStructurePiece {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
-                boolean edge = x - box.minX() < 2 || box.maxX() - x < 2 || z - box.minZ() < 2 || box.maxZ() - z < 2;
+                pos.set(x, baseY, z);
+                if (level.getBlockState(pos).isAir()) {
+                    continue; // 마을 바닥이 없는 칸(담장 바깥 자연 지형)
+                }
+                boolean edge = x - box.minX() <= 3 || box.maxX() - x <= 3 || z - box.minZ() <= 3 || box.maxZ() - z <= 3;
                 for (int y = baseY - 1; y >= baseY - MAX_FOUNDATION_DEPTH && y > level.getMinY(); y--) {
                     pos.set(x, y, z);
                     BlockState current = level.getBlockState(pos);

@@ -586,12 +586,20 @@ class Village:
                 self.villager(x, z); placed += 1
         self.villagers = placed
 
+    def is_void(self, x, z):
+        """담장 바깥 여백: 템플릿에 넣지 않아 자연 지형을 그대로 둔다. 대문 앞(해태 석단·진입로)만 예외."""
+        outside = x < 3 or x > self.SX - 4 or z < 3 or z > self.SZ - 4
+        gate_front = abs(x - self.gx) <= 6 and (z < 3 or z > self.SZ - 4)
+        return outside and not gate_front
+
     # ---------------- 저장 ----------------
     def export(self, path):
         palette, idx, blist = [], {}, []
         for x in range(self.SX):
             for y in range(SY):
                 for z in range(self.SZ):
+                    if self.is_void(x, z):
+                        continue
                     name, props, tag = self.blocks.get((x, y, z), ("minecraft:air", (), None))
                     key = (name, props)
                     if key not in idx:
