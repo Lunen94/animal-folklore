@@ -37,13 +37,11 @@ import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -56,9 +54,9 @@ import org.jspecify.annotations.Nullable;
  *       깨어난 해태는 주변 해태도 함께 깨운다.</li>
  *   <li><b>복귀</b>: 위협이 사라지고 10초가 지나면 석단으로 돌아가 다시 석상이 된다.</li>
  *   <li><b>불막이</b>: 불에 타지 않고, 주변 12블록의 불을 주기적으로 꺼 준다.</li>
- *   <li><b>돌진</b>: 처음 마주치면 바로, 그 뒤로는 8초마다 이동 속도보다 훨씬 빠르게 돌진한다.
- *       나뭇잎·덤불·풀은 부수며 지나가고 1칸 턱은 그냥 넘는다. 나무 줄기나 벽에 박으면 잠시 기절한다.</li>
- *   <li><b>뿔 꿰기 + 할퀴기</b>: 돌진에 맞은 상대는 외뿔에 꿰여 머리 앞에 붙잡히고,
+ *   <li><b>순간이동 기습</b>: 처음 마주치면 바로, 그 뒤로는 8초마다 0.75초 동안 기운을 모은 뒤
+ *       상대의 등 뒤로 순간이동한다.</li>
+ *   <li><b>뿔 꿰기 + 할퀴기</b>: 기습당한 상대는 외뿔에 꿰여 머리 앞에 붙잡히고,
  *       3초 동안 앞발로 연속 할퀴기를 당한다. 붙잡힌 동안 해태에게 25 이상 피해를 주면 풀려난다.</li>
  *   <li><b>도약</b>: 4칸 높이까지의 벽은 뛰어넘는다.</li>
  * </ul>
@@ -81,23 +79,18 @@ public class HaetaeEntity extends PathfinderMob {
     /** 먼저 공격하지 않는 몬스터(크리퍼·엔더맨 등). data/animalfolklore/tags/entity_type/haetae_ignores.json */
     public static final TagKey<EntityType<?>> IGNORES =
             TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("haetae_ignores"));
-    /** 돌진하며 부수고 지나가는 블록(나뭇잎·덤불·풀·꽃 등). data/animalfolklore/tags/block/haetae_charge_breaks.json */
-    public static final TagKey<Block> CHARGE_BREAKS =
-            TagKey.create(Registries.BLOCK, AnimalFolklore.id("haetae_charge_breaks"));
     /** 이 범위 안에 보이는 몬스터는 먼저 공격한다 (석단 기준). */
     private static final double MONSTER_RADIUS = 28.0;
     /** 석단에서 이보다 멀리까지는 쫓지 않고 돌아온다. */
     private static final double LEASH_RADIUS = 48.0;
     private static final int FIRE_RADIUS = 12;
 
-    // ---- 돌진 ----
-    private static final int CHARGE_COOLDOWN = 160;           // 8초
-    private static final int CHARGE_MAX_TICKS = 30;           // 최대 1.5초 (약 18칸)
-    private static final double CHARGE_SPEED = 0.6;           // 0.6칸/틱 = 12칸/초 (추격 속도 약 7.5칸/초)
-    private static final double CHARGE_MIN_DIST = 4.0;
-    private static final double CHARGE_MAX_DIST = 20.0;
-    private static final float CHARGE_DAMAGE = 20.0f;
-    private static final int WALL_STUN_TICKS = 40;            // 벽에 박으면 2초 기절
+    // ---- 순간이동 기습 ----
+    private static final int AMBUSH_COOLDOWN = 160;           // 8초
+    private static final int AMBUSH_WINDUP = 15;              // 0.75초 동안 기운을 모은다 (예고)
+    private static final double AMBUSH_MIN_DIST = 3.0;
+    private static final double AMBUSH_MAX_DIST = 24.0;
+    private static final float IMPALE_DAMAGE = 20.0f;
 
     // ---- 뿔 꿰기 + 할퀴기 ----
     private static final int PIN_TICKS = 60;                  // 3초 동안 붙잡는다
@@ -110,7 +103,7 @@ public class HaetaeEntity extends PathfinderMob {
     private @Nullable BlockPos homePos;
     private float homeYaw;
     private int calmTicks;
-    private int chargeCooldown;
+    private int ambushCooldown;
     private int stunTicks;
     private @Nullable LivingEntity pinned;
     private int pinTicks;
@@ -193,7 +186,7 @@ public class HaetaeEntity extends PathfinderMob {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new PinAndClawGoal(this));
-        this.goalSelector.addGoal(2, new HornChargeGoal(this));
+        this.goalSelector.addGoal(2, new HornAmbushGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true));
         this.goalSelector.addGoal(4, new ReturnToPedestalGoal(this));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0f));
@@ -237,8 +230,8 @@ public class HaetaeEntity extends PathfinderMob {
         }
         if (!this.isStatue()) {
             this.calmTicks = this.getTarget() == null ? this.calmTicks + 1 : 0;
-            if (this.chargeCooldown > 0) {
-                this.chargeCooldown--;
+            if (this.ambushCooldown > 0) {
+                this.ambushCooldown--;
             }
             if (this.stunTicks > 0 && --this.stunTicks % 10 == 0) {
                 serverLevel.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 1.8, this.getZ(), 4, 0.3, 0.1, 0.3, 0.0);
@@ -401,7 +394,7 @@ public class HaetaeEntity extends PathfinderMob {
         return hit;
     }
 
-    // ------------------------------------------------------------------ 돌진 · 뿔 꿰기 · 할퀴기
+    // ------------------------------------------------------------------ 순간이동 기습 · 뿔 꿰기 · 할퀴기
 
     private Vec3 facing() {
         return Vec3.directionFromRotation(0.0f, this.getYRot());
@@ -435,21 +428,25 @@ public class HaetaeEntity extends PathfinderMob {
     }
 
     /**
-     * 돌진 앞길의 나뭇잎·덤불·풀을 부수며 지나간다 (파괴수처럼).
-     * "몹 지형 파괴(mobGriefing)" 게임 규칙이 꺼져 있으면 부수지 않는다.
+     * 상대의 등 뒤(안 되면 대각선 뒤 → 옆)로 순간이동한다. 설 자리가 없으면 false.
+     * 바닐라 순간이동(엔더맨·후렴과와 같은 방식)이 발밑 땅과 빈 공간을 찾아 준다.
      */
-    private void smashObstacles(ServerLevel level, Vec3 direction) {
-        if (!EventHooks.canEntityGrief(level, this)) {
-            return;
-        }
-        AABB ahead = this.getBoundingBox().move(direction.x * 0.8, 0.0, direction.z * 0.8).inflate(0.2, 0.0, 0.2);
-        for (BlockPos pos : BlockPos.betweenClosed(
-                Mth.floor(ahead.minX), Mth.floor(ahead.minY), Mth.floor(ahead.minZ),
-                Mth.floor(ahead.maxX), Mth.floor(ahead.maxY), Mth.floor(ahead.maxZ))) {
-            if (level.getBlockState(pos).is(CHARGE_BREAKS)) {
-                level.destroyBlock(pos, true, this);
+    private boolean teleportBehind(LivingEntity target) {
+        float baseYaw = target.getYHeadRot();
+        double gap = target.getBbWidth() * 0.5 + this.getBbWidth() * 0.5 + 0.6;
+        for (float offset : new float[] {180.0f, 135.0f, -135.0f, 90.0f, -90.0f}) {
+            Vec3 dir = Vec3.directionFromRotation(0.0f, baseYaw + offset);
+            double x = target.getX() + dir.x * gap;
+            double z = target.getZ() + dir.z * gap;
+            Vec3 before = this.position();
+            this.randomTeleport(x, target.getY() + 1.0, z, false);
+            if (this.position().distanceToSqr(before) > 0.25) {
+                this.getNavigation().stop();
+                this.resetFallDistance();
+                return true;
             }
         }
+        return false;
     }
 
     /** 붙잡은 상대를 뿔 끝(머리 앞)에 고정한다. */
@@ -519,13 +516,15 @@ public class HaetaeEntity extends PathfinderMob {
         }
     }
 
-    /** 2순위 목표: 쿨타임마다 이동 속도보다 빠르게 돌진. 처음 마주쳤을 때는 쿨타임 없이 바로 쓴다. */
-    static class HornChargeGoal extends Goal {
+    /**
+     * 2순위 목표: 순간이동 기습. 처음 마주치면 바로, 그 뒤로는 8초마다 쓴다.
+     * 0.75초 동안 고개를 숙이고 기운을 모은 뒤(예고), 상대의 등 뒤로 순간이동해 외뿔로 꿰어 붙잡는다.
+     */
+    static class HornAmbushGoal extends Goal {
         private final HaetaeEntity haetae;
-        private Vec3 direction = Vec3.ZERO;
-        private int ticks;
+        private int windup;
 
-        HornChargeGoal(HaetaeEntity haetae) {
+        HornAmbushGoal(HaetaeEntity haetae) {
             this.haetae = haetae;
             this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
         }
@@ -533,16 +532,17 @@ public class HaetaeEntity extends PathfinderMob {
         @Override
         public boolean canUse() {
             LivingEntity target = haetae.getTarget();
-            if (target == null || !target.isAlive() || haetae.chargeCooldown > 0 || haetae.pinned != null || !haetae.onGround()) {
+            if (target == null || !target.isAlive() || haetae.ambushCooldown > 0 || haetae.pinned != null) {
                 return false;
             }
             double dist = haetae.distanceTo(target);
-            return dist >= CHARGE_MIN_DIST && dist <= CHARGE_MAX_DIST && haetae.hasLineOfSight(target);
+            return dist >= AMBUSH_MIN_DIST && dist <= AMBUSH_MAX_DIST && haetae.hasLineOfSight(target);
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.ticks < CHARGE_MAX_TICKS && haetae.getTarget() != null && haetae.pinned == null && haetae.stunTicks == 0;
+            LivingEntity target = haetae.getTarget();
+            return this.windup > 0 && target != null && target.isAlive() && haetae.pinned == null && haetae.stunTicks == 0;
         }
 
         @Override
@@ -552,122 +552,51 @@ public class HaetaeEntity extends PathfinderMob {
 
         @Override
         public void start() {
-            this.ticks = 0;
-            LivingEntity target = haetae.getTarget();
-            Vec3 to = target.position().subtract(haetae.position());
-            this.direction = new Vec3(to.x, 0.0, to.z).normalize();
+            this.windup = AMBUSH_WINDUP;
             haetae.getNavigation().stop();
             haetae.entityData.set(DATA_CHARGING, true);
-            haetae.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 1.1f);
+            haetae.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 1.4f);
         }
 
         @Override
         public void tick() {
-            this.ticks++;
             LivingEntity target = haetae.getTarget();
             if (target == null || !(haetae.level() instanceof ServerLevel level)) {
                 return;
             }
-            // 살짝만 방향을 틀 수 있다: 옆으로 피하면 빗나간다
-            Vec3 to = target.position().subtract(haetae.position());
-            Vec3 want = new Vec3(to.x, 0.0, to.z).normalize();
-            this.direction = this.direction.scale(0.88).add(want.scale(0.12)).normalize();
-            haetae.faceDirection(this.direction);
-            haetae.smashObstacles(level, this.direction);
-            haetae.setDeltaMovement(this.direction.x * CHARGE_SPEED, haetae.getDeltaMovement().y, this.direction.z * CHARGE_SPEED);
-
-            if (haetae.getBoundingBox().inflate(0.4).intersects(target.getBoundingBox())) {
-                // 명중: 뿔에 꿴다
-                target.hurtServer(level, haetae.damageSources().mobAttack(haetae), CHARGE_DAMAGE);
+            haetae.getLookControl().setLookAt(target, 30.0f, 30.0f);
+            haetae.setDeltaMovement(0.0, haetae.getDeltaMovement().y, 0.0);
+            if (this.windup % 4 == 0) {
+                level.sendParticles(ParticleTypes.CLOUD, haetae.getX(), haetae.getY() + 0.3, haetae.getZ(), 6, 0.6, 0.1, 0.6, 0.02);
+            }
+            if (--this.windup > 0) {
+                return;
+            }
+            // 기운이 다 모였다: 등 뒤로 순간이동해서 뿔로 꿴다
+            Vec3 from = haetae.position();
+            if (haetae.teleportBehind(target)) {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()),
+                        from.x, from.y + 1.0, from.z, 30, 0.6, 0.6, 0.6, 0.1);
+                level.sendParticles(ParticleTypes.CLOUD, haetae.getX(), haetae.getY() + 1.0, haetae.getZ(), 20, 0.6, 0.6, 0.6, 0.05);
+                haetae.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.2f, 0.6f);
+                Vec3 to = target.position().subtract(haetae.position());
+                haetae.faceDirection(new Vec3(to.x, 0.0, to.z).normalize());
+                target.hurtServer(level, haetae.damageSources().mobAttack(haetae), IMPALE_DAMAGE);
+                haetae.playSound(SoundEvents.RAVAGER_ATTACK, 1.2f, 0.9f);
                 if (target.isAlive()) {
                     haetae.startPin(target);
                 }
-                this.ticks = CHARGE_MAX_TICKS;
-            } else if (this.ticks > 3 && haetae.horizontalCollision) {
-                // 부술 수 없는 것(나무 줄기·벽·2칸 이상 단차)에 박았다: 잠시 기절
-                haetae.stunTicks = WALL_STUN_TICKS;
-                haetae.setDeltaMovement(this.direction.x * -0.3, 0.2, this.direction.z * -0.3);
-                haetae.playSound(SoundEvents.RAVAGER_HURT, 1.2f, 0.6f);
-                this.ticks = CHARGE_MAX_TICKS;
+                haetae.ambushCooldown = AMBUSH_COOLDOWN;
+            } else {
+                haetae.ambushCooldown = 40; // 뒤에 설 자리가 없었다: 2초 뒤 다시 노린다
             }
         }
 
         @Override
         public void stop() {
             haetae.entityData.set(DATA_CHARGING, false);
-            haetae.chargeCooldown = CHARGE_COOLDOWN;
-        }
-    }
-
-    // ------------------------------------------------------------------ 소리
-
-    @Override
-    protected @Nullable SoundEvent getAmbientSound() {
-        return this.isStatue() ? null : SoundEvents.RAVAGER_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.RAVAGER_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.RAVAGER_DEATH;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * 1.25f;
-    }
-
-    // ------------------------------------------------------------------ 석단 복귀
-
-    static class ReturnToPedestalGoal extends Goal {
-        private final HaetaeEntity haetae;
-        private int ticks;
-
-        ReturnToPedestalGoal(HaetaeEntity haetae) {
-            this.haetae = haetae;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
-        }
-
-        @Override
-        public boolean canUse() {
-            return !haetae.isStatue() && haetae.getTarget() == null && haetae.homePos != null
-                    && haetae.calmTicks > CALM_TICKS_BEFORE_RETURN;
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return !haetae.isStatue() && haetae.getTarget() == null;
-        }
-
-        @Override
-        public void start() {
-            this.ticks = 0;
-            this.moveHome();
-        }
-
-        @Override
-        public void tick() {
-            this.ticks++;
-            BlockPos home = haetae.homePos;
-            if (home == null) {
-                return;
-            }
-            double distSqr = haetae.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
-            if (distSqr < 1.2 || this.ticks > GIVE_UP_RETURN_TICKS) {
-                haetae.becomeStatue();
-            } else if (this.ticks % 40 == 0 || haetae.getNavigation().isDone()) {
-                this.moveHome();
-            }
-        }
-
-        private void moveHome() {
-            BlockPos home = haetae.homePos;
-            if (home != null) {
-                haetae.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 1.0);
+            if (haetae.ambushCooldown == 0) {
+                haetae.ambushCooldown = 40; // 기운을 모으다 끊겼다
             }
         }
     }

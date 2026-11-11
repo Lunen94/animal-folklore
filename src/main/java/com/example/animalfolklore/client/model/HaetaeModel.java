@@ -116,16 +116,22 @@ public class HaetaeModel extends EntityModel<HaetaeRenderState> {
         this.head.xRot += bite * 0.35f;
     }
 
-    /** 돌진: 고개를 숙여 외뿔을 앞세우고, 앞발·뒷발을 한 쌍씩 모아 질주한다. */
+    /** 순간이동 직전: 몸을 낮추고 고개를 숙여 외뿔을 앞세운 채 부르르 떤다. */
     private void applyChargingPose(float age) {
-        this.head.xRot = 0.55f;
+        float tremble = Mth.sin(age * 2.2f) * 0.05f;
+        this.body.y = 11.5f;
+        this.head.y = 9.0f;
+        this.head.xRot = 0.6f + tremble;
         this.head.yRot = 0.0f;
-        float gallop = Mth.cos(age * 1.6f) * 1.0f;
-        this.rightFrontLeg.xRot = gallop;
-        this.leftFrontLeg.xRot = gallop * 0.85f;
-        this.rightHindLeg.xRot = -gallop;
-        this.leftHindLeg.xRot = -gallop * 0.85f;
-        this.tail.xRot = 0.2f;
+        this.rightFrontLeg.xRot = -0.35f;
+        this.leftFrontLeg.xRot = -0.35f;
+        this.rightHindLeg.xRot = 0.45f;
+        this.leftHindLeg.xRot = 0.45f;
+        this.rightFrontLeg.y = 16.5f;
+        this.leftFrontLeg.y = 16.5f;
+        this.rightHindLeg.y = 16.5f;
+        this.leftHindLeg.y = 16.5f;
+        this.tail.xRot = 0.1f + tremble;
         this.tail.yRot = 0.0f;
     }
 

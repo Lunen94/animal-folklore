@@ -7,7 +7,7 @@ public class HaetaeRenderState extends LivingEntityRenderState {
     public boolean statue;
     /** 무는 동작 진행도 0~1. */
     public float biteProgress;
-    /** 돌진 중 (고개를 숙이고 질주). */
+    /** 순간이동 기습 직전, 기운을 모으는 중 (몸을 낮추고 고개를 숙임). */
     public boolean charging;
     /** 뿔에 꿴 상대를 붙잡고 할퀴는 중 (뒷발로 서서 앞발 연타). */
     public boolean pinning;
