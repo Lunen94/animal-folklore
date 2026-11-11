@@ -394,6 +394,79 @@ public class HaetaeEntity extends PathfinderMob {
         return hit;
     }
 
+    // ------------------------------------------------------------------ 소리
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return this.isStatue() ? null : SoundEvents.RAVAGER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.RAVAGER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.RAVAGER_DEATH;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 1.25f;
+    }
+
+    // ------------------------------------------------------------------ 석단 복귀
+
+    static class ReturnToPedestalGoal extends Goal {
+        private final HaetaeEntity haetae;
+        private int ticks;
+
+        ReturnToPedestalGoal(HaetaeEntity haetae) {
+            this.haetae = haetae;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return !haetae.isStatue() && haetae.getTarget() == null && haetae.homePos != null
+                    && haetae.calmTicks > CALM_TICKS_BEFORE_RETURN;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !haetae.isStatue() && haetae.getTarget() == null;
+        }
+
+        @Override
+        public void start() {
+            this.ticks = 0;
+            this.moveHome();
+        }
+
+        @Override
+        public void tick() {
+            this.ticks++;
+            BlockPos home = haetae.homePos;
+            if (home == null) {
+                return;
+            }
+            double distSqr = haetae.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+            if (distSqr < 1.2 || this.ticks > GIVE_UP_RETURN_TICKS) {
+                haetae.becomeStatue();
+            } else if (this.ticks % 40 == 0 || haetae.getNavigation().isDone()) {
+                this.moveHome();
+            }
+        }
+
+        private void moveHome() {
+            BlockPos home = haetae.homePos;
+            if (home != null) {
+                haetae.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 1.0);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ 순간이동 기습 · 뿔 꿰기 · 할퀴기
 
     private Vec3 facing() {
