@@ -2,6 +2,7 @@ package com.example.animalfolklore.entity;
 
 import java.util.EnumSet;
 import java.util.List;
+import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.entity.ai.WallLeaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -12,7 +13,9 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -36,6 +39,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -43,7 +47,8 @@ import org.jspecify.annotations.Nullable;
  * 해태 (한국 설화) - 시비와 선악을 가려 마을을 지키고 불을 막는 수호수.
  * <ul>
  *   <li><b>석상 상태</b>: 한옥 마을 대문 앞 석단 위에 앉아 있다. 움직이지 않고 어떤 공격도 통하지 않는다.</li>
- *   <li><b>각성</b>: 근처 주민이나 철 골렘이 공격당하거나, 누군가 석상을 때리면 깨어나 공격자를 쫓는다.
+ *   <li><b>각성</b>: 마을(석단 반경 32블록) 안의 주민·철 골렘·가축·반려동물이 공격당하거나,
+ *       누군가 석상을 때리면 깨어나 공격자를 쫓는다.
  *       깨어난 해태는 주변 해태도 함께 깨운다.</li>
  *   <li><b>복귀</b>: 위협이 사라지고 10초가 지나면 석단으로 돌아가 다시 석상이 된다.</li>
  *   <li><b>불막이</b>: 불에 타지 않고, 주변 12블록의 불을 주기적으로 꺼 준다.</li>
@@ -64,7 +69,11 @@ public class HaetaeEntity extends PathfinderMob {
 
     private static final int CALM_TICKS_BEFORE_RETURN = 200;   // 10초
     private static final int GIVE_UP_RETURN_TICKS = 600;       // 30초 안에 못 돌아가면 그 자리로 순간 복귀
-    private static final double GUARD_RADIUS = 24.0;
+    /** 석단(집)을 중심으로 지키는 범위. 대문에서 마을 반대편 담장까지 닿는다. */
+    private static final double GUARD_RADIUS = 32.0;
+    /** 해태가 지키는 대상: 주민, 철 골렘, 마을 가축과 반려동물. data/animalfolklore/tags/entity_type/haetae_protects.json */
+    public static final TagKey<EntityType<?>> PROTECTS =
+            TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("haetae_protects"));
     private static final int FIRE_RADIUS = 12;
 
     // ---- 돌진 ----
@@ -230,17 +239,17 @@ public class HaetaeEntity extends PathfinderMob {
 
     /** 근처 주민·철 골렘을 최근에 공격한 자가 있으면 깨어나서 노린다. */
     private void checkVillageUnderAttack() {
+        BlockPos center = this.homePos != null ? this.homePos : this.blockPosition();
         List<LivingEntity> guarded = this.level().getEntitiesOfClass(LivingEntity.class,
-                this.getBoundingBox().inflate(GUARD_RADIUS, 8.0, GUARD_RADIUS),
-                e -> e.getType() == EntityType.VILLAGER || e.getType() == EntityType.IRON_GOLEM);
+                new AABB(center).inflate(GUARD_RADIUS, 10.0, GUARD_RADIUS),
+                e -> e.getType().is(PROTECTS));
         for (LivingEntity victim : guarded) {
             LivingEntity attacker = victim.getLastHurtByMob();
             if (attacker == null || !attacker.isAlive() || victim.tickCount - victim.getLastHurtByMobTimestamp() > 60) {
                 continue;
             }
-            if (attacker instanceof HaetaeEntity || attacker.getType() == EntityType.VILLAGER
-                    || attacker.getType() == EntityType.IRON_GOLEM) {
-                continue;
+            if (attacker instanceof HaetaeEntity || attacker.getType().is(PROTECTS)) {
+                continue; // 지키는 대상끼리의 다툼(길들인 늑대 등)에는 끼어들지 않는다
             }
             if (attacker instanceof Player player && (player.isCreative() || player.isSpectator())) {
                 continue;

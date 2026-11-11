@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:villager",
+    "minecraft:iron_golem",
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:pig",
+    "minecraft:chicken",
+    "minecraft:goat",
+    "minecraft:rabbit",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:cat",
+    "minecraft:wolf"
+  ]
+}
