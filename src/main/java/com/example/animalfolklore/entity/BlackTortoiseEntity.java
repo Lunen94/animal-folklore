@@ -71,7 +71,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Boolean> DATA_SWIMMING =
             SynchedEntityData.defineId(BlackTortoiseEntity.class, EntityDataSerializers.BOOLEAN);
     public static final int EMERGING = 0, ROAMING = 1, SHELL = 2, WAVE = 3, SPIKES = 4, SNAKE = 5,
-            FLOODING = 6, WHIRLPOOL = 7, CHARGE = 8, RETURNING = 9;
+            FLOODING = 6, WHIRLPOOL = 7, CHARGE = 8, RETURNING = 9, RESTING = 10;
 
     public static final ResourceKey<DamageType> FROST_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("black_tortoise_frost"));
@@ -174,7 +174,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
 
     /** 부위 히트박스를 모델(등딱지 숨기 포함)에 맞춰 옮긴다. 서버·클라이언트 둘 다. */
     private void tickParts() {
-        boolean shell = this.getState() == SHELL;
+        boolean shell = this.getState() == SHELL || this.getState() == RESTING;
         float drop = shell ? 3.0f : 0.0f;
         float back = shell ? 5.0f : 0.0f;
         this.placePart(this.head, 0.0f, 16.5f + drop, -16.5f + back);
@@ -400,6 +400,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             case WHIRLPOOL -> this.tickWhirlpool(level);
             case CHARGE -> this.tickCharge(level);
             case RETURNING -> this.tickReturning(level);
+            case RESTING -> this.tickResting(level);
             default -> this.tickRoaming(level);
         }
         if (this.phaseTwo && this.getState() != FLOODING && this.getState() != RETURNING) {
@@ -567,15 +568,12 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     }
 
     private void tickRoaming(ServerLevel level) {
-        if (this.idleTicks > 1200) {
-            this.setState(RETURNING);
-            if (this.flooded || this.floodLayer > 0) {
-                this.drainLayer = H;
-            }
-            return;
-        }
         LivingEntity target = this.getTarget();
         if (target == null) {
+            if (this.idleTicks > 40) {
+                this.setState(RESTING); // 노릴 상대가 없으면 등딱지에 숨어 버틴다
+                return;
+            }
             this.walkTowards(this.clampArena(this.center()), 0.12);
             return;
         }
@@ -603,6 +601,33 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private void endAttack(int cooldown) {
         this.attackCooldown = this.phaseTwo ? cooldown * 2 / 3 : cooldown;
         this.setState(ROAMING);
+    }
+
+    /**
+     * 쉬기: 등딱지에 숨는다. 받는 피해 1/20, 용암·불·가시·폭발 같은 주변 피해는 받지 않는다.
+     * 노릴 상대가 생기면 나온다. 1분 동안 아무도 없으면 연못으로 돌아간다.
+     */
+    private void tickResting(ServerLevel level) {
+        this.hold();
+        if (this.stateTicks == 1) {
+            this.playSound(SoundEvents.SHULKER_CLOSE, 4.0f, 0.5f);
+        }
+        if (this.getTarget() != null) {
+            this.playSound(SoundEvents.SHULKER_OPEN, 4.0f, 0.5f);
+            this.attackCooldown = 30;
+            this.setState(ROAMING);
+            return;
+        }
+        if (this.idleTicks > 1200) {
+            this.setState(RETURNING);
+            if (this.flooded || this.floodLayer > 0) {
+                this.drainLayer = H;
+            }
+            return;
+        }
+        if (this.stateTicks % 40 == 0) {
+            level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 4.0, this.getZ(), 15, 4.0, 1.5, 4.0, 0.01);
+        }
     }
 
     private void tickReturning(ServerLevel level) {
@@ -1037,6 +1062,13 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.getState() == EMERGING || this.getState() == FLOODING) {
             return false; // 솟아오르거나 물을 채우는 동안은 무적
+        }
+        if (this.getTarget() == null && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // 노릴 상대가 없을 때(등딱지에 숨어 쉬는 중): 주변 피해는 무시, 누가 때린 피해는 1/20
+            if (source.getEntity() == null) {
+                return false;
+            }
+            amount *= 0.05f;
         }
         if (this.getState() == SHELL && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             // 등딱지 속: 1/10만 받고, 직접 때린 상대에게 절반을 되돌린다

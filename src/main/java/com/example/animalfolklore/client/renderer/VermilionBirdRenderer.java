@@ -29,13 +29,14 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Verm
         int s = entity.getState();
         state.attacking = s == VermilionBirdEntity.BREATH || s == VermilionBirdEntity.DIVE;
         state.scattering = s == VermilionBirdEntity.FEATHERS;
+        state.perched = entity.isPerched();
     }
 
     /** 6배로 키우고, 몸통이 히트박스(높이 3) 안에 오도록 조금 내린다. */
     @Override
     protected void scale(VermilionBirdRenderState state, PoseStack poseStack) {
         poseStack.scale(SCALE, SCALE, SCALE);
-        poseStack.translate(0.0f, 0.25f, 0.0f);
+        poseStack.translate(0.0f, state.perched ? -0.06f : 0.25f, 0.0f); // 앉으면 발이 땅에 닿게
     }
 
     /** 몸(히트박스)보다 훨씬 큰 날개와 꼬리가 화면 가장자리에서 잘리지 않도록 넓게 잡는다. */

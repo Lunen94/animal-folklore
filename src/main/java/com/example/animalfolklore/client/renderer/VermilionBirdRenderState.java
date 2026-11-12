@@ -7,4 +7,6 @@ public class VermilionBirdRenderState extends LivingEntityRenderState {
     public boolean attacking;
     /** 깃털 뿌리기 중 (날개를 치켜들고 턴다). */
     public boolean scattering;
+    /** 둥지에 내려앉아 날개를 접고 쉬는 중. */
+    public boolean perched;
 }

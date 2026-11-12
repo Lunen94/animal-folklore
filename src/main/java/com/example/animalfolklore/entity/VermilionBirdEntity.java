@@ -50,7 +50,9 @@ import org.jspecify.annotations.Nullable;
 public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Integer> DATA_STATE =
             SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.INT);
-    public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5, FEATHERS = 6;
+    public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5, FEATHERS = 6, RESTING = 7;
+    private static final EntityDataAccessor<Boolean> DATA_PERCHED =
+            SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final double ORBIT_RADIUS = 28.0;
     private static final double ORBIT_HEIGHT = 22.0;
@@ -130,7 +132,28 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     }
 
     /** 부위 히트박스를 날갯짓(VermilionBirdModel 과 같은 공식)에 맞춰 옮긴다. 서버·클라이언트 둘 다. */
+    /** 둥지에 내려앉아 날개를 접고 쉬는 중 (모델이 날개를 접는다). */
+    public boolean isPerched() {
+        return this.entityData.get(DATA_PERCHED);
+    }
+
     private void tickParts() {
+        if (this.isPerched()) {
+            // 날개를 등 뒤로 접고, 꼬리 리본을 늘어뜨렸다
+            this.placePart(this.headPart, 0.0f, 9.0f, -17.0f);
+            this.placePart(this.neckPart, 0.0f, 12.0f, -11.0f);
+            for (int side = 0; side < 2; side++) {
+                float sx = side == 0 ? -1.0f : 1.0f;
+                this.placePart(this.wingParts[side * 3], sx * 4.5f, 14.0f, 3.0f);
+                this.placePart(this.wingParts[side * 3 + 1], sx * 5.0f, 14.0f, 10.0f);
+                this.placePart(this.wingParts[side * 3 + 2], sx * 5.0f, 14.5f, 17.0f);
+                this.placePart(this.streamerParts[side * 3], sx * 3.5f, 16.0f, 12.5f);
+                this.placePart(this.streamerParts[side * 3 + 1], sx * 5.5f, 17.0f, 21.5f);
+                this.placePart(this.streamerParts[side * 3 + 2], sx * 7.0f, 18.0f, 30.0f);
+            }
+            this.placePart(this.tailPart, 0.0f, 15.0f, 11.0f);
+            return;
+        }
         float t = this.tickCount;
         boolean scattering = this.getState() == FEATHERS;
         float speed = scattering ? 0.6f : 0.22f;
@@ -195,6 +218,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_STATE, ARRIVING);
+        builder.define(DATA_PERCHED, false);
     }
 
     public int getState() {
@@ -296,6 +320,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             case METEOR -> this.tickMeteor(level);
             case FEATHERS -> this.tickFeatherScatter(level);
             case LEAVING -> this.tickLeaving(level);
+            case RESTING -> this.tickResting(level);
             default -> this.tickCircling(level);
         }
         if (this.tickCount % 10 == 0) {
@@ -304,7 +329,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         if (this.phaseTwo && this.isAlive() && this.getState() != ARRIVING && this.getState() != LEAVING) {
             this.tickHeatAura(level);
         }
-        if (this.tickCount % 24 == 0) {
+        if (this.tickCount % 24 == 0 && !this.isPerched()) {
             this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 4.0f, 0.6f);
         }
     }
@@ -403,8 +428,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 this.diveTarget = target.position();
                 this.setState(DIVE);
             }
-        } else if (target == null && this.idleTicks > 1200) {
-            this.setState(LEAVING); // 1분 동안 아무도 없으면 돌아간다
+        } else if (target == null && this.idleTicks > 60) {
+            this.setState(RESTING); // 노릴 상대가 없으면 둥지에 내려앉아 쉰다
         }
     }
 
@@ -634,6 +659,53 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         }
     }
 
+    /**
+     * 쉬기: 제단 옆에 내려앉아 날개를 접고, 1초마다 최대 체력의 1%를 회복한다.
+     * 이때는 받는 피해가 1/20이고 용암·가시 같은 주변 피해는 받지 않는다. 노릴 상대가 생기면 포효하며 날아오른다.
+     * 1분 동안 아무도 없으면 남쪽 하늘로 돌아간다.
+     */
+    private void tickResting(ServerLevel level) {
+        LivingEntity target = this.getTarget();
+        if (target != null) {
+            this.entityData.set(DATA_PERCHED, false);
+            this.setDeltaMovement(0.0, 0.8, 0.0);
+            this.roar(level);
+            this.attackCooldown = 30;
+            this.setState(CIRCLING);
+            return;
+        }
+        if (this.idleTicks > 1200) {
+            this.entityData.set(DATA_PERCHED, false);
+            this.setState(LEAVING);
+            return;
+        }
+        Vec3 perch = this.perchPoint(level);
+        if (!this.isPerched()) {
+            this.flyTowards(perch, 0.8);
+            if (this.position().distanceTo(perch) < 1.2) {
+                this.setDeltaMovement(Vec3.ZERO);
+                this.setPos(perch.x, perch.y, perch.z);
+                this.entityData.set(DATA_PERCHED, true);
+                this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 4.0f, 0.4f);
+            }
+            return;
+        }
+        this.setDeltaMovement(Vec3.ZERO);
+        this.setPos(perch.x, perch.y, perch.z);
+        if (this.tickCount % 20 == 0 && this.getHealth() < this.getMaxHealth()) {
+            this.heal(this.getMaxHealth() * 0.01f);
+            level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 30, 2.5, 1.5, 2.5, 0.05);
+            level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 3.0, this.getZ(), 8, 2.0, 1.5, 2.0, 0.02);
+        }
+    }
+
+    /** 내려앉을 자리: 제단에서 북쪽으로 5블록, 그 자리의 땅 위. */
+    private Vec3 perchPoint(ServerLevel level) {
+        int x = this.home.getX(), z = this.home.getZ() - 5;
+        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+        return new Vec3(x + 0.5, y, z + 0.5);
+    }
+
     private void tickLeaving(ServerLevel level) {
         // 남쪽(+Z) 하늘로 날아가 사라진다
         this.flyTowards(this.homeCenter().add(0.0, 60.0, 200.0), 1.6);
@@ -737,6 +809,13 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypeTags.IS_DROWNING)) {
             return false;
+        }
+        if (this.getTarget() == null && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // 노릴 상대가 없을 때(쉬는 중): 주변 피해는 무시, 누가 때린 피해는 1/20
+            if (source.getEntity() == null) {
+                return false;
+            }
+            amount *= 0.05f;
         }
         if (!this.reborn && amount >= this.getHealth() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             // 불사: 처음 쓰러지면 한 번 되살아난다

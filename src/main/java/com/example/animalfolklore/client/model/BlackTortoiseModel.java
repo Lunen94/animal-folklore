@@ -97,7 +97,7 @@ public class BlackTortoiseModel extends EntityModel<BlackTortoiseRenderState> {
         float t = state.ageInTicks;
         float age = state.stateAge;
         int s = state.bossState;
-        boolean shell = s == BlackTortoiseEntity.SHELL;
+        boolean shell = s == BlackTortoiseEntity.SHELL || s == BlackTortoiseEntity.RESTING;
         float drop = shell ? 3.0f : 0.0f;
 
         // 몸통과 목

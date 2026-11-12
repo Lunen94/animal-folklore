@@ -199,5 +199,28 @@ public class VermilionBirdModel extends EntityModel<VermilionBirdRenderState> {
         this.tail.xRot = 0.1f + Mth.sin(t * 0.1f) * 0.05f;
         this.rightLeg.xRot = 0.9f + Mth.sin(t * 0.1f) * 0.05f;
         this.leftLeg.xRot = this.rightLeg.xRot;
+        if (state.perched) {
+            // 날개를 등 뒤로 접고, 다리로 서고, 꼬리 리본을 늘어뜨린다
+            this.rightWing.zRot = -0.25f;
+            this.leftWing.zRot = 0.25f;
+            this.rightWing.yRot = 1.3f;
+            this.leftWing.yRot = -1.3f;
+            this.rightOuter.zRot = 0.0f;
+            this.leftOuter.zRot = 0.0f;
+            this.rightOuter.yRot = 0.2f;
+            this.leftOuter.yRot = -0.2f;
+            for (int i = 0; i < 4; i++) {
+                this.rightPrimaries[i].zRot = 0.0f;
+                this.leftPrimaries[i].zRot = 0.0f;
+            }
+            this.rightLeg.xRot = 0.0f;
+            this.leftLeg.xRot = 0.0f;
+            this.tail.xRot = -0.15f;
+            for (int s = 0; s < 2; s++) {
+                for (int i = 0; i < 3; i++) {
+                    this.streamers[s][i].xRot = (i == 0 ? -0.2f : 0.05f) + Mth.sin(t * 0.08f + i * 0.9f + s * 1.6f) * 0.06f;
+                }
+            }
+        }
     }
 }
