@@ -40,6 +40,12 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(RelicEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onVisibility);
+        // 최대 체력 증가 (산삼·천도복숭아·불로장생 영약)
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.item.LifeBonus::onClone);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.item.LifeBonus::onRespawn);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.item.LifeBonus::onLogin);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.village.PeachTrades::onVillagerTrades);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.village.PeachTrades::onWandererTrades);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
                 RelicEvents.forget(e.getEntity().getUUID()));
     }

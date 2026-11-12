@@ -2,7 +2,10 @@ package com.example.animalfolklore.registry;
 
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.block.ThatchBlocks;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -41,6 +44,13 @@ public final class ModBlocks {
             BLOCKS.registerBlock("thatch_stairs", p -> new ThatchBlocks.ThatchStairs(THATCH.get().defaultBlockState(), p), ModBlocks::thatch);
     public static final DeferredBlock<ThatchBlocks.ThatchSlab> THATCH_SLAB =
             BLOCKS.registerBlock("thatch_slab", ThatchBlocks.ThatchSlab::new, ModBlocks::thatch);
+
+    // ---- 산삼: 거대 타이가·어두운 숲 깊은 곳에 드물게 나는 약초. 캐면 산삼(먹으면 최대 체력 +1칸). ----
+
+    public static final DeferredBlock<FlowerBlock> WILD_GINSENG =
+            BLOCKS.registerBlock("wild_ginseng", p -> new FlowerBlock(MobEffects.REGENERATION, 8.0f, p),
+                    p -> p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS)
+                            .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
 
     private ModBlocks() {}
 

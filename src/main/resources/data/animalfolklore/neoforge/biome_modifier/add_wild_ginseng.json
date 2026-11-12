@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:old_growth_birch_forest"
+  ],
+  "features": "animalfolklore:wild_ginseng",
+  "step": "vegetal_decoration"
+}

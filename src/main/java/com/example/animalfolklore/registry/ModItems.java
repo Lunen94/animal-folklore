@@ -60,6 +60,27 @@ public final class ModItems {
     /** 불가사리 쇠바늘: 불가사리의 털. 쇠바늘 팔찌 재료. */
     public static final DeferredItem<Item> IRON_BRISTLE = ITEMS.registerSimpleItem("iron_bristle");
 
+    // ---- 최대 체력 (LifeBonus): 출처마다 6개까지, 하나에 +1칸 ----
+
+    /** 산삼: 깊은 숲에 드물게 난다(채집). 먹으면 최대 체력 +1칸 (최대 6). */
+    public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> WILD_GINSENG = ITEMS.registerItem("wild_ginseng",
+            p -> new com.example.animalfolklore.item.LifeFoodItem(p, "wild_ginseng", com.example.animalfolklore.item.LifeBonus.Source.GINSENG),
+            p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6f).alwaysEdible().build()));
+
+    /** 천도복숭아: 신선의 복숭아. 농부(장인)·떠돌이 상인과 거래. 먹으면 최대 체력 +1칸 (최대 6). */
+    public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> PEACH_OF_IMMORTALITY = ITEMS.registerItem("peach_of_immortality",
+            p -> new com.example.animalfolklore.item.LifeFoodItem(p, "peach_of_immortality", com.example.animalfolklore.item.LifeBonus.Source.PEACH),
+            p -> p.rarity(Rarity.RARE).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.0f).alwaysEdible().build()));
+
+    /** 불로장생 영약: 강한 몹의 재료로 빚는다. 마시면 최대 체력 +1칸 (최대 6). */
+    public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> ELIXIR_OF_LIFE = ITEMS.registerItem("elixir_of_life",
+            p -> new com.example.animalfolklore.item.LifeFoodItem(p, "elixir_of_life", com.example.animalfolklore.item.LifeBonus.Source.ELIXIR),
+            p -> p.stacksTo(16).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .usingConvertsTo(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5f).alwaysEdible().build(),
+                            Consumables.defaultDrink().build()));
+
     // ---- 장비 ----
 
     /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
@@ -249,6 +270,9 @@ public final class ModItems {
                 output.accept(PHOENIX_FEATHER.get());
                 output.accept(PHOENIX_ASHES.get());
                 output.accept(STRAW.get());
+                output.accept(WILD_GINSENG.get());
+                output.accept(PEACH_OF_IMMORTALITY.get());
+                output.accept(ELIXIR_OF_LIFE.get());
                 output.accept(GIWA_TILES.get());
                 output.accept(GIWA_TILE_STAIRS.get());
                 output.accept(GIWA_TILE_SLAB.get());
@@ -293,6 +317,10 @@ public final class ModItems {
             event.accept(FIRE_ESSENCE);
             event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
+        } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(WILD_GINSENG);
+            event.accept(PEACH_OF_IMMORTALITY);
+            event.accept(ELIXIR_OF_LIFE);
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
             event.accept(BRISTLE_MACE);

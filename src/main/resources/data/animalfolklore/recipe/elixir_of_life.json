@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:haetae_mane",
+    "animalfolklore:iron_bristle",
+    "animalfolklore:phoenix_feather",
+    "minecraft:glistering_melon_slice",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:elixir_of_life"
+  }
+}
