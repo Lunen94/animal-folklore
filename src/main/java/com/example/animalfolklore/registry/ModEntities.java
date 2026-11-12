@@ -11,6 +11,7 @@ import com.example.animalfolklore.entity.EodukshiniEntity;
 import com.example.animalfolklore.entity.JackalopeEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.BulgasariEntity;
+import com.example.animalfolklore.entity.VermilionBirdEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -76,6 +77,13 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("bulgasari", BulgasariEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(1.2f, 1.4f).eyeHeight(1.1f).clientTrackingRange(10));
 
+    // ---- 사방신 (거대 보스) ----
+
+    /** 주작: 남쪽·불의 신수. 몸통 히트박스 4 x 3, 날개 폭 약 26블록(모델을 8배로 키워 그린다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<VermilionBirdEntity>> VERMILION_BIRD =
+            ENTITY_TYPES.registerEntityType("vermilion_bird", VermilionBirdEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(4.0f, 3.0f).eyeHeight(2.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
+
     // ---- 우호 ----
 
     /**
@@ -104,6 +112,7 @@ public final class ModEntities {
         event.put(EODUKSHINI.get(), EodukshiniEntity.createAttributes().build());
         event.put(JACKALOPE.get(), JackalopeEntity.createAttributes().build());
         event.put(BULGASARI.get(), BulgasariEntity.createAttributes().build());
+        event.put(VERMILION_BIRD.get(), VermilionBirdEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }

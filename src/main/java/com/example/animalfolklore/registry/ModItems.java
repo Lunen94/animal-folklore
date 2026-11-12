@@ -81,6 +81,25 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5f).alwaysEdible().build(),
                             Consumables.defaultDrink().build()));
 
+    // ---- 주작 (사방신) ----
+
+    /** 주작의 공물: 불사조 깃털·마그마·블레이즈 막대·불의 정수. 주작의 제단에 바치면 주작이 날아온다. */
+    public static final DeferredItem<TooltipItem> VERMILION_OFFERING = ITEMS.registerItem("vermilion_offering",
+            p -> new TooltipItem(p, "vermilion_offering", 2), p -> p.stacksTo(16).fireResistant().rarity(Rarity.EPIC)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    /** 주작의 진기: 주작을 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
+    public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> VERMILION_SPIRIT = ITEMS.registerItem("vermilion_spirit",
+            p -> new com.example.animalfolklore.item.LifeFoodItem(p, "vermilion_spirit", com.example.animalfolklore.item.LifeBonus.Source.SPIRIT_VERMILION_BIRD),
+            p -> p.stacksTo(1).fireResistant().rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(1.0f).alwaysEdible().build()));
+
+    /** 주작의 깃: 주작이 떨군다. 주작 흉갑(네더라이트 강화)의 재료가 될 예정. */
+    public static final DeferredItem<Item> VERMILION_PLUME = ITEMS.registerSimpleItem("vermilion_plume",
+            p -> p.fireResistant().rarity(Rarity.EPIC));
+
+    public static final DeferredItem<BlockItem> VERMILION_ALTAR = ITEMS.registerSimpleBlockItem("vermilion_altar", ModBlocks.VERMILION_ALTAR);
+
     // ---- 장비 ----
 
     /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
@@ -228,6 +247,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> BULGASARI_SPAWN_EGG =
             ITEMS.registerItem("bulgasari_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.BULGASARI.get())));
 
+    public static final DeferredItem<SpawnEggItem> VERMILION_BIRD_SPAWN_EGG =
+            ITEMS.registerItem("vermilion_bird_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.VERMILION_BIRD.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -235,6 +257,11 @@ public final class ModItems {
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> CHUPACABRA_FANG.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
+                output.accept(VERMILION_BIRD_SPAWN_EGG.get());
+                output.accept(VERMILION_ALTAR.get());
+                output.accept(VERMILION_OFFERING.get());
+                output.accept(VERMILION_SPIRIT.get());
+                output.accept(VERMILION_PLUME.get());
                 output.accept(HAETAE_SPAWN_EGG.get());
                 output.accept(BULGASARI_SPAWN_EGG.get());
                 output.accept(PHOENIX_SPAWN_EGG.get());
@@ -302,6 +329,7 @@ public final class ModItems {
             event.accept(EODUKSHINI_SPAWN_EGG);
             event.accept(JACKALOPE_SPAWN_EGG);
             event.accept(BULGASARI_SPAWN_EGG);
+            event.accept(VERMILION_BIRD_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);

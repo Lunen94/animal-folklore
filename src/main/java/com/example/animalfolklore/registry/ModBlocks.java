@@ -52,6 +52,13 @@ public final class ModBlocks {
                     p -> p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS)
                             .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
 
+    // ---- 주작의 제단: 화산 둥지 한가운데. 주작의 공물을 바치면 주작이 날아온다. 흑요석만큼 단단하다. ----
+
+    public static final DeferredBlock<com.example.animalfolklore.block.VermilionAltarBlock> VERMILION_ALTAR =
+            BLOCKS.registerBlock("vermilion_altar", com.example.animalfolklore.block.VermilionAltarBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
+                            .lightLevel(state -> 12).sound(SoundType.POLISHED_DEEPSLATE));
+
     private ModBlocks() {}
 
     public static void register(IEventBus modEventBus) {

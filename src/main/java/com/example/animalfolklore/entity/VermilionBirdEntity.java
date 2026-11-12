@@ -1,0 +1,601 @@
+package com.example.animalfolklore.entity;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 주작 (사방신, 남쪽·불) - 거대 보스. 날개 폭 약 26블록(엔더 드래곤보다 크다).
+ * 화산 둥지의 제단에 공물을 바치면 남쪽 하늘에서 날아와 제단 위를 맴돈다.
+ * <ul>
+ *   <li>체력 1000, 방어 20, 방어 강도 12. 불·용암 면역, 밀리지 않는다. 해태 다섯이 덤벼도 이긴다.</li>
+ *   <li><b>불꽃 숨결</b>: 멈춰 서서 상대를 향해 불길을 뿜는다 (0.5초마다 피해 8 + 불, 2.5초).</li>
+ *   <li><b>급강하</b>: 상대 머리 위로 솟았다가 내리꽂아 폭발 (반경 6, 최대 피해 30 + 위로 튕김 + 불).</li>
+ *   <li><b>불비</b> (2단계, 체력 절반 이하): 하늘 높이 올라 상대 주변에 불기둥 8개 (1.5초 예고 뒤 피해 20).</li>
+ *   <li><b>불사</b>: 처음 쓰러지면 불꽃 속에서 체력 40%로 한 번 되살아난다.</li>
+ *   <li>몸에 부딪히면 피해 10. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다.</li>
+ * </ul>
+ */
+public class VermilionBirdEntity extends Monster {
+    private static final EntityDataAccessor<Integer> DATA_STATE =
+            SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.INT);
+    public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5;
+
+    private static final double ORBIT_RADIUS = 28.0;
+    private static final double ORBIT_HEIGHT = 22.0;
+    private static final double ARENA = 80.0;          // 이 범위의 플레이어와 싸운다
+    private static final float BREATH_DAMAGE = 8.0f;
+    private static final float DIVE_DAMAGE = 30.0f;
+    private static final float METEOR_DAMAGE = 20.0f;
+    private static final float CONTACT_DAMAGE = 10.0f;
+
+    private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.animalfolklore.vermilion_bird"),
+            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
+    private @Nullable BlockPos home;
+    private boolean reborn;
+    private boolean phaseTwo;
+    private int stateTicks;
+    private int idleTicks;
+    private int attackCooldown = 60;
+    private double orbitAngle;
+    private Vec3 diveTarget = Vec3.ZERO;
+    private final List<Strike> strikes = new ArrayList<>();
+
+    private record Strike(Vec3 pos, int fuse) {}
+
+    public VermilionBirdEntity(EntityType<? extends VermilionBirdEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 500;
+        this.noPhysics = false;
+        this.setPersistenceRequired();
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 1000.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
+                .add(Attributes.FOLLOW_RANGE, ARENA)
+                .add(Attributes.FLYING_SPEED, 1.0);
+    }
+
+    // ------------------------------------------------------------------ 상태
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_STATE, ARRIVING);
+    }
+
+    public int getState() {
+        return this.entityData.get(DATA_STATE);
+    }
+
+    private void setState(int state) {
+        this.entityData.set(DATA_STATE, state);
+        this.stateTicks = 0;
+    }
+
+    /** 제단에서 불렸을 때: 이 제단 위를 지킨다. */
+    public void setHome(BlockPos home) {
+        this.home = home.immutable();
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        if (this.home != null) {
+            output.putInt("HomeX", this.home.getX());
+            output.putInt("HomeY", this.home.getY());
+            output.putInt("HomeZ", this.home.getZ());
+        }
+        output.putBoolean("Reborn", this.reborn);
+        output.putBoolean("PhaseTwo", this.phaseTwo);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        if (input.getInt("HomeX").isPresent()) {
+            this.home = new BlockPos(input.getIntOr("HomeX", 0), input.getIntOr("HomeY", 0), input.getIntOr("HomeZ", 0));
+        }
+        this.reborn = input.getBooleanOr("Reborn", false);
+        this.phaseTwo = input.getBooleanOr("PhaseTwo", false);
+        if (this.hasCustomName()) {
+            this.bossBar.setName(this.getDisplayName());
+        }
+        this.setState(CIRCLING);
+    }
+
+    @Override
+    public boolean isNoGravity() {
+        return true;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public void knockback(double strength, double x, double z) {
+        // 거대한 신수는 밀리지 않는다
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
+    /** 몸보다 훨씬 큰 날개가 화면 밖에서 잘리지 않도록. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(16.0, 8.0, 16.0);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer player) {
+        super.stopSeenByPlayer(player);
+        this.bossBar.removePlayer(player);
+    }
+
+    // ------------------------------------------------------------------ 비행 AI
+
+    @Override
+    protected void serverAiStep() {
+        // 길찾기 AI 대신 아래 aiStep의 비행 상태 기계가 움직인다
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.level().isClientSide()) {
+            this.clientEffects();
+            return;
+        }
+        ServerLevel level = (ServerLevel) this.level();
+        if (this.home == null) {
+            this.home = this.blockPosition().below(20);
+        }
+        this.stateTicks++;
+        if (this.attackCooldown > 0) {
+            this.attackCooldown--;
+        }
+        this.updateBossBar(level);
+        this.updateTarget(level);
+        this.tickStrikes(level);
+        if (!this.phaseTwo && this.getHealth() < this.getMaxHealth() * 0.5f) {
+            this.enterPhaseTwo(level);
+        }
+
+        switch (this.getState()) {
+            case ARRIVING -> this.tickArriving(level);
+            case BREATH -> this.tickBreath(level);
+            case DIVE -> this.tickDive(level);
+            case METEOR -> this.tickMeteor(level);
+            case LEAVING -> this.tickLeaving(level);
+            default -> this.tickCircling(level);
+        }
+        if (this.tickCount % 10 == 0) {
+            this.contactDamage(level);
+        }
+        if (this.tickCount % 24 == 0) {
+            this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 4.0f, 0.6f);
+        }
+    }
+
+    private void clientEffects() {
+        // 온몸에서 불티가 흩날리고 꼬리에서 불꽃이 끌린다
+        for (int i = 0; i < 3; i++) {
+            this.level().addParticle(ParticleTypes.FLAME, this.getRandomX(3.0), this.getY() + this.random.nextDouble() * 4.0,
+                    this.getRandomZ(3.0), 0.0, 0.05, 0.0);
+        }
+        if (this.random.nextInt(3) == 0) {
+            this.level().addParticle(ParticleTypes.LAVA, this.getRandomX(2.0), this.getY() + 1.5, this.getRandomZ(2.0), 0.0, 0.0, 0.0);
+        }
+    }
+
+    private Vec3 homeCenter() {
+        return Vec3.atCenterOf(this.home);
+    }
+
+    /** 목표 지점으로 부드럽게 날아간다. */
+    private void flyTowards(Vec3 to, double speed) {
+        Vec3 diff = to.subtract(this.position());
+        double dist = diff.length();
+        Vec3 wanted = dist < 0.5 ? Vec3.ZERO : diff.scale(Math.min(speed, dist) / dist);
+        Vec3 motion = this.getDeltaMovement().lerp(wanted, 0.12);
+        this.setDeltaMovement(motion);
+        this.move(net.minecraft.world.entity.MoverType.SELF, motion);
+        if (motion.horizontalDistanceSqr() > 0.01) {
+            this.faceYaw((float) (Mth.atan2(motion.z, motion.x) * Mth.RAD_TO_DEG) - 90.0f);
+        }
+    }
+
+    private void faceYaw(float yaw) {
+        this.setYRot(Mth.rotLerp(0.15f, this.getYRot(), yaw));
+        this.yBodyRot = this.getYRot();
+        this.yHeadRot = this.getYRot();
+    }
+
+    private void faceTowards(Vec3 point) {
+        Vec3 d = point.subtract(this.position());
+        this.faceYaw((float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0f);
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        // 움직임은 flyTowards가 직접 한다
+    }
+
+    private void updateTarget(ServerLevel level) {
+        LivingEntity target = this.getTarget();
+        if (target != null && (!target.isAlive() || target.distanceToSqr(this.homeCenter()) > ARENA * ARENA
+                || target instanceof Player p && (p.isCreative() || p.isSpectator()))) {
+            this.setTarget(null);
+        }
+        if (this.getTarget() == null && this.tickCount % 20 == 0) {
+            LivingEntity attacker = this.getLastHurtByMob();
+            if (attacker != null && attacker.isAlive() && attacker.distanceToSqr(this.homeCenter()) < ARENA * ARENA) {
+                this.setTarget(attacker);
+                return;
+            }
+            level.getEntitiesOfClass(Player.class, new AABB(this.home).inflate(ARENA),
+                            p -> p.isAlive() && !p.isCreative() && !p.isSpectator())
+                    .stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(this))).ifPresent(this::setTarget);
+        }
+        if (this.getTarget() == null) {
+            this.idleTicks++;
+        } else {
+            this.idleTicks = 0;
+        }
+    }
+
+    private void tickArriving(ServerLevel level) {
+        Vec3 above = this.homeCenter().add(0.0, ORBIT_HEIGHT, 0.0);
+        this.flyTowards(above, 1.4);
+        if (this.position().distanceTo(above) < 10.0) {
+            this.roar(level);
+            this.setState(CIRCLING);
+        }
+    }
+
+    private void tickCircling(ServerLevel level) {
+        this.orbitAngle += this.phaseTwo ? 0.022 : 0.016;
+        double bob = Math.sin(this.tickCount * 0.03) * 4.0;
+        Vec3 orbit = this.homeCenter().add(Math.cos(this.orbitAngle) * ORBIT_RADIUS, ORBIT_HEIGHT + bob, Math.sin(this.orbitAngle) * ORBIT_RADIUS);
+        this.flyTowards(orbit, this.phaseTwo ? 1.3 : 1.0);
+        LivingEntity target = this.getTarget();
+        if (target != null && this.attackCooldown <= 0) {
+            float roll = this.random.nextFloat();
+            if (this.phaseTwo && roll < 0.25f) {
+                this.setState(METEOR);
+            } else if (roll < 0.6f) {
+                this.setState(BREATH);
+            } else {
+                this.diveTarget = target.position();
+                this.setState(DIVE);
+            }
+        } else if (target == null && this.idleTicks > 1200) {
+            this.setState(LEAVING); // 1분 동안 아무도 없으면 돌아간다
+        }
+    }
+
+    /** 상대에게서 18블록 떨어져 멈춰 서서 불길을 뿜는다. */
+    private void tickBreath(ServerLevel level) {
+        LivingEntity target = this.getTarget();
+        if (target == null || this.stateTicks > 70) {
+            this.endAttack(this.phaseTwo ? 50 : 80);
+            return;
+        }
+        Vec3 away = this.position().subtract(target.position()).multiply(1.0, 0.0, 1.0).normalize();
+        Vec3 hover = target.position().add(away.scale(18.0)).add(0.0, 10.0, 0.0);
+        this.flyTowards(hover, 0.9);
+        this.faceTowards(target.position());
+        if (this.stateTicks < 20) {
+            if (this.stateTicks == 1) {
+                this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 1.3f);
+            }
+            return; // 숨을 들이켠다 (예고)
+        }
+        Vec3 mouth = this.position().add(0.0, 2.0, 0.0).add(Vec3.directionFromRotation(0.0f, this.getYRot()).scale(4.0));
+        Vec3 to = target.getEyePosition();
+        Vec3 step = to.subtract(mouth);
+        int points = (int) (step.length() * 2);
+        for (int i = 0; i <= points; i++) {
+            Vec3 p = mouth.add(step.scale(i / (double) points));
+            level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 3, 0.4, 0.4, 0.4, 0.02);
+        }
+        if (this.stateTicks % 10 == 0) {
+            this.playSound(SoundEvents.BLAZE_SHOOT, 4.0f, 0.5f);
+            AABB beam = new AABB(mouth, to).inflate(1.5);
+            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, beam, e -> e != this && e.isAlive())) {
+                if (this.isNearSegment(hit.position().add(0.0, hit.getBbHeight() * 0.5, 0.0), mouth, to, 2.0)) {
+                    hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE);
+                    hit.igniteForSeconds(5.0f);
+                }
+            }
+        }
+    }
+
+    private boolean isNearSegment(Vec3 p, Vec3 a, Vec3 b, double radius) {
+        Vec3 ab = b.subtract(a);
+        double t = Mth.clamp(p.subtract(a).dot(ab) / Math.max(1.0e-6, ab.lengthSqr()), 0.0, 1.0);
+        return a.add(ab.scale(t)).distanceToSqr(p) < radius * radius;
+    }
+
+    /** 머리 위로 솟구쳤다가 내리꽂는다. */
+    private void tickDive(ServerLevel level) {
+        LivingEntity target = this.getTarget();
+        if (target != null && this.stateTicks < 30) {
+            this.diveTarget = target.position();
+            this.flyTowards(this.diveTarget.add(0.0, 24.0, 0.0), 1.6); // 솟구친다
+            if (this.stateTicks == 25) {
+                this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 0.8f);
+            }
+            return;
+        }
+        // 내리꽂기
+        Vec3 diff = this.diveTarget.subtract(this.position());
+        Vec3 motion = diff.normalize().scale(2.2);
+        this.setDeltaMovement(motion);
+        this.move(net.minecraft.world.entity.MoverType.SELF, motion);
+        this.faceTowards(this.diveTarget);
+        level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 1.0, this.getZ(), 15, 1.5, 1.0, 1.5, 0.05);
+        if (diff.length() < 3.0 || this.onGround() || this.horizontalCollision || this.verticalCollision || this.stateTicks > 90) {
+            this.impact(level, this.position(), 6.0, DIVE_DAMAGE);
+            this.endAttack(this.phaseTwo ? 50 : 80);
+        }
+    }
+
+    /** 폭발하는 불꽃 충격 (블록은 부수지 않는다). */
+    private void impact(ServerLevel level, Vec3 at, double radius, float damage) {
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 0.5, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.5, at.z, 120, radius * 0.5, 1.0, radius * 0.5, 0.15);
+        level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.5, at.z, 20, radius * 0.4, 0.5, radius * 0.4, 0.0);
+        level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0f, 0.7f);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(radius),
+                e -> e != this && e.isAlive())) {
+            double d = hit.position().distanceTo(at);
+            if (d > radius) {
+                continue;
+            }
+            float scaled = (float) (damage * (1.0 - d / radius * 0.6));
+            if (hit.hurtServer(level, this.damageSources().mobAttack(this), scaled)) {
+                Vec3 push = hit.position().subtract(at).normalize();
+                hit.push(push.x * 1.2, 0.8, push.z * 1.2);
+                hit.hurtMarked = true;
+                hit.igniteForSeconds(5.0f);
+            }
+        }
+    }
+
+    /** 2단계: 하늘 높이 올라 상대 주변에 불기둥을 떨어뜨린다. */
+    private void tickMeteor(ServerLevel level) {
+        this.flyTowards(this.homeCenter().add(0.0, ORBIT_HEIGHT + 14.0, 0.0), 1.2);
+        if (this.stateTicks == 20) {
+            this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 6.0f, 0.6f);
+            List<LivingEntity> victims = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
+                    new AABB(this.home).inflate(ARENA, 40.0, ARENA), e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()));
+            LivingEntity target = this.getTarget();
+            if (target != null && !victims.contains(target)) {
+                victims.add(target);
+            }
+            for (LivingEntity v : victims) {
+                for (int i = 0; i < 8; i++) {
+                    double x = v.getX() + (this.random.nextDouble() - 0.5) * 16.0;
+                    double z = v.getZ() + (this.random.nextDouble() - 0.5) * 16.0;
+                    BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, BlockPos.containing(x, v.getY(), z));
+                    double y = Math.min(ground.getY(), v.getY() + 2.0);
+                    this.strikes.add(new Strike(new Vec3(x, y, z), 30 + i * 4));
+                }
+            }
+        }
+        if (this.stateTicks > 70) {
+            this.endAttack(60);
+        }
+    }
+
+    private void tickStrikes(ServerLevel level) {
+        if (this.strikes.isEmpty()) {
+            return;
+        }
+        List<Strike> next = new ArrayList<>();
+        for (Strike s : this.strikes) {
+            int fuse = s.fuse() - 1;
+            if (fuse <= 0) {
+                // 불기둥이 내리꽂힌다
+                for (int h = 0; h < 12; h++) {
+                    level.sendParticles(ParticleTypes.FLAME, s.pos().x, s.pos().y + h, s.pos().z, 6, 0.4, 0.3, 0.4, 0.02);
+                }
+                this.impact(level, s.pos(), 3.0, METEOR_DAMAGE);
+            } else {
+                if (fuse % 5 == 0) {
+                    // 예고: 땅에 불티가 맴돈다
+                    level.sendParticles(ParticleTypes.FLAME, s.pos().x, s.pos().y + 0.1, s.pos().z, 8, 1.2, 0.0, 1.2, 0.0);
+                    level.sendParticles(ParticleTypes.SMOKE, s.pos().x, s.pos().y + 0.1, s.pos().z, 4, 1.0, 0.0, 1.0, 0.0);
+                }
+                next.add(new Strike(s.pos(), fuse));
+            }
+        }
+        this.strikes.clear();
+        this.strikes.addAll(next);
+    }
+
+    private void tickLeaving(ServerLevel level) {
+        // 남쪽(+Z) 하늘로 날아가 사라진다
+        this.flyTowards(this.homeCenter().add(0.0, 60.0, 200.0), 1.6);
+        if (this.getTarget() != null) {
+            this.setState(CIRCLING);
+        } else if (this.stateTicks > 200) {
+            this.bossBar.removeAllPlayers();
+            this.discard();
+        }
+    }
+
+    private void endAttack(int cooldown) {
+        this.attackCooldown = cooldown;
+        this.setState(CIRCLING);
+    }
+
+    private void contactDamage(ServerLevel level) {
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0), e -> e != this && e.isAlive())) {
+            if (hit.hurtServer(level, this.damageSources().mobAttack(this), CONTACT_DAMAGE)) {
+                hit.igniteForSeconds(3.0f);
+            }
+        }
+    }
+
+    private void roar(ServerLevel level) {
+        level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 10.0f, 0.7f);
+        level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 200, 4.0, 2.0, 4.0, 0.2);
+    }
+
+    private void enterPhaseTwo(ServerLevel level) {
+        this.phaseTwo = true;
+        this.roar(level);
+        this.broadcast(level, Component.translatable("message.animalfolklore.vermilion_phase_two").withStyle(ChatFormatting.GOLD));
+    }
+
+    private void broadcast(ServerLevel level, Component message) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(160.0))) {
+            player.sendSystemMessage(message);
+        }
+    }
+
+    private void updateBossBar(ServerLevel level) {
+        this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
+        if (this.tickCount % 20 != 0) {
+            return;
+        }
+        for (ServerPlayer player : level.players()) {
+            boolean near = player.distanceToSqr(this) < 128.0 * 128.0;
+            if (near && !this.bossBar.getPlayers().contains(player)) {
+                this.bossBar.addPlayer(player);
+            } else if (!near && this.bossBar.getPlayers().contains(player)) {
+                this.bossBar.removePlayer(player);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ 피해 · 불사 · 죽음
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypeTags.IS_DROWNING)) {
+            return false;
+        }
+        if (!this.reborn && amount >= this.getHealth() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // 불사: 처음 쓰러지면 한 번 되살아난다
+            this.reborn = true;
+            this.setHealth(this.getMaxHealth() * 0.4f);
+            this.invulnerableTime = 60;
+            this.roar(level);
+            this.impact(level, this.position(), 10.0, 15.0f);
+            this.broadcast(level, Component.translatable("message.animalfolklore.vermilion_reborn").withStyle(ChatFormatting.RED));
+            return false;
+        }
+        return super.hurtServer(level, source, amount);
+    }
+
+    /** 4초 동안 불꽃에 휩싸여 흩어진다. */
+    @Override
+    protected void tickDeath() {
+        this.deathTime++;
+        this.setDeltaMovement(0.0, 0.05, 0.0);
+        this.move(net.minecraft.world.entity.MoverType.SELF, this.getDeltaMovement());
+        if (this.level() instanceof ServerLevel level) {
+            if (this.deathTime % 5 == 0) {
+                level.sendParticles(ParticleTypes.EXPLOSION, this.getRandomX(4.0), this.getY() + this.random.nextDouble() * 4.0,
+                        this.getRandomZ(4.0), 2, 0.0, 0.0, 0.0, 0.0);
+                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 40, 3.0, 2.0, 3.0, 0.1);
+            }
+            if (this.deathTime == 1) {
+                level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 6.0f, 1.2f);
+                this.bossBar.removeAllPlayers();
+            }
+            if (this.deathTime >= 80 && !this.isRemoved()) {
+                level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 2.0, this.getZ(), 3, 2.0, 2.0, 2.0, 0.0);
+                this.remove(Entity.RemovalReason.KILLED);
+            }
+        }
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (this.level() instanceof ServerLevel level) {
+            this.broadcast(level, Component.translatable("message.animalfolklore.vermilion_defeated").withStyle(ChatFormatting.GOLD));
+        }
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        super.remove(reason);
+        this.bossBar.removeAllPlayers();
+    }
+
+    @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        return false; // 신수에게는 상태 효과가 듣지 않는다
+    }
+
+    // ------------------------------------------------------------------ 소리
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return SoundEvents.ENDER_DRAGON_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENDER_DRAGON_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.ENDER_DRAGON_DEATH;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 1.4f;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 5.0f;
+    }
+}

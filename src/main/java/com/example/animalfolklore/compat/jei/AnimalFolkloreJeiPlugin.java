@@ -46,6 +46,12 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
         info(registration, ModItems.BRISTLE_BRACELET.get(), "bristle_bracelet", 2);
         info(registration, ModItems.BRISTLE_MACE.get(), "bristle_mace", 2);
+        // 주작
+        info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
+        info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);
+        info(registration, ModItems.VERMILION_SPIRIT.get(), "vermilion_spirit", 1);
+        info(registration, ModItems.VERMILION_PLUME.get(), "vermilion_plume", 1);
+        info(registration, ModItems.VERMILION_BIRD_SPAWN_EGG.get(), "vermilion_bird_spawn_egg", 4);
         // 최대 체력
         info(registration, ModItems.WILD_GINSENG.get(), "wild_ginseng", 2);
         info(registration, ModItems.PEACH_OF_IMMORTALITY.get(), "peach_of_immortality", 2);

@@ -3,6 +3,8 @@ package com.example.animalfolklore.registry;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.worldgen.HanokVillagePiece;
 import com.example.animalfolklore.worldgen.HanokVillageStructure;
+import com.example.animalfolklore.worldgen.VermilionVolcanoPiece;
+import com.example.animalfolklore.worldgen.VermilionVolcanoStructure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -22,6 +24,13 @@ public final class ModStructures {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> HANOK_VILLAGE_PIECE =
             PIECE_TYPES.register("hanok_village", () -> (StructurePieceType.StructureTemplateType) HanokVillagePiece::new);
+
+    /** 주작의 화산 둥지 (악지·사막). */
+    public static final DeferredHolder<StructureType<?>, StructureType<VermilionVolcanoStructure>> VERMILION_VOLCANO =
+            STRUCTURE_TYPES.register("vermilion_volcano", () -> () -> VermilionVolcanoStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> VERMILION_VOLCANO_PIECE =
+            PIECE_TYPES.register("vermilion_volcano", () -> (StructurePieceType.ContextlessType) VermilionVolcanoPiece::new);
 
     private ModStructures() {}
 

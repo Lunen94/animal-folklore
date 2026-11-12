@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FMF",
+    "BEB",
+    "FMF"
+  ],
+  "key": {
+    "F": "animalfolklore:phoenix_feather",
+    "M": "minecraft:magma_block",
+    "B": "minecraft:blaze_rod",
+    "E": "animalfolklore:fire_essence"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:vermilion_offering"
+  }
+}

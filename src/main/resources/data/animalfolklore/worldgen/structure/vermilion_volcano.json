@@ -1,0 +1,7 @@
+{
+  "type": "animalfolklore:vermilion_volcano",
+  "biomes": "#animalfolklore:has_structure/vermilion_volcano",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
