@@ -5,10 +5,12 @@ import com.example.animalfolklore.client.model.ChupacabraModel;
 import com.example.animalfolklore.client.model.HaetaeModel;
 import com.example.animalfolklore.client.model.JiangshiModel;
 import com.example.animalfolklore.client.model.PhoenixModel;
+import com.example.animalfolklore.client.model.RedcapModel;
 import com.example.animalfolklore.client.renderer.ChupacabraRenderer;
 import com.example.animalfolklore.client.renderer.HaetaeRenderer;
 import com.example.animalfolklore.client.renderer.JiangshiRenderer;
 import com.example.animalfolklore.client.renderer.PhoenixRenderer;
+import com.example.animalfolklore.client.renderer.RedcapRenderer;
 import com.example.animalfolklore.registry.ModEntities;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,6 +29,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(HaetaeModel.LAYER, HaetaeModel::createBodyLayer);
         event.registerLayerDefinition(PhoenixModel.LAYER, PhoenixModel::createBodyLayer);
         event.registerLayerDefinition(JiangshiModel.LAYER, JiangshiModel::createBodyLayer);
+        event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -35,5 +38,6 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.HAETAE.get(), HaetaeRenderer::new);
         event.registerEntityRenderer(ModEntities.PHOENIX.get(), PhoenixRenderer::new);
         event.registerEntityRenderer(ModEntities.JIANGSHI.get(), JiangshiRenderer::new);
+        event.registerEntityRenderer(ModEntities.REDCAP.get(), RedcapRenderer::new);
     }
 }

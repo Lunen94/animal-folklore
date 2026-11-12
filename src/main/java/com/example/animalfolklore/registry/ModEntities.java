@@ -5,6 +5,7 @@ import com.example.animalfolklore.entity.ChupacabraEntity;
 import com.example.animalfolklore.entity.HaetaeEntity;
 import com.example.animalfolklore.entity.JiangshiEntity;
 import com.example.animalfolklore.entity.PhoenixEntity;
+import com.example.animalfolklore.entity.RedcapEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -32,6 +33,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<JiangshiEntity>> JIANGSHI =
             ENTITY_TYPES.registerEntityType("jiangshi", JiangshiEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.6f, 1.95f).eyeHeight(1.6f).clientTrackingRange(8));
+
+    /** 레드캡: 핏빛 모자를 쓴 작은 노인 요괴. 히트박스 0.5 x 1.15 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<RedcapEntity>> REDCAP =
+            ENTITY_TYPES.registerEntityType("redcap", RedcapEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.5f, 1.15f).eyeHeight(0.95f).clientTrackingRange(8));
 
     // ---- 중립 ----
 
@@ -62,6 +68,7 @@ public final class ModEntities {
     private static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(CHUPACABRA.get(), ChupacabraEntity.createAttributes().build());
         event.put(JIANGSHI.get(), JiangshiEntity.createAttributes().build());
+        event.put(REDCAP.get(), RedcapEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -72,6 +79,8 @@ public final class ModEntities {
         event.register(CHUPACABRA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(JIANGSHI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(REDCAP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
         event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

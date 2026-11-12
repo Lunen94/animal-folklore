@@ -85,5 +85,16 @@
   "jei.animalfolklore.info.haetae_necklace.3": "If you don't carry the necklace, the haetae goes back. If it falls, it needs 5 minutes of rest before you can call it again.",
   "item.animalfolklore.haetae_mane": "Haetae Mane",
   "jei.animalfolklore.info.haetae_mane.0": "50% chance to drop 1 when a player defeats a Hanok village haetae (Looting I 55%, II 60%, III 65%).",
-  "jei.animalfolklore.info.haetae_mane.1": "Used for Haetae's Necklace: 5 manes + a gold ingot (the bell)."
+  "jei.animalfolklore.info.haetae_mane.1": "Used for Haetae's Necklace: 5 manes + a gold ingot (the bell).",
+  "entity.animalfolklore.redcap": "Redcap",
+  "item.animalfolklore.redcap_spawn_egg": "Redcap Spawn Egg",
+  "item.animalfolklore.redcap_cap": "Redcap's Cap",
+  "tooltip.animalfolklore.redcap_cap.0": "Head slot (Curios)",
+  "tooltip.animalfolklore.redcap_cap.1": "Melee hits that deal damage grant Speed I for 3s",
+  "tooltip.animalfolklore.redcap_cap.2": "A cap whose blood never dries",
+  "jei.animalfolklore.info.redcap_spawn_egg.0": "Redcap: small old goblin that roams windswept hills, meadows, old growth spruce taigas and stony shores at night in packs of 2-4. Only 10 health, but fast.",
+  "jei.animalfolklore.info.redcap_spawn_egg.1": "Its cap dries over 30 seconds; hitting something soaks it again, healing it and speeding it up. A dry cap makes it slow, weak and withering. Water and rain dry it 4 times faster.",
+  "jei.animalfolklore.info.redcap_spawn_egg.2": "Drops: 0-2 iron nuggets (iron boots), Redcap's Cap 8% (player kill; Looting I 10%, II 12%, III 14%).",
+  "jei.animalfolklore.info.redcap_cap.0": "8% drop from redcaps killed by a player (Looting I 10%, II 12%, III 14%).",
+  "jei.animalfolklore.info.redcap_cap.1": "Worn in the Curios head slot: melee hits that deal damage grant Speed I for 3 seconds. Without Curios, it works when held in the offhand."
 }

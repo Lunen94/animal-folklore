@@ -58,6 +58,10 @@ public final class ModItems {
     public static final DeferredItem<com.example.animalfolklore.item.HaetaeNecklaceItem> HAETAE_NECKLACE = ITEMS.registerItem("haetae_necklace",
             com.example.animalfolklore.item.HaetaeNecklaceItem::new, props -> props.stacksTo(1).fireResistant());
 
+    /** 레드캡의 모자: 장신구 머리 칸. 근접 공격으로 피해를 주면 잠깐 빨라진다(핏빛 질주). */
+    public static final DeferredItem<TooltipItem> REDCAP_CAP = ITEMS.registerItem("redcap_cap",
+            props -> new TooltipItem(props, "redcap_cap", 3), props -> props.stacksTo(1));
+
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
             props -> new TooltipItem(props, "cursed_claw_blade", 3), props -> props.sword(CLAW_MATERIAL, 4.0f, -2.4f));
@@ -123,6 +127,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> JIANGSHI_SPAWN_EGG =
             ITEMS.registerItem("jiangshi_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.JIANGSHI.get())));
 
+    public static final DeferredItem<SpawnEggItem> REDCAP_SPAWN_EGG =
+            ITEMS.registerItem("redcap_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.REDCAP.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -134,11 +141,13 @@ public final class ModItems {
                 output.accept(PHOENIX_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(JIANGSHI_SPAWN_EGG.get());
+                output.accept(REDCAP_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
                 output.accept(HAETAE_MANE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
+                output.accept(REDCAP_CAP.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_TREAT.get());
@@ -171,6 +180,7 @@ public final class ModItems {
             event.accept(PHOENIX_SPAWN_EGG);
             event.accept(CHUPACABRA_SPAWN_EGG);
             event.accept(JIANGSHI_SPAWN_EGG);
+            event.accept(REDCAP_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
@@ -185,6 +195,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
             event.accept(CHUPACABRA_NECKLACE);
+            event.accept(REDCAP_CAP);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);
