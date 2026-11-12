@@ -2,6 +2,7 @@ package com.example.animalfolklore;
 
 import com.example.animalfolklore.entity.PhoenixEvents;
 import com.example.animalfolklore.item.DewCollecting;
+import com.example.animalfolklore.item.RelicEvents;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
@@ -32,6 +33,9 @@ public class AnimalFolklore {
         ModStructures.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(DewCollecting::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(RelicEvents::onDamage);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
+                RelicEvents.forget(e.getEntity().getUUID()));
     }
 
     public static Identifier id(String path) {

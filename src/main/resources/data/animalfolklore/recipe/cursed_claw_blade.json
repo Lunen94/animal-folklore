@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_sword",
+    "animalfolklore:jiangshi_claw",
+    "animalfolklore:jiangshi_claw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:cursed_claw_blade"
+  }
+}

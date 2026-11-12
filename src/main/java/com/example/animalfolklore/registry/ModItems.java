@@ -4,6 +4,10 @@ import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.item.PhoenixAshesItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ToolMaterial;
+import com.example.animalfolklore.item.TooltipItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -32,6 +36,24 @@ public final class ModItems {
 
     /** 추파카브라 송곳니. 지금은 재료일 뿐이지만, 나중에 총기 모드의 특수탄 재료 등으로 쓸 수 있다. */
     public static final DeferredItem<Item> CHUPACABRA_FANG = ITEMS.registerSimpleItem("chupacabra_fang");
+
+    /** 강시 손톱: 강시가 떨군다. 저주받은 손톱 칼의 재료이자 수리 재료. */
+    public static final DeferredItem<Item> JIANGSHI_CLAW = ITEMS.registerSimpleItem("jiangshi_claw");
+
+    // ---- 장비 ----
+
+    /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
+    public static final TagKey<Item> CLAW_BLADE_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_cursed_claw_blade"));
+    public static final ToolMaterial CLAW_MATERIAL =
+            new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 320, 6.0f, 2.0f, 14, CLAW_BLADE_REPAIR);
+
+    /** 추파카브라 송곳니 목걸이: 장신구(목걸이) 칸에 끼면 근접 공격으로 피해를 줄 때 체력 1 회복. */
+    public static final DeferredItem<TooltipItem> CHUPACABRA_NECKLACE = ITEMS.registerItem("chupacabra_necklace",
+            props -> new TooltipItem(props, "chupacabra_necklace", 3), props -> props.stacksTo(1));
+
+    /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
+    public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
+            props -> new TooltipItem(props, "cursed_claw_blade", 3), props -> props.sword(CLAW_MATERIAL, 4.0f, -2.4f));
 
     /** 짚: 밀에서 얻는다. 초가 지붕의 재료. */
     public static final DeferredItem<Item> STRAW = ITEMS.registerSimpleItem("straw");
@@ -107,6 +129,9 @@ public final class ModItems {
                 output.accept(JIANGSHI_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
+                output.accept(JIANGSHI_CLAW.get());
+                output.accept(CHUPACABRA_NECKLACE.get());
+                output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
                 output.accept(DAWN_ESSENCE.get());
@@ -140,12 +165,16 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
+            event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);
             event.accept(DAWN_ESSENCE);
             event.accept(FIRE_ESSENCE);
             event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
+        } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(CURSED_CLAW_BLADE);
+            event.accept(CHUPACABRA_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);
             event.accept(GIWA_TILE_STAIRS);

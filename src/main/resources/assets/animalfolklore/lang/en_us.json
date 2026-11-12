@@ -24,5 +24,14 @@
   "message.animalfolklore.no_dew": "Dew only gathers at dawn on a clear day, under the open sky.",
   "entity.animalfolklore.jiangshi": "Jiangshi",
   "item.animalfolklore.jiangshi_spawn_egg": "Jiangshi Spawn Egg",
-  "item.animalfolklore.talisman": "Talisman"
+  "item.animalfolklore.talisman": "Talisman",
+  "item.animalfolklore.jiangshi_claw": "Jiangshi Claw",
+  "item.animalfolklore.chupacabra_necklace": "Chupacabra Fang Necklace",
+  "item.animalfolklore.cursed_claw_blade": "Cursed Claw Blade",
+  "tooltip.animalfolklore.chupacabra_necklace.0": "Necklace slot (Curios)",
+  "tooltip.animalfolklore.chupacabra_necklace.1": "Melee hits that deal damage heal 1 HP",
+  "tooltip.animalfolklore.chupacabra_necklace.2": "Guns, arrows and other ranged attacks don't count",
+  "tooltip.animalfolklore.cursed_claw_blade.0": "Cursed: awakens only at night",
+  "tooltip.animalfolklore.cursed_claw_blade.1": "At night, hits slow and blind the target for 0.3s",
+  "tooltip.animalfolklore.cursed_claw_blade.2": "Each cursed hit makes you hungrier"
 }

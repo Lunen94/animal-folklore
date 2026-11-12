@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "SLS",
+    " F "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "L": "minecraft:leather",
+    "F": "animalfolklore:chupacabra_fang"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:chupacabra_necklace"
+  }
+}
