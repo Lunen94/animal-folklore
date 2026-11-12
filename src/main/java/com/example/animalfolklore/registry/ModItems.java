@@ -119,6 +119,25 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> BLACK_TORTOISE_ALTAR = ITEMS.registerSimpleBlockItem("black_tortoise_altar", ModBlocks.BLACK_TORTOISE_ALTAR);
 
+    // ---- 백호 (사방신) ----
+
+    /** 백호의 공물: 산신께 올리는 고기·뼈·쇠. 백호의 제단에 바치면 백호가 서쪽 굴에서 뛰쳐나온다. */
+    public static final DeferredItem<TooltipItem> WHITE_TIGER_OFFERING = ITEMS.registerItem("white_tiger_offering",
+            p -> new TooltipItem(p, "white_tiger_offering", 2), p -> p.stacksTo(16).rarity(Rarity.EPIC)
+                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    /** 백호의 진기: 백호를 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
+    public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> WHITE_TIGER_SPIRIT = ITEMS.registerItem("white_tiger_spirit",
+            p -> new com.example.animalfolklore.item.LifeFoodItem(p, "white_tiger_spirit", com.example.animalfolklore.item.LifeBonus.Source.SPIRIT_WHITE_TIGER),
+            p -> p.stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(1.0f).alwaysEdible().build()));
+
+    /** 백호의 발톱: 백호가 떨군다. 백호 부츠의 재료가 될 예정. */
+    public static final DeferredItem<Item> WHITE_TIGER_CLAW = ITEMS.registerSimpleItem("white_tiger_claw",
+            p -> p.fireResistant().rarity(Rarity.EPIC));
+
+    public static final DeferredItem<BlockItem> WHITE_TIGER_ALTAR = ITEMS.registerSimpleBlockItem("white_tiger_altar", ModBlocks.WHITE_TIGER_ALTAR);
+
     // ---- 장비 ----
 
     /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
@@ -286,6 +305,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> BLACK_TORTOISE_SPAWN_EGG =
             ITEMS.registerItem("black_tortoise_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.BLACK_TORTOISE.get())));
 
+    public static final DeferredItem<SpawnEggItem> WHITE_TIGER_SPAWN_EGG =
+            ITEMS.registerItem("white_tiger_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.WHITE_TIGER.get())));
+
     public static final DeferredItem<SpawnEggItem> VERMILION_BIRD_SPAWN_EGG =
             ITEMS.registerItem("vermilion_bird_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.VERMILION_BIRD.get())));
 
@@ -298,6 +320,7 @@ public final class ModItems {
             .displayItems((parameters, output) -> {
                 output.accept(VERMILION_BIRD_SPAWN_EGG.get());
                 output.accept(BLACK_TORTOISE_SPAWN_EGG.get());
+                output.accept(WHITE_TIGER_SPAWN_EGG.get());
                 output.accept(VERMILION_ALTAR.get());
                 output.accept(VERMILION_OFFERING.get());
                 output.accept(VERMILION_SPIRIT.get());
@@ -306,6 +329,10 @@ public final class ModItems {
                 output.accept(BLACK_TORTOISE_OFFERING.get());
                 output.accept(BLACK_TORTOISE_SPIRIT.get());
                 output.accept(BLACK_TORTOISE_SHELL.get());
+                output.accept(WHITE_TIGER_ALTAR.get());
+                output.accept(WHITE_TIGER_OFFERING.get());
+                output.accept(WHITE_TIGER_SPIRIT.get());
+                output.accept(WHITE_TIGER_CLAW.get());
                 output.accept(HAETAE_SPAWN_EGG.get());
                 output.accept(BULGASARI_SPAWN_EGG.get());
                 output.accept(PHOENIX_SPAWN_EGG.get());
@@ -381,6 +408,7 @@ public final class ModItems {
             event.accept(BULGASARI_SPAWN_EGG);
             event.accept(VERMILION_BIRD_SPAWN_EGG);
             event.accept(BLACK_TORTOISE_SPAWN_EGG);
+            event.accept(WHITE_TIGER_SPAWN_EGG);
             event.accept(FIRE_RAT_SPAWN_EGG);
             event.accept(SALAMANDER_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

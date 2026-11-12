@@ -2,6 +2,8 @@ package com.example.animalfolklore.registry;
 
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece;
+import com.example.animalfolklore.worldgen.WhiteTigerShrinePiece;
+import com.example.animalfolklore.worldgen.WhiteTigerShrineStructure;
 import com.example.animalfolklore.worldgen.BlackTortoiseTempleStructure;
 import com.example.animalfolklore.worldgen.HanokVillagePiece;
 import com.example.animalfolklore.worldgen.HanokVillageStructure;
@@ -40,6 +42,13 @@ public final class ModStructures {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> BLACK_TORTOISE_TEMPLE_PIECE =
             PIECE_TYPES.register("black_tortoise_temple", () -> (StructurePieceType.ContextlessType) BlackTortoiseTemplePiece::new);
+
+    /** 백호의 산신각 (높은 산봉우리). */
+    public static final DeferredHolder<StructureType<?>, StructureType<WhiteTigerShrineStructure>> WHITE_TIGER_SHRINE =
+            STRUCTURE_TYPES.register("white_tiger_shrine", () -> () -> WhiteTigerShrineStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> WHITE_TIGER_SHRINE_PIECE =
+            PIECE_TYPES.register("white_tiger_shrine", () -> (StructurePieceType.ContextlessType) WhiteTigerShrinePiece::new);
 
     private ModStructures() {}
 

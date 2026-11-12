@@ -66,6 +66,13 @@ public final class ModBlocks {
                     p -> p.mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
                             .lightLevel(state -> 12).sound(SoundType.POLISHED_DEEPSLATE));
 
+    // ---- 백호의 제단: 산봉우리 산신각 안. 백호의 공물을 바치면 백호가 서쪽 굴에서 뛰쳐나온다. ----
+
+    public static final DeferredBlock<com.example.animalfolklore.block.WhiteTigerAltarBlock> WHITE_TIGER_ALTAR =
+            BLOCKS.registerBlock("white_tiger_altar", com.example.animalfolklore.block.WhiteTigerAltarBlock::new,
+                    p -> p.mapColor(MapColor.SNOW).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
+                            .lightLevel(state -> 12).sound(SoundType.STONE));
+
     private ModBlocks() {}
 
     public static void register(IEventBus modEventBus) {

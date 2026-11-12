@@ -41,6 +41,11 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.JACKALOPE_ANTLER.get(), "jackalope_antler", 2);
         info(registration, ModItems.FIRE_RAT_SPAWN_EGG.get(), "fire_rat_spawn_egg", 3);
         info(registration, ModItems.BLACK_TORTOISE_SPAWN_EGG.get(), "black_tortoise_spawn_egg", 4);
+        info(registration, ModItems.WHITE_TIGER_SPAWN_EGG.get(), "white_tiger_spawn_egg", 4);
+        info(registration, ModItems.WHITE_TIGER_ALTAR.get(), "white_tiger_altar", 2);
+        info(registration, ModItems.WHITE_TIGER_OFFERING.get(), "white_tiger_offering", 2);
+        info(registration, ModItems.WHITE_TIGER_SPIRIT.get(), "white_tiger_spirit", 1);
+        info(registration, ModItems.WHITE_TIGER_CLAW.get(), "white_tiger_claw", 1);
         info(registration, ModItems.BLACK_TORTOISE_ALTAR.get(), "black_tortoise_altar", 2);
         info(registration, ModItems.BLACK_TORTOISE_OFFERING.get(), "black_tortoise_offering", 2);
         info(registration, ModItems.BLACK_TORTOISE_SPIRIT.get(), "black_tortoise_spirit", 1);
