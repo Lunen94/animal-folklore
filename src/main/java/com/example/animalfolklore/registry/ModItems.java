@@ -51,7 +51,7 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> CHUPACABRA_NECKLACE = ITEMS.registerItem("chupacabra_necklace",
             props -> new TooltipItem(props, "chupacabra_necklace", 3), props -> props.stacksTo(1));
 
-    /** 해태 갈기: 해태가 1~2개 떨군다. 해태의 목걸이 재료. */
+    /** 해태 갈기: 해태가 50% 확률로 떨군다(목걸이 하나에 약 10마리). 해태의 목걸이 재료. */
     public static final DeferredItem<Item> HAETAE_MANE = ITEMS.registerSimpleItem("haetae_mane", props -> props.fireResistant());
 
     /** 해태의 목걸이: 해태 갈기 5 + 금괴로 만든다. 쓰면 길들여진 해태를 불러내고, 다시 쓰면 돌려보낸다. */

@@ -37,7 +37,7 @@
   "jei.animalfolklore.info.haetae_spawn_egg.0": "Haetae: guardian of Hanok village gates. Only placed as statues at the gates of Hanok villages.",
   "jei.animalfolklore.info.haetae_spawn_egg.1": "As a statue it can't be hurt. It wakes up when villagers or animals are attacked or monsters approach.",
   "jei.animalfolklore.info.haetae_spawn_egg.2": "It teleports behind enemies, impales them on its horn and claws them. Deal 25 damage while pinned to break free.",
-  "jei.animalfolklore.info.haetae_spawn_egg.3": "Leaps over 4-block walls. Drops 1-2 Haetae Manes when defeated by a player.",
+  "jei.animalfolklore.info.haetae_spawn_egg.3": "Leaps over 4-block walls. 50% chance to drop a Haetae Mane when defeated by a player.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.0": "Chupacabra: small bloodsucking beast that appears at night in deserts, savannas, badlands, plains and forests.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.1": "Goes for livestock first and zigzags toward you. Jumps 2-block walls.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.2": "Drops: fang 50% (Looting I 75%), leather 50%.",
@@ -84,6 +84,6 @@
   "jei.animalfolklore.info.haetae_necklace.2": "It follows you and attacks hostile mobs around you, anything that hurts you and anything you hit. Right-click it with an empty hand to ride; it leaps walls up to 4 blocks.",
   "jei.animalfolklore.info.haetae_necklace.3": "If you don't carry the necklace, the haetae goes back. If it falls, it needs 5 minutes of rest before you can call it again.",
   "item.animalfolklore.haetae_mane": "Haetae Mane",
-  "jei.animalfolklore.info.haetae_mane.0": "Dropped by Hanok village haetae defeated by a player: 1-2 (+0-1 per Looting level).",
+  "jei.animalfolklore.info.haetae_mane.0": "50% chance to drop 1 when a player defeats a Hanok village haetae (Looting I 55%, II 60%, III 65%).",
   "jei.animalfolklore.info.haetae_mane.1": "Used for Haetae's Necklace: 5 manes + a gold ingot (the bell)."
 }

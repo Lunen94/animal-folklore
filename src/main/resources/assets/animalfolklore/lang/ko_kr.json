@@ -37,7 +37,7 @@
   "jei.animalfolklore.info.haetae_spawn_egg.0": "해태: 한옥 마을 대문을 지키는 수호수. 자연적으로는 한옥 마을 대문 앞에 석상으로만 놓인다.",
   "jei.animalfolklore.info.haetae_spawn_egg.1": "평소엔 굳은 석상이라 다치지 않는다. 마을 주민·동물이 공격받거나 몬스터가 다가오면 깨어나 싸운다.",
   "jei.animalfolklore.info.haetae_spawn_egg.2": "적 뒤로 순간이동해 뿔로 꿰고 앞발로 할퀸다. 붙잡힌 동안 피해 25를 주면 놓친다.",
-  "jei.animalfolklore.info.haetae_spawn_egg.3": "4칸 담도 뛰어넘는다. 플레이어가 쓰러뜨리면 해태 갈기를 1~2개 떨군다.",
+  "jei.animalfolklore.info.haetae_spawn_egg.3": "4칸 담도 뛰어넘는다. 플레이어가 쓰러뜨리면 50% 확률로 해태 갈기를 떨군다.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.0": "추파카브라: 밤에 사막·사바나·악지·평원·숲에 나타나는 작은 흡혈 짐승.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.1": "가축을 먼저 노리고, 지그재그로 뛰며 다가온다. 2칸 담을 넘는다.",
   "jei.animalfolklore.info.chupacabra_spawn_egg.2": "드롭: 송곳니 50%(약탈 I 75%), 가죽 50%.",
@@ -84,6 +84,6 @@
   "jei.animalfolklore.info.haetae_necklace.2": "해태는 주인을 따라다니며 주인 주변의 적대 몹, 주인을 때린 자, 주인이 때린 상대를 공격한다. 맨손 우클릭으로 타고, 벽은 4칸까지 뛰어넘는다.",
   "jei.animalfolklore.info.haetae_necklace.3": "목걸이를 지니고 있지 않으면 해태가 돌아간다. 쓰러지면 5분 동안 쉬어야 다시 부를 수 있다.",
   "item.animalfolklore.haetae_mane": "해태 갈기",
-  "jei.animalfolklore.info.haetae_mane.0": "한옥 마을의 해태를 플레이어가 쓰러뜨리면 1~2개 떨군다 (약탈 단계마다 +0~1).",
+  "jei.animalfolklore.info.haetae_mane.0": "한옥 마을의 해태를 플레이어가 쓰러뜨리면 50% 확률로 1개 떨군다 (약탈 I 55%, II 60%, III 65%).",
   "jei.animalfolklore.info.haetae_mane.1": "해태의 목걸이 재료: 갈기 5개 + 금괴(방울)."
 }
