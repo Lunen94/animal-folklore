@@ -39,7 +39,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  *   <li><b>뛰어서만 움직인다</b> ({@link HopMoveControl}): 한 번에 약 3블록. 달리면 따돌릴 수 있다.</li>
  *   <li><b>숨결을 쫓는다</b>: 눈이 멀어 벽 너머도 숨소리로 찾아온다. 대신 <b>웅크리면(숨 참기)</b>
  *       바로 옆(2.5블록)이 아니면 찾지 못하고, 쫓던 중에도 놓친다.</li>
- *   <li><b>기를 빨아들인다</b>: 물리면 허기 II와 잠깐의 느려짐, 강시는 체력을 회복한다.</li>
+ *   <li><b>기를 빨아들인다</b>: 물리면 허기와 잠깐의 느려짐, 강시는 체력 1을 회복한다. 전체적으로 좀비보다 조금 센 정도.</li>
  *   <li><b>부적</b>: 이마에 붙이면(우클릭) 그 자리에 굳는다. 웅크린 채 맨손으로 떼면 깨어나 덤빈다.</li>
  *   <li>햇빛에 타고, <b>닭(새벽을 알리는 수탉)</b>을 무서워해 피한다. 주민도 노린다. 언데드라 강타에 약하다.</li>
  * </ul>
@@ -61,11 +61,11 @@ public class JiangshiEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 24.0)
-                .add(Attributes.ARMOR, 4.0)              // 돌처럼 굳은 몸
+                .add(Attributes.MAX_HEALTH, 22.0)      // 좀비 20
+                .add(Attributes.ARMOR, 3.0)            // 굳은 몸 (좀비 2)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.ATTACK_DAMAGE, 4.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.ATTACK_DAMAGE, 4.0)     // 좀비 3
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
                 .add(Attributes.FOLLOW_RANGE, 20.0);
     }
 
@@ -208,9 +208,9 @@ public class JiangshiEntity extends Monster {
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 1), this);
+            living.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, 0), this);
             living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1), this);
-            this.heal(2.0f);
+            this.heal(1.0f);
             level.sendParticles(ParticleTypes.SOUL, target.getX(), target.getEyeY() - 0.2, target.getZ(), 4, 0.2, 0.2, 0.2, 0.02);
         }
         return hit;
