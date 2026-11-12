@@ -1,0 +1,20 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:grove",
+    "minecraft:snowy_slopes",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:cherry_grove"
+  ],
+  "spawners": {
+    "type": "animalfolklore:jangsanbeom",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

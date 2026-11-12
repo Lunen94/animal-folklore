@@ -180,6 +180,13 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> SALAMANDER_GLOVES = ITEMS.registerItem("salamander_gloves",
             props -> new TooltipItem(props, "salamander_gloves", 4), props -> props.stacksTo(1).fireResistant());
 
+    /** 장산범의 흰 털. */
+    public static final DeferredItem<Item> JANGSANBEOM_FUR = ITEMS.registerSimpleItem("jangsanbeom_fur");
+
+    /** 흰 털 망토: 장신구 등 칸. 백호의 칼바람 절반, 출혈 피해 절반 (쇠바늘 팔찌와 함께면 둘 다 완전 차단). */
+    public static final DeferredItem<TooltipItem> JANGSANBEOM_CLOAK = ITEMS.registerItem("jangsanbeom_cloak",
+            props -> new TooltipItem(props, "jangsanbeom_cloak", 4), props -> props.stacksTo(1));
+
     /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
             props -> new TooltipItem(props, "lucky_antler_charm", 3), props -> props.stacksTo(1));
@@ -195,7 +202,7 @@ public final class ModItems {
 
     /** 쇠바늘 팔찌: 장신구 팔찌 칸. 나를 근접 공격한 상대가 쇠바늘에 찔린다(피해 2). */
     public static final DeferredItem<TooltipItem> BRISTLE_BRACELET = ITEMS.registerItem("bristle_bracelet",
-            props -> new TooltipItem(props, "bristle_bracelet", 3), props -> props.stacksTo(1));
+            props -> new TooltipItem(props, "bristle_bracelet", 4), props -> props.stacksTo(1));
 
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
@@ -308,6 +315,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> WHITE_TIGER_SPAWN_EGG =
             ITEMS.registerItem("white_tiger_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.WHITE_TIGER.get())));
 
+    public static final DeferredItem<SpawnEggItem> JANGSANBEOM_SPAWN_EGG =
+            ITEMS.registerItem("jangsanbeom_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.JANGSANBEOM.get())));
+
     public static final DeferredItem<SpawnEggItem> VERMILION_BIRD_SPAWN_EGG =
             ITEMS.registerItem("vermilion_bird_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.VERMILION_BIRD.get())));
 
@@ -344,6 +354,7 @@ public final class ModItems {
                 output.accept(EODUKSHINI_SPAWN_EGG.get());
                 output.accept(JACKALOPE_SPAWN_EGG.get());
                 output.accept(FIRE_RAT_SPAWN_EGG.get());
+                output.accept(JANGSANBEOM_SPAWN_EGG.get());
                 output.accept(SALAMANDER_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
@@ -353,6 +364,7 @@ public final class ModItems {
                 output.accept(JACKALOPE_ANTLER.get());
                 output.accept(IRON_BRISTLE.get());
                 output.accept(FIRE_RAT_FUR.get());
+                output.accept(JANGSANBEOM_FUR.get());
                 output.accept(SALAMANDER_SCALE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
@@ -361,6 +373,7 @@ public final class ModItems {
                 output.accept(SHADOW_CLOAK.get());
                 output.accept(LUCKY_ANTLER_CHARM.get());
                 output.accept(FIRE_RAT_ROBE.get());
+                output.accept(JANGSANBEOM_CLOAK.get());
                 output.accept(SALAMANDER_GLOVES.get());
                 output.accept(BRISTLE_BRACELET.get());
                 output.accept(HAETAE_NECKLACE.get());
@@ -410,6 +423,7 @@ public final class ModItems {
             event.accept(BLACK_TORTOISE_SPAWN_EGG);
             event.accept(WHITE_TIGER_SPAWN_EGG);
             event.accept(FIRE_RAT_SPAWN_EGG);
+            event.accept(JANGSANBEOM_SPAWN_EGG);
             event.accept(SALAMANDER_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
@@ -420,6 +434,7 @@ public final class ModItems {
             event.accept(JACKALOPE_ANTLER);
             event.accept(IRON_BRISTLE);
             event.accept(FIRE_RAT_FUR);
+            event.accept(JANGSANBEOM_FUR);
             event.accept(SALAMANDER_SCALE);
             event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
@@ -442,6 +457,7 @@ public final class ModItems {
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
             event.accept(FIRE_RAT_ROBE);
+            event.accept(JANGSANBEOM_CLOAK);
             event.accept(SALAMANDER_GLOVES);
             event.accept(BRISTLE_BRACELET);
             event.accept(HAETAE_NECKLACE);

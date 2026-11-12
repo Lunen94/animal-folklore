@@ -12,6 +12,7 @@ import com.example.animalfolklore.entity.JackalopeEntity;
 import com.example.animalfolklore.entity.FireRatEntity;
 import com.example.animalfolklore.entity.BlackTortoiseEntity;
 import com.example.animalfolklore.entity.WhiteTigerEntity;
+import com.example.animalfolklore.entity.JangsanbeomEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.BulgasariEntity;
@@ -73,6 +74,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SalamanderEntity>> SALAMANDER =
             ENTITY_TYPES.registerEntityType("salamander", SalamanderEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.8f, 0.5f).eyeHeight(0.35f).fireImmune().clientTrackingRange(8));
+
+    /** 장산범: 사람 소리를 흉내 내는 긴 흰 털의 산 괴물. 1.0 x 1.5 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<JangsanbeomEntity>> JANGSANBEOM =
+            ENTITY_TYPES.registerEntityType("jangsanbeom", JangsanbeomEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(1.0f, 1.5f).eyeHeight(1.1f).clientTrackingRange(10));
 
     // ---- 중립 ----
 
@@ -141,6 +147,7 @@ public final class ModEntities {
         event.put(VERMILION_BIRD.get(), VermilionBirdEntity.createAttributes().build());
         event.put(BLACK_TORTOISE.get(), BlackTortoiseEntity.createAttributes().build());
         event.put(WHITE_TIGER.get(), WhiteTigerEntity.createAttributes().build());
+        event.put(JANGSANBEOM.get(), JangsanbeomEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -167,6 +174,9 @@ public final class ModEntities {
         event.register(BULGASARI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> pos.getY() < 40 && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 장산범: 산의 밤 (보통 몬스터 규칙: 어두울 때)
+        event.register(JANGSANBEOM.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 화서·살라만더: 네더와 화산 둥지, 밝기와 상관없이 (평화로움이 아닐 때)
         event.register(FIRE_RAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL

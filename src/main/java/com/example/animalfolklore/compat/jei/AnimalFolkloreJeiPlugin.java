@@ -40,6 +40,9 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.SHADOW_FRAGMENT.get(), "shadow_fragment", 2);
         info(registration, ModItems.JACKALOPE_ANTLER.get(), "jackalope_antler", 2);
         info(registration, ModItems.FIRE_RAT_SPAWN_EGG.get(), "fire_rat_spawn_egg", 3);
+        info(registration, ModItems.JANGSANBEOM_SPAWN_EGG.get(), "jangsanbeom_spawn_egg", 3);
+        info(registration, ModItems.JANGSANBEOM_FUR.get(), "jangsanbeom_fur", 2);
+        info(registration, ModItems.JANGSANBEOM_CLOAK.get(), "jangsanbeom_cloak", 2);
         info(registration, ModItems.BLACK_TORTOISE_SPAWN_EGG.get(), "black_tortoise_spawn_egg", 4);
         info(registration, ModItems.WHITE_TIGER_SPAWN_EGG.get(), "white_tiger_spawn_egg", 4);
         info(registration, ModItems.WHITE_TIGER_ALTAR.get(), "white_tiger_altar", 2);
@@ -60,7 +63,7 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);
         info(registration, ModItems.BULGASARI_SPAWN_EGG.get(), "bulgasari_spawn_egg", 4);
         info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
-        info(registration, ModItems.BRISTLE_BRACELET.get(), "bristle_bracelet", 2);
+        info(registration, ModItems.BRISTLE_BRACELET.get(), "bristle_bracelet", 3);
         info(registration, ModItems.BRISTLE_MACE.get(), "bristle_mace", 2);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);

@@ -30,7 +30,11 @@ public class BleedingEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE));
-        entity.hurtServer(level, source, 1.0f + amplifier);
+        // 칼바람 막이(쇠바늘 팔찌·흰 털 망토): 한 부위면 절반, 두 부위면 피가 흐르지 않는다
+        float amount = (1.0f + amplifier) * (1.0f - 0.5f * com.example.animalfolklore.item.ElementWard.metal(entity));
+        if (amount > 0.0f) {
+            entity.hurtServer(level, source, amount);
+        }
         return true;
     }
 }

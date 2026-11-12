@@ -42,11 +42,21 @@ public final class ElementWard {
     }
 
     /**
-     * 차고 있는 칼바람 막이 장비 수 (0~2). 백호의 칼바람을 한 부위면 절반, 두 부위면 막는다.
-     * 막이 장비(몹 2종의 재료)가 들어오면 여기서 센다. 지금은 아직 없다.
+     * 차고 있는 칼바람 막이 장비 수 (0~2): 쇠바늘 팔찌(팔찌 칸) + 흰 털 망토(등 칸).
+     * 백호의 칼바람과 출혈 효과 피해를 한 부위면 절반, 두 부위면 막는다.
      */
     public static int metal(LivingEntity entity) {
-        return 0;
+        if (!(entity instanceof Player player)) {
+            return 0;
+        }
+        int n = 0;
+        if (Accessories.isWearing(player, "bracelet", ModItems.BRISTLE_BRACELET.get())) {
+            n++;   // 쇠바늘 팔찌 (불가살이의 쇠바늘)
+        }
+        if (Accessories.isWearing(player, "back", ModItems.JANGSANBEOM_CLOAK.get())) {
+            n++;   // 흰 털 망토 (장산범의 털)
+        }
+        return n;
     }
 
     /** 불 피해를 장비 수만큼 줄인다 (주작의 열기는 주작 쪽에서 따로 계산). */
