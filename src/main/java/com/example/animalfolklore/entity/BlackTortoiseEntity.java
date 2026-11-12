@@ -71,7 +71,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Boolean> DATA_SWIMMING =
             SynchedEntityData.defineId(BlackTortoiseEntity.class, EntityDataSerializers.BOOLEAN);
     public static final int EMERGING = 0, ROAMING = 1, SHELL = 2, WAVE = 3, SPIKES = 4, SNAKE = 5,
-            FLOODING = 6, WHIRLPOOL = 7, CHARGE = 8, RETURNING = 9, RESTING = 10;
+            FLOODING = 6, WHIRLPOOL = 7, CHARGE = 8, RETURNING = 9, RESTING = 10, BREATH = 11;
 
     public static final ResourceKey<DamageType> FROST_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("black_tortoise_frost"));
@@ -85,6 +85,10 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final float CHARGE_DAMAGE = 18.0f;
     private static final float FROST_AMOUNT = 2.0f;
     private static final int SPIKE_FUSE = 30;
+    private static final float BREATH_DAMAGE = 4.0f;      // 0.25초마다
+    private static final double BREATH_RANGE = 26.0;
+    private static final int BREATH_WINDUP = 20;
+    private static final int BREATH_TIME = 50;
 
     private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.animalfolklore.black_tortoise"),
             BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -401,6 +405,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             case CHARGE -> this.tickCharge(level);
             case RETURNING -> this.tickReturning(level);
             case RESTING -> this.tickResting(level);
+            case BREATH -> this.tickBreath(level);
             default -> this.tickRoaming(level);
         }
         if (this.phaseTwo && this.getState() != FLOODING && this.getState() != RETURNING) {
@@ -587,12 +592,14 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (this.attackCooldown <= 0) {
             float roll = this.random.nextFloat();
             if (this.phaseTwo && this.flooded) {
-                this.setState(roll < 0.25f ? WHIRLPOOL : roll < 0.6f ? CHARGE : roll < 0.8f ? SNAKE : SPIKES);
+                this.setState(roll < 0.2f ? WHIRLPOOL : roll < 0.45f ? CHARGE : roll < 0.65f ? BREATH : roll < 0.82f ? SNAKE : SPIKES);
             } else if (dist < 13.0 && roll < 0.45f) {
                 this.setState(WAVE);
+            } else if (dist >= 13.0 && roll < 0.45f) {
+                this.setState(BREATH); // 멀리 있는 상대에겐 냉기 숨결
             } else {
                 float r2 = this.random.nextFloat();
-                this.setState(r2 < 0.35f ? SPIKES : r2 < 0.7f ? SNAKE : SHELL);
+                this.setState(r2 < 0.3f ? SPIKES : r2 < 0.6f ? SNAKE : r2 < 0.8f ? BREATH : SHELL);
             }
             this.strikes = 0;
         }
@@ -710,6 +717,73 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.waveRadius > R) {
             this.endAttack(70);
+        }
+    }
+
+    /**
+     * 냉기 숨결: 1초 동안 입에 서리를 모은 뒤 2.5초 동안 상대 쪽으로 얼음 숨결을 뿜는다 (사거리 26, 원뿔).
+     * 뿜는 동안 고개를 천천히 돌려 따라오므로 옆으로 크게 돌면 벗어날 수 있다.
+     * 0.25초마다 피해 4 + 느려짐 II + 얼어붙음. 방한 장비 한 부위마다 피해 -25%.
+     */
+    private void tickBreath(ServerLevel level) {
+        this.hold();
+        LivingEntity target = this.getTarget();
+        int t = this.stateTicks;
+        Vec3 mouth = this.turtleHead();
+        if (target != null) {
+            Vec3 want = target.getEyePosition().subtract(mouth).normalize();
+            this.aim = this.aim.equals(Vec3.ZERO) || t <= 1 ? want : this.aim.lerp(want, t < BREATH_WINDUP ? 0.3 : 0.06).normalize();
+            this.faceTowards(target.position(), t < BREATH_WINDUP ? 0.15f : 0.04f);
+        }
+        if (t < BREATH_WINDUP) {
+            if (t == 1) {
+                this.playSound(SoundEvents.POWDER_SNOW_STEP, 5.0f, 0.4f);
+            }
+            level.sendParticles(ParticleTypes.SNOWFLAKE, mouth.x, mouth.y, mouth.z, 6, 0.8, 0.6, 0.8, 0.02);
+            level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 2, 0.5, 0.4, 0.5, 0.0);
+            return;
+        }
+        if (t >= BREATH_WINDUP + BREATH_TIME || this.aim.equals(Vec3.ZERO)) {
+            this.aim = Vec3.ZERO;
+            this.endAttack(70);
+            return;
+        }
+        if (t % 6 == 0) {
+            this.playSound(SoundEvents.POWDER_SNOW_BREAK, 4.0f, 0.5f);
+        }
+        // 숨결 줄기: 입에서 멀어질수록 넓어지는 서리 원뿔
+        BlockParticleOption ice = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState());
+        for (int i = 1; i <= 13; i++) {
+            double d = i * 2.0;
+            Vec3 p = mouth.add(this.aim.scale(d));
+            double w = 0.3 + d * 0.12;
+            level.sendParticles(ParticleTypes.SNOWFLAKE, p.x, p.y, p.z, 4, w, w, w, 0.03);
+            level.sendParticles(ParticleTypes.CLOUD, p.x, p.y, p.z, 1, w * 0.6, w * 0.6, w * 0.6, 0.01);
+            if (i % 3 == 0) {
+                level.sendParticles(ice, p.x, p.y, p.z, 2, w * 0.5, w * 0.5, w * 0.5, 0.0);
+            }
+        }
+        if (t % 5 != 0) {
+            return;
+        }
+        AABB box = new AABB(mouth, mouth.add(this.aim.scale(BREATH_RANGE))).inflate(4.0);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
+            Vec3 to = hit.getBoundingBox().getCenter().subtract(mouth);
+            double along = to.dot(this.aim);
+            if (along < 0.0 || along > BREATH_RANGE) {
+                continue;
+            }
+            double off = to.subtract(this.aim.scale(along)).length();
+            if (off > 1.2 + along * 0.12 + hit.getBbWidth() * 0.5) {
+                continue; // 원뿔 밖
+            }
+            float amount = BREATH_DAMAGE * (1.0f - 0.25f * ElementWard.cold(hit));
+            if (amount > 0.0f && hit.hurtServer(level, this.damageSources().mobAttack(this), amount)) {
+                hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+                if (!hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
+                    hit.setTicksFrozen(Math.min(hit.getTicksFrozen() + 25, 130));
+                }
+            }
         }
     }
 

@@ -115,6 +115,12 @@ public class BlackTortoiseModel extends EntityModel<BlackTortoiseRenderState> {
             this.body.xRot = -0.35f * rear;
             this.jaw.xRot = 0.4f * rear;
         }
+        if (s == BlackTortoiseEntity.BREATH) {
+            // 서리를 모으며 고개를 들었다가, 목을 앞으로 뻗고 입을 크게 벌려 뿜는다
+            boolean gathering = age < 20.0f;
+            this.neck.xRot = gathering ? -0.35f : -0.05f;
+            this.jaw.xRot = gathering ? 0.25f : 0.75f + Mth.sin(t * 0.8f) * 0.05f;
+        }
         if (s == BlackTortoiseEntity.CHARGE || (s == BlackTortoiseEntity.WHIRLPOOL && age > 55.0f && age < 75.0f)) {
             this.jaw.xRot = 0.6f;
             this.neck.xRot = -0.1f;
