@@ -21,5 +21,8 @@
   "message.animalfolklore.phoenix_awakened": "불사조가 진정한 불꽃에 눈을 떴다!",
   "item.animalfolklore.morning_dew": "아침 이슬",
   "item.animalfolklore.dawn_essence": "새벽의 정수",
-  "message.animalfolklore.no_dew": "이슬은 맑은 날 새벽, 하늘이 보이는 곳에만 맺힌다."
+  "message.animalfolklore.no_dew": "이슬은 맑은 날 새벽, 하늘이 보이는 곳에만 맺힌다.",
+  "entity.animalfolklore.jiangshi": "강시",
+  "item.animalfolklore.jiangshi_spawn_egg": "강시 생성 알",
+  "item.animalfolklore.talisman": "부적"
 }

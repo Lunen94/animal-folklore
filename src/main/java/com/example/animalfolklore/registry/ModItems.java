@@ -67,6 +67,9 @@ public final class ModItems {
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
 
+    /** 부적: 노란 종이에 붉은 주사(레드스톤)로 쓴 부적. 강시 이마에 붙이면(우클릭) 굳는다. */
+    public static final DeferredItem<Item> TALISMAN = ITEMS.registerSimpleItem("talisman", props -> props.stacksTo(16));
+
     // ---- 한옥 건축 블록 ----
 
     public static final DeferredItem<BlockItem> GIWA_TILES = ITEMS.registerSimpleBlockItem("giwa_tiles", ModBlocks.GIWA_TILES);
@@ -88,6 +91,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> PHOENIX_SPAWN_EGG =
             ITEMS.registerItem("phoenix_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.PHOENIX.get())));
 
+    public static final DeferredItem<SpawnEggItem> JIANGSHI_SPAWN_EGG =
+            ITEMS.registerItem("jiangshi_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.JIANGSHI.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -98,7 +104,9 @@ public final class ModItems {
                 output.accept(HAETAE_SPAWN_EGG.get());
                 output.accept(PHOENIX_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
+                output.accept(JIANGSHI_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
+                output.accept(TALISMAN.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
                 output.accept(DAWN_ESSENCE.get());
@@ -128,8 +136,10 @@ public final class ModItems {
             event.accept(HAETAE_SPAWN_EGG);
             event.accept(PHOENIX_SPAWN_EGG);
             event.accept(CHUPACABRA_SPAWN_EGG);
+            event.accept(JIANGSHI_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
+            event.accept(TALISMAN);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);
             event.accept(DAWN_ESSENCE);

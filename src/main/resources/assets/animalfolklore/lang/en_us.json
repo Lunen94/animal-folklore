@@ -21,5 +21,8 @@
   "message.animalfolklore.phoenix_awakened": "Your phoenix has awakened its true flame!",
   "item.animalfolklore.morning_dew": "Morning Dew",
   "item.animalfolklore.dawn_essence": "Essence of Dawn",
-  "message.animalfolklore.no_dew": "Dew only gathers at dawn on a clear day, under the open sky."
+  "message.animalfolklore.no_dew": "Dew only gathers at dawn on a clear day, under the open sky.",
+  "entity.animalfolklore.jiangshi": "Jiangshi",
+  "item.animalfolklore.jiangshi_spawn_egg": "Jiangshi Spawn Egg",
+  "item.animalfolklore.talisman": "Talisman"
 }

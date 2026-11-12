@@ -3,6 +3,7 @@ package com.example.animalfolklore.registry;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.entity.ChupacabraEntity;
 import com.example.animalfolklore.entity.HaetaeEntity;
+import com.example.animalfolklore.entity.JiangshiEntity;
 import com.example.animalfolklore.entity.PhoenixEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
@@ -26,6 +27,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<ChupacabraEntity>> CHUPACABRA =
             ENTITY_TYPES.registerEntityType("chupacabra", ChupacabraEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.7f, 1.4f).eyeHeight(1.2f).clientTrackingRange(8));
+
+    /** 강시: 콩콩 뛰는 청나라 관복 차림의 시체. 히트박스 0.6 x 1.95 (관모 포함). */
+    public static final DeferredHolder<EntityType<?>, EntityType<JiangshiEntity>> JIANGSHI =
+            ENTITY_TYPES.registerEntityType("jiangshi", JiangshiEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 1.95f).eyeHeight(1.6f).clientTrackingRange(8));
 
     // ---- 중립 ----
 
@@ -55,6 +61,7 @@ public final class ModEntities {
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(CHUPACABRA.get(), ChupacabraEntity.createAttributes().build());
+        event.put(JIANGSHI.get(), JiangshiEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -63,6 +70,8 @@ public final class ModEntities {
         // 일반 몬스터와 같은 규칙: 땅 위, 충분히 어두운 곳(=밤 또는 동굴).
         // 어떤 바이옴에 나올지는 data/animalfolklore/neoforge/biome_modifier/ 의 JSON이 정한다.
         event.register(CHUPACABRA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(JIANGSHI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
         event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
