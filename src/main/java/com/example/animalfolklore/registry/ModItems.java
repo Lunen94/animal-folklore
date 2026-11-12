@@ -10,6 +10,11 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -34,9 +39,16 @@ public final class ModItems {
     public static final DeferredItem<Item> PHOENIX_FEATHER = ITEMS.registerSimpleItem("phoenix_feather",
             props -> props.fireResistant());
 
-    /** 불사조 먹이: 달콤한 열매·발광 열매·꿀로 빚은 붉은 환단. 불사조를 길들이고, 길들인 불사조를 치료한다. 은은하게 빛난다. */
+    /**
+     * 불사의 환단: 달콤한 열매·발광 열매·꿀로 빚은 붉은 환단. 은은하게 빛난다.
+     * 불사조에게 먹이면 길들이거나 치료하고, 사람이 먹으면 재생 II(8초) — 배가 불러도 먹을 수 있다.
+     */
     public static final DeferredItem<Item> PHOENIX_TREAT = ITEMS.registerSimpleItem("phoenix_treat",
-            props -> props.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            props -> props.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).alwaysEdible().build(),
+                            Consumables.defaultFood()
+                                    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1)))
+                                    .build()));
 
     /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
