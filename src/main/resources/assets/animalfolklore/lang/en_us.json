@@ -159,11 +159,19 @@
   "tooltip.animalfolklore.bristle_bracelet.1": "Melee attackers are pricked by iron bristles (2 damage)",
   "tooltip.animalfolklore.bristle_bracelet.2": "Woven from the fur of the iron-eating beast",
   "jei.animalfolklore.info.bulgasari_spawn_egg.0": "Bulgasari: a beast that grows by eating iron. A rare neutral mob deep in caves (below Y 40); it won't attack unless provoked.",
-  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "It eats exposed iron ore next to it (one every 5 seconds, turning it to stone) and iron ingots, raw iron, nuggets and blocks lying on the ground, growing up to twice its size (health 30 to 80, armor 8 to 16, attack 6 to 12). It never eats worn or held gear.",
-  "jei.animalfolklore.info.bulgasari_spawn_egg.2": "When defeated it returns 1.5 times the iron it ate as raw iron. Iron melee weapons deal half damage; fire deals triple.",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "It eats exposed iron ore next to it (one every 5 seconds, turning it to stone) and iron lying on the ground (ingots, raw iron, nuggets, blocks, and iron armor or tools that were dropped), growing up to twice its size (health 30 to 80, armor 8 to 16, attack 6 to 12).",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.2": "Its hits wear down worn and held iron or chainmail gear 3 times faster, and hitting it with iron weapons wears them 3 times faster too (for half damage). Fire deals triple damage. When defeated it returns 1.5 times the iron it ate as raw iron.",
   "jei.animalfolklore.info.bulgasari_spawn_egg.3": "Drops: 1-3 raw iron + 1.5 times the iron eaten, 1-2 Bulgasari Iron Bristles (Looting applies).",
   "jei.animalfolklore.info.iron_bristle.0": "Dropped by bulgasari: 1-2 (+0-1 per Looting level).",
-  "jei.animalfolklore.info.iron_bristle.1": "Used for the Iron Bristle Bracelet (4 bristles).",
+  "jei.animalfolklore.info.iron_bristle.1": "Used for the Iron Bristle Bracelet (4 bristles) and the Bristle Mace (2 bristles + iron ingot + 2 sticks).",
   "jei.animalfolklore.info.bristle_bracelet.0": "Made from 4 Bulgasari Iron Bristles.",
-  "jei.animalfolklore.info.bristle_bracelet.1": "Curios bracelet slot: anything that hits you in melee takes 2 damage. Without Curios, it works when held in the offhand."
+  "jei.animalfolklore.info.bristle_bracelet.1": "Curios bracelet slot: anything that hits you in melee takes 2 damage. Without Curios, it works when held in the offhand.",
+  "item.animalfolklore.bristle_mace": "Bristle Mace",
+  "effect.animalfolklore.bleeding": "Bleeding",
+  "death.attack.animalfolklore.bleeding": "%1$s bled out",
+  "death.attack.animalfolklore.bleeding.player": "%1$s bled out from wounds dealt by %2$s",
+  "tooltip.animalfolklore.bristle_mace.0": "Struck enemies bleed for 3s (1 damage per second, ignores armor)",
+  "tooltip.animalfolklore.bristle_mace.1": "A mace studded with bulgasari iron bristles",
+  "jei.animalfolklore.info.bristle_mace.0": "Made from 2 iron bristles, an iron ingot and 2 sticks. 8 damage, slow attacks (1.1 per second), 400 durability. Repair with iron bristles or iron ingots.",
+  "jei.animalfolklore.info.bristle_mace.1": "Struck enemies bleed for 3 seconds: 1 armor-ignoring damage per second."
 }

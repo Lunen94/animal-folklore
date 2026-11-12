@@ -88,6 +88,13 @@ public final class RelicEvents {
             }
         }
 
+        // 바늘 철퇴: 3초 출혈
+        if (attacker.getMainHandItem().is(ModItems.BRISTLE_MACE.get())) {
+            victim.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(60), attacker);
+            level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x9A0E14, 1.0f),
+                    victim.getX(), victim.getY(0.6), victim.getZ(), 6, 0.25, 0.3, 0.25, 0.0);
+        }
+
         // 저주받은 손톱 칼: 밤에만 저주가 깨어난다
         if (attacker.getMainHandItem().is(ModItems.CURSED_CLAW_BLADE.get()) && isNight(level)) {
             victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 3), attacker);

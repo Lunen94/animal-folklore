@@ -196,14 +196,32 @@ public class BulgasariEntity extends Monster {
     }
 
     /**
-     * 쇠붙이 값 (9 = 주괴 하나). 주괴·원석·조각·블록만, 장비(갑옷·도구·무기)는 아니다.
+     * 쇠붙이 값 (9 = 주괴 하나). 바닥에 있는 것만 먹으므로, 입거나 든 장비는 대상이 아니다.
      */
     static int ironValue(ItemStack stack) {
         Item item = stack.getItem();
         if (item == Items.IRON_INGOT || item == Items.RAW_IRON) return 9;
         if (item == Items.IRON_NUGGET) return 1;
         if (item == Items.IRON_BLOCK || item == Items.RAW_IRON_BLOCK) return 81;
+        // 바닥에 버려지거나 떨어진 쇠 장비 (만드는 데 든 주괴 수만큼)
+        if (item == Items.IRON_HELMET) return 45;
+        if (item == Items.IRON_CHESTPLATE) return 72;
+        if (item == Items.IRON_LEGGINGS) return 63;
+        if (item == Items.IRON_BOOTS) return 36;
+        if (item == Items.CHAINMAIL_HELMET || item == Items.CHAINMAIL_BOOTS) return 18;
+        if (item == Items.CHAINMAIL_CHESTPLATE || item == Items.CHAINMAIL_LEGGINGS) return 36;
+        if (item == Items.IRON_SWORD || item == Items.IRON_HOE || item == Items.SHEARS) return 18;
+        if (item == Items.IRON_AXE || item == Items.IRON_PICKAXE || item == Items.BUCKET) return 27;
+        if (item == Items.IRON_SHOVEL) return 9;
         return 0;
+    }
+
+    /** 쇠로 된 장비인가 (불가사리에게 맞거나 불가사리를 때리면 내구도가 3배로 닳는다). */
+    static boolean isIronGear(ItemStack stack) {
+        Item item = stack.getItem();
+        return item == Items.IRON_HELMET || item == Items.IRON_CHESTPLATE || item == Items.IRON_LEGGINGS || item == Items.IRON_BOOTS
+                || item == Items.CHAINMAIL_HELMET || item == Items.CHAINMAIL_CHESTPLATE || item == Items.CHAINMAIL_LEGGINGS
+                || item == Items.CHAINMAIL_BOOTS || isIronWeapon(stack) || item == Items.SHEARS;
     }
 
     /** 반경 안에서 공기와 맞닿은(맨눈에 보이는) 철광석. */
@@ -240,6 +258,7 @@ public class BulgasariEntity extends Monster {
         } else if (source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()
                 && isIronWeapon(attacker.getMainHandItem())) {
             amount *= 0.5f; // 쇠붙이는 먹어 버린다
+            attacker.getMainHandItem().hurtAndBreak(2, attacker, net.minecraft.world.entity.EquipmentSlot.MAINHAND); // 내구도 3배(기본 1 + 2)
             level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
             this.playSound(SoundEvents.ANVIL_HIT, 0.5f, 1.8f);
         }
@@ -249,7 +268,8 @@ public class BulgasariEntity extends Monster {
     private static boolean isIronWeapon(ItemStack stack) {
         Item item = stack.getItem();
         return item == Items.IRON_SWORD || item == Items.IRON_AXE || item == Items.IRON_PICKAXE
-                || item == Items.IRON_SHOVEL || item == Items.IRON_HOE;
+                || item == Items.IRON_SHOVEL || item == Items.IRON_HOE
+                || item == com.example.animalfolklore.registry.ModItems.CURSED_CLAW_BLADE.get(); // 철 검이 바탕
     }
 
     @Override
@@ -257,8 +277,33 @@ public class BulgasariEntity extends Monster {
         boolean hit = super.doHurtTarget(level, target);
         if (hit) {
             this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 0.7f);
+            if (target instanceof LivingEntity living) {
+                this.gnawIronGear(level, living);
+            }
         }
         return hit;
+    }
+
+    /**
+     * 맞은 상대가 입고 든 쇠 장비의 내구도가 3배로 닳는다.
+     * 갑옷은 맞을 때마다 보통 (피해/4, 최소 1)만큼 닳으니 그 2배를 더 깎고, 든 쇠 무기·도구도 같은 만큼 3배로 깎는다.
+     */
+    private void gnawIronGear(ServerLevel level, LivingEntity target) {
+        int wear = Math.max(1, (int) (this.getAttributeValue(Attributes.ATTACK_DAMAGE) / 4.0f));
+        boolean any = false;
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            ItemStack stack = target.getItemBySlot(slot);
+            if (stack.isEmpty() || !isIronGear(stack)) {
+                continue;
+            }
+            boolean armor = slot.getType() == net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR;
+            stack.hurtAndBreak(armor ? wear * 2 : wear * 3, target, slot);
+            any = true;
+        }
+        if (any) {
+            this.playSound(SoundEvents.GRINDSTONE_USE, 0.7f, 1.4f);
+            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.5), target.getZ(), 8, 0.3, 0.4, 0.3, 0.05);
+        }
     }
 
     /** 먹은 쇠를 1.5배의 철 원석으로 돌려준다 (드롭 테이블의 기본 드롭과 별도). */

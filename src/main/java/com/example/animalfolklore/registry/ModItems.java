@@ -94,6 +94,15 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
             props -> new TooltipItem(props, "lucky_antler_charm", 3), props -> props.stacksTo(1));
 
+    /** 바늘 철퇴의 재질: 철보다 튼튼하고, 쇠바늘이나 철 주괴로 고친다. */
+    public static final TagKey<Item> BRISTLE_MACE_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_bristle_mace"));
+    public static final ToolMaterial BRISTLE_MATERIAL =
+            new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 400, 6.0f, 2.0f, 14, BRISTLE_MACE_REPAIR);
+
+    /** 바늘 철퇴: 피해 8, 느린 공격(1.1회/초). 맞은 적은 3초 동안 출혈(1초마다 1, 방어 무시). */
+    public static final DeferredItem<TooltipItem> BRISTLE_MACE = ITEMS.registerItem("bristle_mace",
+            props -> new TooltipItem(props, "bristle_mace", 2), props -> props.sword(BRISTLE_MATERIAL, 5.0f, -2.9f));
+
     /** 쇠바늘 팔찌: 장신구 팔찌 칸. 나를 근접 공격한 상대가 쇠바늘에 찔린다(피해 2). */
     public static final DeferredItem<TooltipItem> BRISTLE_BRACELET = ITEMS.registerItem("bristle_bracelet",
             props -> new TooltipItem(props, "bristle_bracelet", 3), props -> props.stacksTo(1));
@@ -231,6 +240,7 @@ public final class ModItems {
                 output.accept(BRISTLE_BRACELET.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
+                output.accept(BRISTLE_MACE.get());
                 output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -285,6 +295,7 @@ public final class ModItems {
             event.accept(STRAW);
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
+            event.accept(BRISTLE_MACE);
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);

@@ -4,6 +4,7 @@ import com.example.animalfolklore.entity.PhoenixEvents;
 import com.example.animalfolklore.item.DewCollecting;
 import com.example.animalfolklore.item.RelicEvents;
 import com.example.animalfolklore.registry.ModBlocks;
+import com.example.animalfolklore.registry.ModEffects;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
 import com.example.animalfolklore.registry.ModStructures;
@@ -27,6 +28,7 @@ public class AnimalFolklore {
 
     public AnimalFolklore(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.register(modEventBus);
+        ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
         ModVillagers.register(modEventBus);

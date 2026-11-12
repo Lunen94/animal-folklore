@@ -159,11 +159,19 @@
   "tooltip.animalfolklore.bristle_bracelet.1": "나를 근접 공격한 상대가 쇠바늘에 찔린다 (피해 2)",
   "tooltip.animalfolklore.bristle_bracelet.2": "쇠를 먹는 괴물의 털로 엮은 팔찌",
   "jei.animalfolklore.info.bulgasari_spawn_egg.0": "불가사리: 쇠를 먹고 자라는 괴물. 동굴 깊은 곳(높이 40 아래)에 드물게 나타나는 중립 몹으로, 먼저 건드리지 않으면 공격하지 않는다.",
-  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "맨눈에 보이는 가까운 철광석(5초에 하나, 돌로 바뀜)과 바닥에 떨어진 철 주괴·원석·조각·블록을 먹고 최대 2배까지 자란다(체력 30→80, 방어 8→16, 공격 6→12). 입고 든 장비는 먹지 않는다.",
-  "jei.animalfolklore.info.bulgasari_spawn_egg.2": "쓰러뜨리면 먹은 쇠를 1.5배의 철 원석으로 돌려준다. 쇠로 된 근접 무기는 절반만 들어가고, 불 피해는 3배.",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "맨눈에 보이는 가까운 철광석(5초에 하나, 돌로 바뀜)과 바닥에 떨어진 쇠붙이(주괴·원석·조각·블록, 버리거나 떨어뜨린 쇠 갑옷·도구)를 먹고 최대 2배까지 자란다(체력 30→80, 방어 8→16, 공격 6→12).",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.2": "불가사리에게 맞으면 입고 든 쇠·사슬 장비의 내구도가 3배로 닳고, 쇠 무기로 때려도 3배로 닳는다(피해는 절반). 불 피해는 3배. 쓰러뜨리면 먹은 쇠를 1.5배의 철 원석으로 돌려준다.",
   "jei.animalfolklore.info.bulgasari_spawn_egg.3": "드롭: 철 원석 1~3개 + 먹은 쇠 x1.5, 불가사리 쇠바늘 1~2개(약탈 적용).",
   "jei.animalfolklore.info.iron_bristle.0": "불가사리가 1~2개 떨군다 (약탈 단계마다 +0~1).",
-  "jei.animalfolklore.info.iron_bristle.1": "쇠바늘 팔찌 재료 (쇠바늘 4개).",
+  "jei.animalfolklore.info.iron_bristle.1": "쇠바늘 팔찌(쇠바늘 4개)와 바늘 철퇴(쇠바늘 2 + 철 주괴 + 막대기 2)의 재료.",
   "jei.animalfolklore.info.bristle_bracelet.0": "불가사리 쇠바늘 4개로 만든다.",
-  "jei.animalfolklore.info.bristle_bracelet.1": "장신구 팔찌 칸(Curios): 나를 근접 공격한 상대가 피해 2를 입는다. Curios가 없으면 왼손에 들고 있을 때."
+  "jei.animalfolklore.info.bristle_bracelet.1": "장신구 팔찌 칸(Curios): 나를 근접 공격한 상대가 피해 2를 입는다. Curios가 없으면 왼손에 들고 있을 때.",
+  "item.animalfolklore.bristle_mace": "바늘 철퇴",
+  "effect.animalfolklore.bleeding": "출혈",
+  "death.attack.animalfolklore.bleeding": "%1$s이(가) 피를 너무 많이 흘렸다",
+  "death.attack.animalfolklore.bleeding.player": "%1$s이(가) %2$s에게 당한 상처로 피를 너무 많이 흘렸다",
+  "tooltip.animalfolklore.bristle_mace.0": "맞은 적은 3초 동안 출혈 (1초마다 피해 1, 방어 무시)",
+  "tooltip.animalfolklore.bristle_mace.1": "불가사리의 쇠바늘을 박은 철퇴",
+  "jei.animalfolklore.info.bristle_mace.0": "쇠바늘 2개 + 철 주괴 + 막대기 2개로 만든다. 피해 8, 공격 속도 느림(초당 1.1회), 내구도 400. 쇠바늘이나 철 주괴로 수리.",
+  "jei.animalfolklore.info.bristle_mace.1": "맞은 적은 3초 동안 출혈: 1초마다 방어를 무시하는 피해 1."
 }
