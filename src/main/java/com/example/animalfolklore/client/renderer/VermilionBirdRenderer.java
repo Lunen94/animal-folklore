@@ -33,7 +33,7 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Phoe
         state.sitting = false;
         state.awakened = true;
         int s = entity.getState();
-        state.attackProgress = (s == VermilionBirdEntity.BREATH || s == VermilionBirdEntity.DIVE) ? 0.5f : 0.0f;
+        state.attackProgress = (s == VermilionBirdEntity.BREATH || s == VermilionBirdEntity.DIVE || s == VermilionBirdEntity.FEATHERS) ? 0.5f : 0.0f;
     }
 
     /** 8배로 키우고, 몸통이 히트박스(높이 3) 안에 오도록 조금 내린다. */

@@ -41,6 +41,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>체력 1000, 방어 20, 방어 강도 12. 불·용암 면역, 밀리지 않는다. 해태 다섯이 덤벼도 이긴다.</li>
  *   <li><b>불꽃 숨결</b>: 멈춰 서서 상대를 향해 불길을 뿜는다 (0.5초마다 피해 8 + 불, 2.5초).</li>
  *   <li><b>급강하</b>: 상대 머리 위로 솟았다가 내리꽂아 폭발 (반경 6, 최대 피해 30 + 위로 튕김 + 불).</li>
+ *   <li><b>깃털 뿌리기</b>: 높이 떠서 불붙은 깃털 16장을 흩뿌린다. 팔랑이며 떨어져 땅에 닿고 1.5초 뒤 폭발 (반경 2.5, 피해 12 + 불).</li>
  *   <li><b>불비</b> (2단계, 체력 절반 이하): 하늘 높이 올라 상대 주변에 불기둥 8개 (1.5초 예고 뒤 피해 20).</li>
  *   <li><b>불사</b>: 처음 쓰러지면 불꽃 속에서 체력 40%로 한 번 되살아난다.</li>
  *   <li>몸에 부딪히면 피해 10. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다.</li>
@@ -49,7 +50,7 @@ import org.jspecify.annotations.Nullable;
 public class VermilionBirdEntity extends Monster {
     private static final EntityDataAccessor<Integer> DATA_STATE =
             SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.INT);
-    public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5;
+    public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5, FEATHERS = 6;
 
     private static final double ORBIT_RADIUS = 28.0;
     private static final double ORBIT_HEIGHT = 22.0;
@@ -58,6 +59,8 @@ public class VermilionBirdEntity extends Monster {
     private static final float DIVE_DAMAGE = 30.0f;
     private static final float METEOR_DAMAGE = 20.0f;
     private static final float CONTACT_DAMAGE = 10.0f;
+    private static final float FEATHER_DAMAGE = 12.0f;
+    private static final int FEATHER_FUSE = 30;         // 땅에 떨어지고 1.5초 뒤 터진다
 
     private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.animalfolklore.vermilion_bird"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -70,8 +73,12 @@ public class VermilionBirdEntity extends Monster {
     private double orbitAngle;
     private Vec3 diveTarget = Vec3.ZERO;
     private final List<Strike> strikes = new ArrayList<>();
+    private final List<Feather> feathers = new ArrayList<>();
 
     private record Strike(Vec3 pos, int fuse) {}
+
+    /** 흩뿌린 불깃: 팔랑이며 떨어지다(landed=false) 땅에 닿으면 fuse 뒤 폭발. */
+    private record Feather(Vec3 pos, Vec3 vel, boolean landed, int fuse, int age) {}
 
     public VermilionBirdEntity(EntityType<? extends VermilionBirdEntity> type, Level level) {
         super(type, level);
@@ -185,6 +192,7 @@ public class VermilionBirdEntity extends Monster {
         this.updateBossBar(level);
         this.updateTarget(level);
         this.tickStrikes(level);
+        this.tickFeathers(level);
         if (!this.phaseTwo && this.getHealth() < this.getMaxHealth() * 0.5f) {
             this.enterPhaseTwo(level);
         }
@@ -194,6 +202,7 @@ public class VermilionBirdEntity extends Monster {
             case BREATH -> this.tickBreath(level);
             case DIVE -> this.tickDive(level);
             case METEOR -> this.tickMeteor(level);
+            case FEATHERS -> this.tickFeatherScatter(level);
             case LEAVING -> this.tickLeaving(level);
             default -> this.tickCircling(level);
         }
@@ -289,9 +298,11 @@ public class VermilionBirdEntity extends Monster {
         LivingEntity target = this.getTarget();
         if (target != null && this.attackCooldown <= 0) {
             float roll = this.random.nextFloat();
-            if (this.phaseTwo && roll < 0.25f) {
+            if (this.phaseTwo && roll < 0.2f) {
                 this.setState(METEOR);
-            } else if (roll < 0.6f) {
+            } else if (roll < 0.45f) {
+                this.setState(FEATHERS);
+            } else if (roll < 0.72f) {
                 this.setState(BREATH);
             } else {
                 this.diveTarget = target.position();
@@ -441,6 +452,91 @@ public class VermilionBirdEntity extends Monster {
         }
         this.strikes.clear();
         this.strikes.addAll(next);
+    }
+
+    /** 깃털 뿌리기: 높이 떠서 날개를 털며 불깃을 흩뿌린다. 절반은 상대 쪽으로, 절반은 주변 아무 데나. */
+    private void tickFeatherScatter(ServerLevel level) {
+        LivingEntity target = this.getTarget();
+        Vec3 over = target != null ? target.position().add(0.0, 16.0, 0.0) : this.homeCenter().add(0.0, ORBIT_HEIGHT, 0.0);
+        this.flyTowards(over, 0.8);
+        if (this.stateTicks == 10) {
+            this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 1.6f);
+        }
+        if (this.stateTicks >= 15 && this.stateTicks < 47 && this.stateTicks % 2 == 0) {
+            Vec3 from = this.position().add(0.0, 2.0, 0.0);
+            Vec3 vel;
+            if (target != null && this.random.nextBoolean()) {
+                // 상대가 있는 쪽으로 (도착할 즈음 상대 주변 몇 블록 안에 떨어지게)
+                Vec3 to = target.position().add((this.random.nextDouble() - 0.5) * 10.0, 0.0, (this.random.nextDouble() - 0.5) * 10.0);
+                Vec3 flat = to.subtract(from).multiply(1.0, 0.0, 1.0);
+                vel = flat.scale(1.0 / 45.0).add(0.0, 0.15, 0.0);
+            } else {
+                double a = this.random.nextDouble() * Math.PI * 2.0;
+                double s = 0.2 + this.random.nextDouble() * 0.35;
+                vel = new Vec3(Math.cos(a) * s, 0.2, Math.sin(a) * s);
+            }
+            this.feathers.add(new Feather(from, vel, false, FEATHER_FUSE, 0));
+            this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 3.0f, 1.4f);
+        }
+        if (this.stateTicks > 60) {
+            this.endAttack(this.phaseTwo ? 50 : 70);
+        }
+    }
+
+    private void tickFeathers(ServerLevel level) {
+        if (this.feathers.isEmpty()) {
+            return;
+        }
+        net.minecraft.core.particles.ItemParticleOption plume = new net.minecraft.core.particles.ItemParticleOption(
+                ParticleTypes.ITEM, new net.minecraft.world.item.ItemStack(com.example.animalfolklore.registry.ModItems.VERMILION_PLUME.get()));
+        List<Feather> next = new ArrayList<>();
+        for (Feather f : this.feathers) {
+            int age = f.age() + 1;
+            if (!f.landed()) {
+                // 팔랑팔랑: 느리게 떨어지며 좌우로 흔들린다
+                Vec3 vel = new Vec3(f.vel().x * 0.97 + Math.sin(age * 0.4) * 0.02, Math.max(-0.35, f.vel().y - 0.025), f.vel().z * 0.97 + Math.cos(age * 0.4) * 0.02);
+                Vec3 pos = f.pos().add(vel);
+                level.sendParticles(plume, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.0);
+                level.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.005);
+                BlockPos below = BlockPos.containing(pos);
+                boolean hitGround = !level.getBlockState(below).getCollisionShape(level, below).isEmpty() || level.getBlockState(below).liquid();
+                if (hitGround || age > 200) {
+                    Vec3 rest = new Vec3(pos.x, Math.floor(pos.y) + 1.0, pos.z);
+                    level.playSound(null, below, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 0.6f, 1.6f);
+                    next.add(new Feather(rest, Vec3.ZERO, true, f.fuse(), age));
+                } else {
+                    next.add(new Feather(pos, vel, false, f.fuse(), age));
+                }
+            } else {
+                int fuse = f.fuse() - 1;
+                if (fuse <= 0) {
+                    this.featherBlast(level, f.pos());
+                } else {
+                    // 땅에 꽂힌 불깃: 점점 거세지는 불꽃 (예고)
+                    level.sendParticles(plume, f.pos().x, f.pos().y + 0.1, f.pos().z, 1, 0.0, 0.0, 0.0, 0.0);
+                    level.sendParticles(ParticleTypes.FLAME, f.pos().x, f.pos().y + 0.2, f.pos().z, fuse < 10 ? 4 : 1, 0.15, 0.1, 0.15, 0.01);
+                    next.add(new Feather(f.pos(), Vec3.ZERO, true, fuse, age));
+                }
+            }
+        }
+        this.feathers.clear();
+        this.feathers.addAll(next);
+    }
+
+    /** 불깃 폭발: 작은 폭발 (블록은 부수지 않는다). */
+    private void featherBlast(ServerLevel level, Vec3 at) {
+        level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.3, at.z, 25, 1.0, 0.5, 1.0, 0.08);
+        level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 1.5f);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(2.5),
+                e -> e != this && e.isAlive() && e.position().distanceTo(at) <= 2.5)) {
+            if (hit.hurtServer(level, this.damageSources().mobAttack(this), FEATHER_DAMAGE)) {
+                Vec3 push = hit.position().subtract(at).normalize();
+                hit.push(push.x * 0.6, 0.4, push.z * 0.6);
+                hit.hurtMarked = true;
+                hit.igniteForSeconds(4.0f);
+            }
+        }
     }
 
     private void tickLeaving(ServerLevel level) {

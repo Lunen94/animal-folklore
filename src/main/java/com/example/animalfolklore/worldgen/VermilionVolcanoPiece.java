@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  *   바깥 비탈 (반경 24~56): 붉은 테라코타 -> 현무암·흑암 -> 꼭대기 테두리는 마그마
  *   분화구 (반경 24 안): 가파른 안벽, 바닥은 용암 호수
  *   가운데 섬 (반경 7): 흑암 기둥 위 광택 흑암 벽돌 단, 한가운데 주작의 제단, 네 귀퉁이에 꺼지지 않는 불기둥
- *   남쪽 다리: 테두리에서 섬까지 이어지는 흑암 다리 (주작은 남쪽에서 온다)
+ *   북쪽 다리: 북쪽 테두리에서 섬까지 이어지는 흑암 다리 (남쪽으로 주작을 만나러 간다)
  * </pre>
  */
 public class VermilionVolcanoPiece extends StructurePiece {
@@ -88,7 +88,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
                 if (d > R_OUT) {
                     continue;
                 }
-                boolean bridge = Math.abs(dx) <= 1 && dz > R_ISLAND - 1 && dz < R_RIM + 2;
+                boolean bridge = Math.abs(dx) <= 1 && -dz > R_ISLAND - 1 && -dz < R_RIM + 2; // 북쪽(-Z)
                 if (d >= R_RIM) {
                     this.slope(level, pos, x, z, d, cy, top);
                 } else {
@@ -140,7 +140,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
         this.clearAbove(level, pos, x, z, surfaceY + 1, top);
     }
 
-    /** 분화구: 가파른 안벽, 용암 호수, 가운데 섬, 남쪽 다리. */
+    /** 분화구: 가파른 안벽, 용암 호수, 가운데 섬, 북쪽 다리. */
     private void crater(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, double d, int cy, int top, boolean bridge) {
         int surfaceY;
         BlockState surface;
@@ -167,8 +167,8 @@ public class VermilionVolcanoPiece extends StructurePiece {
             airFrom = cy + LAVA + 1;
         }
         if (bridge) {
-            // 남쪽 다리: 섬 높이에서 테두리 쪽으로 완만하게 오른다
-            int dz = z - this.center.getZ();
+            // 북쪽 다리: 섬 높이에서 북쪽 테두리 쪽으로 완만하게 오른다
+            int dz = this.center.getZ() - z;
             double t = Mth.clamp((dz - R_ISLAND) / (double) (R_RIM - R_ISLAND), 0.0, 1.0);
             int by = cy + H_ISLAND + (int) Math.round((H_RIM - H_ISLAND) * t);
             for (int y = by - 1; y <= by; y++) {
