@@ -33,6 +33,7 @@ public class AnimalFolklore {
         ModStructures.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDrops);
+        NeoForge.EVENT_BUS.addListener(PhoenixEvents::onHaetaeDrops);
         NeoForge.EVENT_BUS.addListener(DewCollecting::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onDamage);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->

@@ -54,6 +54,21 @@ public class WallLeaper {
         if (mob.getTarget() == null && !mob.getNavigation().isInProgress()) {
             return;
         }
+        this.leapIfBlocked(mob);
+    }
+
+    /** 사람이 탄 채로 벽에 부딪혔을 때처럼, 목표가 없어도 앞이 막혔으면 넘는다. */
+    public void tickRidden(Mob mob) {
+        if (this.cooldown > 0) {
+            this.cooldown--;
+            return;
+        }
+        if (mob.horizontalCollision && mob.onGround()) {
+            this.leapIfBlocked(mob);
+        }
+    }
+
+    private void leapIfBlocked(Mob mob) {
         Vec3 facing = Vec3.directionFromRotation(0.0f, mob.getYRot());
         BlockPos front = BlockPos.containing(mob.getX() + facing.x * (mob.getBbWidth() * 0.5 + 0.5), mob.getY(), mob.getZ() + facing.z * (mob.getBbWidth() * 0.5 + 0.5));
         if (front.equals(mob.blockPosition())) {

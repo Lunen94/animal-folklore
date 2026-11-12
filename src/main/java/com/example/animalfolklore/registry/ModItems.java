@@ -51,6 +51,10 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> CHUPACABRA_NECKLACE = ITEMS.registerItem("chupacabra_necklace",
             props -> new TooltipItem(props, "chupacabra_necklace", 3), props -> props.stacksTo(1));
 
+    /** 해태의 목걸이: 해태가 10% 확률로 떨군다. 쓰면 길들여진 해태를 불러내고, 다시 쓰면 돌려보낸다. */
+    public static final DeferredItem<com.example.animalfolklore.item.HaetaeNecklaceItem> HAETAE_NECKLACE = ITEMS.registerItem("haetae_necklace",
+            com.example.animalfolklore.item.HaetaeNecklaceItem::new, props -> props.stacksTo(1).fireResistant());
+
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
             props -> new TooltipItem(props, "cursed_claw_blade", 3), props -> props.sword(CLAW_MATERIAL, 4.0f, -2.4f));
@@ -131,6 +135,7 @@ public final class ModItems {
                 output.accept(TALISMAN.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
+                output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -175,6 +180,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
             event.accept(CHUPACABRA_NECKLACE);
+            event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);
             event.accept(GIWA_TILE_STAIRS);

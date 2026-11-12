@@ -38,7 +38,7 @@ public final class ModEntities {
     /** 해태: 한옥 마을 대문을 지키는 수호수. 자연 스폰 없이 한옥 마을 구조물에만 석상으로 배치된다. */
     public static final DeferredHolder<EntityType<?>, EntityType<HaetaeEntity>> HAETAE =
             ENTITY_TYPES.registerEntityType("haetae", HaetaeEntity::new, MobCategory.MISC,
-                    builder -> builder.sized(1.2f, 1.6f).eyeHeight(1.35f).fireImmune().clientTrackingRange(10));
+                    builder -> builder.sized(1.2f, 1.6f).eyeHeight(1.35f).passengerAttachments(1.3f).fireImmune().clientTrackingRange(10));
 
     // ---- 우호 ----
 

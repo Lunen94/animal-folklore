@@ -2,6 +2,15 @@ package com.example.animalfolklore.entity;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.UUID;
+import com.example.animalfolklore.registry.ModItems;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.entity.ai.WallLeaper;
 import net.minecraft.core.BlockPos;
@@ -59,6 +68,9 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>뿔 꿰기 + 할퀴기</b>: 기습당한 상대는 외뿔에 꿰여 머리 앞에 붙잡히고,
  *       3초 동안 앞발로 연속 할퀴기를 당한다. 붙잡힌 동안 해태에게 25 이상 피해를 주면 풀려난다.</li>
  *   <li><b>도약</b>: 4칸 높이까지의 벽은 뛰어넘는다.</li>
+ *   <li><b>동반자</b>: 해태의 목걸이로 불러낸 해태는 석상이 되지 않고 주인을 강아지처럼 따라다닌다.
+ *       주인 주변의 적대 몹, 주인을 때린 자, 주인이 때린 상대를 공격하고, 주인이 맨손 우클릭하면 태워 준다.
+ *       주인이 목걸이를 지니고 있지 않으면 목걸이로 돌아간다.</li>
  * </ul>
  */
 public class HaetaeEntity extends PathfinderMob {
@@ -68,6 +80,18 @@ public class HaetaeEntity extends PathfinderMob {
             SynchedEntityData.defineId(HaetaeEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_PINNING =
             SynchedEntityData.defineId(HaetaeEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_COMPANION =
+            SynchedEntityData.defineId(HaetaeEntity.class, EntityDataSerializers.BOOLEAN);
+
+    // ---- 동반자 (해태의 목걸이) ----
+    /** 해태의 목걸이에 새기는 값: 불러낸 해태의 UUID, 돌아왔을 때의 체력, 돌아온 시각, 쓰러져 쉬는 끝 시각. */
+    public static final String NECKLACE_ID = "Haetae";
+    public static final String NECKLACE_HEALTH = "Health";
+    public static final String NECKLACE_RECALLED = "RecalledAt";
+    public static final String NECKLACE_RESTING = "RestingUntil";
+    public static final int RESTING_TICKS = 6000;            // 쓰러지면 5분 쉰다
+    private static final double COMPANION_GUARD_RADIUS = 12.0; // 주인 주변 이 범위의 적대 몹을 공격
+    private static final double COMPANION_LEASH = 32.0;        // 주인에게서 이보다 먼 적은 쫓지 않는다
 
     private static final int CALM_TICKS_BEFORE_RETURN = 200;   // 10초
     private static final int GIVE_UP_RETURN_TICKS = 600;       // 30초 안에 못 돌아가면 그 자리로 순간 복귀
@@ -108,6 +132,7 @@ public class HaetaeEntity extends PathfinderMob {
     private @Nullable LivingEntity pinned;
     private int pinTicks;
     private float damageWhilePinned;
+    private @Nullable UUID ownerUuid;
 
     public HaetaeEntity(EntityType<? extends HaetaeEntity> type, Level level) {
         super(type, level);
@@ -140,6 +165,7 @@ public class HaetaeEntity extends PathfinderMob {
         builder.define(DATA_STATUE, true);
         builder.define(DATA_CHARGING, false);
         builder.define(DATA_PINNING, false);
+        builder.define(DATA_COMPANION, false);
     }
 
     public boolean isCharging() {
@@ -162,6 +188,9 @@ public class HaetaeEntity extends PathfinderMob {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("Statue", this.isStatue());
+        if (this.ownerUuid != null) {
+            output.putString("Owner", this.ownerUuid.toString());
+        }
         if (this.homePos != null) {
             output.putInt("HomeX", this.homePos.getX());
             output.putInt("HomeY", this.homePos.getY());
@@ -174,6 +203,11 @@ public class HaetaeEntity extends PathfinderMob {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setStatue(input.getBooleanOr("Statue", true));
+        String owner = input.getStringOr("Owner", "");
+        if (!owner.isEmpty()) {
+            this.ownerUuid = UUID.fromString(owner);
+            this.entityData.set(DATA_COMPANION, true);
+        }
         if (input.getInt("HomeX").isPresent()) {
             this.homePos = new BlockPos(input.getIntOr("HomeX", 0), input.getIntOr("HomeY", 0), input.getIntOr("HomeZ", 0));
             this.homeYaw = input.getFloatOr("HomeYaw", 0.0f);
@@ -189,6 +223,7 @@ public class HaetaeEntity extends PathfinderMob {
         this.goalSelector.addGoal(2, new HornAmbushGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true));
         this.goalSelector.addGoal(4, new ReturnToPedestalGoal(this));
+        this.goalSelector.addGoal(5, new FollowOwnerGoal(this));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0f));
         // 맞으면 반격하고, 다른 해태도 함께 깨운다(setTarget에서 각성 처리)
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, HaetaeEntity.class).setAlertOthers());
@@ -212,7 +247,9 @@ public class HaetaeEntity extends PathfinderMob {
         if (this.level().isClientSide() || !(this.level() instanceof ServerLevel serverLevel)) {
             return;
         }
-        if (this.homePos == null) {
+        if (this.isCompanion()) {
+            this.companionTick(serverLevel);
+        } else if (this.homePos == null) {
             // 구조물이나 생성 알로 처음 놓인 자리가 석단이다
             this.homePos = this.blockPosition();
             this.homeYaw = this.getYRot();
@@ -222,7 +259,7 @@ public class HaetaeEntity extends PathfinderMob {
         if (current != null && !this.isWorthChasing(current)) {
             this.setTarget(null);
         }
-        if (this.tickCount % 10 == 0 && this.getTarget() == null) {
+        if (this.tickCount % 10 == 0 && this.getTarget() == null && !this.isCompanion()) {
             this.checkVillageUnderAttack();
         }
         if (this.tickCount % 100 == 0) {
@@ -244,6 +281,9 @@ public class HaetaeEntity extends PathfinderMob {
 
     @Override
     public void setTarget(@Nullable LivingEntity target) {
+        if (target != null && this.isCompanion() && (target.getUUID().equals(this.ownerUuid) || this.isFriendOfOwner(target))) {
+            return; // 주인과 주인의 편은 공격하지 않는다
+        }
         if (target != null && this.isStatue()) {
             this.awaken();
         }
@@ -293,6 +333,10 @@ public class HaetaeEntity extends PathfinderMob {
         }
         if (target instanceof Player player && (player.isCreative() || player.isSpectator())) {
             return false;
+        }
+        if (this.isCompanion()) {
+            Player owner = this.getOwnerPlayer();
+            return owner == null || target.distanceToSqr(owner) < COMPANION_LEASH * COMPANION_LEASH;
         }
         return this.homePos == null
                 || target.distanceToSqr(this.homePos.getX() + 0.5, this.homePos.getY(), this.homePos.getZ() + 0.5) < LEASH_RADIUS * LEASH_RADIUS;
@@ -344,6 +388,10 @@ public class HaetaeEntity extends PathfinderMob {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.isCompanion() && source.getEntity() != null && source.getEntity().getUUID().equals(this.ownerUuid)
+                && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return false; // 주인의 헛손질에는 다치지 않는다
+        }
         if (this.isStatue()) {
             if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
                 return super.hurtServer(level, source, amount); // /kill 등은 허용
@@ -392,6 +440,239 @@ public class HaetaeEntity extends PathfinderMob {
             this.playSound(SoundEvents.RAVAGER_ATTACK, 1.0f, 1.2f);
         }
         return hit;
+    }
+
+    // ------------------------------------------------------------------ 동반자 (해태의 목걸이)
+
+    public boolean isCompanion() {
+        return this.entityData.get(DATA_COMPANION);
+    }
+
+    public @Nullable UUID getOwnerUuid() {
+        return this.ownerUuid;
+    }
+
+    /** 목걸이로 불러낸 해태: 석상이 아니고 석단도 없이 주인을 따른다. */
+    public void makeCompanion(Player owner) {
+        this.ownerUuid = owner.getUUID();
+        this.entityData.set(DATA_COMPANION, true);
+        this.setStatue(false);
+        this.homePos = null;
+        this.setPersistenceRequired();
+    }
+
+    private @Nullable Player getOwnerPlayer() {
+        return this.ownerUuid == null ? null : this.level().getPlayerByUUID(this.ownerUuid);
+    }
+
+    private boolean isFriendOfOwner(LivingEntity entity) {
+        if (entity instanceof HaetaeEntity other && other.isCompanion() && this.ownerUuid.equals(other.ownerUuid)) {
+            return true;
+        }
+        return entity instanceof OwnableEntity ownable && ownable.getOwner() != null
+                && ownable.getOwner().getUUID().equals(this.ownerUuid);
+    }
+
+    private void companionTick(ServerLevel level) {
+        Player owner = this.getOwnerPlayer();
+        // 주인이 접속해 있는데 이 해태를 부른 목걸이를 지니고 있지 않으면 목걸이로 돌아간다
+        if (owner != null && this.tickCount % 100 == 0 && !this.ownerHasMyNecklace(owner)) {
+            level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.8, this.getZ(), 20, 0.5, 0.5, 0.5, 0.02);
+            this.discard();
+            return;
+        }
+        if (this.isVehicle()) {
+            this.setTarget(null); // 탄 사람이 조종하는 동안은 싸우지 않는다
+            return;
+        }
+        if (owner == null || this.getTarget() != null || this.tickCount % 10 != 0) {
+            return;
+        }
+        // 1) 주인을 때린 자  2) 주인이 때린 상대  3) 주인 주변의 적대 몹
+        LivingEntity attacker = owner.getLastHurtByMob();
+        if (this.isValidCompanionTarget(attacker, owner) && owner.tickCount - owner.getLastHurtByMobTimestamp() < 100) {
+            this.setTarget(attacker);
+            return;
+        }
+        LivingEntity victim = owner.getLastHurtMob();
+        if (this.isValidCompanionTarget(victim, owner) && owner.tickCount - owner.getLastHurtMobTimestamp() < 100) {
+            this.setTarget(victim);
+            return;
+        }
+        Mob nearest = null;
+        double best = Double.MAX_VALUE;
+        for (Mob monster : level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(COMPANION_GUARD_RADIUS, 6.0, COMPANION_GUARD_RADIUS),
+                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(IGNORES))) {
+            double d = this.distanceToSqr(monster);
+            if (d < best && this.hasLineOfSight(monster)) {
+                best = d;
+                nearest = monster;
+            }
+        }
+        if (nearest != null) {
+            this.setTarget(nearest);
+        }
+    }
+
+    private boolean isValidCompanionTarget(@Nullable LivingEntity target, Player owner) {
+        return target != null && target.isAlive() && target != this && target != owner && !this.isFriendOfOwner(target)
+                && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
+    }
+
+    private boolean ownerHasMyNecklace(Player owner) {
+        String me = this.getUUID().toString();
+        var inventory = owner.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.is(ModItems.HAETAE_NECKLACE.get())
+                    && me.equals(stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(NECKLACE_ID, ""))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 쓰러진 동반자: 주인의 목걸이를 5분 동안 쉬게 한다. 드롭은 없다(AnimalFolklore의 LivingDropsEvent). */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        Player owner = this.getOwnerPlayer();
+        if (this.isCompanion() && owner != null && this.level() instanceof ServerLevel level) {
+            String me = this.getUUID().toString();
+            var inventory = owner.getInventory();
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                ItemStack stack = inventory.getItem(i);
+                CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+                if (stack.is(ModItems.HAETAE_NECKLACE.get()) && me.equals(tag.getStringOr(NECKLACE_ID, ""))) {
+                    tag.remove(NECKLACE_ID);
+                    tag.remove(NECKLACE_HEALTH);
+                    tag.putLong(NECKLACE_RESTING, level.getGameTime() + RESTING_TICKS);
+                    stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                    stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+                }
+            }
+            owner.sendSystemMessage(Component.translatable("message.animalfolklore.haetae_fallen"), true);
+        }
+    }
+
+    // ---- 타기 ----
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (this.isCompanion() && player.getUUID().equals(this.ownerUuid) && player.getItemInHand(hand).isEmpty()
+                && !player.isSecondaryUseActive() && !this.isVehicle()) {
+            if (!this.level().isClientSide()) {
+                this.setTarget(null);
+                this.getNavigation().stop();
+                player.startRiding(this);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        if (this.isCompanion() && this.getFirstPassenger() instanceof Player player) {
+            return player;
+        }
+        return super.getControllingPassenger();
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 travelVector) {
+        super.tickRidden(player, travelVector);
+        this.setYRot(player.getYRot());
+        this.yRotO = this.getYRot();
+        this.setXRot(player.getXRot() * 0.5f);
+        this.yBodyRot = this.getYRot();
+        this.yHeadRot = this.getYRot();
+        if (player.zza > 0.0f) {
+            this.wallLeaper.tickRidden(this); // 벽에 부딪히면 4칸까지 뛰어넘는다
+        }
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        float forward = player.zza < 0.0f ? player.zza * 0.3f : player.zza;
+        return new Vec3(player.xxa * 0.5f, 0.0, forward);
+    }
+
+    /** 이동 속도 속성 그대로: 0.32 = 가장 빠른 말과 비슷한 초당 약 13블록. */
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+    }
+
+    static class FollowOwnerGoal extends Goal {
+        private final HaetaeEntity haetae;
+        private int recalc;
+
+        FollowOwnerGoal(HaetaeEntity haetae) {
+            this.haetae = haetae;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            Player owner = haetae.getOwnerPlayer();
+            return haetae.isCompanion() && !haetae.isVehicle() && haetae.getTarget() == null && owner != null
+                    && !owner.isSpectator() && haetae.distanceToSqr(owner) > 8.0 * 8.0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            Player owner = haetae.getOwnerPlayer();
+            return owner != null && haetae.getTarget() == null && !haetae.isVehicle() && haetae.distanceToSqr(owner) > 3.5 * 3.5;
+        }
+
+        @Override
+        public void start() {
+            this.recalc = 0;
+        }
+
+        @Override
+        public void stop() {
+            haetae.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            Player owner = haetae.getOwnerPlayer();
+            if (owner == null) {
+                return;
+            }
+            haetae.getLookControl().setLookAt(owner, 10.0f, haetae.getMaxHeadXRot());
+            if (--this.recalc > 0) {
+                return;
+            }
+            this.recalc = 10;
+            if (haetae.distanceToSqr(owner) > 24.0 * 24.0 || owner.level() != haetae.level()) {
+                this.teleportToOwner(owner);
+            } else {
+                haetae.getNavigation().moveTo(owner, 1.15);
+            }
+        }
+
+        private void teleportToOwner(Player owner) {
+            if (owner.level() != haetae.level()) {
+                return;
+            }
+            for (int i = 0; i < 10; i++) {
+                double x = owner.getX() + haetae.getRandom().nextInt(7) - 3;
+                double z = owner.getZ() + haetae.getRandom().nextInt(7) - 3;
+                if (Math.abs(x - owner.getX()) < 2 && Math.abs(z - owner.getZ()) < 2) {
+                    continue;
+                }
+                Vec3 before = haetae.position();
+                haetae.randomTeleport(x, owner.getY(), z, false);
+                if (haetae.position().distanceToSqr(before) > 0.25) {
+                    haetae.getNavigation().stop();
+                    haetae.resetFallDistance();
+                    return;
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ 소리
