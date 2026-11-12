@@ -1,6 +1,8 @@
 package com.example.animalfolklore.registry;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece;
+import com.example.animalfolklore.worldgen.BlackTortoiseTempleStructure;
 import com.example.animalfolklore.worldgen.HanokVillagePiece;
 import com.example.animalfolklore.worldgen.HanokVillageStructure;
 import com.example.animalfolklore.worldgen.VermilionVolcanoPiece;
@@ -31,6 +33,13 @@ public final class ModStructures {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> VERMILION_VOLCANO_PIECE =
             PIECE_TYPES.register("vermilion_volcano", () -> (StructurePieceType.ContextlessType) VermilionVolcanoPiece::new);
+
+    /** 현무의 해저 신전 (깊은 바다). */
+    public static final DeferredHolder<StructureType<?>, StructureType<BlackTortoiseTempleStructure>> BLACK_TORTOISE_TEMPLE =
+            STRUCTURE_TYPES.register("black_tortoise_temple", () -> () -> BlackTortoiseTempleStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> BLACK_TORTOISE_TEMPLE_PIECE =
+            PIECE_TYPES.register("black_tortoise_temple", () -> (StructurePieceType.ContextlessType) BlackTortoiseTemplePiece::new);
 
     private ModStructures() {}
 

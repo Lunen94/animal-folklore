@@ -1,0 +1,12 @@
+{
+  "type": "animalfolklore:black_tortoise_temple",
+  "biomes": "#animalfolklore:has_structure/black_tortoise_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "terrain_adaptation": "none"
+}

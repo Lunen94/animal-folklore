@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NPN",
+    "SHS",
+    "NIN"
+  ],
+  "key": {
+    "N": "minecraft:nautilus_shell",
+    "P": "minecraft:prismarine_crystals",
+    "S": "minecraft:turtle_scute",
+    "H": "minecraft:heart_of_the_sea",
+    "I": "minecraft:blue_ice"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:black_tortoise_offering"
+  }
+}

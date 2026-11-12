@@ -33,6 +33,14 @@ public final class ElementWard {
         return n;
     }
 
+    /**
+     * 차고 있는 방한 장비 수 (0~2). 현무의 혹한을 한 부위면 절반, 두 부위면 막는다.
+     * 빅풋 털모자(머리 칸)·웬디고 얼음심장 허리띠(허리 칸)가 들어오면 여기서 센다. 지금은 아직 없다.
+     */
+    public static int cold(LivingEntity entity) {
+        return 0;
+    }
+
     /** 불 피해를 장비 수만큼 줄인다 (주작의 열기는 주작 쪽에서 따로 계산). */
     public static void onDamage(LivingDamageEvent.Pre event) {
         var source = event.getSource();

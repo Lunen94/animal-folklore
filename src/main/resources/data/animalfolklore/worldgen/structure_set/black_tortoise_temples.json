@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1471103929,
+    "separation": 24,
+    "spacing": 64
+  },
+  "structures": [
+    {
+      "structure": "animalfolklore:black_tortoise_temple",
+      "weight": 1
+    }
+  ]
+}

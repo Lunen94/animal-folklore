@@ -11,6 +11,8 @@ import com.example.animalfolklore.client.renderer.BulgasariRenderer;
 import com.example.animalfolklore.client.renderer.VermilionBirdRenderer;
 import com.example.animalfolklore.client.model.VermilionBirdModel;
 import com.example.animalfolklore.client.model.FireRatModel;
+import com.example.animalfolklore.client.model.BlackTortoiseModel;
+import com.example.animalfolklore.client.renderer.BlackTortoiseRenderer;
 import com.example.animalfolklore.client.model.SalamanderModel;
 import com.example.animalfolklore.client.renderer.FireRatRenderer;
 import com.example.animalfolklore.client.renderer.SalamanderRenderer;
@@ -49,6 +51,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(BulgasariModel.LAYER, BulgasariModel::createBodyLayer);
         event.registerLayerDefinition(VermilionBirdModel.LAYER, VermilionBirdModel::createBodyLayer);
         event.registerLayerDefinition(FireRatModel.LAYER, FireRatModel::createBodyLayer);
+        event.registerLayerDefinition(BlackTortoiseModel.LAYER, BlackTortoiseModel::createBodyLayer);
         event.registerLayerDefinition(SalamanderModel.LAYER, SalamanderModel::createBodyLayer);
         event.registerLayerDefinition(DokkaebiFireModel.LAYER, DokkaebiFireModel::createBodyLayer);
         event.registerLayerDefinition(KappaModel.LAYER, KappaModel::createBodyLayer);
@@ -70,6 +73,7 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.EODUKSHINI.get(), EodukshiniRenderer::new);
         event.registerEntityRenderer(ModEntities.JACKALOPE.get(), JackalopeRenderer::new);
         event.registerEntityRenderer(ModEntities.FIRE_RAT.get(), FireRatRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLACK_TORTOISE.get(), BlackTortoiseRenderer::new);
         event.registerEntityRenderer(ModEntities.SALAMANDER.get(), SalamanderRenderer::new);
     }
 }

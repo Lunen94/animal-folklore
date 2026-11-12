@@ -59,6 +59,13 @@ public final class ModBlocks {
                     p -> p.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
                             .lightLevel(state -> 12).sound(SoundType.POLISHED_DEEPSLATE));
 
+    // ---- 현무의 제단: 해저 신전 한가운데. 현무의 공물을 바치면 현무가 북쪽 연못에서 솟아오른다. ----
+
+    public static final DeferredBlock<com.example.animalfolklore.block.BlackTortoiseAltarBlock> BLACK_TORTOISE_ALTAR =
+            BLOCKS.registerBlock("black_tortoise_altar", com.example.animalfolklore.block.BlackTortoiseAltarBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
+                            .lightLevel(state -> 12).sound(SoundType.POLISHED_DEEPSLATE));
+
     private ModBlocks() {}
 
     public static void register(IEventBus modEventBus) {

@@ -10,6 +10,7 @@ import com.example.animalfolklore.entity.DokkaebiFireEntity;
 import com.example.animalfolklore.entity.EodukshiniEntity;
 import com.example.animalfolklore.entity.JackalopeEntity;
 import com.example.animalfolklore.entity.FireRatEntity;
+import com.example.animalfolklore.entity.BlackTortoiseEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.BulgasariEntity;
@@ -96,6 +97,11 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("vermilion_bird", VermilionBirdEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(4.0f, 3.0f).eyeHeight(2.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
 
+    /** 현무: 북쪽·물의 신수. 히트박스 9 x 7, 몸길이 약 20블록 (모델을 10배로 키워 그린다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackTortoiseEntity>> BLACK_TORTOISE =
+            ENTITY_TYPES.registerEntityType("black_tortoise", BlackTortoiseEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(9.0f, 7.0f).eyeHeight(3.0f).clientTrackingRange(16).updateInterval(1));
+
     // ---- 우호 ----
 
     /**
@@ -127,6 +133,7 @@ public final class ModEntities {
         event.put(FIRE_RAT.get(), FireRatEntity.createAttributes().build());
         event.put(SALAMANDER.get(), SalamanderEntity.createAttributes().build());
         event.put(VERMILION_BIRD.get(), VermilionBirdEntity.createAttributes().build());
+        event.put(BLACK_TORTOISE.get(), BlackTortoiseEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
