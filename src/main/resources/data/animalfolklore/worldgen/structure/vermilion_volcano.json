@@ -2,6 +2,24 @@
   "type": "animalfolklore:vermilion_volcano",
   "biomes": "#animalfolklore:has_structure/vermilion_volcano",
   "step": "surface_structures",
-  "spawn_overrides": {},
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "animalfolklore:fire_rat",
+          "weight": 10,
+          "minCount": 2,
+          "maxCount": 4
+        },
+        {
+          "type": "animalfolklore:salamander",
+          "weight": 6,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  },
   "terrain_adaptation": "none"
 }

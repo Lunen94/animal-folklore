@@ -63,7 +63,7 @@ public class VermilionBirdEntity extends Monster {
     private static final double HEAT_RADIUS = 36.0;      // 2단계 열기: 수평 반경
     private static final double HEAT_HEIGHT = 48.0;      // 위아래 범위 (하늘을 도는 주작 아래 땅까지 닿게)
     private static final float HEAT_DAMAGE_AMOUNT = 2.0f;
-    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> HEAT_DAMAGE =
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> HEAT_DAMAGE =
             net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
                     com.example.animalfolklore.AnimalFolklore.id("vermilion_heat"));
     private static final int FEATHER_FUSE = 30;         // 땅에 떨어지고 1.5초 뒤 터진다
@@ -580,6 +580,7 @@ public class VermilionBirdEntity extends Monster {
     /**
      * 2단계: 타오르는 열기. 주작 둘레(수평 36블록, 위아래 48블록) 안의 생명체는 1초마다 열기 피해 2(하트 1칸)를 받는다.
      * 불 피해(is_fire)라 화염 저항이 있거나 불에 면역이면 막히고, 방어구는 무시하지만 화염 보호 마법부여는 줄여 준다.
+     * 화완포 두루마기·살라만더 비늘 장갑은 한 부위면 절반, 둘 다면 완전히 막는다.
      */
     private void tickHeatAura(ServerLevel level) {
         if (this.tickCount % 20 != 0) {
@@ -595,8 +596,9 @@ public class VermilionBirdEntity extends Monster {
             if (dx * dx + dz * dz > HEAT_RADIUS * HEAT_RADIUS) {
                 continue;
             }
-            boolean resisted = hit.fireImmune() || hit.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
-            if (!resisted && hit.hurtServer(level, heat, HEAT_DAMAGE_AMOUNT)) {
+            int ward = com.example.animalfolklore.item.ElementWard.fire(hit);   // 화완포 두루마기·살라만더 장갑
+            boolean resisted = hit.fireImmune() || hit.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE) || ward >= 2;
+            if (!resisted && hit.hurtServer(level, heat, ward == 1 ? HEAT_DAMAGE_AMOUNT * 0.5f : HEAT_DAMAGE_AMOUNT)) {
                 level.sendParticles(ParticleTypes.FLAME, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(),
                         8, hit.getBbWidth() * 0.5, hit.getBbHeight() * 0.4, hit.getBbWidth() * 0.5, 0.02);
             } else if (resisted) {

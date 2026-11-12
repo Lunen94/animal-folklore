@@ -130,6 +130,18 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> SHADOW_CLOAK = ITEMS.registerItem("shadow_cloak",
             props -> new TooltipItem(props, "shadow_cloak", 3), props -> props.stacksTo(1));
 
+    /** 화서의 털 / 살라만더 비늘: 불에 타지 않는 재료. */
+    public static final DeferredItem<Item> FIRE_RAT_FUR = ITEMS.registerSimpleItem("fire_rat_fur", props -> props.fireResistant());
+    public static final DeferredItem<Item> SALAMANDER_SCALE = ITEMS.registerSimpleItem("salamander_scale", props -> props.fireResistant());
+
+    /** 화완포 두루마기: 장신구 몸 칸. 불 피해 -25%, 주작의 열기 절반 (살라만더 장갑과 함께면 열기 완전 차단). */
+    public static final DeferredItem<TooltipItem> FIRE_RAT_ROBE = ITEMS.registerItem("fire_rat_robe",
+            props -> new TooltipItem(props, "fire_rat_robe", 4), props -> props.stacksTo(1).fireResistant());
+
+    /** 살라만더 비늘 장갑: 장신구 손 칸. 불 피해 -25%, 주작의 열기 절반 (화완포 두루마기와 함께면 열기 완전 차단). */
+    public static final DeferredItem<TooltipItem> SALAMANDER_GLOVES = ITEMS.registerItem("salamander_gloves",
+            props -> new TooltipItem(props, "salamander_gloves", 4), props -> props.stacksTo(1).fireResistant());
+
     /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
             props -> new TooltipItem(props, "lucky_antler_charm", 3), props -> props.stacksTo(1));
@@ -247,6 +259,11 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> BULGASARI_SPAWN_EGG =
             ITEMS.registerItem("bulgasari_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.BULGASARI.get())));
 
+    public static final DeferredItem<SpawnEggItem> FIRE_RAT_SPAWN_EGG =
+            ITEMS.registerItem("fire_rat_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.FIRE_RAT.get())));
+    public static final DeferredItem<SpawnEggItem> SALAMANDER_SPAWN_EGG =
+            ITEMS.registerItem("salamander_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.SALAMANDER.get())));
+
     public static final DeferredItem<SpawnEggItem> VERMILION_BIRD_SPAWN_EGG =
             ITEMS.registerItem("vermilion_bird_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.VERMILION_BIRD.get())));
 
@@ -272,6 +289,8 @@ public final class ModItems {
                 output.accept(KAPPA_SPAWN_EGG.get());
                 output.accept(EODUKSHINI_SPAWN_EGG.get());
                 output.accept(JACKALOPE_SPAWN_EGG.get());
+                output.accept(FIRE_RAT_SPAWN_EGG.get());
+                output.accept(SALAMANDER_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
                 output.accept(HAETAE_MANE.get());
@@ -279,12 +298,16 @@ public final class ModItems {
                 output.accept(SHADOW_FRAGMENT.get());
                 output.accept(JACKALOPE_ANTLER.get());
                 output.accept(IRON_BRISTLE.get());
+                output.accept(FIRE_RAT_FUR.get());
+                output.accept(SALAMANDER_SCALE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
                 output.accept(REDCAP_BOOTS.get());
                 output.accept(KAPPA_DISH.get());
                 output.accept(SHADOW_CLOAK.get());
                 output.accept(LUCKY_ANTLER_CHARM.get());
+                output.accept(FIRE_RAT_ROBE.get());
+                output.accept(SALAMANDER_GLOVES.get());
                 output.accept(BRISTLE_BRACELET.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
@@ -330,6 +353,8 @@ public final class ModItems {
             event.accept(JACKALOPE_SPAWN_EGG);
             event.accept(BULGASARI_SPAWN_EGG);
             event.accept(VERMILION_BIRD_SPAWN_EGG);
+            event.accept(FIRE_RAT_SPAWN_EGG);
+            event.accept(SALAMANDER_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
@@ -338,6 +363,8 @@ public final class ModItems {
             event.accept(SHADOW_FRAGMENT);
             event.accept(JACKALOPE_ANTLER);
             event.accept(IRON_BRISTLE);
+            event.accept(FIRE_RAT_FUR);
+            event.accept(SALAMANDER_SCALE);
             event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);
@@ -358,6 +385,8 @@ public final class ModItems {
             event.accept(KAPPA_DISH);
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
+            event.accept(FIRE_RAT_ROBE);
+            event.accept(SALAMANDER_GLOVES);
             event.accept(BRISTLE_BRACELET);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {

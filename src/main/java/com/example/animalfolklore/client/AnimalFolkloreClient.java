@@ -10,6 +10,10 @@ import com.example.animalfolklore.client.model.BulgasariModel;
 import com.example.animalfolklore.client.renderer.BulgasariRenderer;
 import com.example.animalfolklore.client.renderer.VermilionBirdRenderer;
 import com.example.animalfolklore.client.model.VermilionBirdModel;
+import com.example.animalfolklore.client.model.FireRatModel;
+import com.example.animalfolklore.client.model.SalamanderModel;
+import com.example.animalfolklore.client.renderer.FireRatRenderer;
+import com.example.animalfolklore.client.renderer.SalamanderRenderer;
 import com.example.animalfolklore.client.model.DokkaebiFireModel;
 import com.example.animalfolklore.client.renderer.DokkaebiFireRenderer;
 import com.example.animalfolklore.client.model.KappaModel;
@@ -44,6 +48,8 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
         event.registerLayerDefinition(BulgasariModel.LAYER, BulgasariModel::createBodyLayer);
         event.registerLayerDefinition(VermilionBirdModel.LAYER, VermilionBirdModel::createBodyLayer);
+        event.registerLayerDefinition(FireRatModel.LAYER, FireRatModel::createBodyLayer);
+        event.registerLayerDefinition(SalamanderModel.LAYER, SalamanderModel::createBodyLayer);
         event.registerLayerDefinition(DokkaebiFireModel.LAYER, DokkaebiFireModel::createBodyLayer);
         event.registerLayerDefinition(KappaModel.LAYER, KappaModel::createBodyLayer);
         event.registerLayerDefinition(EodukshiniModel.LAYER, EodukshiniModel::createBodyLayer);
@@ -63,5 +69,7 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.KAPPA.get(), KappaRenderer::new);
         event.registerEntityRenderer(ModEntities.EODUKSHINI.get(), EodukshiniRenderer::new);
         event.registerEntityRenderer(ModEntities.JACKALOPE.get(), JackalopeRenderer::new);
+        event.registerEntityRenderer(ModEntities.FIRE_RAT.get(), FireRatRenderer::new);
+        event.registerEntityRenderer(ModEntities.SALAMANDER.get(), SalamanderRenderer::new);
     }
 }

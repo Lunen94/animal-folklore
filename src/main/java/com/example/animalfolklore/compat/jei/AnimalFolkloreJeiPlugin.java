@@ -39,6 +39,12 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.BLUE_EMBER.get(), "blue_ember", 2);
         info(registration, ModItems.SHADOW_FRAGMENT.get(), "shadow_fragment", 2);
         info(registration, ModItems.JACKALOPE_ANTLER.get(), "jackalope_antler", 2);
+        info(registration, ModItems.FIRE_RAT_SPAWN_EGG.get(), "fire_rat_spawn_egg", 3);
+        info(registration, ModItems.SALAMANDER_SPAWN_EGG.get(), "salamander_spawn_egg", 3);
+        info(registration, ModItems.FIRE_RAT_FUR.get(), "fire_rat_fur", 2);
+        info(registration, ModItems.SALAMANDER_SCALE.get(), "salamander_scale", 2);
+        info(registration, ModItems.FIRE_RAT_ROBE.get(), "fire_rat_robe", 2);
+        info(registration, ModItems.SALAMANDER_GLOVES.get(), "salamander_gloves", 2);
         info(registration, ModItems.KAPPA_DISH.get(), "kappa_dish", 2);
         info(registration, ModItems.SHADOW_CLOAK.get(), "shadow_cloak", 2);
         info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);

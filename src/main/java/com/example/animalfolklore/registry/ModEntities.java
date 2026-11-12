@@ -9,6 +9,8 @@ import com.example.animalfolklore.entity.RedcapEntity;
 import com.example.animalfolklore.entity.DokkaebiFireEntity;
 import com.example.animalfolklore.entity.EodukshiniEntity;
 import com.example.animalfolklore.entity.JackalopeEntity;
+import com.example.animalfolklore.entity.FireRatEntity;
+import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.BulgasariEntity;
 import com.example.animalfolklore.entity.VermilionBirdEntity;
@@ -65,7 +67,17 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("jackalope", JackalopeEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.5f, 0.6f).eyeHeight(0.45f).clientTrackingRange(8));
 
+    /** 살라만더: 불 속에 사는 도마뱀. 0.8 x 0.5 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SalamanderEntity>> SALAMANDER =
+            ENTITY_TYPES.registerEntityType("salamander", SalamanderEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.8f, 0.5f).eyeHeight(0.35f).fireImmune().clientTrackingRange(8));
+
     // ---- 중립 ----
+
+    /** 화서(불쥐): 털로 화완포를 짜는 불의 쥐 (중립). 0.5 x 0.4 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<FireRatEntity>> FIRE_RAT =
+            ENTITY_TYPES.registerEntityType("fire_rat", FireRatEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.5f, 0.4f).eyeHeight(0.3f).fireImmune().clientTrackingRange(8));
 
     /** 해태: 한옥 마을 대문을 지키는 수호수. 자연 스폰 없이 한옥 마을 구조물에만 석상으로 배치된다. */
     public static final DeferredHolder<EntityType<?>, EntityType<HaetaeEntity>> HAETAE =
@@ -112,6 +124,8 @@ public final class ModEntities {
         event.put(EODUKSHINI.get(), EodukshiniEntity.createAttributes().build());
         event.put(JACKALOPE.get(), JackalopeEntity.createAttributes().build());
         event.put(BULGASARI.get(), BulgasariEntity.createAttributes().build());
+        event.put(FIRE_RAT.get(), FireRatEntity.createAttributes().build());
+        event.put(SALAMANDER.get(), SalamanderEntity.createAttributes().build());
         event.put(VERMILION_BIRD.get(), VermilionBirdEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
@@ -138,6 +152,15 @@ public final class ModEntities {
         // 불가사리: 동굴 깊은 곳(높이 40 아래)의 어두운 곳에서만
         event.register(BULGASARI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> pos.getY() < 40 && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 화서·살라만더: 네더와 화산 둥지, 밝기와 상관없이 (평화로움이 아닐 때)
+        event.register(FIRE_RAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                        && Mob.checkMobSpawnRules(type, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(SALAMANDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                        && Mob.checkMobSpawnRules(type, level, reason, pos, random),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
         event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
