@@ -32,7 +32,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.Level;
@@ -44,7 +43,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * 불사조 (서양 설화) - 죽어도 자신의 재에서 다시 태어나는 불새.
  * <ul>
- *   <li>사바나 고원·악지에 드물게 나타난다. 블레이즈 가루를 먹이면 1/3 확률로 길들여진다.</li>
+ *   <li>사바나 고원·악지에 드물게 나타난다. 불사조 먹이(달콤한 열매·발광 열매·꿀)를 먹이면 1/3 확률로 길들여진다. 길들인 뒤에 먹이면 체력 10 회복.</li>
  *   <li>길들이면 주인을 따라 날아다니고, 맨손 우클릭으로 앉히거나 일으킨다.</li>
  *   <li>주인을 공격한 자, 주인이 공격한 상대를 할퀴어 불을 붙인다.</li>
  *   <li><b>환생</b>: 쓰러지면 불꽃과 함께 그 자리에서 다시 태어난다 (5분에 한 번).</li>
@@ -153,7 +152,15 @@ public class PhoenixEntity extends TamableAnimal {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!this.isTame() && stack.is(Items.BLAZE_POWDER)) {
+        if (this.isTame() && stack.is(ModItems.PHOENIX_TREAT.get()) && this.getHealth() < this.getMaxHealth()) {
+            if (!this.level().isClientSide()) {
+                this.usePlayerItem(player, hand, stack);
+                this.heal(10.0f);
+                this.playSound(SoundEvents.PARROT_EAT, 1.0f, 0.8f);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (!this.isTame() && stack.is(ModItems.PHOENIX_TREAT.get())) {
             if (!this.level().isClientSide()) {
                 this.usePlayerItem(player, hand, stack);
                 if (this.random.nextInt(3) == 0) {

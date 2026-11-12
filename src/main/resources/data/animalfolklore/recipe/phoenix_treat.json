@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:sweet_berries",
+    "G": "minecraft:glow_berries",
+    "H": "minecraft:honey_bottle"
+  },
+  "pattern": [
+    "SGS",
+    "GHG",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:phoenix_treat"
+  }
+}

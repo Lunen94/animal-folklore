@@ -33,6 +33,9 @@ public final class ModItems {
     public static final DeferredItem<Item> PHOENIX_FEATHER = ITEMS.registerSimpleItem("phoenix_feather",
             props -> props.fireResistant());
 
+    /** 불사조 먹이: 달콤한 열매·발광 열매·꿀로 만든다. 불사조를 길들이고, 길들인 불사조를 치료한다. */
+    public static final DeferredItem<Item> PHOENIX_TREAT = ITEMS.registerSimpleItem("phoenix_treat");
+
     /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
@@ -69,6 +72,7 @@ public final class ModItems {
                 output.accept(PHOENIX_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
+                output.accept(PHOENIX_TREAT.get());
                 output.accept(PHOENIX_FEATHER.get());
                 output.accept(PHOENIX_ASHES.get());
                 output.accept(STRAW.get());
@@ -96,6 +100,7 @@ public final class ModItems {
             event.accept(CHUPACABRA_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
+            event.accept(PHOENIX_TREAT);
             event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
