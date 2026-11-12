@@ -73,7 +73,7 @@ public final class ModItems {
             p -> p.rarity(Rarity.RARE).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.0f).alwaysEdible().build()));
 
-    /** 불로장생 영약: 강한 몹의 재료로 빚는다. 마시면 최대 체력 +1칸 (최대 6). */
+    /** 불로장생 영약: 산삼·천도복숭아·꿀병·황금 사과·불사조 깃털로 빚는다 (강한 몹 재료는 나중에 추가). 마시면 최대 체력 +1칸 (최대 6). */
     public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> ELIXIR_OF_LIFE = ITEMS.registerItem("elixir_of_life",
             p -> new com.example.animalfolklore.item.LifeFoodItem(p, "elixir_of_life", com.example.animalfolklore.item.LifeBonus.Source.ELIXIR),
             p -> p.stacksTo(16).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)

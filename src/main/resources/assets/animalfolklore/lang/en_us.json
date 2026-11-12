@@ -183,7 +183,7 @@
   "tooltip.animalfolklore.peach_of_immortality.0": "Eat: +1 max heart (up to 6 from peaches)",
   "tooltip.animalfolklore.peach_of_immortality.1": "Said to ripen once every three thousand years in the immortals' orchard",
   "tooltip.animalfolklore.elixir_of_life.0": "Drink: +1 max heart (up to 6 from elixirs)",
-  "tooltip.animalfolklore.elixir_of_life.1": "Brewed from the strength of haetae, bulgasari and phoenix",
+  "tooltip.animalfolklore.elixir_of_life.1": "Ginseng and the peach of immortality, brewed with a phoenix's strength",
   "life_source.animalfolklore.ginseng": "Wild Ginseng",
   "life_source.animalfolklore.peach": "Peach of Immortality",
   "life_source.animalfolklore.elixir": "Elixir of Eternal Youth",
@@ -197,6 +197,6 @@
   "jei.animalfolklore.info.wild_ginseng.1": "Eating it permanently adds 1 max heart (kept on death). Up to 6 from ginseng (10 to 16 hearts).",
   "jei.animalfolklore.info.peach_of_immortality.0": "Traded by master farmers (level 5) for 24 emeralds, and rarely by wandering traders for 32 emeralds.",
   "jei.animalfolklore.info.peach_of_immortality.1": "Eating it permanently adds 1 max heart. Up to 6 from peaches (up to 22 hearts).",
-  "jei.animalfolklore.info.elixir_of_life.0": "Brewed from a Haetae Mane, a Bulgasari Iron Bristle, a Phoenix Feather, a glistering melon slice and a honey bottle.",
+  "jei.animalfolklore.info.elixir_of_life.0": "Brewed from Wild Ginseng, a Peach of Immortality, a honey bottle, a golden apple and a Phoenix Feather (shapeless).",
   "jei.animalfolklore.info.elixir_of_life.1": "Drinking it permanently adds 1 max heart. Up to 6 from elixirs (up to 28 hearts). The four spirits of the Four Symbols raise it to 40."
 }

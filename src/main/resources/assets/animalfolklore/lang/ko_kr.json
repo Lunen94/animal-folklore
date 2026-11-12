@@ -183,7 +183,7 @@
   "tooltip.animalfolklore.peach_of_immortality.0": "먹으면 최대 체력 +1칸 (천도복숭아로 최대 6칸)",
   "tooltip.animalfolklore.peach_of_immortality.1": "하늘 신선의 과수원에서 삼천 년에 한 번 열린다는 복숭아",
   "tooltip.animalfolklore.elixir_of_life.0": "마시면 최대 체력 +1칸 (영약으로 최대 6칸)",
-  "tooltip.animalfolklore.elixir_of_life.1": "해태·불가사리·불사조의 기운을 달인 약",
+  "tooltip.animalfolklore.elixir_of_life.1": "산삼과 천도복숭아에 불사조의 기운을 더해 달인 약",
   "life_source.animalfolklore.ginseng": "산삼",
   "life_source.animalfolklore.peach": "천도복숭아",
   "life_source.animalfolklore.elixir": "불로장생 영약",
@@ -197,6 +197,6 @@
   "jei.animalfolklore.info.wild_ginseng.1": "먹으면 최대 체력이 영구히 +1칸 (죽어도 유지). 산삼으로는 6칸까지 (기본 10칸 → 16칸).",
   "jei.animalfolklore.info.peach_of_immortality.0": "농부 장인(5단계)과 에메랄드 24개, 떠돌이 상인과 드물게 에메랄드 32개에 거래.",
   "jei.animalfolklore.info.peach_of_immortality.1": "먹으면 최대 체력이 영구히 +1칸. 천도복숭아로는 6칸까지 (→ 22칸).",
-  "jei.animalfolklore.info.elixir_of_life.0": "해태 갈기 + 불가사리 쇠바늘 + 불사조 깃털 + 반짝이는 수박 + 꿀병으로 빚는다.",
+  "jei.animalfolklore.info.elixir_of_life.0": "산삼 + 천도복숭아 + 꿀병 + 황금 사과 + 불사조 깃털로 빚는다 (모양 없는 조합).",
   "jei.animalfolklore.info.elixir_of_life.1": "마시면 최대 체력이 영구히 +1칸. 영약으로는 6칸까지 (→ 28칸). 사방신의 진기 4종을 더하면 40칸까지."
 }

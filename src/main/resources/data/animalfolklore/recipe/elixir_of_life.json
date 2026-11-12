@@ -2,11 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "animalfolklore:haetae_mane",
-    "animalfolklore:iron_bristle",
-    "animalfolklore:phoenix_feather",
-    "minecraft:glistering_melon_slice",
-    "minecraft:honey_bottle"
+    "animalfolklore:wild_ginseng",
+    "animalfolklore:peach_of_immortality",
+    "minecraft:honey_bottle",
+    "minecraft:golden_apple",
+    "animalfolklore:phoenix_feather"
   ],
   "result": {
     "count": 1,
