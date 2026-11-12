@@ -104,6 +104,9 @@ public class BlackTortoiseEntity extends Monster {
 
     private record Spike(Vec3 pos, int height, int fuse) {}
 
+    /** 연못에서 기어 나오는 중 (블록을 뚫고 비스듬히 올라온다). */
+    private boolean climbing;
+
     public BlackTortoiseEntity(EntityType<? extends BlackTortoiseEntity> type, Level level) {
         super(type, level);
         this.xpReward = 500;
@@ -254,8 +257,24 @@ public class BlackTortoiseEntity extends Monster {
             dx *= max / d;
             dz *= max / d;
         }
+        double x = c.x + dx, z = c.z + dz;
+        if (!this.flooded) {
+            // 물이 차기 전에는 북쪽 연못에 빠지지 않게 가장자리 밖으로
+            Vec3 pc = this.poolCenter();
+            double px = x - pc.x, pz = z - pc.z, pd = Math.sqrt(px * px + pz * pz);
+            double min = BlackTortoiseTemplePiece.POOL_R + 6.0;
+            if (pd < min) {
+                if (pd < 0.01) {
+                    px = 0.0;
+                    pz = 1.0;
+                    pd = 1.0;
+                }
+                x = pc.x + px / pd * min;
+                z = pc.z + pz / pd * min;
+            }
+        }
         double y = Mth.clamp(p.y, this.floorY() + 1.0, this.floorY() + H - 10.0);
-        return new Vec3(c.x + dx, y, c.z + dz);
+        return new Vec3(x, y, z);
     }
 
     // ------------------------------------------------------------------ 매 틱
@@ -283,6 +302,17 @@ public class BlackTortoiseEntity extends Monster {
         this.updateBossBar(level);
         this.updateTarget(level);
         this.tickSpikes(level);
+        if (this.getState() != EMERGING && this.getState() != RETURNING && !this.flooded && !this.climbing
+                && this.getY() < this.floorY() + 0.5 && this.hasTemple(level)) {
+            this.climbing = true; // 연못에 빠졌다
+        }
+        if (this.climbing) {
+            this.tickClimb(level);
+            if (this.phaseTwo) {
+                this.tickFrost(level);
+            }
+            return;
+        }
         if (!this.phaseTwo && this.getState() != EMERGING && this.getHealth() < this.getMaxHealth() * 0.5f) {
             this.enterPhaseTwo(level);
         }
@@ -426,10 +456,39 @@ public class BlackTortoiseEntity extends Monster {
         }
         if (this.getY() >= this.floorY() + 1.0) {
             this.setPos(this.getX(), this.floorY() + 1.0, this.getZ());
-            this.noPhysics = false;
             this.roar(level);
+            this.climbing = true; // 연못 밖(남쪽, 제단 쪽)으로 걸어 나온다
             this.setState(ROAMING);
-            this.attackCooldown = 40;
+            this.attackCooldown = 60;
+        }
+    }
+
+    /** 연못 밖 남쪽으로 비스듬히 올라온다. */
+    private void tickClimb(ServerLevel level) {
+        this.noPhysics = true;
+        Vec3 pc = this.poolCenter();
+        double px = this.getX() - pc.x, pz = this.getZ() - pc.z, pd = Math.sqrt(px * px + pz * pz);
+        if (pd < 0.5) {
+            px = 0.0;
+            pz = 1.0;
+            pd = 1.0;
+        }
+        double min = BlackTortoiseTemplePiece.POOL_R + 6.0;
+        double nx = this.getX(), nz = this.getZ();
+        if (pd < min) {
+            nx += px / pd * 0.25;
+            nz += pz / pd * 0.25;
+            this.faceYaw((float) (Mth.atan2(pz, px) * Mth.RAD_TO_DEG) - 90.0f, 0.1f);
+        }
+        double ny = Math.min(this.floorY() + 1.0, this.getY() + 0.12);
+        this.setDeltaMovement(Vec3.ZERO);
+        this.setPos(nx, ny, nz);
+        if (this.tickCount % 4 == 0) {
+            level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.floorY() + 1.2, this.getZ(), 30, 4.0, 0.2, 4.0, 0.2);
+        }
+        if (pd >= min && ny >= this.floorY() + 1.0) {
+            this.noPhysics = false;
+            this.climbing = false;
         }
     }
 
