@@ -1,6 +1,7 @@
 package com.example.animalfolklore;
 
 import com.example.animalfolklore.entity.PhoenixEvents;
+import com.example.animalfolklore.item.DewCollecting;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
@@ -30,6 +31,7 @@ public class AnimalFolklore {
         ModVillagers.register(modEventBus);
         ModStructures.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(DewCollecting::onRightClickBlock);
     }
 
     public static Identifier id(String path) {

@@ -18,5 +18,8 @@
   "item.animalfolklore.phoenix_ashes": "Phoenix Ashes",
   "item.animalfolklore.phoenix_treat": "Pill of Immortality",
   "item.animalfolklore.fire_essence": "Essence of Fire",
-  "message.animalfolklore.phoenix_awakened": "Your phoenix has awakened its true flame!"
+  "message.animalfolklore.phoenix_awakened": "Your phoenix has awakened its true flame!",
+  "item.animalfolklore.morning_dew": "Morning Dew",
+  "item.animalfolklore.dawn_essence": "Essence of Dawn",
+  "message.animalfolklore.no_dew": "Dew only gathers at dawn on a clear day, under the open sky."
 }

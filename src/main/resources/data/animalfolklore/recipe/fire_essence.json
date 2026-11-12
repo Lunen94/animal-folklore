@@ -3,11 +3,13 @@
   "category": "misc",
   "key": {
     "B": "minecraft:blaze_powder",
-    "C": "#minecraft:coals"
+    "C": "#minecraft:coals",
+    "D": "animalfolklore:dawn_essence",
+    "P": "animalfolklore:phoenix_treat"
   },
   "pattern": [
     "BCB",
-    "CBC",
+    "DPD",
     "BCB"
   ],
   "result": {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "animalfolklore:morning_dew",
+    "G": "minecraft:glowstone_dust",
+    "S": "minecraft:sunflower"
+  },
+  "pattern": [
+    "WGW",
+    "GSG",
+    "WGW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:dawn_essence"
+  }
+}

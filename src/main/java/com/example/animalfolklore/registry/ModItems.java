@@ -9,6 +9,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -50,7 +51,15 @@ public final class ModItems {
                                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1)))
                                     .build()));
 
-    /** 불의 정수: 블레이즈 가루와 석탄(목탄)으로 만든다. 길들인 불사조에게 먹이면 진 각성. */
+    /** 아침 이슬: 맑은 날 새벽에 빈 유리병으로 풀·꽃·나뭇잎을 우클릭해 받는다. 조합하면 유리병이 남는다. */
+    public static final DeferredItem<Item> MORNING_DEW = ITEMS.registerSimpleItem("morning_dew",
+            props -> props.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
+
+    /** 새벽의 정수: 아침 이슬 + 발광석 가루(첫 햇살) + 해바라기. 불의 정수의 재료. */
+    public static final DeferredItem<Item> DAWN_ESSENCE = ITEMS.registerSimpleItem("dawn_essence",
+            props -> props.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    /** 불의 정수: 블레이즈 가루·석탄(목탄)·새벽의 정수에 불사의 환단을 넣어 만든다. 길들인 불사조에게 먹이면 진 각성. */
     public static final DeferredItem<Item> FIRE_ESSENCE = ITEMS.registerSimpleItem("fire_essence",
             props -> props.fireResistant().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
@@ -91,6 +100,8 @@ public final class ModItems {
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(PHOENIX_TREAT.get());
+                output.accept(MORNING_DEW.get());
+                output.accept(DAWN_ESSENCE.get());
                 output.accept(FIRE_ESSENCE.get());
                 output.accept(PHOENIX_FEATHER.get());
                 output.accept(PHOENIX_ASHES.get());
@@ -120,6 +131,8 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(PHOENIX_TREAT);
+            event.accept(MORNING_DEW);
+            event.accept(DAWN_ESSENCE);
             event.accept(FIRE_ESSENCE);
             event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
