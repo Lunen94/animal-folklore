@@ -1,0 +1,343 @@
+package com.example.animalfolklore.entity;
+
+import java.util.EnumSet;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.event.EventHooks;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 불가사리 (한국 설화, 고려 말) - 쇠를 먹고 자라는 괴물. 곰의 몸, 코끼리 코, 소 꼬리, 범의 다리, 온몸에 쇠바늘 털.
+ * 쇠붙이로는 죽일 수 없었고, 불로 물리쳤다고 한다.
+ * <ul>
+ *   <li><b>중립</b>: 먼저 건드리지 않으면 공격하지 않는다. 동굴 깊은 곳(높이 40 아래)에서만 드물게 나타난다.</li>
+ *   <li><b>쇠를 먹는다</b>: 맨눈에 보이는 가까운 <b>철광석</b>(5초에 한 번, 돌로 바뀜)과 바닥에 떨어진
+ *       <b>철 주괴·원석·조각·블록</b>만 먹는다. 플레이어가 입고 든 장비는 절대 먹지 않는다.</li>
+ *   <li><b>자란다</b>: 먹은 쇠만큼 커지고(최대 2배) 체력·방어가 오른다.</li>
+ *   <li><b>돌려받기</b>: 먹은 쇠는 몸속에 쌓여, 쓰러뜨리면 <b>1.5배의 철 원석</b>으로 돌아온다.</li>
+ *   <li><b>약점</b>: 쇠로 된 근접 무기는 절반만 들어가고, <b>불 피해는 3배</b>. (납탄 총은 그대로)</li>
+ * </ul>
+ */
+public class BulgasariEntity extends Monster {
+    private static final EntityDataAccessor<Integer> DATA_EATING =
+            SynchedEntityData.defineId(BulgasariEntity.class, EntityDataSerializers.INT);
+    private static final int MAX_IRON = 32;            // 이만큼 먹으면 2배 크기
+    private static final int ORE_COOLDOWN = 100;       // 5초
+    private static final int EAT_ANIM = 20;
+
+    private int ironEaten;
+    private int oreCooldown;
+
+    public BulgasariEntity(EntityType<? extends BulgasariEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 15;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.ARMOR, 8.0)                 // 쇠바늘 털
+                .add(Attributes.MOVEMENT_SPEED, 0.22)
+                .add(Attributes.ATTACK_DAMAGE, 6.0)
+                .add(Attributes.ATTACK_KNOCKBACK, 1.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.FOLLOW_RANGE, 20.0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.3, true));
+        this.goalSelector.addGoal(4, new SeekIronGoal(this));
+        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0f));
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        // 중립: 맞았을 때만 반격한다
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+    }
+
+    // ------------------------------------------------------------------ 상태
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_EATING, 0);
+    }
+
+    /** 먹는 동작 남은 틱. */
+    public int getEatingTicks() {
+        return this.entityData.get(DATA_EATING);
+    }
+
+    public int getIronEaten() {
+        return this.ironEaten;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("IronEaten", this.ironEaten);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.ironEaten = input.getIntOr("IronEaten", 0);
+        this.applyGrowth(false);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.ironEaten == 0 && super.removeWhenFarAway(distanceToClosestPlayer); // 쇠를 먹은 녀석은 남는다
+    }
+
+    /** 먹은 쇠만큼 크기·체력·방어를 올린다. */
+    private void applyGrowth(boolean heal) {
+        double growth = Math.min(this.ironEaten, MAX_IRON) / (double) MAX_IRON; // 0~1
+        setBase(Attributes.SCALE, 1.0 + growth);
+        setBase(Attributes.MAX_HEALTH, 30.0 + growth * 50.0);   // 최대 80
+        setBase(Attributes.ARMOR, 8.0 + growth * 8.0);          // 최대 16
+        setBase(Attributes.ATTACK_DAMAGE, 6.0 + growth * 6.0);  // 최대 12
+        if (heal) {
+            this.heal(4.0f);
+        }
+    }
+
+    private void setBase(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double value) {
+        AttributeInstance instance = this.getAttribute(attribute);
+        if (instance != null) {
+            instance.setBaseValue(value);
+        }
+    }
+
+    // ------------------------------------------------------------------ 쇠 먹기
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(this.level() instanceof ServerLevel level)) {
+            return;
+        }
+        int eating = this.getEatingTicks();
+        if (eating > 0) {
+            this.entityData.set(DATA_EATING, eating - 1);
+        }
+        if (this.oreCooldown > 0) {
+            this.oreCooldown--;
+        }
+        if (this.getTarget() != null || this.tickCount % 10 != 0) {
+            return;
+        }
+        // 바닥에 떨어진 쇠붙이를 먹는다
+        for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(1.5), e -> ironValue(e.getItem()) > 0)) {
+            ItemStack stack = drop.getItem();
+            int units = ironValue(stack) * stack.getCount();
+            this.eat(level, Math.max(1, units / 9), new ItemParticleOption(ParticleTypes.ITEM, stack)); // 주괴 하나 = 1
+            drop.discard();
+            return;
+        }
+        // 맨눈에 보이는 가까운 철광석을 먹는다 (5초에 한 번)
+        if (this.oreCooldown <= 0 && EventHooks.canEntityGrief(level, this)) {
+            BlockPos ore = this.findExposedOre(level, 2);
+            if (ore != null) {
+                BlockState state = level.getBlockState(ore);
+                level.setBlock(ore, state.is(Blocks.DEEPSLATE_IRON_ORE) ? Blocks.DEEPSLATE.defaultBlockState() : Blocks.STONE.defaultBlockState(), 3);
+                this.getLookControl().setLookAt(ore.getX() + 0.5, ore.getY() + 0.5, ore.getZ() + 0.5);
+                this.eat(level, 1, new BlockParticleOption(ParticleTypes.BLOCK, state));
+                this.oreCooldown = ORE_COOLDOWN;
+            }
+        }
+    }
+
+    private void eat(ServerLevel level, int units, net.minecraft.core.particles.ParticleOptions particle) {
+        this.ironEaten = Math.min(this.ironEaten + units, 999);
+        this.applyGrowth(true);
+        this.entityData.set(DATA_EATING, EAT_ANIM);
+        level.sendParticles(particle, this.getX(), this.getY() + this.getBbHeight() * 0.5, this.getZ(), 12, 0.4, 0.3, 0.4, 0.08);
+        this.playSound(SoundEvents.ANVIL_LAND, 0.4f, 1.6f);
+        this.playSound(SoundEvents.GRINDSTONE_USE, 0.8f, 0.6f); // 와작와작
+    }
+
+    /**
+     * 쇠붙이 값 (9 = 주괴 하나). 주괴·원석·조각·블록만, 장비(갑옷·도구·무기)는 아니다.
+     */
+    static int ironValue(ItemStack stack) {
+        Item item = stack.getItem();
+        if (item == Items.IRON_INGOT || item == Items.RAW_IRON) return 9;
+        if (item == Items.IRON_NUGGET) return 1;
+        if (item == Items.IRON_BLOCK || item == Items.RAW_IRON_BLOCK) return 81;
+        return 0;
+    }
+
+    /** 반경 안에서 공기와 맞닿은(맨눈에 보이는) 철광석. */
+    @Nullable BlockPos findExposedOre(Level level, int radius) {
+        BlockPos center = BlockPos.containing(this.getX(), this.getY() + 0.5, this.getZ());
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -1, -radius), center.offset(radius, 2, radius))) {
+            if (!level.getBlockState(pos).is(BlockTags.IRON_ORES)) {
+                continue;
+            }
+            boolean exposed = false;
+            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+                if (level.getBlockState(pos.relative(dir)).isAir()) {
+                    exposed = true;
+                    break;
+                }
+            }
+            double d = pos.distSqr(center);
+            if (exposed && d < bestDist) {
+                bestDist = d;
+                best = pos.immutable();
+            }
+        }
+        return best;
+    }
+
+    // ------------------------------------------------------------------ 전투
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (source.is(DamageTypeTags.IS_FIRE)) {
+            amount *= 3.0f; // 불로 물리친다
+        } else if (source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()
+                && isIronWeapon(attacker.getMainHandItem())) {
+            amount *= 0.5f; // 쇠붙이는 먹어 버린다
+            level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
+            this.playSound(SoundEvents.ANVIL_HIT, 0.5f, 1.8f);
+        }
+        return super.hurtServer(level, source, amount);
+    }
+
+    private static boolean isIronWeapon(ItemStack stack) {
+        Item item = stack.getItem();
+        return item == Items.IRON_SWORD || item == Items.IRON_AXE || item == Items.IRON_PICKAXE
+                || item == Items.IRON_SHOVEL || item == Items.IRON_HOE;
+    }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit) {
+            this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 0.7f);
+        }
+        return hit;
+    }
+
+    /** 먹은 쇠를 1.5배의 철 원석으로 돌려준다 (드롭 테이블의 기본 드롭과 별도). */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (this.level() instanceof ServerLevel level && this.ironEaten > 0) {
+            int raw = Mth.ceil(this.ironEaten * 1.5);
+            while (raw > 0) {
+                int n = Math.min(raw, 64);
+                this.spawnAtLocation(level, new ItemStack(Items.RAW_IRON, n));
+                raw -= n;
+            }
+        }
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return SoundEvents.RAVAGER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.IRON_GOLEM_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.IRON_GOLEM_DEATH;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.7f;
+    }
+
+    /** 근처(8블록)의 맨눈에 보이는 철광석이나 떨어진 쇠붙이 쪽으로 걸어간다. */
+    static class SeekIronGoal extends Goal {
+        private final BulgasariEntity bulgasari;
+        private @Nullable BlockPos goal;
+
+        SeekIronGoal(BulgasariEntity bulgasari) {
+            this.bulgasari = bulgasari;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (bulgasari.getTarget() != null || bulgasari.tickCount % 40 != 0) {
+                return false;
+            }
+            List<ItemEntity> drops = bulgasari.level().getEntitiesOfClass(ItemEntity.class, bulgasari.getBoundingBox().inflate(8.0),
+                    e -> ironValue(e.getItem()) > 0);
+            if (!drops.isEmpty()) {
+                this.goal = drops.get(0).blockPosition();
+                return true;
+            }
+            if (bulgasari.oreCooldown > 0) {
+                return false;
+            }
+            this.goal = bulgasari.findExposedOre(bulgasari.level(), 8);
+            return this.goal != null && bulgasari.findExposedOre(bulgasari.level(), 2) == null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.goal != null && bulgasari.getTarget() == null && !bulgasari.getNavigation().isDone();
+        }
+
+        @Override
+        public void start() {
+            if (this.goal != null) {
+                bulgasari.getNavigation().moveTo(this.goal.getX() + 0.5, this.goal.getY(), this.goal.getZ() + 0.5, 0.9);
+            }
+        }
+
+        @Override
+        public void stop() {
+            this.goal = null;
+        }
+    }
+}

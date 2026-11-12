@@ -10,6 +10,7 @@ import com.example.animalfolklore.entity.DokkaebiFireEntity;
 import com.example.animalfolklore.entity.EodukshiniEntity;
 import com.example.animalfolklore.entity.JackalopeEntity;
 import com.example.animalfolklore.entity.KappaEntity;
+import com.example.animalfolklore.entity.BulgasariEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -70,6 +71,11 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("haetae", HaetaeEntity::new, MobCategory.MISC,
                     builder -> builder.sized(1.2f, 1.6f).eyeHeight(1.35f).passengerAttachments(1.3f).fireImmune().clientTrackingRange(10));
 
+    /** 불가사리: 쇠를 먹고 자라는 괴물 (중립). 1.2 x 1.4 블록 (크기 1 기준, 먹을수록 최대 2배). */
+    public static final DeferredHolder<EntityType<?>, EntityType<BulgasariEntity>> BULGASARI =
+            ENTITY_TYPES.registerEntityType("bulgasari", BulgasariEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(1.2f, 1.4f).eyeHeight(1.1f).clientTrackingRange(10));
+
     // ---- 우호 ----
 
     /**
@@ -97,6 +103,7 @@ public final class ModEntities {
         event.put(KAPPA.get(), KappaEntity.createAttributes().build());
         event.put(EODUKSHINI.get(), EodukshiniEntity.createAttributes().build());
         event.put(JACKALOPE.get(), JackalopeEntity.createAttributes().build());
+        event.put(BULGASARI.get(), BulgasariEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -119,6 +126,10 @@ public final class ModEntities {
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(JACKALOPE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 불가사리: 동굴 깊은 곳(높이 40 아래)의 어두운 곳에서만
+        event.register(BULGASARI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> pos.getY() < 40 && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
         event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);

@@ -57,6 +57,9 @@ public final class ModItems {
     /** 잭알로프 뿔: 행운의 뿔 부적 재료. */
     public static final DeferredItem<Item> JACKALOPE_ANTLER = ITEMS.registerSimpleItem("jackalope_antler");
 
+    /** 불가사리 쇠바늘: 불가사리의 털. 쇠바늘 팔찌 재료. */
+    public static final DeferredItem<Item> IRON_BRISTLE = ITEMS.registerSimpleItem("iron_bristle");
+
     // ---- 장비 ----
 
     /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
@@ -90,6 +93,10 @@ public final class ModItems {
     /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
             props -> new TooltipItem(props, "lucky_antler_charm", 3), props -> props.stacksTo(1));
+
+    /** 쇠바늘 팔찌: 장신구 팔찌 칸. 나를 근접 공격한 상대가 쇠바늘에 찔린다(피해 2). */
+    public static final DeferredItem<TooltipItem> BRISTLE_BRACELET = ITEMS.registerItem("bristle_bracelet",
+            props -> new TooltipItem(props, "bristle_bracelet", 3), props -> props.stacksTo(1));
 
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
@@ -188,6 +195,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> JACKALOPE_SPAWN_EGG =
             ITEMS.registerItem("jackalope_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.JACKALOPE.get())));
 
+    public static final DeferredItem<SpawnEggItem> BULGASARI_SPAWN_EGG =
+            ITEMS.registerItem("bulgasari_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.BULGASARI.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -196,6 +206,7 @@ public final class ModItems {
             .icon(() -> CHUPACABRA_FANG.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(HAETAE_SPAWN_EGG.get());
+                output.accept(BULGASARI_SPAWN_EGG.get());
                 output.accept(PHOENIX_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(JIANGSHI_SPAWN_EGG.get());
@@ -210,12 +221,14 @@ public final class ModItems {
                 output.accept(BLUE_EMBER.get());
                 output.accept(SHADOW_FRAGMENT.get());
                 output.accept(JACKALOPE_ANTLER.get());
+                output.accept(IRON_BRISTLE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
                 output.accept(REDCAP_BOOTS.get());
                 output.accept(KAPPA_DISH.get());
                 output.accept(SHADOW_CLOAK.get());
                 output.accept(LUCKY_ANTLER_CHARM.get());
+                output.accept(BRISTLE_BRACELET.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_WINGS.get());
@@ -254,6 +267,7 @@ public final class ModItems {
             event.accept(KAPPA_SPAWN_EGG);
             event.accept(EODUKSHINI_SPAWN_EGG);
             event.accept(JACKALOPE_SPAWN_EGG);
+            event.accept(BULGASARI_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
@@ -261,6 +275,7 @@ public final class ModItems {
             event.accept(BLUE_EMBER);
             event.accept(SHADOW_FRAGMENT);
             event.accept(JACKALOPE_ANTLER);
+            event.accept(IRON_BRISTLE);
             event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);
@@ -276,6 +291,7 @@ public final class ModItems {
             event.accept(KAPPA_DISH);
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
+            event.accept(BRISTLE_BRACELET);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);

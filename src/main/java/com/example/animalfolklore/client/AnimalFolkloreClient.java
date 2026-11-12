@@ -6,6 +6,8 @@ import com.example.animalfolklore.client.model.HaetaeModel;
 import com.example.animalfolklore.client.model.JiangshiModel;
 import com.example.animalfolklore.client.model.PhoenixModel;
 import com.example.animalfolklore.client.model.RedcapModel;
+import com.example.animalfolklore.client.model.BulgasariModel;
+import com.example.animalfolklore.client.renderer.BulgasariRenderer;
 import com.example.animalfolklore.client.model.DokkaebiFireModel;
 import com.example.animalfolklore.client.renderer.DokkaebiFireRenderer;
 import com.example.animalfolklore.client.model.KappaModel;
@@ -38,6 +40,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(PhoenixModel.LAYER, PhoenixModel::createBodyLayer);
         event.registerLayerDefinition(JiangshiModel.LAYER, JiangshiModel::createBodyLayer);
         event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
+        event.registerLayerDefinition(BulgasariModel.LAYER, BulgasariModel::createBodyLayer);
         event.registerLayerDefinition(DokkaebiFireModel.LAYER, DokkaebiFireModel::createBodyLayer);
         event.registerLayerDefinition(KappaModel.LAYER, KappaModel::createBodyLayer);
         event.registerLayerDefinition(EodukshiniModel.LAYER, EodukshiniModel::createBodyLayer);
@@ -51,6 +54,7 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.PHOENIX.get(), PhoenixRenderer::new);
         event.registerEntityRenderer(ModEntities.JIANGSHI.get(), JiangshiRenderer::new);
         event.registerEntityRenderer(ModEntities.REDCAP.get(), RedcapRenderer::new);
+        event.registerEntityRenderer(ModEntities.BULGASARI.get(), BulgasariRenderer::new);
         event.registerEntityRenderer(ModEntities.DOKKAEBI_FIRE.get(), DokkaebiFireRenderer::new);
         event.registerEntityRenderer(ModEntities.KAPPA.get(), KappaRenderer::new);
         event.registerEntityRenderer(ModEntities.EODUKSHINI.get(), EodukshiniRenderer::new);

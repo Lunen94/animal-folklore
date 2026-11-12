@@ -51,6 +51,10 @@ public final class RelicEvents {
                 && (source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK) || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO));
     }
 
+    private static DamageSource wear(ServerLevel level, Player wearer) {
+        return level.damageSources().thorns(wearer);
+    }
+
     public static boolean isNight(Level level) {
         if (!level.dimensionType().hasSkyLight()) {
             return true; // 네더·엔드는 늘 어둡다
@@ -62,6 +66,12 @@ public final class RelicEvents {
     public static void onDamage(LivingDamageEvent.Post event) {
         DamageSource source = event.getSource();
         LivingEntity victim = event.getEntity();
+        // 쇠바늘 팔찌: 나를 근접 공격한 상대가 찔린다
+        if (victim instanceof Player wearer && source.getEntity() instanceof LivingEntity hitter && hitter != wearer
+                && isMelee(source, hitter) && wearer.level() instanceof ServerLevel wl
+                && Accessories.isWearing(wearer, "bracelet", ModItems.BRISTLE_BRACELET.get())) {
+            hitter.hurtServer(wl, wear(wl, wearer), 2.0f);
+        }
         if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == victim || victim instanceof ArmorStand
                 || event.getNewDamage() <= 0 || !isMelee(source, attacker) || !(attacker.level() instanceof ServerLevel level)) {
             return;

@@ -42,6 +42,9 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.KAPPA_DISH.get(), "kappa_dish", 2);
         info(registration, ModItems.SHADOW_CLOAK.get(), "shadow_cloak", 2);
         info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);
+        info(registration, ModItems.BULGASARI_SPAWN_EGG.get(), "bulgasari_spawn_egg", 4);
+        info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
+        info(registration, ModItems.BRISTLE_BRACELET.get(), "bristle_bracelet", 2);
         // 몹 재료와 장비
         info(registration, ModItems.CHUPACABRA_FANG.get(), "chupacabra_fang", 2);
         info(registration, ModItems.CHUPACABRA_NECKLACE.get(), "chupacabra_necklace", 2);

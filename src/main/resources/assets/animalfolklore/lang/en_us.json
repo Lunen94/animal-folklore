@@ -150,5 +150,20 @@
   "jei.animalfolklore.info.shadow_cloak.0": "Made from 7 Shadow Fragments and black wool.",
   "jei.animalfolklore.info.shadow_cloak.1": "Curios back slot: at night or in the dark (light 7 or less), monsters notice you from half as far. Without Curios, it works when held in the offhand.",
   "jei.animalfolklore.info.lucky_antler_charm.0": "Made from 2 Jackalope Antlers, a rabbit's foot and string.",
-  "jei.animalfolklore.info.lucky_antler_charm.1": "Curios charm slot: Luck I at all times. Without Curios, it works when held in the offhand."
+  "jei.animalfolklore.info.lucky_antler_charm.1": "Curios charm slot: Luck I at all times. Without Curios, it works when held in the offhand.",
+  "entity.animalfolklore.bulgasari": "Bulgasari",
+  "item.animalfolklore.bulgasari_spawn_egg": "Bulgasari Spawn Egg",
+  "item.animalfolklore.iron_bristle": "Bulgasari Iron Bristle",
+  "item.animalfolklore.bristle_bracelet": "Iron Bristle Bracelet",
+  "tooltip.animalfolklore.bristle_bracelet.0": "Bracelet slot (Curios)",
+  "tooltip.animalfolklore.bristle_bracelet.1": "Melee attackers are pricked by iron bristles (2 damage)",
+  "tooltip.animalfolklore.bristle_bracelet.2": "Woven from the fur of the iron-eating beast",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.0": "Bulgasari: a beast that grows by eating iron. A rare neutral mob deep in caves (below Y 40); it won't attack unless provoked.",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "It eats exposed iron ore next to it (one every 5 seconds, turning it to stone) and iron ingots, raw iron, nuggets and blocks lying on the ground, growing up to twice its size (health 30 to 80, armor 8 to 16, attack 6 to 12). It never eats worn or held gear.",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.2": "When defeated it returns 1.5 times the iron it ate as raw iron. Iron melee weapons deal half damage; fire deals triple.",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.3": "Drops: 1-3 raw iron + 1.5 times the iron eaten, 1-2 Bulgasari Iron Bristles (Looting applies).",
+  "jei.animalfolklore.info.iron_bristle.0": "Dropped by bulgasari: 1-2 (+0-1 per Looting level).",
+  "jei.animalfolklore.info.iron_bristle.1": "Used for the Iron Bristle Bracelet (4 bristles).",
+  "jei.animalfolklore.info.bristle_bracelet.0": "Made from 4 Bulgasari Iron Bristles.",
+  "jei.animalfolklore.info.bristle_bracelet.1": "Curios bracelet slot: anything that hits you in melee takes 2 damage. Without Curios, it works when held in the offhand."
 }
