@@ -1,6 +1,7 @@
 package com.example.animalfolklore.registry;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.item.PhoenixAshesItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -28,6 +29,14 @@ public final class ModItems {
     /** 짚: 밀에서 얻는다. 초가 지붕의 재료. */
     public static final DeferredItem<Item> STRAW = ITEMS.registerSimpleItem("straw");
 
+    /** 불사조 깃털: 길들인 불사조가 가끔 떨군다. 화로 연료(블레이즈 막대 1개분), 나중에 총기 모드 소이탄 재료. */
+    public static final DeferredItem<Item> PHOENIX_FEATHER = ITEMS.registerSimpleItem("phoenix_feather",
+            props -> props.fireResistant());
+
+    /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
+    public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
+            PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
+
     // ---- 한옥 건축 블록 ----
 
     public static final DeferredItem<BlockItem> GIWA_TILES = ITEMS.registerSimpleBlockItem("giwa_tiles", ModBlocks.GIWA_TILES);
@@ -46,6 +55,9 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> HAETAE_SPAWN_EGG =
             ITEMS.registerItem("haetae_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.HAETAE.get())));
 
+    public static final DeferredItem<SpawnEggItem> PHOENIX_SPAWN_EGG =
+            ITEMS.registerItem("phoenix_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.PHOENIX.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -54,8 +66,11 @@ public final class ModItems {
             .icon(() -> CHUPACABRA_FANG.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(HAETAE_SPAWN_EGG.get());
+                output.accept(PHOENIX_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
+                output.accept(PHOENIX_FEATHER.get());
+                output.accept(PHOENIX_ASHES.get());
                 output.accept(STRAW.get());
                 output.accept(GIWA_TILES.get());
                 output.accept(GIWA_TILE_STAIRS.get());
@@ -77,9 +92,11 @@ public final class ModItems {
     private static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(HAETAE_SPAWN_EGG);
+            event.accept(PHOENIX_SPAWN_EGG);
             event.accept(CHUPACABRA_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
+            event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);

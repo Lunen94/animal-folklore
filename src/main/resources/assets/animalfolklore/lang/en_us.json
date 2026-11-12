@@ -11,5 +11,9 @@
   "block.animalfolklore.thatch": "Thatch",
   "block.animalfolklore.thatch_stairs": "Thatch Stairs",
   "block.animalfolklore.thatch_slab": "Thatch Slab",
-  "item.animalfolklore.straw": "Straw"
+  "item.animalfolklore.straw": "Straw",
+  "entity.animalfolklore.phoenix": "Phoenix",
+  "item.animalfolklore.phoenix_spawn_egg": "Phoenix Spawn Egg",
+  "item.animalfolklore.phoenix_feather": "Phoenix Feather",
+  "item.animalfolklore.phoenix_ashes": "Phoenix Ashes"
 }

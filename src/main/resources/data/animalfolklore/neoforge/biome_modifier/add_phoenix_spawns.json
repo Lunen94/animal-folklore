@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "spawners": {
+    "type": "animalfolklore:phoenix",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

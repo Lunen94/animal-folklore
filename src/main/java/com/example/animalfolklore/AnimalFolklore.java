@@ -1,5 +1,6 @@
 package com.example.animalfolklore;
 
+import com.example.animalfolklore.entity.PhoenixEvents;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
@@ -10,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 /**
@@ -27,6 +29,7 @@ public class AnimalFolklore {
         ModItems.register(modEventBus);
         ModVillagers.register(modEventBus);
         ModStructures.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
     }
 
     public static Identifier id(String path) {

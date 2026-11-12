@@ -3,6 +3,8 @@ package com.example.animalfolklore.registry;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.entity.ChupacabraEntity;
 import com.example.animalfolklore.entity.HaetaeEntity;
+import com.example.animalfolklore.entity.PhoenixEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -32,6 +34,13 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("haetae", HaetaeEntity::new, MobCategory.MISC,
                     builder -> builder.sized(1.2f, 1.6f).eyeHeight(1.35f).fireImmune().clientTrackingRange(10));
 
+    // ---- 우호 ----
+
+    /** 불사조: 사바나 고원·악지에 드물게 사는 불새. 길들일 수 있다. */
+    public static final DeferredHolder<EntityType<?>, EntityType<PhoenixEntity>> PHOENIX =
+            ENTITY_TYPES.registerEntityType("phoenix", PhoenixEntity::new, MobCategory.CREATURE,
+                    builder -> builder.sized(0.7f, 0.9f).eyeHeight(0.75f).fireImmune().clientTrackingRange(10));
+
     private ModEntities() {}
 
     public static void register(IEventBus modEventBus) {
@@ -43,6 +52,7 @@ public final class ModEntities {
     private static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(CHUPACABRA.get(), ChupacabraEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
+        event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
 
     private static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
@@ -50,5 +60,8 @@ public final class ModEntities {
         // 어떤 바이옴에 나올지는 data/animalfolklore/neoforge/biome_modifier/ 의 JSON이 정한다.
         event.register(CHUPACABRA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
+        event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

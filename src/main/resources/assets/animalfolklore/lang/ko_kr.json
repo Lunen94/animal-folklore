@@ -11,5 +11,9 @@
   "block.animalfolklore.thatch": "초가",
   "block.animalfolklore.thatch_stairs": "초가 계단",
   "block.animalfolklore.thatch_slab": "초가 반 블록",
-  "item.animalfolklore.straw": "짚"
+  "item.animalfolklore.straw": "짚",
+  "entity.animalfolklore.phoenix": "불사조",
+  "item.animalfolklore.phoenix_spawn_egg": "불사조 생성 알",
+  "item.animalfolklore.phoenix_feather": "불사조 깃털",
+  "item.animalfolklore.phoenix_ashes": "불사조의 재"
 }

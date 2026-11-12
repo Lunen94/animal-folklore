@@ -3,8 +3,10 @@ package com.example.animalfolklore.client;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.client.model.ChupacabraModel;
 import com.example.animalfolklore.client.model.HaetaeModel;
+import com.example.animalfolklore.client.model.PhoenixModel;
 import com.example.animalfolklore.client.renderer.ChupacabraRenderer;
 import com.example.animalfolklore.client.renderer.HaetaeRenderer;
+import com.example.animalfolklore.client.renderer.PhoenixRenderer;
 import com.example.animalfolklore.registry.ModEntities;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,11 +23,13 @@ public class AnimalFolkloreClient {
     static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ChupacabraModel.LAYER, ChupacabraModel::createBodyLayer);
         event.registerLayerDefinition(HaetaeModel.LAYER, HaetaeModel::createBodyLayer);
+        event.registerLayerDefinition(PhoenixModel.LAYER, PhoenixModel::createBodyLayer);
     }
 
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.CHUPACABRA.get(), ChupacabraRenderer::new);
         event.registerEntityRenderer(ModEntities.HAETAE.get(), HaetaeRenderer::new);
+        event.registerEntityRenderer(ModEntities.PHOENIX.get(), PhoenixRenderer::new);
     }
 }
