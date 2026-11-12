@@ -380,11 +380,11 @@ public class BlackTortoiseEntity extends Monster {
 
     /** 뱀 머리가 있는 곳 (등 위로 솟아 거북 머리 앞에서 마주 본다). */
     private Vec3 snakeHead() {
-        return this.position().add(this.forward().scale(8.0)).add(0.0, 7.5, 0.0);
+        return this.position().add(this.forward().scale(15.0)).add(0.0, 10.0, 0.0);
     }
 
     private Vec3 turtleHead() {
-        return this.position().add(this.forward().scale(9.5)).add(0.0, 3.0, 0.0);
+        return this.position().add(this.forward().scale(11.5)).add(0.0, 5.5, 0.0);
     }
 
     private void updateTarget(ServerLevel level) {
@@ -539,7 +539,7 @@ public class BlackTortoiseEntity extends Monster {
         }
         for (LivingEntity hit : this.arenaVictims(level)) {
             double d = Math.sqrt(hit.distanceToSqr(this.getX(), hit.getY(), this.getZ()));
-            if (Math.abs(d - this.waveRadius) > 1.3 || hit.getY() > fy + 1.2 || this.hitOnce.contains(hit.getUUID())) {
+            if (Math.abs(d - this.waveRadius) > 1.3 || hit.getY() > fy + 0.6 || this.hitOnce.contains(hit.getUUID())) {
                 continue; // 뛰어서 넘으면 피한다
             }
             this.hitOnce.add(hit.getUUID());
