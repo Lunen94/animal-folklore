@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.example.animalfolklore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "JerMobTooltipMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
