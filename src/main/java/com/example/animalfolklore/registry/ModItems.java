@@ -4,6 +4,14 @@ import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.item.PhoenixAshesItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ToolMaterial;
@@ -96,6 +104,26 @@ public final class ModItems {
     public static final DeferredItem<Item> FIRE_ESSENCE = ITEMS.registerSimpleItem("fire_essence",
             props -> props.fireResistant().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
+    /** 불사조 날개의 겉모습(등에 그려지는 날개 텍스처): assets/animalfolklore/equipment/phoenix_wings.json */
+    public static final ResourceKey<EquipmentAsset> PHOENIX_WINGS_ASSET =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id("phoenix_wings"));
+    public static final TagKey<Item> PHOENIX_WINGS_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_phoenix_wings"));
+
+    /**
+     * 불사조 날개: 겉날개 + 불사조 깃털 8개. 가슴 칸에 입는 겉날개로, 내구도 2배·용암에 타지 않고 불사조 깃털로 고친다.
+     * 활공 중 불꽃 자취와 화염 저항, 스페이스로 날갯짓 가속 (RelicEvents).
+     */
+    public static final DeferredItem<TooltipItem> PHOENIX_WINGS = ITEMS.registerItem("phoenix_wings",
+            props -> new TooltipItem(props, "phoenix_wings", 4),
+            props -> props.durability(864).rarity(Rarity.EPIC).fireResistant()
+                    .component(DataComponents.GLIDER, Unit.INSTANCE)
+                    .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
+                            .setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA)
+                            .setAsset(PHOENIX_WINGS_ASSET)
+                            .setDamageOnHurt(false)
+                            .build())
+                    .repairable(PHOENIX_WINGS_REPAIR));
+
     /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
@@ -150,6 +178,7 @@ public final class ModItems {
                 output.accept(REDCAP_BOOTS.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
+                output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
                 output.accept(DAWN_ESSENCE.get());
@@ -194,6 +223,7 @@ public final class ModItems {
             event.accept(STRAW);
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
+            event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);
             event.accept(HAETAE_NECKLACE);

@@ -96,5 +96,12 @@
   "tooltip.animalfolklore.redcap_boots.1": "신고 있는 동안 늘 신속 I",
   "tooltip.animalfolklore.redcap_boots.2": "무거운 쇠장화인데도 이상하게 발이 가볍다",
   "jei.animalfolklore.info.redcap_boots.0": "레드캡이 8% 확률로 떨군다 (플레이어가 잡을 때, 약탈 I 10%, II 12%, III 14%).",
-  "jei.animalfolklore.info.redcap_boots.1": "장신구 발 칸(Curios)에 신으면 늘 신속 I. Curios가 없으면 왼손에 들고 있을 때 효과."
+  "jei.animalfolklore.info.redcap_boots.1": "장신구 발 칸(Curios)에 신으면 늘 신속 I. Curios가 없으면 왼손에 들고 있을 때 효과.",
+  "item.animalfolklore.phoenix_wings": "불사조 날개",
+  "tooltip.animalfolklore.phoenix_wings.0": "가슴 칸에 입는 겉날개 (내구도 2배, 용암에 타지 않음)",
+  "tooltip.animalfolklore.phoenix_wings.1": "활공 중: 불꽃 자취 + 화염 저항",
+  "tooltip.animalfolklore.phoenix_wings.2": "활공 중 스페이스: 날갯짓 가속 (3초마다, 내구도 2)",
+  "tooltip.animalfolklore.phoenix_wings.3": "불사조 깃털로 수리",
+  "jei.animalfolklore.info.phoenix_wings.0": "겉날개를 불사조 깃털 8개로 감싸 만든다. 가슴 칸에 입는 겉날개로 내구도가 2배이고 용암에 타지 않으며, 모루에서 불사조 깃털로 고친다.",
+  "jei.animalfolklore.info.phoenix_wings.1": "활공하는 동안 불꽃 자취가 남고 화염 저항이 걸린다. 활공 중 스페이스를 누르면 바라보는 쪽으로 날갯짓해 가속한다 (3초마다, 내구도 2)."
 }

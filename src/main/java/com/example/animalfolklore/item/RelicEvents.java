@@ -15,6 +15,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
@@ -32,6 +38,10 @@ public final class RelicEvents {
     private static final int CURSE_TICKS = 6;             // 0.3초
     private static final float CURSE_EXHAUSTION = 1.5f;   // 허기 칸 약 0.4개
     private static final Map<UUID, Long> NECKLACE_READY = new HashMap<>();
+    private static final Map<UUID, Long> WING_BEAT_READY = new HashMap<>();
+    private static final java.util.Set<UUID> JUMP_HELD = new java.util.HashSet<>();
+    private static final long WING_BEAT_COOLDOWN = 60;    // 3초
+    private static final double WING_BEAT_POWER = 0.9;
 
     private RelicEvents() {}
 
@@ -79,18 +89,55 @@ public final class RelicEvents {
         }
     }
 
-    /** 레드캡의 쇠장화: 1초마다 신속 I을 2초씩 걸어 둔다 (벗으면 곧 풀린다). */
+    /**
+     * 매 틱 (서버):
+     * <ul>
+     *   <li>레드캡의 쇠장화: 1초마다 신속 I을 2초씩 걸어 둔다 (벗으면 곧 풀린다).</li>
+     *   <li>불사조 날개: 활공 중 불꽃 자취와 화염 저항. 스페이스를 누르면 날갯짓 가속(3초마다, 내구도 2).</li>
+     * </ul>
+     */
     public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (player.level().isClientSide() || player.tickCount % 20 != 0) {
+        if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
+        if (player.tickCount % 20 == 0 && Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
             player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
+        }
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        boolean jumping = player instanceof ServerPlayer sp && sp.getLastClientInput().jump();
+        boolean wasJumping = JUMP_HELD.contains(player.getUUID());
+        if (jumping) {
+            JUMP_HELD.add(player.getUUID());
+        } else {
+            JUMP_HELD.remove(player.getUUID());
+        }
+        if (!chest.is(ModItems.PHOENIX_WINGS.get()) || !player.isFallFlying()) {
+            return;
+        }
+        if (player.tickCount % 2 == 0) {
+            Vec3 back = player.position().subtract(player.getLookAngle().scale(0.6));
+            level.sendParticles(ParticleTypes.FLAME, back.x, back.y + 0.8, back.z, 2, 0.25, 0.1, 0.25, 0.005);
+        }
+        if (player.tickCount % 20 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, true, false, true));
+        }
+        long now = level.getGameTime();
+        if (jumping && !wasJumping && now >= WING_BEAT_READY.getOrDefault(player.getUUID(), Long.MIN_VALUE)) {
+            WING_BEAT_READY.put(player.getUUID(), now + WING_BEAT_COOLDOWN);
+            Vec3 look = player.getLookAngle();
+            player.setDeltaMovement(player.getDeltaMovement().add(look.scale(WING_BEAT_POWER)));
+            player.hurtMarked = true; // 속도를 클라이언트에 바로 알린다
+            chest.hurtAndBreak(2, player, EquipmentSlot.CHEST);
+            level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.8, player.getZ(), 40, 0.6, 0.3, 0.6, 0.08);
+            level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7f, 1.4f);
+            level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.8f, 1.3f);
         }
     }
 
     public static void forget(UUID player) {
         NECKLACE_READY.remove(player);
+        WING_BEAT_READY.remove(player);
+        JUMP_HELD.remove(player);
     }
 }

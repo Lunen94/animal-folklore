@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF",
+    "FEF",
+    "FFF"
+  ],
+  "key": {
+    "F": "animalfolklore:phoenix_feather",
+    "E": "minecraft:elytra"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:phoenix_wings"
+  }
+}

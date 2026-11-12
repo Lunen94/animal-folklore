@@ -47,6 +47,7 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.PHOENIX_TREAT.get(), "phoenix_treat", 2);
         info(registration, ModItems.PHOENIX_FEATHER.get(), "phoenix_feather", 2);
         info(registration, ModItems.PHOENIX_ASHES.get(), "phoenix_ashes", 2);
+        info(registration, ModItems.PHOENIX_WINGS.get(), "phoenix_wings", 2);
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String name, int lines) {
