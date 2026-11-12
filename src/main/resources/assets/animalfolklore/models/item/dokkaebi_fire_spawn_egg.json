@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animalfolklore:item/dokkaebi_fire_spawn_egg"
+  }
+}

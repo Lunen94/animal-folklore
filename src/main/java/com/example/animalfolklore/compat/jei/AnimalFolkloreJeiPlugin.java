@@ -32,6 +32,16 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.PHOENIX_SPAWN_EGG.get(), "phoenix_spawn_egg", 3);
         info(registration, ModItems.REDCAP_SPAWN_EGG.get(), "redcap_spawn_egg", 3);
         info(registration, ModItems.REDCAP_BOOTS.get(), "redcap_boots", 2);
+        info(registration, ModItems.DOKKAEBI_FIRE_SPAWN_EGG.get(), "dokkaebi_fire_spawn_egg", 3);
+        info(registration, ModItems.KAPPA_SPAWN_EGG.get(), "kappa_spawn_egg", 3);
+        info(registration, ModItems.EODUKSHINI_SPAWN_EGG.get(), "eodukshini_spawn_egg", 3);
+        info(registration, ModItems.JACKALOPE_SPAWN_EGG.get(), "jackalope_spawn_egg", 3);
+        info(registration, ModItems.BLUE_EMBER.get(), "blue_ember", 2);
+        info(registration, ModItems.SHADOW_FRAGMENT.get(), "shadow_fragment", 2);
+        info(registration, ModItems.JACKALOPE_ANTLER.get(), "jackalope_antler", 2);
+        info(registration, ModItems.KAPPA_DISH.get(), "kappa_dish", 2);
+        info(registration, ModItems.SHADOW_CLOAK.get(), "shadow_cloak", 2);
+        info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);
         // 몹 재료와 장비
         info(registration, ModItems.CHUPACABRA_FANG.get(), "chupacabra_fang", 2);
         info(registration, ModItems.CHUPACABRA_NECKLACE.get(), "chupacabra_necklace", 2);

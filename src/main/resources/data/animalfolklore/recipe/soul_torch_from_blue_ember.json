@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E",
+    "S"
+  ],
+  "key": {
+    "E": "animalfolklore:blue_ember",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:soul_torch"
+  }
+}

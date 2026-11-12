@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "FWF",
+    "FFF"
+  ],
+  "key": {
+    "F": "animalfolklore:shadow_fragment",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:shadow_cloak"
+  }
+}

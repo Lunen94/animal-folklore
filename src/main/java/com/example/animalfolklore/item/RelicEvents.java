@@ -101,8 +101,19 @@ public final class RelicEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        if (player.tickCount % 20 == 0 && Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
-            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
+        if (player.tickCount % 20 == 0) {
+            if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
+            }
+            // 갓파의 접시: 물속에서 숨 쉬고 빠르게 헤엄친다
+            if (player.isInWater() && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
+                player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
+                player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, true, false, true));
+            }
+            // 행운의 뿔 부적: 늘 행운 I
+            if (Accessories.isWearing(player, "charm", ModItems.LUCKY_ANTLER_CHARM.get())) {
+                player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 0, true, false, true));
+            }
         }
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean jumping = player instanceof ServerPlayer sp && sp.getLastClientInput().jump();
@@ -132,6 +143,14 @@ public final class RelicEvents {
             level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.8, player.getZ(), 40, 0.6, 0.3, 0.6, 0.08);
             level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7f, 1.4f);
             level.playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.8f, 1.3f);
+        }
+    }
+
+    /** 그림자 망토: 밤이나 어두운 곳(밝기 7 이하)에서는 몬스터가 알아채는 거리가 절반. */
+    public static void onVisibility(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent event) {
+        if (event.getEntity() instanceof Player player && Accessories.isWearing(player, "back", ModItems.SHADOW_CLOAK.get())
+                && (isNight(player.level()) || player.level().getMaxLocalRawBrightness(player.blockPosition()) <= 7)) {
+            event.modifyVisibility(0.5);
         }
     }
 

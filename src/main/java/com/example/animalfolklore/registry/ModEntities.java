@@ -6,6 +6,10 @@ import com.example.animalfolklore.entity.HaetaeEntity;
 import com.example.animalfolklore.entity.JiangshiEntity;
 import com.example.animalfolklore.entity.PhoenixEntity;
 import com.example.animalfolklore.entity.RedcapEntity;
+import com.example.animalfolklore.entity.DokkaebiFireEntity;
+import com.example.animalfolklore.entity.EodukshiniEntity;
+import com.example.animalfolklore.entity.JackalopeEntity;
+import com.example.animalfolklore.entity.KappaEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -39,6 +43,26 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("redcap", RedcapEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.5f, 1.15f).eyeHeight(0.95f).clientTrackingRange(8));
 
+    /** 도깨비불: 떠다니는 푸른 불덩이. 0.5 x 0.5 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DokkaebiFireEntity>> DOKKAEBI_FIRE =
+            ENTITY_TYPES.registerEntityType("dokkaebi_fire", DokkaebiFireEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.5f, 0.5f).eyeHeight(0.25f).fireImmune().clientTrackingRange(8));
+
+    /** 갓파: 강가의 작은 물요괴. 0.6 x 1.2 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<KappaEntity>> KAPPA =
+            ENTITY_TYPES.registerEntityType("kappa", KappaEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 1.2f).eyeHeight(1.0f).clientTrackingRange(8));
+
+    /** 어둑시니: 그림자 요괴. 0.6 x 1.9 블록(크기 1 기준, SCALE 속성으로 0.5~3배). */
+    public static final DeferredHolder<EntityType<?>, EntityType<EodukshiniEntity>> EODUKSHINI =
+            ENTITY_TYPES.registerEntityType("eodukshini", EodukshiniEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 1.9f).eyeHeight(1.7f).clientTrackingRange(10));
+
+    /** 잭알로프: 뿔 달린 산토끼. 0.5 x 0.6 블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<JackalopeEntity>> JACKALOPE =
+            ENTITY_TYPES.registerEntityType("jackalope", JackalopeEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.5f, 0.6f).eyeHeight(0.45f).clientTrackingRange(8));
+
     // ---- 중립 ----
 
     /** 해태: 한옥 마을 대문을 지키는 수호수. 자연 스폰 없이 한옥 마을 구조물에만 석상으로 배치된다. */
@@ -69,6 +93,10 @@ public final class ModEntities {
         event.put(CHUPACABRA.get(), ChupacabraEntity.createAttributes().build());
         event.put(JIANGSHI.get(), JiangshiEntity.createAttributes().build());
         event.put(REDCAP.get(), RedcapEntity.createAttributes().build());
+        event.put(DOKKAEBI_FIRE.get(), DokkaebiFireEntity.createAttributes().build());
+        event.put(KAPPA.get(), KappaEntity.createAttributes().build());
+        event.put(EODUKSHINI.get(), EodukshiniEntity.createAttributes().build());
+        event.put(JACKALOPE.get(), JackalopeEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -81,6 +109,15 @@ public final class ModEntities {
         event.register(JIANGSHI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(REDCAP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 도깨비불은 공중에 떠 있어도 땅 위 어두운 곳에서 생긴다
+        event.register(DOKKAEBI_FIRE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(KAPPA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(EODUKSHINI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(JACKALOPE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 불사조: 낮밤 상관없이 땅 위 아무 데나 (희귀함은 바이옴 수정자의 가중치로 조절).
         event.register(PHOENIX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

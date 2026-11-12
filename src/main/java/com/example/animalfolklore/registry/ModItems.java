@@ -48,6 +48,15 @@ public final class ModItems {
     /** 강시 손톱: 강시가 떨군다. 저주받은 손톱 칼의 재료이자 수리 재료. */
     public static final DeferredItem<Item> JIANGSHI_CLAW = ITEMS.registerSimpleItem("jiangshi_claw");
 
+    /** 푸른 불씨: 도깨비불이 남긴다. 영혼 횃불·영혼 랜턴 재료. */
+    public static final DeferredItem<Item> BLUE_EMBER = ITEMS.registerSimpleItem("blue_ember", props -> props.fireResistant());
+
+    /** 그림자 조각: 어둑시니가 남긴다. 그림자 망토 재료. */
+    public static final DeferredItem<Item> SHADOW_FRAGMENT = ITEMS.registerSimpleItem("shadow_fragment");
+
+    /** 잭알로프 뿔: 행운의 뿔 부적 재료. */
+    public static final DeferredItem<Item> JACKALOPE_ANTLER = ITEMS.registerSimpleItem("jackalope_antler");
+
     // ---- 장비 ----
 
     /** 저주받은 손톱 칼의 재질: 철보다 조금 튼튼하고, 강시 손톱으로 고친다. */
@@ -69,6 +78,18 @@ public final class ModItems {
     /** 레드캡의 쇠장화: 장신구 발 칸. 신고 있는 동안 늘 신속 I (쇠장화를 신고도 빠른 레드캡처럼). */
     public static final DeferredItem<TooltipItem> REDCAP_BOOTS = ITEMS.registerItem("redcap_boots",
             props -> new TooltipItem(props, "redcap_boots", 3), props -> props.stacksTo(1));
+
+    /** 갓파의 접시: 장신구 부적 칸. 물속에서 숨 쉬고 빠르게 헤엄친다. */
+    public static final DeferredItem<TooltipItem> KAPPA_DISH = ITEMS.registerItem("kappa_dish",
+            props -> new TooltipItem(props, "kappa_dish", 3), props -> props.stacksTo(1));
+
+    /** 그림자 망토: 장신구 등 칸. 밤이나 어두운 곳에서 몬스터에게 잘 들키지 않는다. */
+    public static final DeferredItem<TooltipItem> SHADOW_CLOAK = ITEMS.registerItem("shadow_cloak",
+            props -> new TooltipItem(props, "shadow_cloak", 3), props -> props.stacksTo(1));
+
+    /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
+    public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
+            props -> new TooltipItem(props, "lucky_antler_charm", 3), props -> props.stacksTo(1));
 
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
@@ -158,6 +179,15 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> REDCAP_SPAWN_EGG =
             ITEMS.registerItem("redcap_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.REDCAP.get())));
 
+    public static final DeferredItem<SpawnEggItem> DOKKAEBI_FIRE_SPAWN_EGG =
+            ITEMS.registerItem("dokkaebi_fire_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.DOKKAEBI_FIRE.get())));
+    public static final DeferredItem<SpawnEggItem> KAPPA_SPAWN_EGG =
+            ITEMS.registerItem("kappa_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.KAPPA.get())));
+    public static final DeferredItem<SpawnEggItem> EODUKSHINI_SPAWN_EGG =
+            ITEMS.registerItem("eodukshini_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.EODUKSHINI.get())));
+    public static final DeferredItem<SpawnEggItem> JACKALOPE_SPAWN_EGG =
+            ITEMS.registerItem("jackalope_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.JACKALOPE.get())));
+
     // ---- 동물설화 전용 탭 ----
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN_TAB = TABS.register("main", () -> CreativeModeTab.builder()
@@ -170,12 +200,22 @@ public final class ModItems {
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(JIANGSHI_SPAWN_EGG.get());
                 output.accept(REDCAP_SPAWN_EGG.get());
+                output.accept(DOKKAEBI_FIRE_SPAWN_EGG.get());
+                output.accept(KAPPA_SPAWN_EGG.get());
+                output.accept(EODUKSHINI_SPAWN_EGG.get());
+                output.accept(JACKALOPE_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
                 output.accept(HAETAE_MANE.get());
+                output.accept(BLUE_EMBER.get());
+                output.accept(SHADOW_FRAGMENT.get());
+                output.accept(JACKALOPE_ANTLER.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
                 output.accept(REDCAP_BOOTS.get());
+                output.accept(KAPPA_DISH.get());
+                output.accept(SHADOW_CLOAK.get());
+                output.accept(LUCKY_ANTLER_CHARM.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_WINGS.get());
@@ -210,10 +250,17 @@ public final class ModItems {
             event.accept(CHUPACABRA_SPAWN_EGG);
             event.accept(JIANGSHI_SPAWN_EGG);
             event.accept(REDCAP_SPAWN_EGG);
+            event.accept(DOKKAEBI_FIRE_SPAWN_EGG);
+            event.accept(KAPPA_SPAWN_EGG);
+            event.accept(EODUKSHINI_SPAWN_EGG);
+            event.accept(JACKALOPE_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
             event.accept(HAETAE_MANE);
+            event.accept(BLUE_EMBER);
+            event.accept(SHADOW_FRAGMENT);
+            event.accept(JACKALOPE_ANTLER);
             event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);
@@ -226,6 +273,9 @@ public final class ModItems {
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);
+            event.accept(KAPPA_DISH);
+            event.accept(SHADOW_CLOAK);
+            event.accept(LUCKY_ANTLER_CHARM);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);

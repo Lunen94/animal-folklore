@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "animalfolklore:jackalope_antler",
+    "animalfolklore:jackalope_antler",
+    "minecraft:rabbit_foot",
+    "minecraft:string"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:lucky_antler_charm"
+  }
+}
