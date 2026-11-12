@@ -55,7 +55,7 @@ public final class ModItems {
     public static final DeferredItem<Item> MORNING_DEW = ITEMS.registerSimpleItem("morning_dew",
             props -> props.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
 
-    /** 새벽의 정수: 아침 이슬 + 발광석 가루(첫 햇살) + 해바라기. 불의 정수의 재료. */
+    /** 새벽의 정수: 새벽하늘 빛깔(파랑·분홍 염료, 금 조각) + 아침 이슬 + 해바라기 + 발광석(떠오르는 해). 불의 정수의 재료. */
     public static final DeferredItem<Item> DAWN_ESSENCE = ITEMS.registerSimpleItem("dawn_essence",
             props -> props.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
