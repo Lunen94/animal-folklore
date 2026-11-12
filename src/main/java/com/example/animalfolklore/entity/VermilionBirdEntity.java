@@ -159,12 +159,6 @@ public class VermilionBirdEntity extends Monster {
         return false;
     }
 
-    /** 몸보다 훨씬 큰 날개가 화면 밖에서 잘리지 않도록. */
-    @Override
-    public AABB getBoundingBoxForCulling() {
-        return this.getBoundingBox().inflate(16.0, 8.0, 16.0);
-    }
-
     @Override
     public void stopSeenByPlayer(ServerPlayer player) {
         super.stopSeenByPlayer(player);
@@ -172,11 +166,6 @@ public class VermilionBirdEntity extends Monster {
     }
 
     // ------------------------------------------------------------------ 비행 AI
-
-    @Override
-    protected void serverAiStep() {
-        // 길찾기 AI 대신 아래 aiStep의 비행 상태 기계가 움직인다
-    }
 
     @Override
     public void aiStep() {

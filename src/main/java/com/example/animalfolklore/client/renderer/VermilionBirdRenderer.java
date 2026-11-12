@@ -43,6 +43,12 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Phoe
         poseStack.translate(0.0f, 0.3f, 0.0f);
     }
 
+    /** 몸(히트박스)보다 훨씬 큰 날개가 화면 가장자리에서 잘리지 않도록 넓게 잡는다. */
+    @Override
+    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VermilionBirdEntity entity) {
+        return entity.getBoundingBox().inflate(16.0, 8.0, 16.0);
+    }
+
     @Override
     protected int getBlockLightLevel(VermilionBirdEntity entity, BlockPos pos) {
         return 15; // 스스로 타오른다
