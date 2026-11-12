@@ -9,6 +9,7 @@ import com.example.animalfolklore.client.model.RedcapModel;
 import com.example.animalfolklore.client.model.BulgasariModel;
 import com.example.animalfolklore.client.renderer.BulgasariRenderer;
 import com.example.animalfolklore.client.renderer.VermilionBirdRenderer;
+import com.example.animalfolklore.client.model.VermilionBirdModel;
 import com.example.animalfolklore.client.model.DokkaebiFireModel;
 import com.example.animalfolklore.client.renderer.DokkaebiFireRenderer;
 import com.example.animalfolklore.client.model.KappaModel;
@@ -42,6 +43,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(JiangshiModel.LAYER, JiangshiModel::createBodyLayer);
         event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
         event.registerLayerDefinition(BulgasariModel.LAYER, BulgasariModel::createBodyLayer);
+        event.registerLayerDefinition(VermilionBirdModel.LAYER, VermilionBirdModel::createBodyLayer);
         event.registerLayerDefinition(DokkaebiFireModel.LAYER, DokkaebiFireModel::createBodyLayer);
         event.registerLayerDefinition(KappaModel.LAYER, KappaModel::createBodyLayer);
         event.registerLayerDefinition(EodukshiniModel.LAYER, EodukshiniModel::createBodyLayer);

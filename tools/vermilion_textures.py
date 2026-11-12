@@ -1,12 +1,9 @@
-# 주작 텍스처: 불사조(각성) 배치 그대로, 주홍·진홍·금빛 + 검붉은 깃 끝. 제단·아이템도.
+# 주작 텍스처: 엔티티는 vermilion_bird_texture.py (주작 전용 UV), 여기선 제단·아이템.
 import sys, random, math
 from PIL import Image
 out = sys.argv[1]
-src = open("/home/claude/tools/phoenix_textures.py").read()
-exec(src.split("build(NORMAL, 7310, False)")[0])     # faces, build, 팔레트만 가져온다
-VERMILION = dict(stops=[(90, 6, 10), (178, 18, 22), (227, 66, 26), (250, 160, 40), (255, 222, 120)],
-                 belly=(250, 160, 40), white=(255, 246, 200))
-build(VERMILION, 9001, True).save(f"{out}/textures/entity/vermilion_bird.png")
+import subprocess
+subprocess.run([sys.executable, "/home/claude/tools/vermilion_bird_texture.py", out], check=True)
 rnd = random.Random(55)
 def jit(c, a=6): return tuple(max(0, min(255, v + rnd.randint(-a, a))) for v in c) + (255,)
 # 제단: 옆면은 광택 흑암에 붉은 무늬 띠, 윗면은 금테 안의 붉은 새 문양
