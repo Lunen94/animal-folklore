@@ -62,10 +62,10 @@ public class JiangshiEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 22.0)      // 좀비 20
-                .add(Attributes.ARMOR, 3.0)            // 굳은 몸 (좀비 2)
+                .add(Attributes.ARMOR, 2.0)            // 좀비와 같음
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.ATTACK_DAMAGE, 4.0)     // 좀비 3
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.1)
                 .add(Attributes.FOLLOW_RANGE, 20.0);
     }
 
