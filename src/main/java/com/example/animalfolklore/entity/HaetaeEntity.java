@@ -551,7 +551,9 @@ public class HaetaeEntity extends PathfinderMob {
                     stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
                 }
             }
-            owner.sendSystemMessage(Component.translatable("message.animalfolklore.haetae_fallen"), true);
+            if (owner instanceof net.minecraft.server.level.ServerPlayer serverOwner) {
+                serverOwner.sendSystemMessage(Component.translatable("message.animalfolklore.haetae_fallen"), true);
+            }
         }
     }
 
