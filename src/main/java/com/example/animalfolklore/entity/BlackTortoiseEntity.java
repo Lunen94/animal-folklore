@@ -65,7 +65,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>쓰러지거나 떠나면 신전의 물이 빠진다. 아무도 없으면 1분 뒤 연못으로 돌아간다.</li>
  * </ul>
  */
-public class BlackTortoiseEntity extends Monster {
+public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Integer> DATA_STATE =
             SynchedEntityData.defineId(BlackTortoiseEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_SWIMMING =
@@ -107,10 +107,83 @@ public class BlackTortoiseEntity extends Monster {
     /** 연못에서 기어 나오는 중 (블록을 뚫고 비스듬히 올라온다). */
     private boolean climbing;
 
+    // ---- 부위 히트박스 (모델 좌표: x 왼쪽+, y 아래+ (발 = 24), z 앞-) ----
+    /** 뱀 몸의 마디 점 (BlackTortoiseModel.SNAKE 와 같다). */
+    private static final float[][] SNAKE_POINTS = {
+            {3, 16, 13}, {7, 14, 10}, {7.5f, 13, 4}, {5, 11, -1}, {0, 9.5f, -3}, {-5, 11, -4},
+            {-7.5f, 13, -7}, {-7, 10, -11}, {-5, 6, -14}, {-2, 3.5f, -18}, {0, 4.5f, -22}};
+    private static final float MODEL_UNIT = 10.0f / 16.0f;   // 렌더러가 10배로 키운다
+    private final BossPart head;
+    private final BossPart neck;
+    private final BossPart shellTop;
+    private final BossPart[] snakeParts = new BossPart[SNAKE_POINTS.length];
+    private final BossPart snakeHeadPart;
+    private final BossPart[] parts;
+
     public BlackTortoiseEntity(EntityType<? extends BlackTortoiseEntity> type, Level level) {
         super(type, level);
         this.xpReward = 500;
         this.setPersistenceRequired();
+        this.head = new BossPart(this, "head", 3.5f, 3.5f, 1.5f);          // 약점: 1.5배
+        this.neck = new BossPart(this, "neck", 3.0f, 3.0f, 1.0f);
+        this.shellTop = new BossPart(this, "shell_top", 6.5f, 3.0f, 1.0f);
+        for (int i = 0; i < SNAKE_POINTS.length; i++) {
+            this.snakeParts[i] = new BossPart(this, "snake_" + i, 2.0f, 2.0f, 1.0f);
+        }
+        this.snakeHeadPart = new BossPart(this, "snake_head", 2.5f, 2.5f, 1.25f);
+        List<BossPart> all = new ArrayList<>(List.of(this.head, this.neck, this.shellTop));
+        all.addAll(List.of(this.snakeParts));
+        all.add(this.snakeHeadPart);
+        this.parts = all.toArray(new BossPart[0]);
+        this.setId(this.getId());
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public net.neoforged.neoforge.entity.PartEntity<?>[] getParts() {
+        return this.parts;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.parts != null) {
+            for (int i = 0; i < this.parts.length; i++) {
+                this.parts[i].setId(id + i + 1);
+            }
+        }
+    }
+
+    @Override
+    public boolean hurtFromPart(ServerLevel level, BossPart part, DamageSource source, float amount) {
+        return this.hurtServer(level, source, amount);
+    }
+
+    /** 모델 좌표의 한 점을 중심으로 부위를 놓는다. */
+    private void placePart(BossPart part, float mx, float my, float mz) {
+        float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+        double left = mx * MODEL_UNIT, forward = -mz * MODEL_UNIT, up = (24.0f - my) * MODEL_UNIT;
+        double x = this.getX() + Mth.cos(yaw) * left - Mth.sin(yaw) * forward;
+        double z = this.getZ() + Mth.sin(yaw) * left + Mth.cos(yaw) * forward;
+        part.moveTo(new Vec3(x, this.getY() + up - part.getBbHeight() * 0.5, z));
+    }
+
+    /** 부위 히트박스를 모델(등딱지 숨기 포함)에 맞춰 옮긴다. 서버·클라이언트 둘 다. */
+    private void tickParts() {
+        boolean shell = this.getState() == SHELL;
+        float drop = shell ? 3.0f : 0.0f;
+        float back = shell ? 5.0f : 0.0f;
+        this.placePart(this.head, 0.0f, 16.5f + drop, -16.5f + back);
+        this.placePart(this.neck, 0.0f, 17.0f + drop, -10.0f + back);
+        this.placePart(this.shellTop, 0.0f, 11.5f + drop, 0.0f);
+        for (int i = 0; i < SNAKE_POINTS.length; i++) {
+            this.placePart(this.snakeParts[i], SNAKE_POINTS[i][0], SNAKE_POINTS[i][1] + drop, SNAKE_POINTS[i][2]);
+        }
+        this.placePart(this.snakeHeadPart, 0.0f, 9.0f + drop, -25.5f);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -282,6 +355,7 @@ public class BlackTortoiseEntity extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
+        this.tickParts();
         if (this.level().isClientSide()) {
             this.clientEffects();
             return;
@@ -410,11 +484,11 @@ public class BlackTortoiseEntity extends Monster {
 
     /** 뱀 머리가 있는 곳 (등 위로 솟아 거북 머리 앞에서 마주 본다). */
     private Vec3 snakeHead() {
-        return this.position().add(this.forward().scale(15.0)).add(0.0, 10.0, 0.0);
+        return this.snakeHeadPart.getBoundingBox().getCenter();
     }
 
     private Vec3 turtleHead() {
-        return this.position().add(this.forward().scale(11.5)).add(0.0, 5.5, 0.0);
+        return this.head.getBoundingBox().getCenter();
     }
 
     private void updateTarget(ServerLevel level) {

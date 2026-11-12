@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>몸에 부딪히면 피해 10. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다.</li>
  * </ul>
  */
-public class VermilionBirdEntity extends Monster {
+public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Integer> DATA_STATE =
             SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.INT);
     public static final int ARRIVING = 0, CIRCLING = 1, BREATH = 2, DIVE = 3, METEOR = 4, LEAVING = 5, FEATHERS = 6;
@@ -86,8 +86,93 @@ public class VermilionBirdEntity extends Monster {
     /** 흩뿌린 불깃: 팔랑이며 떨어지다(landed=false) 땅에 닿으면 fuse 뒤 폭발. */
     private record Feather(Vec3 pos, Vec3 vel, boolean landed, int fuse, int age) {}
 
+    // ---- 부위 히트박스 (모델 좌표: x 왼쪽+, y 아래+ (발 = 24), z 앞-) ----
+    private static final float MODEL_UNIT = 6.0f / 16.0f;   // 렌더러가 6배로 키운다
+    private static final float MODEL_DROP = 1.5f;           // 렌더러가 1.5블록 내려 그린다
+    private final BossPart headPart;
+    private final BossPart neckPart;
+    private final BossPart[] wingParts = new BossPart[6];   // 오른쪽 안·바깥·깃끝, 왼쪽 안·바깥·깃끝
+    private final BossPart tailPart;
+    private final BossPart[] streamerParts = new BossPart[6];
+    private final BossPart[] parts;
+
+    @Override
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public net.neoforged.neoforge.entity.PartEntity<?>[] getParts() {
+        return this.parts;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.parts != null) {
+            for (int i = 0; i < this.parts.length; i++) {
+                this.parts[i].setId(id + i + 1);
+            }
+        }
+    }
+
+    @Override
+    public boolean hurtFromPart(ServerLevel level, BossPart part, DamageSource source, float amount) {
+        return this.hurtServer(level, source, amount);
+    }
+
+    private void placePart(BossPart part, float mx, float my, float mz) {
+        float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+        double left = mx * MODEL_UNIT, forward = -mz * MODEL_UNIT, up = (24.0f - my) * MODEL_UNIT - MODEL_DROP;
+        double x = this.getX() + Mth.cos(yaw) * left - Mth.sin(yaw) * forward;
+        double z = this.getZ() + Mth.sin(yaw) * left + Mth.cos(yaw) * forward;
+        part.moveTo(new Vec3(x, this.getY() + up - part.getBbHeight() * 0.5, z));
+    }
+
+    /** 부위 히트박스를 날갯짓(VermilionBirdModel 과 같은 공식)에 맞춰 옮긴다. 서버·클라이언트 둘 다. */
+    private void tickParts() {
+        float t = this.tickCount;
+        boolean scattering = this.getState() == FEATHERS;
+        float speed = scattering ? 0.6f : 0.22f;
+        float flap = Mth.sin(t * speed), lag = Mth.sin(t * speed - 0.8f);
+        float inner = scattering ? 0.9f + flap * 0.25f : 0.15f + flap * 0.55f;
+        float outer = scattering ? -0.3f + lag * 0.3f : lag * 0.4f;
+        this.placePart(this.headPart, 0.0f, 9.0f, -17.0f);
+        this.placePart(this.neckPart, 0.0f, 12.0f, -11.0f);
+        for (int side = 0; side < 2; side++) {
+            float sx = side == 0 ? -1.0f : 1.0f;
+            // 날개 뿌리 (x 3, y 13.5) 에서 안쪽 12 → 관절, 그 뒤 바깥쪽·깃끝
+            float jx = 3.0f + 12.0f * Mth.cos(inner), jy = 13.5f - 12.0f * Mth.sin(inner);
+            float ix = 3.0f + 6.0f * Mth.cos(inner), iy = 13.5f - 6.0f * Mth.sin(inner);
+            float ox = jx + 6.0f * Mth.cos(inner + outer), oy = jy - 6.0f * Mth.sin(inner + outer);
+            float tx = jx + 16.0f * Mth.cos(inner + outer), ty = jy - 16.0f * Mth.sin(inner + outer);
+            this.placePart(this.wingParts[side * 3], sx * ix, iy, 2.0f);
+            this.placePart(this.wingParts[side * 3 + 1], sx * ox, oy, 4.5f);
+            this.placePart(this.wingParts[side * 3 + 2], sx * tx, ty, 6.0f);
+            // 꼬리 리본: 뿌리에서 바깥쪽 뒤로 흐르다 위로 말린다
+            this.placePart(this.streamerParts[side * 3], sx * 3.5f, 15.0f, 12.5f);
+            this.placePart(this.streamerParts[side * 3 + 1], sx * 6.0f, 14.0f, 21.5f);
+            this.placePart(this.streamerParts[side * 3 + 2], sx * 8.0f, 11.5f, 30.0f);
+        }
+        this.placePart(this.tailPart, 0.0f, 15.0f, 11.0f);
+    }
+
     public VermilionBirdEntity(EntityType<? extends VermilionBirdEntity> type, Level level) {
         super(type, level);
+        this.headPart = new BossPart(this, "head", 2.0f, 2.0f, 1.5f);      // 약점: 1.5배
+        this.neckPart = new BossPart(this, "neck", 1.6f, 1.6f, 1.0f);
+        for (int i = 0; i < 6; i++) {
+            this.wingParts[i] = new BossPart(this, "wing_" + i, 3.5f, 3.0f, 1.0f);
+        }
+        this.tailPart = new BossPart(this, "tail", 3.0f, 1.5f, 1.0f);
+        for (int i = 0; i < 6; i++) {
+            this.streamerParts[i] = new BossPart(this, "streamer_" + i, 2.2f, 2.0f, 1.0f);
+        }
+        java.util.List<BossPart> all = new java.util.ArrayList<>(java.util.List.of(this.headPart, this.neckPart, this.tailPart));
+        all.addAll(java.util.List.of(this.wingParts));
+        all.addAll(java.util.List.of(this.streamerParts));
+        this.parts = all.toArray(new BossPart[0]);
+        this.setId(this.getId());
         this.xpReward = 500;
         this.noPhysics = false;
         this.setPersistenceRequired();
@@ -183,6 +268,7 @@ public class VermilionBirdEntity extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
+        this.tickParts();
         if (this.level().isClientSide()) {
             this.clientEffects();
             return;
