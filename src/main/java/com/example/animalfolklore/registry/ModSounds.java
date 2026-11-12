@@ -25,6 +25,15 @@ public final class ModSounds {
     /** 불사조: 쓰러질 때 높게 꺾이며 잦아드는 울음. */
     public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_DEATH = register("entity.phoenix.death");
 
+    /** 백호: 낮게 시작해 치솟았다 길게 끄는 호랑이 포효 (산에 메아리친다). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_ROAR = register("entity.white_tiger.roar");
+    /** 백호: 평소의 낮은 으르렁. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_GROWL = register("entity.white_tiger.growl");
+    /** 백호: 짧고 거친 으르렁 (맞았을 때·덮칠 때). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_SNARL = register("entity.white_tiger.snarl");
+    /** 백호: 쓰러질 때 길게 잦아드는 포효. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_DEATH = register("entity.white_tiger.death");
+
     private ModSounds() {}
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {

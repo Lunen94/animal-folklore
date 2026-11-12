@@ -60,7 +60,7 @@ public class WhiteTigerAltarBlock extends Block {
         serverLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 0.4, 1.5, 0.4, 0.05);
         serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
         serverLevel.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 3.0f, 0.6f);
-        serverLevel.playSound(null, pos, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 8.0f, 0.5f);
+        serverLevel.playSound(null, pos, com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_ROAR.get(), SoundSource.HOSTILE, 10.0f, 0.9f);
         for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
             nearby.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_summoned").withStyle(ChatFormatting.DARK_AQUA));
         }

@@ -314,5 +314,9 @@
   "jei.animalfolklore.info.white_tiger_spawn_egg.0": "백호: 서쪽을 지키는 쇠의 신수. 몸길이 약 20블록의 흰 호랑이. 체력 1100, 방어 16. 가장 빠르고 사나운 근접형.",
   "jei.animalfolklore.info.white_tiger_spawn_egg.1": "덮치기(0.9초 몸을 낮춘 뒤 뛰어 내리찍기, 18 + 출혈), 발톱 연타(앞쪽 세 번, 10 + 출혈), 꼬리 휘두르기(뒤쪽, 12 + 크게 밀침), 포효(1.5초 굳음 + 어둠).",
   "jei.animalfolklore.info.white_tiger_spawn_egg.2": "체력 절반 이하: 더 빨라지고 쇠칼날 비(1.2초 예고, 14 + 출혈)·쇠창살(땅을 따라 뻗음, 12 + 띄움). 마당엔 칼바람: 1초마다 베임 2 (방어구 무시).",
-  "jei.animalfolklore.info.white_tiger_spawn_egg.3": "드롭: 백호의 진기 1, 백호의 발톱 6~10, 경험치 500. 노릴 상대가 없으면 엎드려 쉬며 회복(피해 1/20), 1분 동안 아무도 없으면 굴로 돌아간다."
+  "jei.animalfolklore.info.white_tiger_spawn_egg.3": "드롭: 백호의 진기 1, 백호의 발톱 6~10, 경험치 500. 노릴 상대가 없으면 엎드려 쉬며 회복(피해 1/20), 1분 동안 아무도 없으면 굴로 돌아간다.",
+  "subtitles.animalfolklore.white_tiger.roar": "백호가 포효한다",
+  "subtitles.animalfolklore.white_tiger.growl": "백호가 으르렁거린다",
+  "subtitles.animalfolklore.white_tiger.snarl": "백호가 으르렁댄다",
+  "subtitles.animalfolklore.white_tiger.death": "백호가 쓰러진다"
 }

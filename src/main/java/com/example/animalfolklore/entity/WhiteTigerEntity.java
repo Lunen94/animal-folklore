@@ -557,7 +557,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             this.leap = new Vec3(d.x / time, 0.04 * time + d.y / time, d.z / time);
             this.setDeltaMovement(this.leap);
             this.airborne = true;
-            this.playSound(SoundEvents.RAVAGER_ROAR, 4.0f, 1.0f);
+            this.playSound(com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_SNARL.get(), 4.0f, 0.9f);
         }
         Vec3 motion = this.getDeltaMovement();
         motion = new Vec3(this.leap.x, motion.y - 0.08, this.leap.z);
@@ -799,8 +799,9 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     }
 
     private void roar(ServerLevel level, boolean big) {
-        level.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, big ? 8.0f : 5.0f, 0.6f);
-        level.playSound(null, this.blockPosition(), SoundEvents.POLAR_BEAR_WARNING, SoundSource.HOSTILE, big ? 6.0f : 4.0f, 0.5f);
+        level.playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_ROAR.get(), SoundSource.HOSTILE, big ? 8.0f : 5.0f,
+                0.95f + this.random.nextFloat() * 0.1f);
+        level.playSound(null, this.blockPosition(), SoundEvents.POLAR_BEAR_WARNING, SoundSource.HOSTILE, big ? 2.5f : 1.5f, 0.45f); // 무게감
         if (big) {
             level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 5.0, this.getZ(), 80, 4.0, 2.0, 4.0, 0.2);
         }
@@ -855,7 +856,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             if (this.deathTime == 1) {
                 this.bossBar.removeAllPlayers();
                 this.strikes.clear();
-                level.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_DEATH, SoundSource.HOSTILE, 6.0f, 0.5f);
+                level.playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_DEATH.get(), SoundSource.HOSTILE, 8.0f, 1.0f);
             }
             if (this.deathTime % 5 == 0) {
                 level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.0, this.getZ(), 30, 4.0, 2.0, 4.0, 0.05);
@@ -886,22 +887,22 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.POLAR_BEAR_AMBIENT;
+        return com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_GROWL.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.POLAR_BEAR_HURT;
+        return com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_SNARL.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.RAVAGER_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return 0.55f + this.random.nextFloat() * 0.1f;
+        return 0.92f + this.random.nextFloat() * 0.16f;
     }
 
     @Override

@@ -64,5 +64,53 @@
     "sounds": [
       "animalfolklore:phoenix/phoenix_death"
     ]
+  },
+  "entity.white_tiger.roar": {
+    "subtitle": "subtitles.animalfolklore.white_tiger.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:white_tiger/roar1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "animalfolklore:white_tiger/roar2",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "entity.white_tiger.growl": {
+    "subtitle": "subtitles.animalfolklore.white_tiger.growl",
+    "sounds": [
+      {
+        "name": "animalfolklore:white_tiger/growl1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "animalfolklore:white_tiger/growl2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.white_tiger.snarl": {
+    "subtitle": "subtitles.animalfolklore.white_tiger.snarl",
+    "sounds": [
+      {
+        "name": "animalfolklore:white_tiger/snarl1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:white_tiger/snarl2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.white_tiger.death": {
+    "subtitle": "subtitles.animalfolklore.white_tiger.death",
+    "sounds": [
+      {
+        "name": "animalfolklore:white_tiger/death",
+        "attenuation_distance": 128
+      }
+    ]
   }
 }
