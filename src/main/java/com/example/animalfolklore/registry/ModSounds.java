@@ -20,6 +20,11 @@ public final class ModSounds {
     /** 주작: 쓰러질 때 길게 꺾이며 잦아드는 울음. */
     public static final DeferredHolder<SoundEvent, SoundEvent> VERMILION_DEATH = register("entity.vermilion_bird.death");
 
+    /** 불사조: 맞았을 때 높고 맑은 "삐!" (주작보다 높고 덜 쉰 소리). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_HURT = register("entity.phoenix.hurt");
+    /** 불사조: 쓰러질 때 높게 꺾이며 잦아드는 울음. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_DEATH = register("entity.phoenix.death");
+
     private ModSounds() {}
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {

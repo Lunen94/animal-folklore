@@ -43,9 +43,6 @@ public class JackalopeEntity extends Monster {
     private static final int DASH = 12;
     private static final int RECOVER = 60;
     private static final float CHARGE_DAMAGE = 5.0f;
-    private static final SoundEvent[] MIMIC = {
-            SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_YES, SoundEvents.WANDERING_TRADER_AMBIENT,
-            SoundEvents.PLAYER_HURT, SoundEvents.RABBIT_AMBIENT, SoundEvents.PLAYER_BURP };
 
     private int recoverTicks;
 
@@ -95,8 +92,7 @@ public class JackalopeEntity extends Monster {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        // 소리 흉내: 대부분은 사람·주민 소리
-        return MIMIC[this.random.nextInt(MIMIC.length)];
+        return SoundEvents.RABBIT_AMBIENT;
     }
 
     @Override
@@ -220,5 +216,11 @@ public class JackalopeEntity extends Monster {
                 jackalope.getNavigation().stop();
             }
         }
+    }
+
+    /** 뿔 달린 산토끼라 보통 토끼보다 조금 낮은 소리. */
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.8f;
     }
 }

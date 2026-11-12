@@ -117,7 +117,7 @@ public class DokkaebiFireEntity extends Monster {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.BLAZE_HURT;
+        return SoundEvents.PLAYER_HURT_ON_FIRE; // 불을 밟았을 때처럼 '치익'
     }
 
     @Override
@@ -127,7 +127,7 @@ public class DokkaebiFireEntity extends Monster {
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * 1.5f;
+        return super.getVoicePitch() * 1.2f;
     }
 
     /** 목표에게 곧장 날아가 닿고, 닿은 뒤엔 잠깐 물러났다 다시 온다. */

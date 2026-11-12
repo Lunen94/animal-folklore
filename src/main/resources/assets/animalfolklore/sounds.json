@@ -50,5 +50,19 @@
         "attenuation_distance": 128
       }
     ]
+  },
+  "entity.phoenix.hurt": {
+    "subtitle": "subtitles.animalfolklore.phoenix.hurt",
+    "sounds": [
+      "animalfolklore:phoenix/phoenix_hurt1",
+      "animalfolklore:phoenix/phoenix_hurt2",
+      "animalfolklore:phoenix/phoenix_hurt3"
+    ]
+  },
+  "entity.phoenix.death": {
+    "subtitle": "subtitles.animalfolklore.phoenix.death",
+    "sounds": [
+      "animalfolklore:phoenix/phoenix_death"
+    ]
   }
 }

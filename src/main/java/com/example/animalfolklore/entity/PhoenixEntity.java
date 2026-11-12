@@ -521,16 +521,17 @@ public class PhoenixEntity extends TamableAnimal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.BLAZE_HURT;
+        return com.example.animalfolklore.registry.ModSounds.PHOENIX_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.BLAZE_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.PHOENIX_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * 0.8f;
+        // 앵무새만 할 땐 높게, 진 각성해 커지면 낮고 굵게
+        return super.getVoicePitch() * (this.isAwakened() ? 0.8f : 1.1f);
     }
 }

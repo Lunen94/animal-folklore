@@ -50,11 +50,11 @@ def screech(dur, f_start, f_peak, f_end, drop=0.75, hoarse=0.55, seed=0, echo=Tr
     sig = sig / (np.abs(sig).max() + 1e-9) * 0.89
     return sig.astype(np.float32)
 
-def save(name, sig):
+def save(name, sig, folder=None):
     raw = f"/tmp/snd/{name}.f32"
     sig.tofile(raw)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", raw,
-                    "-c:a", "libvorbis", "-q:a", "5", f"{out}/{name}.ogg"], check=True)
+                    "-c:a", "libvorbis", "-q:a", "5", f"{folder or out}/{name}.ogg"], check=True)
     np.save(f"/tmp/snd/{name}.npy", sig)
 
 # 평소 울음: 길게 "삐이이이익—" (세 가지)
@@ -69,4 +69,11 @@ save("roar1", screech(2.2, 1900, 2800, 1500, drop=0.65, hoarse=0.65, seed=21))
 save("roar2", screech(2.0, 2000, 3000, 1600, drop=0.7, hoarse=0.62, seed=22))
 # 쓰러질 때: 길게 꺾이며 잦아드는 울음
 save("death", screech(3.2, 2200, 3000, 900, drop=0.55, hoarse=0.6, seed=31))
+# ── 불사조: 더 높고 맑은 새 울음 (쉰 소리 적게) ──
+ph = sys.argv[2] if len(sys.argv) > 2 else out
+os.makedirs(ph, exist_ok=True)
+save("phoenix_hurt1", screech(0.26, 3600, 4300, 3400, drop=0.85, hoarse=0.28, seed=41, echo=False, swell=0.2), ph)
+save("phoenix_hurt2", screech(0.32, 3400, 4100, 3100, drop=0.85, hoarse=0.32, seed=42, echo=False, swell=0.2), ph)
+save("phoenix_hurt3", screech(0.22, 3800, 4500, 3600, drop=0.9, hoarse=0.25, seed=43, echo=False, swell=0.2), ph)
+save("phoenix_death", screech(1.3, 3500, 4200, 1600, drop=0.6, hoarse=0.35, seed=44, echo=True, swell=0.6), ph)
 print("ok")

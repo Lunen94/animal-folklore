@@ -137,7 +137,7 @@
   "jei.animalfolklore.info.eodukshini_spawn_egg.1": "쳐다보며 내려다보면 작아지고, 0.5배까지 줄면 그림자 조각을 남기고 사라진다. 날이 밝아도 사라진다.",
   "jei.animalfolklore.info.eodukshini_spawn_egg.2": "드롭: 그림자 조각 0~1개(약탈 적용), 내려다봐서 없애면 1개.",
   "jei.animalfolklore.info.jackalope_spawn_egg.0": "잭알로프: 밤에 평원·사바나·사막·악지·초원에 나타나는 뿔 달린 산토끼. 체력 8.",
-  "jei.animalfolklore.info.jackalope_spawn_egg.1": "멀찍이서 발을 구르다(0.5초 예고) 뿔로 쏜살같이 들이받는다(피해 5 + 크게 밀침). 들이받은 뒤엔 3초 동안 도망친다. 주민·사람 소리를 흉내 낸다.",
+  "jei.animalfolklore.info.jackalope_spawn_egg.1": "멀찍이서 발을 구르다(0.5초 예고) 뿔로 쏜살같이 들이받는다(피해 5 + 크게 밀침). 들이받은 뒤엔 3초 동안 도망친다.",
   "jei.animalfolklore.info.jackalope_spawn_egg.2": "드롭: 잭알로프 뿔 0~1개(약탈 적용), 토끼 가죽 0~1개, 토끼발 10%(플레이어가 잡을 때).",
   "jei.animalfolklore.info.blue_ember.0": "도깨비불이 떨군다 (50%, 약탈 I 75%).",
   "jei.animalfolklore.info.blue_ember.1": "막대기 위에 놓으면 영혼 횃불 4개, 철 조각 8개로 감싸면 영혼 랜턴.",
@@ -286,5 +286,7 @@
   "subtitles.animalfolklore.vermilion_bird.ambient": "주작이 운다",
   "subtitles.animalfolklore.vermilion_bird.hurt": "주작이 다친다",
   "subtitles.animalfolklore.vermilion_bird.roar": "주작이 포효한다",
-  "subtitles.animalfolklore.vermilion_bird.death": "주작이 쓰러진다"
+  "subtitles.animalfolklore.vermilion_bird.death": "주작이 쓰러진다",
+  "subtitles.animalfolklore.phoenix.hurt": "불사조가 다친다",
+  "subtitles.animalfolklore.phoenix.death": "불사조가 쓰러진다"
 }

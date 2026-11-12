@@ -137,7 +137,7 @@
   "jei.animalfolklore.info.eodukshini_spawn_egg.1": "Look down at it and it shrinks; at 0.5x it vanishes, leaving a Shadow Fragment. It also vanishes at daybreak.",
   "jei.animalfolklore.info.eodukshini_spawn_egg.2": "Drops: 0-1 Shadow Fragment (Looting applies), 1 when made to vanish.",
   "jei.animalfolklore.info.jackalope_spawn_egg.0": "Jackalope: antlered jackrabbit of plains, savannas, deserts, badlands and meadows at night. 8 health.",
-  "jei.animalfolklore.info.jackalope_spawn_egg.1": "Stamps its feet from afar (0.5s warning), then rams you with its antlers (5 damage + strong knockback) and runs away for 3s. It mimics villager and human sounds.",
+  "jei.animalfolklore.info.jackalope_spawn_egg.1": "Stamps its feet from afar (0.5s warning), then rams you with its antlers (5 damage + strong knockback) and runs away for 3s.",
   "jei.animalfolklore.info.jackalope_spawn_egg.2": "Drops: 0-1 Jackalope Antler (Looting applies), 0-1 rabbit hide, rabbit's foot 10% (player kill).",
   "jei.animalfolklore.info.blue_ember.0": "Dropped by Dokkaebi Fire (50%, Looting I 75%).",
   "jei.animalfolklore.info.blue_ember.1": "Place on a stick for 4 soul torches, or surround with 8 iron nuggets for a soul lantern.",
@@ -286,5 +286,7 @@
   "subtitles.animalfolklore.vermilion_bird.ambient": "Vermilion Bird screeches",
   "subtitles.animalfolklore.vermilion_bird.hurt": "Vermilion Bird hurts",
   "subtitles.animalfolklore.vermilion_bird.roar": "Vermilion Bird shrieks",
-  "subtitles.animalfolklore.vermilion_bird.death": "Vermilion Bird dies"
+  "subtitles.animalfolklore.vermilion_bird.death": "Vermilion Bird dies",
+  "subtitles.animalfolklore.phoenix.hurt": "Phoenix hurts",
+  "subtitles.animalfolklore.phoenix.death": "Phoenix dies"
 }
