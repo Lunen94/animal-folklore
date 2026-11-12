@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:blaze_powder",
+    "C": "#minecraft:coals"
+  },
+  "pattern": [
+    "BCB",
+    "CBC",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:fire_essence"
+  }
+}

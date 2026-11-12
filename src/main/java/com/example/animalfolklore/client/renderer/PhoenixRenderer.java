@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 
 public class PhoenixRenderer extends MobRenderer<PhoenixEntity, PhoenixRenderState, PhoenixModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/phoenix.png");
+    private static final Identifier AWAKENED_TEXTURE = AnimalFolklore.id("textures/entity/phoenix_awakened.png");
 
     public PhoenixRenderer(EntityRendererProvider.Context context) {
         super(context, new PhoenixModel(context.bakeLayer(PhoenixModel.LAYER)), 0.35f);
@@ -26,6 +27,7 @@ public class PhoenixRenderer extends MobRenderer<PhoenixEntity, PhoenixRenderSta
         state.flying = entity.isFlying();
         state.sitting = entity.isInSittingPose();
         state.attackProgress = entity.getAttackAnim(partialTick);
+        state.awakened = entity.isAwakened();
     }
 
     /** 스스로 빛나는 불새: 어두운 곳에서도 밝게 그린다 (블레이즈와 같은 방식). */
@@ -36,6 +38,6 @@ public class PhoenixRenderer extends MobRenderer<PhoenixEntity, PhoenixRenderSta
 
     @Override
     public Identifier getTextureLocation(PhoenixRenderState state) {
-        return TEXTURE;
+        return state.awakened ? AWAKENED_TEXTURE : TEXTURE;
     }
 }

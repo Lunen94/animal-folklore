@@ -50,6 +50,10 @@ public final class ModItems {
                                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1)))
                                     .build()));
 
+    /** 불의 정수: 블레이즈 가루와 석탄(목탄)으로 만든다. 길들인 불사조에게 먹이면 진 각성. */
+    public static final DeferredItem<Item> FIRE_ESSENCE = ITEMS.registerSimpleItem("fire_essence",
+            props -> props.fireResistant().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
@@ -87,6 +91,7 @@ public final class ModItems {
                 output.accept(CHUPACABRA_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(PHOENIX_TREAT.get());
+                output.accept(FIRE_ESSENCE.get());
                 output.accept(PHOENIX_FEATHER.get());
                 output.accept(PHOENIX_ASHES.get());
                 output.accept(STRAW.get());
@@ -115,6 +120,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(PHOENIX_TREAT);
+            event.accept(FIRE_ESSENCE);
             event.accept(PHOENIX_FEATHER);
             event.accept(STRAW);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {

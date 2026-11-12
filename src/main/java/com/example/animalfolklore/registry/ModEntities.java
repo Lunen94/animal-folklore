@@ -36,10 +36,14 @@ public final class ModEntities {
 
     // ---- 우호 ----
 
-    /** 불사조: 사바나 고원·악지에 드물게 사는 불새. 길들일 수 있다. */
+    /**
+     * 불사조: 사바나 고원·악지에 드물게 사는 불새. 길들일 수 있다.
+     * 아래 크기는 SCALE 1 기준이고, 실제로는 SCALE 속성으로 0.7배(앵무새 크기) → 각성 후 2배(탈것)가 된다.
+     */
     public static final DeferredHolder<EntityType<?>, EntityType<PhoenixEntity>> PHOENIX =
             ENTITY_TYPES.registerEntityType("phoenix", PhoenixEntity::new, MobCategory.CREATURE,
-                    builder -> builder.sized(0.7f, 0.9f).eyeHeight(0.75f).fireImmune().clientTrackingRange(10));
+                    builder -> builder.sized(0.7f, 0.9f).eyeHeight(0.75f).passengerAttachments(0.62f)
+                            .fireImmune().clientTrackingRange(10));
 
     private ModEntities() {}
 
