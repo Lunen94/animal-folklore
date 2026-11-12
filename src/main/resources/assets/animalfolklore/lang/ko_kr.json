@@ -211,7 +211,7 @@
   "tooltip.animalfolklore.vermilion_spirit.1": "남방을 지키는 불의 신수, 그 기운",
   "message.animalfolklore.vermilion_summoned": "남쪽 하늘이 붉게 타오른다… 주작이 온다!",
   "message.animalfolklore.vermilion_already": "주작이 이미 하늘을 날고 있다",
-  "message.animalfolklore.vermilion_phase_two": "주작이 분노하여 하늘에서 불비를 내린다!",
+  "message.animalfolklore.vermilion_phase_two": "주작이 분노하여 하늘에서 불비를 내린다! 주위가 타오르는 열기로 가득 찬다 — 화염 저항 없이는 버틸 수 없다!",
   "message.animalfolklore.vermilion_reborn": "주작이 불꽃 속에서 다시 태어났다!",
   "message.animalfolklore.vermilion_defeated": "주작이 불꽃이 되어 흩어졌다. 남방의 기운이 남았다.",
   "jei.animalfolklore.info.vermilion_altar.0": "악지·사막에 드물게 솟은 거대한 화산 둥지, 그 분화구 한가운데 섬 위에 있다. 북쪽 다리로 건너간다. (/locate structure animalfolklore:vermilion_volcano)",
@@ -223,5 +223,7 @@
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "주작: 남쪽을 지키는 불의 신수. 날개 폭 약 26블록의 거대 보스. 체력 1000, 방어 20, 불·용암 면역.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.1": "불꽃 숨결(멈춰 서서 불길, 0.5초마다 8 + 불), 급강하(솟구쳤다 내리꽂아 반경 6 폭발, 최대 30), 깃털 뿌리기(불깃 16장이 팔랑이며 떨어져 땅에 닿고 1.5초 뒤 폭발, 각 12), 몸에 부딪히면 10.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.2": "체력 절반 이하: 불비 — 하늘 높이 올라 상대 주변에 불기둥 8개 (1.5초 예고 뒤 20). 처음 쓰러지면 체력 40%로 한 번 되살아난다.",
-  "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "드롭: 주작의 진기 1, 주작의 깃 6~10, 경험치 500. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다."
+  "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "드롭: 주작의 진기 1, 주작의 깃 6~10, 경험치 500. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다.",
+  "death.attack.animalfolklore.vermilion_heat": "%1$s이(가) 주작의 열기에 타 버렸다",
+  "death.attack.animalfolklore.vermilion_heat.player": "%1$s이(가) %2$s의 열기에 타 버렸다"
 }

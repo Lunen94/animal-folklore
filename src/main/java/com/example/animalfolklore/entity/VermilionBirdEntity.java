@@ -60,6 +60,12 @@ public class VermilionBirdEntity extends Monster {
     private static final float METEOR_DAMAGE = 20.0f;
     private static final float CONTACT_DAMAGE = 10.0f;
     private static final float FEATHER_DAMAGE = 12.0f;
+    private static final double HEAT_RADIUS = 36.0;      // 2단계 열기: 수평 반경
+    private static final double HEAT_HEIGHT = 48.0;      // 위아래 범위 (하늘을 도는 주작 아래 땅까지 닿게)
+    private static final float HEAT_DAMAGE_AMOUNT = 2.0f;
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> HEAT_DAMAGE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    com.example.animalfolklore.AnimalFolklore.id("vermilion_heat"));
     private static final int FEATHER_FUSE = 30;         // 땅에 떨어지고 1.5초 뒤 터진다
 
     private final ServerBossEvent bossBar = new ServerBossEvent(Component.translatable("entity.animalfolklore.vermilion_bird"),
@@ -208,6 +214,9 @@ public class VermilionBirdEntity extends Monster {
         }
         if (this.tickCount % 10 == 0) {
             this.contactDamage(level);
+        }
+        if (this.phaseTwo && this.isAlive() && this.getState() != ARRIVING && this.getState() != LEAVING) {
+            this.tickHeatAura(level);
         }
         if (this.tickCount % 24 == 0) {
             this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 4.0f, 0.6f);
@@ -566,6 +575,45 @@ public class VermilionBirdEntity extends Monster {
     private void roar(ServerLevel level) {
         level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 10.0f, 0.7f);
         level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 200, 4.0, 2.0, 4.0, 0.2);
+    }
+
+    /**
+     * 2단계: 타오르는 열기. 주작 둘레(수평 36블록, 위아래 48블록) 안의 생명체는 1초마다 열기 피해 2(하트 1칸)를 받는다.
+     * 불 피해(is_fire)라 화염 저항이 있거나 불에 면역이면 막히고, 방어구는 무시하지만 화염 보호 마법부여는 줄여 준다.
+     */
+    private void tickHeatAura(ServerLevel level) {
+        if (this.tickCount % 20 != 0) {
+            return;
+        }
+        AABB area = this.getBoundingBox().inflate(HEAT_RADIUS, HEAT_HEIGHT, HEAT_RADIUS);
+        DamageSource heat = new DamageSource(
+                level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(HEAT_DAMAGE), this);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, area,
+                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof Player p && p.isCreative()))) {
+            double dx = hit.getX() - this.getX();
+            double dz = hit.getZ() - this.getZ();
+            if (dx * dx + dz * dz > HEAT_RADIUS * HEAT_RADIUS) {
+                continue;
+            }
+            boolean resisted = hit.fireImmune() || hit.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            if (!resisted && hit.hurtServer(level, heat, HEAT_DAMAGE_AMOUNT)) {
+                level.sendParticles(ParticleTypes.FLAME, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(),
+                        8, hit.getBbWidth() * 0.5, hit.getBbHeight() * 0.4, hit.getBbWidth() * 0.5, 0.02);
+            } else if (resisted) {
+                // 화염 저항이 열기를 막아내는 표시: 몸 둘레에 희미한 연기만
+                level.sendParticles(ParticleTypes.SMOKE, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(),
+                        3, hit.getBbWidth() * 0.5, hit.getBbHeight() * 0.4, hit.getBbWidth() * 0.5, 0.0);
+            }
+        }
+        // 공기가 일렁이는 열기: 주작 아래쪽 땅 둘레로 불티가 피어오른다
+        for (int i = 0; i < 24; i++) {
+            double ang = this.random.nextDouble() * Math.PI * 2.0;
+            double r = this.random.nextDouble() * HEAT_RADIUS;
+            double x = this.getX() + Math.cos(ang) * r;
+            double z = this.getZ() + Math.sin(ang) * r;
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+            level.sendParticles(ParticleTypes.SMALL_FLAME, x, y + 0.2, z, 1, 0.2, 0.3, 0.2, 0.01);
+        }
     }
 
     private void enterPhaseTwo(ServerLevel level) {

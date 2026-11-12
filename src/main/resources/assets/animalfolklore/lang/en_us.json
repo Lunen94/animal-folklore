@@ -211,7 +211,7 @@
   "tooltip.animalfolklore.vermilion_spirit.1": "The strength of the fire guardian of the south",
   "message.animalfolklore.vermilion_summoned": "The southern sky burns red... the Vermilion Bird is coming!",
   "message.animalfolklore.vermilion_already": "The Vermilion Bird is already in the sky",
-  "message.animalfolklore.vermilion_phase_two": "Enraged, the Vermilion Bird rains fire from the sky!",
+  "message.animalfolklore.vermilion_phase_two": "Enraged, the Vermilion Bird rains fire from the sky! The air blazes with heat — without fire resistance you will burn!",
   "message.animalfolklore.vermilion_reborn": "The Vermilion Bird is reborn from its flames!",
   "message.animalfolklore.vermilion_defeated": "The Vermilion Bird scatters into flame. The strength of the south remains.",
   "jei.animalfolklore.info.vermilion_altar.0": "Found on the island in the crater of a giant volcano nest, rare in badlands and deserts. Cross by the northern bridge. (/locate structure animalfolklore:vermilion_volcano)",
@@ -223,5 +223,7 @@
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "Vermilion Bird: fire guardian of the south. A giant boss with a ~26-block wingspan. 1000 health, 20 armor, immune to fire and lava.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.1": "Fire breath (hovers and breathes flame, 8 + fire every 0.5s), dive (soars then crashes down, radius-6 blast up to 30), feather scatter (16 burning feathers flutter down and explode 1.5s after landing, 12 each), 10 on body contact.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.2": "Below half health: fire rain — rises high and drops 8 fire pillars around each foe (20 after a 1.5s warning). The first time it falls it is reborn once at 40% health.",
-  "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "Drops: Vermilion Spirit 1, Vermilion Plume 6-10, 500 experience. If no one is around it flies back south after a minute."
+  "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "Drops: Vermilion Spirit 1, Vermilion Plume 6-10, 500 experience. If no one is around it flies back south after a minute.",
+  "death.attack.animalfolklore.vermilion_heat": "%1$s was scorched by the Vermilion Bird's heat",
+  "death.attack.animalfolklore.vermilion_heat.player": "%1$s was scorched by the heat of %2$s"
 }
