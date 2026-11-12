@@ -86,20 +86,7 @@ def build(cap, seed):
 build(CAP_FRESH, 11).save(f"{out}/textures/entity/redcap.png")
 build(CAP_DRY, 11).save(f"{out}/textures/entity/redcap_dry.png")
 
-# 아이템: 레드캡의 모자 (끝이 처진 핏빛 고깔)
-it = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
 rnd = random.Random(5)
-shape = {13: range(2, 14), 12: range(2, 14), 11: range(3, 13), 10: range(4, 12), 9: range(4, 11), 8: range(5, 11),
-         7: range(5, 10), 6: range(6, 10), 5: range(7, 11), 4: range(9, 12), 3: range(10, 13), 2: range(11, 13)}
-for y, xs in shape.items():
-    for x in xs:
-        c = CAP_FRESH[1] if (x + y) % 3 else CAP_FRESH[0]
-        if y >= 12: c = CAP_FRESH[2]
-        it.putpixel((x, y), c + (255,))
-for (x, y) in ((6, 9), (7, 8), (8, 7)): it.putpixel((x, y), (220, 60, 60, 255))   # 젖은 광택
-for (x, y) in ((4, 14), (9, 14), (12, 15)): it.putpixel((x, y), CAP_FRESH[2] + (255,))  # 떨어지는 핏방울
-it.save(f"{out}/textures/item/redcap_cap.png")
-
 egg = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
 for x in range(16):
     for y in range(16):

@@ -31,7 +31,7 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.JIANGSHI_SPAWN_EGG.get(), "jiangshi_spawn_egg", 4);
         info(registration, ModItems.PHOENIX_SPAWN_EGG.get(), "phoenix_spawn_egg", 3);
         info(registration, ModItems.REDCAP_SPAWN_EGG.get(), "redcap_spawn_egg", 3);
-        info(registration, ModItems.REDCAP_CAP.get(), "redcap_cap", 2);
+        info(registration, ModItems.REDCAP_BOOTS.get(), "redcap_boots", 2);
         // 몹 재료와 장비
         info(registration, ModItems.CHUPACABRA_FANG.get(), "chupacabra_fang", 2);
         info(registration, ModItems.CHUPACABRA_NECKLACE.get(), "chupacabra_necklace", 2);

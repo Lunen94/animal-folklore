@@ -58,9 +58,9 @@ public final class ModItems {
     public static final DeferredItem<com.example.animalfolklore.item.HaetaeNecklaceItem> HAETAE_NECKLACE = ITEMS.registerItem("haetae_necklace",
             com.example.animalfolklore.item.HaetaeNecklaceItem::new, props -> props.stacksTo(1).fireResistant());
 
-    /** 레드캡의 모자: 장신구 머리 칸. 근접 공격으로 피해를 주면 잠깐 빨라진다(핏빛 질주). */
-    public static final DeferredItem<TooltipItem> REDCAP_CAP = ITEMS.registerItem("redcap_cap",
-            props -> new TooltipItem(props, "redcap_cap", 3), props -> props.stacksTo(1));
+    /** 레드캡의 쇠장화: 장신구 발 칸. 신고 있는 동안 늘 신속 I (쇠장화를 신고도 빠른 레드캡처럼). */
+    public static final DeferredItem<TooltipItem> REDCAP_BOOTS = ITEMS.registerItem("redcap_boots",
+            props -> new TooltipItem(props, "redcap_boots", 3), props -> props.stacksTo(1));
 
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
@@ -147,7 +147,7 @@ public final class ModItems {
                 output.accept(HAETAE_MANE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
-                output.accept(REDCAP_CAP.get());
+                output.accept(REDCAP_BOOTS.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(PHOENIX_TREAT.get());
@@ -195,7 +195,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
             event.accept(CHUPACABRA_NECKLACE);
-            event.accept(REDCAP_CAP);
+            event.accept(REDCAP_BOOTS);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);

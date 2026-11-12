@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  * <ul>
  *   <li><b>추파카브라 송곳니 목걸이</b> (장신구 목걸이 칸): 근접 공격으로 피해를 주면 체력 1 회복.
  *       총·화살 등 원거리는 안 된다. 휩쓸기로 여럿을 베어도 한 번만 (0.5초 간격).</li>
- *   <li><b>레드캡의 모자</b> (장신구 머리 칸): 근접 공격으로 피해를 주면 3초 동안 신속 I.</li>
+ *   <li><b>레드캡의 쇠장화</b> (장신구 발 칸): 신고 있는 동안 늘 신속 I.</li>
  *   <li><b>저주받은 손톱 칼</b>: 밤에만, 벤 상대를 0.3초 느려짐 + 실명. 대가로 휘두른 사람은 배가 고파진다.</li>
  * </ul>
  */
@@ -68,11 +68,6 @@ public final class RelicEvents {
             }
         }
 
-        // 레드캡의 모자: 피를 묻히면 잠깐 빨라진다
-        if (attacker instanceof Player player && Accessories.isWearing(player, "head", ModItems.REDCAP_CAP.get())) {
-            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 0, false, false, true));
-        }
-
         // 저주받은 손톱 칼: 밤에만 저주가 깨어난다
         if (attacker.getMainHandItem().is(ModItems.CURSED_CLAW_BLADE.get()) && isNight(level)) {
             victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 3), attacker);
@@ -81,6 +76,17 @@ public final class RelicEvents {
             if (attacker instanceof Player player && !player.getAbilities().instabuild) {
                 player.causeFoodExhaustion(CURSE_EXHAUSTION);
             }
+        }
+    }
+
+    /** 레드캡의 쇠장화: 1초마다 신속 I을 2초씩 걸어 둔다 (벗으면 곧 풀린다). */
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide() || player.tickCount % 20 != 0) {
+            return;
+        }
+        if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
         }
     }
 

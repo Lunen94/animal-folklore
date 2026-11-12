@@ -71,5 +71,5 @@ panels = [("사람과 크기 비교", render(q, (380, 480), 9, 230)),
 sheet = Image.new("RGBA", (380 * 4, 520), (30, 34, 32, 255)); dd = ImageDraw.Draw(sheet)
 for i, (lab, p) in enumerate(panels):
     sheet.paste(p, (i * 380, 0)); dd.text((i * 380 + 16, 485), lab, fill=(230, 220, 190), font=FONT)
-it = Image.open(f"{base}/textures/item/redcap_cap.png").resize((96, 96), Image.NEAREST); sheet.paste(it, (380 * 4 - 110, 380), it)
+it = Image.open(f"{base}/textures/item/redcap_boots.png").resize((96, 96), Image.NEAREST); sheet.paste(it, (380 * 4 - 110, 380), it)
 sheet.save(out)

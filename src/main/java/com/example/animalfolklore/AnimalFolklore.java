@@ -36,6 +36,7 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onHaetaeDrops);
         NeoForge.EVENT_BUS.addListener(DewCollecting::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onDamage);
+        NeoForge.EVENT_BUS.addListener(RelicEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
                 RelicEvents.forget(e.getEntity().getUUID()));
     }
