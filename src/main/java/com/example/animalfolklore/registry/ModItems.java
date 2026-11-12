@@ -2,6 +2,7 @@ package com.example.animalfolklore.registry;
 
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.item.PhoenixAshesItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -33,8 +34,9 @@ public final class ModItems {
     public static final DeferredItem<Item> PHOENIX_FEATHER = ITEMS.registerSimpleItem("phoenix_feather",
             props -> props.fireResistant());
 
-    /** 불사조 먹이: 달콤한 열매·발광 열매·꿀로 만든다. 불사조를 길들이고, 길들인 불사조를 치료한다. */
-    public static final DeferredItem<Item> PHOENIX_TREAT = ITEMS.registerSimpleItem("phoenix_treat");
+    /** 불사조 먹이: 달콤한 열매·발광 열매·꿀로 빚은 붉은 환단. 불사조를 길들이고, 길들인 불사조를 치료한다. 은은하게 빛난다. */
+    public static final DeferredItem<Item> PHOENIX_TREAT = ITEMS.registerSimpleItem("phoenix_treat",
+            props -> props.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     /** 불사조의 재: 환생 대기 중에 쓰러진 불사조가 남긴다. 땅에 쓰면 다시 태어난다. */
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
