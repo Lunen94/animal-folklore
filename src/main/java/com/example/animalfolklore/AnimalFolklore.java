@@ -33,6 +33,7 @@ public class AnimalFolklore {
         ModItems.register(modEventBus);
         ModVillagers.register(modEventBus);
         ModStructures.register(modEventBus);
+        com.example.animalfolklore.registry.ModSounds.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDrops);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onHaetaeDrops);

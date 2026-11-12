@@ -282,5 +282,9 @@
   "jei.animalfolklore.info.black_tortoise_spawn_egg.0": "Black Tortoise: guardian of the north and water. A snake-coiled giant tortoise about 20 blocks long. 1200 HP, 30 armor, 20 toughness.",
   "jei.animalfolklore.info.black_tortoise_spawn_egg.1": "Shell retreat (3.5s, takes 1/10 damage and reflects half to melee attackers, shockwave 10), tidal stomp (ring wave along the floor 14, jump over it), ice spikes (16 after 1.5s warning), serpent fang (long bite 12 + poison after 1s).",
   "jei.animalfolklore.info.black_tortoise_spawn_egg.2": "Below half health it floods the temple (about 6s, invulnerable) and swims: whirlpool (pull then bite 18), charge (18), double fang. The temple turns deadly cold: 2 frost damage per second, ignores armor, blocked by cold-weather gear.",
-  "jei.animalfolklore.info.black_tortoise_spawn_egg.3": "Drops: Spirit of the Black Tortoise, 6-10 shell fragments, 500 XP. The water drains when it dies or leaves. Returns to its pool after 1 minute with no one around."
+  "jei.animalfolklore.info.black_tortoise_spawn_egg.3": "Drops: Spirit of the Black Tortoise, 6-10 shell fragments, 500 XP. The water drains when it dies or leaves. Returns to its pool after 1 minute with no one around.",
+  "subtitles.animalfolklore.vermilion_bird.ambient": "Vermilion Bird screeches",
+  "subtitles.animalfolklore.vermilion_bird.hurt": "Vermilion Bird hurts",
+  "subtitles.animalfolklore.vermilion_bird.roar": "Vermilion Bird shrieks",
+  "subtitles.animalfolklore.vermilion_bird.death": "Vermilion Bird dies"
 }

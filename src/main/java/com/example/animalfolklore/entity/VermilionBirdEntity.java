@@ -421,7 +421,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         this.faceTowards(target.position());
         if (this.stateTicks < 20) {
             if (this.stateTicks == 1) {
-                this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 1.3f);
+                this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
             }
             return; // 숨을 들이켠다 (예고)
         }
@@ -458,7 +458,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             this.diveTarget = target.position();
             this.flyTowards(this.diveTarget.add(0.0, 24.0, 0.0), 1.6); // 솟구친다
             if (this.stateTicks == 25) {
-                this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 0.8f);
+                this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
             }
             return;
         }
@@ -501,7 +501,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private void tickMeteor(ServerLevel level) {
         this.flyTowards(this.homeCenter().add(0.0, ORBIT_HEIGHT + 14.0, 0.0), 1.2);
         if (this.stateTicks == 20) {
-            this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 6.0f, 0.6f);
+            this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 6.0f, 0.9f + this.random.nextFloat() * 0.2f);
             List<LivingEntity> victims = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
                     new AABB(this.home).inflate(ARENA, 40.0, ARENA), e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()));
             LivingEntity target = this.getTarget();
@@ -555,7 +555,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         Vec3 over = target != null ? target.position().add(0.0, 16.0, 0.0) : this.homeCenter().add(0.0, ORBIT_HEIGHT, 0.0);
         this.flyTowards(over, 0.8);
         if (this.stateTicks == 10) {
-            this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 5.0f, 1.6f);
+            this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
         }
         if (this.stateTicks >= 15 && this.stateTicks < 47 && this.stateTicks % 2 == 0) {
             Vec3 from = this.position().add(0.0, 2.0, 0.0);
@@ -659,7 +659,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     }
 
     private void roar(ServerLevel level) {
-        level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 10.0f, 0.7f);
+        level.playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), SoundSource.HOSTILE, 10.0f, 0.85f);
         level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 200, 4.0, 2.0, 4.0, 0.2);
     }
 
@@ -764,7 +764,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 2.0, this.getZ(), 40, 3.0, 2.0, 3.0, 0.1);
             }
             if (this.deathTime == 1) {
-                level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 6.0f, 1.2f);
+                level.playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.VERMILION_DEATH.get(), SoundSource.HOSTILE, 8.0f, 1.0f);
                 this.bossBar.removeAllPlayers();
             }
             if (this.deathTime >= 80 && !this.isRemoved()) {
@@ -797,22 +797,22 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.ENDER_DRAGON_AMBIENT;
+        return com.example.animalfolklore.registry.ModSounds.VERMILION_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ENDER_DRAGON_HURT;
+        return com.example.animalfolklore.registry.ModSounds.VERMILION_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENDER_DRAGON_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.VERMILION_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return 1.4f;
+        return 0.9f + this.random.nextFloat() * 0.2f;
     }
 
     @Override

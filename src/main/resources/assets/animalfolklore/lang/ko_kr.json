@@ -282,5 +282,9 @@
   "jei.animalfolklore.info.black_tortoise_spawn_egg.0": "현무: 북쪽을 지키는 물의 신수. 뱀이 휘감은 몸길이 약 20블록의 거대 거북. 체력 1200, 방어 30, 방어 강도 20.",
   "jei.animalfolklore.info.black_tortoise_spawn_egg.1": "등딱지 숨기(3.5초 피해 1/10 + 때린 사람에게 절반 반사, 나오며 충격파 10), 해일 구르기(바닥을 따라 퍼지는 물결 고리 14, 뛰어 넘기), 얼음 가시(1.5초 예고 뒤 16 + 느려짐), 뱀의 독니(1초 예고 뒤 길게 내리물기 12 + 독).",
   "jei.animalfolklore.info.black_tortoise_spawn_egg.2": "체력 절반 이하: 신전을 물로 가득 채우고(약 6초, 무적) 헤엄치며 소용돌이(끌어당긴 뒤 물어뜯기 18)·돌진(18)·독니 두 번. 신전 안은 혹한: 1초마다 냉기 2 (방어구 무시, 방한 장비로 막음).",
-  "jei.animalfolklore.info.black_tortoise_spawn_egg.3": "드롭: 현무의 진기 1, 현무의 등딱지 조각 6~10, 경험치 500. 쓰러지거나 떠나면 물이 빠진다. 아무도 없으면 1분 뒤 연못으로 돌아간다."
+  "jei.animalfolklore.info.black_tortoise_spawn_egg.3": "드롭: 현무의 진기 1, 현무의 등딱지 조각 6~10, 경험치 500. 쓰러지거나 떠나면 물이 빠진다. 아무도 없으면 1분 뒤 연못으로 돌아간다.",
+  "subtitles.animalfolklore.vermilion_bird.ambient": "주작이 운다",
+  "subtitles.animalfolklore.vermilion_bird.hurt": "주작이 다친다",
+  "subtitles.animalfolklore.vermilion_bird.roar": "주작이 포효한다",
+  "subtitles.animalfolklore.vermilion_bird.death": "주작이 쓰러진다"
 }

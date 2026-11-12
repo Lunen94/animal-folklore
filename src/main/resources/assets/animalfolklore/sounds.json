@@ -1,0 +1,54 @@
+{
+  "entity.vermilion_bird.ambient": {
+    "subtitle": "subtitles.animalfolklore.vermilion_bird.ambient",
+    "sounds": [
+      {
+        "name": "animalfolklore:vermilion_bird/screech1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "animalfolklore:vermilion_bird/screech2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "animalfolklore:vermilion_bird/screech3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "entity.vermilion_bird.hurt": {
+    "subtitle": "subtitles.animalfolklore.vermilion_bird.hurt",
+    "sounds": [
+      {
+        "name": "animalfolklore:vermilion_bird/hurt1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:vermilion_bird/hurt2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.vermilion_bird.roar": {
+    "subtitle": "subtitles.animalfolklore.vermilion_bird.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:vermilion_bird/roar1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "animalfolklore:vermilion_bird/roar2",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "entity.vermilion_bird.death": {
+    "subtitle": "subtitles.animalfolklore.vermilion_bird.death",
+    "sounds": [
+      {
+        "name": "animalfolklore:vermilion_bird/death",
+        "attenuation_distance": 128
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+package com.example.animalfolklore.registry;
+
+import com.example.animalfolklore.AnimalFolklore;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** 모드 전용 소리 (assets/animalfolklore/sounds.json). 합성 도구: tools/vermilion_sounds.py */
+public final class ModSounds {
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, AnimalFolklore.MODID);
+
+    /** 주작: 매처럼 "삐이이익—" 하고 쉰 목소리로 길게 내려오는 울음. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERMILION_AMBIENT = register("entity.vermilion_bird.ambient");
+    /** 주작: 맞았을 때 짧고 날카로운 "삑!" */
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERMILION_HURT = register("entity.vermilion_bird.hurt");
+    /** 주작: 기술 쓰기 전·등장할 때 크고 거친 포효. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERMILION_ROAR = register("entity.vermilion_bird.roar");
+    /** 주작: 쓰러질 때 길게 꺾이며 잦아드는 울음. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> VERMILION_DEATH = register("entity.vermilion_bird.death");
+
+    private ModSounds() {}
+
+    private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
+        return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(AnimalFolklore.id(name)));
+    }
+
+    public static void register(IEventBus modEventBus) {
+        SOUND_EVENTS.register(modEventBus);
+    }
+}
