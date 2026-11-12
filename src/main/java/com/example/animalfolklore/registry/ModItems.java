@@ -67,7 +67,7 @@ public final class ModItems {
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
 
-    /** 부적: 노란 종이에 붉은 주사(레드스톤)로 쓴 부적. 강시 이마에 붙이면(우클릭) 굳는다. */
+    /** 부적: 노란 종이에 붉은 주사(레드스톤)와 먹물로 쓴 부적. 강시 이마에 붙이면(우클릭) 굳는다. */
     public static final DeferredItem<Item> TALISMAN = ITEMS.registerSimpleItem("talisman", props -> props.stacksTo(16));
 
     // ---- 한옥 건축 블록 ----
