@@ -51,7 +51,10 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> CHUPACABRA_NECKLACE = ITEMS.registerItem("chupacabra_necklace",
             props -> new TooltipItem(props, "chupacabra_necklace", 3), props -> props.stacksTo(1));
 
-    /** 해태의 목걸이: 해태가 10% 확률로 떨군다. 쓰면 길들여진 해태를 불러내고, 다시 쓰면 돌려보낸다. */
+    /** 해태 갈기: 해태가 1~2개 떨군다. 해태의 목걸이 재료. */
+    public static final DeferredItem<Item> HAETAE_MANE = ITEMS.registerSimpleItem("haetae_mane", props -> props.fireResistant());
+
+    /** 해태의 목걸이: 해태 갈기 5 + 금괴로 만든다. 쓰면 길들여진 해태를 불러내고, 다시 쓰면 돌려보낸다. */
     public static final DeferredItem<com.example.animalfolklore.item.HaetaeNecklaceItem> HAETAE_NECKLACE = ITEMS.registerItem("haetae_necklace",
             com.example.animalfolklore.item.HaetaeNecklaceItem::new, props -> props.stacksTo(1).fireResistant());
 
@@ -133,6 +136,7 @@ public final class ModItems {
                 output.accept(JIANGSHI_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
+                output.accept(HAETAE_MANE.get());
                 output.accept(JIANGSHI_CLAW.get());
                 output.accept(CHUPACABRA_NECKLACE.get());
                 output.accept(HAETAE_NECKLACE.get());
@@ -170,6 +174,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
+            event.accept(HAETAE_MANE);
             event.accept(JIANGSHI_CLAW);
             event.accept(PHOENIX_TREAT);
             event.accept(MORNING_DEW);

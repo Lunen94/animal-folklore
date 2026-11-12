@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    " G "
+  ],
+  "key": {
+    "M": "animalfolklore:haetae_mane",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:haetae_necklace"
+  }
+}

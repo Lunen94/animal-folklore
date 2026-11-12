@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 해태의 목걸이: 해태가 10% 확률로 떨군다.
+ * 해태의 목걸이: 해태 갈기 5개 + 금괴(방울)로 만든다.
  * 쓰면 길들여진 해태가 곁에 나타나고, 다시 쓰면 목걸이로 돌아간다.
  * 돌아가 있는 동안 초당 체력 1씩 회복하고, 쓰러지면 5분 동안 쉬어야 다시 부를 수 있다.
  */
