@@ -113,7 +113,7 @@ def fur(rect, belly=False):
     x0, y0, w, h = rect
     for x in range(x0, x0 + w):
         for y in range(y0, y0 + h):
-            T.px(x, y, FUR_L if belly else (FUR if (x + y * 2) % 5 else FUR_D), 7)
+            T.px(x, y, FUR_L if belly else (FUR_D if T.rnd.random() < 0.12 else FUR), 7)
 B = faces(0, 0, 5, 5, 8)
 for k, r in B.items(): fur(r, belly=(k == "bottom"))
 H = faces(26, 0, 4, 4, 5)
