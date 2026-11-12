@@ -90,6 +90,14 @@ Adds creatures from legends and folklore around the world.
     side="BOTH"
 
 
+# JEI: 설치돼 있으면 아이템 설명 탭(얻는 법·쓰는 법)을 보여 준다.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[27.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.

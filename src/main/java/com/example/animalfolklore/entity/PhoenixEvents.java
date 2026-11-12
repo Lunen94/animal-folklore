@@ -5,7 +5,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import com.example.animalfolklore.registry.ModItems;
+import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 /** 불사조가 주인 대신 환생을 써서 주인을 살린다 (불사의 토템과 같은 효과). */
 public final class PhoenixEvents {
@@ -33,5 +40,23 @@ public final class PhoenixEvents {
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
         player.clearFire();
         level.broadcastEntityEvent(player, (byte) 35); // 불사의 토템 연출
+    }
+
+    /** 불사조의 재에 주인을 새긴다: 원래 주인이 재를 쓰면 길들여진 채로 다시 태어난다. */
+    public static void onLivingDrops(LivingDropsEvent event) {
+        if (!(event.getEntity() instanceof PhoenixEntity phoenix)) {
+            return;
+        }
+        UUID owner = phoenix.getOwnerUuid();
+        if (owner == null) {
+            return;
+        }
+        for (ItemEntity drop : event.getDrops()) {
+            if (drop.getItem().is(ModItems.PHOENIX_ASHES.get())) {
+                CompoundTag tag = new CompoundTag();
+                tag.putString(PhoenixEntity.ASHES_OWNER_KEY, owner.toString());
+                drop.getItem().set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            }
+        }
     }
 }

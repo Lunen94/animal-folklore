@@ -1,0 +1,55 @@
+package com.example.animalfolklore.compat.jei;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.registry.ModItems;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.ItemLike;
+
+/**
+ * JEI 연동 (JEI가 설치돼 있을 때만 불린다): 조합으로 얻을 수 없는 아이템의 얻는 법과
+ * 특별한 쓰임새를 아이템 설명 탭에 보여 준다. 조합법 자체는 JEI가 알아서 보여 준다.
+ * 문구는 lang 파일의 jei.animalfolklore.info.(아이템).(줄 번호).
+ */
+@JeiPlugin
+public class AnimalFolkloreJeiPlugin implements IModPlugin {
+    private static final Identifier UID = AnimalFolklore.id("jei_plugin");
+
+    @Override
+    public Identifier getPluginUid() {
+        return UID;
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        // 몹 (생성 알)
+        info(registration, ModItems.HAETAE_SPAWN_EGG.get(), "haetae_spawn_egg", 4);
+        info(registration, ModItems.CHUPACABRA_SPAWN_EGG.get(), "chupacabra_spawn_egg", 3);
+        info(registration, ModItems.JIANGSHI_SPAWN_EGG.get(), "jiangshi_spawn_egg", 4);
+        info(registration, ModItems.PHOENIX_SPAWN_EGG.get(), "phoenix_spawn_egg", 3);
+        // 몹 재료와 장비
+        info(registration, ModItems.CHUPACABRA_FANG.get(), "chupacabra_fang", 2);
+        info(registration, ModItems.CHUPACABRA_NECKLACE.get(), "chupacabra_necklace", 2);
+        info(registration, ModItems.JIANGSHI_CLAW.get(), "jiangshi_claw", 2);
+        info(registration, ModItems.CURSED_CLAW_BLADE.get(), "cursed_claw_blade", 3);
+        info(registration, ModItems.TALISMAN.get(), "talisman", 2);
+        // 불사조
+        info(registration, ModItems.MORNING_DEW.get(), "morning_dew", 2);
+        info(registration, ModItems.DAWN_ESSENCE.get(), "dawn_essence", 2);
+        info(registration, ModItems.FIRE_ESSENCE.get(), "fire_essence", 2);
+        info(registration, ModItems.PHOENIX_TREAT.get(), "phoenix_treat", 2);
+        info(registration, ModItems.PHOENIX_FEATHER.get(), "phoenix_feather", 2);
+        info(registration, ModItems.PHOENIX_ASHES.get(), "phoenix_ashes", 2);
+    }
+
+    private static void info(IRecipeRegistration registration, ItemLike item, String name, int lines) {
+        Component[] text = new Component[lines];
+        for (int i = 0; i < lines; i++) {
+            text[i] = Component.translatable("jei.animalfolklore.info." + name + "." + i);
+        }
+        registration.addIngredientInfo(item, text);
+    }
+}

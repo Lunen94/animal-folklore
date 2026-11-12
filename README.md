@@ -164,6 +164,13 @@
 - 바이옴 연결: `data/neoforge/data_maps/worldgen/biome/villager_types.json`
 - 확인: `/summon minecraft:villager ~ ~ ~ {VillagerData:{type:"animalfolklore:hanok",profession:"minecraft:none",level:1}}`
 
+## JEI · JER 연동 (선택)
+- **JEI**(Just Enough Items)를 깔면 모든 조합법이 보이고, 조합으로 못 얻는 아이템(아침 이슬, 불사조 깃털·재, 송곳니, 강시 손톱 등)과
+  몹 생성 알에는 **설명 탭**이 붙어 얻는 법·쓰는 법을 알려 줍니다.
+- **JER**(Just Enough Resources)를 함께 깔면 JEI에서 몹을 찾아 **드롭 아이템과 확률(%)**을 볼 수 있습니다.
+  추파카브라·강시·불사조(불사조의 재)가 나옵니다. 해태는 드롭이 없고, 불사조 깃털은 죽을 때가 아니라 길들인 뒤 주기적으로 떨구는 것이라 JEI 설명 탭에만 있어요.
+- 둘 다 없어도 모드는 그대로 동작합니다.
+
 ## 드롭률 한눈에 보기
 
 `약탈`은 약탈 마법부여 단계. "0~1개"는 0개/1개가 반반, 약탈은 단계마다 추가로 0~1개(반올림)라서 아래처럼 됩니다.

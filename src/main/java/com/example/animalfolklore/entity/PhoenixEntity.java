@@ -401,122 +401,12 @@ public class PhoenixEntity extends TamableAnimal {
         this.playSound(SoundEvents.TOTEM_USE, 1.0f, 1.2f);
     }
 
-    /** 환생 대기 중에 쓰러졌다: 불사조의 재를 남긴다. 주인이 있으면 재에 주인을 기억해 둔다. */
-    @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        if (this.level() instanceof ServerLevel serverLevel) {
-            ItemStack ashes = new ItemStack(ModItems.PHOENIX_ASHES.get());
-            if (this.getOwnerReference() != null) {
-                CompoundTag tag = new CompoundTag();
-                tag.putString(ASHES_OWNER_KEY, this.getOwnerReference().getUUID().toString());
-                ashes.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-            }
-            this.spawnAtLocation(serverLevel, ashes);
-        }
-    }
-
-    private int rebirthCooldownLength() {
-        return this.isAwakened() ? AWAKENED_REBIRTH_COOLDOWN : REBIRTH_COOLDOWN;
-    }
-
-    // ------------------------------------------------------------------ 진 각성
-
-    private void startAwakening() {
-        this.awakeningTicks = AWAKENING_TIME;
-        this.setOrderedToSit(false);
-        this.navigation.stop();
-        this.setTarget(null);
-        this.playSound(SoundEvents.BLAZE_AMBIENT, 2.0f, 0.5f);
-    }
-
-    /** 불꽃 기둥 속에서 천천히 떠오르며 불길이 점점 거세진다. 마지막에 폭발하듯 각성. */
-    private void tickAwakening(ServerLevel level) {
-        this.awakeningTicks--;
-        this.setDeltaMovement(0.0, 0.06, 0.0);
-        float progress = 1.0f - this.awakeningTicks / (float) AWAKENING_TIME;
-        double radius = 0.6 + progress * 1.8;
-        for (int i = 0; i < 3; i++) {
-            double angle = (this.tickCount * 0.5 + i * Math.PI * 2 / 3);
-            level.sendParticles(ParticleTypes.FLAME,
-                    this.getX() + Math.cos(angle) * radius, this.getY() + 0.5 + progress, this.getZ() + Math.sin(angle) * radius,
-                    1, 0.0, 0.0, 0.0, 0.0);
-        }
-        level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() - 0.5, this.getZ(), 4, 0.15, 0.6, 0.15, 0.02);
-        if (this.awakeningTicks % 15 == 0) {
-            this.playSound(SoundEvents.FIRECHARGE_USE, 1.5f, 0.6f + progress * 0.6f);
-        }
-        if (this.awakeningTicks <= 0) {
-            this.finishAwakening(level);
-        }
-    }
-
-    private void finishAwakening(ServerLevel level) {
-        this.entityData.set(DATA_AWAKENED, true);
-        setBase(Attributes.MAX_HEALTH, 80.0);
-        setBase(Attributes.ATTACK_DAMAGE, 10.0);
-        setBase(Attributes.ARMOR, 6.0);
-        setBase(Attributes.FLYING_SPEED, 0.8);
-        setBase(Attributes.SCALE, AWAKENED_SCALE);
-        this.setHealth(this.getMaxHealth());
-        this.rebirthCooldown = 0;
-
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-        level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 1.0, this.getZ(), 250, 1.5, 1.5, 1.5, 0.35);
-        level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 1.0, this.getZ(), 40, 1.5, 1.0, 1.5, 0.0);
-        this.playSound(SoundEvents.TOTEM_USE, 2.0f, 0.8f);
-        this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.5f);
-        level.playSound(null, this.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.NEUTRAL, 1.5f, 1.4f);
-        if (this.getOwner() instanceof ServerPlayer owner) {
-            owner.sendSystemMessage(Component.translatable("message.animalfolklore.phoenix_awakened").withStyle(ChatFormatting.GOLD), true);
-        }
-    }
-
-    private void setBase(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double value) {
-        AttributeInstance instance = this.getAttribute(attribute);
-        if (instance != null) {
-            instance.setBaseValue(value);
-        }
-    }
-
-    /** 각성한 불사조: 멀리 있는 적에게 불꽃 숨결, 곁의 주인에게 화염 저항. */
-    private void tickAwakenedPowers(ServerLevel level) {
-        if (this.breathCooldown > 0) {
-            this.breathCooldown--;
-        }
-        LivingEntity target = this.getTarget();
-        if (target != null && target.isAlive() && this.breathCooldown <= 0) {
-            double distance = this.distanceTo(target);
-            if (distance > 3.0 && distance < BREATH_RANGE && this.hasLineOfSight(target)) {
-                this.breathFire(level, target);
-                this.breathCooldown = BREATH_COOLDOWN;
-            }
-        }
-        Player rider = this.getRider();
-        if (rider != null && this.tickCount % 20 == 0) {
-            // 내려도 한동안 천천히 떨어진다
-            rider.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0, true, false, true));
-        }
-        if (this.tickCount % 40 == 0 && this.isTame() && this.getOwner() instanceof Player owner
-                && owner.isAlive() && this.distanceToSqr(owner) < 16.0 * 16.0) {
-            owner.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 100, 0, true, false, true));
-        }
-    }
-
-    /** 블록에 불을 붙이지 않는 직선 불길: 마을의 초가 지붕을 태우지 않는다. */
-    private void breathFire(ServerLevel level, LivingEntity target) {
-        Vec3 from = this.getEyePosition();
-        Vec3 to = target.getEyePosition();
-        Vec3 step = to.subtract(from);
-        int points = (int) (step.length() * 3);
-        for (int i = 0; i <= points; i++) {
-            Vec3 p = from.add(step.scale(i / (double) points));
-            level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 2, 0.08, 0.08, 0.08, 0.01);
-        }
-        this.lookAt(target, 360.0f, 360.0f);
-        this.playSound(SoundEvents.BLAZE_SHOOT, 1.0f, 0.9f);
-        target.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
-        target.igniteForSeconds(5.0f);
+    /**
+     * 환생 대기 중에 쓰러지면 불사조의 재를 남긴다 (data/animalfolklore/loot_table/entities/phoenix.json,
+     * JER 같은 드롭 보기 모드에도 그대로 나온다). 재에 주인을 새기는 일은 {@link PhoenixEvents#onLivingDrops}.
+     */
+    public @Nullable java.util.UUID getOwnerUuid() {
+        return this.getOwnerReference() != null ? this.getOwnerReference().getUUID() : null;
     }
 
     // ------------------------------------------------------------------ 소리

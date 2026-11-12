@@ -29,6 +29,8 @@ sourceSets.main.resources {
 repositories {
     // Curios (장신구 칸 API) - 총기 모드(Scrapfire)와 같은 버전
     maven { url = "https://maven.theillusivec4.top/"; content { includeGroup "top.theillusivec4.curios" } }
+    // JEI (아이템 설명 탭) - 선택 의존
+    maven { url = "https://maven.blamejared.com/"; content { includeGroup "mezz.jei" } }
     // Add here additional repositories if required by some of the dependencies below.
 }
 
@@ -121,6 +123,9 @@ dependencies {
     // Curios는 선택 의존: 설치돼 있을 때만 장신구 효과를 켠다 (CuriosCompat)
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    // JEI는 선택 의존: 설치돼 있으면 compat/jei 플러그인이 아이템 설명 탭을 추가한다
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
