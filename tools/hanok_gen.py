@@ -3,7 +3,8 @@
 python3 hanok_gen.py <출력폴더>  ->  small_1.nbt ... large_N.nbt 와 summary.json
 
 좌표: x(동+), y(위+), z(남+). y=0 이 지면 층. 북쪽 = z가 작은 쪽.
-담장은 바깥에서 3칸 안쪽에 두르고, 대문은 북·남 담장 가운데. 대문마다 해태 석상 2개.
+담장은 바깥에서 3칸 안쪽에 두르고, 대문은 동서남북 네 담장 가운데.
+해태 석상: 작은 마을 없음, 중간 마을 남문 2개, 큰 마을 남문·북문 4개.
 모든 건물은 남향(문이 남쪽) - 배산임수.
 """
 import json
@@ -469,15 +470,28 @@ class Village:
             self.put(gx - 3, 7, zw, stairs(GIWA, "east")); self.put(gx + 3, 7, zw, stairs(GIWA, "west"))
             self.hang_lantern(gx, zw)
             self.reserve(gx - 3, zw, gx + 3, zw + 1) if outward < 0 else self.reserve(gx - 3, zw - 1, gx + 3, zw)
-        self.haetae(gx - 5, SZ - 2, 0.0); self.haetae(gx + 4, SZ - 2, 0.0)     # 남문: 남쪽을 봄
-        self.haetae(gx - 5, 0, 180.0); self.haetae(gx + 4, 0, 180.0)          # 북문: 북쪽을 봄
-        # 동서 길 (마을이 크면 거의 항상)
-        cross = size_class != "small" or rnd.random() < 0.4
-        if cross:
-            for x in range(4, SX - 4):
-                for z in range(cz - 1, cz + 2):
-                    self.put(x, 0, z, S("dirt_path") if rnd.random() > .12 else S("gravel"))
-            self.reserve(4, cz - 1, SX - 5, cz + 1)
+        if size_class in ("medium", "large"):
+            self.haetae(gx - 5, SZ - 2, 0.0); self.haetae(gx + 4, SZ - 2, 0.0)     # 남문: 남쪽을 봄
+        if size_class == "large":
+            self.haetae(gx - 5, 0, 180.0); self.haetae(gx + 4, 0, 180.0)          # 북문: 북쪽을 봄
+        # 동서 큰길과 동문·서문 (사방으로 드나든다)
+        for x in range(0, SX):
+            for z in range(cz - 1, cz + 2):
+                self.put(x, 0, z, S("dirt_path") if rnd.random() > .12 else S("gravel"))
+        self.reserve(0, cz - 1, SX - 1, cz + 1)
+        for xw, outward in ((3, -1), (SX - 4, 1)):
+            self.fill(xw, 1, cz - 1, xw, 4, cz + 1, AIR)
+            for z in (cz - 2, cz + 2):
+                for y in range(1, 5):
+                    self.put(xw, y, z, log("stripped_spruce_log"))
+            for z in range(cz - 2, cz + 3):
+                self.put(xw, 5, z, log("stripped_spruce_log", "z"))
+            for z in range(cz - 3, cz + 4):
+                self.put(xw - 1, 6, z, stairs(GIWA, "east")); self.put(xw + 1, 6, z, stairs(GIWA, "west"))
+                self.put(xw, 6, z, S(GIWA + "s")); self.put(xw, 7, z, slab(GIWA))
+            self.put(xw, 7, cz - 3, stairs(GIWA, "south")); self.put(xw, 7, cz + 3, stairs(GIWA, "north"))
+            self.hang_lantern(xw, cz)
+            self.reserve(xw, cz - 3, xw + 1, cz + 3) if outward < 0 else self.reserve(xw - 1, cz - 3, xw, cz + 3)
         # 마당: 우물 + 종
         self.fill(gx - 2, 1, cz - 2, gx + 2, 1, cz + 2, S("cobblestone"))
         self.fill(gx - 1, 0, cz - 1, gx + 1, 1, cz + 1, S("water", level="0"))
@@ -589,7 +603,7 @@ class Village:
     def is_void(self, x, z):
         """담장 바깥 여백: 템플릿에 넣지 않아 자연 지형을 그대로 둔다. 대문 앞(해태 석단·진입로)만 예외."""
         outside = x < 3 or x > self.SX - 4 or z < 3 or z > self.SZ - 4
-        gate_front = abs(x - self.gx) <= 6 and (z < 3 or z > self.SZ - 4)
+        gate_front = (abs(x - self.gx) <= 6 and (z < 3 or z > self.SZ - 4)) or (abs(z - self.cz) <= 2 and (x < 3 or x > self.SX - 4))
         return outside and not gate_front
 
     # ---------------- 저장 ----------------
