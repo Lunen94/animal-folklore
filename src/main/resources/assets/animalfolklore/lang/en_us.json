@@ -220,7 +220,7 @@
   "jei.animalfolklore.info.vermilion_offering.1": "Offer it at the Vermilion Altar to summon the Vermilion Bird. You can fight it again as many times as you offer.",
   "jei.animalfolklore.info.vermilion_spirit.0": "Obtained by defeating the Vermilion Bird. Eating it adds 3 max hearts (once per player).",
   "jei.animalfolklore.info.vermilion_plume.0": "6-10 dropped by the Vermilion Bird (Looting applies). Will be used for the Vermilion chestplate.",
-  "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "Vermilion Bird: fire guardian of the south. A giant boss with a ~26-block wingspan. 1000 health, 20 armor, immune to fire and lava.",
+  "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "Vermilion Bird: fire guardian of the south. A giant boss with a ~26-block wingspan. 1000 health, 16 armor, immune to fire and lava.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.1": "Fire breath (hovers and breathes flame, 8 + fire every 0.5s), dive (soars then crashes down, radius-6 blast up to 30), feather scatter (16 burning feathers flutter down and explode 1.5s after landing, 12 each), 10 on body contact.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.2": "Below half health: fire rain — rises high and drops 8 fire pillars around each foe (20 after a 1.5s warning). The first time it falls it is reborn once at 40% health.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "Drops: Vermilion Spirit 1, Vermilion Plume 6-10, 500 experience. If no one is around it flies back south after a minute.",

@@ -281,8 +281,14 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return false;
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(번개: 마비·기절은 움직임 효과라 이미 막힌다)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(effect, java.util.Set.of());
+    }
+
+    @Override
+    public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
     }
 
     @Override
@@ -668,7 +674,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             }
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(p)).inflate(2.5, 4.0, 2.5),
                     e -> e != this && e.isAlive())) {
-                if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, this.damageSources().lightningBolt(), BOLT_DAMAGE)) {
+                if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT), this), BOLT_DAMAGE)) {
                     ParalysisEffect.addStack(level, hit);
                     ParalysisEffect.addStack(level, hit);
                 }

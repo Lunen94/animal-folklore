@@ -220,7 +220,7 @@
   "jei.animalfolklore.info.vermilion_offering.1": "주작의 제단에 바치면 주작이 나타난다. 다시 바치면 몇 번이고 다시 싸울 수 있다.",
   "jei.animalfolklore.info.vermilion_spirit.0": "주작을 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 사람에 한 번).",
   "jei.animalfolklore.info.vermilion_plume.0": "주작이 6~10개 떨군다 (약탈 적용). 주작 흉갑의 재료가 될 예정.",
-  "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "주작: 남쪽을 지키는 불의 신수. 날개 폭 약 26블록의 거대 보스. 체력 1000, 방어 20, 불·용암 면역.",
+  "jei.animalfolklore.info.vermilion_bird_spawn_egg.0": "주작: 남쪽을 지키는 불의 신수. 날개 폭 약 26블록의 거대 보스. 체력 1000, 방어 16, 불·용암 면역.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.1": "불꽃 숨결(멈춰 서서 불길, 0.5초마다 8 + 불), 급강하(솟구쳤다 내리꽂아 반경 6 폭발, 최대 30), 깃털 뿌리기(불깃 16장이 팔랑이며 떨어져 땅에 닿고 1.5초 뒤 폭발, 각 12), 몸에 부딪히면 10.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.2": "체력 절반 이하: 불비 — 하늘 높이 올라 상대 주변에 불기둥 8개 (1.5초 예고 뒤 20). 처음 쓰러지면 체력 40%로 한 번 되살아난다.",
   "jei.animalfolklore.info.vermilion_bird_spawn_egg.3": "드롭: 주작의 진기 1, 주작의 깃 6~10, 경험치 500. 아무도 없으면 1분 뒤 남쪽으로 날아가 버린다.",

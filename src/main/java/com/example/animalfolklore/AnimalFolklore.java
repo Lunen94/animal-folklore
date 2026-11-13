@@ -44,6 +44,7 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BleedingEvents::onAdded);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BleedingEvents::onExpired);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BleedingEvents::onRemove);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.BossEffects::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onVisibility);
         // 최대 체력 증가 (산삼·천도복숭아·불로장생 영약)

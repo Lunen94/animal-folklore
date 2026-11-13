@@ -258,8 +258,14 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return false;
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(쇠: 출혈)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(effect, BossEffects.METAL);
+    }
+
+    @Override
+    public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
     }
 
     @Override

@@ -204,8 +204,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 1000.0)
-                .add(Attributes.ARMOR, 20.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
+                .add(Attributes.ARMOR, 16.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, ARENA)
@@ -869,7 +869,13 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     @Override
     public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
-        return false; // 신수에게는 상태 효과가 듣지 않는다
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(불: 불길은 원래 받지 않는다)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(effect, java.util.Set.of());
+    }
+
+    @Override
+    public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
     }
 
     // ------------------------------------------------------------------ 소리

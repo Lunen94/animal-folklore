@@ -291,8 +291,14 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return false;
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(물·추위: 빙결은 움직임 효과라 이미 막힌다)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(effect, java.util.Set.of());
+    }
+
+    @Override
+    public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
     }
 
     @Override
