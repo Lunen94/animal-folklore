@@ -43,15 +43,18 @@ public class FireRatEntity extends Monster {
 
     public FireRatEntity(EntityType<? extends FireRatEntity> type, Level level) {
         super(type, level);
-        this.xpReward = 3;
+        this.xpReward = 40;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 10.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.3)
-                .add(Attributes.ATTACK_DAMAGE, 3.0)
-                .add(Attributes.FOLLOW_RANGE, 16.0);
+                .add(Attributes.MAX_HEALTH, 170.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.32)
+                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
     @Override

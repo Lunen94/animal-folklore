@@ -67,17 +67,18 @@ public class BulgasariEntity extends Monster {
 
     public BulgasariEntity(EntityType<? extends BulgasariEntity> type, Level level) {
         super(type, level);
-        this.xpReward = 15;
+        this.xpReward = 40;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 30.0)
-                .add(Attributes.ARMOR, 8.0)                 // 쇠바늘 털
+                .add(Attributes.MAX_HEALTH, 160.0)
+                .add(Attributes.ARMOR, 12.0)                // 쇠바늘 털
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.22)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)
+                .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 20.0);
     }
 
@@ -132,9 +133,9 @@ public class BulgasariEntity extends Monster {
     private void applyGrowth(boolean heal) {
         double growth = Math.min(this.ironEaten, MAX_IRON) / (double) MAX_IRON; // 0~1
         setBase(Attributes.SCALE, 1.0 + growth);
-        setBase(Attributes.MAX_HEALTH, 30.0 + growth * 50.0);   // 최대 80
-        setBase(Attributes.ARMOR, 8.0 + growth * 8.0);          // 최대 16
-        setBase(Attributes.ATTACK_DAMAGE, 6.0 + growth * 6.0);  // 최대 12
+        setBase(Attributes.MAX_HEALTH, 160.0 + growth * 80.0);  // 최대 240
+        setBase(Attributes.ARMOR, 12.0 + growth * 6.0);         // 최대 18
+        setBase(Attributes.ATTACK_DAMAGE, 14.0 + growth * 7.0); // 최대 21
         if (heal) {
             this.heal(4.0f);
         }

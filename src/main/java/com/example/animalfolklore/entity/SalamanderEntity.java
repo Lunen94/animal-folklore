@@ -48,7 +48,7 @@ public class SalamanderEntity extends Monster {
 
     public SalamanderEntity(EntityType<? extends SalamanderEntity> type, Level level) {
         super(type, level);
-        this.xpReward = 7;
+        this.xpReward = 40;
         this.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.LAVA, 8.0f);
         this.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.DANGER_FIRE, 0.0f);
         this.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.DAMAGE_FIRE, 0.0f);
@@ -56,10 +56,12 @@ public class SalamanderEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 20.0)
-                .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.MAX_HEALTH, 190.0)
+                .add(Attributes.ARMOR, 14.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.ATTACK_DAMAGE, 4.0)
+                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
@@ -208,10 +210,14 @@ public class SalamanderEntity extends Monster {
             }
             if (this.ticks == WINDUP) {
                 Vec3 from = new Vec3(salamander.getX(), salamander.getY() + 0.35, salamander.getZ());
-                Vec3 aim = new Vec3(target.getX(), target.getY(0.5), target.getZ()).subtract(from);
-                SmallFireball fireball = new SmallFireball(level, salamander, aim.normalize());
-                fireball.setPos(from.x + aim.normalize().x * 0.8, from.y, from.z + aim.normalize().z * 0.8);
-                level.addFreshEntity(fireball);
+                Vec3 aim = new Vec3(target.getX(), target.getY(0.5), target.getZ()).subtract(from).normalize();
+                // 상급 엘리트: 부채꼴로 불덩이 세 발
+                for (int k = -1; k <= 1; k++) {
+                    Vec3 dir = aim.yRot(k * 0.18f);
+                    SmallFireball fireball = new SmallFireball(level, salamander, dir);
+                    fireball.setPos(from.x + dir.x * 0.8, from.y, from.z + dir.z * 0.8);
+                    level.addFreshEntity(fireball);
+                }
                 salamander.playSound(SoundEvents.BLAZE_SHOOT, 1.0f, 0.8f);
                 this.ticks++;
             }

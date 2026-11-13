@@ -44,15 +44,17 @@ public class JangsanbeomEntity extends Monster {
 
     public JangsanbeomEntity(EntityType<? extends JangsanbeomEntity> type, Level level) {
         super(type, level);
-        this.xpReward = 12;
+        this.xpReward = 50;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 40.0)
-                .add(Attributes.ARMOR, 4.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.36)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.38)
+                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.0);
     }

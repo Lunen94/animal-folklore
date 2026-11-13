@@ -114,13 +114,13 @@ public class HaetaeEntity extends PathfinderMob {
     private static final int AMBUSH_WINDUP = 15;              // 0.75초 동안 기운을 모은다 (예고)
     private static final double AMBUSH_MIN_DIST = 3.0;
     private static final double AMBUSH_MAX_DIST = 24.0;
-    private static final float IMPALE_DAMAGE = 20.0f;
+    private static final float IMPALE_DAMAGE = 24.0f;
 
     // ---- 뿔 꿰기 + 할퀴기 ----
     private static final int PIN_TICKS = 60;                  // 3초 동안 붙잡는다
     private static final int CLAW_INTERVAL = 10;              // 0.5초마다 할퀴기
-    private static final float CLAW_DAMAGE = 6.0f;
-    private static final float PIN_BREAK_DAMAGE = 25.0f;      // 붙잡힌 동안 이만큼 때리면 풀려난다
+    private static final float CLAW_DAMAGE = 7.0f;
+    private static final float PIN_BREAK_DAMAGE = 40.0f;      // 붙잡힌 동안 이만큼 때리면 풀려난다
 
     private final WallLeaper wallLeaper = new WallLeaper(4, 2);
 
@@ -146,11 +146,11 @@ public class HaetaeEntity extends PathfinderMob {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 150.0)
-                .add(Attributes.ARMOR, 10.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.MAX_HEALTH, 320.0)
+                .add(Attributes.ARMOR, 14.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)       // 평소 앞발 공격
+                .add(Attributes.ATTACK_DAMAGE, 18.0)       // 평소 앞발 공격
                 .add(Attributes.ATTACK_KNOCKBACK, 0.8)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
