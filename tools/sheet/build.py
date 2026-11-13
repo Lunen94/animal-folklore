@@ -5,7 +5,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 D = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "data.json")))
-VAN = {"diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
+VAN = {"diamond_sword": "다이아몬드 검", "diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
        "bamboo": "대나무", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
        "heart_of_the_sea": "바다의 심장", "blue_ice": "푸른 얼음", "iron_ingot": "철 주괴", "stick": "막대기", "string": "실",
        "iron_sword": "철 검", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료",
@@ -73,6 +73,14 @@ M = {
     "불사의 환단으로 길들이기(1/3) / 주인 따라다니며 할퀴기+불 4초 / 환생: 쓰러지면 그 자리에서 완전 회복(5분 대기) / "
     "주인 부활(24블록 안, 불사의 토템처럼) / 길들이면 5~10분마다 불사조 깃털 / 진 각성(불의 정수): 체력 80, 공격 10, 방어 6, 불꽃 숨결 6+불, 환생 2분, 주인 화염 저항 오라, 탈것",
     "불붙음", "환생 대기 중 쓰러지면 불사조의 재를 남김(땅에 쓰면 부활)", "1~3"),
+ "draugr": ("상급 엘리트급", "적대", "북유럽 설화 (얼어붙은 채 되살아난 바이킹 시체)",
+    "밤, 눈 덮인 바닷가·얼어붙은 강·눈 덮인 평원·역고드름·얼어붙은 바다, 드물게 1마리", "냉기 피해·얼어붙음 면역, 넉백 저항 60%",
+    "양손 도끼 번갈아 내리찍기 15 (냉기 피해) + 느려짐 II 2초 + 서리 / 체력 60% 아래 분노: 덩치 1.2배, 공격 1.2배, 방어 0.8배",
+    "느려짐, 서리(얼어붙음)", "흐르는 물의 냉기 갑옷·바지가 냉기 피해를 줄임. 분노하면 방어가 낮아짐", 50),
+ "water_ghost": ("상급 엘리트급", "적대", "한국 설화 (물에 빠져 죽은 혼)",
+    "밤, 강·얼어붙은 강·늪·맹그로브 늪·바다의 물속, 드물게 1마리", "익사 면역, 넉백 저항 40%",
+    "물속에서 빠르게 헤엄쳐 옴 / 들러붙기: 등에 매달려 0.5초마다 3 + 느려짐 II, 땅 위면 가까운 물로 끌고 가고 물속이면 바닥으로 끌어내림 (최대 8초, 다시 붙기까지 5초)",
+    "느려짐", "매달린 동안 30 피해를 주면 떨어져 비틀거림. 흐르는 물의 냉기 투구로 물속 호흡", 50),
  "chupacabra": ("일반급", "적대", "중남미 설화", "밤, 사막·사바나·악지·평원·초원·숲 1~2마리", "",
     "가축을 먼저 노림 / 3~20블록에서 지그재그 돌진 / 물 때마다 체력 2 회복 / 2칸 담 넘기", "", "가까이 오면 샷건 유리", 5),
  "jiangshi": ("일반급", "적대", "중국 설화", "밤, 대나무 정글·정글·벚나무 숲·어두운 숲·거대 소나무 타이가 1~3마리", "넉백 저항 10%",
@@ -96,12 +104,12 @@ M = {
  "salamander": ("상급 엘리트급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지, 드물게 1마리", "불·용암 면역",
     "용암 위를 걷고 1초마다 체력 1 회복 / 4~16블록에서 0.5초 예고 뒤 작은 불덩이 3발 부채꼴(2.5초마다) / 물면 14+불 3초", "불붙음", "물·비에 약함", 40),
 }
-ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander",
+ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost",
          "phoenix", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
-      "jackalope": "Jackalope", "fire_rat": "Fire Rat", "salamander": "Salamander"}
+      "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "fire_rat": "Fire Rat", "salamander": "Salamander"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -161,6 +169,14 @@ IT = {
  "bristle_fur_chestplate": ("방어구 (보스 막이)", "가슴", "조합", "방어 8, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
  "bristle_fur_leggings": ("방어구 (보스 막이)", "다리", "조합", "방어 6, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
  "bristle_fur_boots": ("방어구 (보스 막이)", "발", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
+ "flowing_frost_helmet": ("방어구 (보스 막이)", "머리", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 물속 호흡"),
+ "flowing_frost_chestplate": ("방어구 (보스 막이)", "가슴", "조합", "방어 8, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 냉기 피해 -50% (바지와 함께면 현무의 혹한 차단)"),
+ "flowing_frost_leggings": ("방어구 (보스 막이)", "다리", "조합", "방어 6, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 냉기 피해 -50% (갑옷과 함께면 현무의 혹한 차단)"),
+ "flowing_frost_boots": ("방어구 (보스 막이)", "발", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 물속 이동 (물갈퀴 III)"),
+ "frozen_armor_shard": ("몹 재료", "", "드라우그", "흐르는 물의 냉기 방어구 재료(모서리)·수리"),
+ "frost_bone": ("몹 재료", "", "드라우그", "다이아몬드 검과 조합 → 냉기 다이아몬드 검. 빙결탄 재료 후보(구상)"),
+ "soaked_sobok": ("몹 재료", "", "물귀신", "흐르는 물의 냉기 방어구 재료(가장자리)"),
+ "frost_diamond_sword": ("무기", "손", "조합", "피해 7, 공격 속도 1.6, 내구도 다이아몬드 검과 같음. 벨 때마다 냉기 피해 4(무적 시간 무시) + 느려짐 2초 + 서리"),
  "lucky_antler_charm": ("장신구", "부적 칸", "조합", "늘 행운 I"),
  "bristle_mace": ("무기", "손", "조합",
     "피해 8, 공격 속도 1.1, 내구도 400, 맞히면 출혈 3초 (최대 3겹). 쇠바늘·철 주괴로 수리. 불가사리에게 제대로 들어감"),
@@ -375,7 +391,7 @@ ws = wb["Sheet"]
 ws.title = "개요"
 ws["A1"] = "동물설화 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 동물설화 커밋 9d21dbf (상급 엘리트·해태 강화, 보스 막이 방어구, 한옥 마을 사방 대문). 체력 2 = 하트 1칸."
+ws["A2"] = "기준: 동물설화 (드라우그·물귀신, 흐르는 물의 냉기 방어구, 냉기 다이아몬드 검 추가). 체력 2 = 하트 1칸."
 ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
@@ -407,11 +423,11 @@ for c in ws[5][:5]:
     c.font = Font(name=F, bold=True, color="FFFFFF")
 ws["A13"] = "시트 안내"
 ws["A13"].font = Font(name=F, bold=True)
-guide = [("몬스터", "몬스터 17종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
+guide = [("몬스터", "몬스터 19종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
          ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
-         ("아이템", "아이템·블록 60종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
-         ("제작법", "조합법 35개: 재료와 배치"),
+         ("아이템", "아이템·블록 64종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
+         ("제작법", "조합법 40개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, Scrapfire 연동 포함)"),
          ("상태 효과", "출혈·마비·기절, 사방신 효과 규칙")]
 for i, (a, b) in enumerate(guide):
@@ -421,7 +437,7 @@ ws["A22"] = "등급 기준"
 ws["A22"].font = Font(name=F, bold=True)
 for i, (t, d) in enumerate([("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바"),
                             ("중간보스급", "체력 300 이상 (해태 320)"),
-                            ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩"),
+                            ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩 (주작: 화서·살라만더, 백호: 불가사리·장산범, 현무: 드라우그·물귀신)"),
                             ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
                             ("일반급", "자주 나오는 몹 (체력 6~22)")]):
     ws.cell(23 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
