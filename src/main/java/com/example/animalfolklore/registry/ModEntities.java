@@ -103,22 +103,22 @@ public final class ModEntities {
     /** 주작: 남쪽·불의 신수. 몸통 히트박스 4 x 3, 날개 폭 약 26블록(모델을 8배로 키워 그린다). */
     public static final DeferredHolder<EntityType<?>, EntityType<VermilionBirdEntity>> VERMILION_BIRD =
             ENTITY_TYPES.registerEntityType("vermilion_bird", VermilionBirdEntity::new, MobCategory.MONSTER,
-                    builder -> builder.sized(4.0f, 3.0f).eyeHeight(2.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
+                    builder -> builder.sized(4.0f * com.example.animalfolklore.entity.BossScale.S, 3.0f * com.example.animalfolklore.entity.BossScale.S).eyeHeight(2.2f * com.example.animalfolklore.entity.BossScale.S).fireImmune().clientTrackingRange(16).updateInterval(1));
 
     /** 청룡: 동쪽·하늘·날씨의 신수. 본체 히트박스 3 x 3 (몸은 부위 히트박스), 몸길이 약 37블록. */
     public static final DeferredHolder<EntityType<?>, EntityType<AzureDragonEntity>> AZURE_DRAGON =
             ENTITY_TYPES.registerEntityType("azure_dragon", AzureDragonEntity::new, MobCategory.MONSTER,
-                    builder -> builder.sized(3.0f, 3.0f).eyeHeight(2.0f).fireImmune().clientTrackingRange(20).updateInterval(1));
+                    builder -> builder.sized(3.0f * com.example.animalfolklore.entity.BossScale.S, 3.0f * com.example.animalfolklore.entity.BossScale.S).eyeHeight(2.0f * com.example.animalfolklore.entity.BossScale.S).fireImmune().clientTrackingRange(20).updateInterval(1));
 
     /** 백호: 서쪽·쇠의 신수. 히트박스 4.5 x 7, 몸길이 약 20블록 (모델을 6배로 키워 그린다). */
     public static final DeferredHolder<EntityType<?>, EntityType<WhiteTigerEntity>> WHITE_TIGER =
             ENTITY_TYPES.registerEntityType("white_tiger", WhiteTigerEntity::new, MobCategory.MONSTER,
-                    builder -> builder.sized(4.5f, 7.0f).eyeHeight(6.0f).clientTrackingRange(16).updateInterval(1));
+                    builder -> builder.sized(4.5f * com.example.animalfolklore.entity.BossScale.S, 7.0f * com.example.animalfolklore.entity.BossScale.S).eyeHeight(6.0f * com.example.animalfolklore.entity.BossScale.S).clientTrackingRange(16).updateInterval(1));
 
     /** 현무: 북쪽·물의 신수. 히트박스 9 x 7, 몸길이 약 20블록 (모델을 10배로 키워 그린다). */
     public static final DeferredHolder<EntityType<?>, EntityType<BlackTortoiseEntity>> BLACK_TORTOISE =
             ENTITY_TYPES.registerEntityType("black_tortoise", BlackTortoiseEntity::new, MobCategory.MONSTER,
-                    builder -> builder.sized(9.0f, 7.0f).eyeHeight(3.0f).clientTrackingRange(16).updateInterval(1));
+                    builder -> builder.sized(9.0f * com.example.animalfolklore.entity.BossScale.S, 7.0f * com.example.animalfolklore.entity.BossScale.S).eyeHeight(3.0f * com.example.animalfolklore.entity.BossScale.S).clientTrackingRange(16).updateInterval(1));
 
     // ---- 우호 ----
 

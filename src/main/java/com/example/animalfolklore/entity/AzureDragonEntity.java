@@ -282,13 +282,27 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
 
     @Override
     public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
-        // 신수의 저항: 움직임·이로운 효과·자기 영역(번개: 마비·기절은 움직임 효과라 이미 막힌다)은 막고, 나머지 해로운 효과는 걸린다
-        return BossEffects.canAffect(effect, java.util.Set.of());
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(번개: 마비·기절)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(this, effect, BossEffects.LIGHTNING);
     }
 
     @Override
     public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
-        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
+        net.minecraft.world.effect.MobEffectInstance halved = BossEffects.halved(effect); // 해로운 효과는 시간 절반
+        boolean added = super.addEffect(halved, source);
+        if (added) {
+            BossEffects.onAdded(this, halved);
+        }
+        return added;
+    }
+
+    @Override
+    public void tick() {
+        net.minecraft.world.phys.Vec3 before = this.position();
+        super.tick();
+        if (!this.level().isClientSide()) {
+            BossEffects.afterTick(this, before); // 마비·기절만큼 덜 움직인다
+        }
     }
 
     @Override
@@ -350,6 +364,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             this.phaseTwo = true;
             this.setState(STORM_SHIFT);
         }
+        if (BossEffects.isStunned(this)) {
+            this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else
         switch (this.getState()) {
             case GATHERING -> this.tickGathering(level);
             case ARRIVING -> this.tickArriving(level);

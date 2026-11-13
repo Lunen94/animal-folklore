@@ -116,7 +116,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final float[][] SNAKE_POINTS = {
             {3, 16, 13}, {7, 14, 10}, {7.5f, 13, 4}, {5, 11, -1}, {0, 9.5f, -3}, {-5, 11, -4},
             {-7.5f, 13, -7}, {-7, 10, -11}, {-5, 6, -14}, {-2, 3.5f, -18}, {0, 4.5f, -22}};
-    private static final float MODEL_UNIT = 10.0f / 16.0f;   // 렌더러가 10배로 키운다
+    private static final float MODEL_UNIT = 10.0f * BossScale.S / 16.0f;   // 렌더러가 10×1.3배로 키운다
     private final BossPart head;
     private final BossPart neck;
     private final BossPart shellTop;
@@ -292,13 +292,27 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
 
     @Override
     public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
-        // 신수의 저항: 움직임·이로운 효과·자기 영역(물·추위: 빙결은 움직임 효과라 이미 막힌다)은 막고, 나머지 해로운 효과는 걸린다
-        return BossEffects.canAffect(effect, java.util.Set.of());
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(물·추위)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(this, effect, java.util.Set.of());
     }
 
     @Override
     public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
-        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
+        net.minecraft.world.effect.MobEffectInstance halved = BossEffects.halved(effect); // 해로운 효과는 시간 절반
+        boolean added = super.addEffect(halved, source);
+        if (added) {
+            BossEffects.onAdded(this, halved);
+        }
+        return added;
+    }
+
+    @Override
+    public void tick() {
+        net.minecraft.world.phys.Vec3 before = this.position();
+        super.tick();
+        if (!this.level().isClientSide()) {
+            BossEffects.afterTick(this, before); // 마비·기절만큼 덜 움직인다
+        }
     }
 
     @Override
@@ -400,6 +414,9 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (!this.phaseTwo && this.getState() != EMERGING && this.getHealth() < this.getMaxHealth() * 0.5f) {
             this.enterPhaseTwo(level);
         }
+        if (BossEffects.isStunned(this)) {
+            this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else
         switch (this.getState()) {
             case EMERGING -> this.tickEmerging(level);
             case SHELL -> this.tickShell(level);
@@ -589,7 +606,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             return;
         }
         double dist = this.distanceTo(target);
-        if (dist > 11.0) {
+        if (dist > 11.0 * BossScale.S) {
             this.walkTowards(this.clampArena(target.position()), this.swimming() ? 0.35 : 0.18);
         } else {
             this.hold();

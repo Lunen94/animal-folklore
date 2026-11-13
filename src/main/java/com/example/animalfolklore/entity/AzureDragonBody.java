@@ -11,7 +11,7 @@ public final class AzureDragonBody {
     public static final int N = 10;
     public static final float SEG = 12.0f;
     public static final float BASE_Y = 18.0f;
-    public static final float SCALE = 4.5f;                  // 렌더러가 4.5배로 키운다
+    public static final float SCALE = 4.5f * BossScale.S;                  // 렌더러가 4.5배로 키운다
     public static final float UNIT = SCALE / 16.0f;
 
     private AzureDragonBody() {}

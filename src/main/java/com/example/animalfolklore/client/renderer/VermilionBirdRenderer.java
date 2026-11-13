@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 /** 주작: 주작 모델을 6배로 키워 그린다 (날개 폭 약 26블록, 몸길이 약 26블록). 스스로 빛난다. */
 public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, VermilionBirdRenderState, VermilionBirdModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/vermilion_bird.png");
-    private static final float SCALE = 6.0f;
+    private static final float SCALE = 6.0f * com.example.animalfolklore.entity.BossScale.S;
 
     public VermilionBirdRenderer(EntityRendererProvider.Context context) {
         super(context, new VermilionBirdModel(context.bakeLayer(VermilionBirdModel.LAYER)), 3.0f);
@@ -42,7 +42,7 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Verm
     /** 몸(히트박스)보다 훨씬 큰 날개와 꼬리가 화면 가장자리에서 잘리지 않도록 넓게 잡는다. */
     @Override
     protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VermilionBirdEntity entity) {
-        return entity.getBoundingBox().inflate(16.0, 8.0, 16.0);
+        return entity.getBoundingBox().inflate(16.0 * 1.4, 8.0 * 1.4, 16.0 * 1.4);
     }
 
     @Override

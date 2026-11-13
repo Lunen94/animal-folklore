@@ -104,7 +104,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     private record Strike(Vec3 pos, int fuse, boolean blade) {}
 
     // ---- 부위 히트박스 (모델 좌표: x 왼쪽+, y 아래+ (발 = 24), z 앞-) ----
-    private static final float MODEL_UNIT = 6.0f / 16.0f;   // 렌더러가 6배로 키운다
+    private static final float MODEL_UNIT = 6.0f * BossScale.S / 16.0f;   // 렌더러가 6×1.3배로 키운다
     private final BossPart head;
     private final BossPart chest;
     private final BossPart hips;
@@ -260,12 +260,26 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     @Override
     public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
         // 신수의 저항: 움직임·이로운 효과·자기 영역(쇠: 출혈)은 막고, 나머지 해로운 효과는 걸린다
-        return BossEffects.canAffect(effect, BossEffects.METAL);
+        return BossEffects.canAffect(this, effect, BossEffects.METAL);
     }
 
     @Override
     public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
-        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
+        net.minecraft.world.effect.MobEffectInstance halved = BossEffects.halved(effect); // 해로운 효과는 시간 절반
+        boolean added = super.addEffect(halved, source);
+        if (added) {
+            BossEffects.onAdded(this, halved);
+        }
+        return added;
+    }
+
+    @Override
+    public void tick() {
+        net.minecraft.world.phys.Vec3 before = this.position();
+        super.tick();
+        if (!this.level().isClientSide()) {
+            BossEffects.afterTick(this, before); // 마비·기절만큼 덜 움직인다
+        }
     }
 
     @Override
@@ -349,6 +363,9 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         if (!this.phaseTwo && this.getState() != EMERGING && this.getHealth() < this.getMaxHealth() * 0.5f) {
             this.enterPhaseTwo(level);
         }
+        if (BossEffects.isStunned(this)) {
+            this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else
         switch (this.getState()) {
             case EMERGING -> this.tickEmerging(level);
             case POUNCE -> this.tickPounce(level);
@@ -467,7 +484,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         }
         double dist = this.distanceTo(target);
         double speed = this.phaseTwo ? 0.45 : 0.35;
-        if (dist > 7.0) {
+        if (dist > 7.0 * BossScale.S) {
             this.walkTowards(this.clampArena(target.position()), speed);
         } else {
             this.hold();
@@ -479,7 +496,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         Vec3 to = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0).normalize();
         boolean behind = to.dot(this.forward()) < -0.3;
         float roll = this.random.nextFloat();
-        if (behind && dist < 13.0 && roll < 0.75f) {
+        if (behind && dist < 13.0 * BossScale.S && roll < 0.75f) {
             this.setState(TAIL);
         } else if (this.roarCooldown <= 0 && roll < 0.15f) {
             this.setState(ROAR);
@@ -487,7 +504,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             this.setState(BLADES);
         } else if (this.phaseTwo && dist > 8.0 && roll < 0.55f) {
             this.setState(SPIKES);
-        } else if (dist < 9.0) {
+        } else if (dist < 9.0 * BossScale.S) {
             this.swipes = 0;
             this.setState(CLAWS);
         } else {
@@ -571,7 +588,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         this.move(MoverType.SELF, motion);
         if ((this.onGround() && t > POUNCE_CROUCH + 3) || t > POUNCE_CROUCH + 40) {
             this.airborne = false;
-            this.impact(level, this.position().add(this.forward().scale(3.0)), 5.5, POUNCE_DAMAGE);
+            this.impact(level, this.position().add(this.forward().scale(3.0 * BossScale.S)), 5.5 * BossScale.S, POUNCE_DAMAGE);
             this.endAttack(40);
         }
     }
@@ -588,14 +605,14 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             // 한 번 할퀴며 조금 파고든다
             Vec3 lunge = this.forward().scale(0.8);
             this.move(MoverType.SELF, lunge);
-            Vec3 from = this.position().add(this.forward().scale(5.0));
+            Vec3 from = this.position().add(this.forward().scale(5.0 * BossScale.S));
             this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 4.0f, 0.5f);
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, from.x, this.getY() + 2.0, from.z, 4, 2.0, 0.8, 2.0, 0.0);
-            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(from)).inflate(6.0, 4.0, 6.0),
+            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(from)).inflate(6.0 * BossScale.S, 4.0 * BossScale.S, 6.0 * BossScale.S),
                     e -> e != this && e.isAlive())) {
                 Vec3 to = hit.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
                 double d = to.length();
-                if (d > 11.0 || d < 0.1 || to.normalize().dot(this.forward()) < 0.35) {
+                if (d > 11.0 * BossScale.S || d < 0.1 || to.normalize().dot(this.forward()) < 0.35) {
                     continue; // 앞쪽 부채꼴 밖
                 }
                 if (hit.hurtServer(level, this.damageSources().mobAttack(this), CLAW_DAMAGE)) {
@@ -617,12 +634,12 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         this.hold();
         if (this.stateTicks == 8) {
             this.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 4.0f, 0.5f);
-            Vec3 back = this.position().subtract(this.forward().scale(8.0));
+            Vec3 back = this.position().subtract(this.forward().scale(8.0 * BossScale.S));
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, back.x, this.getY() + 1.5, back.z, 6, 3.0, 0.5, 3.0, 0.0);
-            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(13.0, 3.0, 13.0), e -> e != this && e.isAlive())) {
+            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(13.0 * BossScale.S, 3.0, 13.0 * BossScale.S), e -> e != this && e.isAlive())) {
                 Vec3 to = hit.position().subtract(this.position()).multiply(1.0, 0.0, 1.0);
                 double d = to.length();
-                if (d > 14.0 || d < 0.1 || to.normalize().dot(this.forward()) > 0.2) {
+                if (d > 14.0 * BossScale.S || d < 0.1 || to.normalize().dot(this.forward()) > 0.2) {
                     continue; // 뒤쪽 반원만
                 }
                 if (hit.hurtServer(level, this.damageSources().mobAttack(this), TAIL_DAMAGE)) {
@@ -697,7 +714,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         if (this.stateTicks == 10 && target != null) {
             this.playSound(SoundEvents.ANVIL_LAND, 3.0f, 0.5f);
             Vec3 dir = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0).normalize();
-            Vec3 start = this.position().add(dir.scale(5.0));
+            Vec3 start = this.position().add(dir.scale(5.0 * BossScale.S));
             for (int i = 0; i < 14; i++) {
                 Vec3 p = start.add(dir.scale(i * 1.8));
                 this.strikes.add(new Strike(new Vec3(p.x, this.getY(), p.z), 4 + i * 2, false));

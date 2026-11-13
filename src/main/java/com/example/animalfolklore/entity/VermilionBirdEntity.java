@@ -89,8 +89,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private record Feather(Vec3 pos, Vec3 vel, boolean landed, int fuse, int age) {}
 
     // ---- 부위 히트박스 (모델 좌표: x 왼쪽+, y 아래+ (발 = 24), z 앞-) ----
-    private static final float MODEL_UNIT = 6.0f / 16.0f;   // 렌더러가 6배로 키운다
-    private static final float MODEL_DROP = 1.5f;           // 렌더러가 1.5블록 내려 그린다
+    private static final float MODEL_UNIT = 6.0f * BossScale.S / 16.0f;   // 렌더러가 6×1.3배로 키운다
+    private static final float MODEL_DROP = 1.5f * BossScale.S;           // 렌더러가 1.5블록 내려 그린다
     private final BossPart headPart;
     private final BossPart neckPart;
     private final BossPart[] wingParts = new BossPart[6];   // 오른쪽 안·바깥·깃끝, 왼쪽 안·바깥·깃끝
@@ -313,6 +313,9 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             this.enterPhaseTwo(level);
         }
 
+        if (BossEffects.isStunned(this)) {
+            this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else
         switch (this.getState()) {
             case ARRIVING -> this.tickArriving(level);
             case BREATH -> this.tickBreath(level);
@@ -869,13 +872,27 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     @Override
     public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
-        // 신수의 저항: 움직임·이로운 효과·자기 영역(불: 불길은 원래 받지 않는다)은 막고, 나머지 해로운 효과는 걸린다
-        return BossEffects.canAffect(effect, java.util.Set.of());
+        // 신수의 저항: 움직임·이로운 효과·자기 영역(불)은 막고, 나머지 해로운 효과는 걸린다
+        return BossEffects.canAffect(this, effect, java.util.Set.of());
     }
 
     @Override
     public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
-        return super.addEffect(BossEffects.halved(effect), source); // 해로운 효과는 시간 절반
+        net.minecraft.world.effect.MobEffectInstance halved = BossEffects.halved(effect); // 해로운 효과는 시간 절반
+        boolean added = super.addEffect(halved, source);
+        if (added) {
+            BossEffects.onAdded(this, halved);
+        }
+        return added;
+    }
+
+    @Override
+    public void tick() {
+        net.minecraft.world.phys.Vec3 before = this.position();
+        super.tick();
+        if (!this.level().isClientSide()) {
+            BossEffects.afterTick(this, before); // 마비·기절만큼 덜 움직인다
+        }
     }
 
     // ------------------------------------------------------------------ 소리
