@@ -32,7 +32,8 @@ public class BleedingEffect extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        return duration % 20 == 0;
+        // 맞은 1초 뒤부터 1초마다 (Scrapfire와 같은 박자). 맞은 순간의 무적 시간에 첫 피가 묻히지 않는다.
+        return duration > 0 && duration % 20 == 1;
     }
 
     @Override
