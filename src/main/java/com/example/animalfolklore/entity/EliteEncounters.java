@@ -1,0 +1,174 @@
+package com.example.animalfolklore.entity;
+
+import com.example.animalfolklore.registry.ModEntities;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * 상급 엘리트 만남: 바닐라 자연 생성(무게 추첨) 대신, 그 몹의 지역에 있는 플레이어 곁(16~32블록)에 직접 불러낸다.
+ * <ul>
+ *   <li>지역에 머물면 마인크래프트 하루(20분)에 약 <b>8마리</b>를 만난다.
+ *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
+ *   <li>같은 몹이 64블록 안에 이미 2마리 있으면 더 부르지 않는다 (한두 마리씩 보이게).</li>
+ *   <li>라이주는 뇌우가 치면 두 배로 자주 나온다.</li>
+ *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
+ * </ul>
+ */
+public final class EliteEncounters {
+    /** 하루에 만나는 수. */
+    public static final double PER_DAY = 8.0;
+    /** 살피는 간격 (틱). */
+    private static final int INTERVAL = 100;
+    /** 밤(몹이 나올 만큼 어두운 시간)의 길이와 하루의 길이 (틱). */
+    private static final double NIGHT_TICKS = 10000.0, DAY_TICKS = 24000.0;
+    private static final int MAX_NEARBY = 2;
+
+    private enum Where { SURFACE, AIR, WATER, CAVE, NETHER, NETHER_LAVA }
+
+    private record Encounter(Supplier<? extends EntityType<? extends Mob>> type, ResourceKey<Level> dimension,
+                             Set<ResourceKey<Biome>> biomes, Where where, boolean night, boolean stormBoost) {}
+
+    private static Set<ResourceKey<Biome>> biomes(String... ids) {
+        return Stream.of(ids).map(id -> ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace(id))).collect(Collectors.toSet());
+    }
+
+    private static final List<Encounter> ALL = List.of(
+            // 주작: 화서·살라만더 (네더)
+            new Encounter(ModEntities.FIRE_RAT, Level.NETHER, biomes("nether_wastes", "crimson_forest", "basalt_deltas"), Where.NETHER, false, false),
+            new Encounter(ModEntities.SALAMANDER, Level.NETHER, biomes("nether_wastes", "basalt_deltas"), Where.NETHER_LAVA, false, false),
+            // 백호: 불가사리(깊은 동굴, 어느 지역이든)·장산범(산)
+            new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false),
+            new Encounter(ModEntities.JANGSANBEOM, Level.OVERWORLD, biomes("meadow", "grove", "snowy_slopes", "jagged_peaks", "frozen_peaks",
+                    "stony_peaks", "windswept_hills", "windswept_forest", "cherry_grove"), Where.SURFACE, true, false),
+            // 현무: 드라우그(언 바닷가)·물귀신(물속)
+            new Encounter(ModEntities.DRAUGR, Level.OVERWORLD, biomes("snowy_beach", "frozen_river", "snowy_plains", "ice_spikes",
+                    "frozen_ocean", "deep_frozen_ocean"), Where.SURFACE, true, false),
+            new Encounter(ModEntities.WATER_GHOST, Level.OVERWORLD, biomes("river", "frozen_river", "swamp", "mangrove_swamp", "ocean",
+                    "cold_ocean", "lukewarm_ocean", "deep_ocean", "deep_cold_ocean", "deep_lukewarm_ocean"), Where.WATER, true, false),
+            // 청룡: 라이주(들판·숲)·하피(바람 부는 산)
+            new Encounter(ModEntities.RAIJU, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "savanna", "savanna_plateau",
+                    "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, true),
+            new Encounter(ModEntities.HARPY, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
+                    "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false));
+
+    private EliteEncounters() {
+    }
+
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % INTERVAL != 0
+                || player.isCreative() || player.isSpectator()) {
+            return;
+        }
+        ServerLevel level = (ServerLevel) player.level();
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return;
+        }
+        RandomSource random = player.getRandom();
+        BlockPos at = player.blockPosition();
+        for (Encounter e : ALL) {
+            if (level.dimension() != e.dimension()) {
+                continue;
+            }
+            if (e.where() == Where.CAVE ? at.getY() >= 40 || level.canSeeSky(at)
+                    : !e.biomes().isEmpty() && !e.biomes().stream().anyMatch(b -> level.getBiome(at).is(b))) {
+                continue;
+            }
+            double checks = (e.night() ? NIGHT_TICKS : DAY_TICKS) / INTERVAL;
+            double chance = PER_DAY / checks * (e.stormBoost() && level.isThundering() ? 2.0 : 1.0);
+            if (random.nextDouble() >= chance) {
+                continue;
+            }
+            EntityType<? extends Mob> type = e.type().get();
+            if (level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(64.0), m -> m.getType() == type && m.isAlive()).size() >= MAX_NEARBY) {
+                continue;
+            }
+            for (int attempt = 0; attempt < 12; attempt++) {
+                BlockPos pos = findSpot(level, player, e, type, random);
+                if (pos != null) {
+                    type.spawn(level, pos, EntitySpawnReason.NATURAL);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static @Nullable BlockPos findSpot(ServerLevel level, ServerPlayer player, Encounter e, EntityType<?> type, RandomSource random) {
+        double angle = random.nextDouble() * Math.PI * 2.0;
+        double dist = 16.0 + random.nextDouble() * 16.0;
+        int x = Mth.floor(player.getX() + Math.cos(angle) * dist);
+        int z = Mth.floor(player.getZ() + Math.sin(angle) * dist);
+        BlockPos pos;
+        switch (e.where()) {
+            case SURFACE, AIR -> {
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos ground = new BlockPos(x, y, z);
+                if (!level.getFluidState(ground.below()).isEmpty() && e.where() == Where.SURFACE) {
+                    return null; // 물 위에는 세우지 않는다
+                }
+                if (e.night() && !Monster.isDarkEnoughToSpawn(level, ground, random)) {
+                    return null;
+                }
+                pos = e.where() == Where.AIR ? ground.above(6 + random.nextInt(5)) : ground;
+            }
+            case WATER -> {
+                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+                int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+                if (top - floor < 2 || !level.getFluidState(new BlockPos(x, top, z)).is(FluidTags.WATER)) {
+                    return null;
+                }
+                pos = new BlockPos(x, Math.max(floor, top - 3), z);
+                if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos.above()).is(FluidTags.WATER)) {
+                    return null;
+                }
+                if (e.night() && !Monster.isDarkEnoughToSpawn(level, pos, random)) {
+                    return null;
+                }
+                return level.noCollision(type.getSpawnAABB(x + 0.5, pos.getY(), z + 0.5)) ? pos : null;
+            }
+            default -> {
+                // 동굴·네더: 플레이어 높이 위아래로 바닥을 찾는다
+                pos = null;
+                int from = Mth.floor(player.getY()) + 8;
+                for (int y = from; y > from - 16; y--) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    BlockState below = level.getBlockState(p.below());
+                    boolean floor = below.isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP)
+                            || (e.where() == Where.NETHER_LAVA && level.getFluidState(p.below()).is(FluidTags.LAVA));
+                    if (floor && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) {
+                        pos = p;
+                        break;
+                    }
+                }
+                if (pos == null || (e.where() == Where.CAVE && (level.canSeeSky(pos) || !Monster.isDarkEnoughToSpawn(level, pos, random)))) {
+                    return null;
+                }
+            }
+        }
+        AABB box = type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        return level.noCollision(box) && !level.containsAnyLiquid(box) ? pos : null;
+    }
+}
