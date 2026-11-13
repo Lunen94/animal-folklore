@@ -330,10 +330,11 @@
   "tooltip.animalfolklore.bristle_bracelet.3": "쇠를 먹는 괴물의 털로 엮은 팔찌",
   "jei.animalfolklore.info.bristle_bracelet.2": "칼바람 막이: 백호 2단계의 칼바람과 출혈 효과 피해를 절반으로. 흰 털 망토와 함께 차면 둘 다 완전히 막는다.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.0": "장산범: 긴 흰 털이 온몸을 덮은 산의 괴물. 적대, 체력 40. 산(초원·숲 고지·눈 비탈·봉우리·바람 부는 언덕·벚꽃 숲)의 어두운 밤에 혼자 나온다.",
-  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "네 발로 아주 빠르게 달려 덮쳐 온다 (피해 6 + 출혈 3초). 똑바로 바라보면 멈칫하며 느려지고, 눈을 돌리면 다시 내달린다. 자기를 못 볼 때 사람 목소리·발소리·문소리를 흉내 낸다.",
+  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "네 발로 아주 빠르게 달려 덮쳐 온다 (피해 6 + 출혈 3초). 똑바로 바라보면 멈칫하며 느려지고, 눈을 돌리면 다시 내달린다. 자기를 못 볼 때 멀리서 사람이 흐느끼거나 아파하는 소리, 발소리·문소리를 흉내 낸다.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.2": "드롭: 장산범의 흰 털 1~2 (플레이어가 잡을 때, 약탈 +0~1).",
   "jei.animalfolklore.info.jangsanbeom_fur.0": "장산범이 떨군다 (1~2, 플레이어가 잡을 때).",
   "jei.animalfolklore.info.jangsanbeom_fur.1": "흰 털 망토 재료 (털 8 + 실 1).",
   "jei.animalfolklore.info.jangsanbeom_cloak.0": "장신구 등 칸(Curios): 백호 2단계의 칼바람과 출혈 효과 피해를 절반으로.",
-  "jei.animalfolklore.info.jangsanbeom_cloak.1": "쇠바늘 팔찌와 함께 차면 칼바람·출혈 완전 차단. Curios가 없으면 왼손에 들고 있을 때(이 경우 한 부위만)."
+  "jei.animalfolklore.info.jangsanbeom_cloak.1": "쇠바늘 팔찌와 함께 차면 칼바람·출혈 완전 차단. Curios가 없으면 왼손에 들고 있을 때(이 경우 한 부위만).",
+  "subtitles.animalfolklore.jangsanbeom.cry": "멀리서 누군가 흐느낀다"
 }

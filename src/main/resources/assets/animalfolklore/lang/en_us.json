@@ -330,10 +330,11 @@
   "tooltip.animalfolklore.bristle_bracelet.3": "Woven from the hair of the iron-eating beast",
   "jei.animalfolklore.info.bristle_bracelet.2": "Blade-wind ward: halves the White Tiger's phase-two blade wind and bleeding damage. With the White Fur Cloak, blocks both.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.0": "Jangsanbeom: a mountain monster covered in long white hair. Hostile, 40 HP. Appears alone on dark nights in mountain biomes.",
-  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "Runs very fast on all fours and pounces (6 damage + 3s bleeding). Slows down while you stare straight at it and rushes when you look away. Mimics voices, footsteps and doors when you can't see it.",
+  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "Runs very fast on all fours and pounces (6 damage + 3s bleeding). Slows down while you stare straight at it and rushes when you look away. When you can't see it, it mimics distant sobbing and moaning, footsteps and doors.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.2": "Drops: 1-2 White Fur (player kills, +0-1 with Looting).",
   "jei.animalfolklore.info.jangsanbeom_fur.0": "Dropped by Jangsanbeom (1-2, player kills).",
   "jei.animalfolklore.info.jangsanbeom_fur.1": "Used for the White Fur Cloak (8 fur + string).",
   "jei.animalfolklore.info.jangsanbeom_cloak.0": "Curios back slot: halves the White Tiger's blade wind and bleeding damage.",
-  "jei.animalfolklore.info.jangsanbeom_cloak.1": "With the Bristle Bracelet, blocks both completely. Without Curios, works in the offhand (one piece only)."
+  "jei.animalfolklore.info.jangsanbeom_cloak.1": "With the Bristle Bracelet, blocks both completely. Without Curios, works in the offhand (one piece only).",
+  "subtitles.animalfolklore.jangsanbeom.cry": "Someone sobs in the distance"
 }

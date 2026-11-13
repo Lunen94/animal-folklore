@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>적대. 체력 40, 방어 4. 산(초원·숲 고지·눈 비탈·봉우리·바람 부는 언덕)의 밤에 드물게 혼자 나온다.</li>
  *   <li>네 발로 아주 빠르게 달리고, 덮쳐 오며 할퀸다 (피해 6 + 출혈 3초).</li>
  *   <li><b>눈을 마주치면 멈칫한다</b>: 노리는 플레이어가 똑바로 보고 있으면 느려지고, 눈을 돌리면 다시 내달린다.</li>
- *   <li><b>소리 흉내</b>: 플레이어가 자기를 못 볼 때 가끔 사람 목소리·발소리·문 여는 소리·다친 소리를 낸다.</li>
+ *   <li><b>소리 흉내</b>: 플레이어가 자기를 못 볼 때 가끔 멀리서 사람이 흐느끼거나 아파하는 소리, 다친 소리·문소리·발소리를 낸다.</li>
  *   <li>드롭: 장산범의 흰 털 1~2 → 흰 털 망토 (칼바람 막이).</li>
  * </ul>
  */
@@ -100,11 +100,22 @@ public class JangsanbeomEntity extends Monster {
         if (this.mimicCooldown > 0) {
             this.mimicCooldown--;
         } else if (target instanceof Player player && !watched && this.distanceTo(player) < 32.0) {
-            SoundEvent[] voices = {SoundEvents.VILLAGER_AMBIENT, SoundEvents.VILLAGER_NO, SoundEvents.PLAYER_HURT,
-                    SoundEvents.WOODEN_DOOR_OPEN, SoundEvents.STONE_STEP, SoundEvents.GRASS_STEP};
-            SoundEvent voice = voices[this.random.nextInt(voices.length)];
-            float pitch = voice == SoundEvents.VILLAGER_AMBIENT || voice == SoundEvents.VILLAGER_NO ? 1.25f : 1.0f; // 여자·아이 목소리처럼
-            level.playSound(null, BlockPos.containing(this.position()), voice, SoundSource.HOSTILE, 1.2f, pitch + (this.random.nextFloat() - 0.5f) * 0.1f);
+            // 대부분은 사람 울음·신음, 가끔 다친 소리·문소리·발소리
+            float roll = this.random.nextFloat();
+            SoundEvent voice;
+            float volume = 1.2f, pitch = 1.0f;
+            if (roll < 0.6f) {
+                voice = com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_CRY.get();
+                volume = 1.6f;
+                pitch = 0.95f + this.random.nextFloat() * 0.1f;
+            } else if (roll < 0.7f) {
+                voice = SoundEvents.PLAYER_HURT;
+            } else if (roll < 0.8f) {
+                voice = SoundEvents.WOODEN_DOOR_OPEN;
+            } else {
+                voice = this.random.nextBoolean() ? SoundEvents.STONE_STEP : SoundEvents.GRASS_STEP;
+            }
+            level.playSound(null, BlockPos.containing(this.position()), voice, SoundSource.HOSTILE, volume, pitch);
             this.mimicCooldown = 120 + this.random.nextInt(140);
         }
     }

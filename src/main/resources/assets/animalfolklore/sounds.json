@@ -112,5 +112,50 @@
         "attenuation_distance": 128
       }
     ]
+  },
+  "entity.jangsanbeom.cry": {
+    "subtitle": "subtitles.animalfolklore.jangsanbeom.cry",
+    "sounds": [
+      {
+        "name": "animalfolklore:jangsanbeom/sob1",
+        "attenuation_distance": 40,
+        "weight": 2
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/sob2",
+        "attenuation_distance": 40,
+        "weight": 2
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/sob3",
+        "attenuation_distance": 40,
+        "weight": 2
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/moan1",
+        "attenuation_distance": 40,
+        "weight": 1
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/moan2",
+        "attenuation_distance": 40,
+        "weight": 1
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/whimper1",
+        "attenuation_distance": 40,
+        "weight": 1
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/whimper2",
+        "attenuation_distance": 40,
+        "weight": 1
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/breath1",
+        "attenuation_distance": 40,
+        "weight": 1
+      }
+    ]
   }
 }
