@@ -61,7 +61,8 @@ public class BossPart extends PartEntity<Mob> {
 
     @Override
     public boolean isPickable() {
-        return true;
+        // 본체가 쓰러지는 연출 중에는 총알·화살이 부위에 막히지 않고 지나간다
+        return this.getParent().isAlive();
     }
 
     @Override
