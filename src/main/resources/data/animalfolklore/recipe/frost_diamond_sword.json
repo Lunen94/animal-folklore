@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_sword",
+    "animalfolklore:frost_bone"
+  ],
+  "result": {
+    "id": "animalfolklore:frost_diamond_sword",
+    "count": 1
+  }
+}

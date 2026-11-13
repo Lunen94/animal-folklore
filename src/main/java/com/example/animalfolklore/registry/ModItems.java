@@ -217,6 +217,52 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> BRISTLE_FUR_LEGGINGS = wardPiece("bristle_fur_leggings", BRISTLE_FUR_MATERIAL, ArmorType.LEGGINGS, false);
     public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = wardPiece("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS, false);
 
+    /** 흐르는 물의 냉기 (얼어붙은 갑주 조각 + 물에 젖은 소복): 네더라이트급, 얼어붙은 갑주 조각으로 고친다.
+     *  투구 물속 호흡, 갑옷·바지 냉기 피해 -50%씩 (둘 다면 현무의 혹한 차단), 신발 물속 이동(물갈퀴 III). */
+    public static final TagKey<Item> FLOWING_FROST_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_flowing_frost_armor"));
+    public static final ArmorMaterial FLOWING_FROST_MATERIAL = wardArmor("flowing_frost", FLOWING_FROST_REPAIR);
+    public static final DeferredItem<TooltipItem> FLOWING_FROST_HELMET = frostPiece("flowing_frost_helmet", ArmorType.HELMET);
+    public static final DeferredItem<TooltipItem> FLOWING_FROST_CHESTPLATE = frostPiece("flowing_frost_chestplate", ArmorType.CHESTPLATE);
+    public static final DeferredItem<TooltipItem> FLOWING_FROST_LEGGINGS = frostPiece("flowing_frost_leggings", ArmorType.LEGGINGS);
+    public static final DeferredItem<TooltipItem> FLOWING_FROST_BOOTS = frostPiece("flowing_frost_boots", ArmorType.BOOTS);
+
+    private static DeferredItem<TooltipItem> frostPiece(String name, ArmorType type) {
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
+            Item.Properties p = props.humanoidArmor(FLOWING_FROST_MATERIAL, type).rarity(Rarity.RARE);
+            if (type == ArmorType.BOOTS) {
+                // 신발: 물갈퀴 III만큼 물속에서 빠르다 (기본 방어 능력치는 그대로 두고 덧붙인다)
+                net.minecraft.world.entity.EquipmentSlotGroup feet = net.minecraft.world.entity.EquipmentSlotGroup.FEET;
+                p = p.attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 0.1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
+                        .add(net.minecraft.world.entity.ai.attributes.Attributes.WATER_MOVEMENT_EFFICIENCY, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                                AnimalFolklore.id("flowing_frost_boots"), 1.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
+                        .build());
+            }
+            return p;
+        });
+    }
+
+    // ---- 현무 쪽 상급 엘리트 재료 ----
+    /** 얼어붙은 갑주 조각 (드라우그): 흐르는 물의 냉기 방어구 재료(모서리)·수리. */
+    public static final DeferredItem<Item> FROZEN_ARMOR_SHARD = ITEMS.registerSimpleItem("frozen_armor_shard");
+    /** 서리뼈 (드라우그): 다이아몬드 검과 합치면 냉기 다이아몬드 검. */
+    public static final DeferredItem<Item> FROST_BONE = ITEMS.registerSimpleItem("frost_bone");
+    /** 물에 젖은 소복 (물귀신): 흐르는 물의 냉기 방어구 재료(가장자리). */
+    public static final DeferredItem<Item> SOAKED_SOBOK = ITEMS.registerSimpleItem("soaked_sobok");
+    /** 냉기 다이아몬드 검: 다이아몬드 검(피해 7) + 벨 때마다 냉기 피해 4·느려짐·서리. */
+    public static final DeferredItem<TooltipItem> FROST_DIAMOND_SWORD = ITEMS.registerItem("frost_diamond_sword",
+            props -> new TooltipItem(props, "frost_diamond_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0f, -2.4f));
+
+    public static final DeferredItem<SpawnEggItem> DRAUGR_SPAWN_EGG =
+            ITEMS.registerItem("draugr_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.DRAUGR.get())));
+    public static final DeferredItem<SpawnEggItem> WATER_GHOST_SPAWN_EGG =
+            ITEMS.registerItem("water_ghost_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.WATER_GHOST.get())));
+
     /** 네더라이트와 같은 방어(투구 3·갑옷 8·바지 6·신발 3, 강도 3, 밀치기 저항 0.1)·내구도(37배)·마법부여(15). */
     private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
         java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
@@ -438,6 +484,16 @@ public final class ModItems {
                 output.accept(BRISTLE_FUR_CHESTPLATE.get());
                 output.accept(BRISTLE_FUR_LEGGINGS.get());
                 output.accept(BRISTLE_FUR_BOOTS.get());
+                output.accept(FLOWING_FROST_HELMET.get());
+                output.accept(FLOWING_FROST_CHESTPLATE.get());
+                output.accept(FLOWING_FROST_LEGGINGS.get());
+                output.accept(FLOWING_FROST_BOOTS.get());
+                output.accept(FROZEN_ARMOR_SHARD.get());
+                output.accept(FROST_BONE.get());
+                output.accept(SOAKED_SOBOK.get());
+                output.accept(FROST_DIAMOND_SWORD.get());
+                output.accept(DRAUGR_SPAWN_EGG.get());
+                output.accept(WATER_GHOST_SPAWN_EGG.get());
                 output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -518,6 +574,16 @@ public final class ModItems {
             event.accept(BRISTLE_FUR_CHESTPLATE);
             event.accept(BRISTLE_FUR_LEGGINGS);
             event.accept(BRISTLE_FUR_BOOTS);
+            event.accept(FLOWING_FROST_HELMET);
+            event.accept(FLOWING_FROST_CHESTPLATE);
+            event.accept(FLOWING_FROST_LEGGINGS);
+            event.accept(FLOWING_FROST_BOOTS);
+            event.accept(FROZEN_ARMOR_SHARD);
+            event.accept(FROST_BONE);
+            event.accept(SOAKED_SOBOK);
+            event.accept(FROST_DIAMOND_SWORD);
+            event.accept(DRAUGR_SPAWN_EGG);
+            event.accept(WATER_GHOST_SPAWN_EGG);
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);

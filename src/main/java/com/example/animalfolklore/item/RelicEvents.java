@@ -43,6 +43,11 @@ public final class RelicEvents {
     private static final long WING_BEAT_COOLDOWN = 60;    // 3초
     private static final double WING_BEAT_POWER = 0.9;
 
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> FROST_BLADE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    com.example.animalfolklore.AnimalFolklore.id("frost_blade"));
+    private static final float FROST_BLADE_AMOUNT = 4.0f;
+
     private RelicEvents() {}
 
     /** 맨손·근접 무기로 직접 때린 피해인가 (총알·화살은 직접 엔티티가 쏜 사람이어도 공격 유형이 다르다). */
@@ -89,6 +94,18 @@ public final class RelicEvents {
                     victim.getX(), victim.getY(0.6), victim.getZ(), 6, 0.25, 0.3, 0.25, 0.0);
         }
 
+        // 냉기 다이아몬드 검: 벨 때마다 냉기 피해 4 (무적 시간 무시) + 느려짐 + 서리
+        if (attacker.getMainHandItem().is(ModItems.FROST_DIAMOND_SWORD.get())) {
+            DamageSource chill = new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                    .getOrThrow(FROST_BLADE), attacker);
+            victim.hurtServer(level, chill, FROST_BLADE_AMOUNT);
+            victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), attacker);
+            if (victim.canFreeze()) {
+                victim.setTicksFrozen(Math.min(victim.getTicksFrozen() + 40, 150));
+            }
+            level.sendParticles(ParticleTypes.SNOWFLAKE, victim.getX(), victim.getY(0.6), victim.getZ(), 8, 0.25, 0.3, 0.25, 0.02);
+        }
+
         // 저주받은 손톱 칼: 밤에만 저주가 깨어난다
         if (attacker.getMainHandItem().is(ModItems.CURSED_CLAW_BLADE.get()) && isNight(level)) {
             victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 3), attacker);
@@ -120,6 +137,10 @@ public final class RelicEvents {
             if (player.isInWater() && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
                 player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, true, false, true));
+            }
+            // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
+            if (player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get())) {
+                player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
             }
             // 행운의 뿔 부적: 늘 행운 I
             if (Accessories.isWearing(player, "charm", ModItems.LUCKY_ANTLER_CHARM.get())) {

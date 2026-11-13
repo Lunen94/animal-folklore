@@ -51,6 +51,8 @@ public class AnimalFolkloreClient {
     static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ChupacabraModel.LAYER, ChupacabraModel::createBodyLayer);
         event.registerLayerDefinition(HaetaeModel.LAYER, HaetaeModel::createBodyLayer);
+        event.registerLayerDefinition(com.example.animalfolklore.client.model.DraugrModel.LAYER, com.example.animalfolklore.client.model.DraugrModel::createBodyLayer);
+        event.registerLayerDefinition(com.example.animalfolklore.client.model.WaterGhostModel.LAYER, com.example.animalfolklore.client.model.WaterGhostModel::createBodyLayer);
         event.registerLayerDefinition(PhoenixModel.LAYER, PhoenixModel::createBodyLayer);
         event.registerLayerDefinition(JiangshiModel.LAYER, JiangshiModel::createBodyLayer);
         event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
@@ -86,6 +88,8 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.WHITE_TIGER.get(), WhiteTigerRenderer::new);
         event.registerEntityRenderer(ModEntities.AZURE_DRAGON.get(), AzureDragonRenderer::new);
         event.registerEntityRenderer(ModEntities.JANGSANBEOM.get(), JangsanbeomRenderer::new);
+        event.registerEntityRenderer(ModEntities.DRAUGR.get(), com.example.animalfolklore.client.renderer.DraugrRenderer::new);
+        event.registerEntityRenderer(ModEntities.WATER_GHOST.get(), com.example.animalfolklore.client.renderer.WaterGhostRenderer::new);
         event.registerEntityRenderer(ModEntities.SALAMANDER.get(), SalamanderRenderer::new);
     }
 }

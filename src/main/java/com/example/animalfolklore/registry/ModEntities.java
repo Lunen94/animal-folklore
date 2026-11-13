@@ -14,6 +14,8 @@ import com.example.animalfolklore.entity.BlackTortoiseEntity;
 import com.example.animalfolklore.entity.WhiteTigerEntity;
 import com.example.animalfolklore.entity.AzureDragonEntity;
 import com.example.animalfolklore.entity.JangsanbeomEntity;
+import com.example.animalfolklore.entity.DraugrEntity;
+import com.example.animalfolklore.entity.WaterGhostEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.BulgasariEntity;
@@ -80,6 +82,15 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<JangsanbeomEntity>> JANGSANBEOM =
             ENTITY_TYPES.registerEntityType("jangsanbeom", JangsanbeomEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(1.0f, 1.5f).eyeHeight(1.1f).clientTrackingRange(10));
+
+    /** 드라우그: 현무 쪽 상급 엘리트 (렌더러 1.25배, 분노하면 1.2배 더). */
+    public static final DeferredHolder<EntityType<?>, EntityType<DraugrEntity>> DRAUGR =
+            ENTITY_TYPES.registerEntityType("draugr", DraugrEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(1.1f, 2.5f).eyeHeight(2.15f).clientTrackingRange(10));
+    /** 물귀신: 현무 쪽 상급 엘리트 (물속에서 생긴다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<WaterGhostEntity>> WATER_GHOST =
+            ENTITY_TYPES.registerEntityType("water_ghost", WaterGhostEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10));
 
     // ---- 중립 ----
 
@@ -155,6 +166,8 @@ public final class ModEntities {
         event.put(WHITE_TIGER.get(), WhiteTigerEntity.createAttributes().build());
         event.put(AZURE_DRAGON.get(), AzureDragonEntity.createAttributes().build());
         event.put(JANGSANBEOM.get(), JangsanbeomEntity.createAttributes().build());
+        event.put(DRAUGR.get(), DraugrEntity.createAttributes().build());
+        event.put(WATER_GHOST.get(), WaterGhostEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -184,6 +197,12 @@ public final class ModEntities {
         // 장산범: 산의 밤 (보통 몬스터 규칙: 어두울 때)
         event.register(JANGSANBEOM.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 드라우그: 눈 덮인 바닷가·얼어붙은 강가의 밤
+        event.register(DRAUGR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 물귀신: 물속, 어두울 때
+        event.register(WATER_GHOST.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
+                WaterGhostEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 화서·살라만더: 네더와 화산 둥지, 밝기와 상관없이 (평화로움이 아닐 때)
         event.register(FIRE_RAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "animalfolklore:item/frost_diamond_sword"
+  }
+}

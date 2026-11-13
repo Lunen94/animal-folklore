@@ -74,6 +74,16 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.BRISTLE_FUR_CHESTPLATE.get(), "bristle_fur_armor", 3);
         info(registration, ModItems.BRISTLE_FUR_LEGGINGS.get(), "bristle_fur_armor", 3);
         info(registration, ModItems.BRISTLE_FUR_BOOTS.get(), "bristle_fur_armor", 3);
+        info(registration, ModItems.DRAUGR_SPAWN_EGG.get(), "draugr_spawn_egg", 3);
+        info(registration, ModItems.WATER_GHOST_SPAWN_EGG.get(), "water_ghost_spawn_egg", 3);
+        info(registration, ModItems.FROZEN_ARMOR_SHARD.get(), "frozen_armor_shard", 1);
+        info(registration, ModItems.FROST_BONE.get(), "frost_bone", 1);
+        info(registration, ModItems.SOAKED_SOBOK.get(), "soaked_sobok", 1);
+        info(registration, ModItems.FROST_DIAMOND_SWORD.get(), "frost_diamond_sword", 2);
+        info(registration, ModItems.FLOWING_FROST_HELMET.get(), "flowing_frost_armor", 3);
+        info(registration, ModItems.FLOWING_FROST_CHESTPLATE.get(), "flowing_frost_armor", 3);
+        info(registration, ModItems.FLOWING_FROST_LEGGINGS.get(), "flowing_frost_armor", 3);
+        info(registration, ModItems.FLOWING_FROST_BOOTS.get(), "flowing_frost_armor", 3);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
         info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);

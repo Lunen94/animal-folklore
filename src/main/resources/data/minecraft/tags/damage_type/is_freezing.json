@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:black_tortoise_frost"
+    "animalfolklore:black_tortoise_frost",
+    "animalfolklore:frost",
+    "animalfolklore:frost_blade"
   ]
 }

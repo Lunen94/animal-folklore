@@ -800,7 +800,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             if (off > 1.2 + along * 0.12 + hit.getBbWidth() * 0.5) {
                 continue; // 원뿔 밖
             }
-            float amount = BREATH_DAMAGE * (1.0f - 0.25f * ElementWard.cold(hit));
+            float amount = BREATH_DAMAGE * (1.0f - 0.5f * ElementWard.cold(hit)); // 냉기 갑옷·바지 하나마다 -50%
             if (amount > 0.0f && hit.hurtServer(level, this.damageSources().mobAttack(this), amount)) {
                 hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
                 if (!hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {

@@ -15,6 +15,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  * <ul>
  *   <li><b>화염</b>: 불타는 내열 비늘 세트. 부위마다 주작의 열기 -25% (네 부위면 완전 차단), 불 피해 -12.5% (네 부위면 -50%).</li>
  *   <li><b>칼바람</b>: 쇠바늘 흰털 세트. 부위마다 백호의 칼바람·출혈 효과 피해 -25% (네 부위면 완전 차단).</li>
+ *   <li><b>냉기</b>: 흐르는 물의 냉기 세트. 갑옷·바지가 하나마다 냉기 피해 -50% (둘 다면 현무의 혹한 차단).
+ *       투구는 물속 호흡, 신발은 물속 이동.</li>
  * </ul>
  */
 public final class ElementWard {
@@ -52,10 +54,17 @@ public final class ElementWard {
     }
 
     /**
-     * 방한 장비 수 (0~2). 현무의 혹한을 한 부위면 절반, 두 부위면 막는다. 장비는 아직 없다 (빅풋·웬디고 예정).
+     * 흐르는 물의 냉기 갑옷·바지 수 (0~2). 하나마다 냉기 피해 -50%, 둘 다면 현무의 혹한을 막는다.
      */
     public static int cold(LivingEntity entity) {
-        return 0;
+        int n = 0;
+        if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.FLOWING_FROST_CHESTPLATE.get())) {
+            n++;
+        }
+        if (entity.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.FLOWING_FROST_LEGGINGS.get())) {
+            n++;
+        }
+        return n;
     }
 
     /** 번개 막이 장비 수 (0~2). 청룡 2단계의 번개 두르기를 한 부위면 절반(마비 안 쌓임), 두 부위면 막는다. 장비는 아직 없다. */
@@ -63,9 +72,16 @@ public final class ElementWard {
         return 0;
     }
 
-    /** 불 피해를 부위마다 12.5% 줄인다 (주작의 열기는 주작 쪽에서 따로 계산). */
+    /** 불 피해를 부위마다 12.5%, 냉기 피해를 갑옷·바지마다 50% 줄인다 (주작의 열기·현무의 혹한은 보스 쪽에서 따로 계산). */
     public static void onDamage(LivingDamageEvent.Pre event) {
         var source = event.getSource();
+        if (source.is(DamageTypeTags.IS_FREEZING) && !source.is(com.example.animalfolklore.entity.BlackTortoiseEntity.FROST_DAMAGE)) {
+            int pieces = cold(event.getEntity());
+            if (pieces > 0) {
+                event.setNewDamage(event.getNewDamage() * Math.max(0.0f, 1.0f - 0.5f * pieces));
+            }
+            return;
+        }
         if (!source.is(DamageTypeTags.IS_FIRE) || source.is(VermilionBirdEntity.HEAT_DAMAGE)) {
             return;
         }

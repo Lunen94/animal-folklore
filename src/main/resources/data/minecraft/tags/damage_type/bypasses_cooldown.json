@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:bleeding"
+    "animalfolklore:bleeding",
+    "animalfolklore:frost_blade"
   ]
 }
