@@ -256,6 +256,7 @@ public class BulgasariEntity extends Monster {
         if (source.is(DamageTypeTags.IS_FIRE)) {
             amount *= 3.0f; // 불로 물리친다
         } else if (source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()
+                && !source.is(DamageTypeTags.IS_PROJECTILE)
                 && isIronWeapon(attacker.getMainHandItem())) {
             amount *= 0.5f; // 쇠붙이는 먹어 버린다
             attacker.getMainHandItem().hurtAndBreak(2, attacker, net.minecraft.world.entity.EquipmentSlot.MAINHAND); // 내구도 3배(기본 1 + 2)

@@ -1146,7 +1146,8 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.getState() == SHELL && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             // 등딱지 속: 1/10만 받고, 직접 때린 상대에게 절반을 되돌린다
-            if (source.getDirectEntity() instanceof LivingEntity attacker && attacker != this) {
+            if (source.getDirectEntity() instanceof LivingEntity attacker && attacker != this
+                    && !source.is(DamageTypeTags.IS_PROJECTILE)) { // 총(히트스캔)·활은 되돌리지 않는다
                 attacker.hurtServer(level, this.damageSources().thorns(this), amount * 0.5f);
             }
             level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 4.0, this.getZ(), 10, 3.0, 1.0, 3.0, 0.2);

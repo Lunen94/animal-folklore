@@ -9,14 +9,22 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import java.util.UUID;
 
 /**
  * 출혈: 1초마다 피해 (1 + 단계). 방어구를 무시한다 (data/minecraft/tags/damage_type/bypasses_armor.json).
  * 피해 종류는 data/animalfolklore/damage_type/bleeding.json.
+ * 플레이어가 건 출혈은 그 플레이어의 피해로 친다 (처치 인정·PvP 규칙). {@link BleedingEvents}가 주인을 기록하고,
+ * Scrapfire가 함께 있으면 Scrapfire 출혈(scrapfire:bleeding)도 이 출혈로 바꿔 건다.
  */
 public class BleedingEffect extends MobEffect {
     public static final ResourceKey<DamageType> BLEEDING_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("bleeding"));
+
+    /** 출혈을 건 플레이어 UUID (엔티티 영구 데이터). 효과가 끝나면 지운다. */
+    public static final String OWNER = "animalfolklore_bleeding_owner";
 
     public BleedingEffect() {
         super(MobEffectCategory.HARMFUL, 0x9A0E14);
@@ -29,7 +37,20 @@ public class BleedingEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
-        DamageSource source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE));
+        ServerPlayer owner = null;
+        String id = entity.getPersistentData().getStringOr(OWNER, "");
+        if (!id.isEmpty()) {
+            try {
+                owner = level.getServer().getPlayerList().getPlayer(UUID.fromString(id));
+            } catch (IllegalArgumentException ignored) {
+            }
+            // PvP: 건 사람이 나갔거나 PvP가 꺼져 있으면 이름 없는 피해로 바꾸지 않고 멈춘다 (Scrapfire와 같은 규칙)
+            if (entity instanceof Player victim && victim != owner && (owner == null || !owner.canHarmPlayer(victim))) {
+                return true;
+            }
+        }
+        var type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE);
+        DamageSource source = owner == null || owner == entity ? new DamageSource(type) : new DamageSource(type, owner, owner);
         // 칼바람 막이(쇠바늘 팔찌·흰 털 망토): 한 부위면 절반, 두 부위면 피가 흐르지 않는다
         float amount = (1.0f + amplifier) * (1.0f - 0.5f * com.example.animalfolklore.item.ElementWard.metal(entity));
         if (amount > 0.0f) {
