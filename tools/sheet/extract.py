@@ -1,0 +1,81 @@
+# 정리 엑셀용 데이터 뽑기: 생물 능력치·드랍·조합법·아이템 → data.json. 다음에 build.py로 엑셀을 만든다.
+import json, os, re, glob
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); JAVA=ROOT+"/src/main/java/com/example/animalfolklore"; RES=ROOT+"/src/main/resources"
+ko=json.load(open(RES+"/assets/animalfolklore/lang/ko_kr.json"))
+VAN={"leather":"가죽","rotten_flesh":"썩은 살점","gold_nugget":"금 조각","iron_nugget":"철 조각","kelp":"다시마","rabbit_hide":"토끼 가죽",
+ "rabbit_foot":"토끼발","raw_iron":"철 원석","magma_cream":"마그마 크림"}
+def iname(full):
+    ns,i=full.split(":") if ":" in full else ("minecraft",full)
+    if ns=="animalfolklore": return ko.get(f"item.animalfolklore.{i}") or ko.get(f"block.animalfolklore.{i}") or i
+    return VAN.get(i, full)
+# entities
+ents=open(JAVA+"/registry/ModEntities.java").read()
+E=[]
+for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*builder -> builder\.sized\(([^)]*)\)([^;]*);', ents, re.S):
+    id_,cls,cat,size,rest=m.groups()
+    src=open(f"{JAVA}/entity/{cls}.java").read()
+    consts=dict(re.findall(r"(\w+)\s*=\s*([\d.]+)f?;", src))
+    blk=src[src.find("createAttributes"):]; blk=blk[:blk.find(";")+1]
+    attrs={}
+    for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
+        attrs[a]=float(consts.get(v,v).rstrip("f"))
+    sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("f","")) for x in size.split(",")]
+    E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
+                  fire="fireImmune" in rest,attrs=attrs))
+# loot
+def cnt(fs):
+    lo=hi=1; loot=None
+    for f in fs or []:
+        if f["function"].endswith("set_count"):
+            c=f["count"]; lo,hi=(c["min"],c["max"]) if isinstance(c,dict) else (c,c)
+        if "enchanted_count_increase" in f["function"] or "looting" in f["function"]:
+            c=f["count"]; loot=(c["min"],c["max"]) if isinstance(c,dict) else (c,c)
+    return lo,hi,loot
+L={}
+for p in glob.glob(RES+"/data/animalfolklore/loot_table/entities/*.json"):
+    mob=os.path.basename(p)[:-5]; d=json.load(open(p)); rows=[]
+    for pool in d.get("pools",[]):
+        pc=[c.get("condition") for c in pool.get("conditions",[])]
+        for e in pool.get("entries",[]):
+            if e.get("type")!="minecraft:item": continue
+            lo,hi,loot=cnt(e.get("functions"))
+            conds=pc+[c.get("condition") for c in e.get("conditions",[])]
+            chance=None; cb=None
+            for c in pool.get("conditions",[])+e.get("conditions",[]):
+                if "random_chance" in c.get("condition",""):
+                    ch=c.get("chance"); 
+                    if isinstance(ch,dict): chance=ch.get("value", ch)
+                    else: chance=ch
+                    if "enchanted" in c["condition"] or "unenchanted_chance" in c: 
+                        chance=c.get("unenchanted_chance",chance); cb=c.get("enchanted_chance")
+            rows.append(dict(item=e["name"],name=iname(e["name"]),lo=lo,hi=hi,loot=loot,player="minecraft:killed_by_player" in conds,
+                             chance=chance,cb=cb))
+    L[mob]=rows
+# recipes
+def ingname(x):
+    if isinstance(x,list): return " 또는 ".join(ingname(i) for i in x)
+    if isinstance(x,dict): x=x.get("item") or ("#"+x.get("tag",""))
+    if x.startswith("#"): return {"#minecraft:coals":"석탄/목탄"}.get(x,x)
+    return iname(x)
+R=[]
+for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
+    d=json.load(open(p)); t=d["type"].split(":")[1]; res=d["result"]; rid=res["id"]; n=res.get("count",1)
+    ings={}
+    if "pattern" in d:
+        for row in d["pattern"]:
+            for ch in row:
+                if ch!=" ": k=ingname(d["key"][ch]); ings[k]=ings.get(k,0)+1
+        pat=" / ".join(r.replace(" ","·") for r in d["pattern"]); keys=", ".join(f"{k}={ingname(v)}" for k,v in d["key"].items())
+    elif "ingredients" in d:
+        for x in d["ingredients"]: k=ingname(x); ings[k]=ings.get(k,0)+1
+        pat="모양 없음"; keys=""
+    elif "ingredient" in d:
+        ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
+    R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
+items=re.findall(r'register\w*Item\("(\w+)"', open(JAVA+"/registry/ModItems.java").read())
+I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
+json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
+for e in E: print(e["name"],e["cat"],e["w"],e["h"],e["attrs"])
+for k,v in L.items(): print(k,[(r["name"],r["lo"],r["hi"],r["loot"],r["player"],r["chance"],r["cb"]) for r in v])
+for r in R: print(r["rname"],r["count"],r["type"],r["ings"])
+print(len(I),"items")
