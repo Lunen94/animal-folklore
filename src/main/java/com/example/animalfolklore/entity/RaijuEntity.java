@@ -52,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
  *       벽에 박으면 스스로 2초 기절.</li>
  *   <li>원거리 공격(투사체)을 40% 확률로 뛰어올라 피한다 (기절 중엔 못 피함).</li>
  *   <li>싸움이 10초 이어지면 몸에서 번개가 터지며 <b>늑대</b>로 진화: 최대 체력 1.3배, 체력 절반 회복, 몸이 커진다.</li>
- *   <li>뇌우가 칠 때만 나타난다.</li>
+ *   <li>들판·숲 등의 밤에 자주 보이고, 뇌우가 치면 두 배쯤 많아진다.</li>
  * </ul>
  */
 public class RaijuEntity extends Monster {
@@ -92,10 +92,11 @@ public class RaijuEntity extends Monster {
                 .add(Attributes.STEP_HEIGHT, 1.0);
     }
 
-    /** 뇌우가 칠 때만, 어두운 곳에. */
+    /** 어두운 곳(밤·뇌우)에. 뇌우가 아닐 땐 절반만 통과시켜, 뇌우 때 두 배쯤 자주 보이게 한다. */
     public static boolean checkSpawnRules(EntityType<RaijuEntity> type, ServerLevelAccessor level, EntitySpawnReason reason,
                                           BlockPos pos, RandomSource random) {
-        return (EntitySpawnReason.isSpawner(reason) || level.getLevel().isThundering())
+        boolean storm = level.getLevel().isThundering();
+        return (storm || EntitySpawnReason.isSpawner(reason) || random.nextBoolean())
                 && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
     }
 

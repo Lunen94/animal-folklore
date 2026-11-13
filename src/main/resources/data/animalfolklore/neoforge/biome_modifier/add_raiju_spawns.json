@@ -15,7 +15,7 @@
   ],
   "spawners": {
     "type": "animalfolklore:raiju",
-    "weight": 25,
+    "weight": 50,
     "minCount": 1,
     "maxCount": 1
   }

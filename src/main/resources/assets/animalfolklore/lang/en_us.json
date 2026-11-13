@@ -426,7 +426,7 @@
   "death.attack.animalfolklore.harpy_gale.player": "%1$s was swept away by %2$s's gale",
   "death.attack.animalfolklore.storm_blade": "%1$s was struck by a lightning blade",
   "death.attack.animalfolklore.storm_blade.player": "%1$s was cut down by %2$s's storm wind sword",
-  "jei.animalfolklore.info.raiju_spawn_egg.0": "Raiju: a thunder beast that falls with lightning (Japanese folklore). Hostile upper elite, 150 HP. Appears only during thunderstorms in plains, forests, savannas and meadows. Immune to lightning.",
+  "jei.animalfolklore.info.raiju_spawn_egg.0": "Raiju: a thunder beast that falls with lightning (Japanese folklore). Hostile upper elite, 150 HP. One or two roam plains, meadows, savannas, forests, taigas, windswept hills, cherry groves and riversides at night, about twice as many during thunderstorms. Immune to lightning.",
   "jei.animalfolklore.info.raiju_spawn_egg.1": "A small, very fast weasel. Crouches for 0.75 s wrapped in lightning, then rams in a straight line (12 lightning damage + a paralysis stack + knockback); hitting a wall stuns it for 2 s. Leaps aside from 40% of projectiles.",
   "jei.animalfolklore.info.raiju_spawn_egg.2": "After 10 seconds of fighting, lightning bursts from its body (radius 4, 6 damage + paralysis) and it evolves into a wolf: 1.3x max health, heals half, grows larger. Drops 1-2 raiju tails.",
   "jei.animalfolklore.info.harpy_spawn_egg.0": "Harpy: a spirit of storm winds (Greek myth), a woman with a bird's wings and talons. Hostile upper elite, 230 HP, 14 armor. Rare and alone at night on windswept hills, peaks and stony shores.",
