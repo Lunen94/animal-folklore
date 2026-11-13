@@ -72,7 +72,7 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
     elif "ingredient" in d:
         ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
-items=re.findall(r'register\w*Item\("(\w+)"', open(JAVA+"/registry/ModItems.java").read())
+items=re.findall(r'(?:register\w*Item|wardPiece)\("(\w+)"', open(JAVA+"/registry/ModItems.java").read())
 I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
 for e in E: print(e["name"],e["cat"],e["w"],e["h"],e["attrs"])

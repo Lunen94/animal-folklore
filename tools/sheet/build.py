@@ -5,7 +5,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 D = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "data.json")))
-VAN = {"white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
+VAN = {"diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
        "bamboo": "대나무", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
        "heart_of_the_sea": "바다의 심장", "blue_ice": "푸른 얼음", "iron_ingot": "철 주괴", "stick": "막대기", "string": "실",
        "iron_sword": "철 검", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료",
@@ -53,20 +53,20 @@ M = {
     "날씨를 월드 전체로 바꿈", "마비(5겹이면 기절 2초), 번개 피해",
     "머리 1.5배 약점. 땅에 내려오지 않아 활·쇠뇌·총 등 원거리 필수", 500),
  "haetae": ("중간보스급", "중립", "한국 설화 (시비·선악을 가리는 수호수)",
-    "한옥 마을 대문의 석상 (대문마다 2마리)",
+    "한옥 마을 석상: 중간 마을 남문 2마리, 큰 마을 남문·북문 4마리, 작은 마을 없음",
     "석상일 때 모든 공격 무효, 불 면역, 넉백 100%",
-    "마을 주민·가축·골렘이 공격당하거나 석상을 때리면 각성 / 8초마다 0.75초 예고 뒤 등 뒤로 순간이동 기습 20 → 뿔에 꿰어 3초간 0.5초마다 할퀴기 6 / "
-    "앞발 16 / 4칸 벽 도약 / 5초마다 주변 12블록 불 끄기 / 마을 몬스터 선제공격 / 위협이 사라지면 10초 뒤 석상으로 돌아가 회복",
-    "", "붙잡힌 동안 25 이상 피해를 주면 놓침. 포효(예고)가 들리면 움직이기", 0),
- "bulgasari": ("엘리트급", "중립", "한국 설화 (고려 말, 쇠를 먹는 괴물)",
+    "마을 주민·가축·골렘이 공격당하거나 석상을 때리면 각성 / 8초마다 0.75초 예고 뒤 등 뒤로 순간이동 기습 24 → 뿔에 꿰어 3초간 0.5초마다 할퀴기 7 / "
+    "앞발 18 / 4칸 벽 도약 / 5초마다 주변 12블록 불 끄기 / 마을 몬스터 선제공격 / 위협이 사라지면 10초 뒤 석상으로 돌아가 회복",
+    "", "붙잡힌 동안 40 이상 피해를 주면 놓침. 포효(예고)가 들리면 움직이기", 0),
+ "bulgasari": ("상급 엘리트급", "중립", "한국 설화 (고려 말, 쇠를 먹는 괴물)",
     "동굴 깊은 곳(높이 40 아래) 드물게",
-    "넉백 저항 60%",
-    "쇠를 먹고 자람(맨눈에 보이는 철광석·떨어진 쇠붙이): 최대 2배, 체력 30→80, 방어 8→16, 공격 6→12 / 맞으면 쇠·사슬 장비 내구도 3배 소모",
-    "", "쇠 근접 무기 피해 절반(무기 내구도 3배 소모), 불 피해 3배. 총·투사체는 그대로", 15),
- "jangsanbeom": ("엘리트급", "적대", "한국 도시 괴담",
+    "넉백 저항 80%",
+    "쇠를 먹고 자람(맨눈에 보이는 철광석·떨어진 쇠붙이): 최대 2배, 체력 160→240, 방어 12→18, 공격 14→21 / 맞으면 쇠·사슬 장비 내구도 3배 소모",
+    "", "쇠 근접 무기 피해 절반(무기 내구도 3배 소모), 불 피해 3배. 총·투사체는 그대로", 40),
+ "jangsanbeom": ("상급 엘리트급", "적대", "한국 도시 괴담",
     "산(초원·숲 고지·눈 비탈·봉우리·바람 부는 언덕·벚꽃 숲)의 어두운 밤, 드물게 혼자", "",
-    "아주 빠른 네 발 질주·덮치기 6+출혈 3초 / 눈을 마주치면 0.3배 속도로 멈칫 / 안 보일 때 사람 흐느낌·신음·발소리·문소리 흉내",
-    "출혈", "똑바로 바라보며 상대하기", 12),
+    "아주 빠른 네 발 질주·덮치기 16+출혈 3초 / 눈을 마주치면 0.3배 속도로 멈칫 / 안 보일 때 사람 흐느낌·신음·발소리·문소리 흉내",
+    "출혈", "똑바로 바라보며 상대하기", 50),
  "phoenix": ("엘리트급", "우호", "서양 설화 (재에서 다시 태어나는 불새)",
     "사바나 고원·바람 부는 사바나·악지 드물게 1마리",
     "불·용암·낙하 피해 무시",
@@ -91,13 +91,13 @@ M = {
     "내려다보면 작아지고 0.5배가 되면 그림자 조각을 남기고 사라짐, 날이 밝아도 줄어듦", 5),
  "jackalope": ("일반급", "적대", "미국 서부 설화", "밤, 평원·해바라기 평원·사바나·사막·악지·초원 1~3마리", "",
     "0.5초 발 구르기 예고 뒤 들이받기 5+크게 밀침, 이후 3초 도망", "", "예고 때 옆으로 비키기", 4),
- "fire_rat": ("일반급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지 2~4마리", "불·용암 면역",
-    "건드리면 무리가 덤빔, 물면 3+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 3),
- "salamander": ("일반급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지 1~2마리", "불·용암 면역",
-    "용암 위를 걷고 1초마다 체력 1 회복 / 4~16블록에서 0.5초 예고 뒤 작은 불덩이(2.5초마다) / 물면 4+불 3초", "불붙음", "물·비에 약함", 7),
+ "fire_rat": ("상급 엘리트급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지, 드물게 1마리", "불·용암 면역",
+    "건드리면 덤빔, 물면 12+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 40),
+ "salamander": ("상급 엘리트급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지, 드물게 1마리", "불·용암 면역",
+    "용암 위를 걷고 1초마다 체력 1 회복 / 4~16블록에서 0.5초 예고 뒤 작은 불덩이 3발 부채꼴(2.5초마다) / 물면 14+불 3초", "불붙음", "물·비에 약함", 40),
 }
-ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "phoenix",
-         "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope", "fire_rat", "salamander"]
+ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander",
+         "phoenix", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
@@ -121,7 +121,7 @@ IT = {
  "blue_ember": ("몹 재료", "", "도깨비불", "영혼 횃불·영혼 랜턴 재료. 불에 타지 않음"),
  "shadow_fragment": ("몹 재료", "", "어둑시니", "그림자 망토 재료"),
  "jackalope_antler": ("몹 재료", "", "잭알로프", "행운의 뿔 부적 재료"),
- "iron_bristle": ("몹 재료", "", "불가사리", "쇠바늘 팔찌·바늘 철퇴 재료, 바늘 철퇴 수리"),
+ "iron_bristle": ("몹 재료", "", "불가사리", "쇠바늘 흰털 방어구(모서리)·바늘 철퇴 재료, 둘 다 수리"),
  "wild_ginseng": ("음식 (영구 강화)", "먹기", "타이가·어두운 숲·거대 자작나무 숲 땅에 무리 지어 자람 (블록)",
     "먹으면 최대 체력 +1칸 (최대 6개 → 16칸). 배불러도 먹을 수 있음. 영양 3"),
  "peach_of_immortality": ("음식 (영구 강화)", "먹기", "농부 장인 에메랄드 24, 떠돌이 상인 에메랄드 32",
@@ -150,20 +150,20 @@ IT = {
  "redcap_boots": ("장신구", "발 칸", "레드캡 (플레이어가 잡을 때)", "늘 신속 I"),
  "kappa_dish": ("장신구", "부적 칸", "갓파 (플레이어가 잡을 때)", "물속에서 물속 호흡 + 돌고래의 가호"),
  "shadow_cloak": ("장신구", "등 칸", "조합", "밤이나 어두운 곳(밝기 7 이하)에서 몬스터가 알아채는 거리 절반"),
- "fire_rat_fur": ("몹 재료", "", "화서", "화완포 두루마기 재료. 불에 타지 않음"),
- "salamander_scale": ("몹 재료", "", "살라만더", "살라만더 비늘 장갑 재료. 불에 타지 않음"),
- "fire_rat_robe": ("장신구", "몸 칸", "조합",
-    "불 피해 -25%. 주작 열기: 한 부위면 절반, 살라만더 비늘 장갑과 둘 다면 차단. 불에 타지 않음"),
- "salamander_gloves": ("장신구", "손 칸", "조합",
-    "불 피해 -25%. 주작 열기: 한 부위면 절반, 화완포 두루마기와 둘 다면 차단. 불에 타지 않음"),
- "jangsanbeom_fur": ("몹 재료", "", "장산범 (플레이어가 잡을 때)", "흰 털 망토 재료"),
- "jangsanbeom_cloak": ("장신구", "등 칸", "조합",
-    "백호 칼바람·출혈 피해: 한 부위면 절반, 쇠바늘 팔찌와 둘 다면 차단 (Scrapfire 출혈탄 포함)"),
+ "fire_rat_fur": ("몹 재료", "", "화서", "불타는 내열 비늘 방어구 재료(가장자리). 불에 타지 않음"),
+ "salamander_scale": ("몹 재료", "", "살라만더", "불타는 내열 비늘 방어구 재료(모서리)·수리. 불에 타지 않음"),
+ "jangsanbeom_fur": ("몹 재료", "", "장산범 (플레이어가 잡을 때)", "쇠바늘 흰털 방어구 재료(가장자리)"),
+ "heatproof_scale_helmet": ("방어구 (보스 막이)", "머리", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급, 불에 타지 않음. 부위마다 주작의 열기 -25%·불 피해 -12.5% (네 부위: 열기 차단, 불 -50%)"),
+ "heatproof_scale_chestplate": ("방어구 (보스 막이)", "가슴", "조합", "방어 8, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급, 불에 타지 않음. 부위마다 주작의 열기 -25%·불 피해 -12.5% (네 부위: 열기 차단, 불 -50%)"),
+ "heatproof_scale_leggings": ("방어구 (보스 막이)", "다리", "조합", "방어 6, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급, 불에 타지 않음. 부위마다 주작의 열기 -25%·불 피해 -12.5% (네 부위: 열기 차단, 불 -50%)"),
+ "heatproof_scale_boots": ("방어구 (보스 막이)", "발", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급, 불에 타지 않음. 부위마다 주작의 열기 -25%·불 피해 -12.5% (네 부위: 열기 차단, 불 -50%)"),
+ "bristle_fur_helmet": ("방어구 (보스 막이)", "머리", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
+ "bristle_fur_chestplate": ("방어구 (보스 막이)", "가슴", "조합", "방어 8, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
+ "bristle_fur_leggings": ("방어구 (보스 막이)", "다리", "조합", "방어 6, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
+ "bristle_fur_boots": ("방어구 (보스 막이)", "발", "조합", "방어 3, 강도 3, 밀치기 저항 10%, 내구도 네더라이트급. 부위마다 백호의 칼바람·출혈 -25% (네 부위: 차단, Scrapfire 출혈탄 포함)"),
  "lucky_antler_charm": ("장신구", "부적 칸", "조합", "늘 행운 I"),
  "bristle_mace": ("무기", "손", "조합",
     "피해 8, 공격 속도 1.1, 내구도 400, 맞히면 출혈 3초 (최대 3겹). 쇠바늘·철 주괴로 수리. 불가사리에게 제대로 들어감"),
- "bristle_bracelet": ("장신구", "팔찌 칸 (2칸)", "조합",
-    "나를 근접 공격한 상대가 피해 2 (두 개면 4). 백호 칼바람·출혈: 한 부위면 절반, 흰 털 망토와 둘 다면 차단"),
  "cursed_claw_blade": ("무기", "손", "조합",
     "피해 7, 내구도 320. 밤에 벤 상대를 0.3초 느려짐+실명 (발동할 때 휘두른 사람 허기). 강시 손톱으로 수리"),
  "straw": ("건축 재료", "", "조합", "초가 재료"),
@@ -223,7 +223,7 @@ SK = [
 
 EFF = [
  ("출혈", "animalfolklore:bleeding", "해로움", "1초마다 겹 수만큼 피해 (방어 무시, 무적 시간 무시, 넉백 없음), 맞은 1초 뒤부터",
-  "최대 3겹, 다시 걸리면 +1겹·시간 다시 채움", "백호, 장산범, 바늘 철퇴, Scrapfire 출혈탄", "칼바람 막이 한 부위 절반, 두 부위 차단"),
+  "최대 3겹, 다시 걸리면 +1겹·시간 다시 채움", "백호, 장산범, 바늘 철퇴, Scrapfire 출혈탄", "쇠바늘 흰털 방어구: 부위마다 -25%, 네 부위 차단"),
  ("마비", "animalfolklore:paralysis", "해로움", "겹마다 이동 속도 -10%", "5겹이면 기절 2초, 6초 동안 안 쌓이면 사라짐",
   "청룡의 번개", ""),
  ("기절", "animalfolklore:stun", "해로움", "걷지도 뛰지도 못함 (보스는 하던 일을 멈춤)", "바닐라 규칙", "마비 5겹", "보스: 1초, 풀린 뒤 10초 면역"),
@@ -234,7 +234,7 @@ EFF = [
 # ------------------------------------------------------------------ 시트 만들기
 F = "Arial"
 HEAD = PatternFill("solid", fgColor="1F3A5F")
-TIER_FILL = {"사방신급": "F8D7DA", "중간보스급": "FFE5CC", "엘리트급": "FFF4C2", "일반급": "FFFFFF"}
+TIER_FILL = {"사방신급": "F8D7DA", "중간보스급": "FFE5CC", "상급 엘리트급": "FFEFB0", "엘리트급": "FFF8DA", "일반급": "FFFFFF"}
 thin = Side(style="thin", color="C8C8C8")
 BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 wb = Workbook()
@@ -375,12 +375,12 @@ ws = wb["Sheet"]
 ws.title = "개요"
 ws["A1"] = "동물설화 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 동물설화 커밋 6c4f90c (사방신 1.3배, 백호·청룡 체력 1500, 주작 방어 16). 체력 2 = 하트 1칸."
-ws["A3"] = "등급·성향은 정리하며 붙인 분류입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
+ws["A2"] = "기준: 동물설화 커밋 9d21dbf (상급 엘리트·해태 강화, 보스 막이 방어구, 한옥 마을 사방 대문). 체력 2 = 하트 1칸."
+ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
 ws["A5"] = "등급 \\ 성향"
-tiers = ["사방신급", "중간보스급", "엘리트급", "일반급"]
+tiers = ["사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급"]
 disp = ["우호", "중립", "적대"]
 for j, d in enumerate(disp):
     ws.cell(5, 2 + j, d)
@@ -393,39 +393,40 @@ for i, t in enumerate(tiers):
         col = get_column_letter(2 + j)
         ws.cell(r, 2 + j, f'=COUNTIFS(몬스터!$C$2:$C${n},$A{r},몬스터!$D$2:$D${n},{col}$5)')
     ws.cell(r, 5, f"=SUM(B{r}:D{r})")
-ws.cell(10, 1, "합계")
+ws.cell(11, 1, "합계")
 for j in range(4):
     col = get_column_letter(2 + j)
-    ws.cell(10, 2 + j, f"=SUM({col}6:{col}9)")
-for row in ws.iter_rows(min_row=5, max_row=10, max_col=5):
+    ws.cell(11, 2 + j, f"=SUM({col}6:{col}10)")
+for row in ws.iter_rows(min_row=5, max_row=11, max_col=5):
     for c in row:
         c.border = BORDER
-        c.font = Font(name=F, bold=c.row in (5, 10) or c.column == 1)
+        c.font = Font(name=F, bold=c.row in (5, 11) or c.column == 1)
         c.alignment = Alignment(horizontal="center")
 for c in ws[5][:5]:
     c.fill = HEAD
     c.font = Font(name=F, bold=True, color="FFFFFF")
-ws["A12"] = "시트 안내"
-ws["A12"].font = Font(name=F, bold=True)
+ws["A13"] = "시트 안내"
+ws["A13"].font = Font(name=F, bold=True)
 guide = [("몬스터", "몬스터 17종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
          ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
-         ("아이템", "아이템·블록 56종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
-         ("제작법", "조합법 31개: 재료와 배치"),
+         ("아이템", "아이템·블록 60종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
+         ("제작법", "조합법 35개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, Scrapfire 연동 포함)"),
          ("상태 효과", "출혈·마비·기절, 사방신 효과 규칙")]
 for i, (a, b) in enumerate(guide):
-    ws.cell(13 + i, 1, a).font = Font(name=F, bold=True)
-    ws.cell(13 + i, 2, b).font = Font(name=F)
-ws["A21"] = "등급 기준 (정리용 제안)"
-ws["A21"].font = Font(name=F, bold=True)
+    ws.cell(14 + i, 1, a).font = Font(name=F, bold=True)
+    ws.cell(14 + i, 2, b).font = Font(name=F)
+ws["A22"] = "등급 기준"
+ws["A22"].font = Font(name=F, bold=True)
 for i, (t, d) in enumerate([("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바"),
-                            ("중간보스급", "체력 100 이상, 특정 장소를 지키는 강한 몹 (해태 150)"),
-                            ("엘리트급", "드물게 나오거나 성장·특수 능력이 강한 몹 (체력 30~80)"),
+                            ("중간보스급", "체력 300 이상 (해태 320)"),
+                            ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩"),
+                            ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
                             ("일반급", "자주 나오는 몹 (체력 6~22)")]):
-    ws.cell(22 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
-    ws.cell(22 + i, 1).font = Font(name=F)
-    ws.cell(22 + i, 2, d).font = Font(name=F)
+    ws.cell(23 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
+    ws.cell(23 + i, 1).font = Font(name=F)
+    ws.cell(23 + i, 2, d).font = Font(name=F)
 ws.column_dimensions["A"].width = 16
 for col in "BCDE":
     ws.column_dimensions[col].width = 12
