@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:azure_dragon_storm"
+    "animalfolklore:azure_dragon_storm",
+    "animalfolklore:raiju_charge",
+    "animalfolklore:storm_blade"
   ]
 }

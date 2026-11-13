@@ -84,6 +84,16 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.FLOWING_FROST_CHESTPLATE.get(), "flowing_frost_armor", 3);
         info(registration, ModItems.FLOWING_FROST_LEGGINGS.get(), "flowing_frost_armor", 3);
         info(registration, ModItems.FLOWING_FROST_BOOTS.get(), "flowing_frost_armor", 3);
+        info(registration, ModItems.RAIJU_SPAWN_EGG.get(), "raiju_spawn_egg", 3);
+        info(registration, ModItems.HARPY_SPAWN_EGG.get(), "harpy_spawn_egg", 3);
+        info(registration, ModItems.RAIJU_TAIL.get(), "raiju_tail", 1);
+        info(registration, ModItems.HARPY_FEATHER.get(), "harpy_feather", 1);
+        info(registration, ModItems.HARPY_TALON.get(), "harpy_talon", 1);
+        info(registration, ModItems.STORM_WIND_SWORD.get(), "storm_wind_sword", 2);
+        info(registration, ModItems.STORM_FEATHER_HELMET.get(), "storm_feather_armor", 3);
+        info(registration, ModItems.STORM_FEATHER_CHESTPLATE.get(), "storm_feather_armor", 3);
+        info(registration, ModItems.STORM_FEATHER_LEGGINGS.get(), "storm_feather_armor", 3);
+        info(registration, ModItems.STORM_FEATHER_BOOTS.get(), "storm_feather_armor", 3);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
         info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);

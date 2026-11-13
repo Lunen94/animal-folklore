@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_sword",
+    "animalfolklore:harpy_talon",
+    "animalfolklore:raiju_tail"
+  ],
+  "result": {
+    "id": "animalfolklore:storm_wind_sword",
+    "count": 1
+  }
+}

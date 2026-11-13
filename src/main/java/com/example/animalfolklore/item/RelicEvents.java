@@ -47,6 +47,10 @@ public final class RelicEvents {
             net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
                     com.example.animalfolklore.AnimalFolklore.id("frost_blade"));
     private static final float FROST_BLADE_AMOUNT = 4.0f;
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> STORM_BLADE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    com.example.animalfolklore.AnimalFolklore.id("storm_blade"));
+    private static final float STORM_BLADE_AMOUNT = 4.0f;
 
     private RelicEvents() {}
 
@@ -106,6 +110,19 @@ public final class RelicEvents {
             level.sendParticles(ParticleTypes.SNOWFLAKE, victim.getX(), victim.getY(0.6), victim.getZ(), 8, 0.25, 0.3, 0.25, 0.02);
         }
 
+        // 번개를 두른 바람의 검: 벨 때마다 번개 피해 4 (무적 시간 무시) + 바람에 밀침 + 마비 25%
+        if (attacker.getMainHandItem().is(ModItems.STORM_WIND_SWORD.get())) {
+            DamageSource zap = new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                    .getOrThrow(STORM_BLADE), attacker);
+            victim.hurtServer(level, zap, STORM_BLADE_AMOUNT);
+            victim.knockback(0.7, attacker.getX() - victim.getX(), attacker.getZ() - victim.getZ());
+            if (attacker.getRandom().nextFloat() < 0.25f) {
+                com.example.animalfolklore.effect.ParalysisEffect.addStack(level, victim);
+            }
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY(0.6), victim.getZ(), 10, 0.3, 0.4, 0.3, 0.1);
+            level.sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY(0.5), victim.getZ(), 4, 0.3, 0.2, 0.3, 0.05);
+        }
+
         // 저주받은 손톱 칼: 밤에만 저주가 깨어난다
         if (attacker.getMainHandItem().is(ModItems.CURSED_CLAW_BLADE.get()) && isNight(level)) {
             victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 3), attacker);
@@ -137,6 +154,11 @@ public final class RelicEvents {
             if (player.isInWater() && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
                 player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, true, false, true));
+            }
+            // 번개를 두른 깃털 신발: 떨어질 때 깃털처럼 내려앉는다 (웅크리면 그냥 떨어진다)
+            if (!player.onGround() && !player.isShiftKeyDown() && !player.isFallFlying() && player.getDeltaMovement().y < -0.35
+                    && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.STORM_FEATHER_BOOTS.get())) {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, true));
             }
             // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
             if (player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get())) {

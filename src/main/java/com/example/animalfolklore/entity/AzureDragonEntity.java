@@ -588,7 +588,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         Vec3 end = mouth.add(this.aim.scale(range));
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, end).inflate(2.0), e -> e != this && e.isAlive())) {
             if (distanceToSegment(hit.getBoundingBox().getCenter(), mouth, end) < 1.6 + hit.getBbWidth() * 0.5
-                    && hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE)) {
+                    && hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE * (1.0f - 0.5f * ElementWard.storm(hit)))) {
                 ParalysisEffect.addStack(level, hit);
             }
         }

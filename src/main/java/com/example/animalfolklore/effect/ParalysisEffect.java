@@ -27,6 +27,11 @@ public class ParalysisEffect extends MobEffect {
 
     /** 마비 한 겹을 쌓는다. 다섯 겹이면 기절. */
     public static void addStack(ServerLevel level, LivingEntity entity) {
+        if (com.example.animalfolklore.item.ElementWard.resistsParalysis(entity)) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(),
+                    3, 0.3, 0.4, 0.3, 0.05);
+            return; // 번개를 두른 깃털 투구가 흘려보냈다
+        }
         MobEffectInstance current = entity.getEffect(ModEffects.PARALYSIS);
         int stacks = current == null ? 1 : current.getAmplifier() + 2;
         if (stacks >= MAX_STACKS) {

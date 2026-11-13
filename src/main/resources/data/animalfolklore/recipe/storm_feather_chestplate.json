@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SFS",
+    "FDF",
+    "SFS"
+  ],
+  "key": {
+    "S": "animalfolklore:harpy_feather",
+    "F": "animalfolklore:raiju_tail",
+    "D": "minecraft:diamond_chestplate"
+  },
+  "result": {
+    "id": "animalfolklore:storm_feather_chestplate",
+    "count": 1
+  }
+}

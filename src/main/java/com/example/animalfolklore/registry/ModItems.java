@@ -263,6 +263,64 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> WATER_GHOST_SPAWN_EGG =
             ITEMS.registerItem("water_ghost_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.WATER_GHOST.get())));
 
+    /** 번개를 두른 깃털 (하피의 깃털 + 라이주의 꼬리): 네더라이트급, 하피의 깃털로 고친다.
+     *  투구 마비가 쌓일 확률 절반, 갑옷·바지 번개 피해 -50%씩 (둘 다면 청룡의 번개 두르기 차단), 신발 느린 낙하·가벼운 착지. */
+    public static final TagKey<Item> STORM_FEATHER_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_storm_feather_armor"));
+    public static final ArmorMaterial STORM_FEATHER_MATERIAL = wardArmor("storm_feather", STORM_FEATHER_REPAIR);
+    public static final DeferredItem<TooltipItem> STORM_FEATHER_HELMET = stormPiece("storm_feather_helmet", ArmorType.HELMET);
+    public static final DeferredItem<TooltipItem> STORM_FEATHER_CHESTPLATE = stormPiece("storm_feather_chestplate", ArmorType.CHESTPLATE);
+    public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = stormPiece("storm_feather_leggings", ArmorType.LEGGINGS);
+    public static final DeferredItem<TooltipItem> STORM_FEATHER_BOOTS = stormPiece("storm_feather_boots", ArmorType.BOOTS);
+
+    private static DeferredItem<TooltipItem> stormPiece(String name, ArmorType type) {
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
+            Item.Properties p = props.humanoidArmor(STORM_FEATHER_MATERIAL, type).rarity(Rarity.RARE);
+            if (type == ArmorType.BOOTS) {
+                // 신발: 가벼운 착지 (안전한 낙하 거리 +6, 낙하 피해 절반). 느린 낙하는 RelicEvents에서.
+                p = p.attributes(bootsWith(
+                        net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE, AnimalFolklore.id("storm_feather_boots_fall"), 6.0,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE,
+                        net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER, AnimalFolklore.id("storm_feather_boots_landing"), -0.5,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            }
+            return p;
+        });
+    }
+
+    /** 네더라이트급 신발 기본 능력치에 두 가지를 덧붙인다. */
+    private static net.minecraft.world.item.component.ItemAttributeModifiers bootsWith(
+            net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a1, net.minecraft.resources.Identifier id1, double v1,
+            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation o1,
+            net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a2, net.minecraft.resources.Identifier id2, double v2,
+            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation o2) {
+        net.minecraft.world.entity.EquipmentSlotGroup feet = net.minecraft.world.entity.EquipmentSlotGroup.FEET;
+        net.minecraft.resources.Identifier armor = net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots");
+        var add = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.0, add), feet)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.0, add), feet)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 0.1, add), feet)
+                .add(a1, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id1, v1, o1), feet)
+                .add(a2, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id2, v2, o2), feet)
+                .build();
+    }
+
+    // ---- 청룡 쪽 상급 엘리트 재료 ----
+    /** 라이주의 꼬리: 번개를 두른 깃털 방어구(가장자리)·번개를 두른 바람의 검 재료. */
+    public static final DeferredItem<Item> RAIJU_TAIL = ITEMS.registerSimpleItem("raiju_tail");
+    /** 하피의 깃털: 번개를 두른 깃털 방어구(모서리) 재료·수리. */
+    public static final DeferredItem<Item> HARPY_FEATHER = ITEMS.registerSimpleItem("harpy_feather");
+    /** 하피의 발톱: 번개를 두른 바람의 검 재료. */
+    public static final DeferredItem<Item> HARPY_TALON = ITEMS.registerSimpleItem("harpy_talon");
+    /** 번개를 두른 바람의 검: 다이아몬드 검(피해 7) + 벨 때마다 번개 피해 4·바람에 밀침·마비 25%. */
+    public static final DeferredItem<TooltipItem> STORM_WIND_SWORD = ITEMS.registerItem("storm_wind_sword",
+            props -> new TooltipItem(props, "storm_wind_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0f, -2.4f));
+
+    public static final DeferredItem<SpawnEggItem> RAIJU_SPAWN_EGG =
+            ITEMS.registerItem("raiju_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.RAIJU.get())));
+    public static final DeferredItem<SpawnEggItem> HARPY_SPAWN_EGG =
+            ITEMS.registerItem("harpy_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.HARPY.get())));
+
     /** 네더라이트와 같은 방어(투구 3·갑옷 8·바지 6·신발 3, 강도 3, 밀치기 저항 0.1)·내구도(37배)·마법부여(15). */
     private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
         java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
@@ -494,6 +552,16 @@ public final class ModItems {
                 output.accept(FROST_DIAMOND_SWORD.get());
                 output.accept(DRAUGR_SPAWN_EGG.get());
                 output.accept(WATER_GHOST_SPAWN_EGG.get());
+                output.accept(STORM_FEATHER_HELMET.get());
+                output.accept(STORM_FEATHER_CHESTPLATE.get());
+                output.accept(STORM_FEATHER_LEGGINGS.get());
+                output.accept(STORM_FEATHER_BOOTS.get());
+                output.accept(RAIJU_TAIL.get());
+                output.accept(HARPY_FEATHER.get());
+                output.accept(HARPY_TALON.get());
+                output.accept(STORM_WIND_SWORD.get());
+                output.accept(RAIJU_SPAWN_EGG.get());
+                output.accept(HARPY_SPAWN_EGG.get());
                 output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -584,6 +652,16 @@ public final class ModItems {
             event.accept(FROST_DIAMOND_SWORD);
             event.accept(DRAUGR_SPAWN_EGG);
             event.accept(WATER_GHOST_SPAWN_EGG);
+            event.accept(STORM_FEATHER_HELMET);
+            event.accept(STORM_FEATHER_CHESTPLATE);
+            event.accept(STORM_FEATHER_LEGGINGS);
+            event.accept(STORM_FEATHER_BOOTS);
+            event.accept(RAIJU_TAIL);
+            event.accept(HARPY_FEATHER);
+            event.accept(HARPY_TALON);
+            event.accept(STORM_WIND_SWORD);
+            event.accept(RAIJU_SPAWN_EGG);
+            event.accept(HARPY_SPAWN_EGG);
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);

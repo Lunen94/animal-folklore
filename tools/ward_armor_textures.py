@@ -1,4 +1,4 @@
-# 보스 막이 방어구 세 벌 (불타는 내열 비늘 / 쇠바늘 흰털 / 흐르는 물의 냉기) 텍스처:
+# 보스 막이 방어구 네 벌 (불타는 내열 비늘 / 쇠바늘 흰털 / 흐르는 물의 냉기 / 번개를 두른 깃털) 텍스처:
 #   아이템 아이콘 16x16 x 8, 몸에 입힌 모습 humanoid(64x32) / humanoid_leggings(64x32) x 2.
 # python3 ward_armor_textures.py <resources/assets/animalfolklore/textures>
 import os, random, sys
@@ -23,6 +23,11 @@ SETS = {
         base=[(58, 74, 92), (96, 128, 152), (150, 196, 220)],      # 얼어붙은 갑주 (서리 낀 쇠)
         spot=[(214, 240, 252), (180, 230, 250)],                  # 얼음 결정
         trim=[(200, 210, 216), (226, 232, 236), (176, 192, 204)],  # 물에 젖은 소복 천
+        gem=(92, 219, 213)),
+    "storm_feather": dict(
+        base=[(52, 58, 74), (78, 86, 104), (150, 164, 188)],      # 하피의 폭풍 깃털
+        spot=[(250, 216, 90), (130, 190, 255)],                   # 번개 불꽃
+        trim=[(238, 214, 120), (204, 170, 78), (52, 70, 150)],     # 라이주의 금빛 꼬리털
         gem=(92, 219, 213)),
 }
 
@@ -140,7 +145,7 @@ for set_id, p in SETS.items():
                 if img.getpixel((x, y))[3] == 0 and any(
                         0 <= x + dx < 16 and 0 <= y + dy < 16 and img.getpixel((x + dx, y + dy))[3] > 0
                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                    edge.putpixel((x, y), {"heatproof_scale": (24, 18, 16, 255), "flowing_frost": (30, 40, 52, 255)}.get(set_id, (52, 56, 62, 255)))
+                    edge.putpixel((x, y), {"heatproof_scale": (24, 18, 16, 255), "flowing_frost": (30, 40, 52, 255), "storm_feather": (30, 32, 44, 255)}.get(set_id, (52, 56, 62, 255)))
         edge.alpha_composite(img)
         edge.save(os.path.join(out, "item", f"{set_id}_{piece}.png"))
 

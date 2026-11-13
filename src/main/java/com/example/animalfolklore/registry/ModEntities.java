@@ -15,6 +15,8 @@ import com.example.animalfolklore.entity.WhiteTigerEntity;
 import com.example.animalfolklore.entity.AzureDragonEntity;
 import com.example.animalfolklore.entity.JangsanbeomEntity;
 import com.example.animalfolklore.entity.DraugrEntity;
+import com.example.animalfolklore.entity.RaijuEntity;
+import com.example.animalfolklore.entity.HarpyEntity;
 import com.example.animalfolklore.entity.WaterGhostEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
@@ -91,6 +93,14 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<WaterGhostEntity>> WATER_GHOST =
             ENTITY_TYPES.registerEntityType("water_ghost", WaterGhostEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10));
+    /** 라이주: 청룡 쪽 상급 엘리트 (족제비 모습, 늑대로 진화하면 커진다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<RaijuEntity>> RAIJU =
+            ENTITY_TYPES.registerEntityType("raiju", RaijuEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 0.5f).eyeHeight(0.4f).clientTrackingRange(10));
+    /** 하피: 청룡 쪽 상급 엘리트 (늘 날아다닌다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<HarpyEntity>> HARPY =
+            ENTITY_TYPES.registerEntityType("harpy", HarpyEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.9f, 1.8f).eyeHeight(1.55f).clientTrackingRange(10));
 
     // ---- 중립 ----
 
@@ -168,6 +178,8 @@ public final class ModEntities {
         event.put(JANGSANBEOM.get(), JangsanbeomEntity.createAttributes().build());
         event.put(DRAUGR.get(), DraugrEntity.createAttributes().build());
         event.put(WATER_GHOST.get(), WaterGhostEntity.createAttributes().build());
+        event.put(RAIJU.get(), RaijuEntity.createAttributes().build());
+        event.put(HARPY.get(), HarpyEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
@@ -199,6 +211,12 @@ public final class ModEntities {
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 드라우그: 눈 덮인 바닷가·얼어붙은 강가의 밤
         event.register(DRAUGR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 라이주: 뇌우가 칠 때만
+        event.register(RAIJU.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                RaijuEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 하피: 바람 부는 산의 밤 (땅에서 생겨 날아오른다)
+        event.register(HARPY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // 물귀신: 물속, 어두울 때
         event.register(WATER_GHOST.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
