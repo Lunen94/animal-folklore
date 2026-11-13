@@ -31,13 +31,13 @@ public class ParalysisEffect extends MobEffect {
         int stacks = current == null ? 1 : current.getAmplifier() + 2;
         if (stacks >= MAX_STACKS) {
             entity.removeEffect(ModEffects.PARALYSIS);
-            entity.addEffect(new MobEffectInstance(ModEffects.STUN, 40, 0));
+            BleedingEvents.applyDirect(() -> entity.addEffect(new MobEffectInstance(ModEffects.STUN, 40, 0)));
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(),
                     30, 0.4, 0.6, 0.4, 0.3);
             level.playSound(null, entity.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.6f, 1.8f);
             return;
         }
-        entity.addEffect(new MobEffectInstance(ModEffects.PARALYSIS, 120, stacks - 1));
+        BleedingEvents.applyDirect(() -> entity.addEffect(new MobEffectInstance(ModEffects.PARALYSIS, 120, stacks - 1)));
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(),
                 6 + stacks * 3, 0.3, 0.5, 0.3, 0.1);
     }

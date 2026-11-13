@@ -124,7 +124,7 @@ public class JangsanbeomEntity extends Monster {
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity living) {
-            living.addEffect(ModEffects.bleeding(60));
+            com.example.animalfolklore.effect.BleedingEffect.apply(living, 60, this);
         }
         return hit;
     }

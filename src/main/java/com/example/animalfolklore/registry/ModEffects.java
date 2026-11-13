@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModEffects {
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, AnimalFolklore.MODID);
 
-    /** 출혈: 1초마다 피해 1 (방어 무시). 바늘 철퇴로 맞으면 3초. */
+    /** 출혈: 1초마다 겹 수만큼 피해 (방어 무시, 최대 3겹). 거는 곳은 BleedingEffect.apply. */
     public static final DeferredHolder<MobEffect, BleedingEffect> BLEEDING = EFFECTS.register("bleeding", BleedingEffect::new);
     /** 마비: 번개에 맞을 때마다 쌓인다. 다섯 겹이면 기절. */
     public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.ParalysisEffect> PARALYSIS =

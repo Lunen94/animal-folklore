@@ -129,9 +129,9 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1100.0)
-                .add(Attributes.ARMOR, 16.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
+                .add(Attributes.MAX_HEALTH, 1500.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
@@ -593,7 +593,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
                     continue; // 앞쪽 부채꼴 밖
                 }
                 if (hit.hurtServer(level, this.damageSources().mobAttack(this), CLAW_DAMAGE)) {
-                    hit.addEffect(ModEffects.bleeding(60));
+                    com.example.animalfolklore.effect.BleedingEffect.apply(hit, 60, this);
                     Vec3 push = to.normalize();
                     hit.push(push.x * 0.8, 0.3, push.z * 0.8);
                     hit.hurtMarked = true;
@@ -736,7 +736,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             AABB box = new AABB(p.x - radius, p.y - 0.5, p.z - radius, p.x + radius, p.y + 3.0, p.z + radius);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
                 if (hit.hurtServer(level, this.damageSources().mobAttack(this), s.blade() ? BLADE_DAMAGE : SPIKE_DAMAGE)) {
-                    hit.addEffect(ModEffects.bleeding(60));
+                    com.example.animalfolklore.effect.BleedingEffect.apply(hit, 60, this);
                     if (!s.blade()) {
                         hit.push(0.0, 0.8, 0.0);
                         hit.hurtMarked = true;
@@ -784,7 +784,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(radius), e -> e != this && e.isAlive())) {
             double d = hit.position().distanceTo(at);
             if (d <= radius && hit.hurtServer(level, this.damageSources().mobAttack(this), damage)) {
-                hit.addEffect(ModEffects.bleeding(60));
+                com.example.animalfolklore.effect.BleedingEffect.apply(hit, 60, this);
                 Vec3 out = hit.position().subtract(at).normalize();
                 hit.push(out.x * 1.3, 0.6, out.z * 1.3);
                 hit.hurtMarked = true;

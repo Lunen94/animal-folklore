@@ -311,7 +311,7 @@
   "jei.animalfolklore.info.white_tiger_offering.1": "백호의 제단에 바치면 백호가 나타난다. 다시 바치면 몇 번이고 다시 싸울 수 있다.",
   "jei.animalfolklore.info.white_tiger_spirit.0": "백호를 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 사람에 한 번).",
   "jei.animalfolklore.info.white_tiger_claw.0": "백호가 6~10개 떨군다 (약탈 적용). 백호 부츠의 재료가 될 예정.",
-  "jei.animalfolklore.info.white_tiger_spawn_egg.0": "백호: 서쪽을 지키는 쇠의 신수. 몸길이 약 20블록의 흰 호랑이. 체력 1100, 방어 16. 가장 빠르고 사나운 근접형.",
+  "jei.animalfolklore.info.white_tiger_spawn_egg.0": "백호: 서쪽을 지키는 쇠의 신수. 몸길이 약 20블록의 흰 호랑이. 체력 1500, 방어 20. 가장 빠르고 사나운 근접형.",
   "jei.animalfolklore.info.white_tiger_spawn_egg.1": "덮치기(0.9초 몸을 낮춘 뒤 뛰어 내리찍기, 18 + 출혈), 발톱 연타(앞쪽 세 번, 10 + 출혈), 꼬리 휘두르기(뒤쪽, 12 + 크게 밀침), 포효(1.5초 굳음 + 어둠).",
   "jei.animalfolklore.info.white_tiger_spawn_egg.2": "체력 절반 이하: 더 빨라지고 쇠칼날 비(1.2초 예고, 14 + 출혈)·쇠창살(땅을 따라 뻗음, 12 + 띄움). 마당엔 칼바람: 1초마다 베임 2 (방어구 무시).",
   "jei.animalfolklore.info.white_tiger_spawn_egg.3": "드롭: 백호의 진기 1, 백호의 발톱 6~10, 경험치 500. 노릴 상대가 없으면 엎드려 쉬며 회복(피해 1/20), 1분 동안 아무도 없으면 굴로 돌아간다.",
@@ -361,7 +361,7 @@
   "jei.animalfolklore.info.azure_dragon_offering.1": "청룡의 제단에 바치면 청룡이 나타난다. 다시 바치면 몇 번이고 다시 싸울 수 있다.",
   "jei.animalfolklore.info.azure_dragon_spirit.0": "청룡을 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 사람에 한 번).",
   "jei.animalfolklore.info.azure_dragon_scale.0": "청룡이 6~10개 떨군다 (약탈 적용). 청룡 각반의 재료가 될 예정.",
-  "jei.animalfolklore.info.azure_dragon_spawn_egg.0": "청룡: 동쪽을 지키는 하늘·날씨의 신수. 몸길이 약 37블록의 푸른 용, 앞발에 여의주. 체력 1200. 늘 하늘에 떠 있어 원거리 공격으로 싸워야 한다.",
+  "jei.animalfolklore.info.azure_dragon_spawn_egg.0": "청룡: 동쪽을 지키는 하늘·날씨의 신수. 몸길이 약 37블록의 푸른 용, 앞발에 여의주. 체력 1500, 방어 18. 늘 하늘에 떠 있어 원거리 공격으로 싸워야 한다.",
   "jei.animalfolklore.info.azure_dragon_spawn_egg.1": "1단계: 날씨를 맑게. 번개 숨결(1초 모은 뒤 2초, 사거리 44, 0.25초마다 4 + 마비), 바람의 칼날(여의주에서 셋, 10 + 밀침).",
   "jei.animalfolklore.info.azure_dragon_spawn_egg.2": "체력 절반 이하: 천둥 번개 치는 비로 바꾸고 몸에 번개를 두른다. 섬 둘레 모두 1초마다 번개 2(방어구 무시), 3초마다 마비 한 겹. 마비 다섯 겹이면 2초 기절. 낙뢰(구름 1.5초 뒤 번개, 14 + 마비 두 겹), 칼날 다섯.",
   "jei.animalfolklore.info.azure_dragon_spawn_egg.3": "드롭: 청룡의 진기 1, 청룡의 비늘 6~10, 경험치 500. 노릴 상대가 없으면 구름 속에서 쉬며 회복(피해 1/20), 1분 동안 아무도 없으면 동쪽으로 떠나며 날씨를 맑게 되돌린다."

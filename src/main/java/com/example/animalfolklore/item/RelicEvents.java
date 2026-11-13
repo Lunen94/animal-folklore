@@ -90,7 +90,7 @@ public final class RelicEvents {
 
         // 바늘 철퇴: 3초 출혈
         if (attacker.getMainHandItem().is(ModItems.BRISTLE_MACE.get())) {
-            victim.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(60), attacker);
+            com.example.animalfolklore.effect.BleedingEffect.apply(victim, 60, attacker);
             level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x9A0E14, 1.0f),
                     victim.getX(), victim.getY(0.6), victim.getZ(), 6, 0.25, 0.3, 0.25, 0.0);
         }

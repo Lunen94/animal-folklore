@@ -123,9 +123,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1200.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.MAX_HEALTH, 1500.0)
+                .add(Attributes.ARMOR, 18.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 96.0)
                 .add(Attributes.FLYING_SPEED, 0.6);

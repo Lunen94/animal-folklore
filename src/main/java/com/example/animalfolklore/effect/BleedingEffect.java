@@ -26,6 +26,23 @@ public class BleedingEffect extends MobEffect {
     /** 출혈을 건 플레이어 UUID (엔티티 영구 데이터). 효과가 끝나면 지운다. */
     public static final String OWNER = "animalfolklore_bleeding_owner";
 
+    /** 최대 겹 수. 겹마다 1초에 피해 1 (3겹이면 3). */
+    public static final int MAX_STACKS = 3;
+
+    /**
+     * 출혈을 건다. 이미 피를 흘리고 있으면 한 겹 더 쌓이고(최대 {@link #MAX_STACKS}) 시간은 다시 채워진다.
+     * @param source 건 엔티티 (플레이어면 그 플레이어의 피해로 친다). 없으면 null.
+     */
+    public static boolean apply(LivingEntity victim, int ticks, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        var current = victim.getEffect(com.example.animalfolklore.registry.ModEffects.BLEEDING);
+        int amplifier = current == null ? 0 : Math.min(current.getAmplifier() + 1, MAX_STACKS - 1);
+        int duration = current == null ? ticks : Math.max(ticks, current.getDuration());
+        boolean[] added = {false};
+        BleedingEvents.applyDirect(() -> added[0] = victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                com.example.animalfolklore.registry.ModEffects.BLEEDING, duration, amplifier), source));
+        return added[0];
+    }
+
     public BleedingEffect() {
         super(MobEffectCategory.HARMFUL, 0x9A0E14);
     }
