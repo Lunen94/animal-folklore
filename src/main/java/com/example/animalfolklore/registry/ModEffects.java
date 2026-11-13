@@ -15,6 +15,12 @@ public final class ModEffects {
 
     /** 출혈: 1초마다 피해 1 (방어 무시). 바늘 철퇴로 맞으면 3초. */
     public static final DeferredHolder<MobEffect, BleedingEffect> BLEEDING = EFFECTS.register("bleeding", BleedingEffect::new);
+    /** 마비: 번개에 맞을 때마다 쌓인다. 다섯 겹이면 기절. */
+    public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.ParalysisEffect> PARALYSIS =
+            EFFECTS.register("paralysis", com.example.animalfolklore.effect.ParalysisEffect::new);
+    /** 기절: 잠깐 동안 움직이지 못한다. */
+    public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.StunEffect> STUN =
+            EFFECTS.register("stun", com.example.animalfolklore.effect.StunEffect::new);
 
     private ModEffects() {}
 

@@ -13,6 +13,8 @@ import com.example.animalfolklore.client.model.VermilionBirdModel;
 import com.example.animalfolklore.client.model.FireRatModel;
 import com.example.animalfolklore.client.model.BlackTortoiseModel;
 import com.example.animalfolklore.client.model.WhiteTigerModel;
+import com.example.animalfolklore.client.model.AzureDragonModel;
+import com.example.animalfolklore.client.renderer.AzureDragonRenderer;
 import com.example.animalfolklore.client.model.JangsanbeomModel;
 import com.example.animalfolklore.client.renderer.JangsanbeomRenderer;
 import com.example.animalfolklore.client.renderer.WhiteTigerRenderer;
@@ -57,6 +59,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(FireRatModel.LAYER, FireRatModel::createBodyLayer);
         event.registerLayerDefinition(BlackTortoiseModel.LAYER, BlackTortoiseModel::createBodyLayer);
         event.registerLayerDefinition(WhiteTigerModel.LAYER, WhiteTigerModel::createBodyLayer);
+        event.registerLayerDefinition(AzureDragonModel.LAYER, AzureDragonModel::createBodyLayer);
         event.registerLayerDefinition(JangsanbeomModel.LAYER, JangsanbeomModel::createBodyLayer);
         event.registerLayerDefinition(SalamanderModel.LAYER, SalamanderModel::createBodyLayer);
         event.registerLayerDefinition(DokkaebiFireModel.LAYER, DokkaebiFireModel::createBodyLayer);
@@ -81,6 +84,7 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.FIRE_RAT.get(), FireRatRenderer::new);
         event.registerEntityRenderer(ModEntities.BLACK_TORTOISE.get(), BlackTortoiseRenderer::new);
         event.registerEntityRenderer(ModEntities.WHITE_TIGER.get(), WhiteTigerRenderer::new);
+        event.registerEntityRenderer(ModEntities.AZURE_DRAGON.get(), AzureDragonRenderer::new);
         event.registerEntityRenderer(ModEntities.JANGSANBEOM.get(), JangsanbeomRenderer::new);
         event.registerEntityRenderer(ModEntities.SALAMANDER.get(), SalamanderRenderer::new);
     }

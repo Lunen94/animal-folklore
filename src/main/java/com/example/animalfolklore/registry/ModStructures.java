@@ -3,6 +3,8 @@ package com.example.animalfolklore.registry;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece;
 import com.example.animalfolklore.worldgen.WhiteTigerShrinePiece;
+import com.example.animalfolklore.worldgen.AzureDragonIslandPiece;
+import com.example.animalfolklore.worldgen.AzureDragonIslandStructure;
 import com.example.animalfolklore.worldgen.WhiteTigerShrineStructure;
 import com.example.animalfolklore.worldgen.BlackTortoiseTempleStructure;
 import com.example.animalfolklore.worldgen.HanokVillagePiece;
@@ -49,6 +51,13 @@ public final class ModStructures {
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> WHITE_TIGER_SHRINE_PIECE =
             PIECE_TYPES.register("white_tiger_shrine", () -> (StructurePieceType.ContextlessType) WhiteTigerShrinePiece::new);
+
+    /** 청룡의 하늘섬 (강·늪 위). */
+    public static final DeferredHolder<StructureType<?>, StructureType<AzureDragonIslandStructure>> AZURE_DRAGON_ISLAND =
+            STRUCTURE_TYPES.register("azure_dragon_island", () -> () -> AzureDragonIslandStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> AZURE_DRAGON_ISLAND_PIECE =
+            PIECE_TYPES.register("azure_dragon_island", () -> (StructurePieceType.ContextlessType) AzureDragonIslandPiece::new);
 
     private ModStructures() {}
 

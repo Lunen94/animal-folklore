@@ -12,6 +12,7 @@ import com.example.animalfolklore.entity.JackalopeEntity;
 import com.example.animalfolklore.entity.FireRatEntity;
 import com.example.animalfolklore.entity.BlackTortoiseEntity;
 import com.example.animalfolklore.entity.WhiteTigerEntity;
+import com.example.animalfolklore.entity.AzureDragonEntity;
 import com.example.animalfolklore.entity.JangsanbeomEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
@@ -104,6 +105,11 @@ public final class ModEntities {
             ENTITY_TYPES.registerEntityType("vermilion_bird", VermilionBirdEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(4.0f, 3.0f).eyeHeight(2.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
 
+    /** 청룡: 동쪽·하늘·날씨의 신수. 본체 히트박스 3 x 3 (몸은 부위 히트박스), 몸길이 약 37블록. */
+    public static final DeferredHolder<EntityType<?>, EntityType<AzureDragonEntity>> AZURE_DRAGON =
+            ENTITY_TYPES.registerEntityType("azure_dragon", AzureDragonEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(3.0f, 3.0f).eyeHeight(2.0f).fireImmune().clientTrackingRange(20).updateInterval(1));
+
     /** 백호: 서쪽·쇠의 신수. 히트박스 4.5 x 7, 몸길이 약 20블록 (모델을 6배로 키워 그린다). */
     public static final DeferredHolder<EntityType<?>, EntityType<WhiteTigerEntity>> WHITE_TIGER =
             ENTITY_TYPES.registerEntityType("white_tiger", WhiteTigerEntity::new, MobCategory.MONSTER,
@@ -147,6 +153,7 @@ public final class ModEntities {
         event.put(VERMILION_BIRD.get(), VermilionBirdEntity.createAttributes().build());
         event.put(BLACK_TORTOISE.get(), BlackTortoiseEntity.createAttributes().build());
         event.put(WHITE_TIGER.get(), WhiteTigerEntity.createAttributes().build());
+        event.put(AZURE_DRAGON.get(), AzureDragonEntity.createAttributes().build());
         event.put(JANGSANBEOM.get(), JangsanbeomEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());

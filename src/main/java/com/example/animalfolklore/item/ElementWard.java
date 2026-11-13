@@ -59,6 +59,11 @@ public final class ElementWard {
         return n;
     }
 
+    /** 차고 있는 번개 막이 장비 수 (0~2). 청룡 2단계의 번개 두르기를 한 부위면 절반(마비 안 쌓임), 두 부위면 막는다. 장비는 아직 없다. */
+    public static int storm(LivingEntity entity) {
+        return 0;
+    }
+
     /** 불 피해를 장비 수만큼 줄인다 (주작의 열기는 주작 쪽에서 따로 계산). */
     public static void onDamage(LivingDamageEvent.Pre event) {
         var source = event.getSource();

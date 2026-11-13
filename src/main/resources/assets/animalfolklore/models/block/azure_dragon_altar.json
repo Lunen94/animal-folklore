@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "animalfolklore:block/azure_dragon_altar_top",
+    "side": "animalfolklore:block/azure_dragon_altar_side",
+    "bottom": "minecraft:block/smooth_stone"
+  }
+}

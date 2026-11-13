@@ -73,6 +73,13 @@ public final class ModBlocks {
                     p -> p.mapColor(MapColor.SNOW).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
                             .lightLevel(state -> 12).sound(SoundType.STONE));
 
+    // ---- 청룡의 제단: 하늘섬 정자 안. 청룡의 공물을 바치면 동쪽 구름 속에서 청룡이 나타난다. ----
+
+    public static final DeferredBlock<com.example.animalfolklore.block.AzureDragonAltarBlock> AZURE_DRAGON_ALTAR =
+            BLOCKS.registerBlock("azure_dragon_altar", com.example.animalfolklore.block.AzureDragonAltarBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)
+                            .lightLevel(state -> 12).sound(SoundType.STONE));
+
     private ModBlocks() {}
 
     public static void register(IEventBus modEventBus) {

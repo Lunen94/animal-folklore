@@ -45,6 +45,11 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.JANGSANBEOM_CLOAK.get(), "jangsanbeom_cloak", 2);
         info(registration, ModItems.BLACK_TORTOISE_SPAWN_EGG.get(), "black_tortoise_spawn_egg", 4);
         info(registration, ModItems.WHITE_TIGER_SPAWN_EGG.get(), "white_tiger_spawn_egg", 4);
+        info(registration, ModItems.AZURE_DRAGON_SPAWN_EGG.get(), "azure_dragon_spawn_egg", 4);
+        info(registration, ModItems.AZURE_DRAGON_ALTAR.get(), "azure_dragon_altar", 2);
+        info(registration, ModItems.AZURE_DRAGON_OFFERING.get(), "azure_dragon_offering", 2);
+        info(registration, ModItems.AZURE_DRAGON_SPIRIT.get(), "azure_dragon_spirit", 1);
+        info(registration, ModItems.AZURE_DRAGON_SCALE.get(), "azure_dragon_scale", 1);
         info(registration, ModItems.WHITE_TIGER_ALTAR.get(), "white_tiger_altar", 2);
         info(registration, ModItems.WHITE_TIGER_OFFERING.get(), "white_tiger_offering", 2);
         info(registration, ModItems.WHITE_TIGER_SPIRIT.get(), "white_tiger_spirit", 1);
