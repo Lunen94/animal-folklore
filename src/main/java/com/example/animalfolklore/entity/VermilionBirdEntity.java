@@ -757,9 +757,10 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             if (dx * dx + dz * dz > HEAT_RADIUS * HEAT_RADIUS) {
                 continue;
             }
-            int ward = com.example.animalfolklore.item.ElementWard.fire(hit);   // 화완포 두루마기·살라만더 장갑
-            boolean resisted = hit.fireImmune() || hit.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE) || ward >= 2;
-            if (!resisted && hit.hurtServer(level, heat, ward == 1 ? HEAT_DAMAGE_AMOUNT * 0.5f : HEAT_DAMAGE_AMOUNT)) {
+            int ward = com.example.animalfolklore.item.ElementWard.fire(hit);   // 불타는 내열 비늘 부위 수
+            boolean resisted = hit.fireImmune() || hit.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)
+                    || ward >= com.example.animalfolklore.item.ElementWard.FULL;
+            if (!resisted && hit.hurtServer(level, heat, HEAT_DAMAGE_AMOUNT * com.example.animalfolklore.item.ElementWard.auraFactor(ward))) {
                 level.sendParticles(ParticleTypes.FLAME, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(),
                         8, hit.getBbWidth() * 0.5, hit.getBbHeight() * 0.4, hit.getBbWidth() * 0.5, 0.02);
             } else if (resisted) {

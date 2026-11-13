@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SFS",
+    "FDF",
+    "SFS"
+  ],
+  "key": {
+    "S": "animalfolklore:salamander_scale",
+    "F": "animalfolklore:fire_rat_fur",
+    "D": "minecraft:diamond_boots"
+  },
+  "result": {
+    "id": "animalfolklore:heatproof_scale_boots",
+    "count": 1
+  }
+}

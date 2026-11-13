@@ -1,5 +1,7 @@
 package com.example.animalfolklore.registry;
 
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.ArmorMaterial;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.item.PhoenixAshesItem;
 import net.minecraft.core.component.DataComponents;
@@ -191,20 +193,49 @@ public final class ModItems {
     public static final DeferredItem<Item> FIRE_RAT_FUR = ITEMS.registerSimpleItem("fire_rat_fur", props -> props.fireResistant());
     public static final DeferredItem<Item> SALAMANDER_SCALE = ITEMS.registerSimpleItem("salamander_scale", props -> props.fireResistant());
 
-    /** 화완포 두루마기: 장신구 몸 칸. 불 피해 -25%, 주작의 열기 절반 (살라만더 장갑과 함께면 열기 완전 차단). */
-    public static final DeferredItem<TooltipItem> FIRE_RAT_ROBE = ITEMS.registerItem("fire_rat_robe",
-            props -> new TooltipItem(props, "fire_rat_robe", 4), props -> props.stacksTo(1).fireResistant());
 
-    /** 살라만더 비늘 장갑: 장신구 손 칸. 불 피해 -25%, 주작의 열기 절반 (화완포 두루마기와 함께면 열기 완전 차단). */
-    public static final DeferredItem<TooltipItem> SALAMANDER_GLOVES = ITEMS.registerItem("salamander_gloves",
-            props -> new TooltipItem(props, "salamander_gloves", 4), props -> props.stacksTo(1).fireResistant());
 
     /** 장산범의 흰 털. */
     public static final DeferredItem<Item> JANGSANBEOM_FUR = ITEMS.registerSimpleItem("jangsanbeom_fur");
 
-    /** 흰 털 망토: 장신구 등 칸. 백호의 칼바람 절반, 출혈 피해 절반 (쇠바늘 팔찌와 함께면 둘 다 완전 차단). */
-    public static final DeferredItem<TooltipItem> JANGSANBEOM_CLOAK = ITEMS.registerItem("jangsanbeom_cloak",
-            props -> new TooltipItem(props, "jangsanbeom_cloak", 4), props -> props.stacksTo(1));
+
+    // ---- 보스 막이 방어구 (투구·갑옷·바지·신발) ----
+
+    /** 불타는 내열 비늘 (살라만더 비늘 + 화서의 털): 네더라이트급, 살라만더 비늘로 고친다. 부위마다 주작의 열기 -25%, 불 피해 -12.5%. */
+    public static final TagKey<Item> HEATPROOF_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_heatproof_scale_armor"));
+    public static final ArmorMaterial HEATPROOF_MATERIAL = wardArmor("heatproof_scale", HEATPROOF_REPAIR);
+    /** 쇠바늘 흰털 (불가사리 쇠바늘 + 장산범의 흰 털): 네더라이트급, 쇠바늘로 고친다. 부위마다 백호의 칼바람·출혈 -25%. */
+    public static final TagKey<Item> BRISTLE_FUR_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_bristle_fur_armor"));
+    public static final ArmorMaterial BRISTLE_FUR_MATERIAL = wardArmor("bristle_fur", BRISTLE_FUR_REPAIR);
+
+    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_HELMET = wardPiece("heatproof_scale_helmet", HEATPROOF_MATERIAL, ArmorType.HELMET, true);
+    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_CHESTPLATE = wardPiece("heatproof_scale_chestplate", HEATPROOF_MATERIAL, ArmorType.CHESTPLATE, true);
+    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_LEGGINGS = wardPiece("heatproof_scale_leggings", HEATPROOF_MATERIAL, ArmorType.LEGGINGS, true);
+    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_BOOTS = wardPiece("heatproof_scale_boots", HEATPROOF_MATERIAL, ArmorType.BOOTS, true);
+    public static final DeferredItem<TooltipItem> BRISTLE_FUR_HELMET = wardPiece("bristle_fur_helmet", BRISTLE_FUR_MATERIAL, ArmorType.HELMET, false);
+    public static final DeferredItem<TooltipItem> BRISTLE_FUR_CHESTPLATE = wardPiece("bristle_fur_chestplate", BRISTLE_FUR_MATERIAL, ArmorType.CHESTPLATE, false);
+    public static final DeferredItem<TooltipItem> BRISTLE_FUR_LEGGINGS = wardPiece("bristle_fur_leggings", BRISTLE_FUR_MATERIAL, ArmorType.LEGGINGS, false);
+    public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = wardPiece("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS, false);
+
+    /** 네더라이트와 같은 방어(투구 3·갑옷 8·바지 6·신발 3, 강도 3, 밀치기 저항 0.1)·내구도(37배)·마법부여(15). */
+    private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
+        java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
+        defense.put(ArmorType.BOOTS, 3);
+        defense.put(ArmorType.LEGGINGS, 6);
+        defense.put(ArmorType.CHESTPLATE, 8);
+        defense.put(ArmorType.HELMET, 3);
+        defense.put(ArmorType.BODY, 11);
+        return new ArmorMaterial(37, defense, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.1f, repair,
+                ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
+    }
+
+    private static DeferredItem<TooltipItem> wardPiece(String name, ArmorMaterial material, ArmorType type, boolean fireproof) {
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name.startsWith("heatproof") ? "heatproof_scale_armor" : "bristle_fur_armor", 3),
+                props -> {
+                    Item.Properties p = props.humanoidArmor(material, type).rarity(Rarity.RARE);
+                    return fireproof ? p.fireResistant() : p;
+                });
+    }
 
     /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",
@@ -219,9 +250,6 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> BRISTLE_MACE = ITEMS.registerItem("bristle_mace",
             props -> new TooltipItem(props, "bristle_mace", 2), props -> props.sword(BRISTLE_MATERIAL, 5.0f, -2.9f));
 
-    /** 쇠바늘 팔찌: 장신구 팔찌 칸. 나를 근접 공격한 상대가 쇠바늘에 찔린다(피해 2). */
-    public static final DeferredItem<TooltipItem> BRISTLE_BRACELET = ITEMS.registerItem("bristle_bracelet",
-            props -> new TooltipItem(props, "bristle_bracelet", 4), props -> props.stacksTo(1));
 
     /** 저주받은 손톱 칼: 철 검보다 조금 강하다(피해 7). 밤에만 벤 상대를 잠깐 굳히고 눈을 가린다, 대가는 허기. */
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
@@ -399,13 +427,17 @@ public final class ModItems {
                 output.accept(KAPPA_DISH.get());
                 output.accept(SHADOW_CLOAK.get());
                 output.accept(LUCKY_ANTLER_CHARM.get());
-                output.accept(FIRE_RAT_ROBE.get());
-                output.accept(JANGSANBEOM_CLOAK.get());
-                output.accept(SALAMANDER_GLOVES.get());
-                output.accept(BRISTLE_BRACELET.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(BRISTLE_MACE.get());
+                output.accept(HEATPROOF_SCALE_HELMET.get());
+                output.accept(HEATPROOF_SCALE_CHESTPLATE.get());
+                output.accept(HEATPROOF_SCALE_LEGGINGS.get());
+                output.accept(HEATPROOF_SCALE_BOOTS.get());
+                output.accept(BRISTLE_FUR_HELMET.get());
+                output.accept(BRISTLE_FUR_CHESTPLATE.get());
+                output.accept(BRISTLE_FUR_LEGGINGS.get());
+                output.accept(BRISTLE_FUR_BOOTS.get());
                 output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -478,16 +510,20 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(CURSED_CLAW_BLADE);
             event.accept(BRISTLE_MACE);
+            event.accept(HEATPROOF_SCALE_HELMET);
+            event.accept(HEATPROOF_SCALE_CHESTPLATE);
+            event.accept(HEATPROOF_SCALE_LEGGINGS);
+            event.accept(HEATPROOF_SCALE_BOOTS);
+            event.accept(BRISTLE_FUR_HELMET);
+            event.accept(BRISTLE_FUR_CHESTPLATE);
+            event.accept(BRISTLE_FUR_LEGGINGS);
+            event.accept(BRISTLE_FUR_BOOTS);
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);
             event.accept(KAPPA_DISH);
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
-            event.accept(FIRE_RAT_ROBE);
-            event.accept(JANGSANBEOM_CLOAK);
-            event.accept(SALAMANDER_GLOVES);
-            event.accept(BRISTLE_BRACELET);
             event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);

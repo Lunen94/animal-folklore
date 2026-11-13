@@ -42,7 +42,6 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.FIRE_RAT_SPAWN_EGG.get(), "fire_rat_spawn_egg", 3);
         info(registration, ModItems.JANGSANBEOM_SPAWN_EGG.get(), "jangsanbeom_spawn_egg", 3);
         info(registration, ModItems.JANGSANBEOM_FUR.get(), "jangsanbeom_fur", 2);
-        info(registration, ModItems.JANGSANBEOM_CLOAK.get(), "jangsanbeom_cloak", 2);
         info(registration, ModItems.BLACK_TORTOISE_SPAWN_EGG.get(), "black_tortoise_spawn_egg", 4);
         info(registration, ModItems.WHITE_TIGER_SPAWN_EGG.get(), "white_tiger_spawn_egg", 4);
         info(registration, ModItems.AZURE_DRAGON_SPAWN_EGG.get(), "azure_dragon_spawn_egg", 4);
@@ -61,15 +60,20 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.SALAMANDER_SPAWN_EGG.get(), "salamander_spawn_egg", 3);
         info(registration, ModItems.FIRE_RAT_FUR.get(), "fire_rat_fur", 2);
         info(registration, ModItems.SALAMANDER_SCALE.get(), "salamander_scale", 2);
-        info(registration, ModItems.FIRE_RAT_ROBE.get(), "fire_rat_robe", 2);
-        info(registration, ModItems.SALAMANDER_GLOVES.get(), "salamander_gloves", 2);
         info(registration, ModItems.KAPPA_DISH.get(), "kappa_dish", 2);
         info(registration, ModItems.SHADOW_CLOAK.get(), "shadow_cloak", 2);
         info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);
         info(registration, ModItems.BULGASARI_SPAWN_EGG.get(), "bulgasari_spawn_egg", 4);
         info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
-        info(registration, ModItems.BRISTLE_BRACELET.get(), "bristle_bracelet", 3);
         info(registration, ModItems.BRISTLE_MACE.get(), "bristle_mace", 2);
+        info(registration, ModItems.HEATPROOF_SCALE_HELMET.get(), "heatproof_scale_armor", 3);
+        info(registration, ModItems.HEATPROOF_SCALE_CHESTPLATE.get(), "heatproof_scale_armor", 3);
+        info(registration, ModItems.HEATPROOF_SCALE_LEGGINGS.get(), "heatproof_scale_armor", 3);
+        info(registration, ModItems.HEATPROOF_SCALE_BOOTS.get(), "heatproof_scale_armor", 3);
+        info(registration, ModItems.BRISTLE_FUR_HELMET.get(), "bristle_fur_armor", 3);
+        info(registration, ModItems.BRISTLE_FUR_CHESTPLATE.get(), "bristle_fur_armor", 3);
+        info(registration, ModItems.BRISTLE_FUR_LEGGINGS.get(), "bristle_fur_armor", 3);
+        info(registration, ModItems.BRISTLE_FUR_BOOTS.get(), "bristle_fur_armor", 3);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
         info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);

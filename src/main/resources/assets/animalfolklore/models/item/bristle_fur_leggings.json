@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "animalfolklore:item/salamander_gloves"
+    "layer0": "animalfolklore:item/bristle_fur_leggings"
   }
 }

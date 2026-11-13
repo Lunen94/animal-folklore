@@ -69,8 +69,8 @@ public class BleedingEffect extends MobEffect {
         }
         var type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE);
         DamageSource source = owner == null || owner == entity ? new DamageSource(type) : new DamageSource(type, owner, owner);
-        // 칼바람 막이(쇠바늘 팔찌·흰 털 망토): 한 부위면 절반, 두 부위면 피가 흐르지 않는다
-        float amount = (1.0f + amplifier) * (1.0f - 0.5f * com.example.animalfolklore.item.ElementWard.metal(entity));
+        // 쇠바늘 흰털 방어구: 부위마다 25% 덜 흐르고, 네 부위면 피가 흐르지 않는다
+        float amount = (1.0f + amplifier) * com.example.animalfolklore.item.ElementWard.auraFactor(com.example.animalfolklore.item.ElementWard.metal(entity));
         if (amount > 0.0f) {
             entity.hurtServer(level, source, amount);
         }

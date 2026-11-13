@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "animalfolklore:item/fire_rat_robe"
+    "layer0": "animalfolklore:item/heatproof_scale_leggings"
   }
 }
