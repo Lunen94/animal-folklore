@@ -450,5 +450,7 @@
   "jei.animalfolklore.info.poludnitsa_spawn_egg.2": "정오가 지나거나 1분 30초가 지나면 아지랑이처럼 사라진다. 플레이어가 쓰러뜨리면 50% 확률로 피 묻은 낫(약탈 단계마다 +10%).",
   "jei.animalfolklore.info.bloody_sickle.0": "폴루드니차가 떨어뜨린다. 피해 4.5, 공격 속도 2.1(철 검: 6, 1.6), 내구도는 철과 같다.",
   "jei.animalfolklore.info.bloody_sickle.1": "작물이나 밭에 우클릭하면 둘레 3x3의 다 자란 작물을 한 번에 거두고, 나온 씨앗 하나로 그 자리에 다시 심는다(내구도 1).",
-  "death.attack.animalfolklore.poludnitsa": "%1$s이(가) 한낮의 낫에 베였다"
+  "death.attack.animalfolklore.poludnitsa": "%1$s이(가) 한낮의 낫에 베였다",
+  "subtitles.animalfolklore.jangsanbeom.breath": "바로 뒤에서 거친 숨소리",
+  "subtitles.animalfolklore.jangsanbeom.scream": "멀리서 비명 소리"
 }

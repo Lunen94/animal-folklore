@@ -155,6 +155,51 @@
         "name": "animalfolklore:jangsanbeom/breath1",
         "attenuation_distance": 40,
         "weight": 1
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_cry1",
+        "attenuation_distance": 40,
+        "weight": 3
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_cry2",
+        "attenuation_distance": 40,
+        "weight": 3
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_cry3",
+        "attenuation_distance": 40,
+        "weight": 3
+      }
+    ]
+  },
+  "entity.jangsanbeom.breath": {
+    "subtitle": "subtitles.animalfolklore.jangsanbeom.breath",
+    "sounds": [
+      {
+        "name": "animalfolklore:jangsanbeom/real_breath1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_breath2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/breath1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.jangsanbeom.scream": {
+    "subtitle": "subtitles.animalfolklore.jangsanbeom.scream",
+    "sounds": [
+      {
+        "name": "animalfolklore:jangsanbeom/real_scream1",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_scream2",
+        "attenuation_distance": 56
       }
     ]
   }

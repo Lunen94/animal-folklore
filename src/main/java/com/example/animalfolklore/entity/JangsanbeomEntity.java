@@ -102,17 +102,26 @@ public class JangsanbeomEntity extends Monster {
         if (this.mimicCooldown > 0) {
             this.mimicCooldown--;
         } else if (target instanceof Player player && !watched && this.distanceTo(player) < 32.0) {
-            // 대부분은 사람 울음·신음, 가끔 다친 소리·문소리·발소리
+            // 대부분은 사람 울음·신음, 가까우면 등 뒤의 숨소리, 가끔 멀리서 비명·다친 소리·문소리·발소리
             float roll = this.random.nextFloat();
+            boolean close = this.distanceTo(player) < 10.0;
             SoundEvent voice;
             float volume = 1.2f, pitch = 1.0f;
-            if (roll < 0.6f) {
+            if (close && roll < 0.35f) {
+                voice = com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_BREATH.get();
+                volume = 0.9f;
+                pitch = 0.95f + this.random.nextFloat() * 0.1f;
+            } else if (roll < 0.55f) {
                 voice = com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_CRY.get();
                 volume = 1.6f;
                 pitch = 0.95f + this.random.nextFloat() * 0.1f;
-            } else if (roll < 0.7f) {
+            } else if (roll < 0.67f && !close) {
+                voice = com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_SCREAM.get();
+                volume = 2.0f;
+                pitch = 0.95f + this.random.nextFloat() * 0.1f;
+            } else if (roll < 0.76f) {
                 voice = SoundEvents.PLAYER_HURT;
-            } else if (roll < 0.8f) {
+            } else if (roll < 0.86f) {
                 voice = SoundEvents.WOODEN_DOOR_OPEN;
             } else {
                 voice = this.random.nextBoolean() ? SoundEvents.STONE_STEP : SoundEvents.GRASS_STEP;

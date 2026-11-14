@@ -449,5 +449,7 @@
   "jei.animalfolklore.info.poludnitsa_spawn_egg.1": "Appears near growing crops around noon and slashes with her sickle (4 damage, 25% chance of Wither for 1 s). With no one to chase, she cuts grown crops back to sprouts (the farmland is untouched).",
   "jei.animalfolklore.info.poludnitsa_spawn_egg.2": "Fades away like a heat haze when noon passes or after 90 seconds. When killed by a player, 50% chance to drop a bloody sickle (+10% per Looting level).",
   "jei.animalfolklore.info.bloody_sickle.0": "Dropped by the Poludnitsa. 4.5 damage, 2.1 attack speed (iron sword: 6, 1.6), iron durability.",
-  "jei.animalfolklore.info.bloody_sickle.1": "Use it on crops or farmland to harvest every grown crop in a 3x3 at once and replant each with one of its seeds (1 durability)."
+  "jei.animalfolklore.info.bloody_sickle.1": "Use it on crops or farmland to harvest every grown crop in a 3x3 at once and replant each with one of its seeds (1 durability).",
+  "subtitles.animalfolklore.jangsanbeom.breath": "Ragged breathing right behind you",
+  "subtitles.animalfolklore.jangsanbeom.scream": "A distant scream"
 }
