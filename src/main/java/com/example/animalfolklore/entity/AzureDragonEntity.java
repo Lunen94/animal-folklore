@@ -27,6 +27,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -73,6 +74,8 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("azure_dragon_storm"));
     private static final double ORBIT_RADIUS = 30.0;
     private static final double ORBIT_HEIGHT = 16.0;
+    /** 날아갈 목표는 그 아래 땅보다 이만큼 위로. */
+    private static final double CLEARANCE = 10.0;
     private static final double ARENA = 64.0;
     private static final float BREATH_DAMAGE = 4.0f;
     private static final float BLADE_DAMAGE = 10.0f;
@@ -326,6 +329,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide() && this.getState() != GATHERING && this.isAlive()) {
+            this.keepAboveGround();
+        }
         this.tickParts();
         if (this.level().isClientSide()) {
             if (this.getState() != this.lastClientState) {
@@ -347,7 +353,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         }
         ServerLevel level = (ServerLevel) this.level();
         if (this.home == null) {
-            this.home = this.blockPosition().below(20);
+            // 제단 없이 불려 나왔으면(생성 알·명령어) 그 자리 땅을 섬 윗면으로 친다
+            this.home = new BlockPos(this.getBlockX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, this.getBlockX(), this.getBlockZ()),
+                    this.getBlockZ());
         }
         if (!this.isAlive()) {
             return;
@@ -384,6 +392,11 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     }
 
     private void flyTowards(Vec3 to, double speed) {
+        // 가려는 곳이 땅(산·나무) 속이면 그 위로 띄운다
+        double floor = this.groundAt(to.x, to.z) + CLEARANCE;
+        if (to.y < floor) {
+            to = new Vec3(to.x, floor, to.z);
+        }
         Vec3 diff = to.subtract(this.position());
         double dist = diff.length();
         Vec3 wanted = dist < 0.5 ? Vec3.ZERO : diff.scale(Math.min(speed, dist) / dist);
@@ -392,6 +405,30 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         this.move(MoverType.SELF, motion);
         if (motion.horizontalDistanceSqr() > 0.01) {
             this.faceYaw((float) (Mth.atan2(motion.z, motion.x) * Mth.RAD_TO_DEG) - 90.0f, 0.08f);
+        }
+    }
+
+    /** 그 자리 땅(나무 잎 제외) 높이. */
+    private double groundAt(double x, double z) {
+        return this.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+    }
+
+    /**
+     * 몸통 어느 마디라도 땅에 박히면 몸 전체를 들어 올린다 (청룡은 블록을 통과해 날기 때문에 직접 막는다).
+     * 한 틱에 최대 1.5블록씩 올라간다.
+     */
+    private void keepAboveGround() {
+        double lift = this.groundAt(this.getX(), this.getZ()) + 2.0 - this.getY();
+        for (BossPart part : this.parts) {
+            AABB box = part.getBoundingBox();
+            double need = this.groundAt(box.getCenter().x, box.getCenter().z) + 1.0 - box.minY;
+            lift = Math.max(lift, need);
+        }
+        if (lift > 0.0) {
+            double step = Math.min(lift, 1.5);
+            this.setPos(this.getX(), this.getY() + step, this.getZ());
+            Vec3 v = this.getDeltaMovement();
+            this.setDeltaMovement(v.x, Math.max(v.y, 0.0), v.z);
         }
     }
 
