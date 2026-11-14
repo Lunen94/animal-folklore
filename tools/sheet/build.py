@@ -90,6 +90,10 @@ M = {
     "밤, 바람 부는 언덕·바람 부는 자갈 언덕·바람 부는 숲·돌 봉우리·뾰족 봉우리·돌 해안, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "낙하 피해 없음, 넉백 저항 50%",
     "늘 비행, 머리 위를 빠르게 돎 / 돌풍 날리기 9 + 크게 밀침(블록에 막힘) / 급강하 발톱 16", "",
     "원거리 무기. 돌풍은 블록 뒤로 피함", 50),
+ "poludnitsa": ("일반급", "적대", "슬라브 설화 (한낮의 여인, 밭의 정령)",
+    "정오 무렵(5000~7000틱) 작물이 자라는 밭 근처, 플레이어 곁 24블록 안에 한 명", "",
+    "낫 휘두르기 4 (25% 시듦 1초) / 노릴 사람이 없으면 자란 작물을 새싹으로 되돌림 / 정오가 지나거나 1분 30초 뒤 사라짐", "시듦",
+    "약함. 정오 전에 작물을 거두거나 밭 곁을 지키기", 8),
  "chupacabra": ("일반급", "적대", "중남미 설화", "밤, 사막·사바나·악지·평원·초원·숲 1~2마리", "",
     "가축을 먼저 노림 / 3~20블록에서 지그재그 돌진 / 물 때마다 체력 2 회복 / 2칸 담 넘기", "", "가까이 오면 샷건 유리", 5),
  "jiangshi": ("일반급", "적대", "중국 설화", "밤, 대나무 정글·정글·벚나무 숲·어두운 숲·거대 소나무 타이가 1~3마리", "넉백 저항 10%",
@@ -114,11 +118,11 @@ M = {
     "용암 위를 걷고 1초마다 체력 1 회복 / 4~16블록에서 0.5초 예고 뒤 작은 불덩이 3발 부채꼴(2.5초마다) / 물면 14+불 3초", "불붙음", "물·비에 약함", 40),
 }
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
-         "phoenix", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
+         "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
-      "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "fire_rat": "Fire Rat", "salamander": "Salamander"}
+      "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -194,6 +198,7 @@ IT = {
  "harpy_feather": ("몹 재료", "", "하피", "번개를 두른 깃털 방어구 재료(모서리)·수리"),
  "harpy_talon": ("몹 재료", "", "하피", "번개를 두른 바람의 검 재료"),
  "storm_wind_sword": ("무기", "손", "조합", "피해 7, 공격 속도 1.6, 내구도 다이아몬드 검과 같음. 벨 때마다 번개 피해 4(무적 시간 무시) + 바람에 밀침 + 25% 마비"),
+ "bloody_sickle": ("무기 / 도구", "손", "폴루드니차 (플레이어가 잡을 때 50%)", "피해 4.5, 공격 속도 2.1, 내구도 철. 작물에 우클릭하면 3x3 다 자란 작물을 거두고 씨앗 하나로 다시 심음"),
  "lucky_antler_charm": ("장신구", "부적 칸", "조합", "늘 행운 I"),
  "bristle_mace": ("무기", "손", "조합",
     "피해 8, 공격 속도 1.1, 내구도 400, 맞히면 출혈 3초 (최대 3겹). 쇠바늘·철 주괴로 수리. 불가사리에게 제대로 들어감"),
@@ -408,7 +413,7 @@ ws = wb["Sheet"]
 ws.title = "개요"
 ws["A1"] = "동물설화 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 동물설화 (라이주·하피, 번개를 두른 깃털 방어구, 번개를 두른 바람의 검 추가). 체력 2 = 하트 1칸."
+ws["A2"] = "기준: 동물설화 (폴루드니차·피 묻은 낫 추가). 체력 2 = 하트 1칸."
 ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
@@ -440,10 +445,10 @@ for c in ws[5][:5]:
     c.font = Font(name=F, bold=True, color="FFFFFF")
 ws["A13"] = "시트 안내"
 ws["A13"].font = Font(name=F, bold=True)
-guide = [("몬스터", "몬스터 21종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
+guide = [("몬스터", "몬스터 22종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
          ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
-         ("아이템", "아이템·블록 68종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
+         ("아이템", "아이템·블록 69종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
          ("제작법", "조합법 45개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, Scrapfire 연동 포함)"),
          ("상태 효과", "출혈·마비·기절, 사방신 효과 규칙")]
