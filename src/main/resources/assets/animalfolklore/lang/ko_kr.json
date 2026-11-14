@@ -303,7 +303,7 @@
   "item.animalfolklore.jangsanbeom_spawn_egg": "장산범 생성 알",
   "item.animalfolklore.jangsanbeom_fur": "장산범의 흰 털",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.0": "장산범: 긴 흰 털이 온몸을 덮은 산의 괴물. 적대(상급 엘리트), 체력 200, 방어 12. 산(초원·숲 고지·눈 비탈·봉우리·바람 부는 언덕·벚꽃 숲)의 어두운 밤에 혼자 나온다.",
-  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "네 발로 아주 빠르게 달려 덮쳐 온다 (피해 6 + 출혈 3초). 똑바로 바라보면 멈칫하며 느려지고, 눈을 돌리면 다시 내달린다. 자기를 못 볼 때 멀리서 사람이 흐느끼거나 아파하는 소리, 발소리·문소리를 흉내 낸다.",
+  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "네 발로 아주 빠르게 달린다. 덮치기 전에는 플레이어 눈에 띄지 않게 블록 뒤나 등 뒤에 숨어 따라다니며, 사람이 흐느끼거나 비명 지르는 소리로 꾀어낸다. 소리를 낼 때마다 조금씩 다가오고, 7블록 안에 들어오면 튀어 올라 덮친다. 들키면 곧장 다른 숨을 곳으로 옮긴다. 싸우는 중에 똑바로 쳐다보면 느려진다.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.2": "드롭: 장산범의 흰 털 1~2 (플레이어가 잡을 때, 약탈 +0~1).",
   "jei.animalfolklore.info.jangsanbeom_fur.0": "장산범이 떨군다 (1~2, 플레이어가 잡을 때).",
   "jei.animalfolklore.info.jangsanbeom_fur.1": "쇠바늘 흰털 방어구 재료 (가장자리 4개).",

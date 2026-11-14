@@ -21,7 +21,6 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -34,7 +33,8 @@ import org.jspecify.annotations.Nullable;
  *   <li>적대. 체력 40, 방어 4. 산(초원·숲 고지·눈 비탈·봉우리·바람 부는 언덕)의 밤에 드물게 혼자 나온다.</li>
  *   <li>네 발로 아주 빠르게 달리고, 덮쳐 오며 할퀸다 (피해 6 + 출혈 3초).</li>
  *   <li><b>눈을 마주치면 멈칫한다</b>: 노리는 플레이어가 똑바로 보고 있으면 느려지고, 눈을 돌리면 다시 내달린다.</li>
- *   <li><b>소리 흉내</b>: 플레이어가 자기를 못 볼 때 가끔 멀리서 사람이 흐느끼거나 아파하는 소리, 다친 소리·문소리·발소리를 낸다.</li>
+ *   <li><b>숨어서 꾀기</b>: 덮치기 전엔 블록 뒤·등 뒤처럼 플레이어 눈에 안 띄는 곳을 골라 따라다니며 사람 소리를 낸다.
+ *       소리를 낼 때마다 3블록씩 다가오고, 7블록 안이면 튀어 올라 덮친다. 들키면 다른 숨을 곳으로 옮긴다.</li>
  *   <li>드롭: 장산범의 흰 털 1~2 → 흰 털 망토 (칼바람 막이).</li>
  * </ul>
  */
@@ -42,7 +42,7 @@ public class JangsanbeomEntity extends Monster {
     private static final net.minecraft.resources.Identifier STARE_SLOW = com.example.animalfolklore.AnimalFolklore.id("jangsanbeom_stare");
     private int mimicCooldown = 40;
     /** 이 거리 안으로 들어와야 덮친다. 그 밖에서는 숨어서 소리만 낸다. */
-    private static final double POUNCE_RANGE = 14.0;
+    private static final double POUNCE_RANGE = 7.0;
     /** 숨어서 따라붙는 거리. 소리를 낼 때마다 조금씩 다가온다. */
     private double stalkDistance = 26.0;
 
@@ -73,8 +73,42 @@ public class JangsanbeomEntity extends Monster {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0f));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                (target, level) -> target.distanceTo(this) < POUNCE_RANGE));
+
+    }
+
+    /** 플레이어 눈에 내가 보이는가: 시야 60도 안이고, 블록에 가리지 않았다. */
+    private boolean isSeenBy(Player player) {
+        return this.isSeenFrom(player, this.getEyePosition()) || this.isSeenFrom(player, this.position().add(0.0, 0.3, 0.0));
+    }
+
+    private boolean isSeenFrom(Player player, Vec3 point) {
+        Vec3 eye = player.getEyePosition();
+        Vec3 to = point.subtract(eye);
+        if (to.lengthSqr() > 64.0 * 64.0 || player.getViewVector(1.0f).dot(to.normalize()) < 0.5) {
+            return false;   // 시야 밖(옆·뒤)
+        }
+        return !this.isBlocked(player, eye, point);
+    }
+
+    /** 두 점 사이를 블록이 가리는가. */
+    private boolean isBlocked(Player player, Vec3 from, Vec3 to) {
+        return this.level().clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, player)).getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    /** 7블록 안: 몸을 낮췄다가 튀어 올라 덮친다. */
+    private void pounce(Player prey) {
+        this.setTarget(prey);
+        this.getNavigation().stop();
+        Vec3 dir = prey.position().subtract(this.position());
+        Vec3 flat = new Vec3(dir.x, 0.0, dir.z);
+        double len = Math.max(0.1, flat.length());
+        Vec3 leap = flat.scale(Math.min(1.6, 0.35 + len * 0.17) / len).add(0.0, 0.42 + Math.max(0.0, dir.y) * 0.08, 0.0);
+        this.setDeltaMovement(leap);
+        this.hasImpulse = true;
+        this.lookAt(prey, 180.0f, 180.0f);
+        this.level().playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_SCREAM.get(),
+                SoundSource.HOSTILE, 1.4f, 1.15f);
     }
 
     /** 노리는 플레이어가 나를 똑바로 보고 있는가. */
@@ -106,6 +140,12 @@ public class JangsanbeomEntity extends Monster {
         }
         if (target != null) {
             this.stalkDistance = 26.0;
+        } else if (this.onGround()) {
+            Player near = level.getNearestPlayer(this, POUNCE_RANGE);
+            if (near != null && !near.isCreative() && !near.isSpectator()) {
+                this.pounce(near);
+                target = near;
+            }
         }
         // 소리 흉내: 노리는 상대, 없으면 가장 가까운 플레이어(40블록 안)가 나를 못 볼 때
         Player listener = target instanceof Player p ? p : level.getNearestPlayer(this, 40.0);
@@ -114,7 +154,7 @@ public class JangsanbeomEntity extends Monster {
         }
         if (this.mimicCooldown > 0) {
             this.mimicCooldown--;
-        } else if (listener != null && !this.isWatchedBy(listener) && this.distanceTo(listener) < 40.0) {
+        } else if (listener != null && !this.isSeenBy(listener) && this.distanceTo(listener) < 40.0) {
             Player player = listener;
             // 대부분은 사람 울음·신음, 가까우면 등 뒤의 숨소리, 가끔 멀리서 비명·다친 소리·문소리·발소리
             float roll = this.random.nextFloat();
@@ -144,7 +184,7 @@ public class JangsanbeomEntity extends Monster {
             level.playSound(null, BlockPos.containing(this.position()), voice, SoundSource.HOSTILE, volume, pitch);
             // 숨어서 꾈 때는 자주, 덮친 뒤에는 가끔
             if (target == null) {
-                this.stalkDistance = Math.max(8.0, this.stalkDistance - 3.0);
+                this.stalkDistance = Math.max(POUNCE_RANGE - 1.0, this.stalkDistance - 3.0);
             }
             this.mimicCooldown = target == null ? 80 + this.random.nextInt(80) : 160 + this.random.nextInt(140);
         }
@@ -215,18 +255,61 @@ public class JangsanbeomEntity extends Monster {
 
         @Override
         public void tick() {
-            if (this.prey == null || --this.repath > 0) {
+            JangsanbeomEntity self = JangsanbeomEntity.this;
+            if (this.prey == null) {
                 return;
             }
-            this.repath = 20;
-            double dist = JangsanbeomEntity.this.distanceTo(this.prey);
-            if (JangsanbeomEntity.this.isWatchedBy(this.prey)) {
-                JangsanbeomEntity.this.getNavigation().stop();   // 쳐다보면 그 자리에 굳는다
-            } else if (dist > JangsanbeomEntity.this.stalkDistance + 4.0) {
-                JangsanbeomEntity.this.getNavigation().moveTo(this.prey, 0.9);
-            } else if (dist < JangsanbeomEntity.this.stalkDistance - 4.0) {
-                JangsanbeomEntity.this.getNavigation().stop();
+            boolean seen = self.isSeenBy(this.prey);
+            if (seen && this.repath > 4) {
+                this.repath = 4;   // 들켰으면 바로 숨을 곳을 찾는다
             }
+            if (--this.repath > 0) {
+                return;
+            }
+            this.repath = 30;
+            Vec3 spot = this.findHidingSpot();
+            if (spot != null) {
+                self.getNavigation().moveTo(spot.x, spot.y, spot.z, seen ? 1.25 : 0.85);
+            } else if (seen) {
+                self.getNavigation().stop();
+            }
+        }
+
+        /**
+         * 플레이어 둘레(지금 따라붙는 거리 근처)에서 숨을 자리를 고른다.
+         * 블록에 가려 안 보이는 곳이 가장 좋고, 그다음은 플레이어 등 뒤(시야 밖).
+         */
+        private @Nullable Vec3 findHidingSpot() {
+            JangsanbeomEntity self = JangsanbeomEntity.this;
+            Player p = this.prey;
+            Vec3 eye = p.getEyePosition();
+            Vec3 look = p.getViewVector(1.0f);
+            double myAngle = Math.atan2(self.getZ() - p.getZ(), self.getX() - p.getX());
+            Vec3 best = null;
+            double bestScore = -1e9;
+            for (int k = 0; k < 16; k++) {
+                double ang = myAngle + (k - 8) * (Math.PI / 8.0) + (self.random.nextDouble() - 0.5) * 0.3;
+                double r = self.stalkDistance + (self.random.nextDouble() - 0.5) * 4.0;
+                int x = net.minecraft.util.Mth.floor(p.getX() + Math.cos(ang) * r);
+                int z = net.minecraft.util.Mth.floor(p.getZ() + Math.sin(ang) * r);
+                int y = self.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                if (Math.abs(y - p.getY()) > 10.0) {
+                    continue;
+                }
+                Vec3 at = new Vec3(x + 0.5, y, z + 0.5);
+                Vec3 head = at.add(0.0, self.getBbHeight() * 0.9, 0.0);
+                Vec3 to = head.subtract(eye);
+                boolean behind = look.dot(to.normalize()) < 0.5;
+                boolean covered = self.isBlocked(p, eye, head) && self.isBlocked(p, eye, at.add(0.0, 0.3, 0.0));
+                double score = (covered ? 3.0 : 0.0) + (behind ? 2.0 : 0.0)
+                        - Math.abs(Math.sqrt(to.x * to.x + to.z * to.z) - self.stalkDistance) * 0.1
+                        - at.distanceTo(self.position()) * 0.03;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = at;
+                }
+            }
+            return best;
         }
     }
 }

@@ -303,7 +303,7 @@
   "item.animalfolklore.jangsanbeom_spawn_egg": "Jangsanbeom Spawn Egg",
   "item.animalfolklore.jangsanbeom_fur": "Jangsanbeom White Fur",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.0": "Jangsanbeom: a mountain monster covered in long white hair. Hostile upper elite, 200 HP, 12 armor. Appears alone on dark nights in mountain biomes.",
-  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "Runs very fast on all fours and pounces (6 damage + 3s bleeding). Slows down while you stare straight at it and rushes when you look away. When you can't see it, it mimics distant sobbing and moaning, footsteps and doors.",
+  "jei.animalfolklore.info.jangsanbeom_spawn_egg.1": "Runs very fast on all fours. Before attacking it stalks the player out of sight - behind blocks or behind their back - luring them with human sobs and screams. It creeps closer with each sound and pounces once within 7 blocks. If spotted, it moves to another hiding spot. Staring straight at it during a fight slows it.",
   "jei.animalfolklore.info.jangsanbeom_spawn_egg.2": "Drops: 1-2 White Fur (player kills, +0-1 with Looting).",
   "jei.animalfolklore.info.jangsanbeom_fur.0": "Dropped by Jangsanbeom (1-2, player kills).",
   "jei.animalfolklore.info.jangsanbeom_fur.1": "Material for bristle-fur armor (4 edges).",
