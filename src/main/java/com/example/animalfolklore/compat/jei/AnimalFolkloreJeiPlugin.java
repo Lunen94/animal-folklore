@@ -86,6 +86,8 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.FLOWING_FROST_BOOTS.get(), "flowing_frost_armor", 3);
         info(registration, ModItems.RAIJU_SPAWN_EGG.get(), "raiju_spawn_egg", 3);
         info(registration, ModItems.HARPY_SPAWN_EGG.get(), "harpy_spawn_egg", 3);
+        info(registration, ModItems.POLUDNITSA_SPAWN_EGG.get(), "poludnitsa_spawn_egg", 3);
+        info(registration, ModItems.BLOODY_SICKLE.get(), "bloody_sickle", 2);
         info(registration, ModItems.RAIJU_TAIL.get(), "raiju_tail", 1);
         info(registration, ModItems.HARPY_FEATHER.get(), "harpy_feather", 1);
         info(registration, ModItems.HARPY_TALON.get(), "harpy_talon", 1);

@@ -439,5 +439,16 @@
   "jei.animalfolklore.info.storm_wind_sword.1": "벨 때마다 번개 피해 4(무적 시간 무시)와 바람에 밀쳐내고, 25% 확률로 마비 한 겹을 쌓는다.",
   "jei.animalfolklore.info.storm_feather_armor.0": "다이아몬드 방어구 둘레에 하피의 깃털 4개(모서리)와 라이주의 꼬리 4개(가장자리)를 둘러 만든다. 네더라이트와 같은 방어력·내구도.",
   "jei.animalfolklore.info.storm_feather_armor.1": "투구: 마비가 쌓일 확률 절반. 갑옷·바지: 하나마다 번개 피해 -50%, 둘 다 입으면 청룡의 번개 두르기를 완전히 막는다. 신발: 느린 낙하(웅크리면 해제), 가벼운 착지.",
-  "jei.animalfolklore.info.storm_feather_armor.2": "청룡의 하늘섬 전투에 맞춘 방어구. 하피의 깃털로 고친다."
+  "jei.animalfolklore.info.storm_feather_armor.2": "청룡의 하늘섬 전투에 맞춘 방어구. 하피의 깃털로 고친다.",
+  "entity.animalfolklore.poludnitsa": "폴루드니차",
+  "item.animalfolklore.poludnitsa_spawn_egg": "폴루드니차 생성 알",
+  "item.animalfolklore.bloody_sickle": "피 묻은 낫",
+  "tooltip.animalfolklore.bloody_sickle.0": "작물에 우클릭: 둘레 3x3의 다 자란 작물을 거두고 다시 심는다",
+  "tooltip.animalfolklore.bloody_sickle.1": "철 검보다 빠르지만 약하다",
+  "jei.animalfolklore.info.poludnitsa_spawn_egg.0": "폴루드니차(한낮의 여인): 한낮의 들판에 나타나는 밭의 정령(슬라브 설화). 흰 긴 머리에 꽃 화관, 찢어진 흰 신부 드레스, 손에 낫. 적대, 체력 24, 약하다.",
+  "jei.animalfolklore.info.poludnitsa_spawn_egg.1": "정오 무렵 작물이 자라는 밭 근처에 나타나 낫으로 벤다(피해 4, 25% 확률로 시듦 1초). 노릴 사람이 없으면 자란 작물을 베어 새싹으로 되돌린다(밭은 그대로).",
+  "jei.animalfolklore.info.poludnitsa_spawn_egg.2": "정오가 지나거나 1분 30초가 지나면 아지랑이처럼 사라진다. 플레이어가 쓰러뜨리면 50% 확률로 피 묻은 낫(약탈 단계마다 +10%).",
+  "jei.animalfolklore.info.bloody_sickle.0": "폴루드니차가 떨어뜨린다. 피해 4.5, 공격 속도 2.1(철 검: 6, 1.6), 내구도는 철과 같다.",
+  "jei.animalfolklore.info.bloody_sickle.1": "작물이나 밭에 우클릭하면 둘레 3x3의 다 자란 작물을 한 번에 거두고, 나온 씨앗 하나로 그 자리에 다시 심는다(내구도 1).",
+  "death.attack.animalfolklore.poludnitsa": "%1$s이(가) 한낮의 낫에 베였다"
 }

@@ -321,6 +321,13 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> HARPY_SPAWN_EGG =
             ITEMS.registerItem("harpy_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.HARPY.get())));
 
+    // ---- 폴루드니차 ----
+    /** 피 묻은 낫: 철 검보다 빠르고 약하다 (피해 4.5, 속도 2.1). 우클릭으로 3x3 다 자란 작물을 거두고 다시 심는다. */
+    public static final DeferredItem<com.example.animalfolklore.item.BloodySickleItem> BLOODY_SICKLE = ITEMS.registerItem("bloody_sickle",
+            com.example.animalfolklore.item.BloodySickleItem::new, props -> props.sword(net.minecraft.world.item.ToolMaterial.IRON, 1.5f, -1.9f));
+    public static final DeferredItem<SpawnEggItem> POLUDNITSA_SPAWN_EGG =
+            ITEMS.registerItem("poludnitsa_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.POLUDNITSA.get())));
+
     /** 네더라이트와 같은 방어(투구 3·갑옷 8·바지 6·신발 3, 강도 3, 밀치기 저항 0.1)·내구도(37배)·마법부여(15). */
     private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
         java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
@@ -562,6 +569,8 @@ public final class ModItems {
                 output.accept(STORM_WIND_SWORD.get());
                 output.accept(RAIJU_SPAWN_EGG.get());
                 output.accept(HARPY_SPAWN_EGG.get());
+                output.accept(BLOODY_SICKLE.get());
+                output.accept(POLUDNITSA_SPAWN_EGG.get());
                 output.accept(PHOENIX_WINGS.get());
                 output.accept(PHOENIX_TREAT.get());
                 output.accept(MORNING_DEW.get());
@@ -662,6 +671,8 @@ public final class ModItems {
             event.accept(STORM_WIND_SWORD);
             event.accept(RAIJU_SPAWN_EGG);
             event.accept(HARPY_SPAWN_EGG);
+            event.accept(BLOODY_SICKLE);
+            event.accept(POLUDNITSA_SPAWN_EGG);
             event.accept(PHOENIX_WINGS);
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);

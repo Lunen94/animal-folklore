@@ -17,6 +17,7 @@ import com.example.animalfolklore.entity.JangsanbeomEntity;
 import com.example.animalfolklore.entity.DraugrEntity;
 import com.example.animalfolklore.entity.RaijuEntity;
 import com.example.animalfolklore.entity.HarpyEntity;
+import com.example.animalfolklore.entity.PoludnitsaEntity;
 import com.example.animalfolklore.entity.WaterGhostEntity;
 import com.example.animalfolklore.entity.SalamanderEntity;
 import com.example.animalfolklore.entity.KappaEntity;
@@ -101,6 +102,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<HarpyEntity>> HARPY =
             ENTITY_TYPES.registerEntityType("harpy", HarpyEntity::new, MobCategory.MONSTER,
                     builder -> builder.sized(0.9f, 1.8f).eyeHeight(1.55f).clientTrackingRange(10));
+    /** 폴루드니차: 정오의 밭에 나타나는 약한 몹 (PoludnitsaEntity.onPlayerTick이 불러낸다). */
+    public static final DeferredHolder<EntityType<?>, EntityType<PoludnitsaEntity>> POLUDNITSA =
+            ENTITY_TYPES.registerEntityType("poludnitsa", PoludnitsaEntity::new, MobCategory.MONSTER,
+                    builder -> builder.sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(8));
 
     // ---- 중립 ----
 
@@ -180,6 +185,7 @@ public final class ModEntities {
         event.put(WATER_GHOST.get(), WaterGhostEntity.createAttributes().build());
         event.put(RAIJU.get(), RaijuEntity.createAttributes().build());
         event.put(HARPY.get(), HarpyEntity.createAttributes().build());
+        event.put(POLUDNITSA.get(), PoludnitsaEntity.createAttributes().build());
         event.put(HAETAE.get(), HaetaeEntity.createAttributes().build());
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }

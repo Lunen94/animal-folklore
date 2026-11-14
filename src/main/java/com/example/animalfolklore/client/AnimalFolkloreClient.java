@@ -55,6 +55,7 @@ public class AnimalFolkloreClient {
         event.registerLayerDefinition(com.example.animalfolklore.client.model.WaterGhostModel.LAYER, com.example.animalfolklore.client.model.WaterGhostModel::createBodyLayer);
         event.registerLayerDefinition(com.example.animalfolklore.client.model.RaijuModel.LAYER, com.example.animalfolklore.client.model.RaijuModel::createBodyLayer);
         event.registerLayerDefinition(com.example.animalfolklore.client.model.HarpyModel.LAYER, com.example.animalfolklore.client.model.HarpyModel::createBodyLayer);
+        event.registerLayerDefinition(com.example.animalfolklore.client.model.PoludnitsaModel.LAYER, com.example.animalfolklore.client.model.PoludnitsaModel::createBodyLayer);
         event.registerLayerDefinition(PhoenixModel.LAYER, PhoenixModel::createBodyLayer);
         event.registerLayerDefinition(JiangshiModel.LAYER, JiangshiModel::createBodyLayer);
         event.registerLayerDefinition(RedcapModel.LAYER, RedcapModel::createBodyLayer);
@@ -94,6 +95,7 @@ public class AnimalFolkloreClient {
         event.registerEntityRenderer(ModEntities.WATER_GHOST.get(), com.example.animalfolklore.client.renderer.WaterGhostRenderer::new);
         event.registerEntityRenderer(ModEntities.RAIJU.get(), com.example.animalfolklore.client.renderer.RaijuRenderer::new);
         event.registerEntityRenderer(ModEntities.HARPY.get(), com.example.animalfolklore.client.renderer.HarpyRenderer::new);
+        event.registerEntityRenderer(ModEntities.POLUDNITSA.get(), com.example.animalfolklore.client.renderer.PoludnitsaRenderer::new);
         event.registerEntityRenderer(ModEntities.SALAMANDER.get(), SalamanderRenderer::new);
     }
 }
