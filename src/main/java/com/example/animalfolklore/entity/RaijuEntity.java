@@ -135,6 +135,15 @@ public class RaijuEntity extends Monster {
         this.stateTicks = 0;
     }
 
+    /** 진화까지 남은 틱 (서버 전용). */
+    public int ticksToEvolve() {
+        return Math.max(0, EVOLVE_AFTER - this.combatTicks);
+    }
+
+    public boolean isInCombat() {
+        return this.combatTicks > 0;
+    }
+
     public boolean isWolf() {
         return this.entityData.get(DATA_WOLF);
     }

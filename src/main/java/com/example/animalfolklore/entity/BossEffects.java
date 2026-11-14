@@ -43,6 +43,11 @@ public final class BossEffects {
     private BossEffects() {
     }
 
+    /** 마비·기절에 다시 걸리지 않는 남은 틱. */
+    public static int ccImmuneTicks(LivingEntity boss) {
+        return (int) Math.max(0L, boss.getPersistentData().getLongOr(CC_IMMUNE_UNTIL, 0L) - boss.level().getGameTime());
+    }
+
     public static boolean canAffect(LivingEntity boss, MobEffectInstance instance, Set<ResourceKey<MobEffect>> domain) {
         Holder<MobEffect> effect = instance.getEffect();
         boolean cc = isCrowdControl(effect);

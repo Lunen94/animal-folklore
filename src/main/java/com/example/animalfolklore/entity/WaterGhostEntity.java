@@ -108,6 +108,13 @@ public class WaterGhostEntity extends Monster {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /** 붙잡은 동안 받은 피해 (서버 전용). 이만큼 되면 풀려난다: {@link #BREAK_DAMAGE_PUBLIC}. */
+    public float getGripDamage() {
+        return this.damageWhileClinging;
+    }
+
+    public static final float BREAK_DAMAGE_PUBLIC = BREAK_DAMAGE;
+
     public boolean isClinging() {
         return this.entityData.get(DATA_CLINGING);
     }

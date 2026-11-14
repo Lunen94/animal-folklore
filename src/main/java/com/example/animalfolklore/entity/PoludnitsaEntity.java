@@ -52,6 +52,11 @@ import org.jetbrains.annotations.Nullable;
 public class PoludnitsaEntity extends Monster {
     private static final int NOON_FROM = 5000, NOON_TO = 7000;
     private static final int LIFETIME = 1800;
+
+    /** 사라지기까지 남은 틱 (한낮이 지나면 더 일찍 사라진다). */
+    public int ticksLeft() {
+        return Math.max(0, LIFETIME - this.tickCount);
+    }
     private static final float WITHER_CHANCE = 0.25f;
 
     public PoludnitsaEntity(EntityType<? extends Monster> type, Level level) {

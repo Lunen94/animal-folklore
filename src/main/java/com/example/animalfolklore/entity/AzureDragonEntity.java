@@ -212,6 +212,11 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         builder.define(DATA_STORM, false);
     }
 
+    /** 2단계(분노)에 들어섰는가 (서버 전용, Jade 표시용). */
+    public boolean isPhaseTwo() {
+        return this.phaseTwo;
+    }
+
     public int getState() {
         return this.entityData.get(DATA_STATE);
     }

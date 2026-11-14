@@ -221,6 +221,16 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         builder.define(DATA_PERCHED, false);
     }
 
+    /** 2단계(분노)에 들어섰는가 (서버 전용, Jade 표시용). */
+    /** 이미 한 번 되살아났는가 (서버 전용). */
+    public boolean isReborn() {
+        return this.reborn;
+    }
+
+    public boolean isPhaseTwo() {
+        return this.phaseTwo;
+    }
+
     public int getState() {
         return this.entityData.get(DATA_STATE);
     }
