@@ -105,7 +105,6 @@ public class JangsanbeomEntity extends Monster {
         double len = Math.max(0.1, flat.length());
         Vec3 leap = flat.scale(Math.min(1.6, 0.35 + len * 0.17) / len).add(0.0, 0.42 + Math.max(0.0, dir.y) * 0.08, 0.0);
         this.setDeltaMovement(leap);
-        this.hasImpulse = true;
         this.lookAt(prey, 180.0f, 180.0f);
         this.level().playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_SCREAM.get(),
                 SoundSource.HOSTILE, 1.4f, 1.15f);
