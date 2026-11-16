@@ -1,5 +1,6 @@
 # 정리 엑셀 만들기 (설명 문구는 이 파일 안의 표에서 고친다). python3 extract.py && python3 build.py
 import json
+import os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -95,23 +96,23 @@ M = {
     "정오 무렵(5000~7000틱) 작물이 자라는 밭 근처, 플레이어 곁 24블록 안에 한 명", "",
     "낫 휘두르기 4 (25% 시듦 1초) / 노릴 사람이 없으면 자란 작물을 새싹으로 되돌림 / 정오가 지나거나 1분 30초 뒤 사라짐", "시듦",
     "약함. 정오 전에 작물을 거두거나 밭 곁을 지키기", 8),
- "chupacabra": ("일반급", "적대", "중남미 설화", "밤, 사막·사바나·악지·평원·초원·숲 1~2마리", "",
+ "chupacabra": ("일반급", "적대", "중남미 설화", "밤, 사막·사바나·악지·평원·초원·숲·정글·맹그로브 늪 (17곳) 1~2마리", "",
     "가축을 먼저 노림 / 3~20블록에서 지그재그 돌진 / 물 때마다 체력 2 회복 / 2칸 담 넘기", "", "가까이 오면 샷건 유리", 5),
- "jiangshi": ("일반급", "적대", "중국 설화", "밤, 대나무 정글·정글·벚나무 숲·어두운 숲·거대 소나무 타이가 1~3마리", "넉백 저항 10%",
+ "jiangshi": ("일반급", "적대", "중국 설화", "밤, 정글 3종·벚나무 숲·어두운 숲·평원·숲·타이가·늪·사바나·숲 언덕 등 (17곳) 1~3마리", "넉백 저항 10%",
     "뛰어서만 이동(약 3블록씩) / 숨소리로 추적(웅크리면 못 찾음) / 물면 허기 5초+느려짐, 체력 1 회복 / 부적을 붙이면 굳음",
     "허기, 느려짐", "햇빛에 탐, 닭을 무서워함, 언데드라 강타 마법부여가 잘 들음, 달리면 따돌림", 7),
- "redcap": ("일반급", "적대", "스코틀랜드·잉글랜드 국경 설화", "밤, 바람 부는 언덕·초원·거대 가문비나무 타이가·돌 해안 2~4마리", "",
+ "redcap": ("일반급", "적대", "스코틀랜드·잉글랜드 국경 설화", "밤, 바람 부는 산·초원·돌 해안·숲 언덕·눈 덮인 비탈·봉우리 3종·눈 덮인 타이가 등 (12곳) 2~4마리", "",
     "무리로 덤빔 / 핏빛 모자: 때리면 체력 2 회복+신속 2초 / 모자가 마르면(30초) 30% 느려지고 공격 -1, 2초마다 체력 1 감소", "",
     "물·비에서 모자가 4배 빨리 마름", 5),
- "dokkaebi_fire": ("일반급", "적대", "한국 설화", "밤, 늪·맹그로브 늪·강·어두운 숲·자작나무 숲 3~5개", "불 면역",
+ "dokkaebi_fire": ("일반급", "적대", "한국 설화", "밤, 늪·강·숲·타이가·벚나무 숲·초원 등 (15곳), 네더 영혼 모래 골짜기 3~5개", "불 면역",
     "떼로 날아와 닿으면 2+불 3초+멀미 4초, 닿은 뒤 물러났다 다시 돌진", "불붙음, 멀미", "물에 닿으면 바로 꺼짐, 비 맞으면 2초마다 체력 1 감소", 3),
- "kappa": ("일반급", "적대", "일본 설화", "밤, 강·늪·맹그로브 늪·해변 1~2마리", "물속 호흡",
+ "kappa": ("일반급", "적대", "일본 설화", "밤, 강·늪·맹그로브 늪·해변·돌 해안·벚나무 숲·무성한 동굴 1~2마리", "물속 호흡",
     "물속에서도 땅처럼 빠름 / 붙잡으면 느려짐 2초+끌어당김", "느려짐",
     "갓파를 보며 5칸 안에서 웅크리면(절) 접시 물을 쏟아 20초간 공격 불가·느려짐·받는 피해 1.5배", 5),
- "eodukshini": ("일반급", "적대", "한국 설화", "밤, 평원·숲·자작나무 숲·어두운 숲·타이가·초원·사바나·눈 덮인 평원 마크 하루 약 8마리 (64블록 안 최대 2마리)", "",
+ "eodukshini": ("일반급", "적대", "한국 설화", "밤, 평원·숲·타이가·정글·늪·산·초원·사바나 등 (21곳)과 동굴 3종(점적석·무성한·딥 다크) 1마리", "",
     "올려다보면 커짐(최대 3배, 공격 2×크기), 2배가 넘으면 어둠", "어둠",
     "내려다보면 작아지고 0.5배가 되면 그림자 조각을 남기고 사라짐, 날이 밝아도 줄어듦", 5),
- "jackalope": ("일반급", "적대", "미국 서부 설화", "밤, 평원·해바라기 평원·사바나·사막·악지·초원 1~3마리", "",
+ "jackalope": ("일반급", "적대", "미국 서부 설화", "밤, 평원·사바나 3종·사막·악지 3종·초원 (10곳) 1~3마리", "",
     "0.5초 발 구르기 예고 뒤 들이받기 5+크게 밀침, 이후 3초 도망", "", "예고 때 옆으로 비키기", 4),
  "fire_rat": ("상급 엘리트급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "불·용암 면역",
     "건드리면 덤빔, 물면 12+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 40),
@@ -418,6 +419,81 @@ ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "
 # 상태 효과
 sheet("상태 효과", ["이름", "ID", "분류", "효과", "겹침 규칙", "거는 것", "막는 법·비고"], EFF, [22, 26, 9, 50, 34, 30, 40])
 
+
+# 바이옴별 출현 (코드·데이터에서 직접 읽음)
+import glob as _glob, re as _re
+_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main")
+BIOMES = [
+ ("오버월드", "들판·사막·눈", [("plains", "평원"), ("sunflower_plains", "해바라기 평원"), ("snowy_plains", "눈 덮인 평원"), ("ice_spikes", "역고드름"),
+   ("desert", "사막"), ("meadow", "초원"), ("savanna", "사바나"), ("savanna_plateau", "사바나 고원"), ("windswept_savanna", "바람 부는 사바나"),
+   ("badlands", "악지"), ("eroded_badlands", "침식된 악지"), ("wooded_badlands", "나무가 우거진 악지")]),
+ ("오버월드", "숲·정글", [("forest", "숲"), ("flower_forest", "꽃 숲"), ("birch_forest", "자작나무 숲"), ("old_growth_birch_forest", "오래된 자작나무 숲"),
+   ("dark_forest", "어두운 숲"), ("pale_garden", "창백한 정원"), ("taiga", "타이가"), ("snowy_taiga", "눈 덮인 타이가"),
+   ("old_growth_pine_taiga", "오래된 소나무 타이가"), ("old_growth_spruce_taiga", "오래된 가문비나무 타이가"), ("cherry_grove", "벚나무 숲"),
+   ("jungle", "정글"), ("sparse_jungle", "듬성듬성한 정글"), ("bamboo_jungle", "대나무 정글"), ("mushroom_fields", "버섯 들판")]),
+ ("오버월드", "산", [("windswept_hills", "바람 부는 언덕"), ("windswept_gravelly_hills", "바람 부는 자갈 언덕"), ("windswept_forest", "바람 부는 숲"),
+   ("grove", "숲 언덕(grove)"), ("snowy_slopes", "눈 덮인 비탈"), ("frozen_peaks", "얼어붙은 봉우리"), ("jagged_peaks", "뾰족한 봉우리"), ("stony_peaks", "돌 봉우리")]),
+ ("오버월드", "물가·늪", [("river", "강"), ("frozen_river", "얼어붙은 강"), ("swamp", "늪"), ("mangrove_swamp", "맹그로브 늪"),
+   ("beach", "해변"), ("snowy_beach", "눈 덮인 해변"), ("stony_shore", "돌 해안")]),
+ ("오버월드", "바다", [("warm_ocean", "따뜻한 바다"), ("lukewarm_ocean", "미지근한 바다"), ("deep_lukewarm_ocean", "깊고 미지근한 바다"), ("ocean", "바다"),
+   ("deep_ocean", "깊은 바다"), ("cold_ocean", "차가운 바다"), ("deep_cold_ocean", "깊고 차가운 바다"), ("frozen_ocean", "얼어붙은 바다"), ("deep_frozen_ocean", "깊고 얼어붙은 바다")]),
+ ("오버월드", "동굴", [("dripstone_caves", "점적석 동굴"), ("lush_caves", "무성한 동굴"), ("deep_dark", "딥 다크")]),
+ ("네더", "네더", [("nether_wastes", "네더 황무지"), ("soul_sand_valley", "영혼 모래 골짜기"), ("crimson_forest", "진홍빛 숲"), ("warped_forest", "뒤틀린 숲"), ("basalt_deltas", "현무암 삼각주")]),
+ ("엔드", "엔드", [("the_end", "디 엔드"), ("end_highlands", "엔드 고지"), ("end_midlands", "엔드 중지"), ("small_end_islands", "작은 엔드 섬"), ("end_barrens", "엔드 불모지")]),
+]
+_MOBK = {k: v[0] for k, v in {
+    "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",)}.items()}
+_natural, _elite, _struct = {}, {}, {}
+for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
+    _d = json.load(open(f, encoding="utf-8"))
+    _n = _MOBK[_d["spawners"]["type"].split(":")[1]]
+    for b in _d["biomes"]:
+        _natural.setdefault(b.split(":")[1], []).append(_n)
+_ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEncounters.java"), encoding="utf-8").read()
+_EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피"}
+for _m in _re.finditer(r"new Encounter\(ModEntities\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
+    for b in _re.findall(r'"(\w+)"', _m.group(2)):
+        _elite.setdefault(b, []).append(_EN[_m.group(1)])
+_SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
+       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬"}
+for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
+    _k = os.path.basename(f)[:-5]
+    for b in json.load(open(f, encoding="utf-8"))["values"]:
+        _struct.setdefault(b.split(":")[1], []).append(_SN.get(_k, _k))
+SUGGEST = {
+    "pale_garden": "추천: 레시(슬라브 숲의 주인, 길 잃게 함) / 창귀(호랑이에게 홀린 귀신)",
+    "warm_ocean": "추천: 인어(닝교) / 우미보즈(바다 요괴) / 이무기(중간보스 예정)",
+    "mushroom_fields": "추천: 픽시(버섯 고리 요정, 우호·중립) — 바닐라도 적대 몹이 안 나오는 곳",
+    "warped_forest": "추천: 바쿠(꿈을 먹는 짐승) / 진(지니)",
+    "the_end": "추천: 최종보스(기린·황룡) 무대", "end_highlands": "추천: 공명조(머리 둘 새) / 가루다",
+    "end_midlands": "추천: 공명조 / 가루다", "small_end_islands": "", "end_barrens": "",
+}
+brows = []
+for dim, cat, lst in BIOMES:
+    for bid, kn in lst:
+        nat = list(dict.fromkeys(_natural.get(bid, [])))
+        eli = list(dict.fromkeys(_elite.get(bid, [])))
+        if dim == "오버월드" and cat == "동굴":
+            eli = eli + ["불가사리"]
+        note = []
+        if dim == "오버월드":
+            note.append("어디서나: 불가사리(Y 40 아래 동굴), 폴루드니차(정오 밭 근처)")
+        cnt = len(nat) + len(eli)
+        empty = cnt == 0
+        brows.append([dim, cat, kn, f"minecraft:{bid}", ", ".join(nat) or "-", ", ".join(eli) or "-",
+                      ", ".join(_struct.get(bid, [])), cnt, ("비어 있음. " if empty else "") + SUGGEST.get(bid, "")])
+ws_b = sheet("바이옴별 출현", ["차원", "분류", "바이옴", "ID", "일반급·엘리트 (자연 스폰)", "상급 엘리트 (하루 약 8마리)", "구조물·보스", "몹 종류 수", "비고·추천"],
+             brows, [9, 12, 22, 34, 40, 34, 26, 9, 52])
+for row in ws_b.iter_rows(min_row=2):
+    if row[7].value == 0:
+        for c in row:
+            c.fill = PatternFill("solid", fgColor="F8D7DA")
+    elif row[7].value == 1:
+        for c in row:
+            c.fill = PatternFill("solid", fgColor="FFF3CD")
+ws_b.cell(len(brows) + 3, 1, "빨강 = 아무 몹도 안 나옴, 노랑 = 한 종류만 나옴. 불가사리(동굴 Y 40 아래)·폴루드니차(정오 밭)는 오버월드 어디서나 나와 '몹 종류 수'에 넣지 않음 (동굴 바이옴의 불가사리는 셈).").font = Font(name=F, italic=True)
+
 # 개요 (수식으로 집계)
 ws = wb["Sheet"]
 ws.title = "개요"
@@ -461,7 +537,8 @@ guide = [("몬스터", "몬스터 22종: 등급·성향·능력치·출현·면�
          ("아이템", "아이템·블록 69종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
          ("제작법", "조합법 45개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, 간단한 총기모드 연동 포함)"),
-         ("상태 효과", "출혈·마비·기절, 사방신 효과 규칙")]
+         ("상태 효과", "출혈·마비·기절·눈가림, 사방신 효과 규칙"),
+         ("바이옴별 출현", "마크 1.21.11 바이옴 64개마다 나오는 몹·구조물, 빈 바이옴 표시와 추천")]
 for i, (a, b) in enumerate(guide):
     ws.cell(14 + i, 1, a).font = Font(name=F, bold=True)
     ws.cell(14 + i, 2, b).font = Font(name=F)

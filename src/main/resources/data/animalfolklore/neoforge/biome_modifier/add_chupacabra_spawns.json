@@ -13,7 +13,11 @@
     "minecraft:meadow",
     "minecraft:forest",
     "minecraft:flower_forest",
-    "minecraft:birch_forest"
+    "minecraft:birch_forest",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:mangrove_swamp"
   ],
   "spawners": {
     "type": "animalfolklore:chupacabra",

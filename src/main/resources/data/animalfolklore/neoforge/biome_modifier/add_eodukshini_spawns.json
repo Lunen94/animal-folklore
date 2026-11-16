@@ -8,7 +8,20 @@
     "minecraft:taiga",
     "minecraft:meadow",
     "minecraft:savanna",
-    "minecraft:snowy_plains"
+    "minecraft:snowy_plains",
+    "minecraft:sunflower_plains",
+    "minecraft:flower_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:jungle",
+    "minecraft:swamp",
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
   ],
   "spawners": {
     "type": "animalfolklore:eodukshini",

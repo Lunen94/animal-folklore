@@ -4,7 +4,10 @@
     "minecraft:river",
     "minecraft:swamp",
     "minecraft:mangrove_swamp",
-    "minecraft:beach"
+    "minecraft:beach",
+    "minecraft:cherry_grove",
+    "minecraft:lush_caves",
+    "minecraft:stony_shore"
   ],
   "spawners": {
     "type": "animalfolklore:kappa",

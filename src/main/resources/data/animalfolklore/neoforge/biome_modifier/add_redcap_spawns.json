@@ -6,7 +6,13 @@
     "minecraft:windswept_forest",
     "minecraft:meadow",
     "minecraft:old_growth_spruce_taiga",
-    "minecraft:stony_shore"
+    "minecraft:stony_shore",
+    "minecraft:grove",
+    "minecraft:snowy_slopes",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_taiga"
   ],
   "spawners": {
     "type": "animalfolklore:redcap",

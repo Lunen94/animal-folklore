@@ -7,7 +7,10 @@
     "minecraft:savanna_plateau",
     "minecraft:desert",
     "minecraft:badlands",
-    "minecraft:meadow"
+    "minecraft:meadow",
+    "minecraft:windswept_savanna",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
   ],
   "spawners": {
     "type": "animalfolklore:jackalope",
