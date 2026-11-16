@@ -81,7 +81,7 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# 장신구(추파카브라 목걸이, 강시 팔찌)는 Curios가 있을 때만 착용·효과가 동작한다.
+# 장신구(추파카브라 목걸이 등)는 Curios가 있을 때만 착용·효과가 동작한다.
 [[dependencies.${mod_id}]]
     modId="curios"
     type="optional"
@@ -103,3 +103,11 @@ config="${mod_id}.mixins.json"
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+# Jade: 설치돼 있으면 보고 있는 몹·제단에 등급·상태·공물 정보를 보여 준다 (compat/jade).
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="[21.0.0,)"
+    ordering="NONE"
+    side="BOTH"
