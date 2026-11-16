@@ -38,9 +38,16 @@ public final class BossEffects {
     private static final String CC_IMMUNE_UNTIL = "animalfolklore_cc_immune_until";
 
     /** 백호(쇠)의 영역: 출혈. */
-    public static final Set<ResourceKey<MobEffect>> METAL = Set.of(ModEffects.BLEEDING.getKey(), BleedingEvents.SCRAPFIRE_BLEEDING);
+    public static final Set<ResourceKey<MobEffect>> METAL = Set.of(ModEffects.BLEEDING.getKey(), BleedingEvents.SCRAPFIRE_BLEEDING,
+            BleedingEvents.SIMPLEGUNMOD_BLEEDING);
 
     private BossEffects() {
+    }
+
+    /** 사방신(주작·현무·백호·청룡)인가. */
+    public static boolean isGuardian(net.minecraft.world.entity.Entity e) {
+        return e instanceof VermilionBirdEntity || e instanceof BlackTortoiseEntity || e instanceof WhiteTigerEntity
+                || e instanceof AzureDragonEntity;
     }
 
     /** 마비·기절에 다시 걸리지 않는 남은 틱. */

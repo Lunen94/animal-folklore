@@ -22,6 +22,10 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.StunEffect> STUN =
             EFFECTS.register("stun", com.example.animalfolklore.effect.StunEffect::new);
 
+    /** 눈가림: 근접 공격이 30% 빗나감(사방신 15%), 몹은 추적 거리 ×0.25·원거리 흔들림, 플레이어는 실명. */
+    public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.BlindfoldEffect> BLINDFOLD =
+            EFFECTS.register("blindness", com.example.animalfolklore.effect.BlindfoldEffect::new);
+
     private ModEffects() {}
 
     public static MobEffectInstance bleeding(int ticks) {

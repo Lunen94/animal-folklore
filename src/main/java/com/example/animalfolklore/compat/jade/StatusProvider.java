@@ -54,6 +54,10 @@ public enum StatusProvider implements IEntityComponentProvider, IServerDataProvi
         if (stun != null) {
             tag.putInt("stun", stun.getDuration());
         }
+        MobEffectInstance blind = living.getEffect(ModEffects.BLINDFOLD);
+        if (blind != null) {
+            tag.putInt("blind", blind.getDuration());
+        }
         if (isBoss(living)) {
             int immune = BossEffects.ccImmuneTicks(living);
             if (immune > 0 && stun == null) {
@@ -88,6 +92,10 @@ public enum StatusProvider implements IEntityComponentProvider, IServerDataProvi
         int stun = tag.getIntOr("stun", 0);
         if (stun > 0) {
             tooltip.add(Component.translatable("jade.animalfolklore.stun", seconds(stun)).withStyle(ChatFormatting.GOLD));
+        }
+        int blind = tag.getIntOr("blind", 0);
+        if (blind > 0) {
+            tooltip.add(Component.translatable("jade.animalfolklore.blindfold", seconds(blind)).withStyle(ChatFormatting.DARK_PURPLE));
         }
         int immune = tag.getIntOr("immune", 0);
         if (immune > 0) {

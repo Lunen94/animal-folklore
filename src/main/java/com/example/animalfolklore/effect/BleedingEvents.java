@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
 /**
  * 출혈은 하나로 친다.
- * - Scrapfire 출혈탄(scrapfire:bleeding)이 걸리려 하면 막고, 같은 시간·단계의 동물설화 출혈로 대신 건다.
+ * - 간단한 총기모드 출혈탄(simplegunmod:bleeding, 0.23.1까지 scrapfire:bleeding)이 걸리려 하면 막고, 같은 시간·단계의 동물설화 출혈로 대신 건다.
  *   (Scrapfire 클래스를 쓰지 않고 ID로만 알아본다. Scrapfire가 없으면 아무 일도 없다.)
  *   그래서 아이콘은 하나, 다시 맞으면 한 겹 더 쌓이고(최대 3겹) 시간이 다시 채워지며, 칼바람 막이도 똑같이 듣는다.
  * - 플레이어가 건 출혈은 주인을 기록해 그 플레이어의 피해로 친다. 다른 것이 다시 걸면 주인이 바뀐다.
@@ -20,6 +20,9 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 public final class BleedingEvents {
     public static final ResourceKey<MobEffect> SCRAPFIRE_BLEEDING =
             ResourceKey.create(Registries.MOB_EFFECT, Identifier.fromNamespaceAndPath("scrapfire", "bleeding"));
+    /** 간단한 총기모드 0.24.0부터의 출혈 ID (모드 ID가 scrapfire → simplegunmod). */
+    public static final ResourceKey<MobEffect> SIMPLEGUNMOD_BLEEDING =
+            ResourceKey.create(Registries.MOB_EFFECT, Identifier.fromNamespaceAndPath("simplegunmod", "bleeding"));
 
     private BleedingEvents() {
     }
@@ -29,7 +32,7 @@ public final class BleedingEvents {
 
     /**
      * 효과를 거는 길이 어디든(Scrapfire 탄, 명령어, 다른 모드가 ID로 거는 것) 같은 규칙으로 쌓이게 한다.
-     * - scrapfire:bleeding, animalfolklore:bleeding → 출혈 한 겹 (최대 3겹, 시간 다시 채움)
+     * - simplegunmod:bleeding, scrapfire:bleeding, animalfolklore:bleeding → 출혈 한 겹 (최대 3겹, 시간 다시 채움)
      * - animalfolklore:paralysis → 마비 한 겹 (5겹이면 기절)
      */
     public static void onApplicable(MobEffectEvent.Applicable event) {
@@ -38,7 +41,8 @@ public final class BleedingEvents {
         if (APPLYING.get() || !(entity.level() instanceof net.minecraft.server.level.ServerLevel level) || in == null) {
             return;
         }
-        boolean bleeding = in.getEffect().is(SCRAPFIRE_BLEEDING) || in.getEffect().is(ModEffects.BLEEDING.getKey());
+        boolean bleeding = in.getEffect().is(SIMPLEGUNMOD_BLEEDING) || in.getEffect().is(SCRAPFIRE_BLEEDING)
+                || in.getEffect().is(ModEffects.BLEEDING.getKey());
         boolean paralysis = in.getEffect().is(ModEffects.PARALYSIS.getKey());
         if (!bleeding && !paralysis) {
             return;

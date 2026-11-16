@@ -17,7 +17,7 @@ import java.util.UUID;
  * 출혈: 1초마다 피해 (1 + 단계). 방어구를 무시한다 (data/minecraft/tags/damage_type/bypasses_armor.json).
  * 피해 종류는 data/animalfolklore/damage_type/bleeding.json.
  * 플레이어가 건 출혈은 그 플레이어의 피해로 친다 (처치 인정·PvP 규칙). {@link BleedingEvents}가 주인을 기록하고,
- * Scrapfire가 함께 있으면 Scrapfire 출혈(scrapfire:bleeding)도 이 출혈로 바꿔 건다.
+ * 간단한 총기모드가 함께 있으면 그 출혈(simplegunmod:bleeding, 옛 scrapfire:bleeding)도 이 출혈로 바꿔 건다.
  */
 public class BleedingEffect extends MobEffect {
     public static final ResourceKey<DamageType> BLEEDING_DAMAGE =

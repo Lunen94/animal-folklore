@@ -496,5 +496,7 @@
   "jade.animalfolklore.altar": "바칠 것: %s",
   "config.jade.plugin_animalfolklore.mob_info": "설화 속 동물들 몹 정보",
   "config.jade.plugin_animalfolklore.status": "설화 속 동물들 상태 효과",
-  "config.jade.plugin_animalfolklore.altar": "설화 속 동물들 제단"
+  "config.jade.plugin_animalfolklore.altar": "설화 속 동물들 제단",
+  "effect.animalfolklore.blindness": "눈가림",
+  "jade.animalfolklore.blindfold": "눈가림 (%s초) — 근접 공격이 빗나가기도 함"
 }

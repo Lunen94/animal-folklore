@@ -495,5 +495,7 @@
   "jade.animalfolklore.altar": "Offering: %s",
   "config.jade.plugin_animalfolklore.mob_info": "Animal Folklore mob info",
   "config.jade.plugin_animalfolklore.status": "Animal Folklore status effects",
-  "config.jade.plugin_animalfolklore.altar": "Animal Folklore altars"
+  "config.jade.plugin_animalfolklore.altar": "Animal Folklore altars",
+  "effect.animalfolklore.blindness": "Blindfolded",
+  "jade.animalfolklore.blindfold": "Blindfolded (%ss) - melee may miss"
 }
