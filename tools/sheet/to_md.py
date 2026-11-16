@@ -7,7 +7,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "md")
 BUILD = sys.argv[2] if len(sys.argv) > 2 else "?"
 DATE = sys.argv[3] if len(sys.argv) > 3 else ""
 os.makedirs(OUT, exist_ok=True)
-wb = load_workbook(os.path.join(HERE, "동물설화_몬스터_아이템_정리.xlsx"))
+wb = load_workbook(os.path.join(HERE, "설화속동물들_몬스터_아이템_정리.xlsx"))
 
 
 def rows(name):
@@ -28,11 +28,11 @@ def table(h, rs):
     return out
 
 
-HDR = (f"> 동물설화(Animal Folklore) 1.0.0 · Minecraft 1.21.11 / NeoForge 21.11.48 · 갱신 {DATE} (빌드 {BUILD})\n"
+HDR = (f"> 설화 속 동물들(Animal Folklore, 모드 ID `animalfolklore`) 1.0.0 · Minecraft 1.21.11 / NeoForge 21.11.48 · 갱신 {DATE} (빌드 {BUILD})\n"
        "> 코드·데이터에서 뽑은 정리표(`tools/sheet`, 엑셀과 같은 내용). 게임 안 테스트는 아직 없음.\n\n")
 
 h, rs = rows("몬스터")
-md = "# 동물설화 — 몬스터 22종\n\n" + HDR
+md = "# 설화 속 동물들 — 몬스터 22종\n\n" + HDR
 md += "| # | 이름 | 등급 | 성향 | ID | 체력 | 방어 | 공격 |\n|---|---|---|---|---|---|---|---|\n"
 for r in rs:
     md += f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | `animalfolklore:{r[5].split(':')[-1]}` | {r[7]} | {r[8]} | {r[10]} |\n"
@@ -51,7 +51,7 @@ open(os.path.join(OUT, "AnimalFolklore_01_몬스터.md"), "w").write(md)
 for sheet, fn, title in [("드랍", "AnimalFolklore_02_드랍.md", "몬스터별 드랍"), ("아이템", "AnimalFolklore_03_아이템.md", "아이템·블록"),
                          ("제작법", "AnimalFolklore_04_제작법.md", "제작법"), ("상태 효과", "AnimalFolklore_05_상태효과.md", "상태 효과")]:
     h, rs = rows(sheet)
-    md = f"# 동물설화 — {title}\n\n" + HDR + table(h, rs)
+    md = f"# 설화 속 동물들 — {title}\n\n" + HDR + table(h, rs)
     if sheet == "제작법":
         h2, rs2 = rows("재료별 제작")
         md += "\n# 재료별 제작 (이 재료로 무엇을 만드나)\n\n" + table(h2, rs2)

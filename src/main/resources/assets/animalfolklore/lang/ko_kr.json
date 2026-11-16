@@ -1,5 +1,5 @@
 {
-  "itemGroup.animalfolklore": "동물설화",
+  "itemGroup.animalfolklore": "설화 속 동물들",
   "entity.animalfolklore.chupacabra": "추파카브라",
   "item.animalfolklore.chupacabra_spawn_egg": "추파카브라 생성 알",
   "item.animalfolklore.chupacabra_fang": "추파카브라 송곳니",
@@ -494,7 +494,7 @@
   "jade.animalfolklore.cc_immune": "기절 면역 %s초",
   "jade.animalfolklore.weakened": "약화: 주는 피해 -%s%%",
   "jade.animalfolklore.altar": "바칠 것: %s",
-  "config.jade.plugin_animalfolklore.mob_info": "동물설화 몹 정보",
-  "config.jade.plugin_animalfolklore.status": "동물설화 상태 효과",
-  "config.jade.plugin_animalfolklore.altar": "동물설화 제단"
+  "config.jade.plugin_animalfolklore.mob_info": "설화 속 동물들 몹 정보",
+  "config.jade.plugin_animalfolklore.status": "설화 속 동물들 상태 효과",
+  "config.jade.plugin_animalfolklore.altar": "설화 속 동물들 제단"
 }

@@ -139,10 +139,10 @@ NOTES = {("phoenix", "animalfolklore:phoenix_ashes"): "환생 대기 중에 다�
 # id: (분류, 착용 칸/쓰임, 얻는 곳, 효과·능력치)
 IT = {
  "chupacabra_fang": ("몹 재료", "", "추파카브라", "추파카브라 송곳니 목걸이 재료. Scrapfire: 분쇄 → 송곳니 가루 4 → 출혈 소총탄"),
- "jiangshi_claw": ("몹 재료", "", "강시", "저주받은 손톱 칼 재료, 모루 수리 재료. 실명탄 재료 예정(구상)"),
- "blue_ember": ("몹 재료", "", "도깨비불", "영혼 횃불·영혼 랜턴 재료. 불에 타지 않음"),
- "shadow_fragment": ("몹 재료", "", "어둑시니", "그림자 망토 재료"),
- "jackalope_antler": ("몹 재료", "", "잭알로프", "행운의 뿔 부적 재료"),
+ "jiangshi_claw": ("몹 재료", "", "강시", "저주받은 손톱 칼 재료, 모루 수리 재료. Scrapfire: 독 소총탄"),
+ "blue_ember": ("몹 재료", "", "도깨비불", "영혼 횃불·영혼 랜턴 재료. 불에 타지 않음. Scrapfire: 소이 소총탄"),
+ "shadow_fragment": ("몹 재료", "", "어둑시니", "그림자 망토 재료. Scrapfire: 약화 소총탄"),
+ "jackalope_antler": ("몹 재료", "", "잭알로프", "행운의 뿔 부적 재료. Scrapfire: 마비 소총탄 (유일한 제작법)"),
  "iron_bristle": ("몹 재료", "", "불가사리", "쇠바늘 흰털 방어구(모서리)·바늘 철퇴 재료, 둘 다 수리"),
  "wild_ginseng": ("음식 (영구 강화)", "먹기", "타이가·어두운 숲·거대 자작나무 숲 땅에 무리 지어 자람 (블록)",
     "먹으면 최대 체력 +1칸 (최대 6개 → 16칸). 배불러도 먹을 수 있음. 영양 3"),
@@ -386,9 +386,14 @@ urows = []
 for ing in sorted(uses):
     seen = set()
     for res, n, v, how in uses[ing]:
-        urows.append([ing, "동물설화" if any(ing == x["name"] for x in D["items"]) else "바닐라", res, n, v, how])
+        urows.append([ing, "설화 속 동물들" if any(ing == x["name"] for x in D["items"]) else "바닐라", res, n, v, how])
 # Scrapfire 연동
-urows.append(["추파카브라 송곳니", "동물설화", "Scrapfire 송곳니 가루 (가루 1 + 소총탄 4 → 출혈 소총탄 4)", 4, 1, "Scrapfire 분쇄기 (Scrapfire 있을 때)"])
+SF = "Scrapfire 총기 제작대 [탄] 탭 공정 (Scrapfire 있을 때)"
+urows.append(["추파카브라 송곳니", "설화 속 동물들", "Scrapfire 송곳니 가루 → 가루 1 + 소총탄 4 → 출혈 소총탄 4", 4, 1, "Scrapfire 분쇄기, 이어서 총기 제작대 [탄] 탭 공정"])
+urows.append(["푸른 불씨", "설화 속 동물들", "Scrapfire 소이 소총탄 (소총탄 8 + 푸른 불씨 1)", 8, 1, SF])
+urows.append(["강시 손톱", "설화 속 동물들", "Scrapfire 독 소총탄 (소총탄 8 + 강시 손톱 1)", 8, 1, SF])
+urows.append(["그림자 조각", "설화 속 동물들", "Scrapfire 약화 소총탄 (소총탄 8 + 그림자 조각 1)", 8, 1, SF])
+urows.append(["잭알로프 뿔", "설화 속 동물들", "Scrapfire 마비 소총탄 (소총탄 8 + 잭알로프 뿔 1, 유일한 제작법)", 8, 1, SF])
 urows.sort(key=lambda x: x[0])
 sheet("재료별 제작", ["재료", "출처", "만들 수 있는 것", "만들어지는 개수", "필요 개수", "방식"], urows, [24, 10, 46, 14, 10, 30])
 
@@ -412,9 +417,9 @@ sheet("상태 효과", ["이름", "ID", "분류", "효과", "겹침 규칙", "�
 # 개요 (수식으로 집계)
 ws = wb["Sheet"]
 ws.title = "개요"
-ws["A1"] = "동물설화 (Animal Folklore) 몬스터·아이템 정리"
+ws["A1"] = "설화 속 동물들 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 동물설화 (폴루드니차·피 묻은 낫 추가). 체력 2 = 하트 1칸."
+ws["A2"] = "기준: 설화 속 동물들 (폴루드니차·피 묻은 낫 추가). 체력 2 = 하트 1칸."
 ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
@@ -471,6 +476,6 @@ for col in "BCDE":
     ws.column_dimensions[col].width = 12
 ws.column_dimensions["B"].width = 14
 
-out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "동물설화_몬스터_아이템_정리.xlsx")
+out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "설화속동물들_몬스터_아이템_정리.xlsx")
 wb.save(out)
 print(out)

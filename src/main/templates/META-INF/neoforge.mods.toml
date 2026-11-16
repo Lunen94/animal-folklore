@@ -21,7 +21,7 @@ modId="${mod_id}" #mandatory
 version="${mod_version}" #mandatory
 
 # A display name for the mod
-displayName="${mod_name}" #mandatory
+displayName="설화 속 동물들" #mandatory (한국어 이름 고정, 영어 이름은 gradle.properties의 mod_name)
 
 # A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional
@@ -40,7 +40,7 @@ displayName="${mod_name}" #mandatory
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-동물설화 (Animal Folklore) - 세계의 전설과 구전 속 생물들을 마인크래프트에 추가합니다.
+설화 속 동물들 (Animal Folklore) - 세계의 전설과 구전 속 생물들을 마인크래프트에 추가합니다.
 Adds creatures from legends and folklore around the world.
 '''
 
