@@ -612,7 +612,7 @@
   "message.animalfolklore.tsar_gorokh.volley": "Tsar Gorokh: Fire all at once!",
   "entity.animalfolklore.ship": "Ship",
   "message.animalfolklore.ship.helm": "You take the helm. W/S speed, A/D steer (sneak to let go)",
-  "message.animalfolklore.ship.moving": "Stop the ship before putting it down",
+  "message.animalfolklore.ship.moving": "Stop the ship and leave the helm before packing it",
   "item.animalfolklore.sailboat_capsule": "Sailboat Capsule",
   "item.animalfolklore.galleon_capsule": "Galleon Capsule",
   "item.animalfolklore.turtle_ship_capsule": "Turtle Ship Capsule",
@@ -623,8 +623,12 @@
   "message.animalfolklore.ship.capsule_blocked": "Something is in the way of the ship",
   "tooltip.animalfolklore.ship_capsule.empty": "Empty",
   "tooltip.animalfolklore.ship_capsule.full": "Holds a ship (%s blocks)",
-  "tooltip.animalfolklore.ship_capsule.how": "Use by the water to release the ship where you look. Sneak-right-click a stopped ship to pack it back",
+  "tooltip.animalfolklore.ship_capsule.how": "Use by the water to release the ship where you look. Right-click the ship for its storage; buttons below to steer or pack",
   "message.animalfolklore.ship.capsule_empty": "The capsule is empty. Right-click a stopped ship to store it",
   "message.animalfolklore.ship.packed": "Poof! The ship folded back into its capsule",
-  "block.animalfolklore.ship_helm": "Ship's Helm"
+  "block.animalfolklore.ship_helm": "Ship's Helm",
+  "gui.animalfolklore.ship.helm": "Take the Helm",
+  "gui.animalfolklore.ship.pack": "Pack the Ship",
+  "message.animalfolklore.ship.helm_taken": "Someone is already at the helm",
+  "tooltip.animalfolklore.ship_capsule.cargo": "%s slots of cargo in storage"
 }

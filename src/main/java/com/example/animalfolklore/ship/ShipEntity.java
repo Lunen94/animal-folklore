@@ -59,6 +59,17 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     BlockPos helm = BlockPos.ZERO;
     /** 어느 설계 캡슐에서 나왔나 (접으면 이 캡슐로 돌아간다). */
     String design = "sailboat";
+    /** 보관함 (돛단배 3줄, 거북선 4줄, 범선 6줄). 회수하면 캡슐에 담겨 다음에 꺼낼 때 그대로 있다. */
+    final net.minecraft.world.SimpleContainer storage = new net.minecraft.world.SimpleContainer(54) {
+        @Override
+        public boolean stillValid(Player player) {
+            return !ShipEntity.this.isRemoved() && player.distanceToSqr(ShipEntity.this) < (ShipEntity.this.radius + 8) * (ShipEntity.this.radius + 8);
+        }
+    };
+
+    public int storageRows() {
+        return switch (this.design) { case "galleon" -> 6; case "turtle_ship" -> 4; default -> 3; };
+    }
     Direction helmFacing = Direction.NORTH;
     int minX, minY, minZ, maxX, maxY, maxZ;
     double radius = 1;
@@ -168,15 +179,28 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
-        if (player.isSecondaryUseActive()) {
-            ShipCapsuleItem.pack((ServerLevel) this.level(), this, player);
-            return InteractionResult.SUCCESS;
-        }
-        if (this.getPassengers().isEmpty()) {
-            player.startRiding(this);
-            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.helm"), true);
+        // 우클릭: 보관함 (아래 단추로 조타륜 잡기 / 배 회수하기)
+        if (player instanceof ServerPlayer sp) {
+            int rows = this.storageRows();
+            // 보관함은 54칸이고 화면은 앞의 rows*9 칸만 쓴다
+            sp.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                    (id, inv, p) -> new ShipMenu(id, inv, this.storage, rows, this),
+                    Component.translatable("item.animalfolklore." + this.design + "_capsule")), buf -> {
+                buf.writeVarInt(rows);
+                buf.writeVarInt(this.getId());
+            });
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** 조타륜을 잡는다 (보관함 단추). */
+    void takeHelm(Player player) {
+        if (!this.getPassengers().isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.helm_taken").withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        player.startRiding(this);
+        player.displayClientMessage(Component.translatable("message.animalfolklore.ship.helm"), true);
     }
 
     @Override
@@ -353,6 +377,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         out.putInt("Facing", this.helmFacing.get3DDataValue());
         out.putFloat("ShipYaw", this.shipYaw());
         out.putString("Design", this.design);
+        out.store("Storage", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf(), this.storage.getItems());
     }
 
     private void readShip(ValueInput in) {
@@ -370,6 +395,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         this.setBlocks(b, be, unpack(in.getIntOr("Helm", 0)), Direction.from3DDataValue(in.getIntOr("Facing", 2)));
         this.entityData.set(DATA_YAW, in.getFloatOr("ShipYaw", 0.0f));
         this.design = in.getStringOr("Design", "sailboat");
+        List<net.minecraft.world.item.ItemStack> items = in.read("Storage", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of());
+        for (int i = 0; i < this.storage.getContainerSize(); i++) this.storage.setItem(i, i < items.size() ? items.get(i) : net.minecraft.world.item.ItemStack.EMPTY);
     }
 
     @Override

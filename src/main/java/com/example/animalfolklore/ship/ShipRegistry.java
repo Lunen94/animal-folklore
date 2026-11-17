@@ -33,7 +33,13 @@ public final class ShipRegistry {
             ModEntities.ENTITY_TYPES.registerEntityType("ship", ShipEntity::new, MobCategory.MISC,
                     b -> b.sized(1.0f, 1.0f).clientTrackingRange(16).updateInterval(1).fireImmune().noSummon());
 
+    public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
+            net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, com.example.animalfolklore.AnimalFolklore.MODID);
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<ShipMenu>> SHIP_MENU =
+            MENUS.register("ship", () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(ShipMenu::new));
+
     public static void init(IEventBus modBus) {
+        MENUS.register(modBus);
         modBus.addListener(ShipRegistry::vanillaTabs);
     }
 

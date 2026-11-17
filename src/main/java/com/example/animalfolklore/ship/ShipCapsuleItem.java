@@ -62,6 +62,11 @@ public class ShipCapsuleItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("tooltip.animalfolklore." + this.design + "_capsule").withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.how").withStyle(ChatFormatting.DARK_AQUA));
+        var cargo = stack.get(net.minecraft.core.component.DataComponents.CONTAINER);
+        if (cargo != null) {
+            int n = (int) cargo.nonEmptyItemCopyStream().count();
+            if (n > 0) tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.cargo", n).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     @Override
@@ -69,7 +74,9 @@ public class ShipCapsuleItem extends Item {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         CompoundTag tag = loadDesign(server, this.design);
         if (tag == null) return InteractionResult.FAIL;
-        if (deploy(server, player, tag, this.design)) {
+        net.minecraft.world.item.component.ItemContainerContents cargo = player.getItemInHand(hand)
+                .getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY);
+        if (deploy(server, player, tag, this.design, cargo)) {
             if (!player.getAbilities().instabuild) player.getItemInHand(hand).shrink(1);
             return InteractionResult.SUCCESS;
         }
@@ -91,11 +98,14 @@ public class ShipCapsuleItem extends Item {
     }
 
     /** 바라보는 쪽 물 위에 배를 꺼낸다. */
-    static boolean deploy(ServerLevel level, Player player, CompoundTag tag, String design) {
+    static boolean deploy(ServerLevel level, Player player, CompoundTag tag, String design, net.minecraft.world.item.component.ItemContainerContents cargo) {
         ShipEntity ship = ShipRegistry.SHIP.get().create(level, EntitySpawnReason.TRIGGERED);
         if (ship == null) return false;
         ship.loadShip(tag, level.registryAccess());
         ship.design = design;
+        net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(ship.storage.getContainerSize(), ItemStack.EMPTY);
+        cargo.copyInto(items);
+        for (int i = 0; i < items.size(); i++) ship.storage.setItem(i, items.get(i));
         if (ship.blocks.isEmpty()) return false;
         int draft = tag.getIntOr("Draft", 1);
         Direction look = player.getDirection();
@@ -137,6 +147,13 @@ public class ShipCapsuleItem extends Item {
             return;
         }
         ItemStack capsule = capsuleFor(ship.design);
+        // 보관함 짐은 캡슐에 담아 두었다가 다음에 꺼낼 때 그대로 돌려준다
+        java.util.List<ItemStack> cargo = new java.util.ArrayList<>();
+        for (int i = 0; i < ship.storage.getContainerSize(); i++) cargo.add(ship.storage.getItem(i).copy());
+        if (cargo.stream().anyMatch(st -> !st.isEmpty())) {
+            capsule.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(cargo));
+        }
+        ship.storage.clearContent();
         if (!player.getInventory().add(capsule)) player.drop(capsule, false);
         poof(level, ship);
         ship.discard();
