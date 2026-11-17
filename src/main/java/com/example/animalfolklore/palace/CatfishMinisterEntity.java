@@ -86,13 +86,13 @@ public class CatfishMinisterEntity extends PathfinderMob {
         if (!(this.level() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         this.getLookControl().setLookAt(player);
         if (!stack.is(Items.RABBIT_FOOT)) {
-            player.sendSystemMessage(Component.translatable("message.animalfolklore.catfish_minister.hint").withStyle(ChatFormatting.AQUA));
+            player.displayClientMessage(Component.translatable("message.animalfolklore.catfish_minister.hint").withStyle(ChatFormatting.AQUA), false);
             return InteractionResult.SUCCESS;
         }
         stack.consume(1, player);
         ItemStack elixir = new ItemStack(PalaceRegistry.YONGGUNG_ELIXIR.get());
         if (!player.getInventory().add(elixir)) player.drop(elixir, false);
-        player.sendSystemMessage(Component.translatable("message.animalfolklore.catfish_minister.trade").withStyle(ChatFormatting.AQUA));
+        player.displayClientMessage(Component.translatable("message.animalfolklore.catfish_minister.trade").withStyle(ChatFormatting.AQUA), false);
         level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 1.6, this.getZ(), 20, 0.3, 0.3, 0.3, 0.05);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 2.0, this.getZ(), 6, 0.4, 0.3, 0.4, 0.0);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1.0f, 0.6f);
