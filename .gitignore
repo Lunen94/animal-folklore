@@ -40,3 +40,4 @@ repo/
 !**/src/**/repo/
 tools/sheet/data.json
 tools/sheet/*.xlsx
+tools/__pycache__/

@@ -47,7 +47,7 @@ public final class BossEffects {
     /** 사방신(주작·현무·백호·청룡)인가. */
     public static boolean isGuardian(net.minecraft.world.entity.Entity e) {
         return e instanceof VermilionBirdEntity || e instanceof BlackTortoiseEntity || e instanceof WhiteTigerEntity
-                || e instanceof AzureDragonEntity;
+                || e instanceof AzureDragonEntity || e instanceof com.example.animalfolklore.palace.DragonKingEntity;
     }
 
     /** 마비·기절에 다시 걸리지 않는 남은 틱. */

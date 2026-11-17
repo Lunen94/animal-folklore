@@ -37,13 +37,21 @@ jobs:
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           printf "online-mode=false\nlevel-seed=20261117\n" > run/server.properties
+          # 시험용 데이터팩: 용궁 템플릿을 놓고 용왕·메기 신하를 불러 본 뒤 로그에 남긴다 (게임에는 들어가지 않음)
+          SP=run/world/datapacks/smoke
+          mkdir -p $SP/data/smoke/function $SP/data/minecraft/tags/function
+          echo '{"pack":{"description":"smoke","pack_format":94}}' > $SP/pack.mcmeta
+          echo '{"values":["smoke:load"]}' > $SP/data/minecraft/tags/function/load.json
+          printf "forceload add -16 -16 96 128\nschedule function smoke:place 300t\n" > $SP/data/smoke/function/load.mcfunction
+          printf "place template animalfolklore:yonggung 0 100 0\nsummon animalfolklore:dragon_king 39 111 12\nsummon animalfolklore:catfish_minister 33 106 24\nsay SMOKE placed\nexecute if block 39 100 60 minecraft:blue_concrete run say SMOKE path ok\nexecute if block 39 110 25 minecraft:air run say SMOKE hall air ok\nexecute if block 39 106 36 minecraft:mangrove_door run say SMOKE door ok\n" > $SP/data/smoke/function/place.mcfunction
           nohup ./gradlew runServer --no-daemon < /dev/null > server.log 2>&1 &
           for i in $(seq 1 150); do
             sleep 4
             if grep -q "Done (" server.log; then echo "server started"; break; fi
             if grep -qE "Crash report|Failed to start|BUILD FAILED" server.log; then echo "server failed"; break; fi
           done
-          sleep 5
+          for i in $(seq 1 20); do sleep 3; if grep -q "SMOKE door\|SMOKE placed" server.log; then sleep 3; break; fi; done
+          grep -n "SMOKE" server.log || echo "no smoke output"
           pkill -f java || true
           sleep 3
           grep -nE "ERROR|Exception|Failed|Couldn't|Done \(" server.log | head -80 || true

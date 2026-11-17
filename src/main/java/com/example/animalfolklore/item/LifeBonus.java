@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   산삼 (채집)            +1칸씩, 최대 6  -> 16칸
  *   천도복숭아 (거래)      +1칸씩, 최대 6  -> 22칸
  *   불로장생 영약 (강한 몹) +1칸씩, 최대 6  -> 28칸
+ *   용궁의 영약 (토끼발)   +1칸씩, 최대 6  -> 34칸
  *   사방신의 진기 4종 (예정) 각 +3칸         -> 40칸 (체력 80)
  * </pre>
  * 몇 개 먹었는지는 플레이어 데이터(NeoForge persistent data)의 "animalfolklore:life"에 저장하고,
@@ -37,6 +38,7 @@ public final class LifeBonus {
         GINSENG("ginseng", 1, 6),
         PEACH("peach", 1, 6),
         ELIXIR("elixir", 1, 6),
+        YONGGUNG("yonggung", 1, 6),   // 용궁의 영약 (메기 신하에게 토끼발)
         // 사방신의 진기 (사방신 보스를 추가할 때 아이템을 붙인다)
         SPIRIT_AZURE_DRAGON("spirit_azure_dragon", 3, 1),
         SPIRIT_WHITE_TIGER("spirit_white_tiger", 3, 1),

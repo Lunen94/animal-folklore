@@ -20,3 +20,4 @@ net.minecraft.world.item.BoatItem
 net.minecraft.world.entity.npc.AbstractVillager
 net.minecraft.world.entity.npc.villager.AbstractVillager
 net.minecraft.world.item.trading.MerchantOffer
+net.minecraft.world.level.block.Blocks
