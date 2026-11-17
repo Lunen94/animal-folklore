@@ -64,7 +64,9 @@ public class ShipCapsuleItem extends Item {
         tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.how").withStyle(ChatFormatting.DARK_AQUA));
         var cargo = stack.get(net.minecraft.core.component.DataComponents.CONTAINER);
         if (cargo != null) {
-            int n = (int) cargo.nonEmptyItemCopyStream().count();
+            net.minecraft.core.NonNullList<ItemStack> list = net.minecraft.core.NonNullList.withSize(54, ItemStack.EMPTY);
+            cargo.copyInto(list);
+            int n = (int) list.stream().filter(st -> !st.isEmpty()).count();
             if (n > 0) tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.cargo", n).withStyle(ChatFormatting.GOLD));
         }
     }

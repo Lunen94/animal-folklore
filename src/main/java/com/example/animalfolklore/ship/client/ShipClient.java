@@ -19,6 +19,7 @@ public final class ShipClient {
 
     @SubscribeEvent
     static void screens(RegisterMenuScreensEvent event) {
-        event.register(ShipRegistry.SHIP_MENU.get(), ShipScreen::new);
+        event.<net.minecraft.world.inventory.ChestMenu, net.minecraft.client.gui.screens.inventory.ContainerScreen>register(
+                ShipRegistry.SHIP_MENU.get(), (menu, inv, title) -> new ShipScreen((com.example.animalfolklore.ship.ShipMenu) menu, inv, title));
     }
 }
