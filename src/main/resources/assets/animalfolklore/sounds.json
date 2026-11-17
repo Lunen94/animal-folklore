@@ -202,5 +202,66 @@
         "attenuation_distance": 56
       }
     ]
+  },
+  "entity.bu_darya.ambient": {
+    "subtitle": "subtitles.animalfolklore.bu_darya.ambient",
+    "sounds": [
+      {
+        "name": "animalfolklore:sea/bu_darya_wail1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "animalfolklore:sea/bu_darya_wail2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.siren.song": {
+    "subtitle": "subtitles.animalfolklore.siren.song",
+    "sounds": [
+      {
+        "name": "animalfolklore:sea/siren_song1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:sea/siren_song2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.siren.shriek": {
+    "subtitle": "subtitles.animalfolklore.siren.shriek",
+    "sounds": [
+      {
+        "name": "animalfolklore:sea/siren_shriek",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.mermaid.ambient": {
+    "subtitle": "subtitles.animalfolklore.mermaid.ambient",
+    "sounds": [
+      {
+        "name": "animalfolklore:sea/mermaid_hum1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "animalfolklore:sea/mermaid_hum2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "entity.umibozu.ambient": {
+    "subtitle": "subtitles.animalfolklore.umibozu.ambient",
+    "sounds": [
+      {
+        "name": "animalfolklore:sea/umibozu_rumble1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "animalfolklore:sea/umibozu_rumble2",
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

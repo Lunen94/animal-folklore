@@ -47,10 +47,16 @@ public final class EliteEncounters {
     private static final double NIGHT_TICKS = 10000.0, DAY_TICKS = 24000.0;
     private static final int MAX_NEARBY = 2;
 
-    private enum Where { SURFACE, AIR, WATER, CAVE, NETHER, NETHER_LAVA }
+    private enum Where { SURFACE, AIR, WATER, DEEP_WATER, CAVE, NETHER, NETHER_LAVA }
 
     private record Encounter(Supplier<? extends EntityType<? extends Mob>> type, ResourceKey<Level> dimension,
-                             Set<ResourceKey<Biome>> biomes, Where where, boolean night, boolean stormBoost) {}
+                             Set<ResourceKey<Biome>> biomes, Where where, boolean night, boolean stormBoost,
+                             double perDay, java.util.function.Predicate<ServerPlayer> when) {
+        Encounter(Supplier<? extends EntityType<? extends Mob>> type, ResourceKey<Level> dimension,
+                  Set<ResourceKey<Biome>> biomes, Where where, boolean night, boolean stormBoost) {
+            this(type, dimension, biomes, where, night, stormBoost, PER_DAY, p -> true);
+        }
+    }
 
     private static Set<ResourceKey<Biome>> biomes(String... ids) {
         return Stream.of(ids).map(id -> ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace(id))).collect(Collectors.toSet());
@@ -73,7 +79,11 @@ public final class EliteEncounters {
             new Encounter(ModEntities.RAIJU, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "savanna", "savanna_plateau",
                     "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, true),
             new Encounter(ModEntities.HARPY, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
-                    "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false));
+                    "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false),
+            // 우미보즈 (엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 2마리쯤
+            new Encounter(com.example.animalfolklore.sea.SeaMobs.UMIBOZU, Level.OVERWORLD, biomes("deep_ocean", "deep_cold_ocean",
+                    "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, 2.0,
+                    p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat));
 
     private EliteEncounters() {
     }
@@ -97,8 +107,11 @@ public final class EliteEncounters {
                     : !e.biomes().isEmpty() && !e.biomes().stream().anyMatch(b -> level.getBiome(at).is(b))) {
                 continue;
             }
+            if (!e.when().test(player)) {
+                continue;
+            }
             double checks = (e.night() ? NIGHT_TICKS : DAY_TICKS) / INTERVAL;
-            double chance = PER_DAY / checks * (e.stormBoost() && level.isThundering() ? 2.0 : 1.0);
+            double chance = e.perDay() / checks * (e.stormBoost() && level.isThundering() ? 2.0 : 1.0);
             if (random.nextDouble() >= chance) {
                 continue;
             }
@@ -148,6 +161,18 @@ public final class EliteEncounters {
                     return null;
                 }
                 return level.noCollision(type.getSpawnAABB(x + 0.5, pos.getY(), z + 0.5)) ? pos : null;
+            }
+            case DEEP_WATER -> {
+                // 몸집이 커서 물 위로 솟아오를 만큼 깊은 바다 (수면 아래 9칸에서 솟는다)
+                int top = level.getSeaLevel() - 1;
+                int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+                if (top - floor < 12 || !level.getFluidState(new BlockPos(x, top, z)).is(FluidTags.WATER)) {
+                    return null;
+                }
+                if (e.night() && !Monster.isDarkEnoughToSpawn(level, new BlockPos(x, top + 1, z), random)) {
+                    return null;
+                }
+                return new BlockPos(x, top - 9, z);
             }
             default -> {
                 // 동굴·네더: 플레이어 높이 위아래로 바닥을 찾는다

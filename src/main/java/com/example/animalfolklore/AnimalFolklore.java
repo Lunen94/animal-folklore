@@ -27,7 +27,8 @@ public class AnimalFolklore {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AnimalFolklore(IEventBus modEventBus, ModContainer modContainer) {
-        com.example.animalfolklore.sea.SeaRegistry.init(modEventBus);   // 바다 먹거리 (다른 레지스트리보다 먼저 불러 등록 목록에 넣는다)
+        com.example.animalfolklore.sea.SeaRegistry.init(modEventBus);
+        com.example.animalfolklore.sea.SeaMobs.init(modEventBus);   // 바다 설화 몹   // 바다 먹거리 (다른 레지스트리보다 먼저 불러 등록 목록에 넣는다)
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);

@@ -589,6 +589,7 @@ public final class ModItems {
                 output.accept(THATCH_STAIRS.get());
                 output.accept(THATCH_SLAB.get());
                 for (var it : com.example.animalfolklore.sea.SeaRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.sea.SeaMobs.tabItems()) output.accept(it.get());
             })
             .build());
 

@@ -84,7 +84,12 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
             Map.entry("dokkaebi_fire", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("kappa", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("eodukshini", new Info(Tier.NORMAL, Attitude.HOSTILE)),
-            Map.entry("jackalope", new Info(Tier.NORMAL, Attitude.HOSTILE)));
+            Map.entry("jackalope", new Info(Tier.NORMAL, Attitude.HOSTILE)),
+            Map.entry("bu_darya", new Info(Tier.NORMAL, Attitude.HOSTILE)),
+            Map.entry("siren", new Info(Tier.NORMAL, Attitude.HOSTILE)),
+            Map.entry("mermaid", new Info(Tier.NORMAL, Attitude.NEUTRAL)),
+            Map.entry("pincoya", new Info(Tier.ELITE, Attitude.FRIENDLY)),
+            Map.entry("umibozu", new Info(Tier.ELITE, Attitude.HOSTILE)));
 
     private static String path(Entity e) {
         Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
