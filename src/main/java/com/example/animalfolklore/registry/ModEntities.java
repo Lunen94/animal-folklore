@@ -190,6 +190,14 @@ public final class ModEntities {
         event.put(PHOENIX.get(), PhoenixEntity.createAttributes().build());
     }
 
+    /** pos 둘레(가로 r칸, 위아래 2칸)에 물이 있는지. */
+    public static boolean nearWater(net.minecraft.world.level.LevelReader level, net.minecraft.core.BlockPos pos, int r) {
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(pos.offset(-r, -2, -r), pos.offset(r, 1, r))) {
+            if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) return true;
+        }
+        return false;
+    }
+
     private static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         // 일반 몬스터와 같은 규칙: 땅 위, 충분히 어두운 곳(=밤 또는 동굴).
         // 어떤 바이옴에 나올지는 data/animalfolklore/neoforge/biome_modifier/ 의 JSON이 정한다.
@@ -202,8 +210,10 @@ public final class ModEntities {
         // 도깨비불은 공중에 떠 있어도 땅 위 어두운 곳에서 생긴다
         event.register(DOKKAEBI_FIRE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // 갓파: 물 없이는 못 산다 — 가로 4칸·위아래 2칸 안에 물이 있을 때만
         event.register(KAPPA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                (type, level, reason, pos, random) -> nearWater(level, pos, 4) && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(EODUKSHINI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(JACKALOPE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

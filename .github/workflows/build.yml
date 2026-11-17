@@ -32,6 +32,10 @@ jobs:
           set -o pipefail
           ./gradlew build --no-daemon 2>&1 | tee build.log
 
+      - name: Probe Minecraft classes
+        if: always()
+        run: bash tools/probe/probe.sh || true
+
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
@@ -45,6 +49,7 @@ jobs:
           mkdir -p /tmp/out
           cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
           cp build.log /tmp/out/ 2>/dev/null || echo "no build log" > /tmp/out/build.log
+          cp probe.txt /tmp/out/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan builds
