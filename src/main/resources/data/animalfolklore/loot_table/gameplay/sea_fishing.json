@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "animalfolklore:mackerel",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animalfolklore:spanish_mackerel",
+          "weight": 22
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animalfolklore:prawn",
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animalfolklore:scallop",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "animalfolklore:tuna",
+          "weight": 6
+        }
+      ]
+    }
+  ],
+  "random_sequence": "animalfolklore:gameplay/sea_fishing"
+}

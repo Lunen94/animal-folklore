@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animalfolklore:item/grilled_pen_shell_meat"
+  }
+}

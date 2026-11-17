@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "animalfolklore:block/abalone"
+    },
+    "facing=east": {
+      "model": "animalfolklore:block/abalone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "animalfolklore:block/abalone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "animalfolklore:block/abalone",
+      "y": 270
+    }
+  }
+}
