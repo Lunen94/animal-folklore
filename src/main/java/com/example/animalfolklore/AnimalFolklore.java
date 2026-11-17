@@ -31,6 +31,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.sea.SeaRegistry.init(modEventBus);
         com.example.animalfolklore.sea.SeaMobs.init(modEventBus);
         com.example.animalfolklore.palace.PalaceRegistry.init(modEventBus);
+        com.example.animalfolklore.mushroom.MushroomRegistry.init(modEventBus);   // 버섯들의 전쟁
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);
