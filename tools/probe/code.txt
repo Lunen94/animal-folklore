@@ -1,0 +1,2 @@
+net.minecraft.world.entity.Entity collide
+net.minecraft.world.level.EntityGetter getEntityCollisions

@@ -33,3 +33,7 @@ net.minecraft.world.entity.vehicle.boat.AbstractBoat
 net.minecraft.world.entity.Entity
 net.minecraft.client.renderer.entity.EntityRenderer
 net.minecraft.world.entity.AreaEffectCloud
+net.neoforged.neoforge.entity.IEntityWithComplexSpawn
+net.minecraft.world.level.EntityGetter
+net.minecraft.client.renderer.entity.FallingBlockRenderer
+net.minecraft.world.level.block.Block

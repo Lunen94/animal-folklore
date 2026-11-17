@@ -17,3 +17,9 @@ if [ -n "$MC" ]; then
   fi
   while read c; do [ -z "$c" ] && continue; echo "== javap $c" >> $OUT; javap -cp "$MC$CP" -p "$c" >> $OUT 2>&1; done < tools/probe/classes.txt
 fi
+# 메서드 바이트코드 (tools/probe/code.txt: "클래스 메서드이름" 한 줄씩)
+if [ -n "$MC" ] && [ -f tools/probe/code.txt ]; then
+  while read c m; do [ -z "$c" ] && continue; echo "== code $c $m" >> $OUT
+    javap -c -p -cp "$MC$CP" "$c" 2>/dev/null | awk -v m="$m" 'index($0, " " m "(") && /\(/ {p=1} p {print} p && /^$/ {p=0}' | head -200 >> $OUT
+  done < tools/probe/code.txt
+fi
