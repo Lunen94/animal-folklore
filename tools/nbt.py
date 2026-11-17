@@ -10,6 +10,7 @@ class Int(int): pass
 class Long(int): pass
 class Float(float): pass
 class Double(float): pass
+class IntArray(list): pass
 class List(list):
     def __init__(self, tag, items=()):
         super().__init__(items); self.tag = tag
@@ -57,6 +58,7 @@ def load(path):
 
 # ---------- writing ----------
 def _tag_of(v):
+    if isinstance(v, IntArray): return TAG_INT_ARRAY
     if isinstance(v, Byte) or isinstance(v, bool): return TAG_BYTE
     if isinstance(v, Short): return TAG_SHORT
     if isinstance(v, Long): return TAG_LONG
@@ -77,6 +79,8 @@ def _write(out, v, tag):
     elif tag == TAG_LONG: out += struct.pack(">q", v)
     elif tag == TAG_FLOAT: out += struct.pack(">f", v)
     elif tag == TAG_DOUBLE: out += struct.pack(">d", v)
+    elif tag == TAG_INT_ARRAY:
+        out += struct.pack(">i", len(v)) + struct.pack(">%di" % len(v), *v)
     elif tag == TAG_STRING:
         b = v.encode("utf-8"); out += struct.pack(">H", len(b)) + b
     elif tag == TAG_LIST:

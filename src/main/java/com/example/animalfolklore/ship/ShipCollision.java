@@ -58,13 +58,14 @@ public final class ShipCollision {
                     if (st == null) continue;
                     VoxelShape shape = st.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
                     if (shape.isEmpty()) continue;
-                    AABB b = shape.bounds();
-                    // 블록 안 모양의 수평 가운데·반지름 (배 기준, 칸 가운데가 (x, z))
-                    double cx = x - 0.5 + (b.minX + b.maxX) / 2, cz = z - 0.5 + (b.minZ + b.maxZ) / 2;
-                    double hx = (b.maxX - b.minX) / 2, hz = (b.maxZ - b.minZ) / 2;
-                    double wx = o.x + cx * c - cz * s, wz = o.z + cx * s + cz * c;
-                    double ex = hx * ac + hz * as, ez = hx * as + hz * ac;
-                    out.add(Shapes.create(wx - ex, o.y + y + b.minY, wz - ez, wx + ex, o.y + y + b.maxY, wz + ez));
+                    for (AABB b : shape.toAabbs()) {     // 계단은 두 상자 → 반 칸씩 걸어 오를 수 있다
+                        // 블록 안 모양의 수평 가운데·반지름 (배 기준, 칸 가운데가 (x, z))
+                        double cx = x - 0.5 + (b.minX + b.maxX) / 2, cz = z - 0.5 + (b.minZ + b.maxZ) / 2;
+                        double hx = (b.maxX - b.minX) / 2, hz = (b.maxZ - b.minZ) / 2;
+                        double wx = o.x + cx * c - cz * s, wz = o.z + cx * s + cz * c;
+                        double ex = hx * ac + hz * as, ez = hx * as + hz * ac;
+                        out.add(Shapes.create(wx - ex, o.y + y + b.minY, wz - ez, wx + ex, o.y + y + b.maxY, wz + ez));
+                    }
                 }
             }
         }

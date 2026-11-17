@@ -619,5 +619,20 @@
   "message.animalfolklore.ship.not_on_water": "배는 물 위에 지어야 한다",
   "message.animalfolklore.ship.moving": "배를 멈춘 뒤에 내려놓을 수 있다",
   "message.animalfolklore.ship.blocked": "내려놓을 자리에 다른 블록이 있다",
-  "message.animalfolklore.ship.disassembled": "배를 블록으로 내려놓았다"
+  "message.animalfolklore.ship.disassembled": "배를 블록으로 내려놓았다",
+  "item.animalfolklore.ship_capsule": "배 캡슐",
+  "item.animalfolklore.sailboat_capsule": "돛단배 캡슐",
+  "item.animalfolklore.galleon_capsule": "범선 캡슐",
+  "item.animalfolklore.turtle_ship_capsule": "거북선 캡슐",
+  "tooltip.animalfolklore.ship_capsule.empty": "비어 있음",
+  "tooltip.animalfolklore.ship_capsule.full": "배가 들어 있음 (블록 %s개)",
+  "tooltip.animalfolklore.sailboat_capsule": "작은 돛단배 (조타륜·짐통 하나)",
+  "tooltip.animalfolklore.galleon_capsule": "돛대 셋 범선 (선장실·짐통 넷)",
+  "tooltip.animalfolklore.turtle_ship_capsule": "덮개에 쇠꼬챙이를 두른 거북선 (조타는 지붕 안에서)",
+  "tooltip.animalfolklore.ship_capsule.how_empty": "멈춰 있는 배를 우클릭하면 배를 담는다",
+  "tooltip.animalfolklore.ship_capsule.how_full": "물가에서 쓰면 바라보는 쪽 물 위에 배가 나온다",
+  "message.animalfolklore.ship.capsule_empty": "빈 캡슐이다. 멈춰 있는 배를 우클릭해서 담자",
+  "message.animalfolklore.ship.capsule_no_water": "바라보는 쪽에 물이 없다",
+  "message.animalfolklore.ship.capsule_blocked": "배가 나올 자리에 다른 블록이 있다",
+  "message.animalfolklore.ship.captured": "펑! 블록 %s개짜리 배를 캡슐에 담았다"
 }

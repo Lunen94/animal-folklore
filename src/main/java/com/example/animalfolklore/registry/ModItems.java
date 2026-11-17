@@ -593,6 +593,10 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.palace.PalaceRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.mushroom.MushroomRegistry.tabItems()) output.accept(it.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_HELM_ITEM.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_CAPSULE.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SAILBOAT_CAPSULE.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.GALLEON_CAPSULE.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());
             })
             .build());
 

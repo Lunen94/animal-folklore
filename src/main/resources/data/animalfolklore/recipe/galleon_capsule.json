@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:sailboat_capsule",
+    "#minecraft:logs",
+    "#minecraft:logs",
+    "#minecraft:logs",
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:red_wool",
+    "minecraft:iron_block",
+    "minecraft:barrel"
+  ],
+  "result": {
+    "id": "animalfolklore:galleon_capsule",
+    "count": 1
+  }
+}

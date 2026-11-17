@@ -166,6 +166,11 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
+        net.minecraft.world.item.ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof ShipCapsuleItem cap && cap.isEmpty(held)) {
+            ShipCapsuleItem.capture((ServerLevel) this.level(), this, player, hand);
+            return InteractionResult.SUCCESS;
+        }
         if (player.isSecondaryUseActive()) {
             if (Math.abs(this.speed()) > 0.02f) {
                 player.displayClientMessage(Component.translatable("message.animalfolklore.ship.moving").withStyle(ChatFormatting.YELLOW), true);
@@ -288,7 +293,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     /** 이 자리·방향이면 배 블록이 세계의 단단한 블록과 겹치는가 (물·공기·풀은 괜찮다). 가장자리 블록만 본다. */
-    private boolean collidesWithWorld(ServerLevel level, Vec3 origin, float yaw) {
+    boolean collidesWithWorld(ServerLevel level, Vec3 origin, float yaw) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (BlockPos p : this.blocks.keySet()) {
             if (this.blocks.containsKey(p.north()) && this.blocks.containsKey(p.south()) && this.blocks.containsKey(p.east())
@@ -305,6 +310,33 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
 
     @Override
     protected void addAdditionalSaveData(ValueOutput out) {
+        this.writeShip(out);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        this.readShip(in);
+    }
+
+    /** 배 모양 전체를 태그로 (캡슐에 담을 때). */
+    public CompoundTag saveShip(net.minecraft.core.HolderLookup.Provider registries) {
+        net.minecraft.world.level.storage.TagValueOutput out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, registries);
+        this.writeShip(out);
+        return out.buildResult();
+    }
+
+    /** 태그에서 배 모양을 읽는다 (캡슐에서 꺼낼 때). */
+    public void loadShip(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        this.readShip(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, registries, tag));
+    }
+
+    void setShipYaw(float yaw) {
+        this.entityData.set(DATA_YAW, Mth.wrapDegrees(yaw));
+        this.prevYaw = this.shipYaw();
+    }
+
+    private void writeShip(ValueOutput out) {
         List<BlockState> palette = new ArrayList<>();
         Map<BlockState, Integer> index = new HashMap<>();
         int[] pos = new int[this.blocks.size()], st = new int[this.blocks.size()];
@@ -329,8 +361,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         out.putFloat("ShipYaw", this.shipYaw());
     }
 
-    @Override
-    protected void readAdditionalSaveData(ValueInput in) {
+    private void readShip(ValueInput in) {
         List<BlockState> palette = in.read("Palette", BlockState.CODEC.listOf()).orElse(List.of());
         int[] pos = in.getIntArray("Pos").orElse(new int[0]);
         int[] st = in.getIntArray("State").orElse(new int[0]);

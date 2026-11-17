@@ -618,5 +618,20 @@
   "message.animalfolklore.ship.not_on_water": "A ship must be built on water",
   "message.animalfolklore.ship.moving": "Stop the ship before putting it down",
   "message.animalfolklore.ship.blocked": "Something is in the way of putting the ship down",
-  "message.animalfolklore.ship.disassembled": "The ship was put down as blocks"
+  "message.animalfolklore.ship.disassembled": "The ship was put down as blocks",
+  "item.animalfolklore.ship_capsule": "Ship Capsule",
+  "item.animalfolklore.sailboat_capsule": "Sailboat Capsule",
+  "item.animalfolklore.galleon_capsule": "Galleon Capsule",
+  "item.animalfolklore.turtle_ship_capsule": "Turtle Ship Capsule",
+  "tooltip.animalfolklore.ship_capsule.empty": "Empty",
+  "tooltip.animalfolklore.ship_capsule.full": "Holds a ship (%s blocks)",
+  "tooltip.animalfolklore.sailboat_capsule": "A small sailboat (helm and one barrel)",
+  "tooltip.animalfolklore.galleon_capsule": "A three-masted galleon (captain's cabin, four barrels)",
+  "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof (steer from inside)",
+  "tooltip.animalfolklore.ship_capsule.how_empty": "Right-click a stopped ship to store it",
+  "tooltip.animalfolklore.ship_capsule.how_full": "Use by the water to release the ship where you look",
+  "message.animalfolklore.ship.capsule_empty": "The capsule is empty. Right-click a stopped ship to store it",
+  "message.animalfolklore.ship.capsule_no_water": "There is no water where you are looking",
+  "message.animalfolklore.ship.capsule_blocked": "Something is in the way of the ship",
+  "message.animalfolklore.ship.captured": "Poof! Stored a ship of %s blocks"
 }
