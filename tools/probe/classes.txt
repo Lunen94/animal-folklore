@@ -21,3 +21,15 @@ net.minecraft.world.entity.npc.AbstractVillager
 net.minecraft.world.entity.npc.villager.AbstractVillager
 net.minecraft.world.item.trading.MerchantOffer
 net.minecraft.world.level.block.Blocks
+net.minecraft.client.renderer.SubmitNodeCollector
+net.minecraft.client.renderer.OrderedSubmitNodeCollector
+net.minecraft.client.renderer.block.BlockRenderDispatcher
+net.minecraft.client.renderer.entity.ThrownItemRenderer
+net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile
+net.minecraft.world.entity.projectile.ThrowableItemProjectile
+net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball
+net.minecraft.world.entity.projectile.Snowball
+net.minecraft.world.entity.vehicle.boat.AbstractBoat
+net.minecraft.world.entity.Entity
+net.minecraft.client.renderer.entity.EntityRenderer
+net.minecraft.world.entity.AreaEffectCloud

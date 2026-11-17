@@ -6,3 +6,5 @@ net/minecraft/client/renderer/entity/.*(Cod|Salmon|Fish|Boat|Raft|Squid)
 net/minecraft/world/item/(MobBucket|Boat|Fish)
 net/minecraft/world/entity/npc/
 net/minecraft/world/item/trading/
+net/minecraft/world/entity/projectile/
+net/minecraft/client/renderer/(SubmitNodeCollector|OrderedSubmitNodeCollector|SubmitNodeStorage|block/BlockRenderDispatcher|block/ModelBlockRenderer|entity/ThrownItemRenderer)
