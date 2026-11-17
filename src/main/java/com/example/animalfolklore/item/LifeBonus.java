@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   천도복숭아 (거래)      +1칸씩, 최대 6  -> 22칸
  *   불로장생 영약 (강한 몹) +1칸씩, 최대 6  -> 28칸
  *   용궁의 영약 (토끼발)   +1칸씩, 최대 6  -> 34칸
- *   사방신의 진기 4종 (예정) 각 +3칸         -> 40칸 (체력 80)
+ *   사방신의 진기 4종 (예정) 각 +3칸         -> 46칸 (체력 92)
  * </pre>
  * 몇 개 먹었는지는 플레이어 데이터(NeoForge persistent data)의 "animalfolklore:life"에 저장하고,
  * 접속·부활할 때 최대 체력 속성에 다시 붙인다.

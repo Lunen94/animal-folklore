@@ -8,20 +8,24 @@ def iname(full):
     ns,i=full.split(":") if ":" in full else ("minecraft",full)
     if ns=="animalfolklore": return ko.get(f"item.animalfolklore.{i}") or ko.get(f"block.animalfolklore.{i}") or i
     return VAN.get(i, full)
-# entities
-ents=open(JAVA+"/registry/ModEntities.java").read()
+# entities (설화 몹만: 바다 먹거리 물고기는 뺀다)
+FISH={"mackerel","spanish_mackerel","tuna","prawn","scallop"}
 E=[]
-for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*builder -> builder\.sized\(([^)]*)\)([^;]*);', ents, re.S):
-    id_,cls,cat,size,rest=m.groups()
-    src=open(f"{JAVA}/entity/{cls}.java").read()
-    consts=dict(re.findall(r"(\w+)\s*=\s*([\d.]+)f?;", src))
-    blk=src[src.find("createAttributes"):]; blk=blk[:blk.find(";")+1]
-    attrs={}
-    for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
-        attrs[a]=float(consts.get(v,v).rstrip("f"))
-    sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("f","")) for x in size.split(",")]
-    E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
-                  fire="fireImmune" in rest,attrs=attrs))
+for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java"):
+    ents=open(JAVA+"/"+reg).read()
+    for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*(?:builder|b) -> (?:builder|b)\.sized\(([^)]*)\)([^;]*);', ents, re.S):
+        id_,cls,cat,size,rest=m.groups()
+        if id_ in FISH: continue
+        path=glob.glob(f"{JAVA}/**/{cls}.java", recursive=True)[0]
+        src=open(path).read()
+        consts=dict(re.findall(r"(\w+)\s*=\s*([\d.]+)f?;", src))
+        blk=src[src.find("createAttributes"):]; blk=blk[:blk.find(";")+1]
+        attrs={}
+        for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
+            attrs[a]=float(consts.get(v,v).rstrip("f"))
+        sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("f","")) for x in size.split(",")]
+        E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
+                      fire="fireImmune" in rest,attrs=attrs))
 # loot
 def cnt(fs):
     lo=hi=1; loot=None
@@ -72,7 +76,9 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
     elif "ingredient" in d:
         ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
-items=re.findall(r'(?:register\w*Item|wardPiece)\("(\w+)"', open(JAVA+"/registry/ModItems.java").read())
+items=[]
+for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java"):
+    items+=re.findall(r'(?:register\w*Item|wardPiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
 I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
 for e in E: print(e["name"],e["cat"],e["w"],e["h"],e["attrs"])

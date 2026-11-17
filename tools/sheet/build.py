@@ -114,6 +114,27 @@ M = {
     "내려다보면 작아지고 0.5배가 되면 그림자 조각을 남기고 사라짐, 날이 밝아도 줄어듦", 5),
  "jackalope": ("일반급", "적대", "미국 서부 설화", "밤, 평원·사바나 3종·사막·악지 3종·초원 (10곳) 1~3마리", "",
     "0.5초 발 구르기 예고 뒤 들이받기 5+크게 밀침, 이후 3초 도망", "", "예고 때 옆으로 비키기", 4),
+ "bu_darya": ("일반급", "적대", "걸프 연안 설화 (카타르·바레인·UAE)", "밤바다 물속 깊이(해수면 4칸 아래), 바다 7종 1~2마리", "물속 호흡",
+    "물에 든 사람이나 배 탄 사람 아래로 다가가 물속에서 빠르게 솟구쳐 덮침 / 배 탄 상대는 절반 확률로 끌어내림 / 물 밖으로는 안 나옴", "느려짐",
+    "뭍에 있으면 쫓지 못함, 배를 타면 오히려 노림", 5),
+ "siren": ("일반급", "적대", "그리스 신화", "밤바다 물 위(해수면 6칸 안), 바다·미지근한 바다·따뜻한 바다·깊은 바다 1마리", "물속 호흡",
+    "노래로 20블록 안 사람을 끌어당김 / 6블록 안이나 맞으면 괴물 얼굴을 드러내고 비명 / 물줄기를 타고 12블록 급습 (물가 몇 칸 뭍까지)", "",
+    "웅크리면 노래에 끌려가지 않음", 5),
+ "mermaid": ("일반급", "중립", "일본 닝교·동아시아 인어 설화", "바다 위 인어 섬 둘레, 섬마다 3마리 (+ 섬에서 1~2마리)", "물속 호흡",
+    "섬 둘레를 헤엄치다 바위에 걸터앉음 / 물고기를 주면 인어의 눈물·프리즈머린·앵무조개 껍데기, 드물게 바다의 심장 (1분에 한 번) / 때리면 달아나고 곁의 인어도 숨음", "",
+    "죽이면 바다의 원한 (불운 10분)", 3),
+ "pincoya": ("엘리트급", "우호", "칠레 칠로에 설화 (바다의 여성 정령)", "해변·돌 해안의 새벽·해 질 녘, 물가에 나타나 1분 동안 춤 (그 시간 바닷가에 있으면 하루 약 35%)", "다치지 않음",
+    "바다를 보고 추면(3/4): 15초마다 앞바다에 물고기 떼(고등어·삼치·대하·가리비·대구·연어), 바닥에 키조개·전복, 끝나면 행운 10분 / 뭍을 보고 추면: 물고기가 달아나고 불운 5분",
+    "행운 / 불운", "때리면 물거품이 되어 사라짐 (축복 없음)", 0),
+ "umibozu": ("엘리트급", "적대", "일본 설화 (바다 중머리)", "깊은 바다·따뜻한 바다에서 배를 타거나 헤엄치는 사람 곁, 밤 (하루 약 2마리)", "익사·끼임 무시, 넉백 100%",
+    "배 부수기(배를 부수고 8) / 물 퍼붓기(10블록 안 6·밀쳐냄·느려짐) / 소용돌이(14블록 3초 끌어당김) / 내려치기 10", "느려짐",
+    "바닥이 뚫린 양동이를 건네면 싸우지 않고 가라앉음 (멀쩡한 양동이를 주면 배를 가라앉힘)", 40),
+ "dragon_king": ("사방신급", "중립", "한국 설화 (별주부전의 용왕)", "깊은 바다 밑 용궁의 용궁전 옥좌 앞 (용궁마다 1)", "익사·끼임·낙하 무시, 넉백 100%, 신수의 저항(움직임 효과 막음, 해로운 효과 시간 절반, 기절 뒤 10초 면역)",
+    "평소엔 말을 걸면 이야기만 함 / 용왕이나 메기 신하를 때리면 노함(체력바) / 홀 16 / 해일: 앞 부채꼴 10블록 14·밀쳐냄·느려짐 / 물기둥: 1.5초 뒤 다섯 곳 12·띄움 / "
+    "체력 절반 아래: 용궁 수병(삼지창 드라운드) 4 한 번, 용왕의 노여움(벼락 셋 16) / 20초 동안 상대가 없으면 노여움을 풀고 옥좌로 돌아가 회복", "느려짐",
+    "예고(거품 고리·불꽃 고리)를 보고 피하기, 해일은 옆으로", 300),
+ "catfish_minister": ("일반급", "우호", "한국 설화 (용궁 신하)", "용궁전 안 융단 양옆 6마리", "익사 무시",
+    "토끼발을 건네면 용궁의 영약 1병 / 제자리에 서서 손님을 봄", "", "때리면 달아나고 용왕이 노함", 0),
  "fire_rat": ("상급 엘리트급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "불·용암 면역",
     "건드리면 덤빔, 물면 12+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 40),
  "salamander": ("상급 엘리트급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "불·용암 면역",
@@ -121,10 +142,13 @@ M = {
 }
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
+ORDER[4:4] = ["dragon_king"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
-      "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander"}
+      "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
+      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "catfish_minister": "Catfish Minister"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -139,6 +163,25 @@ NOTES = {("phoenix", "animalfolklore:phoenix_ashes"): "환생 대기 중에 다�
 # ------------------------------------------------------------------ 아이템 정보
 # id: (분류, 착용 칸/쓰임, 얻는 곳, 효과·능력치)
 IT = {
+ "black_pearl": ("몹 재료", "", "부 다리야", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "siren_scale": ("몹 재료", "", "세이렌", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "mermaid_scale": ("몹 재료", "", "인어 (플레이어가 잡을 때)", "인어를 해친 증거. 바다의 원한(불운 10분)"),
+ "mermaid_tear": ("귀한 재료", "", "인어에게 물고기 주기, 용왕", "진주"),
+ "umibozu_ink": ("몹 재료 (엘리트)", "", "우미보즈", "엘리트 재료"),
+ "leaky_bucket": ("도구", "우미보즈에게 건네기", "조합 (양동이 + 부싯돌)", "우미보즈가 싸우지 않고 가라앉음"),
+ "yonggung_elixir": ("음식 (영구 강화)", "마시기", "용궁 메기 신하에게 토끼발 1개", "해로운 효과 제거, 재생 II 30초·수중 호흡 10분·야간 투시 10분·돌고래의 은총 3분, 최대 체력 +1칸 (최대 6번 → 34칸)"),
+ "dragon_pearl": ("장비 (지니기)", "가방에 지니기", "용왕", "물에 들면 수중 호흡·돌고래의 은총, 머리까지 잠기면 야간 투시"),
+ "pen_shell": ("블록 (바다 바닥)", "캐기", "따뜻한·미지근한 바다 바닥, 핀코야의 풍어", "캐면 키조개 관자"),
+ "abalone": ("블록 (바다 바닥)", "캐기", "바다 바닥 바위, 핀코야의 풍어", "캐면 전복 살"),
+ "mackerel": ("음식", "먹기", "고등어(몹)·바다 낚시", "영양 2 (구우면 고등어구이 6)"), "cooked_mackerel": ("음식", "먹기", "굽기", "영양 6"),
+ "spanish_mackerel": ("음식", "먹기", "삼치(몹)·바다 낚시", "영양 2 (구우면 6)"), "cooked_spanish_mackerel": ("음식", "먹기", "굽기", "영양 6"),
+ "tuna": ("음식", "먹기", "참치(몹)", "영양 3 (구우면 참치 스테이크 8)"), "cooked_tuna": ("음식", "먹기", "굽기", "영양 8"),
+ "prawn": ("음식", "먹기", "대하(몹)·바다 낚시", "영양 1 (구우면 5)"), "cooked_prawn": ("음식", "먹기", "굽기", "영양 5"),
+ "scallop": ("음식", "먹기", "가리비(몹)", "영양 1 (구우면 5)"), "grilled_scallop": ("음식", "먹기", "굽기", "영양 5"),
+ "pen_shell_meat": ("음식", "먹기", "키조개", "영양 2 (구우면 6)"), "grilled_pen_shell_meat": ("음식", "먹기", "굽기", "영양 6"),
+ "abalone_meat": ("음식", "먹기", "전복", "영양 2 (구우면 7)"), "grilled_abalone": ("음식", "먹기", "굽기", "영양 7, 재생 5초"),
+ "mackerel_bucket": ("도구", "물에 풀기", "물 양동이로 고등어 뜨기", ""), "spanish_mackerel_bucket": ("도구", "물에 풀기", "물 양동이로 삼치 뜨기", ""),
+ "prawn_bucket": ("도구", "물에 풀기", "물 양동이로 대하 뜨기", ""), "scallop_bucket": ("도구", "물에 풀기", "물 양동이로 가리비 뜨기", ""),
  "chupacabra_fang": ("몹 재료", "", "추파카브라", "추파카브라 송곳니 목걸이 재료. 간단한 총기모드: 분쇄 → 송곳니 가루 4 → 출혈 소총탄"),
  "jiangshi_claw": ("몹 재료", "", "강시", "저주받은 손톱 칼 재료, 모루 수리 재료. 간단한 총기모드: 독 소총탄"),
  "blue_ember": ("몹 재료", "", "도깨비불", "영혼 횃불·영혼 랜턴 재료. 불에 타지 않음. 간단한 총기모드: 소이 소총탄"),
@@ -443,28 +486,31 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
-    _n = _MOBK[_d["spawners"]["type"].split(":")[1]]
+    _n = _MOBK.get(_d["spawners"]["type"].split(":")[1])
+    if _n is None:
+        continue   # 바다 먹거리 물고기
     for b in _d["biomes"]:
         _natural.setdefault(b.split(":")[1], []).append(_n)
 _ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEncounters.java"), encoding="utf-8").read()
-_EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피"}
-for _m in _re.finditer(r"new Encounter\(ModEntities\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
+_EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피",
+       "UMIBOZU": "우미보즈(엘리트)"}
+for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
         _elite.setdefault(b, []).append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
-       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬"}
+       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)"}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
     _k = os.path.basename(f)[:-5]
     for b in json.load(open(f, encoding="utf-8"))["values"]:
         _struct.setdefault(b.split(":")[1], []).append(_SN.get(_k, _k))
 SUGGEST = {
-    "pale_garden": "추천: 레시(슬라브 숲의 주인, 길 잃게 함) / 창귀(호랑이에게 홀린 귀신)",
-    "warm_ocean": "추천: 인어(닝교) / 우미보즈(바다 요괴) / 이무기(중간보스 예정)",
-    "mushroom_fields": "추천: 픽시(버섯 고리 요정, 우호·중립) — 바닐라도 적대 몹이 안 나오는 곳",
+    "pale_garden": "추천: 레시(슬라브 숲의 주인, 길 잃게 함)",
+    "warm_ocean": "",
+    "mushroom_fields": "추천: 버섯 설화 몹 (바닐라도 적대 몹이 안 나오는 곳)",
     "warped_forest": "추천: 바쿠(꿈을 먹는 짐승) / 진(지니)",
     "the_end": "추천: 최종보스(기린·황룡) 무대", "end_highlands": "추천: 공명조(머리 둘 새) / 가루다",
     "end_midlands": "추천: 공명조 / 가루다", "small_end_islands": "", "end_barrens": "",
@@ -531,7 +577,7 @@ for c in ws[5][:5]:
     c.font = Font(name=F, bold=True, color="FFFFFF")
 ws["A13"] = "시트 안내"
 ws["A13"].font = Font(name=F, bold=True)
-guide = [("몬스터", "몬스터 22종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
+guide = [("몬스터", "몬스터 29종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
          ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
          ("아이템", "아이템·블록 69종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
@@ -544,7 +590,7 @@ for i, (a, b) in enumerate(guide):
     ws.cell(14 + i, 2, b).font = Font(name=F)
 ws["A22"] = "등급 기준"
 ws["A22"].font = Font(name=F, bold=True)
-for i, (t, d) in enumerate([("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바"),
+for i, (t, d) in enumerate([("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바 (용왕은 용궁에 사는 중립, 체력 1200)"),
                             ("중간보스급", "체력 300 이상 (해태 320)"),
                             ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩 (주작: 화서·살라만더, 백호: 불가사리·장산범, 현무: 드라우그·물귀신, 청룡: 라이주·하피)"),
                             ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
