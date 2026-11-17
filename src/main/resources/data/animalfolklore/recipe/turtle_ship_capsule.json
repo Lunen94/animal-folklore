@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "animalfolklore:sailboat_capsule",
+    "minecraft:dark_oak_log",
     "minecraft:dark_oak_log",
     "minecraft:dark_oak_log",
     "minecraft:iron_block",
-    "minecraft:iron_block",
+    "minecraft:iron_bars",
     "minecraft:green_terracotta",
     "minecraft:red_terracotta",
-    "minecraft:gold_ingot",
-    "minecraft:iron_bars"
+    "minecraft:gold_block",
+    "minecraft:ender_pearl"
   ],
   "result": {
     "id": "animalfolklore:turtle_ship_capsule",

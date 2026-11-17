@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "animalfolklore:ship_capsule",
-    "animalfolklore:ship_helm",
     "#minecraft:planks",
     "#minecraft:planks",
     "#minecraft:planks",
     "#minecraft:planks",
     "minecraft:white_wool",
     "minecraft:white_wool",
-    "minecraft:barrel"
+    "minecraft:white_wool",
+    "minecraft:iron_ingot",
+    "minecraft:ender_pearl"
   ],
   "result": {
     "id": "animalfolklore:sailboat_capsule",

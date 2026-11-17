@@ -44,7 +44,7 @@ import java.util.Map;
  *   <li>조타륜 뒤 자리에 탄 사람이 앞/뒤(W/S)로 속도, 좌/우(A/D)로 방향을 바꾼다. 서버가 움직이고 손님은 보간해서 본다.</li>
  *   <li>갑판 위를 걸을 수 있다: {@link ShipCollision}이 블록마다 충돌 상자를 만든다 (돌아 있을 땐 블록을 감싸는 상자로 어림).</li>
  *   <li>배 위(안)에 있는 생물·아이템은 배와 함께 움직인다 (플레이어는 자기 화면에서, 나머지는 서버에서).</li>
- *   <li>멈춘 채 조타륜에서 웅크리고 우클릭하면 가장 가까운 90° 방향으로 돌려 블록으로 내려놓는다.</li>
+ *   <li>배는 고정 설계 셋(돛단배·범선·거북선)뿐이고 {@link ShipCapsuleItem}으로 꺼낸다. 멈춘 배를 웅크리고 우클릭하면 다시 캡슐로 접힌다.</li>
  * </ul>
  */
 public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
@@ -57,6 +57,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     /** 배 기준 좌표 → 블록 엔티티 저장값 (내려놓을 때 되살린다). */
     final Map<BlockPos, CompoundTag> blockEntities = new HashMap<>();
     BlockPos helm = BlockPos.ZERO;
+    /** 어느 설계 캡슐에서 나왔나 (접으면 이 캡슐로 돌아간다). */
+    String design = "sailboat";
     Direction helmFacing = Direction.NORTH;
     int minX, minY, minZ, maxX, maxY, maxZ;
     double radius = 1;
@@ -166,17 +168,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
-        net.minecraft.world.item.ItemStack held = player.getItemInHand(hand);
-        if (held.getItem() instanceof ShipCapsuleItem cap && cap.isEmpty(held)) {
-            ShipCapsuleItem.capture((ServerLevel) this.level(), this, player, hand);
-            return InteractionResult.SUCCESS;
-        }
         if (player.isSecondaryUseActive()) {
-            if (Math.abs(this.speed()) > 0.02f) {
-                player.displayClientMessage(Component.translatable("message.animalfolklore.ship.moving").withStyle(ChatFormatting.YELLOW), true);
-                return InteractionResult.SUCCESS;
-            }
-            ShipAssembly.disassemble((ServerLevel) this.level(), this, player);
+            ShipCapsuleItem.pack((ServerLevel) this.level(), this, player);
             return InteractionResult.SUCCESS;
         }
         if (this.getPassengers().isEmpty()) {
@@ -359,6 +352,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         out.putInt("Helm", pack(this.helm));
         out.putInt("Facing", this.helmFacing.get3DDataValue());
         out.putFloat("ShipYaw", this.shipYaw());
+        out.putString("Design", this.design);
     }
 
     private void readShip(ValueInput in) {
@@ -375,6 +369,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         }
         this.setBlocks(b, be, unpack(in.getIntOr("Helm", 0)), Direction.from3DDataValue(in.getIntOr("Facing", 2)));
         this.entityData.set(DATA_YAW, in.getFloatOr("ShipYaw", 0.0f));
+        this.design = in.getStringOr("Design", "sailboat");
     }
 
     @Override

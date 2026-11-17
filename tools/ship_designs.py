@@ -293,7 +293,6 @@ def capsule_textures():
             T.px(7, 7, (255, 240, 120), 0); T.px(8, 7, (255, 240, 120), 0)
         outline(T, (50, 50, 60))
         save_item(name, T.img)
-    cap((90, 90, 100), "ship_capsule", full=False)
     cap((60, 140, 220), "sailboat_capsule")
     cap((200, 50, 50), "galleon_capsule")
     cap((60, 160, 90), "turtle_ship_capsule")
@@ -305,46 +304,49 @@ def data():
     def w(p, o):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         json.dump(o, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False); open(p, "a").write("\n")
-    w(os.path.join(D, "recipe", "ship_capsule.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
-        "pattern": [" I ", "IEI", " I "], "key": {"I": "minecraft:iron_ingot", "E": "minecraft:ender_pearl"}, "result": {"id": "animalfolklore:ship_capsule", "count": 1}})
-    w(os.path.join(D, "recipe", "sailboat_capsule.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": ["animalfolklore:ship_capsule", "animalfolklore:ship_helm", "#minecraft:planks", "#minecraft:planks", "#minecraft:planks", "#minecraft:planks",
-                        "minecraft:white_wool", "minecraft:white_wool", "minecraft:barrel"], "result": {"id": "animalfolklore:sailboat_capsule", "count": 1}})
-    w(os.path.join(D, "recipe", "galleon_capsule.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": ["animalfolklore:sailboat_capsule", "#minecraft:logs", "#minecraft:logs", "#minecraft:logs", "minecraft:white_wool", "minecraft:white_wool",
-                        "minecraft:red_wool", "minecraft:iron_block", "minecraft:barrel"], "result": {"id": "animalfolklore:galleon_capsule", "count": 1}})
-    w(os.path.join(D, "recipe", "turtle_ship_capsule.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
-        "ingredients": ["animalfolklore:sailboat_capsule", "minecraft:dark_oak_log", "minecraft:dark_oak_log", "minecraft:iron_block", "minecraft:iron_block",
-                        "minecraft:green_terracotta", "minecraft:red_terracotta", "minecraft:gold_ingot", "minecraft:iron_bars"], "result": {"id": "animalfolklore:turtle_ship_capsule", "count": 1}})
-    ko = {"item.animalfolklore.ship_capsule": "배 캡슐", "item.animalfolklore.sailboat_capsule": "돛단배 캡슐",
+    shapeless = lambda name, ing: w(os.path.join(D, "recipe", name + ".json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
+                                                                             "ingredients": ing, "result": {"id": "animalfolklore:" + name, "count": 1}})
+    # 재료만 넣으면 배가 든 캡슐이 나온다 (배를 직접 짓지 않는다)
+    shapeless("sailboat_capsule", ["#minecraft:planks"] * 4 + ["minecraft:white_wool"] * 3 + ["minecraft:iron_ingot", "minecraft:ender_pearl"])
+    shapeless("galleon_capsule", ["#minecraft:logs"] * 3 + ["minecraft:white_wool"] * 3 + ["minecraft:red_wool", "minecraft:iron_block", "minecraft:ender_pearl"])
+    shapeless("turtle_ship_capsule", ["minecraft:dark_oak_log"] * 3 + ["minecraft:iron_block", "minecraft:iron_bars", "minecraft:green_terracotta",
+                                      "minecraft:red_terracotta", "minecraft:gold_block", "minecraft:ender_pearl"])
+    ko = {"item.animalfolklore.sailboat_capsule": "돛단배 캡슐",
           "item.animalfolklore.galleon_capsule": "범선 캡슐", "item.animalfolklore.turtle_ship_capsule": "거북선 캡슐",
           "tooltip.animalfolklore.ship_capsule.empty": "비어 있음",
           "tooltip.animalfolklore.ship_capsule.full": "배가 들어 있음 (블록 %s개)",
-          "tooltip.animalfolklore.sailboat_capsule": "작은 돛단배 (조타륜·짐통 하나)",
-          "tooltip.animalfolklore.galleon_capsule": "돛대 셋 범선 (선장실·짐통 넷)",
-          "tooltip.animalfolklore.turtle_ship_capsule": "덮개에 쇠꼬챙이를 두른 거북선 (조타는 지붕 안에서)",
-          "tooltip.animalfolklore.ship_capsule.how_empty": "멈춰 있는 배를 우클릭하면 배를 담는다",
-          "tooltip.animalfolklore.ship_capsule.how_full": "물가에서 쓰면 바라보는 쪽 물 위에 배가 나온다",
+          "tooltip.animalfolklore.sailboat_capsule": "작은 돛단배 (블록 111개)",
+          "tooltip.animalfolklore.galleon_capsule": "돛대 셋 범선, 고물 갑판에서 조타 (블록 856개)",
+          "tooltip.animalfolklore.turtle_ship_capsule": "쇠꼬챙이 덮개를 두른 거북선, 지붕 안에서 조타 (블록 974개)",
+          "tooltip.animalfolklore.ship_capsule.how": "물가에서 쓰면 바라보는 쪽 물 위에 배가 나온다. 멈춘 배를 웅크리고 우클릭하면 다시 캡슐로",
           "message.animalfolklore.ship.capsule_empty": "빈 캡슐이다. 멈춰 있는 배를 우클릭해서 담자",
           "message.animalfolklore.ship.capsule_no_water": "바라보는 쪽에 물이 없다",
           "message.animalfolklore.ship.capsule_blocked": "배가 나올 자리에 다른 블록이 있다",
-          "message.animalfolklore.ship.captured": "펑! 블록 %s개짜리 배를 캡슐에 담았다"}
-    en = {"item.animalfolklore.ship_capsule": "Ship Capsule", "item.animalfolklore.sailboat_capsule": "Sailboat Capsule",
+          "message.animalfolklore.ship.packed": "펑! 배가 캡슐로 돌아왔다"}
+    en = {"item.animalfolklore.sailboat_capsule": "Sailboat Capsule",
           "item.animalfolklore.galleon_capsule": "Galleon Capsule", "item.animalfolklore.turtle_ship_capsule": "Turtle Ship Capsule",
           "tooltip.animalfolklore.ship_capsule.empty": "Empty",
           "tooltip.animalfolklore.ship_capsule.full": "Holds a ship (%s blocks)",
-          "tooltip.animalfolklore.sailboat_capsule": "A small sailboat (helm and one barrel)",
-          "tooltip.animalfolklore.galleon_capsule": "A three-masted galleon (captain's cabin, four barrels)",
-          "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof (steer from inside)",
-          "tooltip.animalfolklore.ship_capsule.how_empty": "Right-click a stopped ship to store it",
-          "tooltip.animalfolklore.ship_capsule.how_full": "Use by the water to release the ship where you look",
+          "tooltip.animalfolklore.sailboat_capsule": "A small sailboat (111 blocks)",
+          "tooltip.animalfolklore.galleon_capsule": "A three-masted galleon, steered from the stern deck (856 blocks)",
+          "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof, steered from inside (974 blocks)",
+          "tooltip.animalfolklore.ship_capsule.how": "Use by the water to release the ship where you look. Sneak-right-click a stopped ship to pack it back",
           "message.animalfolklore.ship.capsule_empty": "The capsule is empty. Right-click a stopped ship to store it",
           "message.animalfolklore.ship.capsule_no_water": "There is no water where you are looking",
           "message.animalfolklore.ship.capsule_blocked": "Something is in the way of the ship",
-          "message.animalfolklore.ship.captured": "Poof! Stored a ship of %s blocks"}
+          "message.animalfolklore.ship.packed": "Poof! The ship folded back into its capsule"}
+    gone = ["item.animalfolklore.ship_capsule", "block.animalfolklore.ship_helm", "tooltip.animalfolklore.ship_capsule.empty", "tooltip.animalfolklore.ship_capsule.full",
+            "tooltip.animalfolklore.ship_capsule.how_empty", "tooltip.animalfolklore.ship_capsule.how_full", "message.animalfolklore.ship.capsule_empty",
+            "message.animalfolklore.ship.captured", "message.animalfolklore.ship.assembled", "message.animalfolklore.ship.too_big",
+            "message.animalfolklore.ship.not_on_water", "message.animalfolklore.ship.blocked", "message.animalfolklore.ship.disassembled"]
     for code, d in (("ko_kr", ko), ("en_us", en)):
         p = os.path.join(A, "lang", f"{code}.json")
-        cur = json.load(open(p, encoding="utf-8")); cur.update(d); w(p, cur)
+        cur = json.load(open(p, encoding="utf-8"))
+        for k in gone: cur.pop(k, None)
+        cur.update(d)
+        cur["block.animalfolklore.ship_helm"] = "조타륜" if code == "ko_kr" else "Ship's Helm"
+        cur["message.animalfolklore.ship.helm"] = "조타륜을 잡았다. W/S 속도, A/D 방향 (웅크리면 놓음)" if code == "ko_kr" else "You take the helm. W/S speed, A/D steer (sneak to let go)"
+        w(p, cur)
 
 
 def preview(ships, out):
