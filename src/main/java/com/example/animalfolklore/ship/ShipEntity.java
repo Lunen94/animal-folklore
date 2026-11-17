@@ -1,0 +1,381 @@
+package com.example.animalfolklore.ship;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 움직이는 배 (CREATE 모드의 움직이는 장치처럼, 블록 묶음 하나가 엔티티로 떠 다닌다).
+ * <ul>
+ *   <li>블록은 배 기준 좌표(조립할 때 축 그대로)로 들고 있고, 엔티티 위치 = 기준 칸의 바닥 가운데, {@link #shipYaw()} 만큼 돌아 있다.</li>
+ *   <li>조타륜 뒤 자리에 탄 사람이 앞/뒤(W/S)로 속도, 좌/우(A/D)로 방향을 바꾼다. 서버가 움직이고 손님은 보간해서 본다.</li>
+ *   <li>갑판 위를 걸을 수 있다: {@link ShipCollision}이 블록마다 충돌 상자를 만든다 (돌아 있을 땐 블록을 감싸는 상자로 어림).</li>
+ *   <li>배 위(안)에 있는 생물·아이템은 배와 함께 움직인다 (플레이어는 자기 화면에서, 나머지는 서버에서).</li>
+ *   <li>멈춘 채 조타륜에서 웅크리고 우클릭하면 가장 가까운 90° 방향으로 돌려 블록으로 내려놓는다.</li>
+ * </ul>
+ */
+public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
+    private static final EntityDataAccessor<Float> DATA_YAW = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_SPEED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
+    public static final float MAX_SPEED = 0.35f, MAX_BACK = 0.12f;
+
+    /** 배 기준 좌표 → 블록. */
+    final Map<BlockPos, BlockState> blocks = new HashMap<>();
+    /** 배 기준 좌표 → 블록 엔티티 저장값 (내려놓을 때 되살린다). */
+    final Map<BlockPos, CompoundTag> blockEntities = new HashMap<>();
+    BlockPos helm = BlockPos.ZERO;
+    Direction helmFacing = Direction.NORTH;
+    int minX, minY, minZ, maxX, maxY, maxZ;
+    double radius = 1;
+    private float yawVel;
+    private final net.minecraft.world.entity.InterpolationHandler interpolation = new net.minecraft.world.entity.InterpolationHandler(this, 3);
+    // 손님 쪽: 지난 틱의 자리 (배 위 사람을 함께 옮기는 데 쓴다)
+    public Vec3 prevPos = Vec3.ZERO;
+    public float prevYaw;
+
+    public ShipEntity(EntityType<? extends ShipEntity> type, Level level) {
+        super(type, level);
+        this.noPhysics = true;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(DATA_YAW, 0.0f);
+        builder.define(DATA_SPEED, 0.0f);
+    }
+
+    /** 배가 돈 각도 (도, 조립할 때 0). */
+    public float shipYaw() {
+        return this.entityData.get(DATA_YAW);
+    }
+
+    public float speed() {
+        return this.entityData.get(DATA_SPEED);
+    }
+
+    public Map<BlockPos, BlockState> blocks() {
+        return this.blocks;
+    }
+
+    void setBlocks(Map<BlockPos, BlockState> b, Map<BlockPos, CompoundTag> be, BlockPos helm, Direction facing) {
+        this.blocks.clear();
+        this.blocks.putAll(b);
+        this.blockEntities.clear();
+        this.blockEntities.putAll(be);
+        this.helm = helm;
+        this.helmFacing = facing;
+        this.recomputeBounds();
+    }
+
+    private void recomputeBounds() {
+        this.minX = this.minY = this.minZ = Integer.MAX_VALUE;
+        this.maxX = this.maxY = this.maxZ = Integer.MIN_VALUE;
+        double r = 1;
+        for (BlockPos p : this.blocks.keySet()) {
+            this.minX = Math.min(this.minX, p.getX()); this.maxX = Math.max(this.maxX, p.getX());
+            this.minY = Math.min(this.minY, p.getY()); this.maxY = Math.max(this.maxY, p.getY());
+            this.minZ = Math.min(this.minZ, p.getZ()); this.maxZ = Math.max(this.maxZ, p.getZ());
+            r = Math.max(r, Math.hypot(Math.abs(p.getX()) + 1, Math.abs(p.getZ()) + 1));
+        }
+        if (this.blocks.isEmpty()) { this.minX = this.minY = this.minZ = this.maxX = this.maxY = this.maxZ = 0; }
+        this.radius = r;
+        this.setBoundingBox(this.makeBoundingBox(this.position()));
+    }
+
+    @Override
+    protected AABB makeBoundingBox(Vec3 pos) {
+        double r = this.radius;
+        return new AABB(pos.x - r, pos.y + this.minY, pos.z - r, pos.x + r, pos.y + this.maxY + 1, pos.z + r);
+    }
+
+    // ------------------------------------------------------------------ 좌표 변환
+
+    /** 배 기준(블록 좌표 공간, 기준 칸 바닥 가운데가 원점) → 세계. */
+    public Vec3 toWorld(double lx, double ly, double lz) {
+        return toWorld(this.position(), this.shipYaw(), lx, ly, lz);
+    }
+
+    public static Vec3 toWorld(Vec3 origin, float yawDeg, double lx, double ly, double lz) {
+        double a = Math.toRadians(yawDeg), c = Math.cos(a), s = Math.sin(a);
+        return new Vec3(origin.x + lx * c - lz * s, origin.y + ly, origin.z + lx * s + lz * c);
+    }
+
+    /** 세계 → 배 기준. */
+    public Vec3 toLocal(Vec3 w) {
+        return toLocal(this.position(), this.shipYaw(), w);
+    }
+
+    public static Vec3 toLocal(Vec3 origin, float yawDeg, Vec3 w) {
+        double a = Math.toRadians(yawDeg), c = Math.cos(a), s = Math.sin(a);
+        double dx = w.x - origin.x, dz = w.z - origin.z;
+        return new Vec3(dx * c + dz * s, w.y - origin.y, -dx * s + dz * c);
+    }
+
+    /** 블록 좌표 (lx, ly, lz) 의 칸 가운데 = (lx + 0.5 - 0.5, ...) : 원점이 기준 칸 바닥 가운데이므로 칸 가운데 = (lx, ly + 0.5, lz). */
+    public Vec3 cellCenter(BlockPos local) {
+        return this.toWorld(local.getX(), local.getY() + 0.5, local.getZ());
+    }
+
+    /** 조타륜 뒤 자리 (배 기준). */
+    public Vec3 seatLocal() {
+        Direction back = this.helmFacing.getOpposite();
+        return new Vec3(this.helm.getX() + back.getStepX() * 0.9, this.helm.getY(), this.helm.getZ() + back.getStepZ() * 0.9);
+    }
+
+    /** 앞쪽 방향 (세계, 수평 단위 벡터). */
+    public Vec3 forward() {
+        Vec3 o = this.toWorld(0, 0, 0);
+        return this.toWorld(this.helmFacing.getStepX(), 0, this.helmFacing.getStepZ()).subtract(o);
+    }
+
+    // ------------------------------------------------------------------ 타기 · 내려놓기
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if (this.level().isClientSide()) return InteractionResult.SUCCESS;
+        if (player.isSecondaryUseActive()) {
+            if (Math.abs(this.speed()) > 0.02f) {
+                player.displayClientMessage(Component.translatable("message.animalfolklore.ship.moving").withStyle(ChatFormatting.YELLOW), true);
+                return InteractionResult.SUCCESS;
+            }
+            ShipAssembly.disassemble((ServerLevel) this.level(), this, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (this.getPassengers().isEmpty()) {
+            player.startRiding(this);
+            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.helm"), true);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return this.getPassengers().isEmpty() && passenger instanceof Player;
+    }
+
+    @Override
+    protected void positionRider(Entity passenger, MoveFunction move) {
+        Vec3 seat = this.seatLocal();
+        Vec3 w = this.toWorld(seat.x, seat.y, seat.z);
+        move.accept(passenger, w.x, w.y, w.z);
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 seat = this.seatLocal();
+        return this.toWorld(seat.x, seat.y + 0.05, seat.z);
+    }
+
+    @Override
+    public net.minecraft.world.entity.InterpolationHandler getInterpolation() {
+        return this.interpolation;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !this.isRemoved();
+    }
+
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
+        return false;   // 충돌은 블록마다 ShipCollision 이 맡는다
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double dist) {
+        double r = Math.max(64.0, this.radius * 4.0) * getViewScale();
+        return dist < r * r * 4;
+    }
+
+    // ------------------------------------------------------------------ 움직임
+
+    @Override
+    public void tick() {
+        this.prevPos = this.position();
+        this.prevYaw = this.shipYaw();
+        super.tick();
+        if (this.level() instanceof ServerLevel level) {
+            this.serverMove(level);
+        } else {
+            this.getInterpolation().interpolate();
+            ShipCarry.carryLocalPlayer(this);
+        }
+    }
+
+    private void serverMove(ServerLevel level) {
+        float speed = this.speed();
+        float turn = 0;
+        if (this.getFirstPassenger() instanceof ServerPlayer pilot) {
+            Input in = pilot.getLastClientInput();
+            if (in.forward()) speed = Math.min(MAX_SPEED, speed + 0.005f);
+            else if (in.backward()) speed = Math.max(-MAX_BACK, speed - 0.006f);
+            else speed *= 0.985f;
+            if (in.left()) turn -= 1;
+            if (in.right()) turn += 1;
+        } else {
+            speed *= 0.96f;
+        }
+        if (Math.abs(speed) < 0.001f) speed = 0;
+        float agility = Mth.clamp(Math.abs(speed) / 0.12f, 0.25f, 1.0f);
+        this.yawVel = this.yawVel * 0.8f + turn * 0.3f * agility;
+        if (Math.abs(this.yawVel) < 0.01f) this.yawVel = 0;
+        Vec3 fwd = this.forward();
+        Vec3 next = this.position().add(fwd.x * speed, 0, fwd.z * speed);
+        float nextYaw = this.shipYaw() + this.yawVel;
+        if ((speed != 0 || this.yawVel != 0) && this.collidesWithWorld(level, next, nextYaw)) {
+            // 뭍이나 다른 블록에 부딪힘: 멈춘다
+            if (Math.abs(speed) > 0.12f) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1.5f, 0.6f);
+            speed = 0;
+            this.yawVel = 0;
+            next = this.position();
+            nextYaw = this.shipYaw();
+        }
+        this.entityData.set(DATA_SPEED, speed);
+        Vec3 before = this.position();
+        float beforeYaw = this.shipYaw();
+        if (!next.equals(before) || nextYaw != beforeYaw) {
+            this.setPos(next);
+            this.entityData.set(DATA_YAW, Mth.wrapDegrees(nextYaw));
+            ShipCarry.carryOthers(level, this, before, beforeYaw);
+            if (Math.abs(speed) > 0.08f && this.tickCount % 2 == 0) {
+                Vec3 bow = this.toWorld(this.helmFacing.getStepX() * (this.radius - 1), 0, this.helmFacing.getStepZ() * (this.radius - 1));
+                level.sendParticles(ParticleTypes.SPLASH, bow.x, this.getY() + this.minY + 0.5, bow.z, 6, 1.0, 0.1, 1.0, 0.1);
+            }
+        }
+    }
+
+    /** 이 자리·방향이면 배 블록이 세계의 단단한 블록과 겹치는가 (물·공기·풀은 괜찮다). 가장자리 블록만 본다. */
+    private boolean collidesWithWorld(ServerLevel level, Vec3 origin, float yaw) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (BlockPos p : this.blocks.keySet()) {
+            if (this.blocks.containsKey(p.north()) && this.blocks.containsKey(p.south()) && this.blocks.containsKey(p.east())
+                    && this.blocks.containsKey(p.west()) && this.blocks.containsKey(p.below())) continue;   // 안쪽 블록
+            Vec3 c = toWorld(origin, yaw, p.getX(), p.getY() + 0.5, p.getZ());
+            m.set(Mth.floor(c.x), Mth.floor(c.y), Mth.floor(c.z));
+            BlockState s = level.getBlockState(m);
+            if (!s.isAir() && !s.canBeReplaced() && !s.getCollisionShape(level, m).isEmpty()) return true;
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------ 저장 · 전송
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        List<BlockState> palette = new ArrayList<>();
+        Map<BlockState, Integer> index = new HashMap<>();
+        int[] pos = new int[this.blocks.size()], st = new int[this.blocks.size()];
+        int i = 0;
+        for (Map.Entry<BlockPos, BlockState> e : this.blocks.entrySet()) {
+            pos[i] = pack(e.getKey());
+            st[i] = index.computeIfAbsent(e.getValue(), s -> { palette.add(s); return palette.size() - 1; });
+            i++;
+        }
+        out.store("Palette", BlockState.CODEC.listOf(), palette);
+        out.putIntArray("Pos", pos);
+        out.putIntArray("State", st);
+        List<CompoundTag> bes = new ArrayList<>();
+        for (Map.Entry<BlockPos, CompoundTag> e : this.blockEntities.entrySet()) {
+            CompoundTag t = e.getValue().copy();
+            t.putInt("afLocal", pack(e.getKey()));
+            bes.add(t);
+        }
+        out.store("BlockEntities", CompoundTag.CODEC.listOf(), bes);
+        out.putInt("Helm", pack(this.helm));
+        out.putInt("Facing", this.helmFacing.get3DDataValue());
+        out.putFloat("ShipYaw", this.shipYaw());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        List<BlockState> palette = in.read("Palette", BlockState.CODEC.listOf()).orElse(List.of());
+        int[] pos = in.getIntArray("Pos").orElse(new int[0]);
+        int[] st = in.getIntArray("State").orElse(new int[0]);
+        Map<BlockPos, BlockState> b = new HashMap<>();
+        for (int i = 0; i < Math.min(pos.length, st.length); i++) {
+            if (st[i] < palette.size()) b.put(unpack(pos[i]), palette.get(st[i]));
+        }
+        Map<BlockPos, CompoundTag> be = new HashMap<>();
+        for (CompoundTag t : in.read("BlockEntities", CompoundTag.CODEC.listOf()).orElse(List.of())) {
+            be.put(unpack(t.getIntOr("afLocal", 0)), t);
+        }
+        this.setBlocks(b, be, unpack(in.getIntOr("Helm", 0)), Direction.from3DDataValue(in.getIntOr("Facing", 2)));
+        this.entityData.set(DATA_YAW, in.getFloatOr("ShipYaw", 0.0f));
+    }
+
+    @Override
+    public void writeSpawnData(RegistryFriendlyByteBuf buf) {
+        buf.writeVarInt(this.blocks.size());
+        for (Map.Entry<BlockPos, BlockState> e : this.blocks.entrySet()) {
+            buf.writeInt(pack(e.getKey()));
+            buf.writeVarInt(Block.getId(e.getValue()));
+        }
+        buf.writeInt(pack(this.helm));
+        buf.writeByte(this.helmFacing.get3DDataValue());
+    }
+
+    @Override
+    public void readSpawnData(RegistryFriendlyByteBuf buf) {
+        int n = buf.readVarInt();
+        Map<BlockPos, BlockState> b = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            BlockPos p = unpack(buf.readInt());
+            b.put(p, Block.stateById(buf.readVarInt()));
+        }
+        BlockPos h = unpack(buf.readInt());
+        this.setBlocks(b, Map.of(), h, Direction.from3DDataValue(buf.readByte()));
+        this.prevPos = this.position();
+        this.prevYaw = this.shipYaw();
+    }
+
+    static int pack(BlockPos p) {
+        return ((p.getX() + 512) & 1023) << 20 | ((p.getY() + 512) & 1023) << 10 | ((p.getZ() + 512) & 1023);
+    }
+
+    static BlockPos unpack(int v) {
+        return new BlockPos(((v >> 20) & 1023) - 512, ((v >> 10) & 1023) - 512, (v & 1023) - 512);
+    }
+}

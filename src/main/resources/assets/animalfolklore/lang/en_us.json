@@ -609,5 +609,14 @@
   "tooltip.animalfolklore.golden_pea_pod.0": "Tsar Gorokh's pod. Haste for 2 minutes",
   "message.animalfolklore.mushroom_war.open": "Horns sound somewhere in the forest... Borovik the mushroom king is at war with Tsar Gorokh!",
   "message.animalfolklore.borovik.rally": "Borovik: Mushrooms, follow me!",
-  "message.animalfolklore.tsar_gorokh.volley": "Tsar Gorokh: Fire all at once!"
+  "message.animalfolklore.tsar_gorokh.volley": "Tsar Gorokh: Fire all at once!",
+  "block.animalfolklore.ship_helm": "Ship's Helm",
+  "entity.animalfolklore.ship": "Ship",
+  "message.animalfolklore.ship.assembled": "%s blocks became a ship. W/S speed, A/D steer, sneak to get off",
+  "message.animalfolklore.ship.helm": "You take the helm. W/S speed, A/D steer (sneak to get off)",
+  "message.animalfolklore.ship.too_big": "The ship is too big or touches the ground (up to %s blocks, 120 wide)",
+  "message.animalfolklore.ship.not_on_water": "A ship must be built on water",
+  "message.animalfolklore.ship.moving": "Stop the ship before putting it down",
+  "message.animalfolklore.ship.blocked": "Something is in the way of putting the ship down",
+  "message.animalfolklore.ship.disassembled": "The ship was put down as blocks"
 }

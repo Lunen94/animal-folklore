@@ -610,5 +610,14 @@
   "tooltip.animalfolklore.golden_pea_pod.0": "완두콩 차르의 꼬투리. 먹으면 성급함 2분",
   "message.animalfolklore.mushroom_war.open": "숲 어딘가에서 나팔 소리가 울린다… 버섯 왕 보로비크와 완두콩 차르의 전쟁이다!",
   "message.animalfolklore.borovik.rally": "보로비크: 버섯들아, 나를 따르라!",
-  "message.animalfolklore.tsar_gorokh.volley": "완두콩 차르: 일제히 쏘아라!"
+  "message.animalfolklore.tsar_gorokh.volley": "완두콩 차르: 일제히 쏘아라!",
+  "block.animalfolklore.ship_helm": "조타륜",
+  "entity.animalfolklore.ship": "배",
+  "message.animalfolklore.ship.assembled": "블록 %s개가 배로 묶였다. W/S 속도, A/D 방향, 내리기는 웅크리기",
+  "message.animalfolklore.ship.helm": "조타륜을 잡았다. W/S 속도, A/D 방향 (웅크리면 내림)",
+  "message.animalfolklore.ship.too_big": "배가 너무 크거나 땅에 닿아 있다 (블록 %s개까지, 가로세로 120칸까지)",
+  "message.animalfolklore.ship.not_on_water": "배는 물 위에 지어야 한다",
+  "message.animalfolklore.ship.moving": "배를 멈춘 뒤에 내려놓을 수 있다",
+  "message.animalfolklore.ship.blocked": "내려놓을 자리에 다른 블록이 있다",
+  "message.animalfolklore.ship.disassembled": "배를 블록으로 내려놓았다"
 }

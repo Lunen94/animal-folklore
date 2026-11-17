@@ -4,7 +4,8 @@
   "package": "com.example.animalfolklore.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "JerMobTooltipMixin"
+    "JerMobTooltipMixin",
+    "EntityShipCollisionMixin"
   ],
   "client": [],
   "injectors": {

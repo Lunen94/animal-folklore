@@ -135,6 +135,16 @@ M = {
     "예고(거품 고리·불꽃 고리)를 보고 피하기, 해일은 옆으로", 300),
  "catfish_minister": ("일반급", "우호", "한국 설화 (용궁 신하)", "용궁전 안 융단 양옆 6마리", "익사 무시",
     "토끼발을 건네면 용궁의 영약 1병 / 제자리에 서서 손님을 봄", "", "때리면 달아나고 용왕이 노함", 0),
+ "borovik": ("엘리트급", "중립 (전쟁 땐 적대)", "러시아 민담 「버섯들의 전쟁」 (버섯 왕)", "버섯 들판 드물게 1마리 / 숲의 전쟁터 (마크 하루 약 한 번)", "넉백 저항 60%",
+    "주먹 9 / 왕의 호령(15초마다): 14블록 안 젖버섯에게 힘·신속 10초 / 전쟁 땐 10블록 안 모든 생물 공격", "", "젖버섯을 먼저 줄이면 호령이 소용없음", 30),
+ "milk_cap": ("일반급", "중립 (전쟁 땐 적대)", "러시아 민담 (보로비크를 따른 어린 버섯)", "버섯 들판 2~4마리 / 숲의 전쟁터 4~6마리", "",
+    "때리면 무리가 함께 덤빔 / 전쟁 땐 10블록 안 모든 생물 공격", "", "체력 10으로 약함", 3),
+ "fly_agaric": ("일반급", "중립", "러시아 민담 (독이 있다며 전쟁에서 빠진 버섯)", "버섯 들판 1~2마리", "",
+    "싸우지 않고 달아남 / 맞으면 독 포자 구름(반경 2.5, 독 4초)", "독", "구름에서 떨어져 치기", 3),
+ "chanterelle": ("일반급", "중립", "러시아 민담 (체면 때문에 빠진 버섯)", "버섯 들판 1~2마리", "", "싸우지 않고 달아남, 전쟁 중인 군대를 피함", "", "", 3),
+ "tsar_gorokh": ("엘리트급", "적대 (전쟁)", "러시아 민담 「버섯들의 전쟁」 (완두콩 차르)", "숲의 전쟁터에만 (보로비크와 함께)", "넉백 저항 60%",
+    "홀 8 / 일제 사격(8~11초마다): 완두콩 다섯 알 흩뿌리기 + 16블록 안 완두콩 병사가 함께 쏨 / 10블록 안 모든 생물 공격", "", "엄폐물 뒤에서 병사부터", 30),
+ "pea_soldier": ("일반급", "적대 (전쟁)", "러시아 민담 (완두콩 군대)", "숲의 전쟁터 4~6마리", "", "1.5초마다 완두콩 쏘기(3) / 10블록 안 모든 생물 공격", "", "가까이 붙으면 약함", 3),
  "fire_rat": ("상급 엘리트급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "불·용암 면역",
     "건드리면 덤빔, 물면 12+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 40),
  "salamander": ("상급 엘리트급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 최대 2마리)", "불·용암 면역",
@@ -143,12 +153,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[4:4] = ["dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
-      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "catfish_minister": "Catfish Minister"}
+      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "catfish_minister": "Catfish Minister",
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -163,6 +174,12 @@ NOTES = {("phoenix", "animalfolklore:phoenix_ashes"): "환생 대기 중에 다�
 # ------------------------------------------------------------------ 아이템 정보
 # id: (분류, 착용 칸/쓰임, 얻는 곳, 효과·능력치)
 IT = {
+ "hard_pea": ("몹 재료", "", "완두콩 병사, 완두콩 차르", "일반급 재료 (아직 쓰는 곳 없음). 완두콩 병사의 탄"),
+ "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
+ "fly_agaric_cap": ("몹 재료 / 음식", "먹기", "광대버섯", "일반급 재료. 먹으면 독 II 10초·멀미 15초"),
+ "chanterelle": ("음식", "먹기", "꾀꼬리버섯", "영양 4"),
+ "borovik_cap": ("음식", "먹기", "보로비크", "영양 10, 재생 II 10초"),
+ "golden_pea_pod": ("음식", "먹기", "완두콩 차르", "영양 6, 성급함 II 2분"),
  "black_pearl": ("몹 재료", "", "부 다리야", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "siren_scale": ("몹 재료", "", "세이렌", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "mermaid_scale": ("몹 재료", "", "인어 (플레이어가 잡을 때)", "인어를 해친 증거. 바다의 원한(불운 10분)"),
@@ -486,7 +503,7 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
@@ -510,7 +527,7 @@ for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/ta
 SUGGEST = {
     "pale_garden": "추천: 레시(슬라브 숲의 주인, 길 잃게 함)",
     "warm_ocean": "",
-    "mushroom_fields": "추천: 버섯 설화 몹 (바닐라도 적대 몹이 안 나오는 곳)",
+    "mushroom_fields": "버섯 백성은 모두 중립 (바닐라도 적대 몹이 안 나오는 곳)",
     "warped_forest": "추천: 바쿠(꿈을 먹는 짐승) / 진(지니)",
     "the_end": "추천: 최종보스(기린·황룡) 무대", "end_highlands": "추천: 공명조(머리 둘 새) / 가루다",
     "end_midlands": "추천: 공명조 / 가루다", "small_end_islands": "", "end_barrens": "",
@@ -525,6 +542,8 @@ for dim, cat, lst in BIOMES:
         note = []
         if dim == "오버월드":
             note.append("어디서나: 불가사리(Y 40 아래 동굴), 폴루드니차(정오 밭 근처)")
+            if bid in ("forest", "birch_forest", "old_growth_birch_forest", "dark_forest", "flower_forest", "taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga"):
+                eli = eli + ["버섯 전쟁터(보로비크·젖버섯 vs 완두콩 차르·병사)"]
         cnt = len(nat) + len(eli)
         empty = cnt == 0
         brows.append([dim, cat, kn, f"minecraft:{bid}", ", ".join(nat) or "-", ", ".join(eli) or "-",
@@ -577,7 +596,7 @@ for c in ws[5][:5]:
     c.font = Font(name=F, bold=True, color="FFFFFF")
 ws["A13"] = "시트 안내"
 ws["A13"].font = Font(name=F, bold=True)
-guide = [("몬스터", "몬스터 29종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
+guide = [("몬스터", "몬스터 35종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
          ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
          ("아이템", "아이템·블록 69종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),

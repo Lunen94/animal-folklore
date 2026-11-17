@@ -26,6 +26,14 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java
         sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("f","")) for x in size.split(",")]
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
                       fire="fireImmune" in rest,attrs=attrs))
+# 버섯들의 전쟁 (folk("id", w, h) + attributes(health, speed, attack, armor))
+_mr=open(JAVA+"/mushroom/MushroomRegistry.java").read()
+for id_,w,h in re.findall(r'folk\("(\w+)",\s*([\d.]+)f,\s*([\d.]+)f\)', _mr):
+    m=re.search(r'put\(%s\.get\(\), WarFolkEntity\.attributes\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)([^;]*)' % id_.upper(), _mr)
+    attrs=dict(MAX_HEALTH=float(m.group(1)),MOVEMENT_SPEED=float(m.group(2)),ATTACK_DAMAGE=float(m.group(3)),ARMOR=float(m.group(4)),FOLLOW_RANGE=32.0)
+    kb=re.search(r'KNOCKBACK_RESISTANCE, ([\d.]+)', m.group(5))
+    if kb: attrs["KNOCKBACK_RESISTANCE"]=float(kb.group(1))
+    E.append(dict(id=id_,cls="WarFolkEntity",cat="CREATURE",name=ko.get(f"entity.animalfolklore.{id_}",id_),w=float(w),h=float(h),fire=False,attrs=attrs))
 # loot
 def cnt(fs):
     lo=hi=1; loot=None
@@ -77,7 +85,7 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
         ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
 items=[]
-for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java"):
+for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java"):
     items+=re.findall(r'(?:register\w*Item|wardPiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
 I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
