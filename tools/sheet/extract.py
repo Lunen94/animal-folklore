@@ -83,10 +83,13 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
         pat="모양 없음"; keys=""
     elif "ingredient" in d:
         ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
+    elif "template" in d:
+        for x in (d["template"],d["base"],d["addition"]): k=ingname(x); ings[k]=ings.get(k,0)+1
+        pat="대장장이 작업대"; keys=f"견본={ingname(d['template'])}, 바탕={ingname(d['base'])}, 더할 것={ingname(d['addition'])}"
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
 items=[]
-for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java"):
-    items+=re.findall(r'(?:register\w*Item|wardPiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
+for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java"):
+    items+=re.findall(r'(?:register\w*Item|wardPiece|\bpiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
 I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
 for e in E: print(e["name"],e["cat"],e["w"],e["h"],e["attrs"])
