@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " M ",
-    "MDM",
-    " M "
+    "MMM",
+    "MNM",
+    "MMM"
   ],
   "key": {
     "M": "animalfolklore:white_tiger_claw",
-    "D": "minecraft:diamond_block"
+    "N": "minecraft:netherite_ingot"
   },
   "result": {
     "id": "animalfolklore:white_tiger_soul",

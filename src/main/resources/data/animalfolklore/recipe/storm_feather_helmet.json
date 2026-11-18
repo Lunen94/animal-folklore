@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_helmet",
-  "addition": "animalfolklore:lesser_soul_wood",
-  "result": {
-    "id": "animalfolklore:storm_feather_helmet"
-  }
-}

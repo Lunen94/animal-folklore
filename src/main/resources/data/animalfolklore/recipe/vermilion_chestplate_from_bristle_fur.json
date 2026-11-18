@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:bristle_fur_chestplate",
-  "addition": "animalfolklore:vermilion_soul",
-  "result": {
-    "id": "animalfolklore:vermilion_chestplate"
-  }
-}

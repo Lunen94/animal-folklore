@@ -66,13 +66,7 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.BULGASARI_SPAWN_EGG.get(), "bulgasari_spawn_egg", 4);
         info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
         info(registration, ModItems.BRISTLE_MACE.get(), "bristle_mace", 2);
-        info(registration, ModItems.HEATPROOF_SCALE_HELMET.get(), "heatproof_scale_armor", 3);
         info(registration, ModItems.HEATPROOF_SCALE_CHESTPLATE.get(), "heatproof_scale_armor", 3);
-        info(registration, ModItems.HEATPROOF_SCALE_LEGGINGS.get(), "heatproof_scale_armor", 3);
-        info(registration, ModItems.HEATPROOF_SCALE_BOOTS.get(), "heatproof_scale_armor", 3);
-        info(registration, ModItems.BRISTLE_FUR_HELMET.get(), "bristle_fur_armor", 3);
-        info(registration, ModItems.BRISTLE_FUR_CHESTPLATE.get(), "bristle_fur_armor", 3);
-        info(registration, ModItems.BRISTLE_FUR_LEGGINGS.get(), "bristle_fur_armor", 3);
         info(registration, ModItems.BRISTLE_FUR_BOOTS.get(), "bristle_fur_armor", 3);
         info(registration, ModItems.DRAUGR_SPAWN_EGG.get(), "draugr_spawn_egg", 3);
         info(registration, ModItems.WATER_GHOST_SPAWN_EGG.get(), "water_ghost_spawn_egg", 3);
@@ -81,9 +75,6 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.SOAKED_SOBOK.get(), "soaked_sobok", 1);
         info(registration, ModItems.FROST_DIAMOND_SWORD.get(), "frost_diamond_sword", 2);
         info(registration, ModItems.FLOWING_FROST_HELMET.get(), "flowing_frost_armor", 3);
-        info(registration, ModItems.FLOWING_FROST_CHESTPLATE.get(), "flowing_frost_armor", 3);
-        info(registration, ModItems.FLOWING_FROST_LEGGINGS.get(), "flowing_frost_armor", 3);
-        info(registration, ModItems.FLOWING_FROST_BOOTS.get(), "flowing_frost_armor", 3);
         info(registration, ModItems.RAIJU_SPAWN_EGG.get(), "raiju_spawn_egg", 3);
         info(registration, ModItems.HARPY_SPAWN_EGG.get(), "harpy_spawn_egg", 3);
         info(registration, ModItems.POLUDNITSA_SPAWN_EGG.get(), "poludnitsa_spawn_egg", 3);
@@ -92,10 +83,7 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.HARPY_FEATHER.get(), "harpy_feather", 1);
         info(registration, ModItems.HARPY_TALON.get(), "harpy_talon", 1);
         info(registration, ModItems.STORM_WIND_SWORD.get(), "storm_wind_sword", 2);
-        info(registration, ModItems.STORM_FEATHER_HELMET.get(), "storm_feather_armor", 3);
-        info(registration, ModItems.STORM_FEATHER_CHESTPLATE.get(), "storm_feather_armor", 3);
         info(registration, ModItems.STORM_FEATHER_LEGGINGS.get(), "storm_feather_armor", 3);
-        info(registration, ModItems.STORM_FEATHER_BOOTS.get(), "storm_feather_armor", 3);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
         info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "animalfolklore:giwa_tiles",
-  "result": {
-    "count": 1,
-    "id": "animalfolklore:giwa_tile_stairs"
-  }
-}

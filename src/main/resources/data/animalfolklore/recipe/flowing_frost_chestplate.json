@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_chestplate",
-  "addition": "animalfolklore:lesser_soul_water",
-  "result": {
-    "id": "animalfolklore:flowing_frost_chestplate"
-  }
-}

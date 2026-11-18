@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_helmet",
-  "addition": "animalfolklore:lesser_soul_metal",
-  "result": {
-    "id": "animalfolklore:bristle_fur_helmet"
-  }
-}

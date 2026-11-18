@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:flowing_frost_boots",
-  "addition": "animalfolklore:white_tiger_soul",
-  "result": {
-    "id": "animalfolklore:white_tiger_boots"
-  }
-}

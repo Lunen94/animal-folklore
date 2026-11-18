@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "animalfolklore:item/heatproof_scale_boots"
+    "layer0": "animalfolklore:item/lesser_four_soul"
   }
 }

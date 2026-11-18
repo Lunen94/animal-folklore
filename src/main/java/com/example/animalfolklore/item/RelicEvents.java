@@ -155,11 +155,6 @@ public final class RelicEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
                 player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, true, false, true));
             }
-            // 번개를 두른 깃털 신발: 떨어질 때 깃털처럼 내려앉는다 (웅크리면 그냥 떨어진다)
-            if (!player.onGround() && !player.isShiftKeyDown() && !player.isFallFlying() && player.getDeltaMovement().y < -0.35
-                    && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.STORM_FEATHER_BOOTS.get())) {
-                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, true));
-            }
             // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
             if (player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));

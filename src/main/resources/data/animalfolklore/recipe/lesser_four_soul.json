@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:lesser_soul_fire",
+    "animalfolklore:lesser_soul_metal",
+    "animalfolklore:lesser_soul_water",
+    "animalfolklore:lesser_soul_wood"
+  ],
+  "result": {
+    "id": "animalfolklore:lesser_four_soul",
+    "count": 1
+  }
+}
