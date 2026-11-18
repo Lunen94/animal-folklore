@@ -244,7 +244,7 @@ def data():
     # 마법부여
     tag(f"{NS}/tags/item/enchantable/divine_weapon.json", ["#minecraft:enchantable/sharp_weapon", "#minecraft:enchantable/bow",
                                                          "#minecraft:enchantable/crossbow", "#minecraft:enchantable/trident", "#minecraft:enchantable/mace"])
-    tag(f"{NS}/tags/item/enchantable/pierce_weapon.json", ["#minecraft:enchantable/sword", "#minecraft:enchantable/bow"])
+    tag(f"{NS}/tags/item/enchantable/pierce_weapon.json", ["#minecraft:swords", "#minecraft:enchantable/bow"])
     wjson(os.path.join(D, "enchantment", "divine_bane.json"), {
         "description": {"translate": "enchantment.animalfolklore.divine_bane"},
         "supported_items": f"#{NS}:enchantable/divine_weapon", "weight": 2, "max_level": 5,
