@@ -33,7 +33,8 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>지역에 머물면 마인크래프트 하루(20분)에 약 <b>8마리</b>를 만난다.
  *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
- *   <li>같은 몹이 64블록 안에 이미 2마리 있으면 더 부르지 않는다 (한두 마리씩 보이게).</li>
+ *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
+ *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
  *   <li>라이주는 뇌우가 치면 두 배로 자주 나온다.</li>
  *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
  * </ul>
@@ -45,7 +46,9 @@ public final class EliteEncounters {
     private static final int INTERVAL = 100;
     /** 밤(몹이 나올 만큼 어두운 시간)의 길이와 하루의 길이 (틱). */
     private static final double NIGHT_TICKS = 10000.0, DAY_TICKS = 24000.0;
-    private static final int MAX_NEARBY = 2;
+    private static final int MAX_NEARBY = 1;
+    /** 초보 보호: 이 시간(마크 사흘)을 넘게 놀았거나 방어구 방어가 10 이상(철 갑옷 정도)이어야 상급 엘리트가 나온다. */
+    private static final int GRACE_PLAY_TICKS = 72000, GRACE_ARMOR = 10;
 
     private enum Where { SURFACE, AIR, WATER, DEEP_WATER, CAVE, NETHER, NETHER_LAVA }
 
@@ -95,6 +98,10 @@ public final class EliteEncounters {
         }
         ServerLevel level = (ServerLevel) player.level();
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            return;
+        }
+        if (player.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.PLAY_TIME)) < GRACE_PLAY_TICKS
+                && player.getArmorValue() < GRACE_ARMOR) {
             return;
         }
         RandomSource random = player.getRandom();

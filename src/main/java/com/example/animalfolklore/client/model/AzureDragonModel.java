@@ -98,7 +98,7 @@ public class AzureDragonModel extends EntityModel<AzureDragonRenderState> {
     public void setupAnim(AzureDragonRenderState state) {
         super.setupAnim(state);
         float t = state.ageInTicks;
-        float[][] p = AzureDragonBody.points(state.waveTime, state.waveSpeed, state.waveCoil);
+        float[][] p = state.coiled ? AzureDragonBody.coilPoints(state.waveTime) : AzureDragonBody.points(state.waveTime, state.waveSpeed, state.waveCoil);
         for (int i = 0; i < SEGS; i++) {
             aim(this.segs[i], p[i], p[i + 1], true);
         }

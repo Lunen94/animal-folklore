@@ -72,7 +72,7 @@ public class SpiritPetEntity extends PathfinderMob {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.FLYING_SPEED, 0.6)
+                .add(Attributes.FLYING_SPEED, 0.8)
                 .add(Attributes.ATTACK_DAMAGE, 4.0)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -214,33 +214,57 @@ public class SpiritPetEntity extends PathfinderMob {
     @Override
     protected void tickRidden(Player player, Vec3 travel) {
         super.tickRidden(player, travel);
-        this.setRot(player.getYRot(), player.getXRot() * 0.5f);
-        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-        boolean fly = this.flyingRide();
-        if (this.kind.mount != SpiritKind.Mount.FLY) this.setNoGravity(fly && !this.onGround() || this.kind.mount == SpiritKind.Mount.AIR);
+        this.setYRot(player.getYRot());
+        this.yRotO = this.getYRot();
+        this.setXRot(player.getXRot() * 0.5f);
+        this.yBodyRot = this.getYRot();
+        this.yHeadRot = this.getYRot();
+        if (this.kind.mount != SpiritKind.Mount.FLY) this.setNoGravity(this.flyingRide());
+        this.resetFallDistance();
         if (this.kind.mount == SpiritKind.Mount.AIR && this.level() instanceof ServerLevel level && this.tickCount % 3 == 0 && !this.onGround()) {
             level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY(), this.getZ(), 2, 0.4, 0.05, 0.4, 0.01);
         }
     }
 
+    /** 불사조와 같은 조작: 앞(W)은 바라보는 방향(위아래 포함)으로, 뒤(S)는 천천히 후진, A/D 옆으로. 땅 영물(백호)은 그냥 땅 위로. */
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travel) {
-        float forward = player.zza, strafe = player.xxa * 0.5f;
-        if (forward <= 0) forward *= 0.4f;
-        double up = 0;
-        if (this.flyingRide()) up = -Math.sin(player.getXRot() * Mth.DEG_TO_RAD) * Math.max(0, forward);
+        float strafe = player.xxa * 0.6f, up = 0.0f, forward = 0.0f;
+        if (player.zza != 0.0f) {
+            if (this.flyingRide()) {
+                float pitch = player.getXRot() * Mth.DEG_TO_RAD;
+                forward = Mth.cos(pitch);
+                up = -Mth.sin(pitch);
+            } else {
+                forward = 1.0f;
+            }
+            if (player.zza < 0.0f) {
+                forward *= -0.4f;
+                up *= -0.4f;
+            }
+        }
         return new Vec3(strafe, up, forward);
     }
 
     @Override
     protected float getRiddenSpeed(Player player) {
-        float base = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
-        return switch (this.kind.mount) {
-            case FLY -> base * 1.6f;
-            case AIR -> base * 1.4f;
-            case SWIM -> this.isInWater() ? base * 1.5f : base * 0.6f;
-            default -> base * 1.3f;
-        };
+        float speed;
+        if (this.flyingRide()) {
+            speed = (float) this.getAttributeValue(Attributes.FLYING_SPEED) * 0.08f * (this.kind == SpiritKind.AZURE_DRAGON ? 1.2f : 1.0f);
+            if (this.kind.mount == SpiritKind.Mount.SWIM) speed *= 0.8f;
+        } else {
+            speed = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * (this.kind.mount == SpiritKind.Mount.SWIM ? 0.6f : 1.2f);
+        }
+        return player.isSprinting() ? speed * 1.6f : speed;
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if (this.getControllingPassenger() instanceof Player && this.flyingRide()) {
+            this.travelFlying(input, this.getSpeed());
+            return;
+        }
+        super.travel(input);
     }
 
     @Override

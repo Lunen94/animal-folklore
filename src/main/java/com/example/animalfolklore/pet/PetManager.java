@@ -34,7 +34,7 @@ public final class PetManager {
     public static final int REST_TICKS = 3600;
 
     public static ItemStack norigae(Player player) {
-        return Accessories.find(player, "charm", PetRegistry.SPIRIT_NORIGAE.get());
+        return Accessories.findWorn(player, "charm", PetRegistry.SPIRIT_NORIGAE.get());   // Curios 부적 칸에 걸어야 한다
     }
 
     public static @Nullable SpiritPetEntity active(ServerPlayer player) {
@@ -128,15 +128,43 @@ public final class PetManager {
 
     // ------------------------------------------------------------------ 이벤트
 
-    /** 영물이 나와 있는 동안 주인이나 영물이 잡은 몹의 혼 기운이 쌓인다 (최대 체력의 1/5, 1~50). */
+    /**
+     * 노리개를 건 채 잡은 몹:
+     * <ul>
+     *   <li>영물이 될 몹(사방신·기린·화서·불가사리·라이주·갓파)이면 그 혼이 노리개에 쌓인다. 다 차면 그 영물이 노리개에서 되살아난다
+     *       (보스 1마리, 상급 엘리트 3마리, 갓파 5마리). 이미 깃든 영물이면 그 영물의 혼 기운이 오른다.</li>
+     *   <li>영물이 나와 있으면 그 영물의 혼 기운 (최대 체력의 1/5, 1~50).</li>
+     * </ul>
+     */
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
-        if (!(dead.level() instanceof ServerLevel) || dead instanceof Player || dead instanceof SpiritPetEntity) return;
+        if (!(dead.level() instanceof ServerLevel level) || dead instanceof Player || dead instanceof SpiritPetEntity) return;
         Entity killer = event.getSource().getEntity();
         ServerPlayer owner = null;
         if (killer instanceof ServerPlayer p) owner = p;
         else if (killer instanceof SpiritPetEntity pet && pet.ownerPlayer() instanceof ServerPlayer p) owner = p;
         if (owner == null) return;
+        ItemStack norigae = norigae(owner);
+        if (norigae.isEmpty()) return;
+        SpiritKind from = SpiritKind.byEntity(dead.getType());
+        if (from != null) {
+            Norigae.Spirit had = Norigae.get(norigae, from);
+            if (had == null) {
+                int souls = Norigae.addSoul(norigae, from);
+                Component name = Component.translatable("spirit.animalfolklore." + from.id);
+                if (souls >= from.soulsNeeded()) {
+                    Norigae.put(norigae, new Norigae.Spirit(from, 0, 0L));
+                    level.sendParticles(new DustParticleOptions(from.color, 2.0f), owner.getX(), owner.getY() + 1.2, owner.getZ(), 40, 0.5, 0.7, 0.5, 0);
+                    level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 1.0f);
+                    owner.displayClientMessage(Component.translatable("message.animalfolklore.norigae.reborn", name).withStyle(ChatFormatting.GOLD), false);
+                } else {
+                    owner.displayClientMessage(Component.translatable("message.animalfolklore.norigae.soul", name, souls, from.soulsNeeded())
+                            .withStyle(ChatFormatting.AQUA), true);
+                }
+            } else {
+                addGrowth(owner, from, from.large() ? 200 : 40);
+            }
+        }
         SpiritPetEntity pet = active(owner);
         if (pet == null) return;
         int gain = Math.max(1, Math.min(50, (int) (dead.getMaxHealth() / 5)));

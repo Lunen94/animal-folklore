@@ -32,4 +32,9 @@ public final class Accessories {
         }
         return net.minecraft.world.item.ItemStack.EMPTY;
     }
+
+    /** Curios 장신구 칸에 낀 것만 (영혼 노리개). */
+    public static net.minecraft.world.item.ItemStack findWorn(Player player, String slot, Item item) {
+        return CURIOS ? CuriosCompat.find(player, slot, item) : net.minecraft.world.item.ItemStack.EMPTY;
+    }
 }

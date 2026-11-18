@@ -32,4 +32,21 @@ public final class AzureDragonBody {
         }
         return p;
     }
+
+    /** 똬리: 꼬리가 바깥 아래에서 안쪽 위로 감겨 오르고 머리를 든다 (영물 청룡이 쉴 때). */
+    public static float[][] coilPoints(float time) {
+        float[][] p = new float[N][3];
+        float angle = time * 0.01f, radius = 20.0f, y = 23.0f;
+        for (int i = N - 1; i >= 0; i--) {          // 꼬리(바깥)부터 머리(안쪽)로
+            p[i][0] = radius * Mth.sin(angle);
+            p[i][1] = y;
+            p[i][2] = radius * Mth.cos(angle);
+            angle += SEG / Math.max(radius, 6.0f);   // 마디 길이만큼 돈다
+            radius = Math.max(6.0f, radius - 1.6f);
+            y -= i <= 2 ? 5.0f : 1.4f;               // 목과 머리는 쳐든다
+        }
+        float breathe = Mth.sin(time * 0.08f) * 0.6f;
+        p[0][1] += breathe;
+        return p;
+    }
 }

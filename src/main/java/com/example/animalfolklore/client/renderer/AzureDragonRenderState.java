@@ -10,4 +10,6 @@ public class AzureDragonRenderState extends LivingEntityRenderState {
     public float waveSpeed = 1.0f;
     public float waveCoil = 1.0f;
     public boolean storm;
+    /** 똬리를 튼다 (영물 청룡이 어깨 위에서 쉴 때). */
+    public boolean coiled;
 }

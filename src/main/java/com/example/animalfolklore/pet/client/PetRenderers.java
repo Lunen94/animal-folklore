@@ -147,6 +147,7 @@ public final class PetRenderers {
             s.waveSpeed = 1.0f;
             s.waveCoil = 1.0f;
             s.storm = e.isCasting();
+            s.coiled = e.isPassenger() || (e.onGround() && e.getDeltaMovement().horizontalDistanceSqr() < 1.0e-3);   // 어깨 위·쉴 때 똬리
         }
 
         @Override

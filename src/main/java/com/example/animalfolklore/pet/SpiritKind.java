@@ -58,6 +58,17 @@ public enum SpiritKind {
         return null;
     }
 
+    /** 노리개에 혼이 다 차기까지 잡아야 하는 수: 보스 1, 상급 엘리트 3, 갓파 5. */
+    public int soulsNeeded() {
+        return this.large() ? 1 : this == KAPPA ? 5 : 3;
+    }
+
+    /** 이 몹을 잡으면 혼이 쌓이는 영물 (몹 ID = 영물 ID). */
+    public static SpiritKind byEntity(net.minecraft.world.entity.EntityType<?> type) {
+        var key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        return key != null && key.getNamespace().equals(com.example.animalfolklore.AnimalFolklore.MODID) ? byId(key.getPath()) : null;
+    }
+
     public static SpiritKind bySoul(net.minecraft.world.item.ItemStack stack) {
         for (SpiritKind k : values()) if (stack.is(k.soul())) return k;
         return null;

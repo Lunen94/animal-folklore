@@ -81,10 +81,10 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# 장신구(추파카브라 목걸이 등)는 Curios가 있을 때만 착용·효과가 동작한다.
+# 장신구(영혼 노리개·추파카브라 목걸이 등)는 Curios 칸에 착용한다: 필수.
 [[dependencies.${mod_id}]]
     modId="curios"
-    type="optional"
+    type="required"
     versionRange="[14.0.0,15.0.0)"
     ordering="NONE"
     side="BOTH"

@@ -53,6 +53,23 @@ public final class Norigae {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 
+    /** 아직 깨어나지 않은 영물의 쌓인 혼 수. */
+    public static int souls(ItemStack stack, SpiritKind kind) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? 0 : data.copyTag().getCompoundOrEmpty("Souls").getIntOr(kind.id, 0);
+    }
+
+    /** 혼 하나를 쌓고 새 수를 돌려준다. */
+    public static int addSoul(ItemStack stack, SpiritKind kind) {
+        CompoundTag tag = stack.has(DataComponents.CUSTOM_DATA) ? stack.get(DataComponents.CUSTOM_DATA).copyTag() : new CompoundTag();
+        CompoundTag souls = tag.getCompoundOrEmpty("Souls");
+        int n = souls.getIntOr(kind.id, 0) + 1;
+        souls.putInt(kind.id, n);
+        tag.put("Souls", souls);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return n;
+    }
+
     public static Spirit get(ItemStack stack, SpiritKind kind) {
         for (Spirit s : read(stack)) if (s.kind() == kind) return s;
         return null;

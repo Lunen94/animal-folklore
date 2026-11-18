@@ -18,8 +18,9 @@ import net.minecraft.world.level.Level;
 import java.util.function.Consumer;
 
 /**
- * 영혼 노리개: 영물의 혼이 깃드는 노리개 하나. Curios 부적 칸(없으면 가방 어디든)에 두고 G 키로 영혼 목록을 연다.
- * 노리개를 들고 다른 손에 혼을 쥔 채 우클릭: 처음이면 그 영물이 새끼로 깨어나고, 이미 있으면 혼 기운 +200.
+ * 영혼 노리개: 영물의 혼이 깃드는 노리개 하나. Curios 부적 칸에 걸고 G 키로 영혼 목록을 연다.
+ * 건 채 영물이 될 몹을 잡으면 혼이 쌓여 그 영물이 되살아난다 ({@link PetManager#onDeath}).
+ * 노리개를 들고 다른 손에 혼(아이템)을 쥔 채 우클릭해도 깨어나고, 이미 있으면 혼 기운 +200.
  */
 public class SpiritNorigaeItem extends Item {
     public static final int SOUL_FEED = 200;
@@ -60,6 +61,13 @@ public class SpiritNorigaeItem extends Item {
         var spirits = Norigae.read(stack);
         tooltip.accept(Component.translatable("tooltip.animalfolklore.spirit_norigae.0").withStyle(ChatFormatting.GOLD));
         tooltip.accept(Component.translatable("tooltip.animalfolklore.spirit_norigae.1").withStyle(ChatFormatting.GRAY));
+        for (SpiritKind k : SpiritKind.values()) {
+            int n = Norigae.souls(stack, k);
+            if (n > 0 && Norigae.get(stack, k) == null) {
+                tooltip.accept(Component.literal(" · ").append(Component.translatable("spirit.animalfolklore." + k.id))
+                        .append(Component.translatable("tooltip.animalfolklore.spirit_norigae.souls", n, k.soulsNeeded())).withStyle(ChatFormatting.DARK_AQUA));
+            }
+        }
         for (Norigae.Spirit s : spirits) {
             tooltip.accept(Component.literal(" · ").append(Component.translatable("spirit.animalfolklore." + s.kind().id))
                     .append(" ").append(Component.translatable("spirit.animalfolklore.stage." + SpiritKind.STAGE_KEYS[s.stage()]))
