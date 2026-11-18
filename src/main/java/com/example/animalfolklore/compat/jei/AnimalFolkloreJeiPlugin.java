@@ -102,6 +102,11 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.VERMILION_SPIRIT.get(), "vermilion_spirit", 1);
         info(registration, ModItems.VERMILION_PLUME.get(), "vermilion_plume", 1);
         info(registration, ModItems.VERMILION_BIRD_SPAWN_EGG.get(), "vermilion_bird_spawn_egg", 4);
+        // 기린 (신급)
+        info(registration, com.example.animalfolklore.qilin.QilinRegistry.QILIN_EGG.get(), "qilin_spawn_egg", 3);
+        info(registration, com.example.animalfolklore.qilin.QilinRegistry.QILIN_SPIRIT.get(), "qilin_spirit", 1);
+        info(registration, com.example.animalfolklore.qilin.QilinRegistry.QILIN_HORN.get(), "qilin_horn", 1);
+        info(registration, com.example.animalfolklore.qilin.QilinRegistry.QILIN_SCALE.get(), "qilin_scale", 1);
         // 최대 체력
         info(registration, ModItems.WILD_GINSENG.get(), "wild_ginseng", 2);
         info(registration, ModItems.PEACH_OF_IMMORTALITY.get(), "peach_of_immortality", 2);

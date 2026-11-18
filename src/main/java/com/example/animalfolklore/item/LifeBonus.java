@@ -24,7 +24,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   천도복숭아 (거래)      +1칸씩, 최대 6  -> 22칸
  *   불로장생 영약 (강한 몹) +1칸씩, 최대 6  -> 28칸
  *   용궁의 영약 (토끼발)   +1칸씩, 최대 6  -> 34칸
- *   사방신의 진기 4종 (예정) 각 +3칸         -> 46칸 (체력 92)
+ *   사방신의 진기 4종       각 +3칸         -> 46칸
+ *   기린의 진기             +5칸            -> 51칸 (체력 102)
  * </pre>
  * 몇 개 먹었는지는 플레이어 데이터(NeoForge persistent data)의 "animalfolklore:life"에 저장하고,
  * 접속·부활할 때 최대 체력 속성에 다시 붙인다.
@@ -43,7 +44,8 @@ public final class LifeBonus {
         SPIRIT_AZURE_DRAGON("spirit_azure_dragon", 3, 1),
         SPIRIT_WHITE_TIGER("spirit_white_tiger", 3, 1),
         SPIRIT_VERMILION_BIRD("spirit_vermilion_bird", 3, 1),
-        SPIRIT_BLACK_TORTOISE("spirit_black_tortoise", 3, 1);
+        SPIRIT_BLACK_TORTOISE("spirit_black_tortoise", 3, 1),
+        SPIRIT_QILIN("spirit_qilin", 5, 1);   // 기린의 진기 (신급)
 
         final String id;
         final int hearts;

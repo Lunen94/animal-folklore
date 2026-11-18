@@ -47,12 +47,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 용왕 (한국 설화, 별주부전): 바다 밑 용궁의 임금. 사방신급 중립.
+ * 용왕 (한국 설화, 별주부전): 바다 밑 용궁의 임금. <b>신급</b> 중립 (체력 2400, 방어 22, 공격 22).
  * <ul>
  *   <li>평소에는 옥좌 앞에 서서 손님을 맞는다. 말을 걸면 용궁 이야기를 하고, 토끼발은 메기 신하에게 건네라고 한다.</li>
  *   <li>용왕이나 <b>메기 신하</b>를 때리면 노한다 (보스 체력바). 20초 동안 상대가 없으면 노여움을 풀고 옥좌로 돌아가 체력을 되찾는다.</li>
- *   <li>기술: 홀 내려치기, <b>해일</b>(앞쪽 부채꼴 10블록, 피해 14·밀쳐냄·느려짐), <b>물기둥</b>(상대 발밑과 둘레 다섯 곳이 1.5초 뒤 솟구침, 피해 12),
- *       체력 절반 아래에서 <b>용궁 수병</b>(삼지창 든 드라운드 4) 부르기 한 번, <b>용왕의 노여움</b>(벼락 셋, 피해 16).</li>
+ *   <li>기술: 홀 내려치기, <b>해일</b>(앞쪽 부채꼴 10블록, 피해 20·밀쳐냄·느려짐), <b>물기둥</b>(상대 발밑과 둘레 다섯 곳이 1.5초 뒤 솟구침, 피해 18),
+ *       체력 절반 아래에서 <b>용궁 수병</b>(삼지창 든 드라운드 4) 부르기 한 번, <b>용왕의 노여움</b>(벼락 셋, 피해 24).</li>
  *   <li>신수의 저항: 해로운 효과 시간 절반, 움직임 효과 막음, 기절 뒤 10초 면역. 물의 임금이라 물에 빠지지 않는다.</li>
  * </ul>
  */
@@ -76,17 +76,17 @@ public class DragonKingEntity extends PathfinderMob {
 
     public DragonKingEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
-        this.xpReward = 300;
+        this.xpReward = 1000;
         this.setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 1200.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.26)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.MAX_HEALTH, 2400.0)
+                .add(Attributes.ARMOR, 22.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
+                .add(Attributes.ATTACK_DAMAGE, 22.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5);
@@ -350,7 +350,7 @@ public class DragonKingEntity extends PathfinderMob {
                     Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
                     if (to.length() > 10.5 || to.length() < 0.01) continue;
                     if (to.normalize().dot(look) < Math.cos(Math.toRadians(40))) continue;
-                    if (e.hurtServer(level, src, 14.0f)) {
+                    if (e.hurtServer(level, src, 20.0f)) {
                         e.knockback(2.2, -to.x, -to.z);
                         e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                     }
@@ -362,7 +362,7 @@ public class DragonKingEntity extends PathfinderMob {
                     level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, g.x, g.y + 0.5, g.z, 40, 0.5, 2.0, 0.5, 0.3);
                     level.playSound(null, g.x, g.y, g.z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.HOSTILE, 2.0f, 0.8f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.6, 3.0, 1.6), this::isFoe)) {
-                        if (e.hurtServer(level, src, 12.0f)) {
+                        if (e.hurtServer(level, src, 18.0f)) {
                             e.setDeltaMovement(e.getDeltaMovement().add(0, 1.1, 0));
                             e.hurtMarked = true;
                         }
@@ -378,7 +378,7 @@ public class DragonKingEntity extends PathfinderMob {
                         level.addFreshEntity(bolt);
                     }
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.8, 3.0, 1.8), this::isFoe)) {
-                        e.hurtServer(level, this.damageSources().lightningBolt(), 16.0f);
+                        e.hurtServer(level, this.damageSources().lightningBolt(), 24.0f);
                     }
                 }
             }

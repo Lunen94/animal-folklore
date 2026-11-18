@@ -27,7 +27,13 @@ public class ParalysisEffect extends MobEffect {
 
     /** 마비 한 겹을 쌓는다. 다섯 겹이면 기절. */
     public static void addStack(ServerLevel level, LivingEntity entity) {
-        if (com.example.animalfolklore.item.ElementWard.resistsParalysis(entity)) {
+        addStack(level, entity, false);
+    }
+
+    /** @param pierce 기린의 번개: 번개를 두른 깃털 투구를 30% 무시한다. */
+    public static void addStack(ServerLevel level, LivingEntity entity, boolean pierce) {
+        if (com.example.animalfolklore.item.ElementWard.resistsParalysis(entity)
+                && !(pierce && entity.getRandom().nextFloat() < com.example.animalfolklore.qilin.QilinEntity.PIERCE)) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(),
                     3, 0.3, 0.4, 0.3, 0.05);
             return; // 번개를 두른 깃털 투구가 흘려보냈다

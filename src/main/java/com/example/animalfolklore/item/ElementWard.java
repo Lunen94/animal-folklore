@@ -89,7 +89,8 @@ public final class ElementWard {
     /** 불 피해를 부위마다 12.5%, 냉기 피해를 갑옷·바지마다 50% 줄인다 (주작의 열기·현무의 혹한은 보스 쪽에서 따로 계산). */
     public static void onDamage(LivingDamageEvent.Pre event) {
         var source = event.getSource();
-        if (source.is(DamageTypeTags.IS_LIGHTNING) && !source.is(com.example.animalfolklore.entity.AzureDragonEntity.STORM_DAMAGE)) {
+        if (source.is(DamageTypeTags.IS_LIGHTNING) && !source.is(com.example.animalfolklore.entity.AzureDragonEntity.STORM_DAMAGE)
+                && !source.is(com.example.animalfolklore.qilin.QilinEntity.THUNDER_DAMAGE)) {   // 기린의 번개는 보스 쪽에서 30% 무시해 계산
             int pieces = storm(event.getEntity());
             if (pieces > 0) {
                 event.setNewDamage(event.getNewDamage() * Math.max(0.0f, 1.0f - 0.5f * pieces));

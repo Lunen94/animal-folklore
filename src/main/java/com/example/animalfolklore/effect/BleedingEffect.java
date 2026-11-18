@@ -26,6 +26,9 @@ public class BleedingEffect extends MobEffect {
     /** 출혈을 건 플레이어 UUID (엔티티 영구 데이터). 효과가 끝나면 지운다. */
     public static final String OWNER = "animalfolklore_bleeding_owner";
 
+    /** 이 게임 시각까지 걸린 출혈은 쇠바늘 흰털을 30% 무시한다 (기린의 칼날바람). */
+    public static final String PIERCE_UNTIL = "animalfolklore_bleed_pierce_until";
+
     /** 최대 겹 수. 겹마다 1초에 피해 1 (3겹이면 3). */
     public static final int MAX_STACKS = 3;
 
@@ -70,7 +73,11 @@ public class BleedingEffect extends MobEffect {
         var type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE);
         DamageSource source = owner == null || owner == entity ? new DamageSource(type) : new DamageSource(type, owner, owner);
         // 쇠바늘 흰털 방어구: 부위마다 25% 덜 흐르고, 네 부위면 피가 흐르지 않는다
-        float amount = (1.0f + amplifier) * com.example.animalfolklore.item.ElementWard.auraFactor(com.example.animalfolklore.item.ElementWard.metal(entity));
+        float factor = com.example.animalfolklore.item.ElementWard.auraFactor(com.example.animalfolklore.item.ElementWard.metal(entity));
+        if (entity.getPersistentData().getLongOr(PIERCE_UNTIL, 0L) >= level.getGameTime()) {
+            factor = 1.0f - (1.0f - factor) * (1.0f - com.example.animalfolklore.qilin.QilinEntity.PIERCE);   // 기린의 출혈: 막이 30% 무시
+        }
+        float amount = (1.0f + amplifier) * factor;
         if (amount > 0.0f) {
             entity.hurtServer(level, source, amount);
         }

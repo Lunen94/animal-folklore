@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=east,filled=false": {
+      "model": "animalfolklore:block/qilin_altar_east"
+    },
+    "facing=east,filled=true": {
+      "model": "animalfolklore:block/qilin_altar_east_filled"
+    },
+    "facing=west,filled=false": {
+      "model": "animalfolklore:block/qilin_altar_west"
+    },
+    "facing=west,filled=true": {
+      "model": "animalfolklore:block/qilin_altar_west_filled"
+    },
+    "facing=south,filled=false": {
+      "model": "animalfolklore:block/qilin_altar_south"
+    },
+    "facing=south,filled=true": {
+      "model": "animalfolklore:block/qilin_altar_south_filled"
+    },
+    "facing=north,filled=false": {
+      "model": "animalfolklore:block/qilin_altar_north"
+    },
+    "facing=north,filled=true": {
+      "model": "animalfolklore:block/qilin_altar_north_filled"
+    }
+  }
+}

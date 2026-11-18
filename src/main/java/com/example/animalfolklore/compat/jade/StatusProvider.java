@@ -32,7 +32,7 @@ public enum StatusProvider implements IEntityComponentProvider, IServerDataProvi
 
     static boolean isBoss(Entity e) {
         return e instanceof VermilionBirdEntity || e instanceof AzureDragonEntity || e instanceof WhiteTigerEntity
-                || e instanceof BlackTortoiseEntity;
+                || e instanceof BlackTortoiseEntity || e instanceof com.example.animalfolklore.qilin.QilinEntity;
     }
 
     @Override

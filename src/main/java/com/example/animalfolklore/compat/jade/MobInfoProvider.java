@@ -38,7 +38,7 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
     private static final String KEY = "afMob";
 
     private enum Tier {
-        GUARDIAN(ChatFormatting.DARK_RED), MIDBOSS(ChatFormatting.GOLD), UPPER_ELITE(ChatFormatting.YELLOW),
+        GOD(ChatFormatting.LIGHT_PURPLE), GUARDIAN(ChatFormatting.DARK_RED), MIDBOSS(ChatFormatting.GOLD), UPPER_ELITE(ChatFormatting.YELLOW),
         ELITE(ChatFormatting.AQUA), NORMAL(ChatFormatting.WHITE);
 
         final ChatFormatting color;
@@ -90,7 +90,8 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
             Map.entry("mermaid", new Info(Tier.NORMAL, Attitude.NEUTRAL)),
             Map.entry("pincoya", new Info(Tier.ELITE, Attitude.FRIENDLY)),
             Map.entry("umibozu", new Info(Tier.ELITE, Attitude.HOSTILE)),
-            Map.entry("dragon_king", new Info(Tier.GUARDIAN, Attitude.NEUTRAL)),
+            Map.entry("dragon_king", new Info(Tier.GOD, Attitude.NEUTRAL)),
+            Map.entry("qilin", new Info(Tier.GOD, Attitude.HOSTILE)),
             Map.entry("catfish_minister", new Info(Tier.NORMAL, Attitude.FRIENDLY)),
             Map.entry("borovik", new Info(Tier.ELITE, Attitude.NEUTRAL)),
             Map.entry("milk_cap", new Info(Tier.NORMAL, Attitude.NEUTRAL)),
@@ -123,6 +124,8 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
         } else if (e instanceof WhiteTigerEntity b) {
             tag.putBoolean("p2", b.isPhaseTwo());
         } else if (e instanceof BlackTortoiseEntity b) {
+            tag.putBoolean("p2", b.isPhaseTwo());
+        } else if (e instanceof com.example.animalfolklore.qilin.QilinEntity b) {
             tag.putBoolean("p2", b.isPhaseTwo());
         } else if (e instanceof BulgasariEntity b) {
             tag.putInt("iron", b.getIronEaten());

@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1225019,
+    "separation": 16,
+    "spacing": 40,
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 6
+    }
+  },
+  "structures": [
+    {
+      "structure": "animalfolklore:qilin_temple",
+      "weight": 1
+    }
+  ]
+}

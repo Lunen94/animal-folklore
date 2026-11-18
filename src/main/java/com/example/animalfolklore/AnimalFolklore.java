@@ -33,6 +33,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.palace.PalaceRegistry.init(modEventBus);
         com.example.animalfolklore.mushroom.MushroomRegistry.init(modEventBus);   // 버섯들의 전쟁
         com.example.animalfolklore.ship.ShipRegistry.init(modEventBus);   // 대형 선박
+        com.example.animalfolklore.qilin.QilinRegistry.init(modEventBus);   // 기린 (신급 최종 보스)
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);

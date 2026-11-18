@@ -42,15 +42,16 @@ jobs:
           mkdir -p $SP/data/smoke/function $SP/data/minecraft/tags/function
           echo '{"pack":{"description":"smoke","pack_format":94,"min_format":94,"max_format":200}}' > $SP/pack.mcmeta
           echo '{"values":["smoke:load"]}' > $SP/data/minecraft/tags/function/load.json
-          printf "forceload add -16 -16 96 128\nschedule function smoke:place 300t\n" > $SP/data/smoke/function/load.mcfunction
-          printf "place template animalfolklore:yonggung 0 100 0\nsummon animalfolklore:dragon_king 39 111 12\nsummon animalfolklore:catfish_minister 33 106 24\nsay SMOKE placed\nexecute if block 39 100 60 minecraft:blue_concrete run say SMOKE path ok\nexecute if block 39 110 25 minecraft:air run say SMOKE hall air ok\nexecute if block 39 106 36 minecraft:mangrove_door run say SMOKE door ok\n" > $SP/data/smoke/function/place.mcfunction
+          printf "forceload add -16 -16 96 128\nexecute in minecraft:the_end run forceload add 1984 1984 2112 2112\nschedule function smoke:place 300t\n" > $SP/data/smoke/function/load.mcfunction
+          printf "place template animalfolklore:yonggung 0 100 0\nsummon animalfolklore:dragon_king 39 111 12\nsummon animalfolklore:catfish_minister 33 106 24\nsay SMOKE placed\nexecute if block 39 100 60 minecraft:blue_concrete run say SMOKE path ok\nexecute if block 39 110 25 minecraft:air run say SMOKE hall air ok\nexecute if block 39 106 36 minecraft:mangrove_door run say SMOKE door ok\nexecute in minecraft:the_end run place template animalfolklore:qilin_temple 2000 54 2000\nexecute in minecraft:the_end if block 2092 82 2050 animalfolklore:qilin_altar[facing=east] run say SMOKE qilin altar ok\nexecute in minecraft:the_end if block 2050 80 2050 minecraft:gold_block run say SMOKE qilin center ok\nexecute in minecraft:the_end run summon animalfolklore:qilin 2050 81 2050\nexecute in minecraft:the_end run summon minecraft:iron_golem 2050 81 2058 {PersistenceRequired:1b}\nexecute in minecraft:the_end as @e[type=animalfolklore:qilin] run damage @s 5 minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1]\nschedule function smoke:qilin 600t\n" > $SP/data/smoke/function/place.mcfunction
+          printf "execute in minecraft:the_end if entity @e[type=animalfolklore:qilin] run say SMOKE qilin alive\nsay SMOKE qilin done\n" > $SP/data/smoke/function/qilin.mcfunction
           nohup ./gradlew runServer --no-daemon < /dev/null > server.log 2>&1 &
           for i in $(seq 1 150); do
             sleep 4
             if grep -q "Done (" server.log; then echo "server started"; break; fi
             if grep -qE "Crash report|Failed to start|BUILD FAILED" server.log; then echo "server failed"; break; fi
           done
-          for i in $(seq 1 20); do sleep 3; if grep -q "SMOKE door\|SMOKE placed" server.log; then sleep 3; break; fi; done
+          for i in $(seq 1 50); do sleep 3; if grep -q "SMOKE qilin done" server.log; then sleep 3; break; fi; done
           grep -n "SMOKE" server.log || echo "no smoke output"
           pkill -f java || true
           sleep 3
