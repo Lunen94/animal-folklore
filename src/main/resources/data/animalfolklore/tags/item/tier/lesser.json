@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:heatproof_scale_helmet",
+    "animalfolklore:heatproof_scale_chestplate",
+    "animalfolklore:heatproof_scale_leggings",
+    "animalfolklore:heatproof_scale_boots",
+    "animalfolklore:bristle_fur_helmet",
+    "animalfolklore:bristle_fur_chestplate",
+    "animalfolklore:bristle_fur_leggings",
+    "animalfolklore:bristle_fur_boots",
+    "animalfolklore:flowing_frost_helmet",
+    "animalfolklore:flowing_frost_chestplate",
+    "animalfolklore:flowing_frost_leggings",
+    "animalfolklore:flowing_frost_boots",
+    "animalfolklore:storm_feather_helmet",
+    "animalfolklore:storm_feather_chestplate",
+    "animalfolklore:storm_feather_leggings",
+    "animalfolklore:storm_feather_boots",
+    "animalfolklore:flame_scale_sword",
+    "animalfolklore:iron_bristle_sword",
+    "animalfolklore:frost_diamond_sword",
+    "animalfolklore:storm_wind_sword"
+  ]
+}

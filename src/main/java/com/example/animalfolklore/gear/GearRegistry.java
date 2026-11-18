@@ -38,8 +38,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 신수 장비: 사방신 장비 4부위 (네더라이트 + 사방신 재료, 대장장이 작업대) → 기린 장비 4부위 (사방신 장비 + 기린의 비늘),
- * 한계 돌파석, 신수 단조 견본, 새 마법부여 (신수 사냥 · 갑옷 꿰뚫기), 오행 상극.
+ * 신수 장비 진화 (대장장이 작업대, 견본 없이):
+ * 네더라이트 + 하위 신수의 혼 → 하위 신수 장비(막이 방어구·하위 검) → + 신수의 혼(검은 사방의 혼) → 사방신 장비·사신검 → + 기린의 혼 → 기린 장비·기린검.
+ * 진화할수록 마법부여 최대 단계가 오른다 ({@link TierEnchant}). 새 마법부여 (신수 사냥 · 갑옷 꿰뚫기), 오행 상극.
  */
 public final class GearRegistry {
     private GearRegistry() {}
@@ -94,18 +95,56 @@ public final class GearRegistry {
     public static final DeferredItem<TooltipItem> QILIN_LEGGINGS = piece("qilin_leggings", QILIN, ArmorType.LEGGINGS, false, Rarity.EPIC);
     public static final DeferredItem<TooltipItem> QILIN_BOOTS = piece("qilin_boots", QILIN, ArmorType.BOOTS, false, Rarity.EPIC);
 
-    // ---- 재료 ----
-    /** 신수 단조 견본: 대장장이 작업대에서 네더라이트 장비를 사방신 장비로, 사방신 장비를 기린 장비로 올린다. */
-    public static final DeferredItem<TooltipItem> DIVINE_TEMPLATE = ModItems.ITEMS.registerItem("divine_smithing_template",
-            p -> new TooltipItem(p, "divine_smithing_template", 2), p -> p.rarity(Rarity.EPIC).fireResistant());
-    /** 한계 돌파석: 모루에서 마법부여를 상한보다 한 단 더 (상한 +2까지). */
-    public static final DeferredItem<TooltipItem> LIMIT_BREAK_STONE = ModItems.ITEMS.registerItem("limit_break_stone",
-            p -> new TooltipItem(p, "limit_break_stone", 3), p -> p.rarity(Rarity.EPIC).fireResistant()
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
-    /** 신수의 돌파석: 기린의 비늘로 만든다. 상한의 두 배까지. */
-    public static final DeferredItem<TooltipItem> QILIN_BREAK_STONE = ModItems.ITEMS.registerItem("qilin_break_stone",
-            p -> new TooltipItem(p, "qilin_break_stone", 3), p -> p.rarity(Rarity.EPIC).fireResistant()
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    // ---- 혼 (진화 재료) ----
+    /** 하위 신수의 혼: 상급 엘리트 재료 8 + 다이아몬드. 네더라이트 장비를 하위 신수 장비로. */
+    public static final DeferredItem<TooltipItem> LESSER_SOUL_FIRE = soul("lesser_soul_fire", Rarity.RARE);
+    public static final DeferredItem<TooltipItem> LESSER_SOUL_METAL = soul("lesser_soul_metal", Rarity.RARE);
+    public static final DeferredItem<TooltipItem> LESSER_SOUL_WATER = soul("lesser_soul_water", Rarity.RARE);
+    public static final DeferredItem<TooltipItem> LESSER_SOUL_WOOD = soul("lesser_soul_wood", Rarity.RARE);
+    /** 신수의 혼: 보스 재료 4 + 다이아몬드 블록. 하위 신수 장비를 사방신 장비로. */
+    public static final DeferredItem<TooltipItem> VERMILION_SOUL = soul("vermilion_soul", Rarity.EPIC);
+    public static final DeferredItem<TooltipItem> BLACK_TORTOISE_SOUL = soul("black_tortoise_soul", Rarity.EPIC);
+    public static final DeferredItem<TooltipItem> WHITE_TIGER_SOUL = soul("white_tiger_soul", Rarity.EPIC);
+    public static final DeferredItem<TooltipItem> AZURE_DRAGON_SOUL = soul("azure_dragon_soul", Rarity.EPIC);
+    /** 사방의 혼: 신수의 혼 넷을 합친 것. 하위 검을 사신검으로. */
+    public static final DeferredItem<TooltipItem> FOUR_GUARDIAN_SOUL = soul("four_guardian_soul", Rarity.EPIC);
+    /** 기린의 혼: 기린의 비늘 4 + 다이아몬드 블록. 사방신 장비·사신검을 기린 장비·기린검으로. */
+    public static final DeferredItem<TooltipItem> QILIN_SOUL = soul("qilin_soul", Rarity.EPIC);
+
+    private static DeferredItem<TooltipItem> soul(String name, Rarity r) {
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 2), p -> p.rarity(r).fireResistant()
+                .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    }
+
+    // ---- 검 (네더라이트 8 → 하위 10 → 사신검 13 → 기린검 16) ----
+    public static final net.minecraft.world.item.ToolMaterial DIVINE_TOOL = new net.minecraft.world.item.ToolMaterial(
+            net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 3000, 9.0f, 4.0f, 18,
+            TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_four_guardian_sword")));
+    public static final net.minecraft.world.item.ToolMaterial QILIN_TOOL = new net.minecraft.world.item.ToolMaterial(
+            net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0f, 4.0f, 22,
+            TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_qilin_armor")));
+    /** 화염 비늘 검 (불): 벨 때마다 4초 불. */
+    public static final DeferredItem<TooltipItem> FLAME_SCALE_SWORD = ModItems.ITEMS.registerItem("flame_scale_sword",
+            p -> new TooltipItem(p, "flame_scale_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
+    /** 쇠바늘 검 (쇠): 벨 때마다 3초 출혈. */
+    public static final DeferredItem<TooltipItem> IRON_BRISTLE_SWORD = ModItems.ITEMS.registerItem("iron_bristle_sword",
+            p -> new TooltipItem(p, "iron_bristle_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
+    /** 사신검 (四神劍): 피해 13. 벨 때마다 30% 확률로 불·서리·마비·출혈 가운데 하나. */
+    public static final DeferredItem<TooltipItem> FOUR_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("four_guardian_sword",
+            p -> new TooltipItem(p, "four_guardian_sword", 3), p -> p.sword(DIVINE_TOOL, 8.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
+    /** 기린검: 피해 16, 흙 속성. 벨 때마다 40% 확률로 두 가지 기운. */
+    public static final DeferredItem<TooltipItem> QILIN_SWORD = ModItems.ITEMS.registerItem("qilin_sword",
+            p -> new TooltipItem(p, "qilin_sword", 3), p -> p.sword(QILIN_TOOL, 11.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
+
+    // ---- 진화 단계 (마법부여 최대 단계가 오른다) ----
+    public static final TagKey<Item> TIER_LESSER = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/lesser"));
+    public static final TagKey<Item> TIER_DIVINE = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/divine"));
+    public static final TagKey<Item> TIER_QILIN = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/qilin"));
+
+    /** 하위 +1, 사방신 +2, 기린 +3, 그 밖 0. */
+    public static int tierBonus(ItemStack s) {
+        return s.is(TIER_QILIN) ? 3 : s.is(TIER_DIVINE) ? 2 : s.is(TIER_LESSER) ? 1 : 0;
+    }
 
     // ---- 마법부여 ----
     public static final ResourceKey<Enchantment> DIVINE_BANE = ResourceKey.create(Registries.ENCHANTMENT, AnimalFolklore.id("divine_bane"));
@@ -176,8 +215,10 @@ public final class GearRegistry {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
-                QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS, DIVINE_TEMPLATE, LIMIT_BREAK_STONE, QILIN_BREAK_STONE);
+        return List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+                WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
+                BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
+                QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS);
     }
 
     public static void init(IEventBus modBus) {
@@ -186,19 +227,18 @@ public final class GearRegistry {
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onApplicable);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onDeath);
-        NeoForge.EVENT_BUS.addListener(LimitBreak::onAnvil);
+        NeoForge.EVENT_BUS.addListener(TierEnchant::onAnvil);
     }
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var it : List.of(BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
-                    QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS)) event.accept(it);
+                    QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS,
+                    FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(DIVINE_TEMPLATE); event.accept(LIMIT_BREAK_STONE); event.accept(QILIN_BREAK_STONE);
+            for (var it : List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+                    WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL)) event.accept(it);
         }
     }
 
-    static Holder<Attribute> unused() {
-        return Attributes.ARMOR;
-    }
 }

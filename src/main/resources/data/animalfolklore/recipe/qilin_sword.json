@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "animalfolklore:qilin_horn",
+  "base": "animalfolklore:four_guardian_sword",
+  "addition": "animalfolklore:qilin_soul",
+  "result": {
+    "id": "animalfolklore:qilin_sword"
+  }
+}

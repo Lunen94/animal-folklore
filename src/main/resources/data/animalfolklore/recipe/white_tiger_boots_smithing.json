@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:divine_smithing_template",
-  "base": "minecraft:netherite_boots",
-  "addition": "animalfolklore:white_tiger_claw",
-  "result": {
-    "id": "animalfolklore:white_tiger_boots"
-  }
-}

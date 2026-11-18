@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "FDF",
+    "SFS"
+  ],
+  "key": {
+    "S": "animalfolklore:frozen_armor_shard",
+    "F": "animalfolklore:soaked_sobok",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "animalfolklore:lesser_soul_water",
+    "count": 1
+  }
+}

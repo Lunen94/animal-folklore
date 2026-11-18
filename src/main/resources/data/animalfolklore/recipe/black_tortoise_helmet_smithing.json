@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:divine_smithing_template",
-  "base": "minecraft:netherite_helmet",
-  "addition": "animalfolklore:black_tortoise_shell",
-  "result": {
-    "id": "animalfolklore:black_tortoise_helmet"
-  }
-}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:heatproof_scale_leggings",
+  "addition": "animalfolklore:azure_dragon_soul",
+  "result": {
+    "id": "animalfolklore:azure_dragon_leggings"
+  }
+}

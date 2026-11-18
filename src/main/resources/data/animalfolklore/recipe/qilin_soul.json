@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MDM",
+    " M "
+  ],
+  "key": {
+    "M": "animalfolklore:qilin_scale",
+    "D": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "animalfolklore:qilin_soul",
+    "count": 1
+  }
+}

@@ -1,18 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "SFS",
-    "FDF",
-    "SFS"
-  ],
-  "key": {
-    "S": "animalfolklore:salamander_scale",
-    "F": "animalfolklore:fire_rat_fur",
-    "D": "minecraft:diamond_boots"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_boots",
+  "addition": "animalfolklore:lesser_soul_fire",
   "result": {
-    "id": "animalfolklore:heatproof_scale_boots",
-    "count": 1
+    "id": "animalfolklore:heatproof_scale_boots"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MDM",
+    " M "
+  ],
+  "key": {
+    "M": "animalfolklore:vermilion_plume",
+    "D": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "animalfolklore:vermilion_soul",
+    "count": 1
+  }
+}

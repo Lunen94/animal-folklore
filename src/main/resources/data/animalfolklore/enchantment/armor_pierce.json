@@ -2,9 +2,9 @@
   "description": {
     "translate": "enchantment.animalfolklore.armor_pierce"
   },
-  "supported_items": "#animalfolklore:enchantable/divine_weapon",
+  "supported_items": "#animalfolklore:enchantable/pierce_weapon",
   "weight": 2,
-  "max_level": 4,
+  "max_level": 10,
   "min_cost": {
     "base": 10,
     "per_level_above_first": 9

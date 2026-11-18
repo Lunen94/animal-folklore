@@ -228,7 +228,7 @@ public final class ModItems {
 
     private static DeferredItem<TooltipItem> frostPiece(String name, ArmorType type) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
-            Item.Properties p = props.humanoidArmor(FLOWING_FROST_MATERIAL, type).rarity(Rarity.RARE);
+            Item.Properties p = props.humanoidArmor(FLOWING_FROST_MATERIAL, type).rarity(Rarity.RARE).fireResistant();
             if (type == ArmorType.BOOTS) {
                 // 신발: 물갈퀴 III만큼 물속에서 빠르다 (기본 방어 능력치는 그대로 두고 덧붙인다)
                 net.minecraft.world.entity.EquipmentSlotGroup feet = net.minecraft.world.entity.EquipmentSlotGroup.FEET;
@@ -236,7 +236,7 @@ public final class ModItems {
                         .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                                 net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
                         .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
+                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
                         .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                                 net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 0.1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
                         .add(net.minecraft.world.entity.ai.attributes.Attributes.WATER_MOVEMENT_EFFICIENCY, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
@@ -256,7 +256,7 @@ public final class ModItems {
     public static final DeferredItem<Item> SOAKED_SOBOK = ITEMS.registerSimpleItem("soaked_sobok");
     /** 냉기 다이아몬드 검: 다이아몬드 검(피해 7) + 벨 때마다 냉기 피해 4·느려짐·서리. */
     public static final DeferredItem<TooltipItem> FROST_DIAMOND_SWORD = ITEMS.registerItem("frost_diamond_sword",
-            props -> new TooltipItem(props, "frost_diamond_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0f, -2.4f));
+            props -> new TooltipItem(props, "frost_diamond_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
 
     public static final DeferredItem<SpawnEggItem> DRAUGR_SPAWN_EGG =
             ITEMS.registerItem("draugr_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.DRAUGR.get())));
@@ -274,7 +274,7 @@ public final class ModItems {
 
     private static DeferredItem<TooltipItem> stormPiece(String name, ArmorType type) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
-            Item.Properties p = props.humanoidArmor(STORM_FEATHER_MATERIAL, type).rarity(Rarity.RARE);
+            Item.Properties p = props.humanoidArmor(STORM_FEATHER_MATERIAL, type).rarity(Rarity.RARE).fireResistant();
             if (type == ArmorType.BOOTS) {
                 // 신발: 가벼운 착지 (안전한 낙하 거리 +6, 낙하 피해 절반). 느린 낙하는 RelicEvents에서.
                 p = p.attributes(bootsWith(
@@ -298,7 +298,7 @@ public final class ModItems {
         var add = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
         return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.0, add), feet)
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.0, add), feet)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.5, add), feet)
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 0.1, add), feet)
                 .add(a1, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id1, v1, o1), feet)
                 .add(a2, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id2, v2, o2), feet)
@@ -314,7 +314,7 @@ public final class ModItems {
     public static final DeferredItem<Item> HARPY_TALON = ITEMS.registerSimpleItem("harpy_talon");
     /** 번개를 두른 바람의 검: 다이아몬드 검(피해 7) + 벨 때마다 번개 피해 4·바람에 밀침·마비 25%. */
     public static final DeferredItem<TooltipItem> STORM_WIND_SWORD = ITEMS.registerItem("storm_wind_sword",
-            props -> new TooltipItem(props, "storm_wind_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0f, -2.4f));
+            props -> new TooltipItem(props, "storm_wind_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
 
     public static final DeferredItem<SpawnEggItem> RAIJU_SPAWN_EGG =
             ITEMS.registerItem("raiju_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.RAIJU.get())));
@@ -328,7 +328,7 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> POLUDNITSA_SPAWN_EGG =
             ITEMS.registerItem("poludnitsa_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.POLUDNITSA.get())));
 
-    /** 네더라이트와 같은 방어(투구 3·갑옷 8·바지 6·신발 3, 강도 3, 밀치기 저항 0.1)·내구도(37배)·마법부여(15). */
+    /** 하위 신수 방어구: 네더라이트 + 하위 신수의 혼. 방어는 네더라이트와 같고(3·8·6·3) 강도 3.5, 내구도 40배, 마법부여 16. */
     private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
         java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
         defense.put(ArmorType.BOOTS, 3);
@@ -336,15 +336,14 @@ public final class ModItems {
         defense.put(ArmorType.CHESTPLATE, 8);
         defense.put(ArmorType.HELMET, 3);
         defense.put(ArmorType.BODY, 11);
-        return new ArmorMaterial(37, defense, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.1f, repair,
+        return new ArmorMaterial(40, defense, 16, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.5f, 0.1f, repair,
                 ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
     }
 
     private static DeferredItem<TooltipItem> wardPiece(String name, ArmorMaterial material, ArmorType type, boolean fireproof) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name.startsWith("heatproof") ? "heatproof_scale_armor" : "bristle_fur_armor", 3),
                 props -> {
-                    Item.Properties p = props.humanoidArmor(material, type).rarity(Rarity.RARE);
-                    return fireproof ? p.fireResistant() : p;
+                    return props.humanoidArmor(material, type).rarity(Rarity.RARE).fireResistant();   // 네더라이트에서 진화
                 });
     }
 

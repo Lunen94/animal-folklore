@@ -1,18 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "SFS",
-    "FDF",
-    "SFS"
-  ],
-  "key": {
-    "S": "animalfolklore:salamander_scale",
-    "F": "animalfolklore:fire_rat_fur",
-    "D": "minecraft:diamond_leggings"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:lesser_soul_fire",
   "result": {
-    "id": "animalfolklore:heatproof_scale_leggings",
-    "count": 1
+    "id": "animalfolklore:heatproof_scale_leggings"
   }
 }

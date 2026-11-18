@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:bristle_fur_leggings",
+  "addition": "animalfolklore:azure_dragon_soul",
+  "result": {
+    "id": "animalfolklore:azure_dragon_leggings"
+  }
+}

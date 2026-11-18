@@ -127,12 +127,12 @@ public final class DivineGearEvents {
         }
         Entity attacker = source.getEntity();
         ItemStack weapon = source.getWeaponItem();
-        // 갑옷 꿰뚫기: 상대 방어를 단계마다 15% 무시 (최대 4단계 60%, 한계 돌파하면 더)
-        if (weapon != null && !weapon.isEmpty()) {
+        // 갑옷 꿰뚫기 (검·활): 상대 방어가 줄여 주는 피해를 단계마다 3% 무시 (X = 30%)
+        if (weapon != null && !weapon.isEmpty() && attacker != null) {
             var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(GearRegistry.ARMOR_PIERCE);
             int lvl = holder.map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
             if (lvl > 0) {
-                float keep = Math.max(0.0f, 1.0f - 0.15f * lvl);
+                float keep = Math.max(0.7f, 1.0f - 0.03f * lvl);
                 event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> reduction * keep);
             }
         }
@@ -144,6 +144,10 @@ public final class DivineGearEvents {
                 level.sendParticles(ElementCycle.particle(living, weapon), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
                         10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
             }
+        }
+        // 검의 기운 (근접): 화염 비늘 검 불, 쇠바늘 검 출혈, 사신검 30% 하나, 기린검 40% 둘
+        if (attacker instanceof LivingEntity living && source.getDirectEntity() == living && weapon != null && !victim.isDeadOrDying()) {
+            SwordProcs.onHit(level, living, weapon, victim);
         }
         // 백호 신발: 근접 공격에 25% 출혈 3초
         if (attacker instanceof Player p && source.getDirectEntity() == p && GearRegistry.tigerBoots(p) && p.getRandom().nextFloat() < 0.25f) {

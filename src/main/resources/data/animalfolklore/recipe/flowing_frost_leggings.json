@@ -1,18 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "SFS",
-    "FDF",
-    "SFS"
-  ],
-  "key": {
-    "S": "animalfolklore:frozen_armor_shard",
-    "F": "animalfolklore:soaked_sobok",
-    "D": "minecraft:diamond_leggings"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:lesser_soul_water",
   "result": {
-    "id": "animalfolklore:flowing_frost_leggings",
-    "count": 1
+    "id": "animalfolklore:flowing_frost_leggings"
   }
 }

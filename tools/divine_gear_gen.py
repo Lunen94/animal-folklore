@@ -160,28 +160,47 @@ def textures():
             "humanoid": [{"texture": f"{NS}:{s}"}], "wings": [{"texture": f"{NS}:phoenix_wings"}]}})
     for name, (s, piece) in PIECES.items():
         save_item(name, icon(s, piece, "winged" in name))
-    # 신수 단조 견본: 네더라이트 견본 모양 + 오방색 테
-    T = Tex(16, 16, 9)
-    for x in range(3, 13):
-        for y in range(1, 15):
-            edge = x in (3, 12) or y in (1, 14)
-            c = [(60, 120, 230), (230, 60, 50), (240, 240, 240), (40, 34, 50)][(x + y) % 4] if edge else (52, 48, 56) if (x * y) % 5 else (90, 84, 96)
-            T.px(x, y, c, 3)
-    for x, y in ((7, 5), (8, 5), (6, 6), (9, 6), (7, 7), (8, 7), (7, 8), (8, 8), (6, 9), (9, 9), (7, 10), (8, 10)):
-        T.px(x, y, (238, 196, 60), 2)
-    outline(T, (20, 18, 24)); save_item("divine_smithing_template", T.img)
-
-    def stone(name, core, glow):
-        T = Tex(16, 16, len(name))
+    # 혼: 빛나는 불꽃 모양 구슬 (속성 빛깔)
+    def soul(name, core, glow, ring=None):
+        T = Tex(16, 16, len(name) * 3)
         for x in range(16):
             for y in range(16):
-                d = abs(x - 7.5) / 5.5 + abs(y - 7.5) / 7.0
-                if d <= 1:
-                    c = glow if d < 0.35 else core if (x + y) % 3 else tuple(min(255, v + 40) for v in core)
-                    T.px(x, y, c, 3)
-        outline(T, (24, 20, 30)); save_item(name, T.img)
-    stone("limit_break_stone", (110, 60, 170), (255, 220, 120))
-    stone("qilin_break_stone", (40, 140, 100), (255, 250, 200))
+                dx, dy = (x - 7.5) / 5.0, (y - 9.0) / 5.0
+                flame = y < 9 and abs(x - 7.5) < (y - 1) * 0.55
+                if dx * dx + dy * dy <= 1 or flame:
+                    d = math.hypot(dx, dy)
+                    c = glow if d < 0.45 else core
+                    if ring and d > 0.8 and not flame:
+                        c = ring[(x + y) % len(ring)]
+                    T.px(x, y, c, 4)
+        outline(T, (20, 18, 28)); save_item(name, T.img)
+    soul("lesser_soul_fire", (220, 80, 30), (255, 210, 120))
+    soul("lesser_soul_metal", (170, 176, 186), (250, 250, 255))
+    soul("lesser_soul_water", (60, 120, 200), (200, 240, 255))
+    soul("lesser_soul_wood", (70, 150, 90), (250, 230, 110))
+    soul("vermilion_soul", (200, 30, 30), (255, 220, 90), [(238, 196, 60)])
+    soul("black_tortoise_soul", (30, 40, 60), (120, 210, 190), [(238, 196, 60)])
+    soul("white_tiger_soul", (230, 230, 230), (255, 255, 255), [(30, 30, 34), (238, 196, 60)])
+    soul("azure_dragon_soul", (40, 90, 200), (190, 230, 255), [(238, 196, 60)])
+    soul("four_guardian_soul", (110, 80, 150), (255, 240, 200), [(60, 120, 230), (230, 60, 50), (240, 240, 240), (40, 34, 50)])
+    soul("qilin_soul", (60, 150, 110), (255, 236, 150), [(238, 196, 60), (236, 110, 40)])
+
+    # 검: 날·가드·손잡이
+    def sword(name, blade, edge, guard, grip, gem=None):
+        T = Tex(16, 16, len(name))
+        for i in range(10):            # 날 (오른쪽 위로)
+            x, y = 5 + i, 10 - i
+            T.px(x, y, blade, 3); T.px(x - 1, y, edge, 3); T.px(x, y + 1, edge if i < 9 else blade, 3)
+        for k in range(-2, 3):         # 가드
+            T.px(4 + k, 11 + k, guard, 2)
+        for i in range(3):             # 손잡이
+            T.px(3 - i, 12 + i, grip, 2)
+        if gem: T.px(4, 11, gem, 0)
+        outline(T, (20, 18, 24)); save_item(name, T.img)
+    sword("flame_scale_sword", (226, 96, 40), (255, 190, 90), (60, 40, 36), (90, 40, 30), (255, 230, 120))
+    sword("iron_bristle_sword", (186, 192, 202), (240, 244, 250), (90, 96, 106), (220, 214, 200), (154, 14, 20))
+    sword("four_guardian_sword", (200, 210, 230), (255, 255, 255), (238, 196, 60), (60, 40, 70), (110, 80, 150))
+    sword("qilin_sword", (150, 220, 170), (255, 250, 210), (238, 196, 60), (36, 112, 84), (236, 110, 40))
 
 
 # ------------------------------------------------------------------ 데이터
@@ -211,9 +230,9 @@ def data():
     tag("minecraft/tags/item/leg_armor.json", ns("azure_dragon_leggings", "qilin_leggings"))
     tag("minecraft/tags/item/foot_armor.json", ns("white_tiger_boots", "qilin_boots"))
     # 오행
-    el_items = {"water": ns("frost_diamond_sword", "black_tortoise_helmet"), "fire": ns("vermilion_chestplate", "vermilion_winged_chestplate"),
-                "metal": ns("bristle_mace", "white_tiger_boots"), "wood": ns("storm_wind_sword", "azure_dragon_leggings"),
-                "earth": ns("qilin_helmet", "qilin_chestplate", "qilin_winged_chestplate", "qilin_leggings", "qilin_boots")}
+    el_items = {"water": ns("frost_diamond_sword", "black_tortoise_helmet"), "fire": ns("flame_scale_sword", "vermilion_chestplate", "vermilion_winged_chestplate"),
+                "metal": ns("bristle_mace", "iron_bristle_sword", "white_tiger_boots"), "wood": ns("storm_wind_sword", "azure_dragon_leggings"),
+                "earth": ns("qilin_helmet", "qilin_chestplate", "qilin_winged_chestplate", "qilin_leggings", "qilin_boots", "qilin_sword")}
     el_mobs = {"water": ns("black_tortoise", "dragon_king", "draugr", "water_ghost"), "fire": ns("vermilion_bird", "salamander", "fire_rat"),
                "metal": ns("white_tiger", "bulgasari", "jangsanbeom"), "wood": ns("azure_dragon", "raiju", "harpy"), "earth": ns("qilin")}
     for e in el_items:
@@ -223,46 +242,73 @@ def data():
     # 마법부여
     tag(f"{NS}/tags/item/enchantable/divine_weapon.json", ["#minecraft:enchantable/sharp_weapon", "#minecraft:enchantable/bow",
                                                          "#minecraft:enchantable/crossbow", "#minecraft:enchantable/trident", "#minecraft:enchantable/mace"])
+    tag(f"{NS}/tags/item/enchantable/pierce_weapon.json", ["#minecraft:enchantable/sword", "#minecraft:enchantable/bow"])
     wjson(os.path.join(D, "enchantment", "divine_bane.json"), {
         "description": {"translate": "enchantment.animalfolklore.divine_bane"},
         "supported_items": f"#{NS}:enchantable/divine_weapon", "weight": 2, "max_level": 5,
         "min_cost": {"base": 5, "per_level_above_first": 8}, "max_cost": {"base": 25, "per_level_above_first": 8},
         "anvil_cost": 4, "slots": ["mainhand"], "exclusive_set": "#minecraft:exclusive_set/damage",
-        "effects": {"minecraft:damage": [{"effect": {"type": "minecraft:add", "value": {"type": "minecraft:linear", "base": 3.0, "per_level_above_first": 3.0}},
+        "effects": {"minecraft:damage": [{"effect": {"type": "minecraft:add", "value": {"type": "minecraft:linear", "base": 1.5, "per_level_above_first": 1.5}},
                                           "requirements": {"condition": "minecraft:entity_properties", "entity": "this",
                                                            "predicate": {"type": f"#{NS}:divine_beasts"}}}]}})
     wjson(os.path.join(D, "enchantment", "armor_pierce.json"), {
         "description": {"translate": "enchantment.animalfolklore.armor_pierce"},
-        "supported_items": f"#{NS}:enchantable/divine_weapon", "weight": 2, "max_level": 4,
+        "supported_items": f"#{NS}:enchantable/pierce_weapon", "weight": 2, "max_level": 10,
         "min_cost": {"base": 10, "per_level_above_first": 9}, "max_cost": {"base": 40, "per_level_above_first": 9},
         "anvil_cost": 4, "slots": ["mainhand"], "effects": {}})
     tag("minecraft/tags/enchantment/exclusive_set/damage.json", ns("divine_bane"))
     tag("minecraft/tags/enchantment/in_enchanting_table.json", ns("divine_bane", "armor_pierce"))
     tag("minecraft/tags/enchantment/non_treasure.json", ns("divine_bane", "armor_pierce"))
     tag("minecraft/tags/enchantment/tradeable.json", ns("divine_bane", "armor_pierce"))
+    # 진화 단계 태그 (마법부여 최대 단계)
+    wards = [f"{st}_{pc}" for st in ("heatproof_scale", "bristle_fur", "flowing_frost", "storm_feather") for pc in ("helmet", "chestplate", "leggings", "boots")]
+    tag(f"{NS}/tags/item/tier/lesser.json", ns(*wards, "flame_scale_sword", "iron_bristle_sword", "frost_diamond_sword", "storm_wind_sword"))
+    tag(f"{NS}/tags/item/tier/divine.json", ns("black_tortoise_helmet", "vermilion_chestplate", "vermilion_winged_chestplate", "azure_dragon_leggings",
+                                               "white_tiger_boots", "four_guardian_sword"))
+    tag(f"{NS}/tags/item/tier/qilin.json", ns("qilin_helmet", "qilin_chestplate", "qilin_winged_chestplate", "qilin_leggings", "qilin_boots", "qilin_sword"))
+    tag(f"{NS}/tags/item/repairs_four_guardian_sword.json", ns("vermilion_plume", "black_tortoise_shell", "white_tiger_claw", "azure_dragon_scale"))
+    tag("minecraft/tags/item/swords.json", ns("flame_scale_sword", "iron_bristle_sword", "four_guardian_sword", "qilin_sword"))
     # 조합법
     R = os.path.join(D, "recipe")
-    wjson(os.path.join(R, "divine_smithing_template.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
-          "pattern": [" M ", "MNM", " M "], "key": {"M": f"#{NS}:divine_materials", "N": "minecraft:netherite_scrap"},
-          "result": {"id": f"{NS}:divine_smithing_template", "count": 1}})
-    wjson(os.path.join(R, "limit_break_stone.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
-          "ingredients": [f"#{NS}:guardian_materials", f"#{NS}:guardian_materials", "minecraft:lapis_block", "minecraft:amethyst_shard"],
-          "result": {"id": f"{NS}:limit_break_stone", "count": 2}})
-    wjson(os.path.join(R, "qilin_break_stone.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
-          "ingredients": [f"{NS}:qilin_scale", f"{NS}:qilin_scale", "minecraft:diamond_block", "minecraft:echo_shard"],
-          "result": {"id": f"{NS}:qilin_break_stone", "count": 1}})
-    smith = [("netherite_helmet", "black_tortoise_shell", "black_tortoise_helmet"), ("netherite_chestplate", "vermilion_plume", "vermilion_chestplate"),
-             ("netherite_leggings", "azure_dragon_scale", "azure_dragon_leggings"), ("netherite_boots", "white_tiger_claw", "white_tiger_boots"),
-             (f"{NS}:black_tortoise_helmet", "qilin_scale", "qilin_helmet"), (f"{NS}:vermilion_chestplate", "qilin_scale", "qilin_chestplate"),
-             (f"{NS}:vermilion_winged_chestplate", "qilin_scale", "qilin_winged_chestplate"),
-             (f"{NS}:azure_dragon_leggings", "qilin_scale", "qilin_leggings"), (f"{NS}:white_tiger_boots", "qilin_scale", "qilin_boots")]
-    for base, add, out in smith:
-        wjson(os.path.join(R, f"{out}_smithing.json"), {"type": "minecraft:smithing_transform", "template": f"{NS}:divine_smithing_template",
-              "base": base if ":" in base else f"minecraft:{base}", "addition": f"{NS}:{add}", "result": {"id": f"{NS}:{out}"}})
+    shaped = lambda name, pat, key, out, n=1, cat="misc": wjson(os.path.join(R, f"{name}.json"), {"type": "minecraft:crafting_shaped", "category": cat,
+                                                                                               "pattern": pat, "key": key, "result": {"id": out, "count": n}})
+    smith = lambda name, base, add, out, tmpl=None: wjson(os.path.join(R, f"{name}.json"), dict(
+        {"type": "minecraft:smithing_transform"}, **({"template": tmpl} if tmpl else {}), base=base, addition=add, result={"id": out}))
+    # 1) 하위 신수의 혼: 상급 엘리트 재료 8 + 다이아몬드 (예전 막이 방어구 모양 그대로, 가운데만 다이아몬드)
+    lesser = {"fire": ("salamander_scale", "fire_rat_fur", "heatproof_scale"), "metal": ("iron_bristle", "jangsanbeom_fur", "bristle_fur"),
+              "water": ("frozen_armor_shard", "soaked_sobok", "flowing_frost"), "wood": ("harpy_feather", "raiju_tail", "storm_feather")}
+    for el, (a_, b_, st) in lesser.items():
+        shaped(f"lesser_soul_{el}", ["SFS", "FDF", "SFS"], {"S": f"{NS}:{a_}", "F": f"{NS}:{b_}", "D": "minecraft:diamond"}, f"{NS}:lesser_soul_{el}")
+        # 2) 네더라이트 방어구 + 하위 혼 → 하위 신수 방어구
+        for pc in ("helmet", "chestplate", "leggings", "boots"):
+            smith(f"{st}_{pc}", f"minecraft:netherite_{pc}", f"{NS}:lesser_soul_{el}", f"{NS}:{st}_{pc}")
+    # 하위 검: 네더라이트 검 + 하위 혼, 견본 자리에 그 검의 재료
+    for out, el, tmpl in (("flame_scale_sword", "fire", "salamander_scale"), ("iron_bristle_sword", "metal", "iron_bristle"),
+                          ("frost_diamond_sword", "water", "frost_bone"), ("storm_wind_sword", "wood", "harpy_talon")):
+        smith(out, "minecraft:netherite_sword", f"{NS}:lesser_soul_{el}", f"{NS}:{out}", f"{NS}:{tmpl}")
+    # 3) 신수의 혼: 보스 재료 4 + 다이아몬드 블록
+    for soul_, mat in (("vermilion_soul", "vermilion_plume"), ("black_tortoise_soul", "black_tortoise_shell"),
+                       ("white_tiger_soul", "white_tiger_claw"), ("azure_dragon_soul", "azure_dragon_scale")):
+        shaped(soul_, [" M ", "MDM", " M "], {"M": f"{NS}:{mat}", "D": "minecraft:diamond_block"}, f"{NS}:{soul_}")
+    wjson(os.path.join(R, "four_guardian_soul.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
+          "ingredients": ns("vermilion_soul", "black_tortoise_soul", "white_tiger_soul", "azure_dragon_soul"), "result": {"id": f"{NS}:four_guardian_soul", "count": 1}})
+    shaped("qilin_soul", [" M ", "MDM", " M "], {"M": f"{NS}:qilin_scale", "D": "minecraft:diamond_block"}, f"{NS}:qilin_soul")
+    # 하위 방어구 (어느 세트든 그 부위) + 신수의 혼 → 사방신 방어구
+    for pc, soul_, out in (("helmet", "black_tortoise_soul", "black_tortoise_helmet"), ("chestplate", "vermilion_soul", "vermilion_chestplate"),
+                           ("leggings", "azure_dragon_soul", "azure_dragon_leggings"), ("boots", "white_tiger_soul", "white_tiger_boots")):
+        for st in ("heatproof_scale", "bristle_fur", "flowing_frost", "storm_feather"):
+            smith(f"{out}_from_{st}", f"{NS}:{st}_{pc}", f"{NS}:{soul_}", f"{NS}:{out}")
+    # 하위 검 (어느 것이든) + 사방의 혼 → 사신검
+    for sw in ("flame_scale_sword", "iron_bristle_sword", "frost_diamond_sword", "storm_wind_sword"):
+        smith(f"four_guardian_sword_from_{sw}", f"{NS}:{sw}", f"{NS}:four_guardian_soul", f"{NS}:four_guardian_sword")
+    # 4) 사방신 장비 + 기린의 혼 → 기린 장비, 사신검 + 기린의 혼 (견본 자리에 기린의 뿔) → 기린검
+    for base, out in (("black_tortoise_helmet", "qilin_helmet"), ("vermilion_chestplate", "qilin_chestplate"), ("vermilion_winged_chestplate", "qilin_winged_chestplate"),
+                      ("azure_dragon_leggings", "qilin_leggings"), ("white_tiger_boots", "qilin_boots")):
+        smith(out, f"{NS}:{base}", f"{NS}:qilin_soul", f"{NS}:{out}")
+    smith("qilin_sword", f"{NS}:four_guardian_sword", f"{NS}:qilin_soul", f"{NS}:qilin_sword", f"{NS}:qilin_horn")
     # 날개 달기: 견본 자리에 불사조 날개
     for base, out in (("vermilion_chestplate", "vermilion_winged_chestplate"), ("qilin_chestplate", "qilin_winged_chestplate")):
-        wjson(os.path.join(R, f"{out}.json"), {"type": "minecraft:smithing_transform", "template": f"{NS}:phoenix_wings",
-              "base": f"{NS}:{base}", "addition": f"{NS}:phoenix_feather", "result": {"id": f"{NS}:{out}"}})
+        smith(out + "_wings", f"{NS}:{base}", f"{NS}:phoenix_feather", f"{NS}:{out}", f"{NS}:phoenix_wings")
 
 
 def lang():
@@ -277,9 +323,6 @@ def lang():
         "item.animalfolklore.qilin_winged_chestplate": "날개 돋친 기린의 갑옷",
         "item.animalfolklore.qilin_leggings": "기린의 각반",
         "item.animalfolklore.qilin_boots": "기린의 신발",
-        "item.animalfolklore.divine_smithing_template": "신수 단조 견본",
-        "item.animalfolklore.limit_break_stone": "한계 돌파석",
-        "item.animalfolklore.qilin_break_stone": "신수의 돌파석",
         "enchantment.animalfolklore.divine_bane": "신수 사냥",
         "enchantment.animalfolklore.armor_pierce": "갑옷 꿰뚫기",
         "message.animalfolklore.vermilion_rebirth": "주작의 불꽃 속에서 다시 일어났다! (%s분 뒤 다시)",
@@ -295,10 +338,49 @@ def lang():
         "qilin_winged_chestplate": ["날개 돋친 주작의 갑옷 능력 + 더 단단함", "오행: 흙 — 현무에게 1.5배", "기린 네 벌: 오행 조화 (사방신의 오라를 모두 막음)"],
         "qilin_leggings": ["청룡의 각반 능력 + 더 단단함", "오행: 흙 — 현무에게 1.5배", "기린 네 벌: 오행 조화 (사방신의 오라를 모두 막음)"],
         "qilin_boots": ["백호의 신발 능력 + 더 단단함", "오행: 흙 — 현무에게 1.5배", "기린 네 벌: 오행 조화 (사방신의 오라를 모두 막음)"],
-        "divine_smithing_template": ["대장장이 작업대: 네더라이트 장비 + 사방신 재료 → 사방신 장비", "사방신 장비 + 기린의 비늘 → 기린 장비"],
-        "limit_break_stone": ["모루 오른쪽에 넣으면 상한에 닿은 마법부여가 한 단 오른다", "상한 +2까지 (날카로움 VII, 보호 VI, 내구성 V)", "보호는 바닐라 한도 때문에 V 넘게는 효과가 작다"],
-        "qilin_break_stone": ["모루 오른쪽에 넣으면 상한에 닿은 마법부여가 한 단 오른다", "상한의 두 배까지 (날카로움 X, 보호 VIII, 내구성 VI)", "기린의 비늘로 만든다"],
     }
+    ko.update({
+        "item.animalfolklore.lesser_soul_fire": "하위 신수의 혼 (불)", "item.animalfolklore.lesser_soul_metal": "하위 신수의 혼 (쇠)",
+        "item.animalfolklore.lesser_soul_water": "하위 신수의 혼 (물)", "item.animalfolklore.lesser_soul_wood": "하위 신수의 혼 (나무)",
+        "item.animalfolklore.vermilion_soul": "주작의 혼", "item.animalfolklore.black_tortoise_soul": "현무의 혼",
+        "item.animalfolklore.white_tiger_soul": "백호의 혼", "item.animalfolklore.azure_dragon_soul": "청룡의 혼",
+        "item.animalfolklore.four_guardian_soul": "사방의 혼", "item.animalfolklore.qilin_soul": "기린의 혼",
+        "item.animalfolklore.flame_scale_sword": "화염 비늘 검", "item.animalfolklore.iron_bristle_sword": "쇠바늘 검",
+        "item.animalfolklore.frost_diamond_sword": "냉기의 검", "item.animalfolklore.four_guardian_sword": "사신검", "item.animalfolklore.qilin_sword": "기린검",
+    })
+    tips.update({
+        "lesser_soul_fire": ["네더라이트 장비 + 이 혼 → 불타는 내열 비늘 장비 (대장장이 작업대)", "네더라이트 검 + 이 혼 (견본 자리 살라만더 비늘) → 화염 비늘 검"],
+        "lesser_soul_metal": ["네더라이트 장비 + 이 혼 → 쇠바늘 흰털 장비 (대장장이 작업대)", "네더라이트 검 + 이 혼 (견본 자리 불가사리 쇠바늘) → 쇠바늘 검"],
+        "lesser_soul_water": ["네더라이트 장비 + 이 혼 → 흐르는 물의 냉기 장비 (대장장이 작업대)", "네더라이트 검 + 이 혼 (견본 자리 서리뼈) → 냉기의 검"],
+        "lesser_soul_wood": ["네더라이트 장비 + 이 혼 → 번개를 두른 깃털 장비 (대장장이 작업대)", "네더라이트 검 + 이 혼 (견본 자리 하피의 발톱) → 번개를 두른 바람의 검"],
+        "vermilion_soul": ["하위 신수 갑옷 + 이 혼 → 주작의 갑옷 (대장장이 작업대)", "넷을 모으면 사방의 혼"],
+        "black_tortoise_soul": ["하위 신수 투구 + 이 혼 → 현무의 투구 (대장장이 작업대)", "넷을 모으면 사방의 혼"],
+        "white_tiger_soul": ["하위 신수 신발 + 이 혼 → 백호의 신발 (대장장이 작업대)", "넷을 모으면 사방의 혼"],
+        "azure_dragon_soul": ["하위 신수 바지 + 이 혼 → 청룡의 각반 (대장장이 작업대)", "넷을 모으면 사방의 혼"],
+        "four_guardian_soul": ["하위 검 (화염 비늘·쇠바늘·냉기·번개) + 이 혼 → 사신검", "주작·현무·백호·청룡의 혼을 합쳤다"],
+        "qilin_soul": ["사방신 장비 + 이 혼 → 기린 장비 (대장장이 작업대)", "사신검 + 이 혼 (견본 자리 기린의 뿔) → 기린검"],
+        "flame_scale_sword": ["피해 10, 벨 때마다 4초 불 · 오행: 불 (백호에게 1.5배)", "하위 신수 무기: 마법부여 최대 단계 +1"],
+        "iron_bristle_sword": ["피해 10, 벨 때마다 3초 출혈 · 오행: 쇠 (청룡에게 1.5배)", "하위 신수 무기: 마법부여 최대 단계 +1"],
+        "four_guardian_sword": ["피해 13, 벨 때마다 30% 확률로 불·서리·마비·출혈 가운데 하나", "사방신 무기: 마법부여 최대 단계 +2", "사방의 혼으로 하위 검을 진화시켰다"],
+        "qilin_sword": ["피해 16, 벨 때마다 40% 확률로 두 가지 기운 · 오행: 흙 (현무에게 1.5배)", "기린 무기: 마법부여 최대 단계 +3", "기린의 혼과 뿔로 사신검을 진화시켰다"],
+    })
+    for k in ("black_tortoise_helmet", "vermilion_chestplate", "vermilion_winged_chestplate", "azure_dragon_leggings", "white_tiger_boots"):
+        tips[k][2] = "사방신 장비: 마법부여 최대 단계 +2"
+    for k in ("qilin_helmet", "qilin_chestplate", "qilin_winged_chestplate", "qilin_leggings", "qilin_boots"):
+        tips[k][1] = "오행: 흙 (현무에게 1.5배) · 마법부여 최대 단계 +3"
+    ko.update({
+        "item.animalfolklore.frost_diamond_sword": "냉기의 검",
+        "tooltip.animalfolklore.frost_diamond_sword.0": "피해 10, 벨 때마다 냉기 피해 4, 느려짐과 서리 · 오행: 물",
+        "tooltip.animalfolklore.frost_diamond_sword.1": "하위 신수 무기: 마법부여 최대 단계 +1",
+        "tooltip.animalfolklore.storm_wind_sword.0": "피해 10, 벨 때마다 번개 피해 4, 밀침, 25% 마비 · 오행: 나무",
+        "tooltip.animalfolklore.storm_wind_sword.1": "하위 신수 무기: 마법부여 최대 단계 +1",
+        "jei.animalfolklore.info.frost_diamond_sword.0": "대장장이 작업대: 서리뼈(견본) + 네더라이트 검 + 하위 신수의 혼 (물). 피해 10.",
+        "jei.animalfolklore.info.frost_bone.0": "드라우그가 떨어뜨린다. 대장장이 작업대 견본 자리에 넣어 냉기의 검을 만든다.",
+        "jei.animalfolklore.info.heatproof_scale_armor.0": "대장장이 작업대: 네더라이트 방어구 + 하위 신수의 혼 (불: 살라만더 비늘 4 + 화서의 털 4 + 다이아몬드).",
+        "jei.animalfolklore.info.heatproof_scale_armor.1": "네더라이트보다 조금 단단함 (강도 3.5), 불에 타지 않음. 살라만더 비늘로 고친다. 마법부여 최대 단계 +1.",
+        "jei.animalfolklore.info.bristle_fur_armor.0": "대장장이 작업대: 네더라이트 방어구 + 하위 신수의 혼 (쇠: 불가사리 쇠바늘 4 + 장산범의 흰 털 4 + 다이아몬드).",
+        "jei.animalfolklore.info.bristle_fur_armor.1": "네더라이트보다 조금 단단함 (강도 3.5), 불에 타지 않음. 불가사리 쇠바늘로 고친다. 마법부여 최대 단계 +1.",
+    })
     for k, lines in tips.items():
         for i, t in enumerate(lines):
             ko[f"tooltip.animalfolklore.{k}.{i}"] = t
@@ -307,9 +389,7 @@ def lang():
         "item.animalfolklore.vermilion_winged_chestplate": "Winged Vermilion Cuirass", "item.animalfolklore.azure_dragon_leggings": "Azure Dragon Greaves",
         "item.animalfolklore.white_tiger_boots": "White Tiger Boots", "item.animalfolklore.qilin_helmet": "Qilin Helm",
         "item.animalfolklore.qilin_chestplate": "Qilin Cuirass", "item.animalfolklore.qilin_winged_chestplate": "Winged Qilin Cuirass",
-        "item.animalfolklore.qilin_leggings": "Qilin Greaves", "item.animalfolklore.qilin_boots": "Qilin Boots",
-        "item.animalfolklore.divine_smithing_template": "Divine Smithing Template", "item.animalfolklore.limit_break_stone": "Limit Break Stone",
-        "item.animalfolklore.qilin_break_stone": "Divine Break Stone",
+        "item.animalfolklore.qilin_leggings": "Qilin Greaves", "item.animalfolklore.qilin_boots": "Qilin Boots", "item.animalfolklore.limit_break_stone": "Limit Break Stone",
         "enchantment.animalfolklore.divine_bane": "Divine Bane", "enchantment.animalfolklore.armor_pierce": "Armor Pierce",
         "message.animalfolklore.vermilion_rebirth": "You rise again from the Vermilion flames! (again in %s min)",
     }
@@ -324,10 +404,23 @@ def lang():
         "qilin_winged_chestplate": ["Winged Vermilion Cuirass abilities, tougher", "Element: Earth - x1.5 vs Black Tortoise", "Full Qilin set: blocks every guardian aura"],
         "qilin_leggings": ["Azure Dragon Greaves abilities, tougher", "Element: Earth - x1.5 vs Black Tortoise", "Full Qilin set: blocks every guardian aura"],
         "qilin_boots": ["White Tiger Boots abilities, tougher", "Element: Earth - x1.5 vs Black Tortoise", "Full Qilin set: blocks every guardian aura"],
-        "divine_smithing_template": ["Smithing: netherite gear + guardian material -> guardian gear", "Guardian gear + Qilin scale -> Qilin gear"],
-        "limit_break_stone": ["In an anvil, raises every maxed enchantment by one", "Up to max +2 (Sharpness VII, Protection VI, Unbreaking V)", "Protection past V does little (vanilla cap)"],
-        "qilin_break_stone": ["In an anvil, raises every maxed enchantment by one", "Up to double the max (Sharpness X, Protection VIII, Unbreaking VI)", "Made from Qilin scales"],
     }
+    en.update({
+        "item.animalfolklore.lesser_soul_fire": "Lesser Spirit Soul (Fire)", "item.animalfolklore.lesser_soul_metal": "Lesser Spirit Soul (Metal)",
+        "item.animalfolklore.lesser_soul_water": "Lesser Spirit Soul (Water)", "item.animalfolklore.lesser_soul_wood": "Lesser Spirit Soul (Wood)",
+        "item.animalfolklore.vermilion_soul": "Vermilion Soul", "item.animalfolklore.black_tortoise_soul": "Black Tortoise Soul",
+        "item.animalfolklore.white_tiger_soul": "White Tiger Soul", "item.animalfolklore.azure_dragon_soul": "Azure Dragon Soul",
+        "item.animalfolklore.four_guardian_soul": "Soul of the Four Quarters", "item.animalfolklore.qilin_soul": "Qilin Soul",
+        "item.animalfolklore.flame_scale_sword": "Flame Scale Sword", "item.animalfolklore.iron_bristle_sword": "Iron Bristle Sword",
+        "item.animalfolklore.frost_diamond_sword": "Frost Sword", "item.animalfolklore.four_guardian_sword": "Sword of the Four Guardians", "item.animalfolklore.qilin_sword": "Qilin Sword",
+    })
+    for k in ("lesser_soul_fire", "lesser_soul_metal", "lesser_soul_water", "lesser_soul_wood", "vermilion_soul", "black_tortoise_soul",
+              "white_tiger_soul", "azure_dragon_soul", "four_guardian_soul", "qilin_soul"):
+        en_tips[k] = ["Smithing upgrade material (see JEI)", ""]
+    en_tips["flame_scale_sword"] = ["10 damage, sets targets on fire · Element: Fire", "Lesser gear: enchantment caps +1"]
+    en_tips["iron_bristle_sword"] = ["10 damage, 3s bleeding · Element: Metal", "Lesser gear: enchantment caps +1"]
+    en_tips["four_guardian_sword"] = ["13 damage, 30% fire/frost/paralysis/bleed", "Guardian gear: enchantment caps +2", ""]
+    en_tips["qilin_sword"] = ["16 damage, 40% two effects · Element: Earth", "Qilin gear: enchantment caps +3", ""]
     for k, lines in en_tips.items():
         for i, t in enumerate(lines):
             en[f"tooltip.animalfolklore.{k}.{i}"] = t

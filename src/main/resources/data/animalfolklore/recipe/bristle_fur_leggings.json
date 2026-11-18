@@ -1,18 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "SFS",
-    "FDF",
-    "SFS"
-  ],
-  "key": {
-    "S": "animalfolklore:iron_bristle",
-    "F": "animalfolklore:jangsanbeom_fur",
-    "D": "minecraft:diamond_leggings"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:lesser_soul_metal",
   "result": {
-    "id": "animalfolklore:bristle_fur_leggings",
-    "count": 1
+    "id": "animalfolklore:bristle_fur_leggings"
   }
 }

@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:divine_smithing_template",
-  "base": "minecraft:netherite_leggings",
-  "addition": "animalfolklore:azure_dragon_scale",
-  "result": {
-    "id": "animalfolklore:azure_dragon_leggings"
-  }
-}
