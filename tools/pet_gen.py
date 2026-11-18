@@ -1,0 +1,80 @@
+# 영혼 노리개 · 영물: 아이템 그림, 조합법, Curios 태그, 번역.  python3 tools/pet_gen.py
+import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sea_gen import A, D, NS, Tex, wjson, save_item, outline
+
+RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
+
+# 노리개: 매듭 + 옥 구슬 + 오색 술
+T = Tex(16, 16, 7)
+for y in range(1, 4):
+    T.px(7, y, (200, 40, 40), 2); T.px(8, y, (200, 40, 40), 2)
+for x in range(5, 11):
+    for y in range(3, 6):
+        if abs(x - 7.5) + abs(y - 4) < 3: T.px(x, y, (220, 50, 50), 3)   # 매듭
+for x in range(5, 11):
+    for y in range(6, 10):
+        if math.hypot(x - 7.5, y - 7.8) < 2.4: T.px(x, y, (90, 200, 160) if (x + y) % 3 else (190, 250, 220), 3)   # 옥
+cols = [(60, 120, 230), (230, 60, 50), (240, 240, 240), (40, 34, 50), (238, 196, 60)]
+for i, x in enumerate(range(5, 11)):
+    for y in range(10, 15 - (i % 2)):
+        T.px(x, y, cols[i % 5], 3)   # 술
+outline(T, (40, 20, 20)); save_item("spirit_norigae", T.img)
+
+wjson(os.path.join(D, "recipe", "spirit_norigae.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
+      "pattern": [" G ", "SAS", " W "], "key": {"G": "minecraft:gold_ingot", "S": "minecraft:string", "A": "minecraft:amethyst_shard", "W": "minecraft:red_wool"},
+      "result": {"id": f"{NS}:spirit_norigae", "count": 1}})
+p = os.path.join(RES, "data", "curios", "tags", "item", "charm.json")
+d = json.load(open(p))
+if f"{NS}:spirit_norigae" not in d["values"]:
+    d["values"].append(f"{NS}:spirit_norigae")
+wjson(p, d)
+
+ko = {
+    "item.animalfolklore.spirit_norigae": "영혼 노리개",
+    "tooltip.animalfolklore.spirit_norigae.0": "영물의 혼이 깃드는 노리개 (부적 칸, 없으면 가방)",
+    "tooltip.animalfolklore.spirit_norigae.1": "다른 손에 혼을 쥐고 우클릭: 깨우기·먹이기 · G: 영혼 목록",
+    "key.animalfolklore.spirits": "영혼 목록 (영혼 노리개)", "key.category.animalfolklore.spirits": "설화 속 동물들: 영물",
+    "screen.animalfolklore.spirits": "영혼 노리개", "screen.animalfolklore.spirits.resting": " — 쉬는 중 %s초",
+    "screen.animalfolklore.spirits.empty": "깃든 영혼이 없다. 혼을 쥐고 노리개를 우클릭해 보자.",
+    "screen.animalfolklore.spirits.no_norigae": "영혼 노리개가 없다.",
+    "spirit.animalfolklore.vermilion_bird": "주작", "spirit.animalfolklore.black_tortoise": "현무", "spirit.animalfolklore.white_tiger": "백호",
+    "spirit.animalfolklore.azure_dragon": "청룡", "spirit.animalfolklore.qilin": "기린",
+    "spirit.animalfolklore.stage.baby": "새끼", "spirit.animalfolklore.stage.young": "조금 자람", "spirit.animalfolklore.stage.adolescent": "청년기",
+    "spirit.animalfolklore.stage.adult": "성년기",
+    "message.animalfolklore.norigae.hint": "다른 손에 혼을 쥐고 우클릭하면 노리개에 영혼이 깃든다 (G: 영혼 목록)",
+    "message.animalfolklore.norigae.awakened": "노리개에 %s의 영혼이 깃들었다! G 키로 불러 보자.",
+    "message.animalfolklore.norigae.fed": "%s에게 혼을 먹였다 (혼 기운 +%s)",
+    "message.animalfolklore.norigae.grew": "%s(이)가 %s(이)가 되었다!",
+    "message.animalfolklore.norigae.fainted": "%s(이)가 쓰러져 노리개로 돌아갔다 (%s분 쉬어야 한다)",
+    "message.animalfolklore.norigae.resting": "%s(이)가 쉬고 있다 (%s초)",
+    "message.animalfolklore.norigae.none": "영혼 노리개가 없다",
+    "entity.animalfolklore.spirit_vermilion_bird": "주작 (영물)", "entity.animalfolklore.spirit_black_tortoise": "현무 (영물)",
+    "entity.animalfolklore.spirit_white_tiger": "백호 (영물)", "entity.animalfolklore.spirit_azure_dragon": "청룡 (영물)", "entity.animalfolklore.spirit_qilin": "기린 (영물)",
+}
+en = {
+    "item.animalfolklore.spirit_norigae": "Spirit Norigae",
+    "tooltip.animalfolklore.spirit_norigae.0": "A tassel charm that holds beast spirits (charm slot or inventory)",
+    "tooltip.animalfolklore.spirit_norigae.1": "Use with a soul in the other hand: awaken / feed · G: spirit list",
+    "key.animalfolklore.spirits": "Spirit list (Spirit Norigae)", "key.category.animalfolklore.spirits": "Animal Folklore: Spirits",
+    "screen.animalfolklore.spirits": "Spirit Norigae", "screen.animalfolklore.spirits.resting": " - resting %ss",
+    "screen.animalfolklore.spirits.empty": "No spirits yet. Use the norigae while holding a soul.",
+    "screen.animalfolklore.spirits.no_norigae": "You have no Spirit Norigae.",
+    "spirit.animalfolklore.vermilion_bird": "Vermilion Bird", "spirit.animalfolklore.black_tortoise": "Black Tortoise", "spirit.animalfolklore.white_tiger": "White Tiger",
+    "spirit.animalfolklore.azure_dragon": "Azure Dragon", "spirit.animalfolklore.qilin": "Qilin",
+    "spirit.animalfolklore.stage.baby": "Baby", "spirit.animalfolklore.stage.young": "Young", "spirit.animalfolklore.stage.adolescent": "Adolescent",
+    "spirit.animalfolklore.stage.adult": "Adult",
+    "message.animalfolklore.norigae.hint": "Use with a soul in the other hand to awaken a spirit (G: spirit list)",
+    "message.animalfolklore.norigae.awakened": "The spirit of the %s awakens in your norigae! Press G to call it.",
+    "message.animalfolklore.norigae.fed": "Fed a soul to the %s (+%s spirit energy)",
+    "message.animalfolklore.norigae.grew": "Your %s has grown: %s!",
+    "message.animalfolklore.norigae.fainted": "Your %s fainted and returned to the norigae (rest %s min)",
+    "message.animalfolklore.norigae.resting": "Your %s is resting (%ss)",
+    "message.animalfolklore.norigae.none": "You have no Spirit Norigae",
+    "entity.animalfolklore.spirit_vermilion_bird": "Vermilion Bird (Spirit)", "entity.animalfolklore.spirit_black_tortoise": "Black Tortoise (Spirit)",
+    "entity.animalfolklore.spirit_white_tiger": "White Tiger (Spirit)", "entity.animalfolklore.spirit_azure_dragon": "Azure Dragon (Spirit)", "entity.animalfolklore.spirit_qilin": "Qilin (Spirit)",
+}
+for code, dd in (("ko_kr", ko), ("en_us", en)):
+    p = os.path.join(A, "lang", f"{code}.json")
+    cur = json.load(open(p, encoding="utf-8")); cur.update(dd); wjson(p, cur)
+print("pet ok")

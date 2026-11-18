@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SAS",
+    " W "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:string",
+    "A": "minecraft:amethyst_shard",
+    "W": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "animalfolklore:spirit_norigae",
+    "count": 1
+  }
+}

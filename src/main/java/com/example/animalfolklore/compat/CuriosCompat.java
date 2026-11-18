@@ -22,4 +22,16 @@ final class CuriosCompat {
                     return false;
                 }).orElse(false);
     }
+
+    /** 해당 칸에서 그 아이템이 든 스택 (없으면 빈 스택). 스택을 고치면 장신구 칸의 것이 바뀐다. */
+    static net.minecraft.world.item.ItemStack find(Player player, String slot, Item item) {
+        return CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.getStacksHandler(slot))
+                .map(handler -> {
+                    var stacks = handler.getStacks();
+                    for (int i = 0; i < stacks.getSlots(); i++) {
+                        if (stacks.getStackInSlot(i).is(item)) return stacks.getStackInSlot(i);
+                    }
+                    return net.minecraft.world.item.ItemStack.EMPTY;
+                }).orElse(net.minecraft.world.item.ItemStack.EMPTY);
+    }
 }

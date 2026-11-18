@@ -19,4 +19,17 @@ public final class Accessories {
         }
         return player.getOffhandItem().is(item);
     }
+
+    /** 장신구 칸(Curios가 있으면)이나 가방 어디든 그 아이템이 든 스택. 없으면 빈 스택. */
+    public static net.minecraft.world.item.ItemStack find(Player player, String slot, Item item) {
+        if (CURIOS) {
+            var s = CuriosCompat.find(player, slot, item);
+            if (!s.isEmpty()) return s;
+        }
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(item)) return inv.getItem(i);
+        }
+        return net.minecraft.world.item.ItemStack.EMPTY;
+    }
 }
