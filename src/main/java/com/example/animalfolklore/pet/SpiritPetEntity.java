@@ -382,6 +382,8 @@ public class SpiritPetEntity extends PathfinderMob {
         if (target.hurtServer(level, this.damageSources().mobAttack(this), this.damage())) {
             if (this.kind == SpiritKind.WHITE_TIGER) BleedingEffect.apply(target, 60, this.ownerPlayer());
             if (this.kind == SpiritKind.QILIN) target.knockback(1.0, this.getX() - target.getX(), this.getZ() - target.getZ());
+            if (this.kind == SpiritKind.FIRE_RAT) target.igniteForSeconds(3.0f);
+            if (this.kind == SpiritKind.RAIJU && this.random.nextFloat() < 0.25f) ParalysisEffect.addStack(level, target);
         }
     }
 
@@ -457,6 +459,40 @@ public class SpiritPetEntity extends PathfinderMob {
                     }
                 }
             }
+            case FIRE_RAT -> {   // 불길: 둘레 4블록 불
+                for (LivingEntity e : this.enemiesNear(level, this.position(), 4, owner)) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f)) e.igniteForSeconds(5.0f);
+                }
+                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 60, 2.0, 0.2, 2.0, 0.03);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.NEUTRAL, 1.0f, 1.2f);
+            }
+            case BULGASARI -> {   // 쇠를 먹고 단단해짐
+                this.heal(this.getMaxHealth() * 0.5f);
+                this.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 1));
+                this.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 2));
+                level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.8, this.getZ(), 30, 0.5, 0.5, 0.5, 0.2);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 0.8f, 1.4f);
+            }
+            case RAIJU -> {   // 마비 폭발
+                for (LivingEntity e : this.enemiesNear(level, this.position(), 4, owner)) {
+                    if (e.hurtServer(level, this.damageSources().lightningBolt(), 6.0f)) {
+                        ParalysisEffect.addStack(level, e);
+                        ParalysisEffect.addStack(level, e);
+                    }
+                }
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.4, this.getZ(), 60, 2.0, 0.5, 2.0, 0.3);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.NEUTRAL, 0.8f, 1.6f);
+            }
+            case KAPPA -> {   // 물속 끌어당기기: 둘레 8블록 적을 끌어당겨 느리게
+                for (LivingEntity e : this.enemiesNear(level, this.position(), 8, owner)) {
+                    Vec3 pull = this.position().subtract(e.position()).normalize();
+                    e.push(pull.x * 0.8, 0.2, pull.z * 0.8);
+                    e.hurtMarked = true;
+                    e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2), this);
+                }
+                level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.3, this.getZ(), 80, 3.0, 0.3, 3.0, 0.1);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 1.0f, 1.0f);
+            }
             case QILIN -> {   // 금신: 8초 동안 주인이 받는 피해 절반
                 PetManager.guard(owner, 160);
                 level.sendParticles(new DustParticleOptions(0xFFD34A, 2.0f), owner.getX(), owner.getY() + 1, owner.getZ(), 50, 0.6, 0.9, 0.6, 0);
@@ -481,6 +517,10 @@ public class SpiritPetEntity extends PathfinderMob {
             case AZURE_DRAGON -> null;
             case BLACK_TORTOISE -> SoundEvents.TURTLE_AMBIENT_LAND;
             case QILIN -> SoundEvents.HORSE_AMBIENT;
+            case FIRE_RAT -> SoundEvents.SILVERFISH_AMBIENT;
+            case BULGASARI -> SoundEvents.IRON_GOLEM_STEP;
+            case RAIJU -> SoundEvents.FOX_AMBIENT;
+            case KAPPA -> SoundEvents.FROG_AMBIENT;
         };
     }
 

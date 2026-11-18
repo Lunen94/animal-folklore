@@ -11,7 +11,12 @@ public enum SpiritKind {
     BLACK_TORTOISE("black_tortoise", () -> GearRegistry.BLACK_TORTOISE_SOUL.get(), Mount.SWIM, 1.5f, 0x2F6A5A),
     WHITE_TIGER("white_tiger", () -> GearRegistry.WHITE_TIGER_SOUL.get(), Mount.GROUND, 1.1f, 0xE8E8E0),
     AZURE_DRAGON("azure_dragon", () -> GearRegistry.AZURE_DRAGON_SOUL.get(), Mount.FLY, 1.0f, 0x2F6BD0),
-    QILIN("qilin", () -> GearRegistry.QILIN_SOUL.get(), Mount.AIR, 1.4f, 0xFFD34A);
+    QILIN("qilin", () -> GearRegistry.QILIN_SOUL.get(), Mount.AIR, 1.4f, 0xFFD34A),
+    // 소형 영물 (상급 엘리트의 하위 혼): 끝까지 타지 않는다
+    FIRE_RAT("fire_rat", () -> GearRegistry.LESSER_SOUL_FIRE.get(), Mount.NONE, 0.7f, 0xF07028),
+    BULGASARI("bulgasari", () -> GearRegistry.LESSER_SOUL_METAL.get(), Mount.NONE, 1.2f, 0xA8B0BC),
+    RAIJU("raiju", () -> GearRegistry.LESSER_SOUL_WOOD.get(), Mount.NONE, 0.7f, 0xF2E25A),
+    KAPPA("kappa", () -> GearRegistry.LESSER_SOUL_WATER.get(), Mount.NONE, 0.9f, 0x4FA070);
 
     public enum Mount { GROUND, FLY, SWIM, AIR, NONE }
 

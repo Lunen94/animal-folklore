@@ -780,5 +780,13 @@
   "entity.animalfolklore.spirit_black_tortoise": "현무 (영물)",
   "entity.animalfolklore.spirit_white_tiger": "백호 (영물)",
   "entity.animalfolklore.spirit_azure_dragon": "청룡 (영물)",
-  "entity.animalfolklore.spirit_qilin": "기린 (영물)"
+  "entity.animalfolklore.spirit_qilin": "기린 (영물)",
+  "spirit.animalfolklore.fire_rat": "화서",
+  "spirit.animalfolklore.bulgasari": "불가사리",
+  "spirit.animalfolklore.raiju": "라이주",
+  "spirit.animalfolklore.kappa": "갓파",
+  "entity.animalfolklore.spirit_fire_rat": "화서 (영물)",
+  "entity.animalfolklore.spirit_bulgasari": "불가사리 (영물)",
+  "entity.animalfolklore.spirit_raiju": "라이주 (영물)",
+  "entity.animalfolklore.spirit_kappa": "갓파 (영물)"
 }

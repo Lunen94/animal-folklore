@@ -180,6 +180,13 @@ public final class PetManager {
                 buff(player, MobEffects.REGENERATION, 0);
                 buff(player, MobEffects.RESISTANCE, amp);
             }
+            case FIRE_RAT -> buff(player, MobEffects.FIRE_RESISTANCE, 0);
+            case BULGASARI -> buff(player, MobEffects.RESISTANCE, 0);
+            case RAIJU -> buff(player, MobEffects.SPEED, 0);
+            case KAPPA -> {
+                buff(player, MobEffects.WATER_BREATHING, 0);
+                if (player.isInWater()) buff(player, MobEffects.DOLPHINS_GRACE, 0);
+            }
         }
     }
 

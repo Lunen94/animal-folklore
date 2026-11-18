@@ -780,5 +780,13 @@
   "entity.animalfolklore.spirit_black_tortoise": "Black Tortoise (Spirit)",
   "entity.animalfolklore.spirit_white_tiger": "White Tiger (Spirit)",
   "entity.animalfolklore.spirit_azure_dragon": "Azure Dragon (Spirit)",
-  "entity.animalfolklore.spirit_qilin": "Qilin (Spirit)"
+  "entity.animalfolklore.spirit_qilin": "Qilin (Spirit)",
+  "spirit.animalfolklore.fire_rat": "Fire Rat",
+  "spirit.animalfolklore.bulgasari": "Bulgasari",
+  "spirit.animalfolklore.raiju": "Raiju",
+  "spirit.animalfolklore.kappa": "Kappa",
+  "entity.animalfolklore.spirit_fire_rat": "Fire Rat (Spirit)",
+  "entity.animalfolklore.spirit_bulgasari": "Bulgasari (Spirit)",
+  "entity.animalfolklore.spirit_raiju": "Raiju (Spirit)",
+  "entity.animalfolklore.spirit_kappa": "Kappa (Spirit)"
 }

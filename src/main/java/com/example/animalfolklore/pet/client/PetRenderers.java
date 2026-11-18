@@ -198,4 +198,90 @@ public final class PetRenderers {
             return TEX;
         }
     }
+
+    /** 소형 영물: 몹 모델을 그대로 (성년기 = 원래 크기). */
+    public static class FireRat extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.FireRatRenderState, com.example.animalfolklore.client.model.FireRatModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/fire_rat.png");
+
+        public FireRat(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.client.model.FireRatModel(ctx.bakeLayer(com.example.animalfolklore.client.model.FireRatModel.LAYER)), 0.25f);
+        }
+
+        @Override
+        public com.example.animalfolklore.client.renderer.FireRatRenderState createRenderState() {
+            return new com.example.animalfolklore.client.renderer.FireRatRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.FireRatRenderState s) {
+            return TEX;
+        }
+    }
+
+    public static class Bulgasari extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.BulgasariRenderState, com.example.animalfolklore.client.model.BulgasariModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/bulgasari.png");
+
+        public Bulgasari(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.client.model.BulgasariModel(ctx.bakeLayer(com.example.animalfolklore.client.model.BulgasariModel.LAYER)), 0.6f);
+        }
+
+        @Override
+        public com.example.animalfolklore.client.renderer.BulgasariRenderState createRenderState() {
+            return new com.example.animalfolklore.client.renderer.BulgasariRenderState();
+        }
+
+        @Override
+        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.client.renderer.BulgasariRenderState s, float partial) {
+            super.extractRenderState(e, s, partial);
+            s.eating = 0;
+            s.attackProgress = e.getAttackAnim(partial);
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.BulgasariRenderState s) {
+            return TEX;
+        }
+    }
+
+    public static class Raiju extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.RaijuRenderState, com.example.animalfolklore.client.model.RaijuModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/raiju.png");
+
+        public Raiju(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.client.model.RaijuModel(ctx.bakeLayer(com.example.animalfolklore.client.model.RaijuModel.LAYER)), 0.3f);
+        }
+
+        @Override
+        public com.example.animalfolklore.client.renderer.RaijuRenderState createRenderState() {
+            return new com.example.animalfolklore.client.renderer.RaijuRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.RaijuRenderState s) {
+            return TEX;
+        }
+    }
+
+    public static class Kappa extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.KappaRenderState, com.example.animalfolklore.client.model.KappaModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/kappa.png");
+
+        public Kappa(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.client.model.KappaModel(ctx.bakeLayer(com.example.animalfolklore.client.model.KappaModel.LAYER)), 0.35f);
+        }
+
+        @Override
+        public com.example.animalfolklore.client.renderer.KappaRenderState createRenderState() {
+            return new com.example.animalfolklore.client.renderer.KappaRenderState();
+        }
+
+        @Override
+        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.client.renderer.KappaRenderState s, float partial) {
+            super.extractRenderState(e, s, partial);
+            s.attackProgress = e.getAttackAnim(partial);
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.KappaRenderState s) {
+            return TEX;
+        }
+    }
 }
