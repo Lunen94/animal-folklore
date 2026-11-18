@@ -129,10 +129,19 @@ M = {
  "umibozu": ("엘리트급", "적대", "일본 설화 (바다 중머리)", "깊은 바다·따뜻한 바다에서 배를 타거나 헤엄치는 사람 곁, 밤 (하루 약 2마리)", "익사·끼임 무시, 넉백 100%",
     "배 부수기(배를 부수고 8) / 물 퍼붓기(10블록 안 6·밀쳐냄·느려짐) / 소용돌이(14블록 3초 끌어당김) / 내려치기 10", "느려짐",
     "바닥이 뚫린 양동이를 건네면 싸우지 않고 가라앉음 (멀쩡한 양동이를 주면 배를 가라앉힘)", 40),
- "dragon_king": ("사방신급", "중립", "한국 설화 (별주부전의 용왕)", "깊은 바다 밑 용궁의 용궁전 옥좌 앞 (용궁마다 1)", "익사·끼임·낙하 무시, 넉백 100%, 신수의 저항(움직임 효과 막음, 해로운 효과 시간 절반, 기절 뒤 10초 면역)",
-    "평소엔 말을 걸면 이야기만 함 / 용왕이나 메기 신하를 때리면 노함(체력바) / 홀 16 / 해일: 앞 부채꼴 10블록 14·밀쳐냄·느려짐 / 물기둥: 1.5초 뒤 다섯 곳 12·띄움 / "
-    "체력 절반 아래: 용궁 수병(삼지창 드라운드) 4 한 번, 용왕의 노여움(벼락 셋 16) / 20초 동안 상대가 없으면 노여움을 풀고 옥좌로 돌아가 회복", "느려짐",
-    "예고(거품 고리·불꽃 고리)를 보고 피하기, 해일은 옆으로", 300),
+ "qilin": ("신급", "적대", "동아시아 설화 (麒麟, 사방신의 한가운데·황색·흙)", "엔드 바깥 섬들 사이 높이 80의 큰 떠 있는 섬 '기린의 신전': 동·서·남·북 끝 제단에 청룡·백호·주작·현무의 진기를 하나씩 바치면 하늘이 뚫린 가운데로 내려옴",
+    "낙하·끼임 무시, 넉백 100%, 신수의 저항(움직임 효과 막음, 해로운 효과 시간 절반, 기절 뒤 10초 면역), 독 면역, 금신 중 받는 피해 절반, 사방 돌진 중 사라진 동안 무적",
+    "앞발 차기 20 / 사방 돌진: 뛰어올라 사라진 뒤 동·서·남·북(무작위 순서)에서 신전을 가로질러 박치기 22 + 크게 튕겨 냄 (돌진 길 1초 예고) / "
+    "번개 방출: 둘레 반지름 5 + 앞쪽 30블록 18 + 마비 (번개 막이 30% 무시) / 독기의 늪: 10초 남는 늪 9곳, 0.5초마다 2 + 독 II / "
+    "칼날바람: 앞쪽 원뿔 70°·22블록 16, 40% 출혈 (출혈 막이 30% 무시) / 금신: 8초 금빛·느려짐·받는 피해 절반, 끝나면 받은 피해의 절반을 반지름 16 폭발 (8~60) / "
+    "비늘 비: 허공을 밟고 신전 위를 돌며 비늘을 떨굼, 1.5초 뒤 폭발 12 + 불 / 서리 갈기: 10초 둘레 6블록 냉기 3/초, 지나간 자리 8초 서리 (0.5초마다 2 + 느려짐 II) / "
+    "체력 절반 아래: 기술 간격 짧아지고 돌진 빨라짐 / 상대가 없으면 신전 가운데서 1초마다 1% 회복",
+    "마비, 출혈, 독 II, 느려짐 II, 불붙음, 얼어붙음",
+    "돌진 길(금빛)에서 비켜서기, 번개는 옆으로, 금신 동안은 때리지 않기, 서리 자취 밟지 않기. 번개를 두른 깃털·쇠바늘 흰털·흐르는 물의 냉기 방어구가 70%만 듣거나 그대로 듣는다", 1500),
+ "dragon_king": ("신급", "중립", "한국 설화 (별주부전의 용왕)", "깊은 바다 밑 용궁의 용궁전 옥좌 앞 (용궁마다 1)", "익사·끼임·낙하 무시, 넉백 100%, 신수의 저항(움직임 효과 막음, 해로운 효과 시간 절반, 기절 뒤 10초 면역)",
+    "평소엔 말을 걸면 이야기만 함 / 용왕이나 메기 신하를 때리면 노함(체력바) / 홀 22 / 해일: 앞 부채꼴 10블록 20·밀쳐냄·느려짐 / 물기둥: 1.5초 뒤 다섯 곳 18·띄움 / "
+    "체력 절반 아래: 용궁 수병(삼지창 드라운드) 4 한 번, 용왕의 노여움(벼락 셋 24) / 20초 동안 상대가 없으면 노여움을 풀고 옥좌로 돌아가 회복", "느려짐",
+    "예고(거품 고리·불꽃 고리)를 보고 피하기, 해일은 옆으로", 1000),
  "catfish_minister": ("일반급", "우호", "한국 설화 (용궁 신하)", "용궁전 안 융단 양옆 6마리", "익사 무시",
     "토끼발을 건네면 용궁의 영약 1병 / 제자리에 서서 손님을 봄", "", "때리면 달아나고 용왕이 노함", 0),
  "borovik": ("엘리트급", "중립 (전쟁 땐 적대)", "러시아 민담 「버섯들의 전쟁」 (버섯 왕)", "버섯 들판 드물게 1마리 / 숲의 전쟁터 (마크 하루 약 한 번)", "넉백 저항 60%",
@@ -152,13 +161,13 @@ M = {
 }
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
-ORDER[4:4] = ["dragon_king"]
+ORDER[0:0] = ["qilin", "dragon_king"]
 ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
-      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "catfish_minister": "Catfish Minister",
+      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "catfish_minister": "Catfish Minister",
       "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
@@ -226,6 +235,10 @@ IT = {
  "azure_dragon_spirit": ("보스 드랍 (영구 강화)", "먹기", "청룡", "최대 체력 +3칸 (한 사람에 한 번)"),
  "azure_dragon_scale": ("보스 재료", "", "청룡", "청룡 각반 재료 예정 (미구현)"),
  "azure_dragon_altar": ("구조물 블록", "", "하늘섬", "청룡의 공물을 바치는 제단"),
+ "qilin_spirit": ("보스 드랍 (영구 강화)", "먹기", "기린", "최대 체력 +5칸 (한 사람에 한 번)"),
+ "qilin_horn": ("보스 재료", "", "기린", "장비 재료가 될 예정"),
+ "qilin_scale": ("보스 재료", "", "기린", "장비 재료가 될 예정"),
+ "qilin_altar": ("구조물 블록", "", "기린의 신전 (엔드)", "동·서·남·북 끝에 하나씩, 그 방향 사방신의 진기를 바침. 넷이 차면 기린이 내려옴 (부술 수 없음)"),
  "chupacabra_necklace": ("장신구", "목걸이 칸", "조합", "근접 공격으로 피해를 주면 체력 1 회복 (0.5초 간격). 원거리 공격 제외"),
  "haetae_mane": ("몹 재료", "", "해태 (플레이어가 잡을 때)", "해태의 목걸이 재료. 불에 타지 않음"),
  "haetae_necklace": ("동반자 소환", "우클릭", "조합",
@@ -319,6 +332,14 @@ SK = [
  ("청룡", "2", "번개 두르기 (오라)", "1초마다 2, 방어 무시", "3초마다 마비 1겹", "섬 둘레 전체, 번개를 두른 깃털 갑옷+바지로 막음"),
  ("청룡", "2", "낙뢰", "5곳, 14", "마비 2겹", "먹구름 1.5초"),
  ("청룡", "-", "날씨 조종", "", "", "1단계 맑음, 2단계 뇌우 (월드 전체)"),
+ ("기린", "1·2", "앞발 차기", "20", "밀침", "앞발을 치켜듦"),
+ ("기린", "1·2", "사방 돌진", "22 × 4회", "엔더 드래곤처럼 크게 튕겨 냄", "뛰어올라 사라진 뒤 동·서·남·북에서 하나씩, 돌진 길 1초(2단계 0.7초) 금빛 예고"),
+ ("기린", "1·2", "번개 방출", "18", "마비 1겹", "둘레 반지름 5 + 앞 30블록, 1.1초 뿔에 번개, 번개 막이 30% 무시"),
+ ("기린", "1·2", "독기의 늪", "0.5초마다 2 (10초)", "독 II", "몸을 떨며 1초, 둘레 늪 9곳"),
+ ("기린", "1·2", "칼날바람", "16", "40% 출혈, 밀침", "1초 울부짖음, 앞 원뿔 70°·22블록, 출혈 막이 30% 무시"),
+ ("기린", "1·2", "금신", "받은 피해의 절반 (8~60)", "밀침", "8초 금빛·느려짐·받는 피해 절반, 끝나면 반지름 16 폭발 (종소리)"),
+ ("기린", "1·2", "비늘 비", "각 반경 2.5, 12", "불", "허공을 밟고 7초 동안 신전 위를 돎, 비늘 1.5초 뒤 폭발"),
+ ("기린", "1·2", "서리 갈기", "둘레 1초마다 3, 자취 0.5초마다 2", "느려짐 II, 얼어붙음", "갈기를 털고 10초, 자취는 8초 남음, 냉기 막이 그대로"),
 ]
 
 EFF = [
@@ -338,7 +359,7 @@ EFF = [
 # ------------------------------------------------------------------ 시트 만들기
 F = "Arial"
 HEAD = PatternFill("solid", fgColor="1F3A5F")
-TIER_FILL = {"사방신급": "F8D7DA", "중간보스급": "FFE5CC", "상급 엘리트급": "FFEFB0", "엘리트급": "FFF8DA", "일반급": "FFFFFF"}
+TIER_FILL = {"신급": "E8D5F5", "사방신급": "F8D7DA", "중간보스급": "FFE5CC", "상급 엘리트급": "FFEFB0", "엘리트급": "FFF8DA", "일반급": "FFFFFF"}
 thin = Side(style="thin", color="C8C8C8")
 BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 wb = Workbook()
@@ -519,7 +540,7 @@ for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs)\.(\w+), Le
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
         _elite.setdefault(b, []).append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
-       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)"}
+       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)"}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
     _k = os.path.basename(f)[:-5]
     for b in json.load(open(f, encoding="utf-8"))["values"]:
@@ -569,7 +590,7 @@ ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
 ws["A5"] = "등급 \\ 성향"
-tiers = ["사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급"]
+tiers = ["신급", "사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급"]
 disp = ["우호", "중립", "적대"]
 for j, d in enumerate(disp):
     ws.cell(5, 2 + j, d)
@@ -582,41 +603,42 @@ for i, t in enumerate(tiers):
         col = get_column_letter(2 + j)
         ws.cell(r, 2 + j, f'=COUNTIFS(몬스터!$C$2:$C${n},$A{r},몬스터!$D$2:$D${n},{col}$5)')
     ws.cell(r, 5, f"=SUM(B{r}:D{r})")
-ws.cell(11, 1, "합계")
+ws.cell(12, 1, "합계")
 for j in range(4):
     col = get_column_letter(2 + j)
-    ws.cell(11, 2 + j, f"=SUM({col}6:{col}10)")
-for row in ws.iter_rows(min_row=5, max_row=11, max_col=5):
+    ws.cell(12, 2 + j, f"=SUM({col}6:{col}11)")
+for row in ws.iter_rows(min_row=5, max_row=12, max_col=5):
     for c in row:
         c.border = BORDER
-        c.font = Font(name=F, bold=c.row in (5, 11) or c.column == 1)
+        c.font = Font(name=F, bold=c.row in (5, 12) or c.column == 1)
         c.alignment = Alignment(horizontal="center")
 for c in ws[5][:5]:
     c.fill = HEAD
     c.font = Font(name=F, bold=True, color="FFFFFF")
-ws["A13"] = "시트 안내"
-ws["A13"].font = Font(name=F, bold=True)
-guide = [("몬스터", "몬스터 35종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
-         ("사방신 기술", "사방신 넷의 기술별 피해·부가 효과·예고"),
+ws["A14"] = "시트 안내"
+ws["A14"].font = Font(name=F, bold=True)
+guide = [("몬스터", f"몬스터 {len(ORDER)}종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
+         ("사방신 기술", "사방신 넷과 기린의 기술별 피해·부가 효과·예고"),
          ("드랍", "몬스터별 드랍 아이템, 수량, 약탈, 조건, 확률"),
-         ("아이템", "아이템·블록 69종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
-         ("제작법", "조합법 45개: 재료와 배치"),
+         ("아이템", f"아이템·블록 {len(irows)}종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
+         ("제작법", f"조합법 {len(rrows)}개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, 간단한 총기모드 연동 포함)"),
          ("상태 효과", "출혈·마비·기절·눈가림, 사방신 효과 규칙"),
          ("바이옴별 출현", "마크 1.21.11 바이옴 64개마다 나오는 몹·구조물, 빈 바이옴 표시와 추천")]
 for i, (a, b) in enumerate(guide):
-    ws.cell(14 + i, 1, a).font = Font(name=F, bold=True)
-    ws.cell(14 + i, 2, b).font = Font(name=F)
-ws["A22"] = "등급 기준"
-ws["A22"].font = Font(name=F, bold=True)
-for i, (t, d) in enumerate([("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바 (용왕은 용궁에 사는 중립, 체력 1200)"),
+    ws.cell(15 + i, 1, a).font = Font(name=F, bold=True)
+    ws.cell(15 + i, 2, b).font = Font(name=F)
+ws["A24"] = "등급 기준"
+ws["A24"].font = Font(name=F, bold=True)
+for i, (t, d) in enumerate([("신급", "사방신 위의 신수, 체력 2400~3000 (기린: 엔드 신전 최종 보스, 용왕: 용궁에 사는 중립)"),
+                            ("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바"),
                             ("중간보스급", "체력 300 이상 (해태 320)"),
                             ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩 (주작: 화서·살라만더, 백호: 불가사리·장산범, 현무: 드라우그·물귀신, 청룡: 라이주·하피)"),
                             ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
                             ("일반급", "자주 나오는 몹 (체력 6~22)")]):
-    ws.cell(23 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
-    ws.cell(23 + i, 1).font = Font(name=F)
-    ws.cell(23 + i, 2, d).font = Font(name=F)
+    ws.cell(25 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
+    ws.cell(25 + i, 1).font = Font(name=F)
+    ws.cell(25 + i, 2, d).font = Font(name=F)
 ws.column_dimensions["A"].width = 16
 for col in "BCDE":
     ws.column_dimensions[col].width = 12

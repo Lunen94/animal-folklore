@@ -124,7 +124,7 @@ public class QilinEntity extends PathfinderMob {
                 .add(Attributes.ARMOR, 24.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 14.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, KICK_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, 20.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 2.0);
