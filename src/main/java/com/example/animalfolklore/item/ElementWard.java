@@ -40,12 +40,14 @@ public final class ElementWard {
 
     /** 입고 있는 불타는 내열 비늘 부위 수 (0~4). */
     public static int fire(LivingEntity entity) {
+        if (com.example.animalfolklore.gear.GearRegistry.fullQilin(entity)) return FULL;   // 기린 네 벌: 오행 조화
         return count(entity, ModItems.HEATPROOF_SCALE_HELMET.get(), ModItems.HEATPROOF_SCALE_CHESTPLATE.get(),
                 ModItems.HEATPROOF_SCALE_LEGGINGS.get(), ModItems.HEATPROOF_SCALE_BOOTS.get());
     }
 
     /** 입고 있는 쇠바늘 흰털 부위 수 (0~4). */
     public static int metal(LivingEntity entity) {
+        if (com.example.animalfolklore.gear.GearRegistry.fullQilin(entity)) return FULL;   // 기린 네 벌: 오행 조화
         return count(entity, ModItems.BRISTLE_FUR_HELMET.get(), ModItems.BRISTLE_FUR_CHESTPLATE.get(),
                 ModItems.BRISTLE_FUR_LEGGINGS.get(), ModItems.BRISTLE_FUR_BOOTS.get());
     }
@@ -59,6 +61,7 @@ public final class ElementWard {
      * 흐르는 물의 냉기 갑옷·바지 수 (0~2). 하나마다 냉기 피해 -50%, 둘 다면 현무의 혹한을 막는다.
      */
     public static int cold(LivingEntity entity) {
+        if (com.example.animalfolklore.gear.GearRegistry.fullQilin(entity)) return 2;   // 기린 네 벌: 오행 조화
         int n = 0;
         if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.FLOWING_FROST_CHESTPLATE.get())) {
             n++;
@@ -71,6 +74,7 @@ public final class ElementWard {
 
     /** 번개를 두른 깃털 갑옷·바지 수 (0~2). 하나마다 번개 피해 -50%, 둘 다면 청룡의 번개 두르기를 막는다. */
     public static int storm(LivingEntity entity) {
+        if (com.example.animalfolklore.gear.GearRegistry.fullQilin(entity)) return 2;   // 기린 네 벌: 오행 조화
         int n = 0;
         if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.STORM_FEATHER_CHESTPLATE.get())) {
             n++;

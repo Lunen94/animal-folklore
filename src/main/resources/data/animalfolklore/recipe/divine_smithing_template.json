@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MNM",
+    " M "
+  ],
+  "key": {
+    "M": "#animalfolklore:divine_materials",
+    "N": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "animalfolklore:divine_smithing_template",
+    "count": 1
+  }
+}

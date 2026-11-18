@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "animalfolklore:divine_smithing_template",
+  "base": "minecraft:netherite_chestplate",
+  "addition": "animalfolklore:vermilion_plume",
+  "result": {
+    "id": "animalfolklore:vermilion_chestplate"
+  }
+}

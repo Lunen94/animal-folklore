@@ -177,7 +177,7 @@ public final class RelicEvents {
         } else {
             JUMP_HELD.remove(player.getUUID());
         }
-        if (!chest.is(ModItems.PHOENIX_WINGS.get()) || !player.isFallFlying()) {
+        if (!(chest.is(ModItems.PHOENIX_WINGS.get()) || com.example.animalfolklore.gear.GearRegistry.wingedChest(chest)) || !player.isFallFlying()) {
             return;
         }
         if (player.tickCount % 2 == 0) {

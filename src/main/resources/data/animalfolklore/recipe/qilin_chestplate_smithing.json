@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "animalfolklore:divine_smithing_template",
+  "base": "animalfolklore:vermilion_chestplate",
+  "addition": "animalfolklore:qilin_scale",
+  "result": {
+    "id": "animalfolklore:qilin_chestplate"
+  }
+}

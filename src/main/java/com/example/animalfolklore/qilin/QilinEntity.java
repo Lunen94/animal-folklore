@@ -526,6 +526,7 @@ public class QilinEntity extends PathfinderMob {
             // 번개를 두른 깃털 갑옷·바지 (하나마다 -50%) 를 30% 무시
             float ward = Math.min(1.0f, 0.5f * ElementWard.storm(hit)) * (1.0f - PIERCE);
             if (hit.hurtServer(level, src, THUNDER_AMOUNT * (1.0f - ward))) {
+                hit.getPersistentData().putLong(com.example.animalfolklore.gear.DivineGearEvents.PARALYSIS_PIERCE_TICK, level.getGameTime());
                 ParalysisEffect.addStack(level, hit, true);
             }
         }

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animalfolklore:azure_dragon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animalfolklore:azure_dragon"
+      }
+    ]
+  }
+}

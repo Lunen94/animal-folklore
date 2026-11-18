@@ -61,6 +61,11 @@ public final class BleedingEvents {
         }
     }
 
+    /** 지금 우리 코드가 직접 거는 중인가 (실제로 효과가 붙는 순간). */
+    public static boolean isDirect() {
+        return APPLYING.get();
+    }
+
     /** 우리 코드가 직접 거는 효과 (가로채지 않는다). */
     public static void applyDirect(Runnable action) {
         boolean was = APPLYING.get();

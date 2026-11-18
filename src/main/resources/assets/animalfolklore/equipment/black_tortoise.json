@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animalfolklore:black_tortoise"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animalfolklore:black_tortoise"
+      }
+    ]
+  }
+}
