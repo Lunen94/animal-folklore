@@ -186,7 +186,9 @@ public final class DivineGearEvents {
         event.setCanceled(true);
         player.getPersistentData().putLong(REBIRTH_READY, now + REBIRTH_COOLDOWN);
         player.setHealth(player.getMaxHealth() * 0.4f);
-        player.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.PROTECTED_BY_TOTEM);
+        for (var eff : java.util.List.copyOf(player.getActiveEffects())) {
+            if (eff.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) player.removeEffect(eff.getEffect());
+        }
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0));
         player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 400, 1));

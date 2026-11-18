@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
-import net.neoforged.neoforge.event.entity.player.AnvilRepairEvent;
 
 /**
  * 한계 돌파: 모루 왼쪽에 마법부여된 장비, 오른쪽에 돌파석.
@@ -16,7 +15,7 @@ import net.neoforged.neoforge.event.entity.player.AnvilRepairEvent;
  *   <li>한계 돌파석 (사방신 재료): 상한 +2 까지 (날카로움 VII, 보호 VI, 내구성 V …).</li>
  *   <li>신수의 돌파석 (기린의 비늘): 상한의 두 배까지 (날카로움 X, 보호 VIII, 내구성 VI …).</li>
  * </ul>
- * 바닐라 모루는 마법부여 책을 합칠 때 상한으로 깎아 버리므로, 돌파한 단계는 합친 뒤에도 지켜 준다 ({@link #onAnvilTake}).
+ * 바닐라 모루는 마법부여 책을 합칠 때 상한으로 깎아 버리므로, 돌파한 단계는 합친 뒤에도 지켜 준다 ({@link #keepBroken}).
  * 보호는 바닐라가 마법부여로 줄이는 피해를 80%에서 막으므로 V 넘게는 효과가 작다.
  */
 public final class LimitBreak {
@@ -29,7 +28,10 @@ public final class LimitBreak {
 
     public static void onAnvil(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft(), right = event.getRight();
-        if (!right.is(GearRegistry.LIMIT_BREAK_STONE.get()) && !right.is(GearRegistry.QILIN_BREAK_STONE.get())) return;
+        if (!right.is(GearRegistry.LIMIT_BREAK_STONE.get()) && !right.is(GearRegistry.QILIN_BREAK_STONE.get())) {
+            keepBroken(event);
+            return;
+        }
         ItemEnchantments en = left.get(DataComponents.ENCHANTMENTS);
         if (left.isEmpty() || en == null || en.isEmpty()) return;
         ItemEnchantments.Mutable out = new ItemEnchantments.Mutable(en);
@@ -50,11 +52,11 @@ public final class LimitBreak {
     }
 
     /** 책이나 같은 장비를 합칠 때 바닐라가 돌파한 단계를 상한으로 깎았으면 되돌린다. */
-    public static void onAnvilTake(AnvilRepairEvent event) {
+    static void keepBroken(AnvilUpdateEvent event) {
+        ItemStack out = event.getVanillaResult().output();
         ItemEnchantments before = event.getLeft().get(DataComponents.ENCHANTMENTS);
-        ItemStack out = event.getOutput();
         ItemEnchantments after = out.get(DataComponents.ENCHANTMENTS);
-        if (before == null || after == null) return;
+        if (out.isEmpty() || before == null || after == null) return;
         ItemEnchantments.Mutable fix = new ItemEnchantments.Mutable(after);
         boolean changed = false;
         for (var entry : before.entrySet()) {
@@ -65,6 +67,11 @@ public final class LimitBreak {
                 changed = true;
             }
         }
-        if (changed) out.set(DataComponents.ENCHANTMENTS, fix.toImmutable());
+        if (!changed) return;
+        ItemStack result = out.copy();
+        result.set(DataComponents.ENCHANTMENTS, fix.toImmutable());
+        event.setOutput(result);
+        event.setXpCost(event.getVanillaResult().xpCost());
+        event.setMaterialCost(event.getVanillaResult().materialCost());
     }
 }

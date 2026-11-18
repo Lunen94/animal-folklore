@@ -187,7 +187,6 @@ public final class GearRegistry {
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onApplicable);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(LimitBreak::onAnvil);
-        NeoForge.EVENT_BUS.addListener(LimitBreak::onAnvilTake);
     }
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
