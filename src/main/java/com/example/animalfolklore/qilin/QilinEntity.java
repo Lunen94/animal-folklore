@@ -66,7 +66,7 @@ import java.util.Set;
  *   <li>2. <b>번개 방출</b>: 뿔에서 번개. 둘레 반지름 5 원 + 바라보는 쪽으로 길게 30블록 (18 + 마비). 번개 막이 장비를 30% 무시한다.</li>
  *   <li>3. <b>독기의 늪</b>: 피부에서 독기를 뿜어 둘레 바닥에 10초 동안 남는 늪 9곳 (0.5초마다 2 + 독 II).</li>
  *   <li>4. <b>칼날바람</b>: 크게 울부짖어 앞쪽 원뿔(70°, 22블록)로 바람의 칼날 (16, 40% 출혈). 출혈 막이 장비를 30% 무시한다.</li>
- *   <li>5. <b>금신</b>: 8초 동안 몸이 금빛으로 빛나며 느려지고(이동 절반) 받는 피해 절반. 끝나면 받은 피해의 절반을 반지름 16 폭발로 돌려준다 (최소 8, 최대 60).</li>
+ *   <li>5. <b>금신</b>: 8초 동안 몸이 금빛으로 빛나며 느려지고(이동 절반) 받는 피해 절반. 끝나면 받은 피해의 절반을 반지름 16 폭발로 돌려준다 (최소 8, 한도 없음).</li>
  *   <li>6. <b>비늘 비</b>: 허공을 밟고 뛰어올라 신전 위를 돌며 비늘을 떨군다. 떨어진 비늘은 1.5초 뒤 터진다 (반지름 2.5, 12 + 불).</li>
  *   <li>7. <b>서리 갈기</b>: 갈기를 털면 10초 동안 하얗게 빛나며 둘레 6블록에 냉기(1초마다 3), 지나간 자리에 8초 동안 서리가 남는다 (0.5초마다 2 + 느림 II).</li>
  *   <li>체력 절반 아래(2단계): 기술 간격이 짧아지고 돌진이 빨라진다.</li>
@@ -649,7 +649,7 @@ public class QilinEntity extends PathfinderMob {
         var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.removeModifier(SLOW_ID);
         // 받은 피해의 절반을 터뜨린다
-        float blast = Mth.clamp(this.stored * 0.5f, 8.0f, 60.0f);
+        float blast = Math.max(8.0f, this.stored * 0.5f);   // 한도 없음: 많이 때릴수록 크게 돌아온다
         Vec3 o = this.position();
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, o.x, o.y + 1, o.z, 1, 0, 0, 0, 0);
         level.sendParticles(new DustParticleOptions(0xFFD34A, 3.0f), o.x, o.y + 1, o.z, 200, 8, 2, 8, 0);
