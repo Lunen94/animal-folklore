@@ -72,7 +72,7 @@ public final class PetManager {
         pet.snapTo(player.getX() + player.getLookAngle().x * -1.5, player.getY() + (kind.mount == SpiritKind.Mount.FLY ? 1.0 : 0), player.getZ() + player.getLookAngle().z * -1.5, player.getYRot(), 0);
         pet.setup(player.getUUID(), spirit.stage());
         level.addFreshEntity(pet);
-        if (spirit.stage() == 0) pet.startRiding(player, true);
+        if (spirit.stage() == 0) pet.startRiding(player, true, true);
         ACTIVE.put(player.getUUID(), pet.getUUID());
         level.sendParticles(new DustParticleOptions(kind.color, 2.0f), pet.getX(), pet.getY() + 0.5, pet.getZ(), 30, 0.5, 0.5, 0.5, 0);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.0f);
@@ -154,7 +154,7 @@ public final class PetManager {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 40 != 0) return;
         SpiritPetEntity pet = active(player);
         if (pet == null) return;
-        if (pet.stage() == 0 && !pet.isPassenger() && pet.distanceToSqr(player) < 16 * 16) pet.startRiding(player, true);
+        if (pet.stage() == 0 && !pet.isPassenger() && pet.distanceToSqr(player) < 16 * 16) pet.startRiding(player, true, true);
         if (pet.distanceToSqr(player) > 32 * 32) return;
         int amp = pet.stage() >= 3 ? 1 : 0;
         switch (pet.kind) {
