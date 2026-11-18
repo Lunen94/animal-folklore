@@ -16,9 +16,10 @@ public final class Wind {
         return new Vec3(Math.cos(a), 0, Math.sin(a));
     }
 
-    public static double factor(ServerLevel level, Vec3 forward) {
+    /** floor = 맞바람일 때 남는 힘 (노꾼이 있는 거북선은 0.85). */
+    public static double factor(ServerLevel level, Vec3 forward, double floor) {
         double cos = forward.normalize().dot(direction(level));
-        return 0.55 + 0.45 * (cos + 1) / 2;
+        return floor + (1 - floor) * (cos + 1) / 2;
     }
 
     /** "뒤바람" / "옆바람" / "맞바람". */

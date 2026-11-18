@@ -20,6 +20,23 @@ public class CannonballProjectile extends ThrowableItemProjectile {
         super(ShipRegistry.CANNONBALL_ENTITY.get(), owner, level, new ItemStack(ShipRegistry.CANNONBALL.get()));
     }
 
+    private boolean fiery;
+
+    /** 용머리 화포 탄: 더 크게 터지고 둘레를 불태운다 (블록은 태우지 않는다). */
+    public void setFiery(boolean fiery) {
+        this.fiery = fiery;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.fiery && this.level().isClientSide()) {
+            this.level().addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+        } else if (this.fiery && this.level() instanceof ServerLevel level) {
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, this.getX(), this.getY(), this.getZ(), 2, 0.05, 0.05, 0.05, 0.01);
+        }
+    }
+
     @Override
     protected Item getDefaultItem() {
         return ShipRegistry.CANNONBALL.get();
@@ -34,7 +51,7 @@ public class CannonballProjectile extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (this.level() instanceof ServerLevel level && !(hit.getEntity() instanceof ShipEntity)) {
-            hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), 16.0f);
+            hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), this.fiery ? 24.0f : 16.0f);
         }
     }
 
@@ -43,7 +60,12 @@ public class CannonballProjectile extends ThrowableItemProjectile {
         if (hit instanceof EntityHitResult e && e.getEntity() instanceof ShipEntity) return;   // 제 배는 지나간다
         super.onHit(hit);
         if (this.level() instanceof ServerLevel level) {
-            level.explode(this, this.getX(), this.getY(), this.getZ(), 2.0f, Level.ExplosionInteraction.NONE);
+            level.explode(this, this.getX(), this.getY(), this.getZ(), this.fiery ? 3.0f : 2.0f, Level.ExplosionInteraction.NONE);
+            if (this.fiery) {
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.5), e -> !(e.getVehicle() instanceof ShipEntity))) {
+                    e.igniteForSeconds(6);
+                }
+            }
             this.discard();
         }
     }

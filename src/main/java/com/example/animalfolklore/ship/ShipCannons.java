@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * 배 대포 (Small Ships 처럼): 대포를 들고 배를 우클릭하면 정해진 자리에 하나씩 단다 (돛단배 0, 거북선 4, 범선 6).
- * 조타 중 스페이스를 누르면 <b>보는 쪽 뱃전</b>의 대포가 한꺼번에 쏜다. 한 문에 포탄 1 + 화약 1 (배 보관함에서), 2.5초에 한 번.
+ * 거북선은 14문에 용머리 화포(앞을 보고 쏘면)까지. 조타 중 스페이스를 누르면 <b>보는 쪽 뱃전</b>의 대포가 한꺼번에 쏜다. 한 문에 포탄 1 + 화약 1 (배 보관함에서), 2.5초에 한 번.
  */
 public final class ShipCannons {
     private ShipCannons() {}
@@ -29,8 +29,15 @@ public final class ShipCannons {
         return switch (design) {
             case "galleon" -> List.of(new Mount(-3, 4, 0, false, 0), new Mount(3, 4, 0, true, 0), new Mount(-3, 4, -4, false, 0),
                     new Mount(3, 4, -4, true, 0), new Mount(-3, 4, 4, false, 0), new Mount(3, 4, 4, true, 0));
-            case "turtle_ship" -> List.of(new Mount(-4, 4, -3, false, 0.6), new Mount(4, 4, -3, true, 0.6),
-                    new Mount(-4, 4, 3, false, 0.6), new Mount(4, 4, 3, true, 0.6));
+            // 거북선: 양 뱃전 포구 7개씩 = 14문 (+ 용머리 화포는 따로, 늘 달려 있다)
+            case "turtle_ship" -> {
+                List<Mount> l = new java.util.ArrayList<>();
+                for (int z : new int[]{0, -3, 3, -6, 6, -9, 9}) {
+                    l.add(new Mount(-4, 4, z, false, 0.6));
+                    l.add(new Mount(4, 4, z, true, 0.6));
+                }
+                yield List.copyOf(l);
+            }
             default -> List.of();
         };
     }
@@ -69,12 +76,26 @@ public final class ShipCannons {
         return false;
     }
 
-    static int cooldown(ShipEntity ship) {
-        return ship.fireCooldownLeft();
+    /** 포탄 1 + 화약 1 을 배 보관함에서 꺼낸다. 없으면 알리고 false. */
+    static boolean takeAmmo(ShipEntity ship, ServerPlayer pilot) {
+        if (count(ship, ShipRegistry.CANNONBALL.get()) < 1 || count(ship, Items.GUNPOWDER) < 1) {
+            pilot.displayClientMessage(Component.translatable("message.animalfolklore.ship.no_ammo").withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        take(ship, ShipRegistry.CANNONBALL.get());
+        take(ship, Items.GUNPOWDER);
+        return true;
     }
 
     static void fire(ServerLevel level, ShipEntity ship, ServerPlayer pilot) {
-        if (ship.cannons() == 0 || ship.fireCooldownLeft() > 0) return;
+        if (ship.fireCooldownLeft() > 0) return;
+        int reload = ShipStats.of(ship.designName()).reload();
+        // 거북선: 앞을 보고 쏘면 용머리 화포
+        if (TurtleShip.is(ship) && TurtleShip.dragonFire(level, ship, pilot)) {
+            ship.startFireCooldown(reload);
+            return;
+        }
+        if (ship.cannons() == 0) return;
         Vec3 o = ship.toWorld(0, 0, 0);
         Vec3 starboardDir = ship.toWorld(1, 0, 0).subtract(o);            // 배 기준 +x = 오른쪽 뱃전
         Vec3 look = pilot.getLookAngle();
@@ -84,12 +105,7 @@ public final class ShipCannons {
         for (int i = 0; i < Math.min(ship.cannons(), slots.size()); i++) {
             Mount m = slots.get(i);
             if (m.starboard() != starboard) continue;
-            if (count(ship, ShipRegistry.CANNONBALL.get()) < 1 || count(ship, Items.GUNPOWDER) < 1) {
-                pilot.displayClientMessage(Component.translatable("message.animalfolklore.ship.no_ammo").withStyle(ChatFormatting.RED), true);
-                break;
-            }
-            take(ship, ShipRegistry.CANNONBALL.get());
-            take(ship, Items.GUNPOWDER);
+            if (!takeAmmo(ship, pilot)) break;
             Vec3 side = starboard ? starboardDir : starboardDir.scale(-1);
             Vec3 muzzle = ship.toWorld(m.x() + (starboard ? 1.0 : -1.0) * (0.9 + m.out()), m.y() + 0.5, m.z());
             CannonballProjectile ball = new CannonballProjectile(level, pilot);
@@ -103,7 +119,7 @@ public final class ShipCannons {
             level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 2.0f, 0.6f + level.random.nextFloat() * 0.2f);
             fired++;
         }
-        if (fired > 0) ship.startFireCooldown(50);
+        if (fired > 0) ship.startFireCooldown(reload);
     }
 
     /** 조타하는 사람 화면 아래: 돛 · 바람 · 속도 · 대포 · 탄. */

@@ -309,9 +309,10 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
             // 스페이스: 보는 쪽 뱃전 대포 발사
             if (in.jump() && !this.lastJump) ShipCannons.fire(level, this, pilot);
             this.lastForward = in.forward(); this.lastBackward = in.backward(); this.lastSprint = in.sprint(); this.lastJump = in.jump();
-            target = (float) (sail / (float) SAIL_STEPS * MAX_SPEED * Wind.factor(level, this.forward()));
+            ShipStats st = ShipStats.of(this.design);
+            target = (float) (sail / (float) SAIL_STEPS * st.maxSpeed() * Wind.factor(level, this.forward(), st.windFloor()));
             // 돛을 다 접고 S 를 누르고 있으면 노를 저어 천천히 뒤로
-            if (sail == 0 && in.backward()) target = -MAX_BACK;
+            if (sail == 0 && in.backward()) target = -st.maxBack();
             if (in.left()) turn -= 1;
             if (in.right()) turn += 1;
             if (this.tickCount % 10 == 0) ShipCannons.hud(level, this, pilot);
@@ -321,7 +322,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         speed += Mth.clamp(target - speed, -0.006f, 0.004f);
         if (Math.abs(speed) < 0.001f) speed = 0;
         float agility = Mth.clamp(Math.abs(speed) / 0.12f, 0.25f, 1.0f);
-        this.yawVel = this.yawVel * 0.8f + turn * 0.3f * agility;
+        this.yawVel = this.yawVel * 0.8f + turn * 0.3f * agility * ShipStats.of(this.design).turnRate();
         if (Math.abs(this.yawVel) < 0.01f) this.yawVel = 0;
         Vec3 fwd = this.forward();
         Vec3 next = this.position().add(fwd.x * speed, 0, fwd.z * speed);
@@ -335,6 +336,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
             nextYaw = this.shipYaw();
         }
         this.entityData.set(DATA_SPEED, speed);
+        if (TurtleShip.is(this)) TurtleShip.tick(level, this, speed);
         Vec3 before = this.position();
         float beforeYaw = this.shipYaw();
         if (!next.equals(before) || nextYaw != beforeYaw) {
