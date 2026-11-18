@@ -15,6 +15,30 @@ public final class ShipClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ShipRegistry.SHIP.get(), ShipRenderer::new);
+        event.registerEntityRenderer(ShipRegistry.CANNONBALL_ENTITY.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.4f, false));
+    }
+
+    private static final net.minecraft.client.KeyMapping.Category CATEGORY =
+            new net.minecraft.client.KeyMapping.Category(AnimalFolklore.id("ship"));
+    /** 배를 탄 채 보관함 열기 (Small Ships 의 I 키). */
+    private static final net.minecraft.client.KeyMapping STORAGE = new net.minecraft.client.KeyMapping("key.animalfolklore.ship_storage",
+            net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM,
+            org.lwjgl.glfw.GLFW.GLFW_KEY_I, CATEGORY);
+
+    @SubscribeEvent
+    static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
+        event.register(STORAGE);
+    }
+
+    @SubscribeEvent
+    static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        while (STORAGE.consumeClick()) {
+            if (mc.player != null && mc.screen == null && mc.player.getVehicle() instanceof com.example.animalfolklore.ship.ShipEntity) {
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(com.example.animalfolklore.ship.ShipKeyPayload.INSTANCE);
+            }
+        }
     }
 
     @SubscribeEvent

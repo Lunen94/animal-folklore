@@ -32,6 +32,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity, ShipRenderState> {
         super.extractRenderState(ship, s, partial);
         s.blocks = ship.blocks();
         s.yaw = Mth.rotLerp(partial, ship.prevYaw, ship.shipYaw());
+        s.cannons = ship.cannons();
+        s.design = ship.designName();
     }
 
     @Override
@@ -45,6 +47,17 @@ public class ShipRenderer extends EntityRenderer<ShipEntity, ShipRenderState> {
             pose.pushPose();
             pose.translate(p.getX() - 0.5f, p.getY(), p.getZ() - 0.5f);
             collector.submitBlock(pose, st, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        }
+        // 단 대포: 정해진 자리에 포구가 뱃전 바깥을 보게
+        var mounts = com.example.animalfolklore.ship.ShipCannons.mounts(s.design);
+        for (int i = 0; i < Math.min(s.cannons, mounts.size()); i++) {
+            var m = mounts.get(i);
+            BlockState cannon = com.example.animalfolklore.ship.ShipRegistry.SHIP_CANNON.get().defaultBlockState()
+                    .setValue(com.example.animalfolklore.ship.ShipCannonBlock.FACING, m.starboard() ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST);
+            pose.pushPose();
+            pose.translate(m.x() - 0.5f + (m.starboard() ? 1 : -1) * (float) m.out(), m.y(), m.z() - 0.5f);
+            collector.submitBlock(pose, cannon, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
         pose.popPose();

@@ -50,6 +50,12 @@ import java.util.Map;
 public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     private static final EntityDataAccessor<Float> DATA_YAW = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> DATA_SPEED = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> DATA_SAIL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_CANNONS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<String> DATA_DESIGN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.STRING);
+    public static final int SAIL_STEPS = 4;
+    private boolean lastForward, lastBackward, lastSprint, lastJump;
+    private int fireCooldown;
     public static final float MAX_SPEED = 0.35f, MAX_BACK = 0.12f;
 
     /** 배 기준 좌표 → 블록. */
@@ -88,6 +94,9 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_YAW, 0.0f);
         builder.define(DATA_SPEED, 0.0f);
+        builder.define(DATA_SAIL, 0);
+        builder.define(DATA_CANNONS, 0);
+        builder.define(DATA_DESIGN, "sailboat");
     }
 
     /** 배가 돈 각도 (도, 조립할 때 0). */
@@ -97,6 +106,25 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
 
     public float speed() {
         return this.entityData.get(DATA_SPEED);
+    }
+
+    /** 펼친 돛 (0 = 다 접음 … 4 = 다 폄). */
+    public int sail() {
+        return this.entityData.get(DATA_SAIL);
+    }
+
+    /** 단 대포 수. */
+    public int cannons() {
+        return this.entityData.get(DATA_CANNONS);
+    }
+
+    public String designName() {
+        return this.entityData.get(DATA_DESIGN);
+    }
+
+    void setDesign(String design) {
+        this.design = design;
+        this.entityData.set(DATA_DESIGN, design);
     }
 
     public Map<BlockPos, BlockState> blocks() {
@@ -179,17 +207,12 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
-        // 우클릭: 보관함 (아래 단추로 조타륜 잡기 / 배 회수하기)
-        if (player instanceof ServerPlayer sp) {
-            int rows = this.storageRows();
-            // 보관함은 54칸이고 화면은 앞의 rows*9 칸만 쓴다
-            sp.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                    (id, inv, p) -> new ShipMenu(id, inv, this.storage, rows, this),
-                    Component.translatable("item.animalfolklore." + this.design + "_capsule")), buf -> {
-                buf.writeVarInt(rows);
-                buf.writeVarInt(this.getId());
-            });
+        if (player.getItemInHand(hand).is(ShipRegistry.SHIP_CANNON_ITEM.get())) {
+            ShipCannons.mount((ServerLevel) this.level(), this, player, hand);
+            return InteractionResult.SUCCESS;
         }
+        // 우클릭: 보관함 (아래 단추로 조타륜 잡기 / 배 회수하기)
+        if (player instanceof ServerPlayer sp) this.openStorage(sp);   // 보관함은 54칸이고 화면은 앞의 rows*9 칸만 쓴다
         return InteractionResult.SUCCESS;
     }
 
@@ -268,18 +291,34 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     private void serverMove(ServerLevel level) {
+        if (this.fireCooldown > 0) this.fireCooldown--;
         float speed = this.speed();
         float turn = 0;
+        float target = 0;
         if (this.getFirstPassenger() instanceof ServerPlayer pilot) {
             Input in = pilot.getLastClientInput();
-            if (in.forward()) speed = Math.min(MAX_SPEED, speed + 0.005f);
-            else if (in.backward()) speed = Math.max(-MAX_BACK, speed - 0.006f);
-            else speed *= 0.985f;
+            // W/S 를 누를 때마다 돛 한 단 펴기/접기, 달리기 키(Ctrl)는 돛 전부 펴기/접기 (Small Ships 의 J/K/R)
+            int sail = this.sail();
+            if (in.forward() && !this.lastForward) sail = Math.min(SAIL_STEPS, sail + 1);
+            if (in.backward() && !this.lastBackward && sail > 0) sail--;
+            if (in.sprint() && !this.lastSprint) sail = sail > 0 ? 0 : SAIL_STEPS;
+            if (sail != this.sail()) {
+                this.entityData.set(DATA_SAIL, sail);
+                level.playSound(null, this.getX(), this.getY() + 4, this.getZ(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 1.2f, 0.7f + sail * 0.1f);
+            }
+            // 스페이스: 보는 쪽 뱃전 대포 발사
+            if (in.jump() && !this.lastJump) ShipCannons.fire(level, this, pilot);
+            this.lastForward = in.forward(); this.lastBackward = in.backward(); this.lastSprint = in.sprint(); this.lastJump = in.jump();
+            target = (float) (sail / (float) SAIL_STEPS * MAX_SPEED * Wind.factor(level, this.forward()));
+            // 돛을 다 접고 S 를 누르고 있으면 노를 저어 천천히 뒤로
+            if (sail == 0 && in.backward()) target = -MAX_BACK;
             if (in.left()) turn -= 1;
             if (in.right()) turn += 1;
+            if (this.tickCount % 10 == 0) ShipCannons.hud(level, this, pilot);
         } else {
-            speed *= 0.96f;
+            this.lastForward = this.lastBackward = this.lastSprint = this.lastJump = false;
         }
+        speed += Mth.clamp(target - speed, -0.006f, 0.004f);
         if (Math.abs(speed) < 0.001f) speed = 0;
         float agility = Mth.clamp(Math.abs(speed) / 0.12f, 0.25f, 1.0f);
         this.yawVel = this.yawVel * 0.8f + turn * 0.3f * agility;
@@ -348,6 +387,29 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         this.readShip(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, registries, tag));
     }
 
+    int fireCooldownLeft() {
+        return this.fireCooldown;
+    }
+
+    void startFireCooldown(int ticks) {
+        this.fireCooldown = ticks;
+    }
+
+    void setCannons(int n) {
+        this.entityData.set(DATA_CANNONS, n);
+    }
+
+    /** 배를 탄 채 보관함 열기 (I 키). */
+    public void openStorage(ServerPlayer sp) {
+        int rows = this.storageRows();
+        sp.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                (id, inv, p) -> new ShipMenu(id, inv, this.storage, rows, this),
+                Component.translatable("item.animalfolklore." + this.design + "_capsule")), buf -> {
+            buf.writeVarInt(rows);
+            buf.writeVarInt(this.getId());
+        });
+    }
+
     void setShipYaw(float yaw) {
         this.entityData.set(DATA_YAW, Mth.wrapDegrees(yaw));
         this.prevYaw = this.shipYaw();
@@ -377,6 +439,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         out.putInt("Facing", this.helmFacing.get3DDataValue());
         out.putFloat("ShipYaw", this.shipYaw());
         out.putString("Design", this.design);
+        out.putInt("Sail", this.sail());
+        out.putInt("Cannons", this.cannons());
         out.store("Storage", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf(), this.storage.getItems());
     }
 
@@ -394,7 +458,9 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         }
         this.setBlocks(b, be, unpack(in.getIntOr("Helm", 0)), Direction.from3DDataValue(in.getIntOr("Facing", 2)));
         this.entityData.set(DATA_YAW, in.getFloatOr("ShipYaw", 0.0f));
-        this.design = in.getStringOr("Design", "sailboat");
+        this.setDesign(in.getStringOr("Design", "sailboat"));
+        this.entityData.set(DATA_SAIL, in.getIntOr("Sail", 0));
+        this.entityData.set(DATA_CANNONS, in.getIntOr("Cannons", 0));
         List<net.minecraft.world.item.ItemStack> items = in.read("Storage", net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.listOf()).orElse(List.of());
         for (int i = 0; i < this.storage.getContainerSize(); i++) this.storage.setItem(i, i < items.size() ? items.get(i) : net.minecraft.world.item.ItemStack.EMPTY);
     }

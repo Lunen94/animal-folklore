@@ -595,6 +595,8 @@ public final class ModItems {
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SAILBOAT_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.GALLEON_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_CANNON_ITEM.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.CANNONBALL.get());
             })
             .build());
 

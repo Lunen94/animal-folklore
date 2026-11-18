@@ -29,6 +29,16 @@ public final class ShipRegistry {
     public static final DeferredItem<ShipCapsuleItem> TURTLE_SHIP_CAPSULE = ModItems.ITEMS.registerItem("turtle_ship_capsule",
             p -> new ShipCapsuleItem(p, "turtle_ship"), p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE));
 
+    /** 배 대포 (블록 겸 아이템): 들고 배를 우클릭하면 배에 단다. */
+    public static final DeferredBlock<ShipCannonBlock> SHIP_CANNON = ModBlocks.BLOCKS.registerBlock("ship_cannon", ShipCannonBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.ANVIL).noOcclusion());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SHIP_CANNON_ITEM = ModItems.ITEMS.registerSimpleBlockItem("ship_cannon", SHIP_CANNON);
+    /** 포탄: 배 보관함에 화약과 함께 넣어 둔다. */
+    public static final DeferredItem<net.minecraft.world.item.Item> CANNONBALL = ModItems.ITEMS.registerSimpleItem("cannonball");
+    public static final DeferredHolder<EntityType<?>, EntityType<CannonballProjectile>> CANNONBALL_ENTITY =
+            ModEntities.ENTITY_TYPES.registerEntityType("cannonball", CannonballProjectile::new, MobCategory.MISC,
+                    b -> b.sized(0.35f, 0.35f).clientTrackingRange(8).updateInterval(5));
+
     public static final DeferredHolder<EntityType<?>, EntityType<ShipEntity>> SHIP =
             ModEntities.ENTITY_TYPES.registerEntityType("ship", ShipEntity::new, MobCategory.MISC,
                     b -> b.sized(1.0f, 1.0f).clientTrackingRange(16).updateInterval(1).fireImmune().noSummon());
@@ -40,12 +50,14 @@ public final class ShipRegistry {
 
     public static void init(IEventBus modBus) {
         MENUS.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
+                e.registrar("1").playToServer(ShipKeyPayload.TYPE, ShipKeyPayload.CODEC, ShipKeyPayload::handle));
         modBus.addListener(ShipRegistry::vanillaTabs);
     }
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS || event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(SAILBOAT_CAPSULE); event.accept(GALLEON_CAPSULE); event.accept(TURTLE_SHIP_CAPSULE);
+            event.accept(SAILBOAT_CAPSULE); event.accept(SHIP_CANNON_ITEM); event.accept(CANNONBALL); event.accept(GALLEON_CAPSULE); event.accept(TURTLE_SHIP_CAPSULE);
         }
     }
 }

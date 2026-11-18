@@ -187,10 +187,7 @@ def galleon():
     # 이물 기움 돛대
     for i, z in enumerate(range(-13, -16, -1)):
         s.put(0, D + 1 + i, z, S("stripped_spruce_log", axis="z"))
-    # 대포 자리(장식), 짐통
-    for z in (-4, 0, 4):
-        for x in (-3, 3):
-            s.put(x, D + 1, z, S("polished_blackstone"))
+    # 대포 자리 (-3/3, D+1, -4/0/4) 는 비워 둔다: 배 대포를 달면 거기에 그려진다
     for (x, z) in ((-2, 2), (-1, 2), (1, 2), (2, 2)):
         s.put(x, D + 1, z, S("barrel", facing="up", open="false"))
     s.set_helm(0, D + 5, 10)

@@ -69,6 +69,9 @@ public class ShipCapsuleItem extends Item {
             int n = (int) list.stream().filter(st -> !st.isEmpty()).count();
             if (n > 0) tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.cargo", n).withStyle(ChatFormatting.GOLD));
         }
+        var extra = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        int cannons = extra == null ? 0 : extra.copyTag().getIntOr("Cannons", 0);
+        if (cannons > 0) tooltip.accept(Component.translatable("tooltip.animalfolklore.ship_capsule.cannons", cannons).withStyle(ChatFormatting.GOLD));
     }
 
     @Override
@@ -76,6 +79,8 @@ public class ShipCapsuleItem extends Item {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         CompoundTag tag = loadDesign(server, this.design);
         if (tag == null) return InteractionResult.FAIL;
+        var extra = player.getItemInHand(hand).get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        if (extra != null) tag.putInt("Cannons", extra.copyTag().getIntOr("Cannons", 0));
         net.minecraft.world.item.component.ItemContainerContents cargo = player.getItemInHand(hand)
                 .getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY);
         if (deploy(server, player, tag, this.design, cargo)) {
@@ -104,7 +109,8 @@ public class ShipCapsuleItem extends Item {
         ShipEntity ship = ShipRegistry.SHIP.get().create(level, EntitySpawnReason.TRIGGERED);
         if (ship == null) return false;
         ship.loadShip(tag, level.registryAccess());
-        ship.design = design;
+        ship.setDesign(design);
+        ship.setCannons(Math.min(tag.getIntOr("Cannons", 0), ShipCannons.mounts(design).size()));
         net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(ship.storage.getContainerSize(), ItemStack.EMPTY);
         cargo.copyInto(items);
         for (int i = 0; i < items.size(); i++) ship.storage.setItem(i, items.get(i));
@@ -156,6 +162,11 @@ public class ShipCapsuleItem extends Item {
             capsule.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(cargo));
         }
         ship.storage.clearContent();
+        if (ship.cannons() > 0) {
+            CompoundTag extra = new CompoundTag();
+            extra.putInt("Cannons", ship.cannons());
+            capsule.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(extra));
+        }
         if (!player.getInventory().add(capsule)) player.drop(capsule, false);
         poof(level, ship);
         ship.discard();

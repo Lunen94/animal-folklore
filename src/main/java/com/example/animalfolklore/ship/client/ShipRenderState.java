@@ -9,4 +9,6 @@ import java.util.Map;
 public class ShipRenderState extends EntityRenderState {
     public Map<BlockPos, BlockState> blocks = Map.of();
     public float yaw;
+    public int cannons;
+    public String design = "sailboat";
 }
