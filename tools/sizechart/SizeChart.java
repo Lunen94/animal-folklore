@@ -80,7 +80,7 @@ public final class SizeChart {
         add("phoenix", "phoenix", 1f, PhoenixModel.createBodyLayer(), PhoenixModel::new, PhoenixRenderState::new);
         add("jiangshi", "jiangshi", 1f, JiangshiModel.createBodyLayer(), JiangshiModel::new, JiangshiRenderState::new);
         add("redcap", "redcap", 1f, RedcapModel.createBodyLayer(), RedcapModel::new, RedcapRenderState::new);
-        add("bulgasari", "bulgasari", 2.2f, BulgasariModel.createBodyLayer(), BulgasariModel::new, BulgasariRenderState::new);
+        add("bulgasari", "bulgasari", 1f, BulgasariModel.createBodyLayer(), BulgasariModel::new, BulgasariRenderState::new);
         add("vermilion_bird", "vermilion_bird", 6f * S, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, () -> {
             VermilionBirdRenderState s = new VermilionBirdRenderState();
             s.perched = true;
@@ -90,17 +90,17 @@ public final class SizeChart {
         add("kappa", "kappa", 1f, KappaModel.createBodyLayer(), KappaModel::new, KappaRenderState::new);
         add("eodukshini", "eodukshini", 1f, EodukshiniModel.createBodyLayer(), EodukshiniModel::new, EodukshiniRenderState::new);
         add("jackalope", "jackalope", 1f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
-        add("fire_rat", "fire_rat", 1f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
+        add("fire_rat", "fire_rat", 2.15f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
         add("black_tortoise", "black_tortoise", 10f * S, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new);
         add("white_tiger", "white_tiger", 6f * S, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
         add("azure_dragon", "azure_dragon", AzureDragonBody.SCALE, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
         add("jangsanbeom", "jangsanbeom", 1.6f, JangsanbeomModel.createBodyLayer(), JangsanbeomModel::new, LivingEntityRenderState::new);
         add("draugr", "draugr", 1.25f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
         add("water_ghost", "water_ghost", 1f, WaterGhostModel.createBodyLayer(), WaterGhostModel::new, WaterGhostRenderState::new);
-        add("raiju", "raiju", 2.8f, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
+        add("raiju", "raiju", 1.7f, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
         add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
-        add("salamander", "salamander", 1f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
+        add("salamander", "salamander", 2.5f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
         add("milk_cap", "milk_cap", 0.62f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
         add("fly_agaric", "fly_agaric", 0.86f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
         add("chanterelle", "chanterelle", 0.74f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
@@ -133,7 +133,8 @@ public final class SizeChart {
         });
         add("aspidochelone", "aspidochelone", 4.0f, AspidoModel.createBodyLayer(), AspidoModel::new, AspidoRenderState::new);
         add("divine_dragon", "divine_dragon", AzureDragonBody.SCALE * 0.8f, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
-        add("bifang", "bifang", 1.6f, com.example.animalfolklore.midboss.client.BifangModel.createBodyLayer(), com.example.animalfolklore.midboss.client.BifangModel::new, com.example.animalfolklore.midboss.client.BifangRenderState::new);
+        add("luwu", "luwu", 2.4f, com.example.animalfolklore.midboss.client.LuwuModel.createBodyLayer(), com.example.animalfolklore.midboss.client.LuwuModel::new, com.example.animalfolklore.midboss.client.LuwuRenderState::new);
+        add("bifang", "bifang", 3.0f, com.example.animalfolklore.midboss.client.BifangModel.createBodyLayer(), com.example.animalfolklore.midboss.client.BifangModel::new, com.example.animalfolklore.midboss.client.BifangRenderState::new);
         add("ghost_sailor", "ghost_sailor", 1.0f, SkeletonModel.createBodyLayer(), SkeletonModel::new, SkeletonRenderState::new);
         add("dead_captain", "dead_captain", 1.2f, SkeletonModel.createBodyLayer(), SkeletonModel::new, SkeletonRenderState::new);
         ENTRIES.add(new Entry("steve", "@steve", 0.9375f, () -> {

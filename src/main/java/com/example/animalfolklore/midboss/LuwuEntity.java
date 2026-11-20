@@ -209,7 +209,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
                     double flat = Math.sqrt(to.x * to.x + to.z * to.z);
                     double v = Math.min(1.3, flat / 13.0);
                     this.setDeltaMovement(to.x / Math.max(1.0e-3, flat) * v, 0.65, to.z / Math.max(1.0e-3, flat) * v);
-                    this.hasImpulse = true;
+                    this.hurtMarked = true;
                     this.landed = false;
                     this.playSound(ModSounds.WHITE_TIGER_SNARL.get(), 2.0f, 0.9f);
                     this.setState(POUNCE);
