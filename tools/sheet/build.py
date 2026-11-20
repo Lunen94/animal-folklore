@@ -138,6 +138,10 @@ M = {
     "체력 절반 아래: 기술 간격 짧아지고 돌진 빨라짐 / 상대가 없으면 신전 가운데서 1초마다 1% 회복",
     "마비, 출혈, 독 II, 느려짐 II, 불붙음, 얼어붙음",
     "돌진 길(금빛)에서 비켜서기, 번개는 옆으로, 금신 동안은 때리지 않기, 서리 자취 밟지 않기. 번개를 두른 깃털·쇠바늘 흰털·흐르는 물의 냉기 방어구가 70%만 듣거나 그대로 듣는다", 1500),
+ "aspidochelone": ("중간보스급", "적대", "중세 유럽 동물지 (섬으로 착각한 거대 바다거북)", "따뜻한·미지근한 바다의 작은 섬(잠든 섬): 섬 위에 밝은 빛(횃불 등)이 10초 넘게 있거나 30초 넘게 머물면 깨어남",
+    "익사·낙하·끼임 무시, 넉백 100%, 독·속박 면역. 등 위에 설 수 있음", "바다 꺼짐: 반지름 12 물이 바닥 2칸만 남기고 사라짐(10초 뒤 다시 참) / 향기 흡입: 앞 25블록 4초 끌어당김, 입에 닿으면 16 / "
+    "등껍질 덩굴: 둘레 14블록 6 + 속박 3초 + 독 / 복어 떼: 플레이어마다 복어 3 (30초) / 물기둥 분수: 1초 예고 뒤 6 + 높이 띄움 / 물기 14 / 체력 절반 아래 기술 간격 짧아짐 / 1분 동안 아무도 없으면 다시 섬이 됨",
+    "속박, 독", "바다가 꺼지면 바닥에서 싸우기 좋음, 분수는 바다가 꺼졌을 때 낙하 주의, 흡입은 옆으로", 200),
  "dragon_king": ("신급", "중립", "한국 설화 (별주부전의 용왕)", "깊은 바다 밑 용궁의 용궁전 옥좌 앞 (용궁마다 1)", "익사·끼임·낙하 무시, 넉백 100%, 신수의 저항(움직임 효과 막음, 해로운 효과 시간 절반, 기절 뒤 10초 면역)",
     "평소엔 말을 걸면 이야기만 함 / 용왕이나 메기 신하를 때리면 노함(체력바) / 홀 22 / 해일: 앞 부채꼴 10블록 20·밀쳐냄·느려짐 / 물기둥: 1.5초 뒤 다섯 곳 18·띄움 / "
     "체력 절반 아래: 용궁 수병(삼지창 드라운드) 4 한 번, 용왕의 노여움(벼락 셋 24) / 20초 동안 상대가 없으면 노여움을 풀고 옥좌로 돌아가 회복", "느려짐",
@@ -167,7 +171,7 @@ EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "w
       "haetae": "Haetae", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
-      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "catfish_minister": "Catfish Minister",
+      "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
       "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
@@ -261,6 +265,7 @@ IT = {
  "iron_bristle_sword": ("무기 (하위)", "손", "대장장이 작업대: 불가사리 쇠바늘 + 네더라이트 검 + 하위 혼(쇠)", "피해 10, 3초 출혈, 오행 쇠, 마법부여 상한 +1"),
  "four_guardian_sword": ("무기 (사방신)", "손", "대장장이 작업대: 하위 검 + 사방의 혼", "피해 13, 30% 불·서리·마비·출혈, 마법부여 상한 +2"),
  "qilin_sword": ("무기 (기린)", "손", "대장장이 작업대: 기린의 뿔 + 사신검 + 기린의 혼", "피해 16, 40% 두 가지 기운, 오행 흙, 마법부여 상한 +3"),
+ "earth_turtle_shield": ("방패", "손", "아스피도켈론", "들고만 있으면 앞 180° 공격 자동 막기 (0.3초마다), 막은 피해만큼 내구도 (1680). 거북 인갑·이끼 블록으로 수리"),
  "qilin_spirit": ("보스 드랍 (영구 강화)", "먹기", "기린", "최대 체력 +5칸 (한 사람에 한 번)"),
  "qilin_horn": ("보스 재료", "", "기린", "장비 재료가 될 예정"),
  "qilin_scale": ("보스 재료", "", "기린", "장비 재료가 될 예정"),
@@ -554,7 +559,7 @@ for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs)\.(\w+), Le
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
         _elite.setdefault(b, []).append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
-       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)"}
+       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)", "sleeping_island": "잠든 섬 (아스피도켈론)"}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
     _k = os.path.basename(f)[:-5]
     for b in json.load(open(f, encoding="utf-8"))["values"]:

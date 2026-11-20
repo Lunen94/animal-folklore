@@ -11,7 +11,7 @@ def iname(full):
 # entities (설화 몹만: 바다 먹거리 물고기는 뺀다)
 FISH={"mackerel","spanish_mackerel","tuna","prawn","scallop"}
 E=[]
-for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java"):
+for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java","aspido/AspidoRegistry.java"):
     ents=open(JAVA+"/"+reg).read()
     for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*(?:builder|b) -> (?:builder|b)\.sized\(([^)]*)\)([^;]*);', ents, re.S):
         id_,cls,cat,size,rest=m.groups()
@@ -88,7 +88,7 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
         pat="대장장이 작업대"; keys=(f"견본={ingname(d['template'])}, " if d.get("template") else "")+f"바탕={ingname(d['base'])}, 더할 것={ingname(d['addition'])}"
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
 items=[]
-for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java"):
+for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java","aspido/AspidoRegistry.java","pet/PetRegistry.java"):
     items+=re.findall(r'(?:register\w*Item|wardPiece|\bpiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
 I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
