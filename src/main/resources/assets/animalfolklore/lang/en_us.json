@@ -791,5 +791,15 @@
   "entity.animalfolklore.spirit_kappa": "Kappa (Spirit)",
   "message.animalfolklore.norigae.reborn": "Your norigae is full of souls... the %s is reborn from it! Press G to call it.",
   "message.animalfolklore.norigae.soul": "A %s soul seeps into your norigae (%s/%s)",
-  "tooltip.animalfolklore.spirit_norigae.souls": " - souls %s/%s"
+  "tooltip.animalfolklore.spirit_norigae.souls": " - souls %s/%s",
+  "entity.animalfolklore.aspidochelone": "Aspidochelone",
+  "item.animalfolklore.aspidochelone_spawn_egg": "Aspidochelone Spawn Egg",
+  "item.animalfolklore.earth_turtle_shield": "Earth Turtle Shield",
+  "block.animalfolklore.sleeping_island_heart": "Sleeping Island Heart",
+  "tooltip.animalfolklore.earth_turtle_shield.0": "Blocks attacks from the front half (180°) just by being held",
+  "tooltip.animalfolklore.earth_turtle_shield.1": "Blocks again after 0.3s; loses durability equal to the damage",
+  "tooltip.animalfolklore.earth_turtle_shield.2": "Repair with turtle scutes or moss blocks",
+  "message.animalfolklore.aspidochelone.stir": "The island under your feet seems to stir...",
+  "message.animalfolklore.aspidochelone.awake": "The island breathes out and rises... it is the Aspidochelone!",
+  "message.animalfolklore.aspidochelone.collapse": "The sea is collapsing!"
 }

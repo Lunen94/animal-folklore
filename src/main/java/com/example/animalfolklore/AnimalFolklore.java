@@ -35,7 +35,8 @@ public class AnimalFolklore {
         com.example.animalfolklore.ship.ShipRegistry.init(modEventBus);   // 대형 선박
         com.example.animalfolklore.qilin.QilinRegistry.init(modEventBus);   // 기린 (신급 최종 보스)
         com.example.animalfolklore.gear.GearRegistry.init(modEventBus);
-        com.example.animalfolklore.pet.PetRegistry.init(modEventBus);   // 영혼 노리개 · 영물   // 신수 장비 · 한계 돌파 · 새 마법부여 · 오행 상극
+        com.example.animalfolklore.pet.PetRegistry.init(modEventBus);
+        com.example.animalfolklore.aspido.AspidoRegistry.init(modEventBus);   // 아스피도켈론 (중간보스)   // 영혼 노리개 · 영물   // 신수 장비 · 한계 돌파 · 새 마법부여 · 오행 상극
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
         ModEntities.register(modEventBus);

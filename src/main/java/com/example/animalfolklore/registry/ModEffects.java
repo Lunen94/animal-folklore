@@ -26,6 +26,10 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.BlindfoldEffect> BLINDFOLD =
             EFFECTS.register("blindness", com.example.animalfolklore.effect.BlindfoldEffect::new);
 
+    /** 속박: 덩굴·촉수·뱀 몸에 감겨 걷지도 뛰지도 못한다 (공격은 된다). */
+    public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.BindingEffect> BINDING =
+            EFFECTS.register("binding", com.example.animalfolklore.effect.BindingEffect::new);
+
     private ModEffects() {}
 
     public static MobEffectInstance bleeding(int ticks) {

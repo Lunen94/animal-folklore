@@ -791,5 +791,15 @@
   "entity.animalfolklore.spirit_kappa": "갓파 (영물)",
   "message.animalfolklore.norigae.reborn": "노리개에 혼이 가득 찼다… %s(이)가 노리개에서 되살아났다! G 키로 불러 보자.",
   "message.animalfolklore.norigae.soul": "%s의 혼이 노리개에 스며들었다 (%s/%s)",
-  "tooltip.animalfolklore.spirit_norigae.souls": " — 혼 %s/%s"
+  "tooltip.animalfolklore.spirit_norigae.souls": " — 혼 %s/%s",
+  "entity.animalfolklore.aspidochelone": "아스피도켈론",
+  "item.animalfolklore.aspidochelone_spawn_egg": "아스피도켈론 생성 알",
+  "item.animalfolklore.earth_turtle_shield": "대지거북의 방패",
+  "block.animalfolklore.sleeping_island_heart": "잠든 섬의 심장",
+  "tooltip.animalfolklore.earth_turtle_shield.0": "손에 들고만 있으면 앞쪽 반원(180°)의 공격을 막는다",
+  "tooltip.animalfolklore.earth_turtle_shield.1": "한 번 막으면 0.3초 뒤 다시 막는다, 막은 피해만큼 내구도가 준다",
+  "tooltip.animalfolklore.earth_turtle_shield.2": "거북 인갑이나 이끼 블록으로 고친다",
+  "message.animalfolklore.aspidochelone.stir": "발밑의 섬이 꿈틀거린 것 같다…",
+  "message.animalfolklore.aspidochelone.awake": "섬이 숨을 내쉬며 일어선다… 아스피도켈론이다!",
+  "message.animalfolklore.aspidochelone.collapse": "바다가 꺼진다!"
 }

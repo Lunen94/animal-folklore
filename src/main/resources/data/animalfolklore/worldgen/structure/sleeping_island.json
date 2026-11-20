@@ -1,0 +1,7 @@
+{
+  "type": "animalfolklore:sleeping_island",
+  "biomes": "#animalfolklore:has_structure/sleeping_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
