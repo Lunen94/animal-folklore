@@ -131,6 +131,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         return switch (design) {
             case "galleon" -> 300;
             case "turtle_ship" -> 500;
+            case "caleuche" -> 600;
             default -> 100;
         };
     }
@@ -197,7 +198,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         this.discard();
     }
 
-    void setDesign(String design) {
+    public void setDesign(String design) {
         this.design = design;
         this.entityData.set(DATA_DESIGN, design);
     }
@@ -228,6 +229,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         }
         if (this.blocks.isEmpty()) { this.minX = this.minY = this.minZ = this.maxX = this.maxY = this.maxZ = 0; }
         this.radius = r;
+        this.deck = null;
         this.setBoundingBox(this.makeBoundingBox(this.position()));
     }
 
@@ -375,10 +377,13 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         }
     }
 
-    private void serverMove(ServerLevel level) {
+    protected void serverMove(ServerLevel level) {
         if (this.fireCooldown > 0) this.fireCooldown--;
         if (this.heldTicks > 0) this.heldTicks--;
-        if (this.getFirstPassenger() instanceof ServerPlayer && this.tickCount % 600 == 0) com.example.animalfolklore.kraken.KrakenEncounter.check(level, this);
+        if (this.getFirstPassenger() instanceof ServerPlayer pilot0 && this.tickCount % 600 == 0) {
+            com.example.animalfolklore.kraken.KrakenEncounter.check(level, this);
+            com.example.animalfolklore.caleuche.CaleucheEncounter.check(level, this, pilot0);
+        }
         float speed = this.speed();
         float turn = 0;
         float target = 0;
@@ -411,10 +416,16 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         float agility = Mth.clamp(Math.abs(speed) / 0.12f, 0.25f, 1.0f);
         this.yawVel = this.yawVel * 0.8f + turn * 0.3f * agility * ShipStats.of(this.design).turnRate();
         if (Math.abs(this.yawVel) < 0.01f) this.yawVel = 0;
+        this.applyMotion(level, speed, this.yawVel);
+    }
+
+    /** 이번 틱 속도·회전으로 배를 옮긴다 (뭍에 닿으면 멈춤, 붙잡혀 있으면 멈춤). 실제로 낸 속도를 돌려준다. */
+    protected float applyMotion(ServerLevel level, float speed, float yawDelta) {
+        this.yawVel = yawDelta;
         Vec3 fwd = this.forward();
         Vec3 next = this.position().add(fwd.x * speed, 0, fwd.z * speed);
-        float nextYaw = this.shipYaw() + this.yawVel;
-        if ((speed != 0 || this.yawVel != 0) && this.collidesWithWorld(level, next, nextYaw)) {
+        float nextYaw = this.shipYaw() + yawDelta;
+        if ((speed != 0 || yawDelta != 0) && this.collidesWithWorld(level, next, nextYaw)) {
             // 뭍이나 다른 블록에 부딪힘: 멈춘다
             if (Math.abs(speed) > 0.12f) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1.5f, 0.6f);
             speed = 0;
@@ -428,6 +439,12 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
             next = this.position();
             nextYaw = this.shipYaw();
         }
+        this.moveShipTo(level, next, nextYaw, speed);
+        return speed;
+    }
+
+    /** 배를 이 자리·방향으로 옮기고 배 위의 것들을 함께 옮긴다. */
+    protected void moveShipTo(ServerLevel level, Vec3 next, float nextYaw, float speed) {
         this.entityData.set(DATA_SPEED, speed);
         if (TurtleShip.is(this)) TurtleShip.tick(level, this, speed);
         Vec3 before = this.position();
@@ -441,6 +458,29 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
                 level.sendParticles(ParticleTypes.SPLASH, bow.x, this.getY() + this.minY + 0.5, bow.z, 6, 1.0, 0.1, 1.0, 0.1);
             }
         }
+    }
+
+    /** 배 반폭 (가운데에서 뱃전까지, 블록). */
+    public double halfBeam() {
+        return this.helmFacing.getAxis() == Direction.Axis.Z ? Math.max(Math.abs(this.minX), Math.abs(this.maxX)) + 0.5
+                : Math.max(Math.abs(this.minZ), Math.abs(this.maxZ)) + 0.5;
+    }
+
+    private @org.jetbrains.annotations.Nullable List<BlockPos> deck;
+
+    /** 설 수 있는 자리 (배 기준: 단단한 블록 위, 위로 두 칸이 빈 곳). */
+    public List<BlockPos> deckSpots() {
+        if (this.deck == null) {
+            List<BlockPos> l = new ArrayList<>();
+            for (Map.Entry<BlockPos, BlockState> e : this.blocks.entrySet()) {
+                BlockPos p = e.getKey();
+                if (e.getValue().isAir() || !e.getValue().isSolidRender()) continue;
+                if (this.blocks.containsKey(p.above()) || this.blocks.containsKey(p.above(2)) || p.getY() > this.minY + 8) continue;
+                l.add(p.above());
+            }
+            this.deck = l;
+        }
+        return this.deck;
     }
 
     /** 이 자리·방향이면 배 블록이 세계의 단단한 블록과 겹치는가 (물·공기·풀은 괜찮다). 가장자리 블록만 본다. */
@@ -490,7 +530,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         this.fireCooldown = ticks;
     }
 
-    void setCannons(int n) {
+    public void setCannons(int n) {
         this.entityData.set(DATA_CANNONS, n);
     }
 
@@ -505,7 +545,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         });
     }
 
-    void setShipYaw(float yaw) {
+    public void setShipYaw(float yaw) {
         this.entityData.set(DATA_YAW, Mth.wrapDegrees(yaw));
         this.prevYaw = this.shipYaw();
     }

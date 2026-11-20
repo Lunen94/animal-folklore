@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animalfolklore:item/ghost_sailor_spawn_egg"
+  }
+}

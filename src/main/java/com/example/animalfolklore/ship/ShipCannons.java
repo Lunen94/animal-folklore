@@ -38,6 +38,7 @@ public final class ShipCannons {
                 }
                 yield List.copyOf(l);
             }
+            case "caleuche" -> mounts("galleon");
             default -> List.of();
         };
     }
@@ -109,6 +110,7 @@ public final class ShipCannons {
             Vec3 side = starboard ? starboardDir : starboardDir.scale(-1);
             Vec3 muzzle = ship.toWorld(m.x() + (starboard ? 1.0 : -1.0) * (0.9 + m.out()), m.y() + 0.5, m.z());
             CannonballProjectile ball = new CannonballProjectile(level, pilot);
+            ball.setHomeShip(ship);
             ball.setPos(muzzle.x, muzzle.y, muzzle.z);
             Vec3 shipVel = ship.forward().scale(ship.speed());
             ball.setDeltaMovement(side.scale(2.0).add(0, 0.12 + level.random.nextGaussian() * 0.02, 0).add(shipVel)

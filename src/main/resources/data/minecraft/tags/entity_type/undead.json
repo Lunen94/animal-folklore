@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:jiangshi"
+    "animalfolklore:jiangshi",
+    "animalfolklore:ghost_sailor",
+    "animalfolklore:dead_captain"
   ]
 }

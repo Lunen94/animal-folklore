@@ -39,6 +39,14 @@ public final class TurtleShip {
                 }
             }
         }
+        // 충파로 칼레우체를 들이받으면 선체 피해
+        if (speed > 0.1f && ship.tickCount % 10 == 0) {
+            Vec3 bow = ship.toWorld(0, 2.5, -13.5);
+            for (CaleucheEntity c : level.getEntitiesOfClass(CaleucheEntity.class, new AABB(bow, bow).inflate(3.0, 3.0, 3.0))) {
+                c.damageHull(level, (int) (10 + 80 * speed));
+                level.playSound(null, bow.x, bow.y, bow.z, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.NEUTRAL, 2.0f, 0.5f);
+            }
+        }
         // 쇠꼬챙이: 지붕에 올라온 적대 몹은 1초마다 4
         if (ship.tickCount % 20 == 0) {
             AABB around = ship.getBoundingBox().inflate(ship.radius + 1, 12, ship.radius + 1);
@@ -60,6 +68,7 @@ public final class TurtleShip {
         Vec3 mouth = ship.toWorld(0, 3.5, -15.0);
         CannonballProjectile ball = new CannonballProjectile(level, pilot);
         ball.setFiery(true);
+        ball.setHomeShip(ship);
         ball.setPos(mouth.x, mouth.y, mouth.z);
         ball.setDeltaMovement(fwd.scale(2.4 + ship.speed()).add(0, 0.1 + look.y * 0.5, 0));
         level.addFreshEntity(ball);

@@ -573,6 +573,7 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.aspido.AspidoRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.kraken.KrakenRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.imugi.ImugiRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.caleuche.CaleucheRegistry.tabItems()) output.accept(it.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SAILBOAT_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.GALLEON_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());

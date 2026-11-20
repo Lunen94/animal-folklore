@@ -90,7 +90,7 @@ public class ShipCapsuleItem extends Item {
         return InteractionResult.FAIL;
     }
 
-    private static @Nullable CompoundTag loadDesign(ServerLevel level, String design) {
+    static @Nullable CompoundTag loadDesign(ServerLevel level, String design) {
         Identifier id = AnimalFolklore.id("ships/" + design + ".nbt");
         try {
             var res = level.getServer().getResourceManager().getResource(id);
