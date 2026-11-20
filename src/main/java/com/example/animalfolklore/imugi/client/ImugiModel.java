@@ -61,13 +61,13 @@ public class ImugiModel extends EntityModel<ImugiRenderState> {
         float[] cx = {-4.0f, -2.6f, -1.2f, 0.0f, 1.2f, 2.6f, 4.0f};
         for (int k = 0; k < cx.length; k++) {
             float spread = cx[k] / 4.0f;
-            head.addOrReplaceChild("crest_" + k, CubeListBuilder.create().texOffs(0, 44).addBox(-0.5f, -8.0f, -1.0f, 1.0f, 8.0f, 2.0f),
-                    PartPose.offsetAndRotation(cx[k], -3.0f + Math.abs(spread) * 2.0f, -1.5f, -1.05f + Math.abs(spread) * 0.15f, 0.0f, spread * 0.55f));
+            head.addOrReplaceChild("crest_" + k, CubeListBuilder.create().texOffs(0, 44).addBox(-0.5f, -11.0f, -1.0f, 1.0f, 11.0f, 2.0f),
+                    PartPose.offsetAndRotation(cx[k], -3.0f + Math.abs(spread) * 2.0f, -1.5f, -0.8f + Math.abs(spread) * 0.1f, 0.0f, spread * 0.7f));
         }
         // 뺨 가시: 옆뒤로 뻗는다
         for (int side = -1; side <= 1; side += 2) {
             for (int k = 0; k < 2; k++) {
-                head.addOrReplaceChild("cheek_" + (side < 0 ? "l" : "r") + k, CubeListBuilder.create().texOffs(0, 44).addBox(-0.5f, -8.0f, -1.0f, 1.0f, 8.0f, 2.0f),
+                head.addOrReplaceChild("cheek_" + (side < 0 ? "l" : "r") + k, CubeListBuilder.create().texOffs(0, 44).addBox(-0.5f, -11.0f, -1.0f, 1.0f, 11.0f, 2.0f),
                         PartPose.offsetAndRotation(side * 4.0f, 0.5f + k * 2.0f, -3.0f + k * 2.0f, -0.7f, 0.0f, side * (1.3f + k * 0.2f)));
             }
         }
@@ -92,6 +92,7 @@ public class ImugiModel extends EntityModel<ImugiRenderState> {
         aim(this.head, p[0], ahead, false);
         this.head.yRot += Mth.PI;
         this.head.xRot = -this.head.xRot;
+        this.head.xScale = this.head.yScale = this.head.zScale = 1.25f;   // 목보다 큰 머리
         int st = s.bossState;
         float open = 0.08f + Mth.sin(s.ageInTicks * 0.05f) * 0.04f;
         if (st == ImugiEntity.REAR || st == ImugiEntity.CONSTRICT || st == ImugiEntity.TAIL_WINDUP || st == ImugiEntity.TAIL_EXPOSED) {

@@ -22,7 +22,7 @@ def scales(k, x, y, w, h):
     return SC_L if (x * 7 + y * 5) % 13 == 0 else SC
 paint(T, 0, 0, 7, 7, 10, scales)
 paint(T, 0, 20, 1, 4, 4, lambda k, x, y, w, h: (120, 140, 96) if y == 0 else SC_D)   # 등줄기 돌기 (목은 높게)
-paint(T, 0, 44, 1, 8, 2, lambda k, x, y, w, h: (150, 170, 120) if y < 2 else (SC_L if y < 4 else SC_D))   # 머리 뒤 가시 갈기
+paint(T, 0, 44, 1, 11, 2, lambda k, x, y, w, h: (150, 170, 120) if y < 3 else (SC_L if y < 6 else SC_D))   # 머리 뒤 가시 갈기
 paint(T, 8, 44, 3, 2, 5, lambda k, x, y, w, h: SC_D if k in ("top", "north") else SC)   # 눈두덩
 paint(T, 30, 24, 1, 2, 1, lambda k, x, y, w, h: (236, 232, 214))   # 윗니 송곳니
 paint(T, 20, 20, 2, 2, 2, lambda k, x, y, w, h: (150, 140, 110))   # 돋다 만 뿔 혹
