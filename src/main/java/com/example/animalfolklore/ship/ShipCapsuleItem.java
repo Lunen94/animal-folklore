@@ -121,24 +121,29 @@ public class ShipCapsuleItem extends Item {
         double want = Math.atan2(look.getStepZ(), look.getStepX());
         double have = Math.atan2(ship.helmFacing.getStepZ(), ship.helmFacing.getStepX());
         float yaw = Math.round((float) Math.toDegrees(want - have) / 90.0f) * 90.0f;
-        double dist = ship.radius + 2.0;
-        int cx = Mth.floor(player.getX() + look.getStepX() * dist), cz = Mth.floor(player.getZ() + look.getStepZ() * dist);
-        Integer surface = null;
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int y = Mth.floor(player.getY()) + 4; y >= Mth.floor(player.getY()) - 16; y--) {
-            m.set(cx, y, cz);
-            if (level.getFluidState(m).is(FluidTags.WATER) && !level.getFluidState(m.above()).is(FluidTags.WATER)) {
-                surface = y;
-                break;
+        // 바라보는 쪽으로 조금씩 멀리·옆으로 옮겨 가며, 물 위이고 세계 블록과 겹치지 않는 첫 자리에 놓는다
+        Vec3 origin = null;
+        boolean water = false;
+        int side = -look.getStepZ(), sideZ = look.getStepX();   // 바라보는 쪽의 옆 방향
+        search:
+        for (int extra = 0; extra <= 12; extra += 2) {
+            for (int lat : new int[]{0, 3, -3, 6, -6}) {
+                double dist = ship.radius + 2.0 + extra;
+                int cx = Mth.floor(player.getX() + look.getStepX() * dist + side * lat);
+                int cz = Mth.floor(player.getZ() + look.getStepZ() * dist + sideZ * lat);
+                Integer surface = surface(level, cx, cz, Mth.floor(player.getY()));
+                if (surface == null) continue;
+                water = true;
+                Vec3 at = new Vec3(cx + 0.5, surface + 1 - draft, cz + 0.5);
+                if (!ship.collidesWithWorld(level, at, yaw)) {
+                    origin = at;
+                    break search;
+                }
             }
         }
-        if (surface == null) {
-            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.capsule_no_water").withStyle(ChatFormatting.RED), true);
-            return false;
-        }
-        Vec3 origin = new Vec3(cx + 0.5, surface + 1 - draft, cz + 0.5);
-        if (ship.collidesWithWorld(level, origin, yaw)) {
-            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.capsule_blocked").withStyle(ChatFormatting.RED), true);
+        if (origin == null) {
+            player.displayClientMessage(Component.translatable(water ? "message.animalfolklore.ship.capsule_blocked" : "message.animalfolklore.ship.capsule_no_water")
+                    .withStyle(ChatFormatting.RED), true);
             return false;
         }
         ship.snapTo(origin.x, origin.y, origin.z, 0, 0);
@@ -146,6 +151,16 @@ public class ShipCapsuleItem extends Item {
         level.addFreshEntity(ship);
         poof(level, ship);
         return true;
+    }
+
+    /** (cx, cz) 세로줄의 물 표면 높이 (위가 물이 아닌 물 칸). 플레이어 높이 +4 ~ -16 사이에서 찾는다. */
+    private static @Nullable Integer surface(ServerLevel level, int cx, int cz, int py) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int y = py + 4; y >= py - 16; y--) {
+            m.set(cx, y, cz);
+            if (level.getFluidState(m).is(FluidTags.WATER) && !level.getFluidState(m.above()).is(FluidTags.WATER)) return y;
+        }
+        return null;
     }
 
     /** 멈춘 배를 캡슐로 접어 플레이어에게 준다. */

@@ -82,6 +82,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     }
     Direction helmFacing = Direction.NORTH;
     int minX, minY, minZ, maxX, maxY, maxZ;
+    /** 세로줄마다 {x, z, 가장 낮은 y, 가장 높은 y}: 배가 차지하는 부피 (속이 빈 선창·선실 포함). */
+    private final List<int[]> columns = new ArrayList<>();
     double radius = 1;
     private float yawVel;
     private final net.minecraft.world.entity.InterpolationHandler interpolation = new net.minecraft.world.entity.InterpolationHandler(this, 3);
@@ -228,6 +230,14 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
             r = Math.max(r, Math.hypot(Math.abs(p.getX()) + 1, Math.abs(p.getZ()) + 1));
         }
         if (this.blocks.isEmpty()) { this.minX = this.minY = this.minZ = this.maxX = this.maxY = this.maxZ = 0; }
+        Map<Long, int[]> cols = new HashMap<>();
+        for (BlockPos p : this.blocks.keySet()) {
+            int[] c = cols.computeIfAbsent(((long) p.getX() << 32) ^ (p.getZ() & 0xffffffffL), k -> new int[]{p.getX(), p.getZ(), p.getY(), p.getY()});
+            c[2] = Math.min(c[2], p.getY());
+            c[3] = Math.max(c[3], p.getY());
+        }
+        this.columns.clear();
+        this.columns.addAll(cols.values());
         this.radius = r;
         this.deck = null;
         this.setBoundingBox(this.makeBoundingBox(this.position()));
@@ -483,16 +493,21 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         return this.deck;
     }
 
-    /** 이 자리·방향이면 배 블록이 세계의 단단한 블록과 겹치는가 (물·공기·풀은 괜찮다). 가장자리 블록만 본다. */
+    /**
+     * 이 자리·방향이면 배가 세계의 단단한 블록과 겹치는가 (물·공기·풀은 괜찮다).
+     * 배 블록만이 아니라 세로줄마다 용골부터 꼭대기까지 전부 본다: 속이 빈 선창·선실 안으로 부두 같은 블록이 뚫고 들어오지 않게.
+     */
     boolean collidesWithWorld(ServerLevel level, Vec3 origin, float yaw) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (BlockPos p : this.blocks.keySet()) {
-            if (this.blocks.containsKey(p.north()) && this.blocks.containsKey(p.south()) && this.blocks.containsKey(p.east())
-                    && this.blocks.containsKey(p.west()) && this.blocks.containsKey(p.below())) continue;   // 안쪽 블록
-            Vec3 c = toWorld(origin, yaw, p.getX(), p.getY() + 0.5, p.getZ());
-            m.set(Mth.floor(c.x), Mth.floor(c.y), Mth.floor(c.z));
-            BlockState s = level.getBlockState(m);
-            if (!s.isAir() && !s.canBeReplaced() && !s.getCollisionShape(level, m).isEmpty()) return true;
+        double a = Math.toRadians(yaw), c = Math.cos(a), s = Math.sin(a);
+        for (int[] col : this.columns) {
+            double wx = origin.x + col[0] * c - col[1] * s, wz = origin.z + col[0] * s + col[1] * c;
+            int bx = Mth.floor(wx), bz = Mth.floor(wz);
+            for (int y = col[2]; y <= col[3]; y++) {
+                m.set(bx, Mth.floor(origin.y + y + 0.5), bz);
+                BlockState st = level.getBlockState(m);
+                if (!st.isAir() && !st.canBeReplaced() && !st.getCollisionShape(level, m).isEmpty()) return true;
+            }
         }
         return false;
     }

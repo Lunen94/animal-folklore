@@ -36,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
  *   <li>주작의 화산 둥지 → <b>필방</b> (제단을 감싸고 앉아 있다가, 다리를 건너오면 날개를 펴고 깨어난다)</li>
  *   <li>백호의 산신각 → <b>육오</b> (돌 마당 한가운데 앉아 동쪽 문을 지킨다)</li>
  *   <li>청룡의 하늘섬 → <b>라이주</b> (물기둥으로 올라온 입구의 돌길에 웅크려 기다린다)</li>
- *   <li>현무의 해저 신전 → <b>아스피도켈론</b> (수면 위 정자 남쪽의 잠든 섬)</li>
+ *   <li>현무의 해저 신전 → <b>아스피도켈론</b> (수면 위 정자 남쪽 30칸의 잠든 섬. 섬은 미리 떠 있고, 둘레 40칸에 오면 깨어난다)</li>
  * </ul>
  * 제단 블록 상태에 자리 상태(LAIR)와 쓰러진 날(LAIR_DAY)을 적는다. 그래서 이미 만들어진 월드의 제단도 그대로 쓴다.
  * 제단은 무작위 틱(플레이어 곁 청크에서 평균 약 1분)에 깨어나, 둘레에 플레이어가 있는 동안 2초마다 살핀다.
@@ -89,6 +89,7 @@ public final class MidbossLair {
         int stage = state.getValue(LAIR);
         switch (stage) {
             case READY -> {
+                if (kind == Kind.ASPIDOCHELONE) islandHeart(level, pos, true);   // 잠든 섬은 멀리서도 보이게 미리 띄워 둔다
                 Player p = trigger(kind, level, pos);
                 if (p != null && summon(kind, level, pos, p)) {
                     level.setBlock(pos, state.setValue(LAIR, AWAKE), Block.UPDATE_CLIENTS);
@@ -145,8 +146,8 @@ public final class MidbossLair {
             case LUWU -> near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
             // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
             case RAIJU -> near(level, Vec3.atCenterOf(a), 64, 160, 40);
-            // 수면 위 정자 (제단 남쪽 35칸)
-            case ASPIDOCHELONE -> near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 35.5), 40, 10, 24);
+            // 정자 남쪽 30칸의 잠든 섬 (제단 남쪽 65칸): 섬 둘레 40칸에 들어오면 (날아와도) 깨어난다
+            case ASPIDOCHELONE -> near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
         };
     }
 
@@ -208,27 +209,28 @@ public final class MidbossLair {
 
     /** 정자 남쪽의 잠든 섬을 깨운다. 섬이 없으면 하나 띄운다. */
     private static boolean wakeTurtle(ServerLevel level, BlockPos a, Player who) {
-        int sea = level.getSeaLevel() - 1;
-        BlockPos spot = new BlockPos(a.getX(), sea, a.getZ() + 65);
-        if (!level.isLoaded(spot)) return false;
-        BlockPos heart = null;
-        for (BlockPos p : BlockPos.betweenClosed(spot.offset(-24, -1, -24), spot.offset(24, 1, 24))) {
-            if (level.getBlockState(p).is(AspidoRegistry.SLEEPING_HEART.get())) {
-                heart = p.immutable();
-                break;
-            }
-        }
-        if (heart == null) {
-            StructureTemplate template = level.getStructureManager().get(com.example.animalfolklore.aspido.SleepingIslandPiece.TEMPLATE).orElse(null);
-            if (template == null) return false;
-            BlockPos corner = spot.offset(-8, -7, -8);
-            template.placeInWorld(level, corner, corner, new StructurePlaceSettings(), level.getRandom(), Block.UPDATE_CLIENTS);
-            heart = spot;
-        }
+        BlockPos heart = islandHeart(level, a, true);
+        if (heart == null) return false;
         AspidochelonEntity turtle = SleepingIsland.wakeAt(level, heart);
         if (turtle == null) return false;
         turtle.setLair(a);
         announce(level, Vec3.atCenterOf(heart), "aspidochelone");
         return true;
+    }
+
+    /** 제단 남쪽 65칸 둘레의 잠든 섬 심장. 없고 place 이면 섬 템플릿을 띄운다 (청크가 안 불러졌으면 null). */
+    private static @Nullable BlockPos islandHeart(ServerLevel level, BlockPos a, boolean place) {
+        int sea = level.getSeaLevel() - 1;
+        BlockPos spot = new BlockPos(a.getX(), sea, a.getZ() + 65);
+        if (!level.isLoaded(spot.offset(-24, 0, -24)) || !level.isLoaded(spot.offset(24, 0, 24))) return null;
+        for (BlockPos p : BlockPos.betweenClosed(spot.offset(-24, -1, -24), spot.offset(24, 1, 24))) {
+            if (level.getBlockState(p).is(AspidoRegistry.SLEEPING_HEART.get())) return p.immutable();
+        }
+        if (!place) return null;
+        StructureTemplate template = level.getStructureManager().get(com.example.animalfolklore.aspido.SleepingIslandPiece.TEMPLATE).orElse(null);
+        if (template == null) return null;
+        BlockPos corner = spot.offset(-8, -7, -8);
+        template.placeInWorld(level, corner, corner, new StructurePlaceSettings(), level.getRandom(), Block.UPDATE_CLIENTS);
+        return spot;
     }
 }

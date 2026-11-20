@@ -31,9 +31,40 @@ public final class ShipClient {
         event.register(STORAGE);
     }
 
+    /** 조타륜을 잡을 때 1인칭이었으면 3인칭으로 바꿨다 (놓으면 되돌린다). */
+    private static boolean switchedView;
+    private static boolean wasSteering;
+
+    /** 조타륜을 잡은 동안 3인칭 카메라를 배 크기에 맞춰 멀리 둔다 (선체·돛에 가려 앞이 안 보이지 않게). */
+    @SubscribeEvent
+    static void cameraDistance(net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.player != null && mc.player.getVehicle() instanceof com.example.animalfolklore.ship.ShipEntity ship) {
+            event.setDistance((float) Math.max(event.getDistance(), helmDistance(ship)));
+        }
+    }
+
+    static double helmDistance(com.example.animalfolklore.ship.ShipEntity ship) {
+        return Math.min(24.0, 4.0 + ship.radius() * 0.9);
+    }
+
     @SubscribeEvent
     static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         var mc = net.minecraft.client.Minecraft.getInstance();
+        boolean steering = mc.player != null && mc.player.getVehicle() instanceof com.example.animalfolklore.ship.ShipEntity;
+        if (steering && !wasSteering) {
+            if (mc.options.getCameraType() == net.minecraft.client.CameraType.FIRST_PERSON) {
+                mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                switchedView = true;
+            }
+            if (mc.player.getXRot() < 18.0f) mc.player.setXRot(18.0f);   // 살짝 내려다보면 카메라가 지붕·선루 위로 올라간다
+        } else if (!steering && wasSteering) {
+            if (switchedView && mc.options.getCameraType() == net.minecraft.client.CameraType.THIRD_PERSON_BACK) {
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            }
+            switchedView = false;
+        }
+        wasSteering = steering;
         while (STORAGE.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.getVehicle() instanceof com.example.animalfolklore.ship.ShipEntity) {
                 net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(com.example.animalfolklore.ship.ShipKeyPayload.INSTANCE);
