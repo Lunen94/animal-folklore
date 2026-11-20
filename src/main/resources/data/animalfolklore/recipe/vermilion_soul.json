@@ -3,11 +3,12 @@
   "category": "misc",
   "pattern": [
     "MMM",
-    "MNM",
+    "CNC",
     "MMM"
   ],
   "key": {
     "M": "animalfolklore:vermilion_plume",
+    "C": "animalfolklore:bifang_flame_feather",
     "N": "minecraft:netherite_ingot"
   },
   "result": {

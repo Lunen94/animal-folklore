@@ -88,11 +88,14 @@ all_ids = [i for i in chart if i != "steve"]
 BIG_ELITE = {"umibozu"}   # 엘리트지만 몸집이 커서 큰 판에
 small = [i for i in all_ids if TIER.get(i) in (None, "NORMAL", "ELITE") and i not in BIG_ELITE]
 upper = [i for i in all_ids if TIER.get(i) == "UPPER_ELITE"]
-big = [i for i in all_ids if TIER.get(i) in ("MIDBOSS", "GUARDIAN", "GOD") or i in BIG_ELITE]
+HUGE_MID = {"kraken", "aspidochelone"}   # 중간보스지만 아주 커서 큰 판에
+mid = [i for i in all_ids if TIER.get(i) == "MIDBOSS" and i not in HUGE_MID]
+big = [i for i in all_ids if TIER.get(i) in ("GUARDIAN", "GOD") or i in BIG_ELITE or i in HUGE_MID]
 MAXW = 2600
 panels = [panel("일반 · 엘리트 · 바다 생물", small, 2.0, MAXW),
-          panel("상급 엘리트 (사방신 하위 몹: 하위 신수의 혼 재료)", upper, 2.0, MAXW),
-          panel("큰 몹: 우미보즈 · 중간보스 · 사방신급 · 신급", big, 0.5, MAXW)]
+          panel("상급 엘리트", upper, 2.0, MAXW),
+          panel("중간보스 (필방 = 주작, 불가사리 = 백호, 라이주 = 청룡 · 해태)", mid, 1.0, MAXW),
+          panel("큰 몹: 우미보즈 · 크라켄 · 아스피도켈론(현무의 중간보스) · 사방신급 · 신급", big, 0.5, MAXW)]
 W = max(p.width for p in panels) + 40
 title_h = 90
 final = Image.new("RGB", (W, title_h + sum(p.height + 30 for p in panels)), (255, 255, 255))

@@ -3,11 +3,12 @@
   "category": "misc",
   "pattern": [
     "MMM",
-    "MNM",
+    "CNC",
     "MMM"
   ],
   "key": {
     "M": "animalfolklore:black_tortoise_shell",
+    "C": "animalfolklore:earth_turtle_carapace",
     "N": "minecraft:netherite_ingot"
   },
   "result": {

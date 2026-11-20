@@ -118,6 +118,9 @@ wjson(os.path.join(A, "models", "block", "sleeping_island_heart.json"), {"parent
 # ------------------------------------------------------------------ 데이터
 wjson(os.path.join(D, "loot_table", "entities", "aspidochelone.json"), {"type": "minecraft:entity", "pools": [
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:earth_turtle_shield"}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:earth_turtle_carapace", "functions": [   # 현무의 혼 재료 (midboss_gen.py)
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 2}},
+        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]},
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:turtle_scute",
         "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 4, "max": 8}}]}]},
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:moss_block",

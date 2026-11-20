@@ -292,9 +292,10 @@ def data():
                           ("frost_diamond_sword", "water", "frost_bone"), ("storm_wind_sword", "wood", "harpy_talon")):
         smith(out, "minecraft:netherite_sword", f"{NS}:lesser_soul_{el}", f"{NS}:{out}", f"{NS}:{tmpl}")
     # 3) 신수의 혼: 보스 재료 8 + 네더라이트 주괴
-    for soul_, mat in (("vermilion_soul", "vermilion_plume"), ("black_tortoise_soul", "black_tortoise_shell"),
-                       ("white_tiger_soul", "white_tiger_claw"), ("azure_dragon_soul", "azure_dragon_scale")):
-        shaped(soul_, ["MMM", "MNM", "MMM"], {"M": f"{NS}:{mat}", "N": "minecraft:netherite_ingot"}, f"{NS}:{soul_}")
+    # 사방신의 혼: 보스 재료 6 + 그 사방신의 중간보스 재료 2 + 네더라이트 주괴 (midboss_gen.py와 같게)
+    for soul_, mat, core in (("vermilion_soul", "vermilion_plume", "bifang_flame_feather"), ("black_tortoise_soul", "black_tortoise_shell", "earth_turtle_carapace"),
+                             ("white_tiger_soul", "white_tiger_claw", "bulgasari_iron_heart"), ("azure_dragon_soul", "azure_dragon_scale", "raiju_thunder_orb")):
+        shaped(soul_, ["MMM", "CNC", "MMM"], {"M": f"{NS}:{mat}", "C": f"{NS}:{core}", "N": "minecraft:netherite_ingot"}, f"{NS}:{soul_}")
     wjson(os.path.join(R, "four_guardian_soul.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
           "ingredients": ns("vermilion_soul", "black_tortoise_soul", "white_tiger_soul", "azure_dragon_soul"), "result": {"id": f"{NS}:four_guardian_soul", "count": 1}})
     shaped("qilin_soul", [" M ", "MDM", " M "], {"M": f"{NS}:qilin_scale", "D": "minecraft:diamond_block"}, f"{NS}:qilin_soul")

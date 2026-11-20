@@ -88,6 +88,11 @@ public final class SleepingIsland {
 
     /** 섬 블록을 거두어 등에 지우고 아스피도켈론을 깨운다. */
     static void wake(ServerLevel level, BlockPos heart) {
+        wakeAt(level, heart);
+    }
+
+    /** 섬을 거두어 깨운 아스피도켈론 (중간보스 자리에서도 쓴다). */
+    public static @org.jetbrains.annotations.Nullable AspidochelonEntity wakeAt(ServerLevel level, BlockPos heart) {
         Map<BlockPos, BlockState> island = new HashMap<>();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {
@@ -104,7 +109,7 @@ public final class SleepingIsland {
             level.setBlock(p, off.getY() <= 0 ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
         AspidochelonEntity turtle = AspidoRegistry.ASPIDOCHELONE.get().create(level, EntitySpawnReason.TRIGGERED);
-        if (turtle == null) return;
+        if (turtle == null) return null;
         turtle.wake(heart, island);
         turtle.snapTo(heart.getX() + 0.5, heart.getY() - AspidochelonEntity.SINK, heart.getZ() + 0.5, 0, 0);
         level.addFreshEntity(turtle);
@@ -118,6 +123,7 @@ public final class SleepingIsland {
                 p.hurtMarked = true;
             }
         }
+        return turtle;
     }
 
     /** 다시 잠든다: 등의 섬을 그 자리에 내려놓는다. */

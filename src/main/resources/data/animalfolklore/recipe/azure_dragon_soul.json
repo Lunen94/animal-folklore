@@ -3,11 +3,12 @@
   "category": "misc",
   "pattern": [
     "MMM",
-    "MNM",
+    "CNC",
     "MMM"
   ],
   "key": {
     "M": "animalfolklore:azure_dragon_scale",
+    "C": "animalfolklore:raiju_thunder_orb",
     "N": "minecraft:netherite_ingot"
   },
   "result": {

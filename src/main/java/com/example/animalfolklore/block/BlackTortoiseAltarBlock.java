@@ -29,6 +29,29 @@ import net.minecraft.world.phys.BlockHitResult;
 public class BlackTortoiseAltarBlock extends Block {
     public BlackTortoiseAltarBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()));
+    }
+
+    // ---- 중간보스 자리 (MidbossLair) ----
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        com.example.animalfolklore.midboss.MidbossLair.randomTick(state, level, pos);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.ASPIDOCHELONE, state, level, pos);
     }
 
     @Override

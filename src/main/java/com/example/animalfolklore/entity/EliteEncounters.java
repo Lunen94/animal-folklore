@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
  *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
  *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
- *   <li>라이주는 뇌우가 치면 두 배로 자주 나온다.</li>
+ *   <li>중간보스로 올라간 불가사리·라이주와 필방은 하루 한두 번만, 라이주는 뇌우 칠 때만 나온다 (자리는 사방신의 제단, MidbossLair).</li>
  *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
  * </ul>
  */
@@ -69,8 +69,11 @@ public final class EliteEncounters {
             // 주작: 화서·살라만더 (네더)
             new Encounter(ModEntities.FIRE_RAT, Level.NETHER, biomes("nether_wastes", "crimson_forest", "basalt_deltas"), Where.NETHER, false, false),
             new Encounter(ModEntities.SALAMANDER, Level.NETHER, biomes("nether_wastes", "basalt_deltas"), Where.NETHER_LAVA, false, false),
-            // 백호: 불가사리(깊은 동굴, 어느 지역이든)·장산범(산)
-            new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false),
+            // 주작의 중간보스 필방: 악지에 하루 한 번쯤 (자리는 화산 둥지, MidbossLair)
+            new Encounter(com.example.animalfolklore.midboss.MidbossRegistry.BIFANG, Level.OVERWORLD, biomes("badlands", "eroded_badlands",
+                    "wooded_badlands"), Where.AIR, false, false, 1.0, p -> true),
+            // 백호: 불가사리(중간보스, 깊은 동굴에 하루 한 번쯤 · 자리는 산신각)·장산범(산)
+            new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false, 1.0, p -> true),
             new Encounter(ModEntities.JANGSANBEOM, Level.OVERWORLD, biomes("meadow", "grove", "snowy_slopes", "jagged_peaks", "frozen_peaks",
                     "stony_peaks", "windswept_hills", "windswept_forest", "cherry_grove"), Where.SURFACE, true, false),
             // 현무: 드라우그(언 바닷가)·물귀신(물속)
@@ -78,9 +81,10 @@ public final class EliteEncounters {
                     "frozen_ocean", "deep_frozen_ocean"), Where.SURFACE, true, false),
             new Encounter(ModEntities.WATER_GHOST, Level.OVERWORLD, biomes("river", "frozen_river", "swamp", "mangrove_swamp", "ocean",
                     "cold_ocean", "lukewarm_ocean", "deep_ocean", "deep_cold_ocean", "deep_lukewarm_ocean"), Where.WATER, true, false),
-            // 청룡: 라이주(들판·숲)·하피(바람 부는 산)
+            // 청룡: 라이주(중간보스, 들판·숲의 뇌우 치는 밤에만 드물게 · 자리는 하늘섬 아래 승천 연못)·하피(바람 부는 산)
             new Encounter(ModEntities.RAIJU, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "savanna", "savanna_plateau",
-                    "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, true),
+                    "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, false, 2.0,
+                    p -> p.level().isThundering() && p.level().getEntitiesOfClass(AzureDragonEntity.class, p.getBoundingBox().inflate(160)).isEmpty()),
             new Encounter(ModEntities.HARPY, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
                     "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false),
             // 우미보즈 (엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 2마리쯤

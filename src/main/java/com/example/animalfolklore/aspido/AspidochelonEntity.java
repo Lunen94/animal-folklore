@@ -64,7 +64,7 @@ import java.util.UUID;
  *   <li>1분 동안 아무도 없으면 다시 잠들어 그 자리에 섬이 된다.</li>
  * </ul>
  */
-public class AspidochelonEntity extends PathfinderMob implements IEntityWithComplexSpawn {
+public class AspidochelonEntity extends PathfinderMob implements IEntityWithComplexSpawn, com.example.animalfolklore.midboss.MidbossLair.Bound {
     private static final EntityDataAccessor<Integer> DATA_CAST = SynchedEntityData.defineId(AspidochelonEntity.class, EntityDataSerializers.INT);
     public static final int SUCK = 1, VINES = 2, FISH = 3, GEYSER = 4, COLLAPSE = 5, BITE = 6;
     /** 몸의 바닥이 섬의 심장보다 이만큼 아래 (등에 진 섬이 원래 높이에 오게). */
@@ -76,6 +76,8 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     /** 등에 진 섬 (심장 기준 칸 좌표). */
     private Map<BlockPos, BlockState> island = new HashMap<>();
     private @Nullable BlockPos home;
+    /** 현무의 해저 신전 제단 (중간보스 자리). */
+    private @Nullable BlockPos lair;
     private int castTicks, castAge, skillCooldown = 60, biteCooldown, aloneTicks;
     private Vec3 aim = Vec3.ZERO;
     private final List<BlockPos> drained = new ArrayList<>();
@@ -114,6 +116,16 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
 
     public Map<BlockPos, BlockState> island() {
         return this.island;
+    }
+
+    @Override
+    public @Nullable BlockPos lair() {
+        return this.lair;
+    }
+
+    @Override
+    public void setLair(@Nullable BlockPos lair) {
+        this.lair = lair;
     }
 
     public void wake(BlockPos heart, Map<BlockPos, BlockState> island) {
@@ -188,6 +200,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (this.home != null) out.putLong("Home", this.home.asLong());
+        if (this.lair != null) out.putLong("Lair", this.lair.asLong());
         List<BlockState> states = new ArrayList<>();
         int[] pos = new int[this.island.size()];
         int i = 0;
@@ -209,6 +222,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         in.getLong("Home").ifPresent(h -> this.home = BlockPos.of(h));
+        in.getLong("Lair").ifPresent(h -> this.lair = BlockPos.of(h));
         int[] pos = in.getIntArray("IslandPos").orElse(new int[0]);
         List<BlockState> states = in.read("IslandState", BlockState.CODEC.listOf()).orElse(List.of());
         this.island = new HashMap<>();
@@ -517,6 +531,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     public void die(DamageSource source) {
         super.die(source);
         this.bossBar.removeAllPlayers();
+        if (this.level() instanceof ServerLevel sl) com.example.animalfolklore.midboss.MidbossLair.report(sl, this.lair);
         if (this.level() instanceof ServerLevel level && !this.drained.isEmpty()) {
             this.refillIn = 0;
             this.tickRefill(level);

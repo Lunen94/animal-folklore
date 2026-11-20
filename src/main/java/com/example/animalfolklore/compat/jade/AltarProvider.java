@@ -36,6 +36,23 @@ public enum AltarProvider implements IBlockComponentProvider {
         }
         tooltip.add(Component.translatable("jade.animalfolklore.altar", new net.minecraft.world.item.ItemStack(offering).getHoverName())
                 .withStyle(ChatFormatting.GRAY));
+        // 중간보스 자리
+        String mid = block instanceof BlackTortoiseAltarBlock ? "aspidochelone" : block instanceof WhiteTigerAltarBlock ? "bulgasari"
+                : block instanceof AzureDragonAltarBlock ? "raiju" : "bifang";
+        Component name = Component.translatable("entity.animalfolklore." + mid);
+        var state = accessor.getBlockState();
+        if (state.hasProperty(com.example.animalfolklore.midboss.MidbossLair.LAIR)) {
+            int stage = state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR);
+            if (stage == com.example.animalfolklore.midboss.MidbossLair.RESTING) {
+                int today = (int) ((accessor.getLevel().getGameTime() / 24000L) % 64L);
+                int passed = (today - state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY) + 64) % 64;
+                int left = Math.max(1, com.example.animalfolklore.midboss.MidbossLair.REST_DAYS - passed);
+                tooltip.add(Component.translatable("jade.animalfolklore.midboss.resting", name, left).withStyle(ChatFormatting.DARK_GRAY));
+            } else {
+                tooltip.add(Component.translatable(stage == com.example.animalfolklore.midboss.MidbossLair.AWAKE
+                        ? "jade.animalfolklore.midboss.awake" : "jade.animalfolklore.midboss.ready", name).withStyle(ChatFormatting.GOLD));
+            }
+        }
     }
 
     @Override

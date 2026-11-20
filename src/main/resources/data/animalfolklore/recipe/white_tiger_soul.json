@@ -3,11 +3,12 @@
   "category": "misc",
   "pattern": [
     "MMM",
-    "MNM",
+    "CNC",
     "MMM"
   ],
   "key": {
     "M": "animalfolklore:white_tiger_claw",
+    "C": "animalfolklore:bulgasari_iron_heart",
     "N": "minecraft:netherite_ingot"
   },
   "result": {

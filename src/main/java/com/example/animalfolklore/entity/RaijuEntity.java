@@ -45,25 +45,31 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 라이주 (뇌수, 일본 설화): 뇌우와 함께 땅에 떨어지는 번개 짐승. 청룡 쪽 상급 엘리트.
+ * 라이주 (뇌수, 일본 설화): 뇌신 라이진이 데리고 다니며 뇌우와 함께 땅에 떨어지는 번개 짐승.
+ * 청룡의 하늘섬 아래 승천 연못을 지키는 <b>중간보스</b> (몸집 2.8배: 족제비 때 키 약 1.4블록, 늑대가 되면 약 3블록).
+ * <ul>
+ *   <li><b>뇌운 부르기</b>: 상대와 그 둘레에 먹구름이 뭉치고 1.25초 뒤 번개가 내리꽂힌다 (12 + 마비).</li>
+ * </ul>
  * <ul>
  *   <li>처음엔 작은 <b>족제비</b> 모습 (작은 히트박스, 아주 빠름). 가까우면 물고(6), 틈이 나면</li>
  *   <li><b>번개 박치기</b>: 0.75초 앉아 번개를 두르고 일직선으로 돌진. 맞으면 번개 피해 12 + 마비 한 겹 + 밀침.
  *       벽에 박으면 스스로 2초 기절.</li>
  *   <li>원거리 공격(투사체)을 40% 확률로 뛰어올라 피한다 (기절 중엔 못 피함).</li>
  *   <li>싸움이 10초 이어지면 몸에서 번개가 터지며 <b>늑대</b>로 진화: 최대 체력 1.3배, 체력 절반 회복, 몸이 커진다.</li>
- *   <li>들판·숲 등의 밤에 나오고 뇌우가 치면 두 배로 자주 나온다 ({@link EliteEncounters}).</li>
+ *   <li>자리 밖에서는 들판·숲의 뇌우 치는 밤에만 드물게 떨어진다 ({@link EliteEncounters}).</li>
  * </ul>
  */
-public class RaijuEntity extends Monster {
+public class RaijuEntity extends Monster implements com.example.animalfolklore.midboss.MidbossLair.Bound {
     public static final ResourceKey<DamageType> CHARGE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("raiju_charge"));
     private static final Identifier EVOLVED = AnimalFolklore.id("raiju_wolf");
 
     public static final int PROWL = 0, CHARGING = 1, DASH = 2, RECOVER = 3, STUNNED = 4;
-    private static final int CHARGE_TICKS = 15, DASH_TICKS = 18, RECOVER_TICKS = 10, STUN_TICKS = 40;
+    private static final int CHARGE_TICKS = 15, DASH_TICKS = 24, RECOVER_TICKS = 10, STUN_TICKS = 40;
+    public static final double SIZE = 2.8;
+    private static final float BOLT_DAMAGE = 12.0f;
     private static final int EVOLVE_AFTER = 200;
-    private static final float CHARGE_AMOUNT = 12.0f;
+    private static final float CHARGE_AMOUNT = 18.0f;
     private static final float DODGE_CHANCE = 0.4f;
     private static final EntityDimensions WOLF_SIZE = EntityDimensions.scalable(1.0f, 1.05f).withEyeHeight(0.85f);
 
@@ -74,22 +80,29 @@ public class RaijuEntity extends Monster {
     private int combatTicks;
     private int dashCooldown = 40;
     private Vec3 dashDir = Vec3.ZERO;
+    private record Strike(Vec3 pos, int ticks) {}
+    private final java.util.List<Strike> strikes = new java.util.ArrayList<>();
+    private int thunderCooldown = 100, aloneTicks;
+    private @Nullable BlockPos lair;
+    private final com.example.animalfolklore.midboss.MidbossBar bossBar =
+            new com.example.animalfolklore.midboss.MidbossBar(this, net.minecraft.world.BossEvent.BossBarColor.YELLOW);
 
     public RaijuEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
-        this.xpReward = 50;
+        this.xpReward = 200;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 150.0)
-                .add(Attributes.ARMOR, 8.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.42)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3)
-                .add(Attributes.FOLLOW_RANGE, 32.0)
-                .add(Attributes.STEP_HEIGHT, 1.0);
+                .add(Attributes.MAX_HEALTH, 420.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.4)
+                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
+                .add(Attributes.FOLLOW_RANGE, 40.0)
+                .add(Attributes.STEP_HEIGHT, 1.5)
+                .add(Attributes.SCALE, SIZE);
     }
 
     /** 생성기·명령어용 (자연 등장은 EliteEncounters가 맡는다). */
@@ -165,8 +178,24 @@ public class RaijuEntity extends Monster {
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         LivingEntity target = this.getTarget();
-        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 32.0 * 32.0;
+        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 40.0 * 40.0;
         this.combatTicks = fighting ? this.combatTicks + 1 : Math.max(0, this.combatTicks - 2);
+        this.bossBar.tick(level, this, fighting);
+        this.tickStrikes(level);
+        if (this.lair != null) {
+            boolean anyone = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 64.0,
+                    e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()) != null;
+            this.aloneTicks = anyone ? 0 : this.aloneTicks + 1;
+            if (this.aloneTicks > com.example.animalfolklore.midboss.MidbossLair.ALONE_LIMIT) {
+                this.vanish(level);
+                return;
+            }
+        }
+        if (this.thunderCooldown > 0) this.thunderCooldown--;
+        if (fighting && this.thunderCooldown == 0 && this.getState() != STUNNED && this.hasLineOfSight(target)) {
+            this.callThunder(level, target);
+            this.thunderCooldown = (this.isWolf() ? 100 : 160) + this.random.nextInt(40);
+        }
         if (!this.isWolf() && this.combatTicks >= EVOLVE_AFTER) {
             this.evolve(level);
         }
@@ -178,7 +207,7 @@ public class RaijuEntity extends Monster {
             case PROWL -> {
                 if (fighting && this.dashCooldown == 0 && this.hasLineOfSight(target)) {
                     double d = this.distanceTo(target);
-                    if (d > 3.5 && d < 16.0) {
+                    if (d > 5.0 && d < 22.0) {
                         this.getNavigation().stop();
                         this.setState(CHARGING);
                         this.playSound(SoundEvents.FOX_AGGRO, 1.0f, this.isWolf() ? 0.7f : 1.3f);
@@ -225,7 +254,7 @@ public class RaijuEntity extends Monster {
     }
 
     private void tickDash(ServerLevel level) {
-        double speed = this.isWolf() ? 1.0 : 0.85;
+        double speed = this.isWolf() ? 1.1 : 0.95;
         this.setDeltaMovement(this.dashDir.x * speed, this.getDeltaMovement().y, this.dashDir.z * speed);
         this.faceTowards(this.position().add(this.dashDir));
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(0.5), this.getZ(), 3, 0.2, 0.2, 0.2, 0.05);
@@ -276,14 +305,103 @@ public class RaijuEntity extends Monster {
             level.addFreshEntity(bolt);
         }
         DamageSource burst = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
-        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0), e -> e != this && e.isAlive())) {
-            if (hit.distanceTo(this) < 4.5 && hit.hurtServer(level, burst, 6.0f)) {
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0), e -> e != this && e.isAlive())) {
+            if (hit.distanceTo(this) < 8.0 && hit.hurtServer(level, burst, 10.0f)) {
                 ParalysisEffect.addStack(level, hit);
             }
         }
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(0.5), this.getZ(), 80, 1.2, 1.0, 1.2, 0.5);
         this.setState(PROWL);
         this.dashCooldown = 20;
+    }
+
+    // ------------------------------------------------------------------ 중간보스
+
+    @Override
+    public @Nullable BlockPos lair() {
+        return this.lair;
+    }
+
+    @Override
+    public void setLair(@Nullable BlockPos lair) {
+        this.lair = lair;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.lair == null && super.removeWhenFarAway(distanceToClosestPlayer);
+    }
+
+    /** 뇌운 부르기: 상대 자리와 그 둘레 세 곳에 먹구름이 뭉친다. */
+    private void callThunder(ServerLevel level, LivingEntity target) {
+        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.5f, 1.4f);
+        int n = this.getHealth() < this.getMaxHealth() * 0.5f ? 5 : 3;
+        this.strikes.add(new Strike(target.position(), 25));
+        for (int i = 0; i < n; i++) {
+            double a = this.random.nextDouble() * Math.PI * 2.0, r = 2.5 + this.random.nextDouble() * 3.5;
+            this.strikes.add(new Strike(target.position().add(Math.cos(a) * r, 0, Math.sin(a) * r), 25 + i * 3));
+        }
+    }
+
+    private void tickStrikes(ServerLevel level) {
+        if (this.strikes.isEmpty()) return;
+        java.util.List<Strike> next = new java.util.ArrayList<>();
+        DamageSource bolt = null;
+        for (Strike s : this.strikes) {
+            if (s.ticks > 0) {
+                if (s.ticks % 4 == 0) {
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, s.pos.x, s.pos.y + 0.2, s.pos.z, 6, 0.6, 0.05, 0.6, 0.02);
+                    level.sendParticles(ParticleTypes.LARGE_SMOKE, s.pos.x, s.pos.y + 7.0, s.pos.z, 4, 0.8, 0.3, 0.8, 0.0);
+                }
+                next.add(new Strike(s.pos, s.ticks - 1));
+                continue;
+            }
+            LightningBolt lb = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+            if (lb != null) {
+                lb.snapTo(s.pos.x, s.pos.y, s.pos.z);
+                lb.setVisualOnly(true);
+                level.addFreshEntity(lb);
+            }
+            if (bolt == null) {
+                bolt = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
+            }
+            for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(s.pos, s.pos).inflate(2.0, 3.0, 2.0),
+                    e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+                if (hit.hurtServer(level, bolt, BOLT_DAMAGE)) ParalysisEffect.addStack(level, hit);
+            }
+        }
+        this.strikes.clear();
+        this.strikes.addAll(next);
+    }
+
+    private void vanish(ServerLevel level) {
+        LightningBolt lb = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        if (lb != null) {
+            lb.snapTo(this.getX(), this.getY(), this.getZ());
+            lb.setVisualOnly(true);
+            level.addFreshEntity(lb);
+        }
+        this.bossBar.clear();
+        this.discard();   // 번개를 타고 하늘로 돌아간다
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        this.bossBar.clear();
+        if (this.level() instanceof ServerLevel sl) com.example.animalfolklore.midboss.MidbossLair.report(sl, this.lair);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        super.remove(reason);
+        this.bossBar.clear();
+    }
+
+    @Override
+    public void stopSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        super.stopSeenByPlayer(player);
+        this.bossBar.remove(player);
     }
 
     @Override
@@ -320,12 +438,14 @@ public class RaijuEntity extends Monster {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("Wolf", this.isWolf());
+        if (this.lair != null) output.putLong("Lair", this.lair.asLong());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.entityData.set(DATA_WOLF, input.getBooleanOr("Wolf", false));
+        input.getLong("Lair").ifPresent(l -> this.lair = BlockPos.of(l));
     }
 
     @Override

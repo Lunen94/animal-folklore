@@ -39,6 +39,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.aspido.AspidoRegistry.init(modEventBus);
         com.example.animalfolklore.kraken.KrakenRegistry.init(modEventBus);   // 크라켄 (중간보스)
         com.example.animalfolklore.imugi.ImugiRegistry.init(modEventBus);     // 이무기 (사방신급) · 신룡 · 신역의 제단
+        com.example.animalfolklore.midboss.MidbossRegistry.init(modEventBus); // 사방신의 중간보스 (필방 · 혼의 핵심 재료)
         com.example.animalfolklore.caleuche.CaleucheRegistry.init(modEventBus); // 칼레우체 (유령선)   // 아스피도켈론 (중간보스)   // 영혼 노리개 · 영물   // 신수 장비 · 한계 돌파 · 새 마법부여 · 오행 상극
         ModBlocks.register(modEventBus);
         ModEffects.register(modEventBus);
