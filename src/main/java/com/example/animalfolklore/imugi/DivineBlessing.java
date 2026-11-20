@@ -21,7 +21,6 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.WeakHashMap;
 
 /**
  * 신룡의 가호 (영구, 죽어도 유지): 이무기의 승천을 지켜 낸 사람에게 모든 기본 능력치가 오른다.
@@ -56,7 +55,8 @@ public final class DivineBlessing {
     /** 배고픔이 덜 닳는 비율. */
     public static final float HUNGER_KEEP = 0.65f;
 
-    private static final Map<UUID, Float> LAST_EXHAUSTION = new WeakHashMap<>();
+    /** 플레이어 → {지난 틱의 배고픔+포화, 아직 못 돌려준 양}. */
+    private static final Map<UUID, float[]> STATE = new java.util.HashMap<>();
 
     public static boolean has(Player player) {
         return player.getPersistentData().getBooleanOr(KEY, false);
@@ -111,17 +111,28 @@ public final class DivineBlessing {
         apply(event.getEntity());
     }
 
-    /** 배고픔: 늘어난 소모량의 35%를 덜어 준다. */
+    /** 배고픔: 줄어든 배고픔(+포화)의 35%를 되돌려 준다 (포화 먼저, 넘치면 배고픔 칸). */
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         if (player.level().isClientSide() || !has(player)) return;
         FoodData food = player.getFoodData();
-        float now = food.getExhaustionLevel();
-        Float last = LAST_EXHAUSTION.get(player.getUUID());
-        if (last != null && now > last) {
-            now = last + (now - last) * HUNGER_KEEP;
-            food.setExhaustion(now);
+        float energy = food.getFoodLevel() + food.getSaturationLevel();
+        float[] st = STATE.computeIfAbsent(player.getUUID(), k -> new float[]{energy, 0});
+        if (energy < st[0]) {
+            float give = Math.min(4.0f, st[1] + (st[0] - energy) * (1.0f - HUNGER_KEEP));
+            float room = food.getFoodLevel() - food.getSaturationLevel();
+            float sat = Math.min(Math.max(0, room), give);
+            if (sat > 0) {
+                food.setSaturation(food.getSaturationLevel() + sat);
+                give -= sat;
+            }
+            if (give >= 1.0f && food.getFoodLevel() < 20) {
+                int f = Math.min(20 - food.getFoodLevel(), (int) give);
+                food.setFoodLevel(food.getFoodLevel() + f);
+                give -= f;
+            }
+            st[1] = give;
         }
-        LAST_EXHAUSTION.put(player.getUUID(), now);
+        st[0] = food.getFoodLevel() + food.getSaturationLevel();
     }
 }
