@@ -23,7 +23,7 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java
         attrs={}
         for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
             attrs[a]=float(consts.get(v,v).rstrip("f"))
-        sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("f","")) for x in size.split(",")]
+        sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("AspidochelonEntity.SINK","4.0").replace("f","")) for x in size.split(",")]
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
                       fire="fireImmune" in rest,attrs=attrs))
 # 버섯들의 전쟁 (folk("id", w, h) + attributes(health, speed, attack, armor))
