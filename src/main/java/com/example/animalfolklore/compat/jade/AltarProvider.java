@@ -37,7 +37,7 @@ public enum AltarProvider implements IBlockComponentProvider {
         tooltip.add(Component.translatable("jade.animalfolklore.altar", new net.minecraft.world.item.ItemStack(offering).getHoverName())
                 .withStyle(ChatFormatting.GRAY));
         // 중간보스 자리
-        String mid = block instanceof BlackTortoiseAltarBlock ? "aspidochelone" : block instanceof WhiteTigerAltarBlock ? "bulgasari"
+        String mid = block instanceof BlackTortoiseAltarBlock ? "aspidochelone" : block instanceof WhiteTigerAltarBlock ? "luwu"
                 : block instanceof AzureDragonAltarBlock ? "raiju" : "bifang";
         Component name = Component.translatable("entity.animalfolklore." + mid);
         var state = accessor.getBlockState();

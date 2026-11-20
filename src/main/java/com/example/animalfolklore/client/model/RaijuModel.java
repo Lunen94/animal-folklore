@@ -131,6 +131,16 @@ public class RaijuModel extends EntityModel<RaijuRenderState> {
                 tail.xRot = baseTail - 0.5f;
                 head.xRot = 0.35f;
             }
+            case RaijuEntity.WAIT -> {
+                // 입구에 웅크려 엎드려 기다린다: 머리를 앞발에 얹고 꼬리를 몸에 감는다
+                crouch = state.wolf ? 4.0f : 2.0f;
+                head.xRot = 0.25f;
+                tail.xRot = baseTail + 0.9f;
+                tail.yRot = 0.9f + Mth.sin(t * 0.08f) * 0.1f;
+                for (int i = 0; i < 4; i++) {
+                    legs[i].xRot = i < 2 ? -1.45f : 1.45f;
+                }
+            }
             case RaijuEntity.STUNNED -> {
                 head.zRot = Mth.sin(t * 0.5f) * 0.4f;   // 어질어질
                 tail.xRot = baseTail - 0.4f;

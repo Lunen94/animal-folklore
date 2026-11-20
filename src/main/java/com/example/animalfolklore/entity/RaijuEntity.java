@@ -64,9 +64,11 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("raiju_charge"));
     private static final Identifier EVOLVED = AnimalFolklore.id("raiju_wolf");
 
-    public static final int PROWL = 0, CHARGING = 1, DASH = 2, RECOVER = 3, STUNNED = 4;
+    public static final int PROWL = 0, CHARGING = 1, DASH = 2, RECOVER = 3, STUNNED = 4, WAIT = 5;
     private static final int CHARGE_TICKS = 15, DASH_TICKS = 24, RECOVER_TICKS = 10, STUN_TICKS = 40;
-    public static final double SIZE = 2.8;
+    /** 족제비 때 키 약 1블록, 늑대가 되면 약 5블록 (귀 끝까지). */
+    public static final double WEASEL_SCALE = 1.7, WOLF_SCALE = 4.0;
+    private static final double WAKE_RANGE = 12.0;
     private static final float BOLT_DAMAGE = 12.0f;
     private static final int EVOLVE_AFTER = 200;
     private static final float CHARGE_AMOUNT = 18.0f;
@@ -84,6 +86,9 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     private final java.util.List<Strike> strikes = new java.util.ArrayList<>();
     private int thunderCooldown = 100, aloneTicks;
     private @Nullable BlockPos lair;
+    private @Nullable Vec3 seat;
+    private float seatYaw;
+    private int idleTicks;
     private final com.example.animalfolklore.midboss.MidbossBar bossBar =
             new com.example.animalfolklore.midboss.MidbossBar(this, net.minecraft.world.BossEvent.BossBarColor.YELLOW);
 
@@ -102,7 +107,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.SCALE, SIZE);
+                .add(Attributes.SCALE, WEASEL_SCALE);
     }
 
     /** 생성기·명령어용 (자연 등장은 EliteEncounters가 맡는다). */
@@ -189,6 +194,30 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             if (this.aloneTicks > com.example.animalfolklore.midboss.MidbossLair.ALONE_LIMIT) {
                 this.vanish(level);
                 return;
+            }
+        }
+        // 하늘섬 입구에서 웅크려 기다린다
+        if (this.getState() == WAIT) {
+            this.getNavigation().stop();
+            this.setDeltaMovement(this.getDeltaMovement().multiply(0.0, 1.0, 0.0));
+            if (this.seat != null) {
+                this.setYRot(this.seatYaw);
+                this.setYBodyRot(this.seatYaw);
+            }
+            if (fighting && this.distanceTo(target) < WAKE_RANGE) this.wake(level);
+            return;
+        }
+        if (this.seat != null) {
+            this.idleTicks = fighting ? 0 : this.idleTicks + 1;
+            if (this.idleTicks > 100 && this.getState() == PROWL) {
+                // 싸울 상대가 없으면 입구로 돌아가 다시 기다린다
+                if (this.position().distanceTo(this.seat) < 1.5) {
+                    this.snapTo(this.seat.x, this.seat.y, this.seat.z, this.seatYaw, 0.0f);
+                    this.setState(WAIT);
+                    this.heal(this.getMaxHealth() * 0.25f);
+                    return;
+                }
+                if (this.tickCount % 20 == 0) this.getNavigation().moveTo(this.seat.x, this.seat.y, this.seat.z, 0.8);
             }
         }
         if (this.thunderCooldown > 0) this.thunderCooldown--;
@@ -292,6 +321,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     /** 몸에서 번개가 터지며 늑대로. */
     private void evolve(ServerLevel level) {
         this.entityData.set(DATA_WOLF, true);
+        AttributeInstance scale = this.getAttribute(Attributes.SCALE);
+        if (scale != null) scale.setBaseValue(WOLF_SCALE);
         this.refreshDimensions();
         AttributeInstance health = this.getAttribute(Attributes.MAX_HEALTH);
         if (health != null && !health.hasModifier(EVOLVED)) {
@@ -330,6 +361,22 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return this.lair == null && super.removeWhenFarAway(distanceToClosestPlayer);
+    }
+
+    @Override
+    public void setSeat(Vec3 seat, float yaw) {
+        this.seat = seat;
+        this.seatYaw = yaw;
+        this.setState(WAIT);
+    }
+
+    /** 기다리다 깨어난다: 몸에서 번개가 튀며 일어선다. */
+    private void wake(ServerLevel level) {
+        this.setState(PROWL);
+        this.idleTicks = 0;
+        this.dashCooldown = 20;
+        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.5f, 1.6f);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(0.5), this.getZ(), 40, 0.6, 0.4, 0.6, 0.3);
     }
 
     /** 뇌운 부르기: 상대 자리와 그 둘레 세 곳에 먹구름이 뭉친다. */
@@ -409,6 +456,9 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         if (source.is(DamageTypeTags.IS_LIGHTNING)) {
             return false; // 번개 짐승
         }
+        if (this.getState() == WAIT && source.getEntity() instanceof LivingEntity) {
+            this.wake(level);
+        }
         if (source.is(DamageTypeTags.IS_PROJECTILE) && this.getState() != STUNNED && this.random.nextFloat() < DODGE_CHANCE) {
             // 뛰어올라 옆으로 피한다
             Vec3 side = Vec3.directionFromRotation(0.0f, this.getYRot() + (this.random.nextBoolean() ? 90.0f : -90.0f));
@@ -439,6 +489,14 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         super.addAdditionalSaveData(output);
         output.putBoolean("Wolf", this.isWolf());
         if (this.lair != null) output.putLong("Lair", this.lair.asLong());
+        if (this.seat != null) {
+            output.putBoolean("HasSeat", true);
+            output.putDouble("SeatX", this.seat.x);
+            output.putDouble("SeatY", this.seat.y);
+            output.putDouble("SeatZ", this.seat.z);
+            output.putFloat("SeatYaw", this.seatYaw);
+            output.putBoolean("Waiting", this.getState() == WAIT);
+        }
     }
 
     @Override
@@ -446,6 +504,11 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         super.readAdditionalSaveData(input);
         this.entityData.set(DATA_WOLF, input.getBooleanOr("Wolf", false));
         input.getLong("Lair").ifPresent(l -> this.lair = BlockPos.of(l));
+        if (input.getBooleanOr("HasSeat", false)) {
+            this.seat = new Vec3(input.getDoubleOr("SeatX", 0), input.getDoubleOr("SeatY", 0), input.getDoubleOr("SeatZ", 0));
+            this.seatYaw = input.getFloatOr("SeatYaw", 0.0f);
+            if (input.getBooleanOr("Waiting", false)) this.entityData.set(DATA_STATE, WAIT);
+        }
     }
 
     @Override

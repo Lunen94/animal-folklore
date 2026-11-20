@@ -62,7 +62,8 @@ public class SalamanderEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
-                .add(Attributes.FOLLOW_RANGE, 24.0);
+                .add(Attributes.FOLLOW_RANGE, 24.0)
+                .add(Attributes.SCALE, 2.5); // 키 약 1블록 (맞히기 쉽게)
     }
 
     @Override

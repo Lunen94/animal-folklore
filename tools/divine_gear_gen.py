@@ -294,7 +294,7 @@ def data():
     # 3) 신수의 혼: 보스 재료 8 + 네더라이트 주괴
     # 사방신의 혼: 보스 재료 6 + 그 사방신의 중간보스 재료 2 + 네더라이트 주괴 (midboss_gen.py와 같게)
     for soul_, mat, core in (("vermilion_soul", "vermilion_plume", "bifang_flame_feather"), ("black_tortoise_soul", "black_tortoise_shell", "earth_turtle_carapace"),
-                             ("white_tiger_soul", "white_tiger_claw", "bulgasari_iron_heart"), ("azure_dragon_soul", "azure_dragon_scale", "raiju_thunder_orb")):
+                             ("white_tiger_soul", "white_tiger_claw", "luwu_tail_hair"), ("azure_dragon_soul", "azure_dragon_scale", "raiju_thunder_orb")):
         shaped(soul_, ["MMM", "CNC", "MMM"], {"M": f"{NS}:{mat}", "C": f"{NS}:{core}", "N": "minecraft:netherite_ingot"}, f"{NS}:{soul_}")
     wjson(os.path.join(R, "four_guardian_soul.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
           "ingredients": ns("vermilion_soul", "black_tortoise_soul", "white_tiger_soul", "azure_dragon_soul"), "result": {"id": f"{NS}:four_guardian_soul", "count": 1}})

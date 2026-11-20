@@ -3,7 +3,6 @@ package com.example.animalfolklore.midboss;
 import com.example.animalfolklore.aspido.AspidoRegistry;
 import com.example.animalfolklore.aspido.AspidochelonEntity;
 import com.example.animalfolklore.aspido.SleepingIsland;
-import com.example.animalfolklore.entity.BulgasariEntity;
 import com.example.animalfolklore.entity.RaijuEntity;
 import com.example.animalfolklore.registry.ModEntities;
 import java.util.List;
@@ -34,9 +33,9 @@ import org.jetbrains.annotations.Nullable;
 /**
  * 사방신의 중간보스 자리: 사방신의 제단이 자기 영역 입구를 지키는 중간보스를 깨운다.
  * <ul>
- *   <li>주작의 화산 둥지 → <b>필방</b> (북쪽 테두리 위 하늘)</li>
- *   <li>백호의 산신각 → <b>불가사리</b> (돌 마당)</li>
- *   <li>청룡의 하늘섬 → <b>라이주</b> (땅의 승천 연못가, 번개와 함께 떨어진다)</li>
+ *   <li>주작의 화산 둥지 → <b>필방</b> (제단을 감싸고 앉아 있다가, 다리를 건너오면 날개를 펴고 깨어난다)</li>
+ *   <li>백호의 산신각 → <b>육오</b> (돌 마당 한가운데 앉아 동쪽 문을 지킨다)</li>
+ *   <li>청룡의 하늘섬 → <b>라이주</b> (물기둥으로 올라온 입구의 돌길에 웅크려 기다린다)</li>
  *   <li>현무의 해저 신전 → <b>아스피도켈론</b> (수면 위 정자 남쪽의 잠든 섬)</li>
  * </ul>
  * 제단 블록 상태에 자리 상태(LAIR)와 쓰러진 날(LAIR_DAY)을 적는다. 그래서 이미 만들어진 월드의 제단도 그대로 쓴다.
@@ -63,9 +62,13 @@ public final class MidbossLair {
         @Nullable BlockPos lair();
 
         void setLair(@Nullable BlockPos lair);
+
+        /** 자리에 앉아 기다리게 한다 (깨어나기 전 자세). */
+        default void setSeat(Vec3 seat, float yaw) {
+        }
     }
 
-    public enum Kind { BIFANG, BULGASARI, RAIJU, ASPIDOCHELONE }
+    public enum Kind { BIFANG, LUWU, RAIJU, ASPIDOCHELONE }
 
     public static BlockState defaults(BlockState state) {
         return state.setValue(LAIR, READY).setValue(LAIR_DAY, 0);
@@ -136,38 +139,21 @@ public final class MidbossLair {
 
     private static @Nullable Player trigger(Kind kind, ServerLevel level, BlockPos a) {
         return switch (kind) {
-            // 화산 둥지 (반경 56): 비탈에 들어서면
-            case BIFANG -> near(level, Vec3.atCenterOf(a), 64, 48, 64);
-            // 산신각 돌 마당 (제단 서쪽 21칸이 마당 중심, 반경 28)
-            case BULGASARI -> near(level, Vec3.atCenterOf(a.offset(-21, -2, 0)), 32, 8, 24);
-            // 하늘섬 아래 땅의 승천 연못가
-            case RAIJU -> {
-                BlockPos g = raijuGround(level, a);
-                yield g == null ? null : near(level, Vec3.atCenterOf(g), 40, 16, 30);
-            }
+            // 화산 둥지 (반경 56)가 보이는 곳까지 오면 제단 위에 앉아 있다
+            case BIFANG -> near(level, Vec3.atCenterOf(a), 96, 48, 80);
+            // 산신각 돌 마당 (제단 서쪽 21칸이 마당 중심, 반경 28)과 동쪽 돌계단
+            case LUWU -> near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
+            // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
+            case RAIJU -> near(level, Vec3.atCenterOf(a), 64, 160, 40);
             // 수면 위 정자 (제단 남쪽 35칸)
             case ASPIDOCHELONE -> near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 35.5), 40, 10, 24);
         };
     }
 
-    /** 승천 연못가의 땅: 섬 중심 남쪽 23칸, 섬 아래로 내려가며 처음 만나는 땅. */
-    private static @Nullable BlockPos raijuGround(ServerLevel level, BlockPos a) {
-        int x = a.getX(), z = a.getZ() + 23;
-        if (!level.isLoaded(new BlockPos(x, a.getY(), z))) return null;
-        for (int y = a.getY() - 32; y > level.getMinY() + 1; y--) {
-            BlockPos p = new BlockPos(x, y, z);
-            BlockState s = level.getBlockState(p);
-            if (!s.isAir() || !level.getFluidState(p).isEmpty()) {
-                return p.above();
-            }
-        }
-        return null;
-    }
-
     static @Nullable Entity find(Kind kind, ServerLevel level, BlockPos lair) {
         Class<? extends Entity> cls = switch (kind) {
             case BIFANG -> BifangEntity.class;
-            case BULGASARI -> BulgasariEntity.class;
+            case LUWU -> LuwuEntity.class;
             case RAIJU -> RaijuEntity.class;
             case ASPIDOCHELONE -> AspidochelonEntity.class;
         };
@@ -178,31 +164,36 @@ public final class MidbossLair {
 
     private static boolean summon(Kind kind, ServerLevel level, BlockPos a, Player who) {
         return switch (kind) {
-            case BIFANG -> spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a).add(0, 16, -30), who, "bifang");
-            case BULGASARI -> spawnMob(level, ModEntities.BULGASARI.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), who, "bulgasari");
+            // 제단 위 (북쪽 다리를 바라본다)
+            case BIFANG -> spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a.above()), 180.0f, "bifang");
+            // 마당 한가운데에서 조금 동쪽, 동쪽 문을 바라본다
+            case LUWU -> spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), -90.0f, "luwu");
+            // 물기둥에서 정자로 가는 돌길 가운데, 물기둥(남쪽)을 바라본다
             case RAIJU -> {
-                BlockPos g = raijuGround(level, a);
-                if (g == null) yield false;
-                Vec3 at = Vec3.atBottomCenterOf(g);
+                Vec3 at = Vec3.atBottomCenterOf(a.offset(0, 0, 10));
                 LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
                 if (bolt != null) {
                     bolt.snapTo(at.x, at.y, at.z);
                     bolt.setVisualOnly(true);
                     level.addFreshEntity(bolt);
                 }
-                yield spawnMob(level, ModEntities.RAIJU.get(), a, at, who, "raiju");
+                yield spawnMob(level, ModEntities.RAIJU.get(), a, at, 0.0f, "raiju");
             }
             case ASPIDOCHELONE -> wakeTurtle(level, a, who);
         };
     }
 
-    private static <T extends Mob> boolean spawnMob(ServerLevel level, EntityType<T> type, BlockPos lair, Vec3 at, Player who, String key) {
+    private static <T extends Mob> boolean spawnMob(ServerLevel level, EntityType<T> type, BlockPos lair, Vec3 at, float yaw, String key) {
         T mob = type.create(level, EntitySpawnReason.TRIGGERED);
         if (mob == null) return false;
-        float yaw = (float) (Mth.atan2(who.getZ() - at.z, who.getX() - at.x) * Mth.RAD_TO_DEG) - 90.0f;
         mob.snapTo(at.x, at.y, at.z, yaw, 0.0f);
+        mob.setYHeadRot(yaw);
+        mob.setYBodyRot(yaw);
         mob.setPersistenceRequired();
-        if (mob instanceof Bound b) b.setLair(lair);
+        if (mob instanceof Bound b) {
+            b.setLair(lair);
+            b.setSeat(at, yaw);
+        }
         level.addFreshEntity(mob);
         announce(level, at, key);
         return true;

@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
  *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
  *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
- *   <li>중간보스로 올라간 불가사리·라이주와 필방은 하루 한두 번만, 라이주는 뇌우 칠 때만 나온다 (자리는 사방신의 제단, MidbossLair).</li>
+ *   <li>중간보스인 라이주와 필방은 하루 한두 번만, 라이주는 뇌우 칠 때만 나온다 (자리는 사방신의 제단, MidbossLair).</li>
  *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
  * </ul>
  */
@@ -72,8 +72,8 @@ public final class EliteEncounters {
             // 주작의 중간보스 필방: 악지에 하루 한 번쯤 (자리는 화산 둥지, MidbossLair)
             new Encounter(com.example.animalfolklore.midboss.MidbossRegistry.BIFANG, Level.OVERWORLD, biomes("badlands", "eroded_badlands",
                     "wooded_badlands"), Where.AIR, false, false, 1.0, p -> true),
-            // 백호: 불가사리(중간보스, 깊은 동굴에 하루 한 번쯤 · 자리는 산신각)·장산범(산)
-            new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false, 1.0, p -> true),
+            // 백호: 불가사리(깊은 동굴, 어느 지역이든)·장산범(산)
+            new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false),
             new Encounter(ModEntities.JANGSANBEOM, Level.OVERWORLD, biomes("meadow", "grove", "snowy_slopes", "jagged_peaks", "frozen_peaks",
                     "stony_peaks", "windswept_hills", "windswept_forest", "cherry_grove"), Where.SURFACE, true, false),
             // 현무: 드라우그(언 바닷가)·물귀신(물속)

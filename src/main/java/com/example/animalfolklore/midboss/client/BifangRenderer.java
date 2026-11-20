@@ -10,10 +10,11 @@ import net.minecraft.resources.Identifier;
 
 public class BifangRenderer extends MobRenderer<BifangEntity, BifangRenderState, BifangModel> {
     private static final Identifier TEX = AnimalFolklore.id("textures/entity/bifang.png");
-    public static final float SCALE = 1.6f;
+    /** 키 약 7블록. */
+    public static final float SCALE = 3.0f;
 
     public BifangRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new BifangModel(ctx.bakeLayer(BifangModel.LAYER)), 0.9f);
+        super(ctx, new BifangModel(ctx.bakeLayer(BifangModel.LAYER)), 1.6f);
     }
 
     @Override
@@ -26,6 +27,7 @@ public class BifangRenderer extends MobRenderer<BifangEntity, BifangRenderState,
         super.extractRenderState(e, s, partial);
         s.state = e.getState();
         s.flying = !e.onGround();
+        s.stateAge = e.getStateAge();
     }
 
     @Override

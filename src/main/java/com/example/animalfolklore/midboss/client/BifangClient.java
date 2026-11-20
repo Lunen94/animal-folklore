@@ -14,10 +14,12 @@ public final class BifangClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(BifangModel.LAYER, BifangModel::createBodyLayer);
+        event.registerLayerDefinition(LuwuModel.LAYER, LuwuModel::createBodyLayer);
     }
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MidbossRegistry.BIFANG.get(), BifangRenderer::new);
+        event.registerEntityRenderer(MidbossRegistry.LUWU.get(), LuwuRenderer::new);
     }
 }

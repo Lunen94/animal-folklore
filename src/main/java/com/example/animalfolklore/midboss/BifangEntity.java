@@ -38,20 +38,20 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * 필방 (畢方, 『산해경』): 학처럼 생긴 외다리 새. 푸른 바탕에 붉은 무늬, 흰 부리. 나타나는 곳마다 괴이한 불이 일어난다.
- * 주작의 화산 둥지 입구를 지키는 <b>중간보스</b>.
+ * 주작의 화산 둥지 한가운데 제단을 날개로 감싸고 앉아 있다가, 다리를 건너오면(22블록) 날개를 활짝 펴고 깨어나는 <b>중간보스</b>. 키 약 7블록.
  * <ul>
  *   <li><b>불씨 뿌리기</b>: 날갯짓으로 불씨를 흩뿌린다. 떨어진 자리는 5초 동안 불길 (0.5초마다 4 + 불).</li>
- *   <li><b>불 날개바람</b>: 멈춰 떠서 앞쪽 원뿔(14블록)로 불바람 (0.2초마다 4 + 불, 2초).</li>
- *   <li><b>외발 내려찍기</b>: 내리꽂아 한 발로 내려앉으며 불의 고리 (반경 6, 14 + 불 + 밀침). 내려앉은 1.5초가 빈틈.</li>
+ *   <li><b>불 날개바람</b>: 멈춰 떠서 앞쪽 원뿔(18블록)로 불바람 (0.2초마다 4 + 불, 2초).</li>
+ *   <li><b>외발 내려찍기</b>: 내리꽂아 한 발로 내려앉으며 불의 고리 (반경 8, 14 + 불 + 밀침). 내려앉은 1.5초가 빈틈.</li>
  *   <li><b>괴이한 울음</b>: 24블록 안의 모두에게 5초 불이 붙는다.</li>
  *   <li>체력 절반 아래: 기술 간격이 짧아지고 불씨가 늘어난다.</li>
  *   <li>불 면역. <b>물에 약하다</b>: 물·비에 닿으면 1초마다 2씩 다치고, 비 속에선 불 날개바람을 못 쓴다.</li>
  * </ul>
  */
 public class BifangEntity extends Monster implements MidbossLair.Bound {
-    public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7;
+    public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9;
     private static final float PATCH_DAMAGE = 4.0f, BREATH_DAMAGE = 4.0f, STOMP_DAMAGE = 14.0f;
-    private static final double BREATH_RANGE = 14.0, STOMP_RADIUS = 6.0;
+    private static final double BREATH_RANGE = 18.0, STOMP_RADIUS = 8.0, WAKE_RANGE = 22.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(BifangEntity.class, EntityDataSerializers.INT);
 
     private record Ember(Vec3 pos, Vec3 vel) {}
@@ -68,6 +68,9 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     private float orbitAngle;
     private boolean diveHit;
     private @Nullable Vec3 wanderTo;
+    private @Nullable Vec3 seat;
+    private float seatYaw;
+    private int idleTicks;
 
     public BifangEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -102,6 +105,19 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         return this.entityData.get(DATA_STATE);
     }
 
+    private int clientStateAge;
+
+    /** 지금 상태가 된 뒤 지난 틱 (클라이언트 그리기용). */
+    public int getStateAge() {
+        return this.level().isClientSide() ? this.clientStateAge : this.stateTicks;
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_STATE.equals(key)) this.clientStateAge = 0;
+    }
+
     private void setState(int state) {
         this.entityData.set(DATA_STATE, state);
         this.stateTicks = 0;
@@ -119,6 +135,14 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     @Override
     public void setLair(@Nullable BlockPos lair) {
         this.lair = lair;
+    }
+
+    @Override
+    public void setSeat(Vec3 seat, float yaw) {
+        this.seat = seat;
+        this.seatYaw = yaw;
+        this.setState(SIT);
+        this.setNoGravity(true);
     }
 
     @Override
@@ -142,6 +166,9 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         if (source.is(DamageTypes.FALL) || source.is(MidbossRegistry.BIFANG_FIRE)) {
             return false;
         }
+        if (this.getState() == SIT && source.getEntity() instanceof LivingEntity) {
+            this.setState(WAKE);
+        }
         return super.hurtServer(level, source, amount);
     }
 
@@ -161,14 +188,64 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         LivingEntity target = this.getTarget();
         boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 64 * 64
                 && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
-        this.bossBar.tick(level, this, fighting);
+        this.bossBar.tick(level, this, fighting && this.getState() != SIT);
         this.tickAlone(level);
+        // 제단을 감싸고 앉아 기다린다
+        if (this.getState() == SIT) {
+            this.setNoGravity(true);
+            this.setDeltaMovement(Vec3.ZERO);
+            if (this.seat != null && this.position().distanceToSqr(this.seat) > 0.01) {
+                this.setPos(this.seat.x, this.seat.y, this.seat.z);
+            }
+            this.setYRot(this.seatYaw);
+            this.setYBodyRot(this.seatYaw);
+            this.setYHeadRot(this.seatYaw);
+            if (fighting && this.distanceTo(target) < WAKE_RANGE) this.setState(WAKE);
+            return;
+        }
+        if (this.getState() == WAKE) {
+            this.stateTicks++;
+            this.setNoGravity(true);
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.5).add(0, 0.02, 0));
+            if (target != null) this.faceTowards(target.position());
+            if (this.stateTicks == 8) {
+                // 날개를 활짝 펼치며 불을 뿜어 올린다
+                this.playSound(ModSounds.VERMILION_ROAR.get(), 4.0f, 1.5f);
+                this.playSound(SoundEvents.FIRECHARGE_USE, 3.0f, 0.5f);
+                for (int i = 0; i < 60; i++) {
+                    double a = i / 60.0 * Math.PI * 2.0;
+                    level.sendParticles(ParticleTypes.FLAME, this.getX() + Math.cos(a) * 6.0, this.getY(0.5), this.getZ() + Math.sin(a) * 6.0,
+                            2, 0.1, 0.4, 0.1, 0.05);
+                }
+                level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY(0.5), this.getZ(), 20, 2.0, 1.0, 2.0, 0.0);
+            }
+            if (this.stateTicks >= 30) this.setState(CLIMB);
+            return;
+        }
         if (!fighting) {
             this.setTarget(null);
+            if (this.seat != null) {
+                // 싸울 상대가 없으면 제단으로 돌아가 다시 앉는다
+                this.idleTicks++;
+                this.setNoGravity(true);
+                if (this.idleTicks > 100) {
+                    if (this.position().distanceTo(this.seat) < 1.2) {
+                        this.heal(this.getMaxHealth() * 0.25f);
+                        this.setState(SIT);
+                    } else {
+                        this.flyTowards(this.seat, 0.5);
+                        this.faceTowards(this.seat);
+                    }
+                } else {
+                    this.setDeltaMovement(this.getDeltaMovement().scale(0.8));
+                }
+                return;
+            }
             if (this.getState() != PERCH) this.setState(PERCH);
             this.tickPerch(level);
             return;
         }
+        this.idleTicks = 0;
         this.setNoGravity(this.getState() != LANDED);
         if (this.getState() == PERCH) {
             this.setState(CLIMB);
@@ -178,7 +255,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         switch (this.getState()) {
             case CIRCLE -> {
                 this.orbitAngle += 0.045f;
-                Vec3 orbit = target.position().add(Mth.cos(this.orbitAngle) * 11.0, 8.0, Mth.sin(this.orbitAngle) * 11.0);
+                Vec3 orbit = target.position().add(Mth.cos(this.orbitAngle) * 16.0, 11.0, Mth.sin(this.orbitAngle) * 16.0);
                 this.flyTowards(orbit, 0.5);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
                 if (this.stateTicks >= this.circleTime && this.hasLineOfSight(target)) {
@@ -357,7 +434,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         Vec3 from = this.position().add(0, this.getBbHeight() * 0.55, 0);
         Vec3 dir = target.getEyePosition().subtract(from).normalize();
         for (int i = 1; i <= 7; i++) {
-            Vec3 p = from.add(dir.scale(i * 2.0));
+            Vec3 p = from.add(dir.scale(i * 2.6));
             double spread = i * 0.25;
             level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 6, spread, spread, spread, 0.03);
         }
@@ -440,7 +517,8 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (this.level().isClientSide() && this.random.nextInt(3) == 0) {
+        if (this.level().isClientSide()) this.clientStateAge++;
+        if (this.level().isClientSide() && this.getState() != SIT && this.random.nextInt(3) == 0) {
             // 불꽃 꼬리와 볏에서 불티
             this.level().addParticle(ParticleTypes.FLAME, this.getRandomX(0.5), this.getY(0.4 + this.random.nextDouble() * 0.5), this.getRandomZ(0.5), 0.0, 0.02, 0.0);
         }
@@ -457,12 +535,25 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         if (this.lair != null) output.putLong("Lair", this.lair.asLong());
+        if (this.seat != null) {
+            output.putBoolean("HasSeat", true);
+            output.putDouble("SeatX", this.seat.x);
+            output.putDouble("SeatY", this.seat.y);
+            output.putDouble("SeatZ", this.seat.z);
+            output.putFloat("SeatYaw", this.seatYaw);
+        }
+        output.putBoolean("Sitting", this.getState() == SIT);
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         input.getLong("Lair").ifPresent(l -> this.lair = BlockPos.of(l));
+        if (input.getBooleanOr("HasSeat", false)) {
+            this.seat = new Vec3(input.getDoubleOr("SeatX", 0), input.getDoubleOr("SeatY", 0), input.getDoubleOr("SeatZ", 0));
+            this.seatYaw = input.getFloatOr("SeatYaw", 0.0f);
+        }
+        if (input.getBooleanOr("Sitting", false)) this.entityData.set(DATA_STATE, SIT);
     }
 
     @Override
@@ -486,7 +577,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return ModSounds.VERMILION_AMBIENT.get();
+        return this.getState() == SIT ? null : ModSounds.VERMILION_AMBIENT.get();
     }
 
     @Override

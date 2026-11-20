@@ -54,7 +54,8 @@ public class FireRatEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
-                .add(Attributes.FOLLOW_RANGE, 24.0);
+                .add(Attributes.FOLLOW_RANGE, 24.0)
+                .add(Attributes.SCALE, 2.15); // 키 약 1.5블록 (250kg짜리 쥐)
     }
 
     @Override

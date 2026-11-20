@@ -130,6 +130,10 @@ public class BifangModel extends EntityModel<BifangRenderState> {
     public void setupAnim(BifangRenderState s) {
         super.setupAnim(s);
         float t = s.ageInTicks;
+        if (s.state == BifangEntity.SIT || s.state == BifangEntity.WAKE) {
+            this.seated(s, t);
+            return;
+        }
         boolean landed = s.state == BifangEntity.LANDED;
         boolean flying = s.flying && !landed;
 
@@ -184,6 +188,36 @@ public class BifangModel extends EntityModel<BifangRenderState> {
             this.head.xRot -= 0.8f;
             this.neck1.xRot -= 0.3f;
         }
+    }
+
+    /**
+     * 제단을 감싸고 앉은 자세(SIT): 배를 제단에 대고, 날개를 늘어뜨려 앞으로 감싸며, 목을 S자로 세운다.
+     * 깨어날 때(WAKE): 1.5초에 걸쳐 날개를 하늘로 활짝 펴고 고개를 쳐들어 운다.
+     */
+    private void seated(BifangRenderState s, float t) {
+        this.rightFolded.visible = false;
+        this.leftFolded.visible = false;
+        this.rightWing.visible = true;
+        this.leftWing.visible = true;
+        this.body.y += 10.0f;
+        this.leg.visible = false;
+        this.tail.xRot = 0.5f + Mth.sin(t * 0.05f) * 0.04f;
+        if (s.state == BifangEntity.SIT) {
+            this.body.xRot = -0.1f;
+            this.neck1.xRot = 0.2f + Mth.sin(t * 0.04f) * 0.04f;
+            this.neck2.xRot = -0.45f;
+            this.head.xRot = 0.5f;
+            // 날개를 아래로 늘어뜨리고 앞으로 둘러 제단을 감싼다
+            this.setWings(-0.75f, -0.9f, -0.85f);
+            return;
+        }
+        float k = Mth.clamp(s.stateAge / 20.0f, 0.0f, 1.0f);
+        this.body.xRot = -0.35f * k;
+        this.neck1.xRot = 0.2f - 0.3f * k;
+        this.neck2.xRot = -0.45f;
+        this.head.xRot = 0.5f - 1.1f * k;
+        this.jaw.xRot = 0.5f * k;
+        this.setWings(-0.75f + 1.6f * k, -0.9f + 1.3f * k, -0.85f + 0.95f * k);
     }
 
     /** 오른쪽 기준으로 양쪽 날개를 대칭으로 둔다 (양수 = 날개 끝이 위로, sweep = 뒤로 젖힘). */

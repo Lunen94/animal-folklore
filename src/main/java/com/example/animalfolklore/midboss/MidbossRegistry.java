@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 사방신의 중간보스: 필방(주작)·불가사리(백호)·라이주(청룡)·아스피도켈론(현무).
+ * 사방신의 중간보스: 필방(주작)·육오(백호)·라이주(청룡)·아스피도켈론(현무).
  * 중간보스마다 그 사방신의 혼에 들어가는 핵심 재료를 하나씩 떨군다.
  */
 public final class MidbossRegistry {
@@ -31,36 +31,46 @@ public final class MidbossRegistry {
 
     public static final ResourceKey<DamageType> BIFANG_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("bifang_fire"));
 
-    /** 필방: 외다리 불새. 몸통 히트박스 1.6 x 3.6 (모델을 1.6배로 키워 그린다). */
+    /** 필방: 외다리 불새, 키 약 7블록 (모델을 3배로 키워 그린다). */
     public static final DeferredHolder<EntityType<?>, EntityType<BifangEntity>> BIFANG =
             ModEntities.ENTITY_TYPES.registerEntityType("bifang", BifangEntity::new, MobCategory.MONSTER,
-                    b -> b.sized(1.6f, 3.6f).eyeHeight(3.2f).fireImmune().clientTrackingRange(12));
+                    b -> b.sized(3.0f, 6.8f).eyeHeight(6.0f).fireImmune().clientTrackingRange(14));
+    /** 육오: 범의 몸에 사람 얼굴, 아홉 꼬리 (모델을 2.4배로 키워 그린다: 몸 높이 약 3블록, 길이 약 7블록). */
+    public static final DeferredHolder<EntityType<?>, EntityType<LuwuEntity>> LUWU =
+            ModEntities.ENTITY_TYPES.registerEntityType("luwu", LuwuEntity::new, MobCategory.MONSTER,
+                    b -> b.sized(3.2f, 3.2f).eyeHeight(2.6f).clientTrackingRange(12));
 
     // ---- 사방신 혼의 핵심 재료 ----
     public static final DeferredItem<TooltipItem> BIFANG_FLAME_FEATHER = core("bifang_flame_feather");
-    public static final DeferredItem<TooltipItem> BULGASARI_IRON_HEART = core("bulgasari_iron_heart");
+    public static final DeferredItem<TooltipItem> LUWU_TAIL_HAIR = core("luwu_tail_hair");
     public static final DeferredItem<TooltipItem> RAIJU_THUNDER_ORB = core("raiju_thunder_orb");
     public static final DeferredItem<TooltipItem> EARTH_TURTLE_CARAPACE = core("earth_turtle_carapace");
 
     public static final DeferredItem<SpawnEggItem> BIFANG_EGG = ModItems.ITEMS.registerItem("bifang_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(BIFANG.get())));
+    public static final DeferredItem<SpawnEggItem> LUWU_EGG = ModItems.ITEMS.registerItem("luwu_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(LUWU.get())));
 
     private static DeferredItem<TooltipItem> core(String name) {
         return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 2), p -> p.rarity(Rarity.RARE));
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(BIFANG_EGG, BIFANG_FLAME_FEATHER, BULGASARI_IRON_HEART, RAIJU_THUNDER_ORB, EARTH_TURTLE_CARAPACE);
+        return List.of(BIFANG_EGG, LUWU_EGG, BIFANG_FLAME_FEATHER, LUWU_TAIL_HAIR, RAIJU_THUNDER_ORB, EARTH_TURTLE_CARAPACE);
     }
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((EntityAttributeCreationEvent e) -> e.put(BIFANG.get(), BifangEntity.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(BIFANG.get(), BifangEntity.createAttributes().build());
+            e.put(LUWU.get(), LuwuEntity.createAttributes().build());
+        });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 e.accept(BIFANG_EGG);
+                e.accept(LUWU_EGG);
             } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(BIFANG_FLAME_FEATHER);
-                e.accept(BULGASARI_IRON_HEART);
+                e.accept(LUWU_TAIL_HAIR);
                 e.accept(RAIJU_THUNDER_ORB);
                 e.accept(EARTH_TURTLE_CARAPACE);
             }
