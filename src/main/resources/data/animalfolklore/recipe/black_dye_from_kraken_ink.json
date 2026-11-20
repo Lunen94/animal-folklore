@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:kraken_ink"
+  ],
+  "result": {
+    "id": "minecraft:black_dye",
+    "count": 8
+  }
+}

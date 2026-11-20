@@ -801,5 +801,16 @@
   "tooltip.animalfolklore.earth_turtle_shield.2": "거북 인갑이나 이끼 블록으로 고친다",
   "message.animalfolklore.aspidochelone.stir": "발밑의 섬이 꿈틀거린 것 같다…",
   "message.animalfolklore.aspidochelone.awake": "섬이 숨을 내쉬며 일어선다… 아스피도켈론이다!",
-  "message.animalfolklore.aspidochelone.collapse": "바다가 꺼진다!"
+  "message.animalfolklore.aspidochelone.collapse": "바다가 꺼진다!",
+  "entity.animalfolklore.kraken": "크라켄",
+  "item.animalfolklore.kraken_spawn_egg": "크라켄 생성 알",
+  "item.animalfolklore.giant_squid": "거대 오징어 살",
+  "item.animalfolklore.cooked_giant_squid": "구운 거대 오징어 살",
+  "item.animalfolklore.kraken_ink": "크라켄의 먹물",
+  "tooltip.animalfolklore.kraken_ink.0": "빛 한 점 없는 먹물. 검은 염료 8개, 유리병과 함께 먹물 주머니 8개가 된다",
+  "message.animalfolklore.kraken.appears": "배 밑의 바다가 검게 물든다… 크라켄이다! 배를 붙잡히기 전에 잡아라!",
+  "message.animalfolklore.kraken.squeezed": "촉수에 휘감겼다! 움직일 수 없다 (공격은 할 수 있다)",
+  "message.animalfolklore.ship.broken": "배가 산산이 부서졌다!",
+  "message.animalfolklore.ship.repaired": "선체를 고쳤다 (%s/%s)",
+  "hud.animalfolklore.ship.hull": "선체 %s/%s"
 }

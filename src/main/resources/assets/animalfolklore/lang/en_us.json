@@ -801,5 +801,16 @@
   "tooltip.animalfolklore.earth_turtle_shield.2": "Repair with turtle scutes or moss blocks",
   "message.animalfolklore.aspidochelone.stir": "The island under your feet seems to stir...",
   "message.animalfolklore.aspidochelone.awake": "The island breathes out and rises... it is the Aspidochelone!",
-  "message.animalfolklore.aspidochelone.collapse": "The sea is collapsing!"
+  "message.animalfolklore.aspidochelone.collapse": "The sea is collapsing!",
+  "entity.animalfolklore.kraken": "Kraken",
+  "item.animalfolklore.kraken_spawn_egg": "Kraken Spawn Egg",
+  "item.animalfolklore.giant_squid": "Giant Squid Meat",
+  "item.animalfolklore.cooked_giant_squid": "Cooked Giant Squid",
+  "item.animalfolklore.kraken_ink": "Kraken Ink",
+  "tooltip.animalfolklore.kraken_ink.0": "Lightless ink. Makes 8 black dye, or 8 ink sacs with a glass bottle",
+  "message.animalfolklore.kraken.appears": "The sea beneath the ship turns black... the Kraken! Kill it before it crushes the hull!",
+  "message.animalfolklore.kraken.squeezed": "A tentacle has you! You can't move (but you can still attack)",
+  "message.animalfolklore.ship.broken": "The ship has been smashed to pieces!",
+  "message.animalfolklore.ship.repaired": "Hull repaired (%s/%s)",
+  "hud.animalfolklore.ship.hull": "Hull %s/%s"
 }

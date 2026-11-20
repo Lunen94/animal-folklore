@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:giant_squid",
+  "result": {
+    "id": "animalfolklore:cooked_giant_squid"
+  }
+}

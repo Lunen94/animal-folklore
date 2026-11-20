@@ -131,6 +131,8 @@ public final class ShipCannons {
                 ? Component.translatable("hud.animalfolklore.ship.cannons", bars, wind, speed, ship.cannons(),
                         count(ship, ShipRegistry.CANNONBALL.get()), count(ship, Items.GUNPOWDER))
                 : Component.translatable("hud.animalfolklore.ship", bars, wind, speed);
-        pilot.displayClientMessage(line, true);
+        Component hull = Component.translatable("hud.animalfolklore.ship.hull", ship.hull(), ship.maxHull())
+                .withStyle(ship.hull() < ship.maxHull() / 3 ? ChatFormatting.RED : ChatFormatting.WHITE);
+        pilot.displayClientMessage(line.copy().append("  ").append(hull), true);
     }
 }

@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -53,6 +54,9 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     private static final EntityDataAccessor<Integer> DATA_SAIL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_CANNONS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> DATA_DESIGN = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.STRING);
+    /** 선체 내구 (크라켄 등에게 부서진다). 돛단배 100, 범선 300, 거북선 500. */
+    private static final EntityDataAccessor<Integer> DATA_HULL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.INT);
+    private int heldTicks;
     public static final int SAIL_STEPS = 4;
     private boolean lastForward, lastBackward, lastSprint, lastJump;
     private int fireCooldown;
@@ -97,6 +101,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         builder.define(DATA_SAIL, 0);
         builder.define(DATA_CANNONS, 0);
         builder.define(DATA_DESIGN, "sailboat");
+        builder.define(DATA_HULL, -1);
     }
 
     /** 배가 돈 각도 (도, 조립할 때 0). */
@@ -120,6 +125,76 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
 
     public String designName() {
         return this.entityData.get(DATA_DESIGN);
+    }
+
+    public static int maxHull(String design) {
+        return switch (design) {
+            case "galleon" -> 300;
+            case "turtle_ship" -> 500;
+            default -> 100;
+        };
+    }
+
+    /** 배 크기 (가운데에서 가장 먼 블록까지). */
+    public double radius() {
+        return this.radius;
+    }
+
+    public int maxHull() {
+        return maxHull(this.designName());
+    }
+
+    /** 남은 선체 내구 (처음엔 가득). */
+    public int hull() {
+        int h = this.entityData.get(DATA_HULL);
+        return h < 0 ? this.maxHull() : h;
+    }
+
+    void setHull(int h) {
+        this.entityData.set(DATA_HULL, Mth.clamp(h, 0, this.maxHull()));
+    }
+
+    /** 무언가(크라켄)가 배를 붙잡고 있다: 그동안 배가 움직이지 못한다. */
+    public void hold(int ticks) {
+        this.heldTicks = Math.max(this.heldTicks, ticks);
+    }
+
+    public boolean isHeld() {
+        return this.heldTicks > 0;
+    }
+
+    /** 선체에 피해. 0이 되면 배가 부서진다: 탄 사람은 물에 빠지고, 보관함과 대포는 물 위에 흩어진다. */
+    public void damageHull(ServerLevel level, int amount) {
+        int h = this.hull() - amount;
+        this.setHull(h);
+        level.playSound(null, this.getX(), this.getY() + 2, this.getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.NEUTRAL, 1.5f, 0.7f);
+        level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState()), this.getX(), this.getY() + 2, this.getZ(), 30, this.radius * 0.4, 1, this.radius * 0.4, 0.1);
+        if (h <= 0) this.breakApart(level);
+    }
+
+    public void breakApart(ServerLevel level) {
+        this.ejectPassengers();
+        for (int i = 0; i < this.storage.getContainerSize(); i++) {
+            ItemStack stack = this.storage.getItem(i);
+            if (!stack.isEmpty()) {
+                net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level,
+                        this.getX() + (this.random.nextDouble() - 0.5) * this.radius, this.getY() + 3, this.getZ() + (this.random.nextDouble() - 0.5) * this.radius, stack.copy());
+                level.addFreshEntity(item);
+            }
+        }
+        this.storage.clearContent();
+        if (this.cannons() > 0) {
+            level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, this.getX(), this.getY() + 3, this.getZ(),
+                    new ItemStack(ShipRegistry.SHIP_CANNON_ITEM.get(), this.cannons())));
+        }
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 3.0f, 0.5f);
+        level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState()), this.getX(), this.getY() + 2, this.getZ(), 300, this.radius * 0.5, 2, this.radius * 0.5, 0.2);
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(this.radius + 32))) {
+            p.displayClientMessage(Component.translatable("message.animalfolklore.ship.broken").withStyle(ChatFormatting.RED), false);
+        }
+        this.discard();
     }
 
     void setDesign(String design) {
@@ -211,6 +286,16 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
             ShipCannons.mount((ServerLevel) this.level(), this, player, hand);
             return InteractionResult.SUCCESS;
         }
+        // 판자(+10)·철 주괴(+25)를 들고 우클릭: 선체 고치기
+        ItemStack held = player.getItemInHand(hand);
+        int fix = held.is(net.minecraft.tags.ItemTags.PLANKS) ? 10 : held.is(net.minecraft.world.item.Items.IRON_INGOT) ? 25 : 0;
+        if (fix > 0 && this.hull() < this.maxHull()) {
+            this.setHull(this.hull() + fix);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            this.level().playSound(null, this.getX(), this.getY() + 2, this.getZ(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 0.6f, 1.4f);
+            player.displayClientMessage(Component.translatable("message.animalfolklore.ship.repaired", this.hull(), this.maxHull()).withStyle(ChatFormatting.GREEN), true);
+            return InteractionResult.SUCCESS;
+        }
         // 우클릭: 보관함 (아래 단추로 조타륜 잡기 / 배 회수하기)
         if (player instanceof ServerPlayer sp) this.openStorage(sp);   // 보관함은 54칸이고 화면은 앞의 rows*9 칸만 쓴다
         return InteractionResult.SUCCESS;
@@ -292,6 +377,8 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
 
     private void serverMove(ServerLevel level) {
         if (this.fireCooldown > 0) this.fireCooldown--;
+        if (this.heldTicks > 0) this.heldTicks--;
+        if (this.getFirstPassenger() instanceof ServerPlayer && this.tickCount % 600 == 0) com.example.animalfolklore.kraken.KrakenEncounter.check(level, this);
         float speed = this.speed();
         float turn = 0;
         float target = 0;
@@ -330,6 +417,12 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
         if ((speed != 0 || this.yawVel != 0) && this.collidesWithWorld(level, next, nextYaw)) {
             // 뭍이나 다른 블록에 부딪힘: 멈춘다
             if (Math.abs(speed) > 0.12f) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1.5f, 0.6f);
+            speed = 0;
+            this.yawVel = 0;
+            next = this.position();
+            nextYaw = this.shipYaw();
+        }
+        if (this.heldTicks > 0) {   // 붙잡혀 있다
             speed = 0;
             this.yawVel = 0;
             next = this.position();
@@ -418,6 +511,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     private void writeShip(ValueOutput out) {
+        out.putInt("Hull", this.hull());
         List<BlockState> palette = new ArrayList<>();
         Map<BlockState, Integer> index = new HashMap<>();
         int[] pos = new int[this.blocks.size()], st = new int[this.blocks.size()];
@@ -447,6 +541,7 @@ public class ShipEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     private void readShip(ValueInput in) {
+        this.entityData.set(DATA_HULL, in.getIntOr("Hull", -1));
         List<BlockState> palette = in.read("Palette", BlockState.CODEC.listOf()).orElse(List.of());
         int[] pos = in.getIntArray("Pos").orElse(new int[0]);
         int[] st = in.getIntArray("State").orElse(new int[0]);

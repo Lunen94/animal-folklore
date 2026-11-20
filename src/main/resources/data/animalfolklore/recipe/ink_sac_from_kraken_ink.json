@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:kraken_ink",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "minecraft:ink_sac",
+    "count": 8
+  }
+}
