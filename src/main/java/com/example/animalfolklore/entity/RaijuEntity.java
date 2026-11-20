@@ -67,7 +67,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     public static final int PROWL = 0, CHARGING = 1, DASH = 2, RECOVER = 3, STUNNED = 4, WAIT = 5;
     private static final int CHARGE_TICKS = 15, DASH_TICKS = 24, RECOVER_TICKS = 10, STUN_TICKS = 40;
     /** 족제비 때 키 약 1블록, 늑대가 되면 약 5블록 (귀 끝까지). */
-    public static final double WEASEL_SCALE = 1.7, WOLF_SCALE = 4.0;
+    public static final double WEASEL_SCALE = 1.7;
+    public static final double WOLF_SCALE = 4.0;
     private static final double WAKE_RANGE = 12.0;
     private static final float BOLT_DAMAGE = 12.0f;
     private static final int EVOLVE_AFTER = 200;
