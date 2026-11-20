@@ -1,3 +1,4 @@
 net.neoforged.neoforge.event.AnvilUpdateEvent$VanillaResult
 net.minecraft.world.item.enchantment.ItemEnchantments$Mutable
 net.minecraft.world.item.crafting.SmithingTransformRecipe
+net.minecraft.world.food.FoodData

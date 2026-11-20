@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "animalfolklore:block/sanctuary_altar_top",
+    "side": "animalfolklore:block/sanctuary_altar_side",
+    "bottom": "animalfolklore:block/sanctuary_altar_bottom"
+  }
+}

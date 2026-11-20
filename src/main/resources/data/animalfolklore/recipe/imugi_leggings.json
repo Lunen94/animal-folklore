@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:imugi_hide",
+  "result": {
+    "id": "animalfolklore:imugi_leggings"
+  }
+}
