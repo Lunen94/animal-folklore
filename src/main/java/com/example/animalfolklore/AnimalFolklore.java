@@ -48,6 +48,9 @@ public class AnimalFolklore {
         ModVillagers.register(modEventBus);
         ModStructures.register(modEventBus);
         com.example.animalfolklore.registry.ModSounds.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onDetonate);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onBreak);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onPlace);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDrops);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onHaetaeDrops);

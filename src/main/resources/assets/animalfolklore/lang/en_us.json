@@ -903,5 +903,6 @@
   "message.animalfolklore.luwu.roar": "Luwu rebukes you in a human voice: \"This is the land of the Heavenly Emperor!\"",
   "jei.animalfolklore.info.luwu_spawn_egg.0": "Luwu: the god who keeps Mount Kunlun in the Classic of Mountains and Seas, with a tiger's body, nine tails, a human face and tiger claws. The White Tiger's mid-boss (620 HP, 18 armor, 10 toughness, about 3 blocks tall). It sits in the middle of the White Tiger Shrine courtyard and rises with a roar when you come within 24 blocks or strike it.",
   "jei.animalfolklore.info.luwu_spawn_egg.1": "Claws 16 / Pounce: crouches 0.8 s and leaps on you (radius 4, 18 + bleeding) / Nine-tail sweep: raises its tails and spins (radius 7.5, 12 + heavy knockback) / Nine boundaries: marks your spot and 8 around it (12 below half health); iron blades rise 1.5 s later (14 + bleeding) / Gatekeeper's rebuke: Weakness 6 s, Slowness II 2 s and 4 damage within 14 blocks.",
-  "jei.animalfolklore.info.luwu_spawn_egg.2": "Immune to knockback. Drops: 2 Luwu Tail Hairs (White Tiger Soul ingredient), 3-6 iron ingots, bones. It sits there again 7 days after it falls, and returns to its seat when no one is left to fight."
+  "jei.animalfolklore.info.luwu_spawn_egg.2": "Immune to knockback. Drops: 2 Luwu Tail Hairs (White Tiger Soul ingredient), 3-6 iron ingots, bones. It sits there again 7 days after it falls, and returns to its seat when no one is left to fight.",
+  "message.animalfolklore.protected": "This sacred place will not yield a single block"
 }
