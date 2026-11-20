@@ -53,14 +53,31 @@ public final class ImugiBody {
         return p;
     }
 
-    /** 머리를 쳐든다 (rise 0~1), lunge 만큼 앞으로 내민다 (-면 뒤로 젖힌다). */
+    /**
+     * 몸을 세운다 (rise 0~1): 몸통은 물에서 거의 곧게 솟고, 목 위쪽이 앞으로 휘어 머리가 정면을 살짝 내려다본다
+     * (코브라처럼 S자로 굽은 목, 하늘을 보지 않는다). lunge 만큼 머리를 앞·아래로 내지른다 (-면 뒤로 움츠린다).
+     */
     static void rear(float[][] p, float rise, float lunge) {
-        for (int i = 0; i < 5; i++) {
-            p[i][1] = WATER_Y - rise * (5 - i) * 7.0f;
-            p[i][2] = i * SEG * (1.0f - 0.65f * rise) - lunge * (5 - i) * 6.0f;
-            p[i][0] *= 1.0f - 0.6f * rise;
+        for (int i = 0; i < N; i++) {
+            if (i < REAR_Z.length) {
+                p[i][1] = Mth.lerp(rise, p[i][1], REAR_Y[i]);
+                p[i][2] = Mth.lerp(rise, p[i][2], REAR_Z[i]);
+                p[i][0] *= 1.0f - 0.7f * rise;
+            } else {
+                p[i][2] -= REAR_SHIFT * rise;          // 몸 전체가 머리 쪽으로 당겨진다
+            }
+        }
+        for (int i = 0; i < 3; i++) {                   // 내지르기: 머리·목 위쪽만
+            float k = (3 - i) / 3.0f;
+            p[i][2] -= lunge * k * 22.0f;
+            p[i][1] += lunge * k * 9.0f;
         }
     }
+
+    /** 세운 자세의 점 (모델 칸, y 아래+, z 뒤+): 머리 → 목의 굽은 곳 → 곧은 몸통 → 물. */
+    private static final float[] REAR_Z = {0.0f, 9.0f, 15.0f, 17.0f, 22.0f, 30.0f, 40.0f};
+    private static final float[] REAR_Y = {-11.0f, -14.0f, -6.0f, 5.0f, 15.0f, 21.0f, WATER_Y};
+    private static final float REAR_SHIFT = 20.0f;
 
     /** 꼬리(6~)를 들어 올리거나(raise) 땅에 곧게 내리친다(slam). */
     static void tail(float[][] p, float raise, float slam, float drop) {

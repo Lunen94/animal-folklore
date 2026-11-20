@@ -162,8 +162,14 @@ class Village:
         for half, yy in (("lower", y), ("upper", y + 1)):
             self.put(x, yy, z, S(wood + "_door", facing=facing, half=half, hinge="left", open="false", powered="false"))
 
-    def window(self, x, y, z, facing, wood):
-        self.put(x, y, z, S(wood + "_trapdoor", facing=facing, half="bottom", open="true", powered="false", waterlogged="false"))
+    def window(self, x, y, z, facing, wood, wall=None):
+        """창: 벽 칸은 벽 블록으로 막고(주민이 길로 알고 비비지 않게), 다락문은 바깥 칸에 벽에 붙여 단다.
+        열린 다락문은 facing 반대쪽 면에 붙으므로 바깥 칸에 facing=바깥 방향으로 놓으면 벽에 딱 붙는다."""
+        if wall is not None:
+            self.put(x, y, z, S(wall) if isinstance(wall, str) else wall)
+        dx, dz = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
+        if self.get(x + dx, y, z + dz) in (None, "minecraft:air"):
+            self.put(x + dx, y, z + dz, S(wood + "_trapdoor", facing=facing, half="bottom", open="true", powered="false", waterlogged="false"))
 
     def bed(self, x, y, z, color):
         # 머리가 북쪽 벽에 닿도록(머리 z, 발 z+1)
@@ -241,10 +247,10 @@ class Village:
                 if x == mid:
                     self.door(x, z1, 2, "south", "birch")
                 else:
-                    self.window(x, 3, z1, "south", "birch"); self.window(x, 2, z1, "south", "birch")
+                    self.window(x, 3, z1, "south", "birch", "calcite"); self.window(x, 2, z1, "south", "birch", "calcite")
         for x in range(x0 + 2, x1 - 1, 3):
             if self.get(x, 3, z0) == "minecraft:calcite":
-                self.window(x, 3, z0, "north", "birch")
+                self.window(x, 3, z0, "north", "birch", "calcite")
         self.hip_roof(x0 - 2, z0 - 2, x1 + 2, z1 + 3, 6)
         self.furnish(x0, z0, x1, z1, mid, n_beds=min(3, (w - 3) // 3), colors=["red", "white", "light_blue"])
         # 지붕 아래 등롱 (긴 집은 두 개)
@@ -258,7 +264,8 @@ class Village:
         for x in [x0 + 2, x1 - 2, x0 + 3, x1 - 3]:
             if hung >= 2:
                 break
-            if all(self.get(x, y, z1 + 1) == "minecraft:air" for y in (2, 3, 4)) and self.get(x, 5, z1 + 1) != "minecraft:air":
+            # 기둥 자리는 피하고 (창 다락문은 벽에 붙어 있어 괜찮다)
+            if self.get(x, 4, z1 + 1) == "minecraft:air" and "log" not in self.get(x, 2, z1 + 1) and self.get(x, 5, z1 + 1) != "minecraft:air":
                 self.put(x, 4, z1 + 1, S("lantern", hanging="true", waterlogged="false"))
                 self.lanterns.append((x, 4, z1 + 1))
                 hung += 1
@@ -288,9 +295,9 @@ class Village:
             self.put(x0, 4, z, log("stripped_oak_log", "z")); self.put(x1, 4, z, log("stripped_oak_log", "z"))
         mid = (x0 + x1) // 2
         self.door(mid, z1, 2, "south", "oak")
-        if mid != x0 + 1: self.window(x0 + 1, 3, z1, "south", "oak")
-        if mid != x1 - 1: self.window(x1 - 1, 3, z1, "south", "oak")
-        self.window(x0, 3, (z0 + z1) // 2, "west", "oak"); self.window(x1, 3, (z0 + z1) // 2, "east", "oak")
+        if mid != x0 + 1: self.window(x0 + 1, 3, z1, "south", "oak", wall)
+        if mid != x1 - 1: self.window(x1 - 1, 3, z1, "south", "oak", wall)
+        self.window(x0, 3, (z0 + z1) // 2, "west", "oak", wall); self.window(x1, 3, (z0 + z1) // 2, "east", "oak", wall)
         self.thatch_roof(x0 - 1, z0 - 1, x1 + 1, z1 + 1, 5)
         self.furnish(x0, z0, x1, z1, mid, n_beds=1 if w <= 5 else self.rnd.choice([1, 2]), colors=["brown", "yellow", "green", "orange"])
         self.hang_lantern(mid, (z0 + z1) // 2)

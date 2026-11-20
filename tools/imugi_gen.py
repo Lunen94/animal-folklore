@@ -21,7 +21,10 @@ def scales(k, x, y, w, h):
     if y % 2 == 1 or lx == 0: return SC_D
     return SC_L if (x * 7 + y * 5) % 13 == 0 else SC
 paint(T, 0, 0, 7, 7, 10, scales)
-paint(T, 0, 20, 1, 3, 4, lambda k, x, y, w, h: (120, 140, 96) if y == 0 else SC_D)
+paint(T, 0, 20, 1, 4, 4, lambda k, x, y, w, h: (120, 140, 96) if y == 0 else SC_D)   # 등줄기 돌기 (목은 높게)
+paint(T, 0, 44, 1, 8, 2, lambda k, x, y, w, h: (150, 170, 120) if y < 2 else (SC_L if y < 4 else SC_D))   # 머리 뒤 가시 갈기
+paint(T, 8, 44, 3, 2, 5, lambda k, x, y, w, h: SC_D if k in ("top", "north") else SC)   # 눈두덩
+paint(T, 30, 24, 1, 2, 1, lambda k, x, y, w, h: (236, 232, 214))   # 윗니 송곳니
 paint(T, 20, 20, 2, 2, 2, lambda k, x, y, w, h: (150, 140, 110))   # 돋다 만 뿔 혹
 paint(T, 30, 20, 1, 1, 1, lambda k, x, y, w, h: (236, 232, 214))   # 독니
 paint(T, 0, 30, 3, 3, 8, scales)
@@ -31,7 +34,7 @@ def head(k, x, y, w, h):
     if k == "bottom": return BELLY
     return scales(k, x, y, w, h)
 paint(T, 40, 0, 9, 7, 12, head)
-paint(T, 84, 0, 6, 4, 6, lambda k, x, y, w, h: (20, 16, 14) if (k == "north" and y == 1 and x in (1, 4)) else (BELLY if k == "bottom" else scales(k, x, y, w, h)))
+paint(T, 84, 0, 6, 4, 6, lambda k, x, y, w, h: (20, 16, 14) if (k == "north" and y == 1 and x in (1, 4)) else ((130, 34, 44) if k == "bottom" else scales(k, x, y, w, h)))   # 입천장 (벌리면 붉다)
 paint(T, 84, 12, 6, 2, 8, lambda k, x, y, w, h: (150, 40, 50) if k == "top" else BELLY)
 os.makedirs(os.path.join(TEX, "entity"), exist_ok=True)
 T.img.save(os.path.join(TEX, "entity", "imugi.png"))
