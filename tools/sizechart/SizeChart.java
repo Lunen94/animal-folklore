@@ -97,7 +97,12 @@ public final class SizeChart {
         add("jangsanbeom", "jangsanbeom", 1.6f, JangsanbeomModel.createBodyLayer(), JangsanbeomModel::new, LivingEntityRenderState::new);
         add("draugr", "draugr", 1.25f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
         add("water_ghost", "water_ghost", 1f, WaterGhostModel.createBodyLayer(), WaterGhostModel::new, WaterGhostRenderState::new);
-        add("raiju", "raiju", 1.7f, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
+        add("raiju", "raiju", (float) com.example.animalfolklore.entity.RaijuEntity.WEASEL_SCALE, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
+        add("raiju_wolf", "raiju", (float) com.example.animalfolklore.entity.RaijuEntity.WOLF_SCALE, RaijuModel.createBodyLayer(), RaijuModel::new, () -> {
+            RaijuRenderState s = new RaijuRenderState();
+            s.wolf = true;
+            return s;
+        });
         add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
         add("salamander", "salamander", 2.5f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
@@ -184,6 +189,29 @@ public final class SizeChart {
         return ImageIO.read(new File(texDir, name + ".png"));
     }
 
+    /** 보이지 않게 해 둔 부분의 경로 ("/wolf/head" 꼴, ModelPart.visit과 같은 규칙). */
+    @SuppressWarnings("unchecked")
+    static void hiddenPaths(ModelPart part, String path, java.util.Set<String> out) {
+        java.util.Map<String, ModelPart> children = null;
+        for (java.lang.reflect.Field f : ModelPart.class.getDeclaredFields()) {
+            if (java.util.Map.class.isAssignableFrom(f.getType())) {
+                try {
+                    f.setAccessible(true);
+                    children = (java.util.Map<String, ModelPart>) f.get(part);
+                } catch (Throwable t) {
+                    System.out.println("  (자식 목록을 못 읽음: " + t + ")");
+                }
+                break;
+            }
+        }
+        if (children == null) return;
+        for (java.util.Map.Entry<String, ModelPart> c : children.entrySet()) {
+            String cp = path + "/" + c.getKey();
+            if (!c.getValue().visible) out.add(cp);
+            hiddenPaths(c.getValue(), cp, out);
+        }
+    }
+
     /** @return {폭, 깊이, 위 끝 y, 아래 끝 y, 땅 픽셀, 그림 높이} (블록) */
     static double[] render(Entry e, File file) throws Exception {
         ModelPart root = e.pose.get();
@@ -195,7 +223,10 @@ public final class SizeChart {
         Matrix4f cam = new Matrix4f().rotateX((float) PITCH).rotateY((float) YAW);
         List<float[][]> quads = new ArrayList<>();
         double[] world = {1e9, -1e9, 1e9, -1e9, 1e9, -1e9};   // x, y, z 범위 (월드, 블록)
+        java.util.Set<String> hidden = new java.util.HashSet<>();
+        hiddenPaths(root, "", hidden);
         root.visit(pose, (p, path, index, cube) -> {
+            for (String h : hidden) if (path.equals(h) || path.startsWith(h + "/")) return;   // 숨긴 부분 (예: 라이주 족제비/늑대)
             Matrix4f m = p.pose();
             for (ModelPart.Polygon poly : cube.polygons) {
                 ModelPart.Vertex[] vs = poly.vertices();
