@@ -108,7 +108,9 @@ public class CaleucheEntity extends ShipEntity {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)) return false;
+        if (source.is(DamageTypeTags.IS_FIRE)) return false;
+        // 포탄 폭발은 포탄이 맞힐 때 이미 선체를 깎았다 (두 번 세지 않음). 다른 폭발(로켓·수류탄 등)은 깎인다
+        if (source.is(DamageTypeTags.IS_EXPLOSION) && (source.getDirectEntity() instanceof CannonballProjectile || source.getDirectEntity() == null)) return false;
         Entity by = source.getEntity();
         if (by instanceof GhostSailorEntity) return false;
         if (!(by instanceof LivingEntity)) return false;
