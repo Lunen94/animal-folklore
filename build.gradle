@@ -207,6 +207,6 @@ idea {
 tasks.register('writeRuntimeClasspath') {
     dependsOn 'classes'
     doLast {
-        file("$buildDir/runtime-classpath.txt").text = sourceSets.main.runtimeClasspath.asPath
+        layout.buildDirectory.file("runtime-classpath.txt").get().asFile.text = sourceSets.main.runtimeClasspath.asPath
     }
 }
