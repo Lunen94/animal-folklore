@@ -1,0 +1,278 @@
+import com.example.animalfolklore.aspido.client.AspidoModel;
+import com.example.animalfolklore.aspido.client.AspidoRenderState;
+import com.example.animalfolklore.client.model.*;
+import com.example.animalfolklore.client.renderer.*;
+import com.example.animalfolklore.entity.AzureDragonBody;
+import com.example.animalfolklore.entity.BossScale;
+import com.example.animalfolklore.imugi.ImugiBody;
+import com.example.animalfolklore.imugi.ImugiEntity;
+import com.example.animalfolklore.imugi.client.ImugiModel;
+import com.example.animalfolklore.imugi.client.ImugiRenderState;
+import com.example.animalfolklore.kraken.client.KrakenModel;
+import com.example.animalfolklore.kraken.client.KrakenRenderState;
+import com.example.animalfolklore.mushroom.client.FolkRenderState;
+import com.example.animalfolklore.mushroom.client.MushroomFolkModel;
+import com.example.animalfolklore.mushroom.client.PeaModel;
+import com.example.animalfolklore.palace.client.CatfishMinisterModel;
+import com.example.animalfolklore.palace.client.DragonKingModel;
+import com.example.animalfolklore.palace.client.PalaceRenderState;
+import com.example.animalfolklore.qilin.client.QilinModel;
+import com.example.animalfolklore.qilin.client.QilinRenderState;
+import com.example.animalfolklore.sea.client.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.monster.skeleton.SkeletonModel;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.InputStream;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+/**
+ * 크기 비교 그림: 모든 몹 모델을 실제 렌더러 배율로 소프트웨어 렌더링해 PNG로 뽑는다 (게임 실행 없이).
+ * java SizeChart <텍스처 폴더> <출력 폴더>
+ * 출력: <id>.png (투명 배경, 1블록 = PPB 픽셀, 땅 = 그림 맨 아래에서 ground 픽셀) + chart.json
+ */
+public final class SizeChart {
+    static final int PPB = 32;               // 1블록 = 32픽셀
+    static final double YAW = Math.toRadians(-62), PITCH = Math.toRadians(10);
+
+    record Entry(String id, String tex, float scale, Supplier<ModelPart> pose) {}
+
+    static final List<Entry> ENTRIES = new ArrayList<>();
+    static String texDir;
+
+    static <S extends EntityRenderState> void add(String id, String tex, float scale, LayerDefinition layer,
+                                                  Function<ModelPart, ? extends EntityModel<S>> ctor, Supplier<S> state) {
+        ENTRIES.add(new Entry(id, tex, scale, () -> {
+            EntityModel<S> m = ctor.apply(layer.bakeRoot());
+            try {
+                m.setupAnim(state.get());
+            } catch (Throwable t) {
+                System.out.println("  (setupAnim 실패, 기본 자세: " + id + " " + t + ")");
+            }
+            return m.root();
+        }));
+    }
+
+    public static void main(String[] args) throws Exception {
+        texDir = args[0];
+        File out = new File(args[1]);
+        out.mkdirs();
+        float S = BossScale.S;
+        add("chupacabra", "chupacabra", 1f, ChupacabraModel.createBodyLayer(), ChupacabraModel::new, ChupacabraRenderState::new);
+        add("haetae", "haetae", 1f, HaetaeModel.createBodyLayer(), HaetaeModel::new, HaetaeRenderState::new);
+        add("phoenix", "phoenix", 1f, PhoenixModel.createBodyLayer(), PhoenixModel::new, PhoenixRenderState::new);
+        add("jiangshi", "jiangshi", 1f, JiangshiModel.createBodyLayer(), JiangshiModel::new, JiangshiRenderState::new);
+        add("redcap", "redcap", 1f, RedcapModel.createBodyLayer(), RedcapModel::new, RedcapRenderState::new);
+        add("bulgasari", "bulgasari", 1f, BulgasariModel.createBodyLayer(), BulgasariModel::new, BulgasariRenderState::new);
+        add("vermilion_bird", "vermilion_bird", 6f * S, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, () -> {
+            VermilionBirdRenderState s = new VermilionBirdRenderState();
+            s.perched = true;
+            return s;
+        });
+        add("dokkaebi_fire", "dokkaebi_fire", 1f, DokkaebiFireModel.createBodyLayer(), DokkaebiFireModel::new, DokkaebiFireRenderState::new);
+        add("kappa", "kappa", 1f, KappaModel.createBodyLayer(), KappaModel::new, KappaRenderState::new);
+        add("eodukshini", "eodukshini", 1f, EodukshiniModel.createBodyLayer(), EodukshiniModel::new, EodukshiniRenderState::new);
+        add("jackalope", "jackalope", 1f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
+        add("fire_rat", "fire_rat", 1f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
+        add("black_tortoise", "black_tortoise", 10f * S, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new);
+        add("white_tiger", "white_tiger", 6f * S, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
+        add("azure_dragon", "azure_dragon", AzureDragonBody.SCALE, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
+        add("jangsanbeom", "jangsanbeom", 1.6f, JangsanbeomModel.createBodyLayer(), JangsanbeomModel::new, LivingEntityRenderState::new);
+        add("draugr", "draugr", 1.25f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
+        add("water_ghost", "water_ghost", 1f, WaterGhostModel.createBodyLayer(), WaterGhostModel::new, WaterGhostRenderState::new);
+        add("raiju", "raiju", 1f, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
+        add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
+        add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
+        add("salamander", "salamander", 1f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
+        add("milk_cap", "milk_cap", 0.62f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
+        add("fly_agaric", "fly_agaric", 0.86f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
+        add("chanterelle", "chanterelle", 0.74f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
+        add("borovik", "borovik", 1.55f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
+        add("pea_soldier", "pea_soldier", 0.8f, PeaModel.createBodyLayer(), PeaModel::new, FolkRenderState::new);
+        add("tsar_gorokh", "tsar_gorokh", 1.6f, PeaModel.createBodyLayer(), PeaModel::new, FolkRenderState::new);
+        add("mackerel", "mackerel", 1f, FishModel.create(FishModel.MACKEREL), r -> new FishModel(r, 1.0f), SeaFishRenderState::new);
+        add("spanish_mackerel", "spanish_mackerel", 1f, FishModel.create(FishModel.SPANISH_MACKEREL), r -> new FishModel(r, 0.9f), SeaFishRenderState::new);
+        add("tuna", "tuna", 1f, FishModel.create(FishModel.TUNA), r -> new FishModel(r, 0.6f), SeaFishRenderState::new);
+        add("prawn", "prawn", 1f, PrawnModel.createBodyLayer(), PrawnModel::new, SeaFishRenderState::new);
+        add("scallop", "scallop", 1f, ScallopModel.createBodyLayer(), ScallopModel::new, SeaFishRenderState::new);
+        add("siren", "siren", 0.85f, MerfolkModel.createBodyLayer(), MerfolkModel::new, SeaMobRenderState::new);
+        add("mermaid", "mermaid", 0.85f, MerfolkModel.createBodyLayer(), MerfolkModel::new, SeaMobRenderState::new);
+        add("bu_darya", "bu_darya", 1.0f, BuDaryaModel.createBodyLayer(), BuDaryaModel::new, SeaMobRenderState::new);
+        add("pincoya", "pincoya", 0.95f, PincoyaModel.createBodyLayer(), PincoyaModel::new, SeaMobRenderState::new);
+        add("umibozu", "umibozu", 4.0f, UmibozuModel.createBodyLayer(), UmibozuModel::new, SeaMobRenderState::new);
+        add("dragon_king", "dragon_king", 2.2f, DragonKingModel.createBodyLayer(), DragonKingModel::new, PalaceRenderState::new);
+        add("catfish_minister", "catfish_minister", 0.86f, CatfishMinisterModel.createBodyLayer(), CatfishMinisterModel::new, PalaceRenderState::new);
+        add("qilin", "qilin", 2.0f, QilinModel.createBodyLayer(), QilinModel::new, QilinRenderState::new);
+        add("kraken", "kraken", 3.0f, KrakenModel.createBodyLayer(), KrakenModel::new, () -> {
+            KrakenRenderState s = new KrakenRenderState();
+            s.holding = true;
+            return s;
+        });
+        add("imugi", "imugi", ImugiBody.SCALE, ImugiModel.createBodyLayer(), ImugiModel::new, () -> {
+            ImugiRenderState s = new ImugiRenderState();
+            s.bossState = ImugiEntity.REAR;
+            s.stateAge = 40;
+            return s;
+        });
+        add("aspidochelone", "aspidochelone", 4.0f, AspidoModel.createBodyLayer(), AspidoModel::new, AspidoRenderState::new);
+        add("divine_dragon", "divine_dragon", AzureDragonBody.SCALE * 0.8f, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
+        add("ghost_sailor", "ghost_sailor", 1.0f, SkeletonModel.createBodyLayer(), SkeletonModel::new, SkeletonRenderState::new);
+        add("dead_captain", "dead_captain", 1.2f, SkeletonModel.createBodyLayer(), SkeletonModel::new, SkeletonRenderState::new);
+        ENTRIES.add(new Entry("steve", "@steve", 0.9375f, () -> {
+            PlayerModel m = new PlayerModel(LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 64, 64).bakeRoot(), false);
+            try {
+                m.setupAnim(new AvatarRenderState());
+            } catch (Throwable t) {
+                System.out.println("  (steve setupAnim 실패 " + t + ")");
+            }
+            return m.root();
+        }));
+
+        StringBuilder json = new StringBuilder("[\n");
+        for (Entry e : ENTRIES) {
+            try {
+                double[] info = render(e, new File(out, e.id + ".png"));
+                json.append(String.format("{\"id\":\"%s\",\"w\":%.3f,\"h\":%.3f,\"top\":%.3f,\"bottom\":%.3f,\"ground\":%d,\"height\":%d},%n",
+                        e.id, info[0], info[1], info[2], info[3], (int) info[4], (int) info[5]));
+                System.out.println("OK " + e.id + String.format(" 높이 %.2f블록, 폭 %.2f블록", info[2] - Math.min(0, info[3]), info[0]));
+            } catch (Throwable t) {
+                System.out.println("FAIL " + e.id + " " + t);
+                t.printStackTrace(System.out);
+            }
+        }
+        if (json.length() > 2) json.setLength(json.length() - 2);
+        json.append("\n]\n");
+        try (PrintWriter w = new PrintWriter(new File(out, "chart.json"), "UTF-8")) {
+            w.print(json);
+        }
+    }
+
+    // ------------------------------------------------------------------ 렌더링
+
+    record Tri(float[] p0, float[] p1, float[] p2) {}   // [sx, sy, depth, u, v]
+
+    static BufferedImage texture(String name) throws Exception {
+        if (name.equals("@steve")) {
+            InputStream in = SizeChart.class.getClassLoader().getResourceAsStream("assets/minecraft/textures/entity/player/wide/steve.png");
+            if (in != null) return ImageIO.read(in);
+            BufferedImage img = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);   // 기본 색 (텍스처를 못 찾음)
+            for (int x = 0; x < 64; x++) for (int y = 0; y < 64; y++) {
+                int c = y < 16 ? 0xFFB98A6E : y < 32 ? (x >= 16 && x < 40 ? 0xFF00A8A8 : 0xFF2C2FA0) : 0xFF2C2FA0;
+                img.setRGB(x, y, c);
+            }
+            return img;
+        }
+        return ImageIO.read(new File(texDir, name + ".png"));
+    }
+
+    /** @return {폭, 깊이, 위 끝 y, 아래 끝 y, 땅 픽셀, 그림 높이} (블록) */
+    static double[] render(Entry e, File file) throws Exception {
+        ModelPart root = e.pose.get();
+        BufferedImage tex = texture(e.tex);
+        PoseStack pose = new PoseStack();
+        pose.scale(e.scale, e.scale, e.scale);
+        pose.scale(-1.0f, -1.0f, 1.0f);
+        pose.translate(0.0f, -1.501f, 0.0f);
+        Matrix4f cam = new Matrix4f().rotateX((float) PITCH).rotateY((float) YAW);
+        List<float[][]> quads = new ArrayList<>();
+        double[] world = {1e9, -1e9, 1e9, -1e9, 1e9, -1e9};   // x, y, z 범위 (월드, 블록)
+        root.visit(pose, (p, path, index, cube) -> {
+            Matrix4f m = p.pose();
+            for (ModelPart.Polygon poly : cube.polygons) {
+                ModelPart.Vertex[] vs = poly.vertices();
+                float[][] q = new float[vs.length][];
+                for (int i = 0; i < vs.length; i++) {
+                    Vector3f w = m.transformPosition(vs[i].worldX(), vs[i].worldY(), vs[i].worldZ(), new Vector3f());
+                    world[0] = Math.min(world[0], w.x); world[1] = Math.max(world[1], w.x);
+                    world[2] = Math.min(world[2], w.y); world[3] = Math.max(world[3], w.y);
+                    world[4] = Math.min(world[4], w.z); world[5] = Math.max(world[5], w.z);
+                    Vector3f c = cam.transformPosition(w, new Vector3f());
+                    q[i] = new float[]{c.x, c.y, c.z, vs[i].u(), vs[i].v(), w.x, w.y, w.z};
+                }
+                quads.add(q);
+            }
+        });
+        // 화면 범위
+        double minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        for (float[][] q : quads) for (float[] v : q) {
+            minX = Math.min(minX, v[0]); maxX = Math.max(maxX, v[0]);
+            minY = Math.min(minY, v[1]); maxY = Math.max(maxY, v[1]);
+        }
+        Vector3f groundCam = cam.transformPosition(new Vector3f(0, 0, 0), new Vector3f());
+        minY = Math.min(minY, groundCam.y);
+        int pad = 4;
+        int W = (int) Math.ceil((maxX - minX) * PPB) + pad * 2, H = (int) Math.ceil((maxY - minY) * PPB) + pad * 2;
+        if ((long) W * H > 40_000_000L) throw new IllegalStateException("too big " + W + "x" + H);
+        BufferedImage img = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB);
+        float[] zbuf = new float[W * H];
+        java.util.Arrays.fill(zbuf, Float.NEGATIVE_INFINITY);
+        Vector3f light = new Vector3f(-0.45f, 0.75f, 0.5f).normalize();
+        int tw = tex.getWidth(), th = tex.getHeight();
+        for (float[][] q : quads) {
+            if (q.length < 3) continue;
+            // 면 밝기 (월드 법선)
+            Vector3f a = new Vector3f(q[0][5], q[0][6], q[0][7]), b = new Vector3f(q[1][5], q[1][6], q[1][7]), c = new Vector3f(q[2][5], q[2][6], q[2][7]);
+            Vector3f n = new Vector3f(b).sub(a).cross(new Vector3f(c).sub(a));
+            float shade = 1f;
+            if (n.lengthSquared() > 1e-12) {
+                n.normalize();
+                shade = 0.62f + 0.38f * Math.abs(n.dot(light));
+            }
+            for (int t = 1; t + 1 < q.length; t++) {
+                raster(img, zbuf, W, H, minX, maxY, pad, q[0], q[t], q[t + 1], tex, tw, th, shade);
+            }
+        }
+        ImageIO.write(img, "png", file);
+        int groundPx = (int) Math.round((groundCam.y - minY) * PPB) + pad;
+        return new double[]{world[1] - world[0], world[5] - world[4], world[3], world[2], groundPx, H};
+    }
+
+    static void raster(BufferedImage img, float[] zbuf, int W, int H, double minX, double maxY, int pad,
+                       float[] a, float[] b, float[] c, BufferedImage tex, int tw, int th, float shade) {
+        double ax = (a[0] - minX) * PPB + pad, ay = (maxY - a[1]) * PPB + pad;
+        double bx = (b[0] - minX) * PPB + pad, by = (maxY - b[1]) * PPB + pad;
+        double cx = (c[0] - minX) * PPB + pad, cy = (maxY - c[1]) * PPB + pad;
+        double area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+        if (Math.abs(area) < 1e-9) return;
+        int x0 = Math.max(0, (int) Math.floor(Math.min(ax, Math.min(bx, cx))));
+        int x1 = Math.min(W - 1, (int) Math.ceil(Math.max(ax, Math.max(bx, cx))));
+        int y0 = Math.max(0, (int) Math.floor(Math.min(ay, Math.min(by, cy))));
+        int y1 = Math.min(H - 1, (int) Math.ceil(Math.max(ay, Math.max(by, cy))));
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                double px = x + 0.5, py = y + 0.5;
+                double w0 = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area;
+                double w1 = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area;
+                double w2 = 1 - w0 - w1;
+                if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue;
+                float z = (float) (w0 * a[2] + w1 * b[2] + w2 * c[2]);
+                int idx = y * W + x;
+                if (z <= zbuf[idx]) continue;
+                double u = w0 * a[3] + w1 * b[3] + w2 * c[3], v = w0 * a[4] + w1 * b[4] + w2 * c[4];
+                int tx = Math.floorMod((int) Math.floor(u * tw), tw), ty = Math.floorMod((int) Math.floor(v * th), th);
+                int argb = tex.getRGB(tx, ty);
+                if ((argb >>> 24) < 26) continue;
+                zbuf[idx] = z;
+                int r = (int) (((argb >> 16) & 255) * shade), g = (int) (((argb >> 8) & 255) * shade), bl = (int) ((argb & 255) * shade);
+                img.setRGB(x, y, 0xFF000000 | (r << 16) | (g << 8) | bl);
+            }
+        }
+    }
+}

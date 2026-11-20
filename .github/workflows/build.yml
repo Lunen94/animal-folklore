@@ -61,6 +61,10 @@ jobs:
         if: always()
         run: bash tools/probe/probe.sh || true
 
+      - name: Size chart renders
+        if: always()
+        run: bash tools/sizechart/run.sh || true
+
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
@@ -75,6 +79,7 @@ jobs:
           cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
           cp build.log /tmp/out/ 2>/dev/null || echo "no build log" > /tmp/out/build.log
           cp probe.txt /tmp/out/ 2>/dev/null || true
+          cp sizechart.zip sizechart.log /tmp/out/ 2>/dev/null || true
           cp server.log /tmp/out/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
