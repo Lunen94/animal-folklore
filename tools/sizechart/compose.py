@@ -94,7 +94,7 @@ big = [i for i in all_ids if TIER.get(i) in ("GUARDIAN", "GOD") or i in BIG_ELIT
 MAXW = 2600
 panels = [panel("일반 · 엘리트 · 바다 생물", small, 2.0, MAXW),
           panel("상급 엘리트", upper, 2.0, MAXW),
-          panel("중간보스 (필방 = 주작, 불가사리 = 백호, 라이주 = 청룡 · 해태)", mid, 1.0, MAXW),
+          panel("중간보스 (필방·불가사리·라이주 = 주작·백호·청룡)", mid, 2.0, MAXW),
           panel("큰 몹: 우미보즈 · 크라켄 · 아스피도켈론(현무의 중간보스) · 사방신급 · 신급", big, 0.5, MAXW)]
 W = max(p.width for p in panels) + 40
 title_h = 90
