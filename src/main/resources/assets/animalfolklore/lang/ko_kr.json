@@ -839,8 +839,8 @@
   "tooltip.animalfolklore.imugi_boots.1": "네더라이트와 같은 방어, 강도 3.5",
   "bossbar.animalfolklore.imugi.spirit": "이무기의 기운",
   "bossbar.animalfolklore.imugi.ascend": "승천",
-  "message.animalfolklore.imugi.appears": "산골 호수 깊은 곳에서 거대한 그림자가 꿈틀거린다… 이무기다!",
-  "message.animalfolklore.imugi.hidden": "빗소리 사이로 서글픈 울음소리가 들린다… 호수에 이무기가 떠올랐다.",
+  "message.animalfolklore.imugi.appears": "폭포 아래 소 깊은 곳에서 거대한 그림자가 솟아오른다… 이무기다!",
+  "message.animalfolklore.imugi.hidden": "빗소리 사이로 서글픈 울음소리가 들린다… 여의주에 이끌려 이무기가 떠올랐다.",
   "message.animalfolklore.imugi.wants_pearl": "이무기가 먹구름 낀 하늘을 올려다보며 운다. 천 년을 기다렸지만 여의주가 없다… (여의주를 들고 우클릭)",
   "message.animalfolklore.imugi.ascend_start": "여의주를 문 이무기가 하늘로 오르기 시작한다! 잡귀들이 몰려온다 — 90초 동안 이무기를 지켜라!",
   "message.animalfolklore.imugi.wave": "잡귀의 무리가 몰려온다! (%s/4)",
@@ -852,5 +852,6 @@
   "message.animalfolklore.imugi.constricted": "이무기가 몸을 휘감았다! 움직일 수 없다 (공격해서 풀려나라)",
   "message.animalfolklore.imugi.tail_exposed": "꼬리가 땅 위에 드러났다! 지금이 기회다",
   "message.animalfolklore.divine_blessing": "신룡의 가호를 받았다! 모든 능력이 영원히 강해졌다.",
-  "message.animalfolklore.divine_blessing.again": "이미 신룡의 가호를 받았다. 신룡이 고개를 끄덕인다."
+  "message.animalfolklore.divine_blessing.again": "이미 신룡의 가호를 받았다. 신룡이 고개를 끄덕인다.",
+  "block.animalfolklore.imugi_pool_heart": "용소의 심장"
 }

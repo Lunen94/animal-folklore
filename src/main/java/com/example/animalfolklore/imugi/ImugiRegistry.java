@@ -5,6 +5,10 @@ import com.example.animalfolklore.item.TooltipItem;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEntities;
 import com.example.animalfolklore.registry.ModItems;
+import com.example.animalfolklore.registry.ModStructures;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -108,6 +112,15 @@ public final class ImugiRegistry {
         return s.is(item.get());
     }
 
+    // ---- 이무기의 소 (폭포 아래 호수)
+    public static final DeferredHolder<StructureType<?>, StructureType<ImugiPoolStructure>> IMUGI_POOL =
+            ModStructures.STRUCTURE_TYPES.register("imugi_pool", () -> () -> ImugiPoolStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> IMUGI_POOL_PIECE =
+            ModStructures.PIECE_TYPES.register("imugi_pool", () -> (StructurePieceType.ContextlessType) ImugiPoolPiece::new);
+    /** 용소의 심장: 호수 바닥 한가운데 (부술 수 없다). */
+    public static final DeferredBlock<ImugiPoolHeartBlock> IMUGI_POOL_HEART = ModBlocks.BLOCKS.registerBlock("imugi_pool_heart", ImugiPoolHeartBlock::new,
+            p -> p.mapColor(MapColor.WATER).strength(-1.0f, 3600000.0f).noLootTable().sound(SoundType.STONE));
+
     // ---- 신역의 제단
     public static final DeferredBlock<SanctuaryAltarBlock> SANCTUARY_ALTAR = ModBlocks.BLOCKS.registerBlock("sanctuary_altar", SanctuaryAltarBlock::new,
             p -> p.mapColor(MapColor.GOLD).strength(5.0f, 1200.0f).requiresCorrectToolForDrops().lightLevel(s -> 15)
@@ -137,7 +150,6 @@ public final class ImugiRegistry {
             } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) { e.accept(IMUGI_FANG); e.accept(IMUGI_HIDE); }
             else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SANCTUARY_ALTAR_ITEM);
         });
-        NeoForge.EVENT_BUS.addListener(ImugiLakes::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onHurt);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onEffect);

@@ -136,10 +136,9 @@ for piece in ("helmet", "chestplate", "leggings", "boots"):
 wjson(os.path.join(D, "tags", "item", "repairs_imugi_gear.json"), {"values": [f"{NS}:imugi_hide", f"{NS}:imugi_fang"]})
 wjson(os.path.join(D, "loot_table", "entities", "imugi.json"), {"type": "minecraft:entity", "pools": [
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_fang", "functions": [
-        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}]},
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]},
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_hide", "functions": [
-        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 5}},
-        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]}],
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}]}],
     "random_sequence": f"{NS}:entities/imugi"})
 wjson(os.path.join(D, "loot_table", "blocks", "sanctuary_altar.json"), {"type": "minecraft:block", "pools": [{"rolls": 1,
       "entries": [{"type": "minecraft:item", "name": f"{NS}:sanctuary_altar"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
@@ -191,8 +190,8 @@ ko = {
     "tooltip.animalfolklore.imugi_boots.1": "네더라이트와 같은 방어, 강도 3.5",
     "bossbar.animalfolklore.imugi.spirit": "이무기의 기운",
     "bossbar.animalfolklore.imugi.ascend": "승천",
-    "message.animalfolklore.imugi.appears": "산골 호수 깊은 곳에서 거대한 그림자가 꿈틀거린다… 이무기다!",
-    "message.animalfolklore.imugi.hidden": "빗소리 사이로 서글픈 울음소리가 들린다… 호수에 이무기가 떠올랐다.",
+    "message.animalfolklore.imugi.appears": "폭포 아래 소 깊은 곳에서 거대한 그림자가 솟아오른다… 이무기다!",
+    "message.animalfolklore.imugi.hidden": "빗소리 사이로 서글픈 울음소리가 들린다… 여의주에 이끌려 이무기가 떠올랐다.",
     "message.animalfolklore.imugi.wants_pearl": "이무기가 먹구름 낀 하늘을 올려다보며 운다. 천 년을 기다렸지만 여의주가 없다… (여의주를 들고 우클릭)",
     "message.animalfolklore.imugi.ascend_start": "여의주를 문 이무기가 하늘로 오르기 시작한다! 잡귀들이 몰려온다 — 90초 동안 이무기를 지켜라!",
     "message.animalfolklore.imugi.wave": "잡귀의 무리가 몰려온다! (%s/4)",
@@ -234,7 +233,7 @@ en = {
     "bossbar.animalfolklore.imugi.spirit": "Imugi's Spirit",
     "bossbar.animalfolklore.imugi.ascend": "Ascension",
     "message.animalfolklore.imugi.appears": "Something huge stirs deep in the mountain lake... an Imugi!",
-    "message.animalfolklore.imugi.hidden": "A mournful cry rises through the rain... an Imugi has surfaced in the lake.",
+    "message.animalfolklore.imugi.hidden": "A mournful cry rises through the rain... drawn by the dragon pearl, an Imugi surfaces.",
     "message.animalfolklore.imugi.wants_pearl": "The Imugi looks up at the storm and weeps. A thousand years of waiting, but no dragon pearl... (right-click with a Dragon Pearl)",
     "message.animalfolklore.imugi.ascend_start": "Holding the pearl, the Imugi begins to ascend! Evil spirits gather - protect it for 90 seconds!",
     "message.animalfolklore.imugi.wave": "A horde of evil spirits approaches! (%s/4)",
@@ -252,3 +251,20 @@ for code, dd in (("ko_kr", ko), ("en_us", en)):
     p = os.path.join(A, "lang", f"{code}.json")
     cur = json.load(open(p, encoding="utf-8")); cur.update(dd); wjson(p, cur)
 print("imugi ok")
+
+# ------------------------------------------------------------------ 이무기의 소 (구조물) + 용소의 심장
+wjson(os.path.join(A, "blockstates", "imugi_pool_heart.json"), {"variants": {"": {"model": f"{NS}:block/imugi_pool_heart"}}})
+wjson(os.path.join(A, "models", "block", "imugi_pool_heart.json"), {"parent": "minecraft:block/cube_column",
+      "textures": {"end": "minecraft:block/prismarine_bricks", "side": "minecraft:block/dark_prismarine"}})
+wjson(os.path.join(D, "tags", "worldgen", "biome", "has_structure", "imugi_pool.json"), {"values": [
+    "minecraft:meadow", "minecraft:cherry_grove", "minecraft:windswept_hills", "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills", "minecraft:taiga", "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga",
+    "minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest", "minecraft:dark_forest"]})
+wjson(os.path.join(D, "worldgen", "structure", "imugi_pool.json"), {"type": f"{NS}:imugi_pool", "biomes": f"#{NS}:has_structure/imugi_pool",
+      "step": "surface_structures", "spawn_overrides": {"monster": {"bounding_box": "full", "spawns": []}}, "terrain_adaptation": "none"})
+wjson(os.path.join(D, "worldgen", "structure_set", "imugi_pools.json"), {"placement": {"type": "minecraft:random_spread", "salt": 731905563,
+      "separation": 16, "spacing": 44}, "structures": [{"structure": f"{NS}:imugi_pool", "weight": 1}]})
+for code, dd in (("ko_kr", {"block.animalfolklore.imugi_pool_heart": "용소의 심장"}), ("en_us", {"block.animalfolklore.imugi_pool_heart": "Imugi Pool Heart"})):
+    p = os.path.join(A, "lang", f"{code}.json")
+    cur = json.load(open(p, encoding="utf-8")); cur.update(dd); wjson(p, cur)
+print("imugi pool ok")

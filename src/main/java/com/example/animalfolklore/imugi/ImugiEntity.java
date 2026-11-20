@@ -58,14 +58,14 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * 이무기 (한국 설화): 천 년을 물속에서 기다려 용이 되려는 뱀. 사방신급 보스. 산골 호수·폭포 아래 호수에 산다.
+ * 이무기 (한국 설화): 천 년을 물속에서 기다려 용이 되려는 뱀. 사방신급 보스. 산골의 <b>이무기의 소</b>(폭포 아래 호수)에 산다.
  * <ul>
  *   <li><b>물어뜯기</b> 14 + 출혈, <b>독니</b> 18 + 독 II 8초 (머리를 젖혔다가 덮친다).</li>
  *   <li><b>조이기</b>: 목에 휘감아 속박 5초 (1초마다 5). 그동안 이무기에게 80 넘게 피해를 주면 풀려난다.</li>
  *   <li><b>꼬리 내려치기</b>: 몸을 돌려 꼬리를 들어 내리친다. 맞으면 20 + 기절 3초. 꼬리는 4초 동안 땅 위에 드러난다 (꼬리에 주는 피해 2.5배).</li>
  *   <li><b>고압의 물줄기</b>: 1초 모은 뒤 2초 동안 물줄기 (0.2초마다 6 + 밀침, 사거리 30).</li>
  * </ul>
- * <b>숨겨진 이무기</b>: 비가 올 때 나타나는 이무기는 적의가 없다. 여의주를 건네면 <b>승천</b>을 시작하고,
+ * <b>숨겨진 이무기</b>: 비 오는 날 여의주를 지니고 소에 가면 적의 없는 이무기가 떠오른다. 여의주를 건네면 <b>승천</b>을 시작하고,
  * 90초 동안 몰려드는 잡귀로부터 지켜 내면 신룡이 되어 하늘로 오른다 (지켜 준 사람에게 신룡의 가호와 신역의 제단).
  * 승천에 실패하거나 사람에게 맞으면 분노해 적이 된다.
  */
@@ -94,6 +94,8 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     private final BossPart[] parts;
 
     private @Nullable BlockPos home;
+    /** 이 이무기가 사는 소의 심장 (생성 알이면 없음). */
+    private @Nullable BlockPos heart;
     private int stateTicks, clientAge, cooldown = 40, aloneTicks, dryTicks, warnCooldown;
     private boolean phaseTwo;
     private @Nullable LivingEntity foe;
@@ -180,6 +182,39 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
 
     public void setHome(BlockPos home) {
         this.home = home;
+    }
+
+    public @Nullable BlockPos heart() {
+        return this.heart;
+    }
+
+    /** 호숫가에 여의주를 지닌(손이나 가방) 사람이 있는가. */
+    static boolean pearlNear(ServerLevel level, BlockPos surface) {
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(surface).inflate(40, 24, 40), p -> !p.isSpectator())) {
+            var inv = p.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                if (inv.getItem(i).is(PalaceRegistry.DRAGON_PEARL.get())) return true;
+            }
+        }
+        return false;
+    }
+
+    /** 소에서 이무기가 떠오른다 (비 오는 날 여의주를 지닌 사람이 오면 숨겨진 이무기). */
+    public static void rise(ServerLevel level, BlockPos heart, BlockPos surface, Player near) {
+        ImugiEntity imugi = ImugiRegistry.IMUGI.get().create(level, EntitySpawnReason.STRUCTURE);
+        if (imugi == null) return;
+        imugi.snapTo(surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
+        imugi.heart = heart;
+        boolean hidden = level.isRaining() && pearlNear(level, surface);
+        if (hidden) imugi.makeFriendly(surface);
+        else imugi.setHome(surface);
+        level.addFreshEntity(imugi);
+        level.sendParticles(ParticleTypes.SPLASH, surface.getX() + 0.5, surface.getY() + 1, surface.getZ() + 0.5, 200, 4, 0.5, 4, 0.3);
+        level.playSound(null, surface, hidden ? SoundEvents.DOLPHIN_AMBIENT_WATER : SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 4.0f, 0.4f);
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(surface).inflate(64))) {
+            p.displayClientMessage(Component.translatable(hidden ? "message.animalfolklore.imugi.hidden" : "message.animalfolklore.imugi.appears")
+                    .withStyle(hidden ? ChatFormatting.AQUA : ChatFormatting.DARK_GREEN), false);
+        }
     }
 
     // ------------------------------------------------------------------ 부위
@@ -477,6 +512,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             if (!p.getInventory().add(altar)) p.drop(altar, false);
             p.displayClientMessage(Component.translatable("message.animalfolklore.imugi.ascended").withStyle(ChatFormatting.GOLD), false);
         }
+        if (this.heart != null) ImugiPoolHeartBlock.report(level, this.heart, true);
         this.discard();
     }
 
@@ -827,6 +863,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        if (this.heart != null && this.level() instanceof ServerLevel sl) ImugiPoolHeartBlock.report(sl, this.heart, false);
         this.bossBar.removeAllPlayers();
         this.removeAscendBars();
         if (this.constricted != null && this.level() instanceof ServerLevel sl) this.release(sl);
@@ -853,6 +890,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (this.home != null) out.putIntArray("Home", new int[]{this.home.getX(), this.home.getY(), this.home.getZ()});
+        if (this.heart != null) out.putIntArray("Heart", new int[]{this.heart.getX(), this.heart.getY(), this.heart.getZ()});
         out.putBoolean("Friendly", this.isFriendly());
         out.putBoolean("PhaseTwo", this.phaseTwo);
         if (this.isAscending()) {
@@ -865,6 +903,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         in.getIntArray("Home").filter(a -> a.length == 3).ifPresent(a -> this.home = new BlockPos(a[0], a[1], a[2]));
+        in.getIntArray("Heart").filter(a -> a.length == 3).ifPresent(a -> this.heart = new BlockPos(a[0], a[1], a[2]));
         this.entityData.set(DATA_FRIENDLY, in.getBooleanOr("Friendly", false));
         this.phaseTwo = in.getBooleanOr("PhaseTwo", false);
         int asc = in.getIntOr("Ascend", -1);

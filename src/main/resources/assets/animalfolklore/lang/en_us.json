@@ -840,7 +840,7 @@
   "bossbar.animalfolklore.imugi.spirit": "Imugi's Spirit",
   "bossbar.animalfolklore.imugi.ascend": "Ascension",
   "message.animalfolklore.imugi.appears": "Something huge stirs deep in the mountain lake... an Imugi!",
-  "message.animalfolklore.imugi.hidden": "A mournful cry rises through the rain... an Imugi has surfaced in the lake.",
+  "message.animalfolklore.imugi.hidden": "A mournful cry rises through the rain... drawn by the dragon pearl, an Imugi surfaces.",
   "message.animalfolklore.imugi.wants_pearl": "The Imugi looks up at the storm and weeps. A thousand years of waiting, but no dragon pearl... (right-click with a Dragon Pearl)",
   "message.animalfolklore.imugi.ascend_start": "Holding the pearl, the Imugi begins to ascend! Evil spirits gather - protect it for 90 seconds!",
   "message.animalfolklore.imugi.wave": "A horde of evil spirits approaches! (%s/4)",
@@ -852,5 +852,6 @@
   "message.animalfolklore.imugi.constricted": "The Imugi coils around you! You can't move (attack to break free)",
   "message.animalfolklore.imugi.tail_exposed": "Its tail lies exposed on the ground! Strike now",
   "message.animalfolklore.divine_blessing": "You received the Divine Dragon's Blessing! All your abilities are forever strengthened.",
-  "message.animalfolklore.divine_blessing.again": "You already bear the Divine Dragon's Blessing. The dragon nods to you."
+  "message.animalfolklore.divine_blessing.again": "You already bear the Divine Dragon's Blessing. The dragon nods to you.",
+  "block.animalfolklore.imugi_pool_heart": "Imugi Pool Heart"
 }
