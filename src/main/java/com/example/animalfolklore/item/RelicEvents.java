@@ -91,13 +91,6 @@ public final class RelicEvents {
             }
         }
 
-        // 바늘 철퇴: 3초 출혈
-        if (attacker.getMainHandItem().is(ModItems.BRISTLE_MACE.get())) {
-            com.example.animalfolklore.effect.BleedingEffect.apply(victim, 60, attacker);
-            level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x9A0E14, 1.0f),
-                    victim.getX(), victim.getY(0.6), victim.getZ(), 6, 0.25, 0.3, 0.25, 0.0);
-        }
-
         // 냉기 다이아몬드 검: 벨 때마다 냉기 피해 4 (무적 시간 무시) + 느려짐 + 서리
         if (attacker.getMainHandItem().is(ModItems.FROST_DIAMOND_SWORD.get())) {
             DamageSource chill = new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)

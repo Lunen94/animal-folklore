@@ -202,3 +202,11 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// 크기 비교 그림 도구(tools/sizechart)가 쓰는 런타임 클래스패스를 파일로 남긴다 (게임과 무관)
+tasks.register('writeRuntimeClasspath') {
+    dependsOn 'classes'
+    doLast {
+        file("$buildDir/runtime-classpath.txt").text = sourceSets.main.runtimeClasspath.asPath
+    }
+}

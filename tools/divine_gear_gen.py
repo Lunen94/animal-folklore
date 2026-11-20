@@ -233,7 +233,7 @@ def data():
     tag("minecraft/tags/item/foot_armor.json", ns("white_tiger_boots", "qilin_boots"))
     # 오행
     el_items = {"water": ns("frost_diamond_sword", "black_tortoise_helmet"), "fire": ns("flame_scale_sword", "vermilion_chestplate", "vermilion_winged_chestplate"),
-                "metal": ns("bristle_mace", "iron_bristle_sword", "white_tiger_boots"), "wood": ns("storm_wind_sword", "azure_dragon_leggings"),
+                "metal": ns("iron_bristle_sword", "white_tiger_boots"), "wood": ns("storm_wind_sword", "azure_dragon_leggings"),
                 "earth": ns("qilin_helmet", "qilin_chestplate", "qilin_winged_chestplate", "qilin_leggings", "qilin_boots", "qilin_sword")}
     el_mobs = {"water": ns("black_tortoise", "dragon_king", "draugr", "water_ghost"), "fire": ns("vermilion_bird", "salamander", "fire_rat"),
                "metal": ns("white_tiger", "bulgasari", "jangsanbeom"), "wood": ns("azure_dragon", "raiju", "harpy"), "earth": ns("qilin")}

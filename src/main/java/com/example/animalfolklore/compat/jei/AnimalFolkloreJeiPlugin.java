@@ -65,7 +65,6 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.LUCKY_ANTLER_CHARM.get(), "lucky_antler_charm", 2);
         info(registration, ModItems.BULGASARI_SPAWN_EGG.get(), "bulgasari_spawn_egg", 4);
         info(registration, ModItems.IRON_BRISTLE.get(), "iron_bristle", 2);
-        info(registration, ModItems.BRISTLE_MACE.get(), "bristle_mace", 2);
         info(registration, ModItems.HEATPROOF_SCALE_CHESTPLATE.get(), "heatproof_scale_armor", 3);
         info(registration, ModItems.BRISTLE_FUR_BOOTS.get(), "bristle_fur_armor", 3);
         info(registration, ModItems.DRAUGR_SPAWN_EGG.get(), "draugr_spawn_egg", 3);
