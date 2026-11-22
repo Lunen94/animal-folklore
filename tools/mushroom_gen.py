@@ -102,6 +102,16 @@ def items():
     outline(T)
     save_item("hard_pea", T.img)
 
+    T = Tex(16, 16, 14)                                       # 삶은 완두콩: 나무 그릇에 김이 나는 완두콩
+    for x in range(16):
+        for y in range(16):
+            if 9 <= y <= 13 and ((x - 7.5) / 6.5) ** 2 + ((y - 9) / 4.6) ** 2 <= 1: T.px(x, y, (150, 100, 56) if y > 10 else (120, 78, 40), 3)
+            elif 6 <= y <= 9 and ((x - 7.5) / 6) ** 2 + ((y - 9) / 3.2) ** 2 <= 1:
+                T.px(x, y, (170, 226, 110) if (x * 3 + y * 5) % 4 else (120, 180, 66), 3)
+    for (x, y) in ((5, 3), (6, 2), (9, 4), (10, 3), (10, 1)): T.px(x, y, (236, 240, 236), 3)   # 김
+    outline(T)
+    save_item("boiled_peas", T.img)
+
     T = Tex(16, 16, 13)                                       # 황금 완두콩 꼬투리
     for x in range(16):
         for y in range(16):
@@ -134,6 +144,10 @@ def data():
     loot("chanterelle", [drop(f"{NS}:chanterelle", 1, 2)])
     loot("borovik", [drop(f"{NS}:borovik_cap", 1, 1, 0, 0), drop("minecraft:brown_mushroom", 2, 4)])
     loot("pea_soldier", [drop(f"{NS}:hard_pea", 0, 2)])
+    for kind, t in (("smelting", 200), ("smoking", 100), ("campfire_cooking", 600)):    # 단단한 완두콩 → 삶은 완두콩
+        suffix = "" if kind == "smelting" else f"_from_{kind}"
+        wjson(os.path.join(D, "recipe", f"boiled_peas{suffix}.json"), {"type": f"minecraft:{kind}", "category": "food",
+              "cookingtime": t, "experience": 0.35, "ingredient": f"{NS}:hard_pea", "result": {"id": f"{NS}:boiled_peas"}})
     loot("tsar_gorokh", [drop(f"{NS}:golden_pea_pod", 1, 1, 0, 0), drop(f"{NS}:hard_pea", 3, 6)])
     for mob, w, lo, hi in (("milk_cap", 12, 2, 4), ("fly_agaric", 6, 1, 2), ("chanterelle", 6, 1, 2), ("borovik", 2, 1, 1)):
         wjson(os.path.join(D, "neoforge", "biome_modifier", f"add_{mob}_spawns.json"), {
@@ -148,7 +162,8 @@ LANG_KO = {
     "item.animalfolklore.borovik_spawn_egg": "보로비크 생성 알", "item.animalfolklore.milk_cap_spawn_egg": "젖버섯 생성 알",
     "item.animalfolklore.fly_agaric_spawn_egg": "광대버섯 생성 알", "item.animalfolklore.chanterelle_spawn_egg": "꾀꼬리버섯 생성 알",
     "item.animalfolklore.tsar_gorokh_spawn_egg": "완두콩 차르 생성 알", "item.animalfolklore.pea_soldier_spawn_egg": "완두콩 병사 생성 알",
-    "item.animalfolklore.hard_pea": "단단한 완두콩", "tooltip.animalfolklore.hard_pea.0": "완두콩 병사가 쏘던 돌처럼 단단한 완두콩",
+    "item.animalfolklore.hard_pea": "단단한 완두콩", "tooltip.animalfolklore.hard_pea.0": "완두콩 병사가 쏘던 돌처럼 단단한 완두콩. 날로 씹으면 이가 아프다 (구우면 삶은 완두콩)",
+    "item.animalfolklore.boiled_peas": "삶은 완두콩", "tooltip.animalfolklore.boiled_peas.0": "푹 삶아 말랑해진 완두콩. 그릇째 먹는다",
     "item.animalfolklore.milk_cap_sap": "젖버섯 유액", "tooltip.animalfolklore.milk_cap_sap.0": "어린 젖버섯에서 배어 나온 하얀 즙",
     "item.animalfolklore.fly_agaric_cap": "광대버섯 갓", "tooltip.animalfolklore.fly_agaric_cap.0": "독이 있다며 전쟁에서 빠진 버섯. 먹으면 독과 멀미",
     "item.animalfolklore.chanterelle": "꾀꼬리버섯",
@@ -165,7 +180,8 @@ LANG_EN = {
     "item.animalfolklore.borovik_spawn_egg": "Borovik Spawn Egg", "item.animalfolklore.milk_cap_spawn_egg": "Milk Cap Spawn Egg",
     "item.animalfolklore.fly_agaric_spawn_egg": "Fly Agaric Spawn Egg", "item.animalfolklore.chanterelle_spawn_egg": "Chanterelle Spawn Egg",
     "item.animalfolklore.tsar_gorokh_spawn_egg": "Tsar Gorokh Spawn Egg", "item.animalfolklore.pea_soldier_spawn_egg": "Pea Soldier Spawn Egg",
-    "item.animalfolklore.hard_pea": "Hard Pea", "tooltip.animalfolklore.hard_pea.0": "A stone-hard pea the pea soldiers shoot",
+    "item.animalfolklore.hard_pea": "Hard Pea", "tooltip.animalfolklore.hard_pea.0": "A stone-hard pea the pea soldiers shoot. Hard on the teeth raw (cook it into boiled peas)",
+    "item.animalfolklore.boiled_peas": "Boiled Peas", "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft. Eaten straight from the bowl",
     "item.animalfolklore.milk_cap_sap": "Milk Cap Sap", "tooltip.animalfolklore.milk_cap_sap.0": "White sap from a young milk cap",
     "item.animalfolklore.fly_agaric_cap": "Fly Agaric Cap", "tooltip.animalfolklore.fly_agaric_cap.0": "The mushroom that skipped the war for being poisonous. Poison and nausea",
     "item.animalfolklore.chanterelle": "Chanterelle",

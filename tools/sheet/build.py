@@ -201,7 +201,8 @@ IT = {
  "luwu_tail_hair": ("몹 재료 (중간보스)", "", "육오", "백호의 혼 재료 (백호의 발톱 6 + 이것 2 + 네더라이트 주괴)"),
  "raiju_thunder_orb": ("몹 재료 (중간보스)", "", "라이주", "청룡의 혼 재료 (청룡의 비늘 6 + 이것 2 + 네더라이트 주괴)"),
  "earth_turtle_carapace": ("몹 재료 (중간보스)", "", "아스피도켈론", "현무의 혼 재료 (현무의 등딱지 조각 6 + 이것 2 + 네더라이트 주괴)"),
- "hard_pea": ("몹 재료", "", "완두콩 병사, 완두콩 차르", "일반급 재료 (아직 쓰는 곳 없음). 완두콩 병사의 탄"),
+ "hard_pea": ("몹 재료 / 음식", "먹기", "완두콩 병사, 완두콩 차르", "일반급 재료 (아직 쓰는 곳 없음). 완두콩 병사의 탄. 날로 먹으면 영양 1, 구우면 삶은 완두콩"),
+ "boiled_peas": ("음식", "먹기", "단단한 완두콩을 화로·훈연기·모닥불에 익힘", "영양 6, 포만도 7.2. 먹으면 그릇이 남음"),
  "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
  "fly_agaric_cap": ("몹 재료 / 음식", "먹기", "광대버섯", "일반급 재료. 먹으면 독 II 10초·멀미 15초"),
  "chanterelle": ("음식", "먹기", "꾀꼬리버섯", "영양 4"),
@@ -483,7 +484,8 @@ sheet("드랍", ["몬스터", "등급", "아이템", "아이템 ID", "수량", "
 
 # 제작법
 rec = D["recipes"]
-TYPE = {"crafting_shaped": "조합대 (모양)", "crafting_shapeless": "조합대 (모양 없음)", "stonecutting": "석재 절단기", "smithing_transform": "대장장이 작업대"}
+TYPE = {"crafting_shaped": "조합대 (모양)", "crafting_shapeless": "조합대 (모양 없음)", "stonecutting": "석재 절단기", "smithing_transform": "대장장이 작업대",
+        "smelting": "화로", "smoking": "훈연기", "campfire_cooking": "모닥불", "blasting": "용광로"}
 rrows = []
 for r in rec:
     ings = ", ".join(f"{nm(k)} ×{v}" for k, v in r["ings"].items())

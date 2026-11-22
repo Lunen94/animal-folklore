@@ -82,7 +82,8 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
         for x in d["ingredients"]: k=ingname(x); ings[k]=ings.get(k,0)+1
         pat="모양 없음"; keys=""
     elif "ingredient" in d:
-        ings[ingname(d["ingredient"])]=1; pat="석재 절단기"; keys=""
+        ings[ingname(d["ingredient"])]=1; keys=""
+        pat={"stonecutting":"석재 절단기","smelting":"화로","smoking":"훈연기","campfire_cooking":"모닥불","blasting":"용광로"}.get(t,t)
     elif "base" in d:
         for x in [v for v in (d.get("template"),d["base"],d["addition"]) if v]: k=ingname(x); ings[k]=ings.get(k,0)+1
         pat="대장장이 작업대"; keys=(f"견본={ingname(d['template'])}, " if d.get("template") else "")+f"바탕={ingname(d['base'])}, 더할 것={ingname(d['addition'])}"

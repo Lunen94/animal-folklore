@@ -54,7 +54,13 @@ public final class MushroomRegistry {
 
     // ---- 아이템 ----
     /** 단단한 완두콩: 완두콩 병사가 떨군다 (일반급 재료). 완두콩 병사의 탄이기도 하다. */
-    public static final DeferredItem<TooltipItem> HARD_PEA = ModItems.ITEMS.registerItem("hard_pea", p -> new TooltipItem(p, "hard_pea", 1));
+    /** 단단한 완두콩: 날로도 먹을 수 있지만 (감자처럼) 배는 별로 안 찬다. 구우면 삶은 완두콩. */
+    public static final DeferredItem<TooltipItem> HARD_PEA = ModItems.ITEMS.registerItem("hard_pea", p -> new TooltipItem(p, "hard_pea", 1),
+            p -> p.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3f).build()));
+    /** 삶은 완두콩: 단단한 완두콩을 화로·훈연기·모닥불에 익힌다. 다 먹으면 그릇이 남는다. */
+    public static final DeferredItem<TooltipItem> BOILED_PEAS = ModItems.ITEMS.registerItem("boiled_peas", p -> new TooltipItem(p, "boiled_peas", 1),
+            p -> p.stacksTo(16).usingConvertsTo(net.minecraft.world.item.Items.BOWL)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
     /** 젖버섯 유액: 젖버섯이 떨군다 (일반급 재료). */
     public static final DeferredItem<TooltipItem> MILK_CAP_SAP = ModItems.ITEMS.registerItem("milk_cap_sap", p -> new TooltipItem(p, "milk_cap_sap", 1));
     /** 광대버섯 갓: 광대버섯이 떨군다 (일반급 재료). 먹으면 독. */
@@ -86,7 +92,7 @@ public final class MushroomRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(BOROVIK_EGG, MILK_CAP_EGG, FLY_AGARIC_EGG, CHANTERELLE_EGG, TSAR_GOROKH_EGG, PEA_SOLDIER_EGG,
-                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD);
+                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, BOILED_PEAS, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD);
     }
 
     public static void init(IEventBus modBus) {
@@ -123,7 +129,7 @@ public final class MushroomRegistry {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(MILK_CAP_SAP); event.accept(HARD_PEA);
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            event.accept(FLY_AGARIC_CAP); event.accept(CHANTERELLE_ITEM); event.accept(BOROVIK_CAP); event.accept(GOLDEN_PEA_POD);
+            event.accept(FLY_AGARIC_CAP); event.accept(CHANTERELLE_ITEM); event.accept(BOROVIK_CAP); event.accept(GOLDEN_PEA_POD); event.accept(BOILED_PEAS);
         }
     }
 }
