@@ -906,5 +906,7 @@
   "jei.animalfolklore.info.luwu_spawn_egg.2": "Immune to knockback. Drops: 2 Luwu Tail Hairs (White Tiger Soul ingredient), 3-6 iron ingots, bones. It sits there again 7 days after it falls, and returns to its seat when no one is left to fight.",
   "message.animalfolklore.protected": "This sacred place will not yield a single block",
   "item.animalfolklore.boiled_peas": "Boiled Peas",
-  "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft. Eaten straight from the bowl"
+  "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft in the pod. Leaves the husk behind",
+  "item.animalfolklore.pea_husk": "Pea Husk",
+  "tooltip.animalfolklore.pea_husk.0": "An empty pod. Craft it into fertilizer (bone meal)"
 }

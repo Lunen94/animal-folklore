@@ -102,15 +102,29 @@ def items():
     outline(T)
     save_item("hard_pea", T.img)
 
-    T = Tex(16, 16, 14)                                       # 삶은 완두콩: 나무 그릇에 김이 나는 완두콩
-    for x in range(16):
-        for y in range(16):
-            if 9 <= y <= 13 and ((x - 7.5) / 6.5) ** 2 + ((y - 9) / 4.6) ** 2 <= 1: T.px(x, y, (150, 100, 56) if y > 10 else (120, 78, 40), 3)
-            elif 6 <= y <= 9 and ((x - 7.5) / 6) ** 2 + ((y - 9) / 3.2) ** 2 <= 1:
-                T.px(x, y, (170, 226, 110) if (x * 3 + y * 5) % 4 else (120, 180, 66), 3)
-    for (x, y) in ((5, 3), (6, 2), (9, 4), (10, 3), (10, 1)): T.px(x, y, (236, 240, 236), 3)   # 김
+    def pod(T, peas):                                         # 대각선으로 벌어진 꼬투리 (peas=True 면 알이 들어 있음)
+        for x in range(16):
+            for y in range(16):
+                u = (x - y) / 1.414; v = (x + y - 17) / 1.414
+                if (u / 7.2) ** 2 + (v / 3.0) ** 2 <= 1:
+                    inner = (u / 6.0) ** 2 + (v / 1.6) ** 2 <= 1
+                    if inner and peas:
+                        T.px(x, y, (176, 230, 116) if int(u + 9) % 3 else (124, 186, 70), 3)
+                    elif inner:
+                        T.px(x, y, (204, 214, 150), 3)          # 빈 꼬투리 안쪽 (옅은 연두)
+                    else:
+                        T.px(x, y, (112, 156, 60) if peas else (150, 168, 92), 3)
+
+    T = Tex(16, 16, 14)                                       # 삶은 완두콩: 김이 나는 꼬투리째 완두콩
+    pod(T, True)
+    for (x, y) in ((3, 4), (4, 3), (4, 1), (7, 2), (8, 1)): T.px(x, y, (236, 240, 236), 3)   # 김
     outline(T)
     save_item("boiled_peas", T.img)
+
+    T = Tex(16, 16, 15)                                       # 완두콩 껍질: 알을 다 먹은 빈 꼬투리
+    pod(T, False)
+    outline(T)
+    save_item("pea_husk", T.img)
 
     T = Tex(16, 16, 13)                                       # 황금 완두콩 꼬투리
     for x in range(16):
@@ -148,6 +162,8 @@ def data():
         suffix = "" if kind == "smelting" else f"_from_{kind}"
         wjson(os.path.join(D, "recipe", f"boiled_peas{suffix}.json"), {"type": f"minecraft:{kind}", "category": "food",
               "cookingtime": t, "experience": 0.35, "ingredient": f"{NS}:hard_pea", "result": {"id": f"{NS}:boiled_peas"}})
+    wjson(os.path.join(D, "recipe", "bone_meal_from_pea_husk.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",     # 껍질 → 비료
+          "group": "bonemeal", "ingredients": [f"{NS}:pea_husk"], "result": {"id": "minecraft:bone_meal", "count": 1}})
     loot("tsar_gorokh", [drop(f"{NS}:golden_pea_pod", 1, 1, 0, 0), drop(f"{NS}:hard_pea", 3, 6)])
     for mob, w, lo, hi in (("milk_cap", 12, 2, 4), ("fly_agaric", 6, 1, 2), ("chanterelle", 6, 1, 2), ("borovik", 2, 1, 1)):
         wjson(os.path.join(D, "neoforge", "biome_modifier", f"add_{mob}_spawns.json"), {
@@ -163,7 +179,8 @@ LANG_KO = {
     "item.animalfolklore.fly_agaric_spawn_egg": "광대버섯 생성 알", "item.animalfolklore.chanterelle_spawn_egg": "꾀꼬리버섯 생성 알",
     "item.animalfolklore.tsar_gorokh_spawn_egg": "완두콩 차르 생성 알", "item.animalfolklore.pea_soldier_spawn_egg": "완두콩 병사 생성 알",
     "item.animalfolklore.hard_pea": "단단한 완두콩", "tooltip.animalfolklore.hard_pea.0": "완두콩 병사가 쏘던 돌처럼 단단한 완두콩. 날로 씹으면 이가 아프다 (구우면 삶은 완두콩)",
-    "item.animalfolklore.boiled_peas": "삶은 완두콩", "tooltip.animalfolklore.boiled_peas.0": "푹 삶아 말랑해진 완두콩. 그릇째 먹는다",
+    "item.animalfolklore.boiled_peas": "삶은 완두콩", "tooltip.animalfolklore.boiled_peas.0": "꼬투리째 푹 삶아 말랑해진 완두콩. 먹으면 껍질이 남는다",
+    "item.animalfolklore.pea_husk": "완두콩 껍질", "tooltip.animalfolklore.pea_husk.0": "알을 다 까먹은 꼬투리. 제작대에 올리면 비료(뼛가루)가 된다",
     "item.animalfolklore.milk_cap_sap": "젖버섯 유액", "tooltip.animalfolklore.milk_cap_sap.0": "어린 젖버섯에서 배어 나온 하얀 즙",
     "item.animalfolklore.fly_agaric_cap": "광대버섯 갓", "tooltip.animalfolklore.fly_agaric_cap.0": "독이 있다며 전쟁에서 빠진 버섯. 먹으면 독과 멀미",
     "item.animalfolklore.chanterelle": "꾀꼬리버섯",
@@ -181,7 +198,8 @@ LANG_EN = {
     "item.animalfolklore.fly_agaric_spawn_egg": "Fly Agaric Spawn Egg", "item.animalfolklore.chanterelle_spawn_egg": "Chanterelle Spawn Egg",
     "item.animalfolklore.tsar_gorokh_spawn_egg": "Tsar Gorokh Spawn Egg", "item.animalfolklore.pea_soldier_spawn_egg": "Pea Soldier Spawn Egg",
     "item.animalfolklore.hard_pea": "Hard Pea", "tooltip.animalfolklore.hard_pea.0": "A stone-hard pea the pea soldiers shoot. Hard on the teeth raw (cook it into boiled peas)",
-    "item.animalfolklore.boiled_peas": "Boiled Peas", "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft. Eaten straight from the bowl",
+    "item.animalfolklore.boiled_peas": "Boiled Peas", "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft in the pod. Leaves the husk behind",
+    "item.animalfolklore.pea_husk": "Pea Husk", "tooltip.animalfolklore.pea_husk.0": "An empty pod. Craft it into fertilizer (bone meal)",
     "item.animalfolklore.milk_cap_sap": "Milk Cap Sap", "tooltip.animalfolklore.milk_cap_sap.0": "White sap from a young milk cap",
     "item.animalfolklore.fly_agaric_cap": "Fly Agaric Cap", "tooltip.animalfolklore.fly_agaric_cap.0": "The mushroom that skipped the war for being poisonous. Poison and nausea",
     "item.animalfolklore.chanterelle": "Chanterelle",

@@ -57,9 +57,11 @@ public final class MushroomRegistry {
     /** 단단한 완두콩: 날로도 먹을 수 있지만 (감자처럼) 배는 별로 안 찬다. 구우면 삶은 완두콩. */
     public static final DeferredItem<TooltipItem> HARD_PEA = ModItems.ITEMS.registerItem("hard_pea", p -> new TooltipItem(p, "hard_pea", 1),
             p -> p.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3f).build()));
-    /** 삶은 완두콩: 단단한 완두콩을 화로·훈연기·모닥불에 익힌다. 다 먹으면 그릇이 남는다. */
+    /** 완두콩 껍질: 삶은 완두콩을 먹으면 남는다. 제작대에 올리면 뼛가루(비료). */
+    public static final DeferredItem<TooltipItem> PEA_HUSK = ModItems.ITEMS.registerItem("pea_husk", p -> new TooltipItem(p, "pea_husk", 1));
+    /** 삶은 완두콩: 단단한 완두콩을 화로·훈연기·모닥불에 익힌다. 다 먹으면 완두콩 껍질이 남는다. */
     public static final DeferredItem<TooltipItem> BOILED_PEAS = ModItems.ITEMS.registerItem("boiled_peas", p -> new TooltipItem(p, "boiled_peas", 1),
-            p -> p.stacksTo(16).usingConvertsTo(net.minecraft.world.item.Items.BOWL)
+            p -> p.usingConvertsTo(PEA_HUSK.get())
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
     /** 젖버섯 유액: 젖버섯이 떨군다 (일반급 재료). */
     public static final DeferredItem<TooltipItem> MILK_CAP_SAP = ModItems.ITEMS.registerItem("milk_cap_sap", p -> new TooltipItem(p, "milk_cap_sap", 1));
@@ -92,7 +94,7 @@ public final class MushroomRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(BOROVIK_EGG, MILK_CAP_EGG, FLY_AGARIC_EGG, CHANTERELLE_EGG, TSAR_GOROKH_EGG, PEA_SOLDIER_EGG,
-                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, BOILED_PEAS, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD);
+                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, BOILED_PEAS, PEA_HUSK, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD);
     }
 
     public static void init(IEventBus modBus) {
@@ -127,7 +129,7 @@ public final class MushroomRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             for (var e : List.of(BOROVIK_EGG, MILK_CAP_EGG, FLY_AGARIC_EGG, CHANTERELLE_EGG, TSAR_GOROKH_EGG, PEA_SOLDIER_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(MILK_CAP_SAP); event.accept(HARD_PEA);
+            event.accept(MILK_CAP_SAP); event.accept(HARD_PEA); event.accept(PEA_HUSK);
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(FLY_AGARIC_CAP); event.accept(CHANTERELLE_ITEM); event.accept(BOROVIK_CAP); event.accept(GOLDEN_PEA_POD); event.accept(BOILED_PEAS);
         }
