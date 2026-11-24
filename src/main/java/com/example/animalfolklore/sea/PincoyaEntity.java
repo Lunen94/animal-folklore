@@ -37,7 +37,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * <ul>
  *   <li>해변·돌 해안에서 <b>새벽이나 해 질 녘</b>에 가끔 물가에 나타나 1분 동안 춤춘다 (우호, 다치지 않는다).</li>
  *   <li>바다를 보고 추면(4번 중 3번): 15초마다 앞바다에 물고기 떼(고등어·삼치·대하·가리비·대구·연어)가 몰려오고
- *       바다 바닥에 키조개·전복이 생긴다. 춤이 끝나면 곁의 사람에게 행운 10분 (낚시가 잘 된다).</li>
+ *       바다 바닥에 키조개·전복이 생긴다. 춤이 끝나면 곁의 사람에게 행운 10분 (낚시가 잘 된다).
+ *       간단한 농작물 모드가 있으면 생멸치·생새우도 풍족해진다 ({@link PincoyaFarmingCompat}).</li>
  *   <li>뭍을 보고 추면: 곁의 물고기가 달아나고, 곁의 사람에게 불운 5분.</li>
  *   <li>때리면 춤을 멈추고 물거품이 되어 사라진다 (축복도 없다).</li>
  * </ul>
@@ -119,6 +120,7 @@ public class PincoyaEntity extends PathfinderMob {
         if (t == DANCE_TICKS) {
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(32.0))) {
                 p.addEffect(new MobEffectInstance(this.isSeaward() ? MobEffects.LUCK : MobEffects.UNLUCK, this.isSeaward() ? 12000 : 6000, 0));
+                if (this.isSeaward()) PincoyaFarmingCompat.bless(p, level);
                 if (p instanceof ServerPlayer sp) {
                     sp.displayClientMessage(Component.translatable(this.isSeaward() ? "message.animalfolklore.pincoya.bounty" : "message.animalfolklore.pincoya.dearth"), true);
                 }
@@ -174,6 +176,7 @@ public class PincoyaEntity extends PathfinderMob {
             var state = block.defaultBlockState().setValue(ShellfishBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(this.random));
             if (level.getBlockState(at).is(Blocks.WATER) && state.canSurvive(level, at)) level.setBlockAndUpdate(at, state);
         }
+        PincoyaFarmingCompat.leap(this, level, this.seaSpot(level, 5, 10));   // 간단한 농작물 모드가 있으면 생멸치·생새우도 튀어 오른다
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.2, this.getZ(), 12, 0.6, 0.6, 0.6, 0.0);
     }
 
