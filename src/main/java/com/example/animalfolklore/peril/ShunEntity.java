@@ -226,6 +226,7 @@ public class ShunEntity extends PerilBoss {
         peril.setHealth(220.0f);
         peril.getPersistentData().putBoolean(VASSAL_KEY, true);
         peril.setTarget(target);
+        peril.setPersistenceRequired();   // 싸우는 동안 사라지지 않게
         level.addFreshEntity(peril);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, peril.getX(), peril.getY() + 1.0, peril.getZ(), 40, 1.0, 1.0, 1.0, 0.05);
         this.playSound(PerilRegistry.PERIL_ROAR.get(), 3.0f, 0.8f);
