@@ -48,7 +48,7 @@ public class SimurghEntity extends Animal {
 
     private int featherCooldown;
     private int waryTicks;
-    private @Nullable java.util.UUID waryOf;
+    private java.util.@Nullable UUID waryOf;
 
     public SimurghEntity(EntityType<? extends SimurghEntity> type, Level level) {
         super(type, level);

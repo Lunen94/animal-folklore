@@ -46,7 +46,7 @@ public class AsenaEntity extends Animal {
 
     private int blessCooldown;
     private int waryTicks;
-    private @Nullable java.util.UUID waryOf;
+    private java.util.@Nullable UUID waryOf;
 
     public AsenaEntity(EntityType<? extends AsenaEntity> type, Level level) {
         super(type, level);
