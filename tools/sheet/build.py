@@ -167,6 +167,16 @@ M = {
  "chanterelle": ("일반급", "중립", "러시아 민담 (체면 때문에 빠진 버섯)", "버섯 들판 1~2마리", "", "싸우지 않고 달아남, 전쟁 중인 군대를 피함", "", "", 3),
  "tsar_gorokh": ("엘리트급", "적대 (전쟁)", "러시아 민담 「버섯들의 전쟁」 (완두콩 차르)", "숲의 전쟁터에만 (보로비크와 함께)", "넉백 저항 60%",
     "홀 8 / 일제 사격(8~11초마다): 완두콩 다섯 알 흩뿌리기 + 16블록 안 완두콩 병사가 함께 쏨 / 10블록 안 모든 생물 공격", "", "엄폐물 뒤에서 병사부터", 30),
+ "gusnsae": ("일반급", "적대", "제주 설화 (주젱이를 쓴 요괴)", "비 오는 밤, 오버월드 어디나 1마리 (비가 그치면 사라짐)", "",
+    "안 보고 있으면 6~20블록에서 등 뒤 2블록으로 옮겨 옴(5초) / 등 뒤에서 덮치면 눈가림 2초·속박 2초·멀미 5초 / 할퀴기 3", "", "뒤를 보이지 않기, 비 그치기 기다리기", 5),
+ "nurikabe": ("일반급", "적대 (길막기)", "일본 규슈 설화 (밤길을 막는 벽)", "들판·숲·타이가·벚나무 숲의 밤 1", "넉백 100%, 단단한 벽(지나갈 수 없음)",
+    "사람 앞 3블록에 나타나(10초) 옆으로 미끄러지며 앞을 막음, 바짝 붙으면 밀어냄 / 공격 안 함 / 날이 밝으면 사라짐", "", "아래쪽 1/3을 치면 피해 6배 (위쪽은 1/4)", 5),
+ "egg_ghost": ("일반급", "적대 (돌아본 뒤)", "한국 설화 (얼굴 없는 귀신)", "들판·숲·자작나무 숲·어두운 숲·벚나무 숲·타이가의 밤 1", "낙하 피해 없음",
+    "등 돌린 채 흐느낌 / 4블록 안·맞으면 돌아봄: 얼굴을 본 10블록 안 사람 어둠 3초·구속 II 3초·멀미 5초 (8초마다) / 할퀴기 4", "", "얼굴을 보지 않고 싸우기", 5),
+ "popobawa": ("일반급", "적대", "탄자니아 잔지바르 설화 (외눈 박쥐 요괴)", "사바나·정글·해변의 밤 1 (날이 밝으면 사라짐)", "날아다님, 낙하 피해 없음",
+    "머리 위 5~6블록을 맴돌다 3~4초마다 급강하 / 할퀴면 멀미 4초·나약함 6초, 잠든 사람은 깨우며 두 배 / 할퀴기 3", "", "급강하 때 맞받아치기", 5),
+ "wendigo": ("일반급", "적대", "북미 알곤킨계 설화 (굶주린 식인 정령)", "눈 덮인 평원·타이가·얼음 가시·숲 비탈·봉우리의 밤 1", "얼지 않음",
+    "할퀴면 얼어붙음 7초·허기 II 10초 / 쓰러뜨릴 때마다(최대 5) 크기 +10%·체력 +4·공격 +1·빨라짐·회복 / 사람 없으면 짐승 사냥 / 할퀴기 5", "", "먹이를 주기 전에 빨리 잡기", 7),
  "ghoul": ("일반급", "적대", "아랍 설화 (사막의 식시귀 굴)", "사막의 밤 2~3마리", "",
     "하이에나로 둔갑해 따라붙다 6블록 안·맞으면 정체를 드러냄(16블록 안 무리도) / 할퀴기 4 + 허기 10초 / 떨어진 고기를 먹고 체력 6 회복 / 처음 쓰러지면 3초 엎어져 있다가 한 번 더 치면 체력 10으로 되살아남(한 번)", "",
     "쓰러지면 3초 기다리기, 썩은 살점을 던져 따돌리기", 6),
@@ -179,13 +189,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -209,6 +219,11 @@ IT = {
  "pea_husk": ("재료", "제작대: 뼛가루 1", "삶은 완두콩을 먹고 남은 것", "비료(뼛가루) 재료"),
  "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
  "ghoul_hide": ("몹 재료", "", "구울", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "gusnsae_wet_straw": ("몹 재료", "", "그슨새", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "nurikabe_plaster": ("몹 재료", "", "누리카베", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "egg_ghost_hair": ("몹 재료", "", "달걀귀신", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "popobawa_wing": ("몹 재료", "", "포포바와", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "wendigo_antler": ("몹 재료", "", "웬디고", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "fly_agaric_cap": ("몹 재료 / 음식", "먹기", "광대버섯", "일반급 재료. 먹으면 독 II 10초·멀미 15초"),
  "chanterelle": ("음식", "먹기", "꾀꼬리버섯", "영양 4"),
  "borovik_cap": ("음식", "먹기", "보로비크", "영양 10, 재생 II 10초"),
@@ -562,14 +577,17 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",), "gusnsae": ("그슨새",), "nurikabe": ("누리카베",), "egg_ghost": ("달걀귀신",), "popobawa": ("포포바와",), "wendigo": ("웬디고",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
     _n = _MOBK.get(_d["spawners"]["type"].split(":")[1])
     if _n is None:
         continue   # 바다 먹거리 물고기
-    for b in _d["biomes"]:
+    _bl = _d["biomes"]
+    if isinstance(_bl, str):   # 태그 (#minecraft:is_overworld): 표의 오버월드 바이옴 전부
+        _bl = ["minecraft:" + _b for _dim, _grp, _lst in BIOMES if _dim == "오버월드" for _b, _ in _lst]
+    for b in _bl:
         _natural.setdefault(b.split(":")[1], []).append(_n)
 _ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEncounters.java"), encoding="utf-8").read()
 _EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피",
