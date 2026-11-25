@@ -35,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
  *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
  *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
+ *   <li>엘리트(우미보즈·누에·아난시·켈피·트롤·늑대인간·닌겐)는 하루 두 마리쯤 (늑대인간은 보름달 밤에 두 배).</li>
  *   <li>중간보스인 라이주와 필방은 하루 한두 번만, 라이주는 뇌우 칠 때만 나온다 (자리는 사방신의 제단, MidbossLair).</li>
  *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
  * </ul>
@@ -90,6 +91,22 @@ public final class EliteEncounters {
             // 우미보즈 (엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 2마리쯤
             new Encounter(com.example.animalfolklore.sea.SeaMobs.UMIBOZU, Level.OVERWORLD, biomes("deep_ocean", "deep_cold_ocean",
                     "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, 2.0,
+                    p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
+            // 세계의 엘리트 요괴 (하루 두 마리쯤): 누에·아난시·켈피·트롤·늑대인간(보름달엔 두 배)·닌겐
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.NUE, Level.OVERWORLD, biomes("forest", "flower_forest", "birch_forest", "old_growth_birch_forest", "dark_forest",
+                    "cherry_grove", "bamboo_jungle"), Where.AIR, true, false, 2.0, p -> true),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.ANANSI, Level.OVERWORLD, biomes("savanna", "savanna_plateau", "windswept_savanna", "jungle", "sparse_jungle",
+                    "bamboo_jungle"), Where.SURFACE, true, false, 2.0, p -> true),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.KELPIE, Level.OVERWORLD, biomes("river", "frozen_river", "swamp", "mangrove_swamp", "beach", "stony_shore"),
+                    Where.SURFACE, false, false, 2.0, p -> true),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.TROLL, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_peaks",
+                    "jagged_peaks", "frozen_peaks", "grove", "snowy_slopes", "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> true),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.WEREWOLF, Level.OVERWORLD, biomes("forest", "birch_forest", "dark_forest", "taiga", "snowy_taiga",
+                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> true),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.WEREWOLF, Level.OVERWORLD, biomes("forest", "birch_forest", "dark_forest", "taiga", "snowy_taiga",
+                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> com.example.animalfolklore.legend.LegendRegistry.fullMoon(p.level())),
+            new Encounter(com.example.animalfolklore.legend.LegendRegistry.NINGEN, Level.OVERWORLD, biomes("frozen_ocean", "deep_frozen_ocean", "cold_ocean", "deep_cold_ocean"),
+                    Where.DEEP_WATER, true, false, 2.0,
                     p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat));
 
     private EliteEncounters() {

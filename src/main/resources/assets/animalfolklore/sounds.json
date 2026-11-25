@@ -372,5 +372,53 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "entity.nue.cry": {
+    "subtitle": "subtitles.animalfolklore.nue.cry",
+    "sounds": [
+      {
+        "name": "animalfolklore:legend/nue_cry1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:legend/nue_cry2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.troll.roar": {
+    "subtitle": "subtitles.animalfolklore.troll.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:legend/troll_roar1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "animalfolklore:legend/troll_roar2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.werewolf.howl": {
+    "subtitle": "subtitles.animalfolklore.werewolf.howl",
+    "sounds": [
+      {
+        "name": "animalfolklore:legend/werewolf_howl",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.ningen.call": {
+    "subtitle": "subtitles.animalfolklore.ningen.call",
+    "sounds": [
+      {
+        "name": "animalfolklore:legend/ningen_call1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "animalfolklore:legend/ningen_call2",
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

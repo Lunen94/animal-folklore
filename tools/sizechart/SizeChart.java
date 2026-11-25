@@ -12,6 +12,7 @@ import com.example.animalfolklore.kraken.client.KrakenModel;
 import com.example.animalfolklore.kraken.client.KrakenRenderState;
 import com.example.animalfolklore.ghoul.client.GhoulModel;
 import com.example.animalfolklore.nightfolk.client.*;
+import com.example.animalfolklore.legend.client.*;
 import com.example.animalfolklore.ghoul.client.GhoulRenderState;
 import com.example.animalfolklore.mushroom.client.FolkRenderState;
 import com.example.animalfolklore.mushroom.client.MushroomFolkModel;
@@ -109,6 +110,20 @@ public final class SizeChart {
         add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
         add("ghoul", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
+        add("nue", "nue", 1.25f, NueModel.createBodyLayer(), NueModel::new, () -> {
+            LegendRenderState s = new LegendRenderState();
+            s.grounded = true;
+            return s;
+        });
+        add("anansi", "anansi", 1f, AnansiModel.createBodyLayer(), AnansiModel::new, LegendRenderState::new);
+        add("kelpie", "kelpie", 1f, KelpieModel.createBodyLayer(), KelpieModel::new, LegendRenderState::new);
+        add("troll", "troll", 1.6f, TrollModel.createBodyLayer(), TrollModel::new, LegendRenderState::new);
+        add("werewolf", "werewolf", 1.15f, WerewolfModel.createBodyLayer(), WerewolfModel::new, LegendRenderState::new);
+        add("ningen", "ningen", 2.5f, NingenModel.createBodyLayer(), NingenModel::new, () -> {
+            LegendRenderState s = new LegendRenderState();
+            s.awake = true;
+            return s;
+        });
         add("gusnsae", "gusnsae", 1f, GusnsaeModel.createBodyLayer(), GusnsaeModel::new, NightfolkRenderState::new);
         add("nurikabe", "nurikabe", 1f, NurikabeModel.createBodyLayer(), NurikabeModel::new, NightfolkRenderState::new);
         add("egg_ghost", "egg_ghost", 1f, EggGhostModel.createBodyLayer(), EggGhostModel::new, () -> {
