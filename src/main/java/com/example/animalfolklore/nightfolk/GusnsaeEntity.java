@@ -143,6 +143,6 @@ public class GusnsaeEntity extends Monster {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.HAY_BLOCK_BREAK;
+        return SoundEvents.GRASS_BREAK;
     }
 }
