@@ -38,7 +38,7 @@ public final class FriendRegistry {
             ModEntities.ENTITY_TYPES.registerEntityType("simurgh_totem", SimurghTotem::new, MobCategory.MISC,
                     b -> b.sized(0.6f, 1.8f).eyeHeight(1.5f).clientTrackingRange(10).fireImmune());
 
-    /** 아세나의 축복: 때릴 때 25% 확률로 피해 1.5배. */
+    /** 아세나의 축복: 근접으로 때릴 때 25% 확률로 피해 1.5배 (늑대가 컹컹 짖음). */
     public static final DeferredHolder<net.minecraft.world.effect.MobEffect, AsenaBlessingEffect> ASENA_BLESSING =
             ModEffects.EFFECTS.register("asena_blessing", AsenaBlessingEffect::new);
 
@@ -47,6 +47,7 @@ public final class FriendRegistry {
     }
     public static final DeferredHolder<SoundEvent, SoundEvent> SIMURGH_CALL = sound("entity.simurgh.call");
     public static final DeferredHolder<SoundEvent, SoundEvent> ASENA_HOWL = sound("entity.asena.howl");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ASENA_BARK = sound("entity.asena.bark");
     public static final DeferredHolder<SoundEvent, SoundEvent> TOTEM_CHIME = sound("entity.simurgh_totem.chime");
 
     public static final DeferredItem<SimurghFeatherItem> SIMURGH_FEATHER =

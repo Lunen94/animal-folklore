@@ -132,6 +132,43 @@ def garuda():
     save(T, "garuda")
 
 
+def shun():
+    T = Tex(128, 64, 9307)
+    YEL, YEL_D, YEL_L, RED, BLK, JADE = (226, 180, 50), (176, 130, 30), (246, 216, 110), (170, 40, 40), (34, 30, 34), (120, 200, 160)
+    SKIN, SKIN_D, BEARD = (214, 170, 130), (180, 136, 100), (60, 56, 56)
+
+    def robe(x, y, k):
+        if (x * 3 + y * 5) % 23 == 0 or (x * 5 + y * 3) % 29 == 0: return RED          # 붉은 용 비늘 무늬
+        if (x + 2 * y) % 11 == 0: return YEL_L
+        return YEL if (x + y) % 5 else YEL_D
+
+    def head(k, x, y, w, h):
+        if k == "north":
+            if y == 3 and x in (1, 2, 5, 6): return BLK if x in (2, 5) else (240, 236, 226)   # 겹눈동자: 검은 눈동자 둘
+            if y == 3 and x in (3, 4): return SKIN_D
+            if y == 2 and x in (1, 2, 5, 6): return BEARD                                    # 눈썹
+            if y >= 5 and x in (1, 6): return BEARD                                          # 구레나룻
+            if y == 6 and x in (2, 5): return BEARD                                          # 콧수염
+            if y == 5 and x in (3, 4): return SKIN_D
+            return SKIN
+        if k == "top": return BLK
+        if y < 3: return BLK                                                                 # 상투 튼 검은 머리
+        return BEARD if k != "south" and y >= 5 and x in (0, w - 1) else (BLK if k == "south" else SKIN)
+    paint(T, 0, 0, 8, 8, 8, head)
+    paint(T, 32, 0, 12, 1, 14, lambda k, x, y, w, h: (YEL if (x + y) % 3 else YEL_D) if k == "top" else BLK)        # 면류관 판
+    paint(T, 84, 0, 6, 4, 6, lambda k, x, y, w, h: BLK if y else YEL)
+    paint(T, 108, 0, 1, 5, 1, lambda k, x, y, w, h: (RED, JADE, YEL, JADE, RED)[y % 5])                            # 구슬 줄
+    paint(T, 112, 0, 4, 5, 1, lambda k, x, y, w, h: BEARD if (x + y) % 3 else (90, 86, 86))
+    paint(T, 0, 16, 10, 12, 6, lambda k, x, y, w, h: (BLK if y == 10 else (RED if y == 11 else robe(x, y, k))) if True else None)   # 허리띠
+    paint(T, 32, 16, 12, 12, 8, lambda k, x, y, w, h: RED if y >= h - 1 else ((BLK if x in (5, 6) and k == "north" else robe(x, y, k))))
+    paint(T, 72, 16, 4, 12, 4, lambda k, x, y, w, h: SKIN if y >= 11 else robe(x, y, k))
+    paint(T, 88, 16, 6, 6, 6, lambda k, x, y, w, h: RED if y >= 5 else robe(x, y + 3, k))
+    paint(T, 88, 28, 4, 2, 5, lambda k, x, y, w, h: BLK if y else RED)
+    paint(T, 0, 36, 2, 24, 2, lambda k, x, y, w, h: YEL if y % 6 == 0 else (130, 80, 40))
+    paint(T, 8, 36, 4, 6, 1, lambda k, x, y, w, h: JADE if (x + y) % 3 else (90, 170, 130))
+    save(T, "shun")
+
+
 def items():
     def blob(seed, fn, oc=(30, 30, 36)):
         T = Tex(16, 16, seed)
@@ -147,7 +184,9 @@ def items():
     save_item("taotie_horn", blob(9404, lambda x, y: (BRONZE_L if (x + y) % 3 else VERD) if abs(x - (4 + y * 0.5)) <= 1.6 - y * 0.05 and 1 <= y <= 14 else None))
     save_item("humbaba_aura", blob(9405, lambda x, y: ((255, 240, 160) if math.hypot(x - 7.5, y - 7.5) < 2 else (236, 200, 90)) if math.hypot(x - 7.5, y - 7.5) < 6 and (math.hypot(x - 7.5, y - 7.5) < 2.5 or int(math.atan2(y - 7.5, x - 7.5) * 7 / math.pi) % 2 == 0) else None, (120, 90, 20)))
     save_item("garuda_feather", blob(9406, lambda x, y: ((180, 40, 40) if abs(x - y) == 0 else ((236, 190, 60) if (x + y) % 3 else (190, 140, 30))) if abs(x - y) <= 2 and 1 <= x <= 14 else None))
-    for name, base, dark, spot in (("hundun", (226, 176, 70), (210, 70, 40), (240, 120, 60)), ("qiongqi", (150, 60, 40), (40, 20, 20), (110, 40, 40)),
+    save_item("four_perils_seal", blob(9407, lambda x, y: (((226, 176, 70), (150, 60, 40), (110, 100, 84), BRONZE)[(x >= 8) + 2 * (y >= 8)] if not (6 <= x <= 9 and 6 <= y <= 9) else (220, 40, 40)) if (2 <= x <= 13 and 2 <= y <= 13) else None, (90, 60, 20)))
+    save_item("shun_essence", blob(9408, lambda x, y: ((255, 250, 210) if math.hypot(x - 7.5, y - 7.5) < 2 else mix((246, 216, 110), (120, 200, 160), math.hypot(x - 7.5, y - 7.5) / 5.5)) if math.hypot(x - 7.5, y - 7.5) < 5.5 else None, (120, 90, 20)))
+    for name, base, dark, spot in (("shun", (226, 180, 50), (34, 30, 34), (170, 40, 40)), ("hundun", (226, 176, 70), (210, 70, 40), (240, 120, 60)), ("qiongqi", (150, 60, 40), (40, 20, 20), (110, 40, 40)),
                                    ("taowu", (110, 100, 84), (76, 68, 56), (236, 226, 196)), ("taotie", BRONZE, VERD, (250, 230, 120)),
                                    ("humbaba", (160, 120, 90), (80, 110, 50), (250, 200, 50)), ("garuda", (236, 190, 60), (180, 40, 40), (60, 160, 200))):
         save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
@@ -167,6 +206,12 @@ def data():
     loot("taotie", [drop(f"{NS}:taotie_horn", 2, 2), drop("minecraft:copper_ingot", 8, 16), drop("minecraft:emerald", 3, 6)])
     loot("humbaba", [drop(f"{NS}:humbaba_aura", 2, 2), drop("minecraft:spruce_log", 8, 16), drop("minecraft:moss_block", 4, 8)])
     loot("garuda", [drop(f"{NS}:garuda_feather", 2, 2), drop("minecraft:gold_ingot", 4, 8), drop("minecraft:feather", 6, 10)])
+    loot("shun", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:shun_essence"}]}, drop("minecraft:gold_block", 2, 4), drop("minecraft:emerald", 8, 16)])
+    wjson(os.path.join(D, "recipe", "four_perils_seal.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
+        "pattern": ["GHG", "QDW", "GTG"],
+        "key": {"G": "minecraft:gold_block", "H": f"{NS}:hundun_heart", "Q": f"{NS}:qiongqi_wing", "D": "minecraft:diamond_block",
+                "W": f"{NS}:taowu_tusk", "T": f"{NS}:taotie_horn"},
+        "result": {"count": 1, "id": f"{NS}:four_perils_seal"}})
     wjson(os.path.join(D, "tags", "entity_type", "serpents.json"), {"values": [f"{NS}:basilisk", f"{NS}:imugi", f"{NS}:azure_dragon"]})
 
     sp = os.path.join(A, "sounds.json")
@@ -178,6 +223,8 @@ def data():
     ev("entity.taotie.gulp", ["peril/taotie_gulp1", "peril/taotie_gulp2"], 32, "taotie.gulp")
     ev("entity.humbaba.roar", ["peril/humbaba_roar"], 96, "humbaba.roar")
     ev("entity.garuda.cry", ["peril/garuda_cry1", "peril/garuda_cry2"], 96, "garuda.cry")
+    ev("entity.shun.song", ["peril/shun_song"], 64, "shun.song")
+    ev("entity.shun.gong", ["peril/shun_gong"], 96, "shun.gong")
     wjson(sp, snd)
 
 
@@ -207,6 +254,20 @@ LANG_KO = {
     "subtitles.animalfolklore.taotie.gulp": "도철이 꿀꺽 삼킴",
     "subtitles.animalfolklore.humbaba.roar": "훔바바가 포효함",
     "subtitles.animalfolklore.garuda.cry": "가루다가 외침",
+    "entity.animalfolklore.shun": "순임금", "item.animalfolklore.shun_spawn_egg": "순임금 생성 알",
+    "item.animalfolklore.four_perils_seal": "사흉의 봉인",
+    "tooltip.animalfolklore.four_perils_seal.0": "혼돈·궁기·도올·도철을 사방 끝에 묶어 둔 봉인",
+    "tooltip.animalfolklore.four_perils_seal.1": "하늘이 트인 땅에 쓰면 봉인이 깨지고 순임금이 내려온다",
+    "item.animalfolklore.shun_essence": "순임금의 진기", "tooltip.animalfolklore.shun_essence.0": "천하를 바로잡은 성군의 덕이 맺힌 구슬",
+    "message.animalfolklore.shun.arrive": "사흉의 봉인이 깨지자 순임금이 내려온다!",
+    "message.animalfolklore.shun.sky": "하늘이 트인 곳에서만 봉인을 깰 수 있다",
+    "message.animalfolklore.shun.call": "순임금이 유배 보냈던 %s을(를) 불러들였다!",
+    "message.animalfolklore.shun.song": "순임금이 오현금을 타며 남풍가를 부른다!",
+    "message.animalfolklore.shun.gaze": "겹눈동자가 너를 꿰뚫어 본다",
+    "message.animalfolklore.shun.exile.0": "동쪽 끝으로 유배되었다!", "message.animalfolklore.shun.exile.1": "서쪽 끝으로 유배되었다!",
+    "message.animalfolklore.shun.exile.2": "남쪽 끝으로 유배되었다!", "message.animalfolklore.shun.exile.3": "북쪽 끝으로 유배되었다!",
+    "subtitles.animalfolklore.shun.song": "오현금 소리",
+    "subtitles.animalfolklore.shun.gong": "징이 울림",
 }
 LANG_EN = {
     "entity.animalfolklore.hundun": "Hundun", "entity.animalfolklore.qiongqi": "Qiongqi", "entity.animalfolklore.taowu": "Taowu",
@@ -234,6 +295,20 @@ LANG_EN = {
     "subtitles.animalfolklore.taotie.gulp": "Taotie gulps",
     "subtitles.animalfolklore.humbaba.roar": "Humbaba roars",
     "subtitles.animalfolklore.garuda.cry": "Garuda cries",
+    "entity.animalfolklore.shun": "Emperor Shun", "item.animalfolklore.shun_spawn_egg": "Emperor Shun Spawn Egg",
+    "item.animalfolklore.four_perils_seal": "Seal of the Four Perils",
+    "tooltip.animalfolklore.four_perils_seal.0": "A seal binding Hundun, Qiongqi, Taowu and Taotie at the four ends of the world",
+    "tooltip.animalfolklore.four_perils_seal.1": "Break it on open ground under the sky and Emperor Shun descends",
+    "item.animalfolklore.shun_essence": "Essence of Emperor Shun", "tooltip.animalfolklore.shun_essence.0": "A bead holding the virtue of the sage king",
+    "message.animalfolklore.shun.arrive": "The seal breaks, and Emperor Shun descends!",
+    "message.animalfolklore.shun.sky": "The seal can only be broken under open sky",
+    "message.animalfolklore.shun.call": "Emperor Shun recalls the exiled %s!",
+    "message.animalfolklore.shun.song": "Emperor Shun plays the five-stringed zither and sings the Song of the South Wind!",
+    "message.animalfolklore.shun.gaze": "The double pupils see right through you",
+    "message.animalfolklore.shun.exile.0": "You are exiled to the far east!", "message.animalfolklore.shun.exile.1": "You are exiled to the far west!",
+    "message.animalfolklore.shun.exile.2": "You are exiled to the far south!", "message.animalfolklore.shun.exile.3": "You are exiled to the far north!",
+    "subtitles.animalfolklore.shun.song": "Zither plays",
+    "subtitles.animalfolklore.shun.gong": "Gong sounds",
 }
 
 
@@ -246,5 +321,5 @@ def lang():
 
 
 if __name__ == "__main__":
-    hundun(); qiongqi(); taowu(); taotie(); humbaba(); garuda()
+    hundun(); qiongqi(); taowu(); taotie(); humbaba(); garuda(); shun()
     items(); data(); lang()

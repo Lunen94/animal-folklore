@@ -67,9 +67,30 @@ def garuda(seed):
     return reverb(s * env(n, 0.03, 0.5), 1.8, 0.3, 6000)
 
 
+def zither():
+    """남풍가: 오현금(궁상각치우 다섯 음)을 뜯는 소리."""
+    notes = [62, 64, 67, 69, 72, 69, 67, 64]
+    out = np.zeros(int(2.6 * SR))
+    for i, m in enumerate(notes):
+        f = 440 * 2 ** ((m - 69) / 12); n = int(1.2 * SR); t = np.arange(n) / SR
+        s = sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * (3 + k)) for k, a in ((1, 1.0), (2, 0.5), (3, 0.25), (4, 0.1)))
+        s *= 1 + 0.003 * np.sin(2 * np.pi * 5 * t)
+        st = int(i * 0.22 * SR)
+        out[st:st + n] += s[:len(out) - st]
+    return reverb(out, 2.0, 0.4) * 0.35
+
+
+def gong():
+    n = int(3.0 * SR); t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * t * (1 - 0.01 * t)) * np.exp(-t * k) for f, a, k in ((110, 1.0, 1.0), (165.5, 0.6, 1.3), (231, 0.45, 1.6), (338, 0.3, 2.0), (512, 0.2, 2.6)))
+    s += 0.3 * lp(rng.standard_normal(n), 2000) * np.exp(-t * 20)
+    return reverb(s * np.minimum(1, t * 200), 2.5, 0.35, 3000) * 0.5
+
+
 if __name__ == "__main__":
     save("hundun_song1", song(1)); save("hundun_song2", song(2))
     save("roar1", roar(3, 90)); save("roar2", roar(4, 110))
     save("taotie_gulp1", gulp(7)); save("taotie_gulp2", gulp(8))
     save("humbaba_roar", humbaba())
     save("garuda_cry1", garuda(9)); save("garuda_cry2", garuda(10))
+    save("shun_song", zither()); save("shun_gong", gong())

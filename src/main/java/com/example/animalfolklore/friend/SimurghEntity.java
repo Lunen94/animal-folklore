@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>높은 산·초원·벚나무 숲에 아주 드물게 나타나는 우호 몹. 날아다니며, 맞으면 달아난다.</li>
  *   <li>아무 씨앗이나 건네면 <b>시무르그의 깃털</b>을 하나 떨어뜨려 준다 (한 마리당 10분에 한 번).</li>
- *   <li>때린 플레이어는 10분 동안 깃털을 받지 못한다.</li>
+ *   <li>때린 플레이어는 마크 하루 동안 깃털을 받지 못한다.</li>
  *   <li>깃털을 쓰면 그 자리에 <b>시무르그의 토템</b>이 서서 30초 동안 둘레를 계속 치유한다 ({@link SimurghTotem}).</li>
  * </ul>
  */
@@ -120,7 +120,7 @@ public class SimurghEntity extends Animal {
         boolean hurt = super.hurtServer(level, source, amount);
         if (hurt && source.getEntity() instanceof Player p) {
             this.waryOf = p.getUUID();
-            this.waryTicks = FEATHER_COOLDOWN;
+            this.waryTicks = 24000;   // 마크 하루
         }
         return hurt;
     }

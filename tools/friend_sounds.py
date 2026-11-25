@@ -48,6 +48,19 @@ def howl(seed):
     return reverb(s * env(n, 0.25, 0.7), 2.2, 0.45, 4000)
 
 
+def bark(seed):
+    """아세나의 축복이 터질 때: 짧게 두 번 '컹컹'."""
+    r = np.random.default_rng(seed)
+    parts = []
+    for i in range(2):
+        d = 0.16; n = int(d * SR); t = np.linspace(0, 1, n)
+        f0 = r.uniform(300, 340) * (1 + 0.6 * np.exp(-t * 6)) * (0.95 if i else 1.0)
+        s = voice(f0, [(800, 160, 1.0), (1700, 260, 0.5), (3000, 400, 0.15)], bright=1.2, breath=0.25, rough=0.05)
+        parts.append(s * env(n, 0.005, 0.07))
+        parts.append(np.zeros(int(0.09 * SR)))
+    return reverb(np.concatenate(parts), 0.6, 0.15) * 0.9
+
+
 def chime():
     n = int(1.6 * SR); t = np.arange(n) / SR
     s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((1318.5, 1.0, 2.5), (1975.5, 0.6, 3.0), (2637.0, 0.35, 4.0), (659.3, 0.3, 2.0)))
@@ -58,3 +71,4 @@ if __name__ == "__main__":
     save("simurgh_call1", call(1)); save("simurgh_call2", call(2))
     save("asena_howl1", howl(3)); save("asena_howl2", howl(4))
     save("totem_chime", chime())
+    save("asena_bark1", bark(5)); save("asena_bark2", bark(6))

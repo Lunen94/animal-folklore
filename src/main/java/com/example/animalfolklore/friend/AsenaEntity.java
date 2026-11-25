@@ -36,8 +36,8 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>눈 덮인 타이가·숲·바람 부는 언덕에 드물게 나타나는 우호 몹. 먼저 건드리지 않으면 덤비지 않는다.</li>
  *   <li>날고기를 건네면 길게 울부짖으며 <b>아세나의 축복</b>(5분)을 내린다 (한 마리당 5분에 한 번).
- *       축복을 받으면 때릴 때 {@link AsenaBlessingEffect#CHANCE} 확률로 추가 피해가 들어간다.</li>
- *   <li>때린 플레이어에게는 축복을 내리지 않는다 (10분).</li>
+ *       축복을 받으면 근접으로 때릴 때 {@link AsenaBlessingEffect#CHANCE} 확률로 추가 피해가 들어간다.</li>
+ *   <li>때린 플레이어에게는 마크 하루 동안 축복을 내리지 않는다.</li>
  * </ul>
  */
 public class AsenaEntity extends Animal {
@@ -113,7 +113,7 @@ public class AsenaEntity extends Animal {
         boolean hurt = super.hurtServer(level, source, amount);
         if (hurt && source.getEntity() instanceof Player p) {
             this.waryOf = p.getUUID();
-            this.waryTicks = 12000;
+            this.waryTicks = 24000;   // 마크 하루
         }
         return hurt;
     }

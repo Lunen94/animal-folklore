@@ -35,7 +35,8 @@ public class PerilRenderer<T extends Monster> extends MobRenderer<T, PerilRender
         s.attackTime = e.getAttackAnim(partial);
         s.hunting = e.getTarget() != null;
         s.flying = e instanceof QiongqiEntity q && q.isFlying();
-        s.mode = e instanceof TaowuEntity w ? w.chargeState() : e instanceof TaotieEntity t ? t.state() : 0;
+        s.mode = e instanceof TaowuEntity w ? w.chargeState() : e instanceof TaotieEntity t ? t.state()
+                : e instanceof com.example.animalfolklore.peril.ShunEntity u ? u.mode() : 0;
         s.count = e instanceof HundunEntity h ? h.holes() : e instanceof HumbabaEntity b ? b.auras() : 0;
     }
 

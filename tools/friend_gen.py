@@ -161,6 +161,7 @@ def data():
         snd[key] = {"subtitle": f"subtitles.{NS}.{sub}", "sounds": [{"name": f"{NS}:{f}", "attenuation_distance": dist} for f in files]}
     ev("entity.simurgh.call", ["friend/simurgh_call1", "friend/simurgh_call2"], 64, "simurgh.call")
     ev("entity.asena.howl", ["friend/asena_howl1", "friend/asena_howl2"], 64, "asena.howl")
+    ev("entity.asena.bark", ["friend/asena_bark1", "friend/asena_bark2"], 24, "asena.bark")
     ev("entity.simurgh_totem.chime", ["friend/totem_chime"], 24, "simurgh_totem.chime")
     wjson(sp, snd)
 
@@ -180,6 +181,7 @@ LANG_KO = {
     "message.animalfolklore.asena.wary": "아세나가 이를 드러내며 물러선다",
     "subtitles.animalfolklore.simurgh.call": "시무르그가 노래함",
     "subtitles.animalfolklore.asena.howl": "아세나가 울부짖음",
+    "subtitles.animalfolklore.asena.bark": "늑대가 컹컹 짖음",
     "subtitles.animalfolklore.simurgh_totem.chime": "토템이 맑게 울림",
 }
 LANG_EN = {
@@ -197,6 +199,7 @@ LANG_EN = {
     "message.animalfolklore.asena.wary": "Asena bares her teeth and backs away",
     "subtitles.animalfolklore.simurgh.call": "Simurgh sings",
     "subtitles.animalfolklore.asena.howl": "Asena howls",
+    "subtitles.animalfolklore.asena.bark": "Wolf barks",
     "subtitles.animalfolklore.simurgh_totem.chime": "Totem chimes",
 }
 

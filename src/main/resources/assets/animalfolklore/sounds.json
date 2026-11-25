@@ -568,5 +568,36 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "entity.asena.bark": {
+    "subtitle": "subtitles.animalfolklore.asena.bark",
+    "sounds": [
+      {
+        "name": "animalfolklore:friend/asena_bark1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "animalfolklore:friend/asena_bark2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.shun.song": {
+    "subtitle": "subtitles.animalfolklore.shun.song",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/shun_song",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.shun.gong": {
+    "subtitle": "subtitles.animalfolklore.shun.gong",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/shun_gong",
+        "attenuation_distance": 96
+      }
+    ]
   }
 }

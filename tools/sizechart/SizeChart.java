@@ -120,6 +120,7 @@ public final class SizeChart {
         add("taotie", "taotie", 2.2f, TaotieModel.createBodyLayer(), TaotieModel::new, PerilRenderState::new);
         add("humbaba", "humbaba", 1.8f, HumbabaModel.createBodyLayer(), HumbabaModel::new, PerilRenderState::new);
         add("garuda", "garuda", 1.6f, GarudaModel.createBodyLayer(), GarudaModel::new, PerilRenderState::new);
+        add("shun", "shun", 1.9f, ShunModel.createBodyLayer(), ShunModel::new, PerilRenderState::new);
         add("simurgh", "simurgh", 1.6f, SimurghModel.createBodyLayer(), SimurghModel::new, FriendRenderState::new);
         add("asena", "asena", 1.3f, AsenaModel.createBodyLayer(), AsenaModel::new, FriendRenderState::new);
         add("simurgh_totem", "simurgh_totem", 1.0f, SimurghTotemModel.createBodyLayer(), SimurghTotemModel::new, FriendRenderState::new);

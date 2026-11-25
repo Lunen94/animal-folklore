@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GHG",
+    "QDW",
+    "GTG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "H": "animalfolklore:hundun_heart",
+    "Q": "animalfolklore:qiongqi_wing",
+    "D": "minecraft:diamond_block",
+    "W": "animalfolklore:taowu_tusk",
+    "T": "animalfolklore:taotie_horn"
+  },
+  "result": {
+    "count": 1,
+    "id": "animalfolklore:four_perils_seal"
+  }
+}
