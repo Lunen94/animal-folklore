@@ -109,7 +109,7 @@ public class BasiliskEntity extends Monster {
             this.hurtServer(level, this.damageSources().magic(), 20.0f);
             this.addEffect(new MobEffectInstance(ModEffects.STUN, 60, 0));
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.HOSTILE, 2.0f, 0.6f);
-            level.sendParticles(ParticleTypes.FLASH, this.getX(), this.getEyeY(), this.getZ(), 1, 0, 0, 0, 0);
+            level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getEyeY(), this.getZ(), 20, 0.3, 0.3, 0.3, 0.1);
             if (p instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.animalfolklore.basilisk.reflect").withStyle(ChatFormatting.GOLD), true);
             return;
         }
