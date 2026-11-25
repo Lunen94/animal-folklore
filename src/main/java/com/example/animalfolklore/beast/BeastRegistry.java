@@ -42,7 +42,7 @@ public final class BeastRegistry {
                     b -> b.sized(1.2f, 1.3f).eyeHeight(1.1f).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<CockatriceEntity>> COCKATRICE =
             ModEntities.ENTITY_TYPES.registerEntityType("cockatrice", CockatriceEntity::new, MobCategory.MONSTER,
-                    b -> b.sized(1.0f, 1.6f).eyeHeight(1.4f).clientTrackingRange(10));
+                    b -> b.sized(1.2f, 2.0f).eyeHeight(1.8f).clientTrackingRange(10));
 
     // ---- 소리 ----
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {

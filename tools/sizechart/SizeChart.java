@@ -114,7 +114,7 @@ public final class SizeChart {
         add("roc", "roc", 2.0f, RocModel.createBodyLayer(), RocModel::new, BeastRenderState::new);
         add("mokele_mbembe", "mokele_mbembe", 1.5f, MokeleModel.createBodyLayer(), MokeleModel::new, BeastRenderState::new);
         add("basilisk", "basilisk", 1.3f, BasiliskModel.createBodyLayer(), BasiliskModel::new, BeastRenderState::new);
-        add("cockatrice", "cockatrice", 1.0f, CockatriceModel.createBodyLayer(), CockatriceModel::new, BeastRenderState::new);
+        add("cockatrice", "cockatrice", 1.4f, CockatriceModel.createBodyLayer(), CockatriceModel::new, BeastRenderState::new);
         add("nue", "nue", 1.25f, NueModel.createBodyLayer(), NueModel::new, () -> {
             LegendRenderState s = new LegendRenderState();
             s.grounded = true;

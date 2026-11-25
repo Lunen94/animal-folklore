@@ -24,6 +24,6 @@ public final class BeastClient {
         event.registerEntityRenderer(BeastRegistry.ROC.get(), ctx -> new BeastRenderer<>(ctx, new RocModel(ctx.bakeLayer(RocModel.LAYER)), "roc", 1.5f, 2.0f));
         event.registerEntityRenderer(BeastRegistry.MOKELE_MBEMBE.get(), ctx -> new BeastRenderer<>(ctx, new MokeleModel(ctx.bakeLayer(MokeleModel.LAYER)), "mokele_mbembe", 1.4f, 1.5f));
         event.registerEntityRenderer(BeastRegistry.BASILISK.get(), ctx -> new BeastRenderer<>(ctx, new BasiliskModel(ctx.bakeLayer(BasiliskModel.LAYER)), "basilisk", 0.7f, 1.3f));
-        event.registerEntityRenderer(BeastRegistry.COCKATRICE.get(), ctx -> new BeastRenderer<>(ctx, new CockatriceModel(ctx.bakeLayer(CockatriceModel.LAYER)), "cockatrice", 0.6f, 1.0f));
+        event.registerEntityRenderer(BeastRegistry.COCKATRICE.get(), ctx -> new BeastRenderer<>(ctx, new CockatriceModel(ctx.bakeLayer(CockatriceModel.LAYER)), "cockatrice", 0.8f, 1.4f));
     }
 }
