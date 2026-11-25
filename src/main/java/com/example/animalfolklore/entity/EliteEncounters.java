@@ -107,7 +107,16 @@ public final class EliteEncounters {
                     "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> com.example.animalfolklore.legend.LegendRegistry.fullMoon(p.level())),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.NINGEN, Level.OVERWORLD, biomes("frozen_ocean", "deep_frozen_ocean", "cold_ocean", "deep_cold_ocean"),
                     Where.DEEP_WATER, true, false, 2.0,
-                    p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat));
+                    p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
+            // 전설의 괴수 (상급 엘리트, 하루 네 마리쯤): 로크(낮 하늘)·모켈레음벰베(물가)·바실리스크·코카트리스(밤)
+            new Encounter(com.example.animalfolklore.beast.BeastRegistry.ROC, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands", "windswept_hills",
+                    "windswept_gravelly_hills", "stony_peaks", "jagged_peaks"), Where.AIR, false, false, 4.0, p -> com.example.animalfolklore.beast.BeastRegistry.isDay(p.level())),
+            new Encounter(com.example.animalfolklore.beast.BeastRegistry.MOKELE_MBEMBE, Level.OVERWORLD, biomes("swamp", "mangrove_swamp", "jungle", "sparse_jungle", "river"),
+                    Where.SURFACE, false, false, 4.0, p -> true),
+            new Encounter(com.example.animalfolklore.beast.BeastRegistry.BASILISK, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands"),
+                    Where.SURFACE, true, false, 4.0, p -> true),
+            new Encounter(com.example.animalfolklore.beast.BeastRegistry.COCKATRICE, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "forest", "flower_forest"),
+                    Where.SURFACE, true, false, 4.0, p -> true));
 
     private EliteEncounters() {
     }

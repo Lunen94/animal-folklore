@@ -13,6 +13,7 @@ import com.example.animalfolklore.kraken.client.KrakenRenderState;
 import com.example.animalfolklore.ghoul.client.GhoulModel;
 import com.example.animalfolklore.nightfolk.client.*;
 import com.example.animalfolklore.legend.client.*;
+import com.example.animalfolklore.beast.client.*;
 import com.example.animalfolklore.ghoul.client.GhoulRenderState;
 import com.example.animalfolklore.mushroom.client.FolkRenderState;
 import com.example.animalfolklore.mushroom.client.MushroomFolkModel;
@@ -110,6 +111,10 @@ public final class SizeChart {
         add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
         add("ghoul", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
+        add("roc", "roc", 2.0f, RocModel.createBodyLayer(), RocModel::new, BeastRenderState::new);
+        add("mokele_mbembe", "mokele_mbembe", 1.5f, MokeleModel.createBodyLayer(), MokeleModel::new, BeastRenderState::new);
+        add("basilisk", "basilisk", 1.3f, BasiliskModel.createBodyLayer(), BasiliskModel::new, BeastRenderState::new);
+        add("cockatrice", "cockatrice", 1.0f, CockatriceModel.createBodyLayer(), CockatriceModel::new, BeastRenderState::new);
         add("nue", "nue", 1.25f, NueModel.createBodyLayer(), NueModel::new, () -> {
             LegendRenderState s = new LegendRenderState();
             s.grounded = true;
