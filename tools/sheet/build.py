@@ -133,6 +133,11 @@ M = {
  "mermaid": ("일반급", "중립", "일본 닝교·동아시아 인어 설화", "바다 위 인어 섬 둘레, 섬마다 3마리 (+ 섬에서 1~2마리)", "물속 호흡",
     "섬 둘레를 헤엄치다 바위에 걸터앉음 / 물고기를 주면 인어의 눈물·프리즈머린·앵무조개 껍데기, 드물게 바다의 심장 (1분에 한 번) / 때리면 달아나고 곁의 인어도 숨음", "",
     "죽이면 바다의 원한 (불운 10분)", 3),
+ "simurgh": ("엘리트급", "우호", "페르시아 신화 『샤나메』 (모든 씨앗의 나무에 사는 신조, 깃털로 상처를 낫게 함)", "돌 봉우리·뾰족 봉우리·초원·벚나무 숲에 아주 드물게", "날아다님, 낙하 피해 없음",
+    "공격하지 않음, 맞으면 달아남 / 아무 씨앗이나 건네면 시무르그의 깃털 1개 (한 마리당 10분에 한 번)", "", "때린 플레이어는 10분 동안 깃털을 못 받음", 0),
+ "asena": ("엘리트급", "우호", "튀르크 건국 신화 (돌궐의 조상을 기른 푸른 늑대)", "눈 덮인 타이가·숲·타이가·오래된 가문비 타이가·바람 부는 언덕에 드물게", "",
+    "먼저 건드리면 물기 8 / 날고기(소·양·돼지·닭·토끼)를 건네면 아세나의 축복 5분 (한 마리당 5분에 한 번)", "아세나의 축복(때릴 때 25% 확률로 피해 1.5배)",
+    "때린 플레이어는 10분 동안 축복을 못 받음", 0),
  "pincoya": ("엘리트급", "우호", "칠레 칠로에 설화 (바다의 여성 정령)", "해변·돌 해안의 새벽·해 질 녘, 물가에 나타나 1분 동안 춤 (그 시간 바닷가에 있으면 하루 약 35%)", "다치지 않음",
     "바다를 보고 추면(3/4): 15초마다 앞바다에 물고기 떼(고등어·삼치·대하·가리비·대구·연어), 바닥에 키조개·전복, 끝나면 행운 10분 / 뭍을 보고 추면: 물고기가 달아나고 불운 5분. 간단한 농작물 모드가 있으면 풍어 춤 때 생멸치·생새우가 물가로 튀어 오르고, 끝난 뒤 10분 바다 낚시에 생멸치·생새우 1~2 더",
     "행운 / 불운", "때리면 물거품이 되어 사라짐 (축복 없음)", 0),
@@ -225,13 +230,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "simurgh", "asena"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "simurgh": "Simurgh", "asena": "Asena"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -384,6 +389,7 @@ IT = {
  "cursed_claw_blade": ("무기", "손", "조합",
     "피해 7, 내구도 320. 밤에 벤 상대를 0.3초 느려짐+실명 (발동할 때 휘두른 사람 허기). 강시 손톱으로 수리"),
  "straw": ("건축 재료", "", "조합", "초가 재료"),
+ "simurgh_feather": ("도구", "", "시무르그 (씨앗을 건넴)", "땅·허공에 쓰면 30초 동안 시무르그의 토템: 둘레 6블록 생물을 1초마다 체력 2 직접 치유 (재생 효과 아님, 몬스터 제외)"),
  "phoenix_feather": ("몹 재료", "", "길들인 불사조 (5~10분마다)",
     "화로 연료(120초), 불사조 날개·주작의 공물·불로장생 영약 재료, 불사조 날개 수리"),
  "phoenix_treat": ("음식 / 먹이", "먹기, 불사조에게 먹이기", "조합",
