@@ -135,14 +135,15 @@ public class ShunEntity extends PerilBoss {
             }
             return;
         }
+        // 체력이 문턱을 넘으면 노리는 상대가 없어도(멀리서 쏘였어도) 사흉을 부른다
+        if (this.called < CALL_AT.length && this.getHealth() <= this.getMaxHealth() * CALL_AT[this.called]) {
+            this.callPeril(level, target != null ? target : this.getLastHurtByMob());
+            return;
+        }
         if (target == null || !target.isAlive()) return;
         if (this.exileCooldown > 0) this.exileCooldown--;
         if (this.songCooldown > 0) this.songCooldown--;
         if (this.gazeCooldown > 0) this.gazeCooldown--;
-        if (this.called < CALL_AT.length && this.getHealth() <= this.getMaxHealth() * CALL_AT[this.called]) {
-            this.callPeril(level, target);
-            return;
-        }
         if (this.exileCooldown == 0 && this.distanceToSqr(target) < 24 * 24) {
             this.exileCooldown = 280;
             this.startMode(2, 20);
@@ -212,7 +213,7 @@ public class ShunEntity extends PerilBoss {
         }
     }
 
-    private void callPeril(ServerLevel level, LivingEntity target) {
+    private void callPeril(ServerLevel level, @Nullable LivingEntity target) {
         EntityType<? extends PerilBoss> type = PERILS.get(this.called).get();
         this.called++;
         PerilBoss peril = type.create(level, EntitySpawnReason.MOB_SUMMONED);
@@ -225,7 +226,7 @@ public class ShunEntity extends PerilBoss {
         if (hp != null) hp.setBaseValue(220.0);
         peril.setHealth(220.0f);
         peril.getPersistentData().putBoolean(VASSAL_KEY, true);
-        peril.setTarget(target);
+        if (target != null) peril.setTarget(target);
         peril.setPersistenceRequired();   // 싸우는 동안 사라지지 않게
         level.addFreshEntity(peril);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, peril.getX(), peril.getY() + 1.0, peril.getZ(), 40, 1.0, 1.0, 1.0, 0.05);
