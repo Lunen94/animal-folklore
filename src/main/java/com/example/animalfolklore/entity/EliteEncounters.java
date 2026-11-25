@@ -116,7 +116,16 @@ public final class EliteEncounters {
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.BASILISK, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands"),
                     Where.SURFACE, true, false, 4.0, p -> true),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.COCKATRICE, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "forest", "flower_forest"),
-                    Where.SURFACE, true, false, 4.0, p -> true));
+                    Where.SURFACE, true, false, 4.0, p -> true),
+            // 독립 중간보스 (하루 한 번쯤): 사흉·훔바바·가루다
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUNDUN, Level.OVERWORLD, biomes("swamp", "mangrove_swamp"), Where.SURFACE, false, false, 1.0, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.QIONGQI, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_peaks"),
+                    Where.SURFACE, false, false, 1.0, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOWU, Level.OVERWORLD, biomes("badlands", "eroded_badlands", "wooded_badlands"), Where.SURFACE, false, false, 1.0, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOTIE, Level.OVERWORLD, biomes("savanna", "savanna_plateau", "plains", "sunflower_plains"), Where.SURFACE, false, false, 1.0, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUMBABA, Level.OVERWORLD, biomes("old_growth_spruce_taiga", "old_growth_pine_taiga", "dark_forest"),
+                    Where.SURFACE, false, false, 1.0, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.GARUDA, Level.OVERWORLD, biomes("jungle", "bamboo_jungle", "sparse_jungle"), Where.AIR, false, false, 1.0, p -> true));
 
     private EliteEncounters() {
     }

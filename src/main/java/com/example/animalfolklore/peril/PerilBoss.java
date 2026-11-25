@@ -37,7 +37,7 @@ public abstract class PerilBoss extends Monster {
 
     @Override
     public boolean removeWhenFarAway(double dist) {
-        return false;
+        return dist > 128 * 128 && this.getTarget() == null;   // 아주 멀어지고 싸우는 중이 아니면 사라진다 (다음 날 또 나온다)
     }
 
     @Override

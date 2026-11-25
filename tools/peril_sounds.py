@@ -54,7 +54,8 @@ def gulp(seed):
 
 
 def humbaba():
-    s = roar(5, 70) + 0.6 * roar(6, 55)
+    a, b = roar(5, 70), roar(6, 55)
+    n = max(len(a), len(b)); s = np.zeros(n); s[:len(a)] += a; s[:len(b)] += 0.6 * b
     return reverb(s, 2.2, 0.5, 2500)
 
 
