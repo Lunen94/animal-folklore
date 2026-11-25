@@ -191,14 +191,14 @@ public class ShunEntity extends PathfinderMob {
                 .append(Component.translatable(key, args).withStyle(ChatFormatting.YELLOW)), false);
     }
 
-    /** 보상: 순임금의 진기 · 마법이 부여된 황금 사과 · 다이아몬드 8 · 에메랄드 16 + 마을의 영웅 II · 행운 (마크 하루). */
+    /** 보상: 순임금의 진기 1 · 마법이 부여된 황금 사과 3 · 다이아몬드 24 · 에메랄드 48 + 마을의 영웅 II (마크 하루) · 행운 (마크 사흘). */
     private static void reward(ServerLevel level, Player player) {
-        for (ItemStack s : List.of(new ItemStack(PerilRegistry.SHUN_ESSENCE.get()), new ItemStack(Items.ENCHANTED_GOLDEN_APPLE),
-                new ItemStack(Items.DIAMOND, 8), new ItemStack(Items.EMERALD, 16))) {
+        for (ItemStack s : List.of(new ItemStack(PerilRegistry.SHUN_ESSENCE.get()), new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 3),
+                new ItemStack(Items.DIAMOND, 24), new ItemStack(Items.EMERALD, 48))) {
             if (!player.getInventory().add(s)) player.drop(s, false);
         }
         player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 24000, 1));
-        player.addEffect(new MobEffectInstance(MobEffects.LUCK, 24000, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.LUCK, 72000, 0));   // 마크 사흘
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.6, 0.8, 0.6, 0.02);
     }
 
