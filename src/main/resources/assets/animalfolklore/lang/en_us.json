@@ -908,5 +908,14 @@
   "item.animalfolklore.boiled_peas": "Boiled Peas",
   "tooltip.animalfolklore.boiled_peas.0": "Peas boiled soft in the pod. Leaves the husk behind",
   "item.animalfolklore.pea_husk": "Pea Husk",
-  "tooltip.animalfolklore.pea_husk.0": "An empty pod. Craft it into fertilizer (bone meal)"
+  "tooltip.animalfolklore.pea_husk.0": "An empty pod. Craft it into fertilizer (bone meal)",
+  "entity.animalfolklore.ghoul": "Ghoul",
+  "item.animalfolklore.ghoul_spawn_egg": "Ghoul Spawn Egg",
+  "item.animalfolklore.ghoul_hide": "Ghoul's Spotted Hide",
+  "tooltip.animalfolklore.ghoul_hide.0": "The spotted hyena skin a ghoul wears to hide. Still smells of sand",
+  "message.animalfolklore.ghoul.down": "The ghoul falls... they say a second blow brings it back",
+  "message.animalfolklore.ghoul.rise": "The second blow revived the ghoul!",
+  "subtitles.animalfolklore.ghoul.laugh": "Hyena giggles",
+  "subtitles.animalfolklore.ghoul.shriek": "Ghoul shrieks",
+  "subtitles.animalfolklore.ghoul.growl": "Ghoul growls"
 }

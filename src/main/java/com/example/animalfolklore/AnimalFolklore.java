@@ -32,6 +32,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.sea.SeaMobs.init(modEventBus);
         com.example.animalfolklore.palace.PalaceRegistry.init(modEventBus);
         com.example.animalfolklore.mushroom.MushroomRegistry.init(modEventBus);   // 버섯들의 전쟁
+        com.example.animalfolklore.ghoul.GhoulRegistry.init(modEventBus);         // 구울 (사막의 식시귀)
         com.example.animalfolklore.ship.ShipRegistry.init(modEventBus);   // 대형 선박
         com.example.animalfolklore.qilin.QilinRegistry.init(modEventBus);   // 기린 (신급 최종 보스)
         com.example.animalfolklore.gear.GearRegistry.init(modEventBus);

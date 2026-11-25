@@ -908,5 +908,14 @@
   "item.animalfolklore.boiled_peas": "삶은 완두콩",
   "tooltip.animalfolklore.boiled_peas.0": "꼬투리째 푹 삶아 말랑해진 완두콩. 먹으면 껍질이 남는다",
   "item.animalfolklore.pea_husk": "완두콩 껍질",
-  "tooltip.animalfolklore.pea_husk.0": "알을 다 까먹은 꼬투리. 제작대에 올리면 비료(뼛가루)가 된다"
+  "tooltip.animalfolklore.pea_husk.0": "알을 다 까먹은 꼬투리. 제작대에 올리면 비료(뼛가루)가 된다",
+  "entity.animalfolklore.ghoul": "구울",
+  "item.animalfolklore.ghoul_spawn_egg": "구울 생성 알",
+  "item.animalfolklore.ghoul_hide": "구울의 얼룩 가죽",
+  "tooltip.animalfolklore.ghoul_hide.0": "구울이 둔갑할 때 뒤집어쓰던 점박이 하이에나 가죽. 아직 모래 냄새가 난다",
+  "message.animalfolklore.ghoul.down": "구울이 쓰러졌다… 한 번 더 치면 다시 일어난다던데",
+  "message.animalfolklore.ghoul.rise": "두 번째 일격에 구울이 되살아났다!",
+  "subtitles.animalfolklore.ghoul.laugh": "하이에나가 낄낄 웃음",
+  "subtitles.animalfolklore.ghoul.shriek": "구울이 비명을 지름",
+  "subtitles.animalfolklore.ghoul.growl": "구울이 그르렁거림"
 }

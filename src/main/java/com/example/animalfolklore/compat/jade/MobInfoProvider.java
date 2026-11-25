@@ -81,6 +81,7 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
             Map.entry("phoenix", new Info(Tier.ELITE, Attitude.FRIENDLY)),
             Map.entry("poludnitsa", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("chupacabra", new Info(Tier.NORMAL, Attitude.HOSTILE)),
+            Map.entry("ghoul", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("jiangshi", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("redcap", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("dokkaebi_fire", new Info(Tier.NORMAL, Attitude.HOSTILE)),

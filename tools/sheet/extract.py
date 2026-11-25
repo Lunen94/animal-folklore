@@ -11,7 +11,7 @@ def iname(full):
 # entities (설화 몹만: 바다 먹거리 물고기는 뺀다)
 FISH={"mackerel","spanish_mackerel","tuna","prawn","scallop"}
 E=[]
-for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java","aspido/AspidoRegistry.java","kraken/KrakenRegistry.java","imugi/ImugiRegistry.java","caleuche/CaleucheRegistry.java","midboss/MidbossRegistry.java"):
+for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java","aspido/AspidoRegistry.java","kraken/KrakenRegistry.java","imugi/ImugiRegistry.java","caleuche/CaleucheRegistry.java","midboss/MidbossRegistry.java","ghoul/GhoulRegistry.java"):
     ents=open(JAVA+"/"+reg).read()
     for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*(?:builder|b) -> (?:builder|b)\.sized\(([^)]*)\)([^;]*);', ents, re.S):
         id_,cls,cat,size,rest=m.groups()
