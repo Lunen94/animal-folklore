@@ -48,8 +48,7 @@ public final class BossEffects {
     public static boolean isGuardian(net.minecraft.world.entity.Entity e) {
         return e instanceof VermilionBirdEntity || e instanceof BlackTortoiseEntity || e instanceof WhiteTigerEntity
                 || e instanceof AzureDragonEntity || e instanceof com.example.animalfolklore.palace.DragonKingEntity
-                || e instanceof com.example.animalfolklore.qilin.QilinEntity || e instanceof com.example.animalfolklore.imugi.ImugiEntity
-                || e instanceof com.example.animalfolklore.peril.ShunEntity;
+                || e instanceof com.example.animalfolklore.qilin.QilinEntity || e instanceof com.example.animalfolklore.imugi.ImugiEntity;
     }
 
     /** 마비·기절에 다시 걸리지 않는 남은 틱. */

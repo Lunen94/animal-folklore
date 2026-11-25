@@ -53,9 +53,9 @@ public final class PerilRegistry {
             ModEntities.ENTITY_TYPES.registerEntityType("garuda", GarudaEntity::new, MobCategory.MONSTER,
                     b -> b.sized(1.4f, 3.2f).eyeHeight(2.8f).fireImmune().clientTrackingRange(14));
 
-    /** 순임금: 사흉을 부리는 사방신급 보스. 사흉의 봉인으로 불러낸다. */
+    /** 순임금: 사흉을 유배했던 성군 (신급 우호 NPC). 사흉의 증표 넷을 지니면 내려와 받아 가고 보상을 준다. */
     public static final DeferredHolder<EntityType<?>, EntityType<ShunEntity>> SHUN =
-            ModEntities.ENTITY_TYPES.registerEntityType("shun", ShunEntity::new, MobCategory.MONSTER,
+            ModEntities.ENTITY_TYPES.registerEntityType("shun", ShunEntity::new, MobCategory.MISC,
                     b -> b.sized(1.4f, 4.2f).eyeHeight(3.8f).clientTrackingRange(16));
 
     /** 가루다가 세 배로 다치게 하는 뱀·용 무리 (나가의 천적). */
@@ -83,10 +83,7 @@ public final class PerilRegistry {
     public static final DeferredItem<TooltipItem> TAOTIE_HORN = core("taotie_horn");
     public static final DeferredItem<TooltipItem> HUMBABA_AURA = core("humbaba_aura");
     public static final DeferredItem<TooltipItem> GARUDA_FEATHER = core("garuda_feather");
-    /** 사흉의 봉인 (사흉 재료 넷 + 금 블록 넷 + 다이아몬드 블록) → 순임금을 불러낸다. */
-    public static final DeferredItem<FourPerilsSealItem> FOUR_PERILS_SEAL =
-            ModItems.ITEMS.registerItem("four_perils_seal", FourPerilsSealItem::new, p -> p.rarity(Rarity.EPIC).stacksTo(1));
-    /** 순임금의 진기 (사방신급 재료, 아직 쓰는 곳 없음). */
+    /** 순임금의 진기 (순임금이 주는 보상, 신급 재료, 아직 쓰는 곳 없음). */
     public static final DeferredItem<TooltipItem> SHUN_ESSENCE =
             ModItems.ITEMS.registerItem("shun_essence", p -> new TooltipItem(p, "shun_essence", 1), p -> p.rarity(Rarity.EPIC));
 
@@ -103,7 +100,7 @@ public final class PerilRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(HUNDUN_EGG, QIONGQI_EGG, TAOWU_EGG, TAOTIE_EGG, HUMBABA_EGG, GARUDA_EGG, SHUN_EGG,
-                HUNDUN_HEART, QIONGQI_WING, TAOWU_TUSK, TAOTIE_HORN, HUMBABA_AURA, GARUDA_FEATHER, FOUR_PERILS_SEAL, SHUN_ESSENCE);
+                HUNDUN_HEART, QIONGQI_WING, TAOWU_TUSK, TAOTIE_HORN, HUMBABA_AURA, GARUDA_FEATHER, SHUN_ESSENCE);
     }
 
     public static void init(IEventBus modBus) {
@@ -111,7 +108,7 @@ public final class PerilRegistry {
         modBus.addListener(PerilRegistry::spawnPlacements);
         modBus.addListener(PerilRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(HumbabaEntity::onLogBroken);
-        NeoForge.EVENT_BUS.addListener(ShunEntity::onDrops);
+        NeoForge.EVENT_BUS.addListener(ShunEntity::onPlayerTick);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
@@ -135,7 +132,7 @@ public final class PerilRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             for (var e : List.of(HUNDUN_EGG, QIONGQI_EGG, TAOWU_EGG, TAOTIE_EGG, HUMBABA_EGG, GARUDA_EGG, SHUN_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (var e : List.of(HUNDUN_HEART, QIONGQI_WING, TAOWU_TUSK, TAOTIE_HORN, HUMBABA_AURA, GARUDA_FEATHER, FOUR_PERILS_SEAL, SHUN_ESSENCE)) event.accept(e);
+            for (var e : List.of(HUNDUN_HEART, QIONGQI_WING, TAOWU_TUSK, TAOTIE_HORN, HUMBABA_AURA, GARUDA_FEATHER, SHUN_ESSENCE)) event.accept(e);
         }
     }
 

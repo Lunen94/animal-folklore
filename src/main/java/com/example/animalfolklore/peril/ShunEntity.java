@@ -1,85 +1,81 @@
 package com.example.animalfolklore.peril;
 
-import com.example.animalfolklore.entity.BossEffects;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.BossEvent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
  * 순임금 (중국 『서경』 「순전」·『사기』) — 요임금에게 천하를 물려받은 성군. 혼돈·궁기·도올·도철 사흉을 사방 끝으로 유배하여
- * 천하를 바로잡았다. 이 모드에서는 사흉을 부리는 <b>사방신급 보스</b>로, 사흉의 봉인을 깨면 내려온다.
+ * 천하를 바로잡았다. 이 모드에서는 <b>신급 우호 NPC</b>.
  * <ul>
- *   <li>홀 내려치기 18. 신수의 저항 규칙(BossEffects)을 따른다.</li>
- *   <li><b>사방 유배</b>(14초마다, 1초 예고): 24블록 안 플레이어를 동서남북 중 한쪽으로 18블록 날려 보낸다 + 느림 II 3초.</li>
- *   <li><b>사흉을 부름</b>: 체력 80·60·40·20%에서 혼돈 → 궁기 → 도올 → 도철을 하나씩 불러낸다 (체력 220, 드롭 없음).
- *       불러낸 사흉이 48블록 안에 살아 있는 동안 순임금은 받는 피해가 절반이다.</li>
- *   <li>체력 50% 아래 — <b>남풍가</b>(12초마다, 2초 동안 오현금을 탐): 10블록 안 플레이어에게 8 + 크게 밀쳐 냄, 불러낸 사흉은 체력 40 회복.
- *       <b>겹눈동자</b>(9초마다): 노리는 상대를 꿰뚫어 봐 발광·나약함 6초.</li>
+ *   <li>사흉의 증표 넷(혼돈의 심장·궁기의 날개깃·도올의 엄니·도철의 뿔)을 모두 지닌 플레이어가 하늘 아래에 있으면
+ *       곁에 내려온다 ({@link #onPlayerTick}, 플레이어마다 10분에 한 번까지). 5분 동안 머물다 하늘로 돌아간다.</li>
+ *   <li>우클릭하면 증표를 하나씩 받고, 사흉을 다시 봉인해 준 것에 고마워하며 보상을 준다.
+ *       그리고 사흉은 언젠가 또 빠져나올 테니 그때 다시 부탁한다는 말을 남기고 하늘로 올라간다.</li>
+ *   <li>증표가 모자라면 무엇이 모자란지 알려 준다. 다치지 않고, 밀리지 않는다.</li>
  * </ul>
  */
-public class ShunEntity extends PerilBoss {
-    /** 0 평소 · 1 남풍가 · 2 유배 예고. */
+public class ShunEntity extends PathfinderMob {
+    /** 0 평소 · 1 오현금을 탐 · 2 두 팔을 벌려 축복함. */
     private static final EntityDataAccessor<Integer> DATA_MODE = SynchedEntityData.defineId(ShunEntity.class, EntityDataSerializers.INT);
-    public static final String VASSAL_KEY = "animalfolklore_shun_vassal";
-    private static final float[] CALL_AT = {0.8f, 0.6f, 0.4f, 0.2f};
-    private static final List<Supplier<? extends EntityType<? extends PerilBoss>>> PERILS =
-            List.of(PerilRegistry.HUNDUN, PerilRegistry.QIONGQI, PerilRegistry.TAOWU, PerilRegistry.TAOTIE);
+    private static final int STAY = 6000;                // 5분 머무름
+    private static final int VISIT_COOLDOWN = 12000;     // 같은 플레이어에게 10분에 한 번까지 내려옴
+    private static final int LINE_TICKS = 70;            // 대사 사이 3.5초
+    private static final String NEXT_VISIT = "animalfolklore_shun_next_visit";
+    private static final String[] TALK = {"thanks", "reward", "warning", "farewell"};
 
-    private int called;
-    private int exileCooldown = 200, songCooldown = 120, gazeCooldown = 160;
-    private int modeTicks;
-    private boolean secondPhase;
+    private int stay = STAY;
+    /** 대화 단계 (-1 = 대화 없음). */
+    private int talkStage = -1;
+    private int talkTicks;
+    private @Nullable UUID talkTo;
 
-    public ShunEntity(EntityType<? extends Monster> type, Level level) {
-        super(type, level, BossEvent.BossBarColor.YELLOW);
-        this.xpReward = 500;
+    public ShunEntity(EntityType<? extends PathfinderMob> type, Level level) {
+        super(type, level);
+        this.setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1500.0)
-                .add(Attributes.ARMOR, 20.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.26)
-                .add(Attributes.ATTACK_DAMAGE, 18.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.FOLLOW_RANGE, 64.0);
+        return PathfinderMob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
     @Override
@@ -94,168 +90,157 @@ public class ShunEntity extends PerilBoss {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true) {
-            @Override
-            public boolean canUse() {
-                return ShunEntity.this.mode() == 0 && super.canUse();
-            }
+        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 12.0f, 1.0f));
+        this.goalSelector.addGoal(2, new RandomLookAroundGoal(this));
+    }
 
-            @Override
-            public boolean canContinueToUse() {
-                return ShunEntity.this.mode() == 0 && super.canContinueToUse();
+    // ------------------------------------------------------------------ 내려옴 · 올라감
+
+    /** 사흉의 증표 넷을 모두 지닌 플레이어가 하늘 아래 있으면 곁에 내려온다. */
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 100 != 0 || player.isSpectator()) return;
+        ServerLevel level = (ServerLevel) player.level();
+        if (level.dimension() != Level.OVERWORLD || !missing(player.getInventory()).isEmpty()) return;
+        long now = level.getGameTime();
+        if (now < player.getPersistentData().getLongOr(NEXT_VISIT, 0L) || !level.canSeeSky(player.blockPosition())) return;
+        if (!level.getEntitiesOfClass(ShunEntity.class, player.getBoundingBox().inflate(64)).isEmpty()) return;
+        double a = Math.toRadians(player.getYRot() + 90.0);
+        int x = Mth.floor(player.getX() + Math.cos(a) * 5), z = Mth.floor(player.getZ() + Math.sin(a) * 5);
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (Math.abs(y - player.getY()) > 6) {
+            x = player.getBlockX();
+            z = player.getBlockZ();
+            y = player.getBlockY();
+        }
+        ShunEntity shun = PerilRegistry.SHUN.get().create(level, EntitySpawnReason.EVENT);
+        if (shun == null) return;
+        shun.snapTo(x + 0.5, y, z + 0.5, player.getYRot() + 180.0f, 0.0f);
+        level.addFreshEntity(shun);
+        shun.descend(level);
+        player.getPersistentData().putLong(NEXT_VISIT, now + VISIT_COOLDOWN);
+        player.displayClientMessage(Component.translatable("message.animalfolklore.shun.arrive").withStyle(ChatFormatting.GOLD), false);
+    }
+
+    private void descend(ServerLevel level) {
+        level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.0, this.getZ(), 120, 1.2, 3.0, 1.2, 0.06);
+        level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 40, 1.5, 0.2, 1.5, 0.02);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.SHUN_GONG.get(), SoundSource.NEUTRAL, 3.0f, 1.0f);
+    }
+
+    private void ascend(ServerLevel level) {
+        level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.0, this.getZ(), 120, 1.0, 3.0, 1.0, 0.1);
+        level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 40, 1.5, 0.2, 1.5, 0.02);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.SHUN_GONG.get(), SoundSource.NEUTRAL, 2.0f, 1.3f);
+        this.discard();
+    }
+
+    // ------------------------------------------------------------------ 증표 받기 · 대화
+
+    private static List<Item> tokens() {
+        return List.of(PerilRegistry.HUNDUN_HEART.get(), PerilRegistry.QIONGQI_WING.get(), PerilRegistry.TAOWU_TUSK.get(), PerilRegistry.TAOTIE_HORN.get());
+    }
+
+    private static List<Item> missing(Inventory inv) {
+        List<Item> out = new ArrayList<>();
+        for (Item it : tokens()) {
+            boolean found = false;
+            for (int i = 0; i < inv.getContainerSize() && !found; i++) found = inv.getItem(i).is(it);
+            if (!found) out.add(it);
+        }
+        return out;
+    }
+
+    private static void takeOne(Inventory inv, Item item) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.is(item)) {
+                s.shrink(1);
+                return;
             }
-        });
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0f));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        }
     }
 
     @Override
-    protected void customServerAiStep(ServerLevel level) {
-        super.customServerAiStep(level);
-        LivingEntity target = this.getTarget();
-        if (!this.secondPhase && this.getHealth() <= this.getMaxHealth() * 0.5f) {
-            this.secondPhase = true;
-            this.announce(level, "message.animalfolklore.shun.song", ChatFormatting.GOLD);
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!(this.level() instanceof ServerLevel level) || hand != InteractionHand.MAIN_HAND) return InteractionResult.SUCCESS;
+        if (this.talkStage >= 0) return InteractionResult.SUCCESS;
+        List<Item> lack = missing(player.getInventory());
+        if (!lack.isEmpty()) {
+            MutableComponent names = Component.empty();
+            for (int i = 0; i < lack.size(); i++) {
+                if (i > 0) names.append(", ");
+                names.append(lack.get(i).getName());
+            }
+            this.say(player, "message.animalfolklore.shun.need", names);
+            return InteractionResult.SUCCESS;
         }
-        if (this.mode() != 0) {
-            this.getNavigation().stop();
-            if (target != null) this.getLookControl().setLookAt(target, 30.0f, 30.0f);
-            if (--this.modeTicks <= 0) {
-                if (this.mode() == 1) this.playSong(level);
-                else this.exile(level);
-                this.entityData.set(DATA_MODE, 0);
-            } else if (this.mode() == 1 && this.modeTicks % 5 == 0) {
-                level.sendParticles(ParticleTypes.NOTE, this.getX(), this.getY() + 3.0, this.getZ(), 3, 1.0, 0.6, 1.0, 1.0);
-            } else if (this.mode() == 2 && this.modeTicks % 4 == 0) {
-                level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.0, this.getZ(), 10, 2.5, 0.2, 2.5, 0.02);
+        for (Item it : tokens()) takeOne(player.getInventory(), it);
+        this.talkTo = player.getUUID();
+        this.talkStage = 0;
+        this.talkTicks = 0;
+        this.stay = Math.max(this.stay, LINE_TICKS * TALK.length + 20);
+        this.entityData.set(DATA_MODE, 1);
+        level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 3.0, this.getZ(), 40, 0.8, 0.6, 0.8, 0.03);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.SHUN_SONG.get(), SoundSource.NEUTRAL, 2.0f, 1.0f);
+        this.say(player, "message.animalfolklore.shun.thanks");
+        return InteractionResult.SUCCESS;
+    }
+
+    private void say(Player player, String key, Object... args) {
+        player.displayClientMessage(Component.translatable("message.animalfolklore.shun.name").withStyle(ChatFormatting.GOLD)
+                .append(Component.translatable(key, args).withStyle(ChatFormatting.YELLOW)), false);
+    }
+
+    /** 보상: 순임금의 진기 · 마법이 부여된 황금 사과 · 다이아몬드 8 · 에메랄드 16 + 마을의 영웅 II · 행운 (마크 하루). */
+    private static void reward(ServerLevel level, Player player) {
+        for (ItemStack s : List.of(new ItemStack(PerilRegistry.SHUN_ESSENCE.get()), new ItemStack(Items.ENCHANTED_GOLDEN_APPLE),
+                new ItemStack(Items.DIAMOND, 8), new ItemStack(Items.EMERALD, 16))) {
+            if (!player.getInventory().add(s)) player.drop(s, false);
+        }
+        player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 24000, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.LUCK, 24000, 0));
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.6, 0.8, 0.6, 0.02);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.tickCount % 10 == 0) {
+            level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 2.5, this.getZ(), 1, 0.6, 1.2, 0.6, 0.01);
+        }
+        if (this.talkStage >= 0) {
+            if (++this.talkTicks < LINE_TICKS) return;
+            this.talkTicks = 0;
+            this.talkStage++;
+            if (this.talkStage >= TALK.length) {
+                this.ascend(level);
+                return;
+            }
+            Player p = this.talkTo == null ? null : level.getPlayerByUUID(this.talkTo);
+            this.entityData.set(DATA_MODE, this.talkStage == 1 ? 2 : 0);
+            if (p != null) {
+                if (this.talkStage == 1) reward(level, p);
+                this.say(p, "message.animalfolklore.shun." + TALK[this.talkStage]);
             }
             return;
         }
-        // 체력이 문턱을 넘으면 노리는 상대가 없어도(멀리서 쏘였어도) 사흉을 부른다
-        if (this.called < CALL_AT.length && this.getHealth() <= this.getMaxHealth() * CALL_AT[this.called]) {
-            this.callPeril(level, target != null ? target : this.getLastHurtByMob());
-            return;
-        }
-        if (target == null || !target.isAlive()) return;
-        if (this.exileCooldown > 0) this.exileCooldown--;
-        if (this.songCooldown > 0) this.songCooldown--;
-        if (this.gazeCooldown > 0) this.gazeCooldown--;
-        if (this.exileCooldown == 0 && this.distanceToSqr(target) < 24 * 24) {
-            this.exileCooldown = 280;
-            this.startMode(2, 20);
-            this.playSound(PerilRegistry.SHUN_GONG.get(), 3.0f, 0.8f);
-        } else if (this.secondPhase && this.songCooldown == 0 && this.distanceToSqr(target) < 12 * 12) {
-            this.songCooldown = 240;
-            this.startMode(1, 40);
-            this.playSound(PerilRegistry.SHUN_SONG.get(), 3.0f, 1.0f);
-        } else if (this.secondPhase && this.gazeCooldown == 0 && this.hasLineOfSight(target)) {
-            this.gazeCooldown = 180;
-            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0), this);
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), this);
-            level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getEyeY(), target.getZ(), 15, 0.3, 0.3, 0.3, 0.02);
-            if (target instanceof ServerPlayer p) {
-                p.displayClientMessage(Component.translatable("message.animalfolklore.shun.gaze").withStyle(ChatFormatting.YELLOW), true);
-            }
-        }
-        if (this.tickCount % 20 == 0 && this.guarded(level)) {
-            level.sendParticles(ParticleTypes.WAX_ON, this.getX(), this.getY() + 2.0, this.getZ(), 6, 0.8, 1.2, 0.8, 0.0);
-        }
-    }
-
-    private void startMode(int mode, int ticks) {
-        this.entityData.set(DATA_MODE, mode);
-        this.modeTicks = ticks;
-    }
-
-    private void announce(ServerLevel level, String key, ChatFormatting color, Object... args) {
-        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(48))) {
-            p.displayClientMessage(Component.translatable(key, args).withStyle(color), false);
-        }
-    }
-
-    /** 사방 유배: 24블록 안 플레이어를 동서남북 중 한쪽 18블록 밖 땅 위로. */
-    private void exile(ServerLevel level) {
-        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24), q -> !q.isCreative() && !q.isSpectator())) {
-            int dir = this.random.nextInt(4);
-            int dx = dir == 0 ? 18 : dir == 1 ? -18 : 0, dz = dir == 2 ? 18 : dir == 3 ? -18 : 0;
-            int x = Mth.floor(p.getX()) + dx, z = Mth.floor(p.getZ()) + dz;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            if (y <= level.getMinY() + 1) continue;
-            level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.0, p.getZ(), 20, 0.3, 0.6, 0.3, 0.05);
-            p.teleportTo(x + 0.5, y, z + 0.5);
-            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
-            p.displayClientMessage(Component.translatable("message.animalfolklore.shun.exile." + dir).withStyle(ChatFormatting.YELLOW), true);
-        }
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.SHUN_GONG.get(), SoundSource.HOSTILE, 3.0f, 1.0f);
-    }
-
-    /** 남풍가: 둘레 10블록 플레이어를 밀쳐 내고, 불러낸 사흉을 돌본다. */
-    private void playSong(ServerLevel level) {
-        for (int i = 0; i < 48; i++) {
-            double a = i * Math.PI * 2 / 48;
-            level.sendParticles(ParticleTypes.NOTE, this.getX() + Math.cos(a) * 6, this.getY() + 0.5, this.getZ() + Math.sin(a) * 6, 1, 0, 0, 0, 1.0);
-        }
-        for (LivingEntity l : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10))) {
-            if (l instanceof Player p && !p.isCreative() && !p.isSpectator()) {
-                if (l.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
-                    Vec3 push = l.position().subtract(this.position()).multiply(1, 0, 1).normalize();
-                    l.push(push.x * 1.8, 0.6, push.z * 1.8);
-                    l.hurtMarked = true;
-                }
-            } else if (isVassal(l)) {
-                l.heal(40.0f);
-                level.sendParticles(ParticleTypes.HEART, l.getX(), l.getY() + l.getBbHeight(), l.getZ(), 4, 0.6, 0.3, 0.6, 0);
-            }
-        }
-    }
-
-    private void callPeril(ServerLevel level, @Nullable LivingEntity target) {
-        EntityType<? extends PerilBoss> type = PERILS.get(this.called).get();
-        this.called++;
-        PerilBoss peril = type.create(level, EntitySpawnReason.MOB_SUMMONED);
-        if (peril == null) return;
-        double a = this.random.nextDouble() * Math.PI * 2;
-        int x = Mth.floor(this.getX() + Math.cos(a) * 6), z = Mth.floor(this.getZ() + Math.sin(a) * 6);
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        peril.snapTo(x + 0.5, y, z + 0.5, this.getYRot(), 0.0f);
-        var hp = peril.getAttribute(Attributes.MAX_HEALTH);
-        if (hp != null) hp.setBaseValue(220.0);
-        peril.setHealth(220.0f);
-        peril.getPersistentData().putBoolean(VASSAL_KEY, true);
-        if (target != null) peril.setTarget(target);
-        peril.setPersistenceRequired();   // 싸우는 동안 사라지지 않게
-        level.addFreshEntity(peril);
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, peril.getX(), peril.getY() + 1.0, peril.getZ(), 40, 1.0, 1.0, 1.0, 0.05);
-        this.playSound(PerilRegistry.PERIL_ROAR.get(), 3.0f, 0.8f);
-        this.announce(level, "message.animalfolklore.shun.call", ChatFormatting.RED, type.getDescription());
-    }
-
-    public static boolean isVassal(Entity e) {
-        return e instanceof PerilBoss && e.getPersistentData().getBooleanOr(VASSAL_KEY, false);
-    }
-
-    private boolean guarded(ServerLevel level) {
-        return !level.getEntitiesOfClass(PerilBoss.class, this.getBoundingBox().inflate(48), e -> e.isAlive() && isVassal(e)).isEmpty();
+        if (--this.stay <= 0) this.ascend(level);
     }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (this.guarded(level)) amount *= 0.5f;
-        return super.hurtServer(level, source, amount);
-    }
-
-    /** 순임금이 불러낸 사흉은 아무것도 떨어뜨리지 않는다. */
-    public static void onDrops(LivingDropsEvent event) {
-        if (isVassal(event.getEntity())) event.setCanceled(true);
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(level, source, amount);
+        return false;
     }
 
     @Override
-    protected boolean showBar() {
-        return true;
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    protected void doPush(Entity entity) {
     }
 
     @Override
@@ -264,39 +249,31 @@ public class ShunEntity extends PerilBoss {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return BossEffects.canAffect(this, effect, java.util.Set.of());
+    public boolean isAffectedByPotions() {
+        return false;
     }
 
     @Override
-    public boolean addEffect(MobEffectInstance effect, @Nullable Entity source) {
-        MobEffectInstance halved = BossEffects.halved(effect);
-        boolean added = super.addEffect(halved, source);
-        if (added) BossEffects.onAdded(this, halved);
-        return added;
-    }
-
-    @Override
-    protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source) {
-        return net.minecraft.sounds.SoundEvents.IRON_GOLEM_HURT;
-    }
-
-    @Override
-    protected net.minecraft.sounds.SoundEvent getDeathSound() {
-        return PerilRegistry.SHUN_GONG.get();
+    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+        return false;
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
-        output.putInt("Called", this.called);
-        output.putBoolean("SecondPhase", this.secondPhase);
+        output.putInt("Stay", this.stay);
+        output.putInt("TalkStage", this.talkStage);
+        output.putInt("TalkTicks", this.talkTicks);
+        if (this.talkTo != null) output.putString("TalkTo", this.talkTo.toString());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        this.called = input.getIntOr("Called", 0);
-        this.secondPhase = input.getBooleanOr("SecondPhase", false);
+        this.stay = input.getIntOr("Stay", STAY);
+        this.talkStage = input.getIntOr("TalkStage", -1);
+        this.talkTicks = input.getIntOr("TalkTicks", 0);
+        String who = input.getStringOr("TalkTo", "");
+        this.talkTo = who.isEmpty() ? null : UUID.fromString(who);
     }
 }

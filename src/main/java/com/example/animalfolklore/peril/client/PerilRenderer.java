@@ -11,10 +11,10 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.Mob;
 
 /** 독립 중간보스 공용 렌더러. */
-public class PerilRenderer<T extends Monster> extends MobRenderer<T, PerilRenderState, EntityModel<PerilRenderState>> {
+public class PerilRenderer<T extends Mob> extends MobRenderer<T, PerilRenderState, EntityModel<PerilRenderState>> {
     private final Identifier texture;
     private final float scale;
 

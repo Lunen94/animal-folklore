@@ -13,8 +13,8 @@ import net.minecraft.util.Mth;
 
 /**
  * 순임금 모델 (텍스처 128x64, 렌더 1.9배 → 키 약 4.3블록): 면류관(평평한 판에 앞뒤로 구슬 줄)을 쓰고 긴 수염을 기른 임금.
- * 누런 곤룡포에 넓은 소매, 바닥까지 끌리는 치맛자락, 오른손에 옥홀을 단 홀. 남풍가 땐 두 팔을 앞으로 모아 금을 타고,
- * 유배를 내릴 땐 두 팔을 넓게 벌린다. 좌표계: Y=24 지면, 앞 -Z.
+ * 누런 곤룡포에 넓은 소매, 바닥까지 끌리는 치맛자락, 오른손에 옥홀을 단 홀. 증표를 받으면 두 팔을 앞으로 모아 오현금을 타고,
+ * 보상을 내릴 땐 두 팔을 넓게 벌린다. 좌표계: Y=24 지면, 앞 -Z.
  */
 public class ShunModel extends EntityModel<PerilRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("shun"), "main");
@@ -80,14 +80,14 @@ public class ShunModel extends EntityModel<PerilRenderState> {
         this.leftArm.zRot = -0.08f;
         this.scepter.xRot = 0.3f + 0.35f;
         if (s.mode == 1) {
-            // 남풍가: 두 팔을 앞으로 모아 오현금을 탄다
+            // 증표를 받고 오현금을 탄다
             float pluck = Mth.sin(age * 0.9f) * 0.12f;
             this.rightArm.xRot = -1.2f + pluck;
             this.leftArm.xRot = -1.2f - pluck;
             this.rightArm.zRot = -0.35f;
             this.leftArm.zRot = 0.35f;
         } else if (s.mode == 2) {
-            // 사방 유배: 두 팔을 넓게 벌려 든다
+            // 보상을 내리며 두 팔을 넓게 벌린다
             this.rightArm.xRot = -0.4f;
             this.leftArm.xRot = -0.4f;
             this.rightArm.zRot = 1.3f;

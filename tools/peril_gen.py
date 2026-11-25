@@ -184,7 +184,6 @@ def items():
     save_item("taotie_horn", blob(9404, lambda x, y: (BRONZE_L if (x + y) % 3 else VERD) if abs(x - (4 + y * 0.5)) <= 1.6 - y * 0.05 and 1 <= y <= 14 else None))
     save_item("humbaba_aura", blob(9405, lambda x, y: ((255, 240, 160) if math.hypot(x - 7.5, y - 7.5) < 2 else (236, 200, 90)) if math.hypot(x - 7.5, y - 7.5) < 6 and (math.hypot(x - 7.5, y - 7.5) < 2.5 or int(math.atan2(y - 7.5, x - 7.5) * 7 / math.pi) % 2 == 0) else None, (120, 90, 20)))
     save_item("garuda_feather", blob(9406, lambda x, y: ((180, 40, 40) if abs(x - y) == 0 else ((236, 190, 60) if (x + y) % 3 else (190, 140, 30))) if abs(x - y) <= 2 and 1 <= x <= 14 else None))
-    save_item("four_perils_seal", blob(9407, lambda x, y: (((226, 176, 70), (150, 60, 40), (110, 100, 84), BRONZE)[(x >= 8) + 2 * (y >= 8)] if not (6 <= x <= 9 and 6 <= y <= 9) else (220, 40, 40)) if (2 <= x <= 13 and 2 <= y <= 13) else None, (90, 60, 20)))
     save_item("shun_essence", blob(9408, lambda x, y: ((255, 250, 210) if math.hypot(x - 7.5, y - 7.5) < 2 else mix((246, 216, 110), (120, 200, 160), math.hypot(x - 7.5, y - 7.5) / 5.5)) if math.hypot(x - 7.5, y - 7.5) < 5.5 else None, (120, 90, 20)))
     for name, base, dark, spot in (("shun", (226, 180, 50), (34, 30, 34), (170, 40, 40)), ("hundun", (226, 176, 70), (210, 70, 40), (240, 120, 60)), ("qiongqi", (150, 60, 40), (40, 20, 20), (110, 40, 40)),
                                    ("taowu", (110, 100, 84), (76, 68, 56), (236, 226, 196)), ("taotie", BRONZE, VERD, (250, 230, 120)),
@@ -206,12 +205,7 @@ def data():
     loot("taotie", [drop(f"{NS}:taotie_horn", 2, 2), drop("minecraft:copper_ingot", 8, 16), drop("minecraft:emerald", 3, 6)])
     loot("humbaba", [drop(f"{NS}:humbaba_aura", 2, 2), drop("minecraft:spruce_log", 8, 16), drop("minecraft:moss_block", 4, 8)])
     loot("garuda", [drop(f"{NS}:garuda_feather", 2, 2), drop("minecraft:gold_ingot", 4, 8), drop("minecraft:feather", 6, 10)])
-    loot("shun", [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:shun_essence"}]}, drop("minecraft:gold_block", 2, 4), drop("minecraft:emerald", 8, 16)])
-    wjson(os.path.join(D, "recipe", "four_perils_seal.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
-        "pattern": ["GHG", "QDW", "GTG"],
-        "key": {"G": "minecraft:gold_block", "H": f"{NS}:hundun_heart", "Q": f"{NS}:qiongqi_wing", "D": "minecraft:diamond_block",
-                "W": f"{NS}:taowu_tusk", "T": f"{NS}:taotie_horn"},
-        "result": {"count": 1, "id": f"{NS}:four_perils_seal"}})
+    loot("shun", [])
     wjson(os.path.join(D, "tags", "entity_type", "serpents.json"), {"values": [f"{NS}:basilisk", f"{NS}:imugi", f"{NS}:azure_dragon"]})
 
     sp = os.path.join(A, "sounds.json")
@@ -255,17 +249,14 @@ LANG_KO = {
     "subtitles.animalfolklore.humbaba.roar": "훔바바가 포효함",
     "subtitles.animalfolklore.garuda.cry": "가루다가 외침",
     "entity.animalfolklore.shun": "순임금", "item.animalfolklore.shun_spawn_egg": "순임금 생성 알",
-    "item.animalfolklore.four_perils_seal": "사흉의 봉인",
-    "tooltip.animalfolklore.four_perils_seal.0": "혼돈·궁기·도올·도철을 사방 끝에 묶어 둔 봉인",
-    "tooltip.animalfolklore.four_perils_seal.1": "하늘이 트인 땅에 쓰면 봉인이 깨지고 순임금이 내려온다",
     "item.animalfolklore.shun_essence": "순임금의 진기", "tooltip.animalfolklore.shun_essence.0": "천하를 바로잡은 성군의 덕이 맺힌 구슬",
-    "message.animalfolklore.shun.arrive": "사흉의 봉인이 깨지자 순임금이 내려온다!",
-    "message.animalfolklore.shun.sky": "하늘이 트인 곳에서만 봉인을 깰 수 있다",
-    "message.animalfolklore.shun.call": "순임금이 유배 보냈던 %s을(를) 불러들였다!",
-    "message.animalfolklore.shun.song": "순임금이 오현금을 타며 남풍가를 부른다!",
-    "message.animalfolklore.shun.gaze": "겹눈동자가 너를 꿰뚫어 본다",
-    "message.animalfolklore.shun.exile.0": "동쪽 끝으로 유배되었다!", "message.animalfolklore.shun.exile.1": "서쪽 끝으로 유배되었다!",
-    "message.animalfolklore.shun.exile.2": "남쪽 끝으로 유배되었다!", "message.animalfolklore.shun.exile.3": "북쪽 끝으로 유배되었다!",
+    "message.animalfolklore.shun.arrive": "사흉의 증표에 이끌려 하늘에서 순임금이 내려온다",
+    "message.animalfolklore.shun.name": "<순임금> ",
+    "message.animalfolklore.shun.need": "사방 끝으로 쫓아낸 사흉이 다시 풀려났네. 아직 %s이(가) 모자라는군. 사흉의 증표 넷을 모두 가져와 주게.",
+    "message.animalfolklore.shun.thanks": "오오, 혼돈·궁기·도올·도철을 다시 봉인해 주었구먼. 참으로 고맙네.",
+    "message.animalfolklore.shun.reward": "천하를 대신해 내 작은 정성을 받아 주게.",
+    "message.animalfolklore.shun.warning": "하지만 사흉은 언젠가 또다시 사방의 끝을 빠져나올 걸세.",
+    "message.animalfolklore.shun.farewell": "그때가 오면, 다시 잘 부탁하네.",
     "subtitles.animalfolklore.shun.song": "오현금 소리",
     "subtitles.animalfolklore.shun.gong": "징이 울림",
 }
@@ -296,17 +287,14 @@ LANG_EN = {
     "subtitles.animalfolklore.humbaba.roar": "Humbaba roars",
     "subtitles.animalfolklore.garuda.cry": "Garuda cries",
     "entity.animalfolklore.shun": "Emperor Shun", "item.animalfolklore.shun_spawn_egg": "Emperor Shun Spawn Egg",
-    "item.animalfolklore.four_perils_seal": "Seal of the Four Perils",
-    "tooltip.animalfolklore.four_perils_seal.0": "A seal binding Hundun, Qiongqi, Taowu and Taotie at the four ends of the world",
-    "tooltip.animalfolklore.four_perils_seal.1": "Break it on open ground under the sky and Emperor Shun descends",
     "item.animalfolklore.shun_essence": "Essence of Emperor Shun", "tooltip.animalfolklore.shun_essence.0": "A bead holding the virtue of the sage king",
-    "message.animalfolklore.shun.arrive": "The seal breaks, and Emperor Shun descends!",
-    "message.animalfolklore.shun.sky": "The seal can only be broken under open sky",
-    "message.animalfolklore.shun.call": "Emperor Shun recalls the exiled %s!",
-    "message.animalfolklore.shun.song": "Emperor Shun plays the five-stringed zither and sings the Song of the South Wind!",
-    "message.animalfolklore.shun.gaze": "The double pupils see right through you",
-    "message.animalfolklore.shun.exile.0": "You are exiled to the far east!", "message.animalfolklore.shun.exile.1": "You are exiled to the far west!",
-    "message.animalfolklore.shun.exile.2": "You are exiled to the far south!", "message.animalfolklore.shun.exile.3": "You are exiled to the far north!",
+    "message.animalfolklore.shun.arrive": "Drawn by the tokens of the Four Perils, Emperor Shun descends from the sky",
+    "message.animalfolklore.shun.name": "<Emperor Shun> ",
+    "message.animalfolklore.shun.need": "The Four Perils I banished to the ends of the world have broken loose. You still lack %s. Bring me all four tokens.",
+    "message.animalfolklore.shun.thanks": "Ah, you have sealed Hundun, Qiongqi, Taowu and Taotie once more. I am truly grateful.",
+    "message.animalfolklore.shun.reward": "Accept this small token on behalf of all under heaven.",
+    "message.animalfolklore.shun.warning": "But someday the Four Perils will slip out of the ends of the world again.",
+    "message.animalfolklore.shun.farewell": "When that day comes, I will be counting on you once more.",
     "subtitles.animalfolklore.shun.song": "Zither plays",
     "subtitles.animalfolklore.shun.gong": "Gong sounds",
 }
