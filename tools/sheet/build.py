@@ -167,6 +167,9 @@ M = {
  "chanterelle": ("일반급", "중립", "러시아 민담 (체면 때문에 빠진 버섯)", "버섯 들판 1~2마리", "", "싸우지 않고 달아남, 전쟁 중인 군대를 피함", "", "", 3),
  "tsar_gorokh": ("엘리트급", "적대 (전쟁)", "러시아 민담 「버섯들의 전쟁」 (완두콩 차르)", "숲의 전쟁터에만 (보로비크와 함께)", "넉백 저항 60%",
     "홀 8 / 일제 사격(8~11초마다): 완두콩 다섯 알 흩뿌리기 + 16블록 안 완두콩 병사가 함께 쏨 / 10블록 안 모든 생물 공격", "", "엄폐물 뒤에서 병사부터", 30),
+ "ghoul": ("일반급", "적대", "아랍 설화 (사막의 식시귀 굴)", "사막의 밤 2~3마리", "",
+    "하이에나로 둔갑해 따라붙다 6블록 안·맞으면 정체를 드러냄(16블록 안 무리도) / 할퀴기 4 + 허기 10초 / 떨어진 고기를 먹고 체력 6 회복 / 처음 쓰러지면 3초 엎어져 있다가 한 번 더 치면 체력 10으로 되살아남(한 번)", "",
+    "쓰러지면 3초 기다리기, 썩은 살점을 던져 따돌리기", 6),
  "pea_soldier": ("일반급", "적대 (전쟁)", "러시아 민담 (완두콩 군대)", "숲의 전쟁터 4~6마리", "", "1.5초마다 완두콩 쏘기(3) / 10블록 안 모든 생물 공격", "", "가까이 붙으면 약함", 3),
  "fire_rat": ("상급 엘리트급", "중립", "중국 설화 (화완포의 쥐)", "네더(진홍 숲·네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 8마리 (64블록 안 한 마리씩, 초보 보호: 사흘 또는 방어 10)", "불·용암 면역",
     "건드리면 덤빔, 물면 12+불 3초 / 체력 절반 아래면 불길을 남기며 도망", "불붙음", "물·비·투척용 물병에 다침", 40),
@@ -176,13 +179,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -205,6 +208,7 @@ IT = {
  "boiled_peas": ("음식", "먹기", "단단한 완두콩을 화로·훈연기·모닥불에 익힘", "영양 6, 포만도 7.2. 먹으면 완두콩 껍질이 남음"),
  "pea_husk": ("재료", "제작대: 뼛가루 1", "삶은 완두콩을 먹고 남은 것", "비료(뼛가루) 재료"),
  "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
+ "ghoul_hide": ("몹 재료", "", "구울", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "fly_agaric_cap": ("몹 재료 / 음식", "먹기", "광대버섯", "일반급 재료. 먹으면 독 II 10초·멀미 15초"),
  "chanterelle": ("음식", "먹기", "꾀꼬리버섯", "영양 4"),
  "borovik_cap": ("음식", "먹기", "보로비크", "영양 10, 재생 II 10초"),
@@ -558,7 +562,7 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
