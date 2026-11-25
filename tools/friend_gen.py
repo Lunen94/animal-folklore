@@ -26,12 +26,12 @@ def simurgh():
     paint(T, 44, 0, 4, 6, 4, lambda k, x, y, w, h: GOLD if (x + y) % 3 == 0 else TEAL)
 
     def head(k, x, y, w, h):
-        if k in ("west", "east") and y == 2 and x in (1, 2): return (250, 230, 120) if x == 2 else (20, 20, 30)
-        if k == "north" and y == 2 and x in (1, 4): return (20, 20, 30)
+        if k in ("west", "east") and y == 2 and x in (1, 2): return (250, 230, 120) if x == (1 if k == "west" else 2) else (20, 20, 30)
+        if k == "north" and y == 2 and x in (0, 4): return (20, 20, 30)
         return GOLD if y < 2 else (TEAL if (x + y) % 4 else TEAL_D)
-    paint(T, 60, 0, 6, 6, 7, head)
-    paint(T, 86, 0, 2, 2, 3, lambda k, x, y, w, h: (230, 180, 60) if y == 0 else (190, 140, 40))
-    paint(T, 96, 0, 1, 5, 6, lambda k, x, y, w, h: (220, 60, 60) if y < 2 else GOLD)
+    paint(T, 60, 0, 5, 5, 6, head)
+    paint(T, 86, 0, 2, 3, 3, lambda k, x, y, w, h: (60, 50, 40) if y == h - 1 else (230, 180, 60) if y == 0 else (200, 150, 50))
+    paint(T, 96, 0, 1, 3, 5, lambda k, x, y, w, h: (220, 60, 60) if y == 0 else GOLD)
 
     def wing(k, x, y, w, h):
         if k in ("top", "bottom"):
@@ -61,8 +61,8 @@ def asena():
 
     def fur(x, y, k):
         if k == "bottom": return FUR_L
-        if (x * 3 + y * 2) % 7 == 0: return BLUE                              # 푸른 빛이 도는 털
-        return FUR_D if (x + y * 2) % 5 == 0 else FUR
+        if (x * 5 + y * 3) % 17 == 0: return BLUE                             # 푸른 빛이 도는 털
+        return FUR_D if (x + y * 3) % 9 == 0 else FUR
     paint(T, 0, 0, 8, 8, 14, lambda k, x, y, w, h: FUR_D if (k == "top" and x in (3, 4)) else fur(x, y, k))
     paint(T, 44, 0, 10, 10, 6, lambda k, x, y, w, h: FUR_L if (x + y) % 3 else FUR)
 
