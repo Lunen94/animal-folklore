@@ -38,7 +38,7 @@ public final class LegendRegistry {
                     b -> b.sized(1.2f, 1.2f).eyeHeight(0.9f).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<AnansiEntity>> ANANSI =
             ModEntities.ENTITY_TYPES.registerEntityType("anansi", AnansiEntity::new, MobCategory.MONSTER,
-                    b -> b.sized(1.4f, 0.9f).eyeHeight(0.7f).clientTrackingRange(10));
+                    b -> b.sized(1.6f, 1.1f).eyeHeight(0.9f).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<KelpieEntity>> KELPIE =
             ModEntities.ENTITY_TYPES.registerEntityType("kelpie", KelpieEntity::new, MobCategory.MONSTER,
                     b -> b.sized(1.4f, 1.6f).eyeHeight(1.5f).clientTrackingRange(10));

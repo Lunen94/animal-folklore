@@ -115,7 +115,7 @@ public final class SizeChart {
             s.grounded = true;
             return s;
         });
-        add("anansi", "anansi", 1f, AnansiModel.createBodyLayer(), AnansiModel::new, LegendRenderState::new);
+        add("anansi", "anansi", 1.5f, AnansiModel.createBodyLayer(), AnansiModel::new, LegendRenderState::new);
         add("kelpie", "kelpie", 1f, KelpieModel.createBodyLayer(), KelpieModel::new, LegendRenderState::new);
         add("troll", "troll", 1.6f, TrollModel.createBodyLayer(), TrollModel::new, LegendRenderState::new);
         add("werewolf", "werewolf", 1.15f, WerewolfModel.createBodyLayer(), WerewolfModel::new, LegendRenderState::new);

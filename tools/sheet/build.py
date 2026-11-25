@@ -167,6 +167,18 @@ M = {
  "chanterelle": ("일반급", "중립", "러시아 민담 (체면 때문에 빠진 버섯)", "버섯 들판 1~2마리", "", "싸우지 않고 달아남, 전쟁 중인 군대를 피함", "", "", 3),
  "tsar_gorokh": ("엘리트급", "적대 (전쟁)", "러시아 민담 「버섯들의 전쟁」 (완두콩 차르)", "숲의 전쟁터에만 (보로비크와 함께)", "넉백 저항 60%",
     "홀 8 / 일제 사격(8~11초마다): 완두콩 다섯 알 흩뿌리기 + 16블록 안 완두콩 병사가 함께 쏨 / 10블록 안 모든 생물 공격", "", "엄폐물 뒤에서 병사부터", 30),
+ "nue": ("엘리트급", "적대", "일본 『헤이케 이야기』 (원숭이 얼굴·너구리 몸·범 다리·뱀 꼬리)", "숲·대나무 숲의 밤, 하루 두 마리쯤 (초보 보호)", "날아다님(검은 구름), 낙하 피해 없음",
+    "머리 위를 맴돌다 내려와 할퀴기 10 (절반 확률 독 5초) / 앓게 하는 울음(12초): 20블록 나약함·채굴 피로 10초", "", "화살 피해 3배, 날 때 화살에 맞으면 6초 동안 땅으로 떨어짐", 30),
+ "anansi": ("엘리트급", "적대", "가나 아칸족 설화 (이야기를 얻어 낸 거미 꾀돌이)", "사바나·정글의 밤, 하루 두 마리쯤", "벽 타기",
+    "거미줄 뭉치(4초, 5~16블록): 구속 III 3초 + 거미줄 8초 / 할퀴기 7, 30% 확률로 가방 아이템 훔쳐 5초 달아남(쓰러뜨리면 돌려줌) / 체력 절반 아래 분신 둘(한 대에 사라짐)", "", "분신은 한 대면 사라짐", 30),
+ "kelpie": ("엘리트급", "중립", "스코틀랜드 설화 (물가의 말)", "강·늪·바닷가, 하루 두 마리쯤", "물속 호흡, 물속에서 초당 체력 1 회복",
+    "빈손 우클릭으로 태우고 3초 뒤 들러붙어 물속 바닥까지 가라앉음(탄 채로 세 번 때리면 떨쳐 냄, 20초) / 맞으면 걷어차기 12 / 굴레로 다른 켈피를 길들이면 주인만 타는 물속 탈것(물속 호흡)", "", "굴레를 얻어 길들이기", 30),
+ "troll": ("엘리트급", "적대", "북유럽 설화 (산의 거인)", "바람 부는 언덕·봉우리·숲 비탈·거대 타이가의 밤, 하루 두 마리쯤", "넉백 저항 80%, 초당 체력 1.5 회복",
+    "몽둥이 14 / 땅 내려치기(4블록 7 + 튕김) / 바위 던지기(6~22블록 9 + 밀쳐냄) / 낮에 햇빛을 5초 받으면 돌이 되어 쓰러짐(바위가 남음)", "", "불에 데면 10초 회복 못 함, 햇빛", 35),
+ "werewolf": ("엘리트급", "적대", "유럽 설화 (저주받은 늑대인간)", "숲·타이가·어두운 숲의 밤, 하루 두 마리쯤 (보름달엔 두 배)", "초당 체력 2 회복, 날이 밝으면 사라짐",
+    "덮치기(4~10블록) / 할퀴기 9 / 보름달: 빨라지고 공격 +50%, 울부짖어 늑대 둘 부름", "", "은(금) 무기 피해 2배 + 10초 회복 못 함", 30),
+ "ningen": ("엘리트급", "적대", "남극 바다 괴담 (하얀 거인)", "차가운·얼어붙은 깊은 바다의 밤, 배·헤엄치는 사람 곁에 하루 두 마리쯤", "물 밖으로 안 나옴, 익사·얼어붙음 무시, 넉백 100%",
+    "빙산인 척하다 14블록·맞으면 깨어남 / 끌어내리는 손(4블록): 8 + 배에서 끌어냄 + 속박 3초 / 냉기의 숨(10초): 둘레 바다를 얼리고 얼어붙음 5초·구속 II 4초", "", "뭍에서는 닿지 못함", 35),
  "gusnsae": ("일반급", "적대", "제주 설화 (주젱이를 쓴 요괴)", "비 오는 밤, 오버월드 어디나 1마리 (비가 그치면 사라짐)", "",
     "안 보고 있으면 6~20블록에서 등 뒤 2블록으로 옮겨 옴(5초) / 등 뒤에서 덮치면 눈가림 2초·속박 2초·멀미 5초 / 할퀴기 3", "", "뒤를 보이지 않기, 비 그치기 기다리기", 5),
  "nurikabe": ("일반급", "적대 (길막기)", "일본 규슈 설화 (밤길을 막는 벽)", "들판·숲·타이가·벚나무 숲의 밤 1", "넉백 100%, 단단한 벽(지나갈 수 없음)",
@@ -189,13 +201,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -219,6 +231,12 @@ IT = {
  "pea_husk": ("재료", "제작대: 뼛가루 1", "삶은 완두콩을 먹고 남은 것", "비료(뼛가루) 재료"),
  "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
  "ghoul_hide": ("몹 재료", "", "구울", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "nue_snake_scale": ("몹 재료 (엘리트)", "", "누에", "엘리트 재료 (아직 쓰는 곳 없음)"),
+ "anansi_story_silk": ("몹 재료 (엘리트)", "", "아난시", "엘리트 재료 (아직 쓰는 곳 없음)"),
+ "kelpie_bridle": ("도구", "다른 켈피에 우클릭", "켈피 (100%)", "켈피를 길들임: 주인만 탐, 물속에서 빠름, 타는 동안 물속 호흡"),
+ "troll_tusk": ("몹 재료 (엘리트)", "", "트롤", "엘리트 재료 (아직 쓰는 곳 없음)"),
+ "werewolf_pelt": ("몹 재료 (엘리트)", "", "늑대인간", "엘리트 재료 (아직 쓰는 곳 없음)"),
+ "ningen_ice_skin": ("몹 재료 (엘리트)", "", "닌겐", "엘리트 재료 (아직 쓰는 곳 없음)"),
  "gusnsae_wet_straw": ("몹 재료", "", "그슨새", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "nurikabe_plaster": ("몹 재료", "", "누리카베", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "egg_ghost_hair": ("몹 재료", "", "달걀귀신", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
@@ -591,10 +609,11 @@ for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/ne
         _natural.setdefault(b.split(":")[1], []).append(_n)
 _ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEncounters.java"), encoding="utf-8").read()
 _EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피",
-       "UMIBOZU": "우미보즈(엘리트)"}
-for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
+       "UMIBOZU": "우미보즈(엘리트)", "NUE": "누에(엘리트)", "ANANSI": "아난시(엘리트)", "KELPIE": "켈피(엘리트)", "TROLL": "트롤(엘리트)",
+       "WEREWOLF": "늑대인간(엘리트)", "NINGEN": "닌겐(엘리트)"}
+for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs|[\w.]*LegendRegistry)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
-        _elite.setdefault(b, []).append(_EN[_m.group(1)])
+        if _EN[_m.group(1)] not in _elite.setdefault(b, []): _elite[b].append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
        "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)", "sleeping_island": "잠든 섬 (아스피도켈론)"}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
