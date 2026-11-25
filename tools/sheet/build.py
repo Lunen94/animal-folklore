@@ -175,6 +175,22 @@ M = {
     "죽음의 눈빛: 1.5초 마주 보면 시듦 II 5초·구속 IV 3초·피해 6 / 독 숨결(6초, 앞 8블록 독 II 5초, 풀이 시듦) / 물기 10 + 독", "", "방패를 들고 마주 보면 되비쳐 피해 20 + 3초 기절", 40),
  "cockatrice": ("상급 엘리트급", "적대", "유럽 설화 (수탉 알에서 깬 괴물)", "들판·초원·숲의 밤, 하루 네 마리쯤", "낙하 피해 없음",
     "뛰어올라 덮치기(5초) / 쪼기 9 + 기절 1.5초·구속 III 3초 (같은 상대 6초에 한 번)", "", "8블록 안 닭: 피해 1.5배, 2초마다 피해 3, 굳히지 못하고 달아남", 40),
+ "hundun": ("중간보스급", "적대", "중국 『장자』·『산해경』 (얼굴 없는 사흉, 일곱 구멍을 뚫자 죽음)", "늪·맹그로브 늪, 하루 한 마리쯤 (초보 보호)", "넉백 100%, 낙하 피해 없음, 실명·어둠·눈가림 면역",
+    "뒤죽박죽 춤(12초): 6블록 안 플레이어를 사방으로 순간이동 + 멀미 / 덮쳐 내려찍기 14", "",
+    "투사체로 맞히면 구멍(초당 1개, 최대 7): 구멍마다 받는 피해 +15% / 일곱 개면 받는 피해 2배 + 초당 최대 체력 1% 잃음", 150),
+ "qiongqi": ("중간보스급", "적대", "중국 『산해경』 (날개 달린 범, 사흉)", "바람 부는 언덕·자갈 언덕·숲·돌 봉우리, 하루 한 마리쯤", "넉백 90%, 낙하 피해 없음",
+    "날아올라 덮치기(8초, 16) / 악을 도움(10초): 곁 몬스터 힘·신속 + 체력 6 회복 / 체력이 가득한 상대에게 +7", "", "곁의 몬스터부터 정리, 먼저 한 대 맞히고 싸우기", 150),
+ "taowu": ("중간보스급", "적대", "중국 『신이경』 (사람 얼굴·범 몸·멧돼지 엄니, 고집 센 사흉)", "악지·침식된 악지·나무 악지, 하루 한 마리쯤", "넉백 100%, 구속·느림·공중부양·기절 면역",
+    "들이받기(3초 돌진, 16 + 크게 밀침) / 꼬리 휘두르기 10", "", "돌진을 벽 앞에서 피하면 벽에 박혀 3초 멍함 (받는 피해 1.5배)", 150),
+ "taotie": ("중간보스급", "적대", "중국 청동기 무늬 (탐욕의 사흉)", "사바나·사바나 고원·평원·해바라기 평원, 하루 한 마리쯤", "넉백 100%",
+    "삼키기(12초마다 3초): 아이템·플레이어를 빨아들임, 아이템 하나에 체력 2·작은 몹은 체력 10 회복 / 입 앞의 플레이어 10 + 허기 II", "",
+    "열 번 삼키면 10초 동안 배불러 느려지고 받는 피해 1.5배 (길들인 동물·주민·이름 붙은 몹은 안 먹음)", 150),
+ "humbaba": ("중간보스급", "중립", "메소포타미아 『길가메시 서사시』 (삼나무 숲의 수호자)", "오래된 가문비·소나무 타이가·어두운 숲, 하루 한 마리쯤", "넉백 100%",
+    "48블록 안에서 통나무를 캐면 그 플레이어를 노림 / 포효: 느림·나약함 / 뿌리 묶기 8 + 구속 / 주먹 16", "",
+    "일곱 광휘: 6 이상 한 방은 피해 대신 광휘 한 겹을 벗기고, 약한 공격은 10%만 들어감 / 싸움이 없으면 15초마다 한 겹 회복", 150),
+ "garuda": ("중간보스급", "적대", "인도 신화 (새들의 왕, 뱀의 천적)", "정글·대나무 정글·드문 정글 하늘, 하루 한 마리쯤", "날아다님, 넉백 100%, 불 면역",
+    "뱀(바실리스크·이무기·청룡)을 먼저 노리고 피해 2배 / 내리꽂기 14 + 불 4초 / 날갯바람(10초): 밀쳐냄 + 공중부양", "",
+    "체력 30% 아래에서 한 번 암리타: 체력 30% 회복 + 저항 II", 150),
  "nue": ("엘리트급", "적대", "일본 『헤이케 이야기』 (원숭이 얼굴·너구리 몸·범 다리·뱀 꼬리)", "숲·대나무 숲의 밤, 하루 두 마리쯤 (초보 보호)", "날아다님(검은 구름), 낙하 피해 없음",
     "머리 위를 맴돌다 내려와 할퀴기 10 (절반 확률 독 5초) / 앓게 하는 울음(12초): 20블록 나약함·채굴 피로 10초", "", "화살 피해 3배, 날 때 화살에 맞으면 6초 동안 땅으로 떨어짐", 30),
  "anansi": ("엘리트급", "적대", "가나 아칸족 설화 (이야기를 얻어 낸 거미 꾀돌이)", "사바나·정글의 밤, 하루 두 마리쯤", "벽 타기",
@@ -209,13 +225,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -249,6 +265,12 @@ IT = {
  "mokele_mbembe_hide": ("몹 재료 (상급 엘리트)", "", "모켈레음벰베", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
  "basilisk_crest": ("몹 재료 (상급 엘리트)", "", "바실리스크", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
  "cockatrice_comb": ("몹 재료 (상급 엘리트)", "", "코카트리스", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
+ "hundun_heart": ("몹 재료 (중간보스)", "", "혼돈", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
+ "qiongqi_wing": ("몹 재료 (중간보스)", "", "궁기", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
+ "taowu_tusk": ("몹 재료 (중간보스)", "", "도올", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
+ "taotie_horn": ("몹 재료 (중간보스)", "", "도철", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
+ "humbaba_aura": ("몹 재료 (중간보스)", "", "훔바바", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
+ "garuda_feather": ("몹 재료 (중간보스)", "", "가루다", "독립 중간보스 재료 (아직 쓰는 곳 없음)"),
  "gusnsae_wet_straw": ("몹 재료", "", "그슨새", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "nurikabe_plaster": ("몹 재료", "", "누리카베", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "egg_ghost_hair": ("몹 재료", "", "달걀귀신", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
@@ -623,8 +645,9 @@ _ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEnco
 _EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피",
        "UMIBOZU": "우미보즈(엘리트)", "NUE": "누에(엘리트)", "ANANSI": "아난시(엘리트)", "KELPIE": "켈피(엘리트)", "TROLL": "트롤(엘리트)",
        "WEREWOLF": "늑대인간(엘리트)", "NINGEN": "닌겐(엘리트)",
-       "ROC": "로크(상급 엘리트)", "MOKELE_MBEMBE": "모켈레음벰베(상급 엘리트)", "BASILISK": "바실리스크(상급 엘리트)", "COCKATRICE": "코카트리스(상급 엘리트)"}
-for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs|[\w.]*LegendRegistry|[\w.]*BeastRegistry)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
+       "ROC": "로크(상급 엘리트)", "MOKELE_MBEMBE": "모켈레음벰베(상급 엘리트)", "BASILISK": "바실리스크(상급 엘리트)", "COCKATRICE": "코카트리스(상급 엘리트)",
+       "HUNDUN": "혼돈(중간보스)", "QIONGQI": "궁기(중간보스)", "TAOWU": "도올(중간보스)", "TAOTIE": "도철(중간보스)", "HUMBABA": "훔바바(중간보스)", "GARUDA": "가루다(중간보스)"}
+for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs|[\w.]*LegendRegistry|[\w.]*BeastRegistry|[\w.]*PerilRegistry)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
         if _EN[_m.group(1)] not in _elite.setdefault(b, []): _elite[b].append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
