@@ -15,6 +15,7 @@ import com.example.animalfolklore.nightfolk.client.*;
 import com.example.animalfolklore.legend.client.*;
 import com.example.animalfolklore.beast.client.*;
 import com.example.animalfolklore.peril.client.*;
+import com.example.animalfolklore.friend.client.*;
 import com.example.animalfolklore.ghoul.client.GhoulRenderState;
 import com.example.animalfolklore.mushroom.client.FolkRenderState;
 import com.example.animalfolklore.mushroom.client.MushroomFolkModel;
@@ -119,6 +120,9 @@ public final class SizeChart {
         add("taotie", "taotie", 2.2f, TaotieModel.createBodyLayer(), TaotieModel::new, PerilRenderState::new);
         add("humbaba", "humbaba", 1.8f, HumbabaModel.createBodyLayer(), HumbabaModel::new, PerilRenderState::new);
         add("garuda", "garuda", 1.6f, GarudaModel.createBodyLayer(), GarudaModel::new, PerilRenderState::new);
+        add("simurgh", "simurgh", 1.6f, SimurghModel.createBodyLayer(), SimurghModel::new, FriendRenderState::new);
+        add("asena", "asena", 1.3f, AsenaModel.createBodyLayer(), AsenaModel::new, FriendRenderState::new);
+        add("simurgh_totem", "simurgh_totem", 1.0f, SimurghTotemModel.createBodyLayer(), SimurghTotemModel::new, FriendRenderState::new);
         add("mokele_mbembe", "mokele_mbembe", 1.5f, MokeleModel.createBodyLayer(), MokeleModel::new, BeastRenderState::new);
         add("basilisk", "basilisk", 1.3f, BasiliskModel.createBodyLayer(), BasiliskModel::new, BeastRenderState::new);
         add("cockatrice", "cockatrice", 1.4f, CockatriceModel.createBodyLayer(), CockatriceModel::new, BeastRenderState::new);

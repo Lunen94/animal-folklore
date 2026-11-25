@@ -533,5 +533,40 @@
         "attenuation_distance": 96
       }
     ]
+  },
+  "entity.simurgh.call": {
+    "subtitle": "subtitles.animalfolklore.simurgh.call",
+    "sounds": [
+      {
+        "name": "animalfolklore:friend/simurgh_call1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "animalfolklore:friend/simurgh_call2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.asena.howl": {
+    "subtitle": "subtitles.animalfolklore.asena.howl",
+    "sounds": [
+      {
+        "name": "animalfolklore:friend/asena_howl1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "animalfolklore:friend/asena_howl2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.simurgh_totem.chime": {
+    "subtitle": "subtitles.animalfolklore.simurgh_totem.chime",
+    "sounds": [
+      {
+        "name": "animalfolklore:friend/totem_chime",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

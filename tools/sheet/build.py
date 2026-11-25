@@ -629,7 +629,7 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",), "gusnsae": ("그슨새",), "nurikabe": ("누리카베",), "egg_ghost": ("달걀귀신",), "popobawa": ("포포바와",), "wendigo": ("웬디고",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",), "gusnsae": ("그슨새",), "nurikabe": ("누리카베",), "egg_ghost": ("달걀귀신",), "popobawa": ("포포바와",), "wendigo": ("웬디고",), "simurgh": ("시무르그",), "asena": ("아세나",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
