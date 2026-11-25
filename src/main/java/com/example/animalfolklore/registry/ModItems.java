@@ -559,6 +559,7 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.palace.PalaceRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.mushroom.MushroomRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.ghoul.GhoulRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.nightfolk.NightfolkRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.qilin.QilinRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.gear.GearRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.pet.PetRegistry.tabItems()) output.accept(it.get());

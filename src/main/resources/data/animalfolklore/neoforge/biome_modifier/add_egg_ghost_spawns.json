@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:cherry_grove",
+    "minecraft:taiga"
+  ],
+  "spawners": {
+    "type": "animalfolklore:egg_ghost",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
