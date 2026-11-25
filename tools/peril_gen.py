@@ -138,9 +138,9 @@ def shun():
     SKIN, SKIN_D, BEARD = (214, 170, 130), (180, 136, 100), (60, 56, 56)
 
     def robe(x, y, k):
-        if (x * 3 + y * 5) % 23 == 0 or (x * 5 + y * 3) % 29 == 0: return RED          # 붉은 용 비늘 무늬
-        if (x + 2 * y) % 11 == 0: return YEL_L
-        return YEL if (x + y) % 5 else YEL_D
+        if (x * 3 + y * 5) % 31 == 0: return RED                                     # 드문드문 붉은 용 무늬
+        if (x * 7 + y * 3) % 13 == 0: return YEL_D
+        return YEL_L if (x + 2 * y) % 17 == 0 else YEL
 
     def head(k, x, y, w, h):
         if k == "north":
