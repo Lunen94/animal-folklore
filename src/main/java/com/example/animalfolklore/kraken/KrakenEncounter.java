@@ -11,11 +11,11 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.phys.Vec3;
 
-/** 깊은 바다에서 배를 몰면 30초마다 12% 확률로 크라켄이 나타난다 (둘레 128블록에 이미 있으면 안 나온다). */
+/** 깊은 바다에서 배를 몰면 30초마다 1% 확률로 (배를 몰고 마크 사흘쯤에 한 번) 크라켄이 나타난다 (둘레 128블록에 이미 있으면 안 나온다). */
 public final class KrakenEncounter {
     private KrakenEncounter() {}
 
-    public static final float CHANCE = 0.12f;
+    public static final float CHANCE = 0.01f;
 
     public static void check(ServerLevel level, ShipEntity ship) {
         if (!level.getBiome(ship.blockPosition()).is(BiomeTags.IS_DEEP_OCEAN) || level.getRandom().nextFloat() >= CHANCE) return;

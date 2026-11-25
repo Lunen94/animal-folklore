@@ -16,13 +16,13 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 밤바다(19시~새벽 5시)에서 배를 몰면 30초마다 15% 확률로 칼레우체가 안개 속에서 나타난다.
+ * 밤바다(19시~새벽 5시)에서 배를 몰면 30초마다 10% 확률로 칼레우체가 안개 속에서 나타난다.
  * 둘레 256블록에 이미 있으면 안 나오고, 한 사람 기준 마크 하루에 한 번.
  */
 public final class CaleucheEncounter {
     private CaleucheEncounter() {}
 
-    public static final float CHANCE = 0.15f;
+    public static final float CHANCE = 0.10f;
     private static final String LAST = "animalfolklore:caleuche_last";
 
     public static boolean isNight(ServerLevel level) {

@@ -31,18 +31,23 @@ import org.jetbrains.annotations.Nullable;
 /**
  * 상급 엘리트 만남: 바닐라 자연 생성(무게 추첨) 대신, 그 몹의 지역에 있는 플레이어 곁(16~32블록)에 직접 불러낸다.
  * <ul>
- *   <li>지역에 머물면 마인크래프트 하루(20분)에 약 <b>8마리</b>를 만난다.
- *       밤에만 나오는 몹은 어두운 동안(약 10분)에 8마리, 네더·깊은 동굴은 하루 내내 나눠서 8마리.</li>
+ *   <li>상급 엘리트: 지역에 머물면 마인크래프트 하루(20분)에 약 <b>2마리</b> (1~3마리).
+ *       밤에만 나오는 몹은 어두운 동안(약 10분)에, 네더·깊은 동굴은 하루 내내 나눠서.</li>
  *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
  *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
- *   <li>엘리트(우미보즈·누에·아난시·켈피·트롤·늑대인간·닌겐)는 하루 두 마리쯤 (늑대인간은 보름달 밤에 두 배).</li>
- *   <li>중간보스인 라이주와 필방은 하루 한두 번만, 라이주는 뇌우 칠 때만 나온다 (자리는 사방신의 제단, MidbossLair).</li>
+ *   <li>엘리트(우미보즈·누에·아난시·켈피·트롤·늑대인간·닌겐)는 하루 네 마리쯤으로 종종 보인다 (늑대인간은 보름달 밤에 두 배).</li>
+ *   <li>중간보스(필방·사흉·훔바바·가루다)는 그 지역에 머물러도 사흘에 한 번쯤. 라이주는 뇌우 칠 때만, 뇌우 치는 밤 한 번에 한 번쯤
+ *       (사방신 제단의 중간보스 자리는 MidbossLair, 쓰러지면 7일 뒤).</li>
  *   <li>평화로움·창작·관전에서는 나오지 않는다. 주작의 화산 둥지 안 화서·살라만더는 구조물 생성 규칙을 그대로 따른다.</li>
  * </ul>
  */
 public final class EliteEncounters {
-    /** 하루에 만나는 수. */
-    public static final double PER_DAY = 8.0;
+    /** 하루에 만나는 수: 상급 엘리트 (기본값). */
+    public static final double PER_DAY = 2.0;
+    /** 엘리트: 종종 보인다. */
+    public static final double ELITE_PER_DAY = 4.0;
+    /** 중간보스: 며칠에 한 번 (사흘에 한 번쯤). */
+    public static final double MIDBOSS_PER_DAY = 1.0 / 3.0;
     /** 살피는 간격 (틱). */
     private static final int INTERVAL = 100;
     /** 밤(몹이 나올 만큼 어두운 시간)의 길이와 하루의 길이 (틱). */
@@ -72,7 +77,7 @@ public final class EliteEncounters {
             new Encounter(ModEntities.SALAMANDER, Level.NETHER, biomes("nether_wastes", "basalt_deltas"), Where.NETHER_LAVA, false, false),
             // 주작의 중간보스 필방: 악지에 하루 한 번쯤 (자리는 화산 둥지, MidbossLair)
             new Encounter(com.example.animalfolklore.midboss.MidbossRegistry.BIFANG, Level.OVERWORLD, biomes("badlands", "eroded_badlands",
-                    "wooded_badlands"), Where.AIR, false, false, 1.0, p -> true),
+                    "wooded_badlands"), Where.AIR, false, false, MIDBOSS_PER_DAY, p -> true),
             // 백호: 불가사리(깊은 동굴, 어느 지역이든)·장산범(산)
             new Encounter(ModEntities.BULGASARI, Level.OVERWORLD, Set.of(), Where.CAVE, false, false),
             new Encounter(ModEntities.JANGSANBEOM, Level.OVERWORLD, biomes("meadow", "grove", "snowy_slopes", "jagged_peaks", "frozen_peaks",
@@ -84,48 +89,48 @@ public final class EliteEncounters {
                     "cold_ocean", "lukewarm_ocean", "deep_ocean", "deep_cold_ocean", "deep_lukewarm_ocean"), Where.WATER, true, false),
             // 청룡: 라이주(중간보스, 들판·숲의 뇌우 치는 밤에만 드물게 · 자리는 하늘섬 아래 승천 연못)·하피(바람 부는 산)
             new Encounter(ModEntities.RAIJU, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "savanna", "savanna_plateau",
-                    "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, false, 2.0,
+                    "forest", "birch_forest", "taiga", "windswept_hills", "cherry_grove", "river"), Where.SURFACE, true, false, 1.0,
                     p -> p.level().isThundering() && p.level().getEntitiesOfClass(AzureDragonEntity.class, p.getBoundingBox().inflate(160)).isEmpty()),
             new Encounter(ModEntities.HARPY, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
                     "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false),
             // 우미보즈 (엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 2마리쯤
             new Encounter(com.example.animalfolklore.sea.SeaMobs.UMIBOZU, Level.OVERWORLD, biomes("deep_ocean", "deep_cold_ocean",
-                    "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, 2.0,
+                    "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, ELITE_PER_DAY,
                     p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
             // 세계의 엘리트 요괴 (하루 두 마리쯤): 누에·아난시·켈피·트롤·늑대인간(보름달엔 두 배)·닌겐
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.NUE, Level.OVERWORLD, biomes("forest", "flower_forest", "birch_forest", "old_growth_birch_forest", "dark_forest",
-                    "cherry_grove", "bamboo_jungle"), Where.AIR, true, false, 2.0, p -> true),
+                    "cherry_grove", "bamboo_jungle"), Where.AIR, true, false, ELITE_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.ANANSI, Level.OVERWORLD, biomes("savanna", "savanna_plateau", "windswept_savanna", "jungle", "sparse_jungle",
-                    "bamboo_jungle"), Where.SURFACE, true, false, 2.0, p -> true),
+                    "bamboo_jungle"), Where.SURFACE, true, false, ELITE_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.KELPIE, Level.OVERWORLD, biomes("river", "frozen_river", "swamp", "mangrove_swamp", "beach", "stony_shore"),
-                    Where.SURFACE, false, false, 2.0, p -> true),
+                    Where.SURFACE, false, false, ELITE_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.TROLL, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_peaks",
-                    "jagged_peaks", "frozen_peaks", "grove", "snowy_slopes", "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> true),
+                    "jagged_peaks", "frozen_peaks", "grove", "snowy_slopes", "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, ELITE_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.WEREWOLF, Level.OVERWORLD, biomes("forest", "birch_forest", "dark_forest", "taiga", "snowy_taiga",
-                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> true),
+                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, ELITE_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.WEREWOLF, Level.OVERWORLD, biomes("forest", "birch_forest", "dark_forest", "taiga", "snowy_taiga",
-                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, 2.0, p -> com.example.animalfolklore.legend.LegendRegistry.fullMoon(p.level())),
+                    "old_growth_spruce_taiga", "old_growth_pine_taiga"), Where.SURFACE, true, false, ELITE_PER_DAY, p -> com.example.animalfolklore.legend.LegendRegistry.fullMoon(p.level())),
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.NINGEN, Level.OVERWORLD, biomes("frozen_ocean", "deep_frozen_ocean", "cold_ocean", "deep_cold_ocean"),
-                    Where.DEEP_WATER, true, false, 2.0,
+                    Where.DEEP_WATER, true, false, ELITE_PER_DAY,
                     p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
             // 전설의 괴수 (상급 엘리트, 하루 네 마리쯤): 로크(낮 하늘)·모켈레음벰베(물가)·바실리스크·코카트리스(밤)
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.ROC, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands", "windswept_hills",
-                    "windswept_gravelly_hills", "stony_peaks", "jagged_peaks"), Where.AIR, false, false, 4.0, p -> com.example.animalfolklore.beast.BeastRegistry.isDay(p.level())),
+                    "windswept_gravelly_hills", "stony_peaks", "jagged_peaks"), Where.AIR, false, false, PER_DAY, p -> com.example.animalfolklore.beast.BeastRegistry.isDay(p.level())),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.MOKELE_MBEMBE, Level.OVERWORLD, biomes("swamp", "mangrove_swamp", "jungle", "sparse_jungle", "river"),
-                    Where.SURFACE, false, false, 4.0, p -> true),
+                    Where.SURFACE, false, false, PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.BASILISK, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands"),
-                    Where.SURFACE, true, false, 4.0, p -> true),
+                    Where.SURFACE, true, false, PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.COCKATRICE, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "forest", "flower_forest"),
-                    Where.SURFACE, true, false, 4.0, p -> true),
-            // 독립 중간보스 (하루 한 번쯤): 사흉·훔바바·가루다
-            new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUNDUN, Level.OVERWORLD, biomes("swamp", "mangrove_swamp"), Where.SURFACE, false, false, 1.0, p -> true),
+                    Where.SURFACE, true, false, PER_DAY, p -> true),
+            // 독립 중간보스 (사흘에 한 번쯤): 사흉·훔바바·가루다
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUNDUN, Level.OVERWORLD, biomes("swamp", "mangrove_swamp"), Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.peril.PerilRegistry.QIONGQI, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_peaks"),
-                    Where.SURFACE, false, false, 1.0, p -> true),
-            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOWU, Level.OVERWORLD, biomes("badlands", "eroded_badlands", "wooded_badlands"), Where.SURFACE, false, false, 1.0, p -> true),
-            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOTIE, Level.OVERWORLD, biomes("savanna", "savanna_plateau", "plains", "sunflower_plains"), Where.SURFACE, false, false, 1.0, p -> true),
+                    Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOWU, Level.OVERWORLD, biomes("badlands", "eroded_badlands", "wooded_badlands"), Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.TAOTIE, Level.OVERWORLD, biomes("savanna", "savanna_plateau", "plains", "sunflower_plains"), Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUMBABA, Level.OVERWORLD, biomes("old_growth_spruce_taiga", "old_growth_pine_taiga", "dark_forest"),
-                    Where.SURFACE, false, false, 1.0, p -> true),
-            new Encounter(com.example.animalfolklore.peril.PerilRegistry.GARUDA, Level.OVERWORLD, biomes("jungle", "bamboo_jungle", "sparse_jungle"), Where.AIR, false, false, 1.0, p -> true));
+                    Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.GARUDA, Level.OVERWORLD, biomes("jungle", "bamboo_jungle", "sparse_jungle"), Where.AIR, false, false, MIDBOSS_PER_DAY, p -> true));
 
     private EliteEncounters() {
     }
