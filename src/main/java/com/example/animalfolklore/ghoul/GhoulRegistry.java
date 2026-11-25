@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class GhoulRegistry {
     private GhoulRegistry() {}
 
-    /** 하이에나 모습(기본) 0.8 x 1.1. 정체를 드러내면 GhoulEntity.GHOUL_SIZE (0.7 x 1.8). */
+    /** 하이에나 모습(기본) 0.8 x 1.1. 정체를 드러내면 GhoulEntity.GHOUL_SIZE (0.95 x 1.65). */
     public static final DeferredHolder<EntityType<?>, EntityType<GhoulEntity>> GHOUL =
             ModEntities.ENTITY_TYPES.registerEntityType("ghoul", GhoulEntity::new, MobCategory.MONSTER,
                     b -> b.sized(0.8f, 1.1f).eyeHeight(0.85f).clientTrackingRange(10));

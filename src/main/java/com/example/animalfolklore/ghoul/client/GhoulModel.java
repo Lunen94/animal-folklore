@@ -15,7 +15,8 @@ import net.minecraft.util.Mth;
  * 구울 모델 (텍스처 128x64): 한 모델에 두 모습.
  * <ul>
  *   <li>{@code hyena}: 둔갑한 점박이 하이에나 (어깨가 높고 엉덩이가 낮은 네 발 짐승, 갈기, 둥근 귀). 텍스처 오른쪽 절반.</li>
- *   <li>{@code ghoul}: 정체 — 앞으로 구부정하게 선 깡마른 잿빛 식시귀, 땅에 닿을 듯 긴 팔과 검은 손톱, 앞으로 튀어나온 입. 텍스처 왼쪽 절반.</li>
+ *   <li>{@code ghoul}: 정체 — 등이 솟도록 몸을 푹 숙인 덩치 큰 잿빛 식시귀. 천을 감은 굵고 긴 팔로 땅을 짚고, 어깨·등·팔꿈치에 뼈 가시,
+ *       해골 같은 얼굴에 벌어진 턱과 늘어진 혀, 헝클어진 긴 머리. 텍스처 왼쪽 절반.</li>
  * </ul>
  * 두 묶음 모두 땅(Y 24)을 축으로 두어, 엎어질 때 묶음째 옆으로 눕힌다.
  * 좌표계: Y가 아래로 증가하고 Y=24가 지면, 모델의 앞쪽은 -Z. 아래 좌표는 묶음 기준(지면 = 0).
@@ -23,8 +24,16 @@ import net.minecraft.util.Mth;
 public class GhoulModel extends EntityModel<GhoulRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("ghoul"), "main");
 
-    private static final float LEAN = 0.55f;          // 구울 몸통 앞 숙임
-    private static final float ARM_BASE = -LEAN - 0.25f;
+    private static final float BELLY_LEAN = 0.5f;
+    private static final float CHEST_LEAN = 0.45f;
+    private static final float LEAN = BELLY_LEAN + CHEST_LEAN;     // 가슴이 숙인 각도 (합)
+    private static final float HEAD_BASE = -LEAN;                  // 머리는 정면을 보도록
+    private static final float ARM_BASE = -LEAN - 0.5f;            // 위팔: 앞으로 비스듬히
+    private static final float ELBOW = 0.2f;
+    private static final float WRIST = 0.3f;
+    private static final float JAW_BASE = 0.3f;
+    private static final float THIGH = -0.45f;
+    private static final float KNEE = 0.85f;
 
     private final ModelPart hyena;
     private final ModelPart hBody;
@@ -33,9 +42,11 @@ public class GhoulModel extends EntityModel<GhoulRenderState> {
     private final ModelPart hFrontRight, hFrontLeft, hHindRight, hHindLeft;
 
     private final ModelPart ghoul;
-    private final ModelPart torso;
+    private final ModelPart chest;
     private final ModelPart head;
-    private final ModelPart rightArm, leftArm, rightLeg, leftLeg;
+    private final ModelPart jaw;
+    private final ModelPart tongue;
+    private final ModelPart rightArm, leftArm, rightForearm, leftForearm, rightLeg, leftLeg;
 
     public GhoulModel(ModelPart root) {
         super(root);
@@ -49,10 +60,14 @@ public class GhoulModel extends EntityModel<GhoulRenderState> {
         this.hHindLeft = this.hyena.getChild("hind_left_leg");
 
         this.ghoul = root.getChild("ghoul");
-        this.torso = this.ghoul.getChild("torso");
-        this.head = this.torso.getChild("head");
-        this.rightArm = this.torso.getChild("right_arm");
-        this.leftArm = this.torso.getChild("left_arm");
+        this.chest = this.ghoul.getChild("belly").getChild("chest");
+        this.head = this.chest.getChild("head");
+        this.jaw = this.head.getChild("jaw");
+        this.tongue = this.jaw.getChild("tongue");
+        this.rightArm = this.chest.getChild("right_arm");
+        this.leftArm = this.chest.getChild("left_arm");
+        this.rightForearm = this.rightArm.getChild("right_forearm");
+        this.leftForearm = this.leftArm.getChild("left_forearm");
         this.rightLeg = this.ghoul.getChild("right_leg");
         this.leftLeg = this.ghoul.getChild("left_leg");
     }
@@ -98,48 +113,82 @@ public class GhoulModel extends EntityModel<GhoulRenderState> {
                 PartPose.offsetAndRotation(0.0f, -13.0f, 6.0f, 0.5f, 0.0f, 0.0f));
 
         // ---------------- 구울 (텍스처 x 0~63) ----------------
+        // 덩치 큰 몸을 앞으로 푹 숙이고(굽은 등이 솟음), 굵고 긴 팔로 땅을 짚는다. 팔뚝·정강이엔 해진 천을 감았다.
         PartDefinition gh = root.addOrReplaceChild("ghoul", CubeListBuilder.create(), PartPose.offset(0.0f, 24.0f, 0.0f));
-        // 몸통: 엉덩이(지면 위 12)를 축으로 앞으로 숙임. 갈비뼈가 드러난 잿빛 몸
-        PartDefinition torso = gh.addOrReplaceChild("torso",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -12.0f, -2.0f, 8.0f, 12.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, -12.0f, 1.0f, LEAN, 0.0f, 0.0f));
-        // 너덜너덜한 허리 천
-        torso.addOrReplaceChild("loincloth",
-                CubeListBuilder.create().texOffs(26, 16).addBox(-4.5f, -3.0f, -2.5f, 9.0f, 4.0f, 5.0f),
+        PartDefinition belly = gh.addOrReplaceChild("belly",
+                CubeListBuilder.create().texOffs(34, 0).addBox(-3.5f, -6.0f, -2.5f, 7.0f, 6.0f, 5.0f),
+                PartPose.offsetAndRotation(0.0f, -11.0f, 2.0f, BELLY_LEAN, 0.0f, 0.0f));
+        belly.addOrReplaceChild("loincloth",
+                CubeListBuilder.create().texOffs(0, 45).addBox(-4.0f, -1.0f, -3.0f, 8.0f, 5.0f, 6.0f),
+                PartPose.rotation(-BELLY_LEAN, 0.0f, 0.0f));
+        PartDefinition chest = belly.addOrReplaceChild("chest",
+                CubeListBuilder.create().texOffs(0, 0).addBox(-5.0f, -9.0f, -3.5f, 10.0f, 9.0f, 7.0f),
+                PartPose.offsetAndRotation(0.0f, -6.0f, 0.0f, CHEST_LEAN, 0.0f, 0.0f));
+        // 어깨·등에서 뼈 가시가 뚫고 나왔다
+        chest.addOrReplaceChild("right_shoulder_spike", CubeListBuilder.create().texOffs(58, 6).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
+                PartPose.offsetAndRotation(-5.0f, -7.5f, 0.5f, 0.3f, 0.0f, -0.45f));
+        chest.addOrReplaceChild("left_shoulder_spike", CubeListBuilder.create().texOffs(58, 6).mirror().addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
+                PartPose.offsetAndRotation(5.0f, -7.5f, 0.5f, 0.3f, 0.0f, 0.45f));
+        chest.addOrReplaceChild("back_spike_1", CubeListBuilder.create().texOffs(58, 6).addBox(-0.5f, -3.0f, -0.5f, 1.0f, 3.0f, 1.0f),
+                PartPose.offsetAndRotation(-1.5f, -8.0f, 3.0f, 0.9f, 0.0f, -0.2f));
+        chest.addOrReplaceChild("back_spike_2", CubeListBuilder.create().texOffs(58, 6).addBox(-0.5f, -3.0f, -0.5f, 1.0f, 3.0f, 1.0f),
+                PartPose.offsetAndRotation(1.5f, -5.0f, 3.5f, 1.0f, 0.0f, 0.2f));
+        // 머리: 굽은 어깨 아래로 내려와 앞을 노려본다. 해골 같은 얼굴, 벌어진 턱, 늘어진 혀, 헝클어진 긴 머리
+        PartDefinition head = chest.addOrReplaceChild("head",
+                CubeListBuilder.create().texOffs(0, 16).addBox(-3.0f, -4.0f, -6.0f, 6.0f, 6.0f, 6.0f),
+                PartPose.offsetAndRotation(0.0f, -6.0f, -4.0f, HEAD_BASE, 0.0f, 0.0f));
+        head.addOrReplaceChild("hair",
+                CubeListBuilder.create().texOffs(0, 28).addBox(-3.5f, -4.5f, -4.0f, 7.0f, 9.0f, 5.0f),
                 PartPose.ZERO);
-        // 머리: 몸통 꼭대기에서 앞을 보도록 숙임을 되돌림. 앞으로 튀어나온 입, 뾰족한 귀
-        PartDefinition head = torso.addOrReplaceChild("head",
-                CubeListBuilder.create()
-                        .texOffs(24, 0).addBox(-3.0f, -6.0f, -4.0f, 6.0f, 6.0f, 6.0f)
-                        .texOffs(48, 0).addBox(-2.0f, -2.5f, -7.0f, 4.0f, 2.0f, 3.0f),
-                PartPose.offsetAndRotation(0.0f, -12.0f, 0.0f, -LEAN, 0.0f, 0.0f));
-        head.addOrReplaceChild("right_ear",
-                CubeListBuilder.create().texOffs(48, 6).addBox(-0.5f, -3.0f, -1.0f, 1.0f, 3.0f, 2.0f),
-                PartPose.offsetAndRotation(-3.0f, -4.5f, -0.5f, -0.2f, 0.0f, -0.45f));
-        head.addOrReplaceChild("left_ear",
-                CubeListBuilder.create().texOffs(48, 6).mirror().addBox(-0.5f, -3.0f, -1.0f, 1.0f, 3.0f, 2.0f),
-                PartPose.offsetAndRotation(3.0f, -4.5f, -0.5f, -0.2f, 0.0f, 0.45f));
-        // 땅에 닿을 듯 긴 팔 + 검은 손톱
-        PartDefinition ra = torso.addOrReplaceChild("right_arm",
-                CubeListBuilder.create().texOffs(0, 16).addBox(-1.0f, -1.0f, -1.0f, 2.0f, 15.0f, 2.0f),
-                PartPose.offsetAndRotation(-5.0f, -11.0f, 0.0f, ARM_BASE, 0.0f, 0.1f));
-        ra.addOrReplaceChild("right_claws",
-                CubeListBuilder.create().texOffs(20, 16).addBox(-1.0f, 0.0f, -1.2f, 2.0f, 3.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, 14.0f, 0.0f, -0.3f, 0.0f, 0.0f));
-        PartDefinition la = torso.addOrReplaceChild("left_arm",
-                CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-1.0f, -1.0f, -1.0f, 2.0f, 15.0f, 2.0f),
-                PartPose.offsetAndRotation(5.0f, -11.0f, 0.0f, ARM_BASE, 0.0f, -0.1f));
-        la.addOrReplaceChild("left_claws",
-                CubeListBuilder.create().texOffs(20, 16).mirror().addBox(-1.0f, 0.0f, -1.2f, 2.0f, 3.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, 14.0f, 0.0f, -0.3f, 0.0f, 0.0f));
-        gh.addOrReplaceChild("right_leg",
-                CubeListBuilder.create().texOffs(8, 16).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 12.0f, 3.0f),
-                PartPose.offset(-2.2f, -12.0f, 1.0f));
-        gh.addOrReplaceChild("left_leg",
-                CubeListBuilder.create().texOffs(8, 16).mirror().addBox(-1.5f, 0.0f, -1.5f, 3.0f, 12.0f, 3.0f),
-                PartPose.offset(2.2f, -12.0f, 1.0f));
+        PartDefinition jaw = head.addOrReplaceChild("jaw",
+                CubeListBuilder.create().texOffs(24, 16).addBox(-2.5f, 0.0f, -5.0f, 5.0f, 2.0f, 5.0f),
+                PartPose.offsetAndRotation(0.0f, 2.0f, -1.0f, JAW_BASE, 0.0f, 0.0f));
+        jaw.addOrReplaceChild("tongue",
+                CubeListBuilder.create().texOffs(28, 45).addBox(-1.0f, 0.0f, -0.5f, 2.0f, 5.0f, 1.0f),
+                PartPose.offsetAndRotation(0.0f, 1.0f, -4.0f, 0.2f, 0.0f, 0.0f));
+        arm(chest, "right", -1);
+        arm(chest, "left", 1);
+        leg(gh, "right", -1);
+        leg(gh, "left", 1);
 
         return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    /** 굵고 긴 팔: 위팔 → 천 감은 팔뚝(팔꿈치 뼈 가시) → 큰 손 + 갈고리 손톱 셋. side -1 = 오른쪽. */
+    private static void arm(PartDefinition chest, String name, int side) {
+        boolean m = side > 0;
+        PartDefinition upper = chest.addOrReplaceChild(name + "_arm",
+                CubeListBuilder.create().texOffs(24, 23).mirror(m).addBox(-1.5f, -1.5f, -1.5f, 3.0f, 9.0f, 3.0f),
+                PartPose.offsetAndRotation(6.0f * side, -7.0f, -1.0f, ARM_BASE, 0.0f, 0.12f * side));
+        PartDefinition fore = upper.addOrReplaceChild(name + "_forearm",
+                CubeListBuilder.create().texOffs(36, 23).mirror(m).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 9.0f, 4.0f),
+                PartPose.offsetAndRotation(0.0f, 7.5f, 0.0f, ELBOW, 0.0f, 0.0f));
+        fore.addOrReplaceChild(name + "_elbow_spike",
+                CubeListBuilder.create().texOffs(58, 6).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
+                PartPose.offsetAndRotation(0.0f, 1.0f, 1.5f, -1.2f, 0.0f, 0.0f));
+        PartDefinition hand = fore.addOrReplaceChild(name + "_hand",
+                CubeListBuilder.create().texOffs(44, 16).mirror(m).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 2.0f, 4.0f),
+                PartPose.offsetAndRotation(0.0f, 9.0f, 0.0f, WRIST, 0.0f, 0.0f));
+        hand.addOrReplaceChild(name + "_claws",
+                CubeListBuilder.create().texOffs(58, 0)
+                        .addBox(-2.0f, 0.0f, -1.0f, 1.0f, 4.0f, 1.0f)
+                        .addBox(-0.5f, 0.0f, -1.3f, 1.0f, 5.0f, 1.0f)
+                        .addBox(1.0f, 0.0f, -1.0f, 1.0f, 4.0f, 1.0f),
+                PartPose.offsetAndRotation(0.0f, 1.5f, -1.5f, -0.7f, 0.0f, 0.0f));
+    }
+
+    /** 짧고 굽은 다리: 넓적다리 → 천 감은 정강이 → 발톱 달린 발. */
+    private static void leg(PartDefinition gh, String name, int side) {
+        boolean m = side > 0;
+        PartDefinition thigh = gh.addOrReplaceChild(name + "_leg",
+                CubeListBuilder.create().texOffs(24, 36).mirror(m).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 6.0f, 3.0f),
+                PartPose.offsetAndRotation(3.0f * side, -11.0f, 2.0f, THIGH, 0.0f, 0.0f));
+        PartDefinition shin = thigh.addOrReplaceChild(name + "_shin",
+                CubeListBuilder.create().texOffs(36, 36).mirror(m).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 6.0f, 3.0f),
+                PartPose.offsetAndRotation(0.0f, 5.5f, 0.0f, KNEE, 0.0f, 0.0f));
+        shin.addOrReplaceChild(name + "_foot",
+                CubeListBuilder.create().texOffs(48, 36).mirror(m).addBox(-1.5f, 0.0f, -3.0f, 3.0f, 1.0f, 4.0f),
+                PartPose.offsetAndRotation(0.0f, 5.5f, 0.0f, -(THIGH + KNEE), 0.0f, 0.0f));
     }
 
     @Override
@@ -168,24 +217,33 @@ public class GhoulModel extends EntityModel<GhoulRenderState> {
                 this.hHead.y += 2.0f;
             }
         } else {
-            // 구울: 두 발 걸음 + 긴 팔 흔들기
-            this.head.yRot = s.yRot * Mth.DEG_TO_RAD;
-            this.head.xRot = -LEAN + s.xRot * Mth.DEG_TO_RAD;
-            this.rightLeg.xRot = swing * 1.2f;
-            this.leftLeg.xRot = -swing * 1.2f;
-            this.rightArm.xRot = ARM_BASE - swing * 0.7f + Mth.sin(age * 0.08f) * 0.05f;
-            this.leftArm.xRot = ARM_BASE + swing * 0.7f - Mth.sin(age * 0.08f) * 0.05f;
-            // 할퀴기: 두 팔을 번쩍 들어 앞으로 내리친다
+            // 구울: 굽은 다리로 걷고 긴 팔로 땅을 짚으며 나아간다 (손짚고 걷기)
+            this.head.yRot = s.yRot * Mth.DEG_TO_RAD * 0.8f;
+            this.head.xRot = HEAD_BASE + s.xRot * Mth.DEG_TO_RAD * 0.6f;
+            this.rightLeg.xRot = THIGH + swing * 0.8f;
+            this.leftLeg.xRot = THIGH - swing * 0.8f;
+            this.rightArm.xRot = ARM_BASE - swing * 0.6f;
+            this.leftArm.xRot = ARM_BASE + swing * 0.6f;
+            this.chest.xRot = CHEST_LEAN + Mth.sin(age * 0.09f) * 0.03f;        // 숨 쉬며 어깨가 들썩
+            this.jaw.xRot = JAW_BASE + Mth.sin(age * 0.11f) * 0.06f;
+            this.tongue.zRot = Mth.sin(age * 0.15f) * 0.15f;
+            // 할퀴기: 몸을 일으키며 오른팔을 크게 휘두르고 턱을 쩍 벌린다
             float a = Mth.sin(s.attackTime * Mth.PI);
-            this.rightArm.xRot -= a * 1.5f;
-            this.leftArm.xRot -= a * 1.2f;
-            this.torso.xRot = LEAN + a * 0.25f;
+            this.chest.xRot -= a * 0.35f;
+            this.rightArm.xRot -= a * 1.7f;
+            this.rightArm.zRot -= a * 0.4f;
+            this.rightForearm.xRot = ELBOW - a * 0.6f;
+            this.leftArm.xRot -= a * 0.7f;
+            this.jaw.xRot += a * 0.45f;
             if (s.eating) {
-                // 쭈그려 앉아 고기를 뜯는다
-                this.torso.xRot = LEAN + 0.45f;
-                this.head.xRot = -LEAN + 0.2f;
-                this.rightArm.xRot = ARM_BASE - 0.9f + Mth.sin(age * 0.9f) * 0.3f;
-                this.leftArm.xRot = ARM_BASE - 0.9f - Mth.sin(age * 0.9f) * 0.3f;
+                // 웅크려 고기를 뜯는다
+                this.chest.xRot = CHEST_LEAN + 0.35f;
+                this.head.xRot = HEAD_BASE + 0.3f;
+                this.jaw.xRot = JAW_BASE + 0.2f + Mth.sin(age * 0.9f) * 0.2f;
+                this.rightArm.xRot = ARM_BASE - 0.3f + Mth.sin(age * 0.9f) * 0.3f;
+                this.leftArm.xRot = ARM_BASE - 0.3f - Mth.sin(age * 0.9f) * 0.3f;
+                this.leftForearm.xRot = ELBOW - 0.8f;
+                this.rightForearm.xRot = ELBOW - 0.8f;
             }
         }
 

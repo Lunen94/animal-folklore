@@ -7,9 +7,13 @@ from sea_mobs_gen import paint
 
 # 하이에나: 모래빛 바탕에 짙은 갈색 점, 검은 주둥이
 SAND, SAND_D, SPOT, MANE, MUZZLE = (196, 160, 110), (168, 132, 88), (92, 64, 40), (100, 72, 44), (54, 42, 34)
-# 구울: 잿빛 살갗, 드러난 갈비뼈, 노랗게 빛나는 눈, 검은 손톱, 누런 허리 천
-SKIN, SKIN_D, RIB, EYE, SOCKET = (150, 142, 124), (112, 104, 90), (186, 178, 160), (246, 222, 80), (40, 34, 30)
-CLAW, CLOTH, CLOTH_D, MOUTH, TOOTH = (34, 30, 28), (168, 148, 108), (118, 100, 70), (90, 24, 24), (236, 230, 210)
+# 구울: 푸르스름한 잿빛 살갗과 짓무른 상처, 해골 같은 얼굴, 뼈 가시·손톱, 해진 흙빛 천, 검게 헝클어진 머리
+SKIN, SKIN_D, SKIN_L, SORE, SORE_D = (172, 178, 190), (126, 132, 148), (204, 208, 216), (168, 74, 70), (110, 40, 40)
+EYE, SOCKET, MOUTH, TOOTH, TONGUE = (236, 70, 50), (34, 28, 32), (80, 20, 24), (232, 224, 196), (196, 86, 96)
+BONE, BONE_TIP, CLAW = (226, 212, 176), (176, 118, 86), (214, 196, 160)
+WRAP, WRAP_D, WRAP_L = (126, 84, 58), (82, 52, 36), (160, 116, 84)
+HAIR, HAIR_D = (52, 54, 62), (30, 30, 36)
+CLOTH, CLOTH_D = (88, 70, 56), (56, 44, 36)
 
 
 def spotted(x, y, seed=0):
@@ -21,40 +25,66 @@ def texture():
     T = Tex(128, 64, 9401)
 
     # ---------------- 구울 (왼쪽 절반) ----------------
-    def torso(k, x, y, w, h):
-        if k == "north" and 2 <= y <= 8 and y % 2 == 0 and 1 <= x <= 6: return RIB if x not in (3, 4) else SKIN_D   # 갈비뼈
-        if k == "south" and 1 <= y <= 10 and x in (3, 4): return RIB if y % 2 else SKIN_D                           # 등뼈 마디
-        return SKIN if (x * 3 + y) % 7 else SKIN_D
-    paint(T, 0, 0, 8, 12, 4, torso)
+    def skin(x, y, seed=0):
+        h = (x * 7 + y * 13 + seed) % 61
+        if h == 0: return SORE                                                        # 짓무른 상처
+        if h == 1: return SORE_D
+        return SKIN if (x * 3 + y + seed) % 6 else SKIN_D
+
+    def chest(k, x, y, w, h):
+        if k == "north" and 2 <= y <= 7 and y % 2 == 1 and 1 <= x <= 8 and x not in (4, 5): return SKIN_D   # 갈비뼈 골
+        if k == "south" and x in (4, 5) and y % 2 == 0: return SKIN_L                  # 솟은 등뼈
+        if k == "top" and (x + y) % 4 == 0: return SKIN_L                              # 굽은 등의 뼈마디
+        return skin(x, y, 3)
+    paint(T, 0, 0, 10, 9, 7, chest)
+    paint(T, 34, 0, 7, 6, 5, lambda k, x, y, w, h: (SKIN_D if (k == "north" and y in (1, 3)) else skin(x, y, 5)))
 
     def head(k, x, y, w, h):
         if k == "north":
-            if y in (1, 2, 3) and x in (0, 1, 2, 3, 4, 5) and x not in (2, 3):
-                if y == 2 and x in (1, 4): return EYE                                  # 빛나는 눈
-                return SOCKET                                                          # 움푹 꺼진 눈두덩
-            if y == 5: return SKIN_D
-        if k == "top" and (x * 5 + y * 3) % 7 == 0: return (70, 62, 54)                 # 듬성듬성한 머리털
-        return SKIN if (x + y * 2) % 5 else SKIN_D
-    paint(T, 24, 0, 6, 6, 6, head)
-
-    def snout(k, x, y, w, h):
-        if k == "north": return TOOTH if (y == 1 and x % 2 == 0) else (MOUTH if y == 1 else SKIN_D)
+            if y in (1, 2) and x in (0, 1, 4, 5): return EYE if (y == 2 and x in (1, 4)) else SOCKET   # 움푹한 눈, 붉은 눈빛
+            if y == 3 and x in (2, 3): return SOCKET                                     # 뚫린 콧구멍
+            if y == 5: return TOOTH if x % 2 == 0 else MOUTH                             # 입술 없는 윗니
+            return SKIN_L if (x + y) % 4 else SKIN
         if k == "bottom": return MOUTH
-        if k in ("west", "east") and y == 1: return TOOTH if x % 2 else MOUTH            # 귀까지 찢어진 입
-        if k == "top" and y == 0 and x in (1, 2): return SOCKET                            # 콧구멍
-        return SKIN
-    paint(T, 48, 0, 4, 2, 3, snout)
-    paint(T, 48, 6, 1, 3, 2, lambda k, x, y, w, h: SKIN_D if y == 0 else SKIN)            # 뾰족한 귀
-    paint(T, 0, 16, 2, 15, 2, lambda k, x, y, w, h: (SKIN_D if y in (6, 7) else SKIN if (x + y) % 4 else SKIN_D))   # 긴 팔 (팔꿈치 마디)
-    paint(T, 8, 16, 3, 12, 3, lambda k, x, y, w, h: (SKIN_D if y in (5, 6) or y >= 11 else SKIN if (x + y) % 3 else SKIN_D))
-    paint(T, 20, 16, 2, 3, 1, lambda k, x, y, w, h: CLAW if y else SKIN_D)                 # 검은 손톱
+        if k in ("west", "east") and y == 5: return TOOTH if x % 2 else MOUTH            # 귀밑까지 찢어진 입
+        return skin(x, y, 7)
+    paint(T, 0, 16, 6, 6, 6, head)
+
+    def hair(k, x, y, w, h):
+        if k in ("north", "bottom"): return None
+        if k == "top": return HAIR if (x + y) % 3 else HAIR_D
+        if y > 3 and (x * 5 + y * 3) % 4 == 0: return None                             # 가닥가닥 늘어진 머리
+        if y > 6 and x % 2: return None
+        return HAIR if (x * 2 + y) % 5 else HAIR_D
+    paint(T, 0, 28, 7, 9, 5, hair)
+
+    def jaw(k, x, y, w, h):
+        if k == "top": return MOUTH if 0 < x < w - 1 else TOOTH                          # 입 안
+        if k == "north" or (k in ("west", "east") and y == 0): return TOOTH if (x + y) % 2 == 0 else SKIN_L   # 아랫니
+        return skin(x, y, 11)
+    paint(T, 24, 16, 5, 2, 5, jaw)
+    paint(T, 28, 45, 2, 5, 1, lambda k, x, y, w, h: TONGUE if (x + y) % 3 else mix(TONGUE, MOUTH, 0.5))   # 늘어진 혀
+
+    paint(T, 24, 23, 3, 9, 3, lambda k, x, y, w, h: skin(x, y, 13))                         # 위팔
+
+    def wrap(k, x, y, w, h):                                                             # 해진 천을 칭칭 감은 팔뚝·정강이
+        if k in ("top", "bottom"): return SKIN_D
+        if (y + x // 2) % 3 == 0: return WRAP_D                                           # 감은 줄
+        if (x * 7 + y * 5) % 17 == 0: return skin(x, y)                                    # 찢어진 틈으로 보이는 살
+        return WRAP if (x + y) % 4 else WRAP_L
+    paint(T, 36, 23, 4, 9, 4, wrap)
+    paint(T, 44, 16, 4, 2, 4, lambda k, x, y, w, h: SKIN_D if k == "bottom" else skin(x, y, 17))   # 큰 손
+    paint(T, 58, 0, 1, 5, 1, lambda k, x, y, w, h: BONE_TIP if y >= 3 else CLAW)          # 갈고리 손톱
+    paint(T, 58, 6, 1, 4, 1, lambda k, x, y, w, h: BONE if y >= 2 else BONE_TIP)          # 뼈 가시 (끝이 위)
+    paint(T, 24, 36, 3, 6, 3, lambda k, x, y, w, h: skin(x, y, 19))                         # 넓적다리
+    paint(T, 36, 36, 3, 6, 3, wrap)                                                         # 정강이
+    paint(T, 48, 36, 3, 1, 4, lambda k, x, y, w, h: CLAW if (k == "north" or (k == "top" and y == 0)) and x % 2 == 0 else SKIN_D)
 
     def cloth(k, x, y, w, h):
-        if k in ("top",): return None
-        if k == "bottom": return None
-        if y == h - 1 and (x * 3) % 4 == 0: return None                                    # 너덜너덜 해진 끝단
+        if k in ("top", "bottom"): return None
+        if y >= h - 2 and (x * 3 + y) % 3 == 0: return None                              # 너덜너덜 해진 끝단
         return CLOTH if (x + y) % 3 else CLOTH_D
-    paint(T, 26, 16, 9, 4, 5, cloth)
+    paint(T, 0, 45, 8, 5, 6, cloth)
 
     # ---------------- 하이에나 (오른쪽 절반, x 64~) ----------------
     def hbody(k, x, y, w, h):

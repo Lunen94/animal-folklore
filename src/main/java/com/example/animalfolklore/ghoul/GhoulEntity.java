@@ -58,8 +58,8 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  */
 public class GhoulEntity extends Monster {
-    /** 정체를 드러낸 모습: 구부정하게 선 깡마른 식시귀. (하이에나 모습은 등록 크기 0.8 x 1.1) */
-    private static final EntityDimensions GHOUL_SIZE = EntityDimensions.scalable(0.7f, 1.8f).withEyeHeight(1.55f);
+    /** 정체를 드러낸 모습: 몸을 푹 숙이고 긴 팔로 땅을 짚은 덩치 큰 식시귀. (하이에나 모습은 등록 크기 0.8 x 1.1) */
+    private static final EntityDimensions GHOUL_SIZE = EntityDimensions.scalable(0.95f, 1.65f).withEyeHeight(1.1f);
     private static final EntityDataAccessor<Boolean> DATA_REVEALED = SynchedEntityData.defineId(GhoulEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_DOWN = SynchedEntityData.defineId(GhoulEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_EATING = SynchedEntityData.defineId(GhoulEntity.class, EntityDataSerializers.BOOLEAN);
