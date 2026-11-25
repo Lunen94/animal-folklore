@@ -472,5 +472,66 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "entity.hundun.song": {
+    "subtitle": "subtitles.animalfolklore.hundun.song",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/hundun_song1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:peril/hundun_song2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.peril.roar": {
+    "subtitle": "subtitles.animalfolklore.peril.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/roar1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "animalfolklore:peril/roar2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.taotie.gulp": {
+    "subtitle": "subtitles.animalfolklore.taotie.gulp",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/taotie_gulp1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "animalfolklore:peril/taotie_gulp2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.humbaba.roar": {
+    "subtitle": "subtitles.animalfolklore.humbaba.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/humbaba_roar",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "entity.garuda.cry": {
+    "subtitle": "subtitles.animalfolklore.garuda.cry",
+    "sounds": [
+      {
+        "name": "animalfolklore:peril/garuda_cry1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "animalfolklore:peril/garuda_cry2",
+        "attenuation_distance": 96
+      }
+    ]
   }
 }

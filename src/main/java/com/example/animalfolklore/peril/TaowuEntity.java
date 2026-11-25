@@ -1,0 +1,196 @@
+package com.example.animalfolklore.peril;
+
+import com.example.animalfolklore.registry.ModEffects;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 도올 (檮杌, 사흉) — 범의 몸에 사람 얼굴, 멧돼지 엄니, 한 장 반이나 되는 긴 꼬리. 가르쳐도 듣지 않고 고집을 꺾지 않는 흉수. 독립 중간보스.
+ * <ul>
+ *   <li>악지에 마인크래프트 하루 한 번쯤. 체력 560, 방어 16(강도 8), 넉백 면역.</li>
+ *   <li><b>꺾이지 않는 고집</b>: 구속·속박·기절·공중 부양이 듣지 않는다.</li>
+ *   <li><b>들이받기</b> (7초마다, 6~22블록): 고개를 숙이고 한 방향으로 3초 동안 내달린다. 길에 있는 것은 피해 16 + 크게 날아간다.
+ *       <b>벽에 부딪히면 3초 동안 멍하니</b> 서서 받는 피해 1.5배.</li>
+ *   <li><b>긴 꼬리 후리기</b> (5초마다, 4블록): 둘레 피해 10. 엄니 16.</li>
+ * </ul>
+ */
+public class TaowuEntity extends PerilBoss {
+    private static final EntityDataAccessor<Integer> DATA_CHARGE = SynchedEntityData.defineId(TaowuEntity.class, EntityDataSerializers.INT);
+    private int chargeCooldown = 100;
+    private int tailCooldown = 60;
+    private int dazed;
+    private Vec3 chargeDir = Vec3.ZERO;
+    private final Set<Integer> rammed = new HashSet<>();
+
+    public TaowuEntity(EntityType<? extends Monster> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.PURPLE);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 560.0)
+                .add(Attributes.ARMOR, 16.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.28)
+                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.STEP_HEIGHT, 1.5)
+                .add(Attributes.FOLLOW_RANGE, 40.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_CHARGE, 0);
+    }
+
+    /** 0 = 평소, 1 = 들이받는 중, 2 = 멍함. */
+    public int chargeState() {
+        return this.entityData.get(DATA_CHARGE);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true) {
+            @Override
+            public boolean canUse() {
+                return TaowuEntity.this.chargeState() == 0 && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return TaowuEntity.this.chargeState() == 0 && super.canContinueToUse();
+            }
+        });
+        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        if (effect.is(MobEffects.SLOWNESS) || effect.is(MobEffects.LEVITATION) || effect.is(ModEffects.BINDING) || effect.is(ModEffects.STUN)) return false;
+        return super.canBeAffected(effect);
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || this.chargeState() == 2;
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(this.level() instanceof ServerLevel level)) return;
+        int state = this.chargeState();
+        if (state == 2) {
+            if (this.tickCount % 5 == 0) level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getEyeY() + 0.5, this.getZ(), 4, 0.4, 0.1, 0.4, 0.0);
+            if (--this.dazed <= 0) this.entityData.set(DATA_CHARGE, 0);
+            return;
+        }
+        if (state == 1) {
+            this.setDeltaMovement(this.chargeDir.x, this.getDeltaMovement().y, this.chargeDir.z);
+            this.setYRot((float) (Math.atan2(this.chargeDir.z, this.chargeDir.x) * 180 / Math.PI) - 90.0f);
+            this.yBodyRot = this.getYRot();
+            if (this.tickCount % 2 == 0) {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
+                        this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.8, 0.1, 0.8, 0.1);
+            }
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6), e -> e != this && e.isAlive())) {
+                if (this.rammed.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 16.0f)) {
+                    e.push(this.chargeDir.x * 2.0, 0.7, this.chargeDir.z * 2.0);
+                    e.hurtMarked = true;
+                }
+            }
+            if (this.horizontalCollision) {
+                // 벽에 박고 멍해진다
+                this.entityData.set(DATA_CHARGE, 2);
+                this.dazed = 60;
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5f, 0.5f);
+                for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
+                    p.displayClientMessage(Component.translatable("message.animalfolklore.taowu.dazed").withStyle(ChatFormatting.GOLD), true);
+                }
+            } else if (--this.dazed <= 0) {
+                this.entityData.set(DATA_CHARGE, 0);
+            }
+            return;
+        }
+        LivingEntity t = this.getTarget();
+        if (t == null || !t.isAlive()) return;
+        double d = this.distanceToSqr(t);
+        if (--this.chargeCooldown <= 0 && d > 6 * 6 && d < 22 * 22 && this.onGround()) {
+            this.chargeCooldown = 140;
+            this.chargeDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.75);
+            this.rammed.clear();
+            this.dazed = 60;   // 들이받는 시간 (3초)
+            this.entityData.set(DATA_CHARGE, 1);
+            this.getNavigation().stop();
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
+        }
+        if (--this.tailCooldown <= 0 && d < 4 * 4) {
+            this.tailCooldown = 100;
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.5f);
+            level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1, this.getZ(), 6, 2.0, 0.2, 2.0, 0.0);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0, 1.0, 3.0), e -> e != this && e.isAlive())) {
+                e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f);
+            }
+        }
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.chargeState() == 2) amount *= 1.5f;
+        return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return PerilRegistry.PERIL_ROAR.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.HOGLIN_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.HOGLIN_DEATH;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.7f;
+    }
+}

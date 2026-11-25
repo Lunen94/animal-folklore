@@ -1,0 +1,51 @@
+package com.example.animalfolklore.peril.client;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.peril.HumbabaEntity;
+import com.example.animalfolklore.peril.HundunEntity;
+import com.example.animalfolklore.peril.QiongqiEntity;
+import com.example.animalfolklore.peril.TaotieEntity;
+import com.example.animalfolklore.peril.TaowuEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.monster.Monster;
+
+/** 독립 중간보스 공용 렌더러. */
+public class PerilRenderer<T extends Monster> extends MobRenderer<T, PerilRenderState, EntityModel<PerilRenderState>> {
+    private final Identifier texture;
+    private final float scale;
+
+    public PerilRenderer(EntityRendererProvider.Context ctx, EntityModel<PerilRenderState> model, String name, float shadow, float scale) {
+        super(ctx, model, shadow);
+        this.texture = AnimalFolklore.id("textures/entity/" + name + ".png");
+        this.scale = scale;
+    }
+
+    @Override
+    public PerilRenderState createRenderState() {
+        return new PerilRenderState();
+    }
+
+    @Override
+    public void extractRenderState(T e, PerilRenderState s, float partial) {
+        super.extractRenderState(e, s, partial);
+        s.attackTime = e.getAttackAnim(partial);
+        s.hunting = e.getTarget() != null;
+        s.flying = e instanceof QiongqiEntity q && q.isFlying();
+        s.mode = e instanceof TaowuEntity w ? w.chargeState() : e instanceof TaotieEntity t ? t.state() : 0;
+        s.count = e instanceof HundunEntity h ? h.holes() : e instanceof HumbabaEntity b ? b.auras() : 0;
+    }
+
+    @Override
+    protected void scale(PerilRenderState s, PoseStack pose) {
+        pose.scale(this.scale, this.scale, this.scale);
+    }
+
+    @Override
+    public Identifier getTextureLocation(PerilRenderState s) {
+        return this.texture;
+    }
+}
