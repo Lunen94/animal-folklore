@@ -1083,5 +1083,14 @@
   "message.animalfolklore.shun.thanks": "오오, 혼돈·궁기·도올·도철을 다시 봉인해 주었구먼. 참으로 고맙네.",
   "message.animalfolklore.shun.reward": "천하를 대신해 내 작은 정성을 받아 주게.",
   "message.animalfolklore.shun.warning": "하지만 사흉은 언젠가 또다시 사방의 끝을 빠져나올 걸세.",
-  "message.animalfolklore.shun.farewell": "그때가 오면, 다시 잘 부탁하네."
+  "message.animalfolklore.shun.farewell": "그때가 오면, 다시 잘 부탁하네.",
+  "entity.animalfolklore.gumiho": "구미호",
+  "entity.animalfolklore.gumiho_clone": "구미호의 분신",
+  "item.animalfolklore.gumiho_spawn_egg": "구미호 생성 알",
+  "item.animalfolklore.gumiho_bead": "구미호의 여우구슬",
+  "tooltip.animalfolklore.gumiho_bead.0": "푸른 빛이 은은히 도는 구슬. 쥐고 있으면 누가 속삭이는 것 같다",
+  "message.animalfolklore.gumiho.liver": "간이 서늘하다… 무언가 빠져나갔다!",
+  "message.animalfolklore.gumiho.illusion": "뒤에서 무언가 쉭쉭거린다… 환각일까?",
+  "subtitles.animalfolklore.gumiho.laugh": "어디선가 여인의 웃음소리",
+  "subtitles.animalfolklore.gumiho.cry": "구미호가 본모습을 드러냄"
 }

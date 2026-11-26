@@ -1,4 +1,4 @@
-# 밤길의 요괴들 (그슨새·누리카베·달걀귀신·포포바와·웬디고): 텍스처 + 아이템 + 루트테이블 + 스폰 + 번역 + sounds.json
+# 밤길의 요괴들 (그슨새·누리카베·달걀귀신·포포바와·웬디고·구미호): 텍스처 + 아이템 + 루트테이블 + 스폰 + 번역 + sounds.json
 # 실행: python3 tools/nightfolk_gen.py  (저장소 루트에서). 소리는 tools/nightfolk_sounds.py
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -161,6 +161,86 @@ def wendigo():
     save(T, "wendigo")
 
 
+# ------------------------------------------------------------------ 구미호 (미인 + 아홉 꼬리 여우, 분신도 같은 텍스처)
+G_SKIN, G_HAIR, G_HAIR_L = (246, 224, 206), (22, 20, 28), (56, 50, 68)
+G_PINK, G_PINK_D, G_RED, G_RED_D, G_GOLD, G_WHITE = (246, 196, 206), (222, 160, 176), (200, 42, 54), (156, 30, 44), (226, 192, 92), (252, 246, 240)
+F_FUR, F_FUR_D, F_FUR_L, F_CREAM, F_SOCK, F_AMBER, F_NOSE = (224, 130, 50), (178, 92, 34), (242, 172, 96), (246, 238, 218), (44, 32, 30), (255, 206, 48), (30, 24, 24)
+
+
+def gumiho():
+    T = Tex(128, 64, 7106)
+
+    # ---- 미인
+    def face(k, x, y, w, h):
+        if k == "north":
+            if y == 2 and x in (1, 2, 5, 6): return (58, 38, 38)                       # 눈썹
+            if y == 3 and x in (1, 6): return (250, 246, 240)                          # 눈 흰자
+            if y == 3 and x in (2, 5): return (214, 150, 40)                           # 호박색 눈동자
+            if y == 4 and x in (3, 4): return mix(G_SKIN, (200, 160, 150), 0.5)        # 코
+            if y == 5 and x in (1, 6): return mix(G_SKIN, (240, 150, 160), 0.55)       # 볼
+            if y == 6 and x in (3, 4): return G_RED                                    # 입술
+            return G_SKIN
+        return G_HAIR
+    paint(T, 0, 0, 8, 8, 8, face)
+
+    def hair(k, x, y, w, h):
+        if k == "north":
+            if y == 0 or (y == 1 and x in (0, 1, 6, 7)): return G_HAIR if (x + y) % 4 else G_HAIR_L
+            return None
+        if k == "bottom": return None
+        return G_HAIR if (x * 3 + y) % 5 else G_HAIR_L
+    paint(T, 32, 0, 8, 8, 8, hair)
+    paint(T, 0, 16, 8, 14, 1, lambda k, x, y, w, h: None if (y >= h - 2 and x % 2) else (G_HAIR if (x + y) % 4 else G_HAIR_L))
+    paint(T, 18, 16, 2, 12, 1, lambda k, x, y, w, h: G_GOLD if y >= h - 2 else (G_RED if (x + y) % 3 else G_RED_D))   # 붉은 댕기
+
+    def jeogori(k, x, y, w, h):
+        if k == "north":
+            if x in (3, 4) and y <= 2: return G_WHITE                                  # 동정
+            if x == 4 and 3 <= y <= 6: return G_RED                                    # 옷고름
+        return G_PINK if (x * 3 + y) % 7 else G_PINK_D
+    paint(T, 24, 16, 8, 7, 4, jeogori)
+
+    def skirt(k, x, y, w, h):
+        if k == "bottom": return None
+        if k == "top": return G_RED
+        if y == h - 2: return G_GOLD                                                   # 금박 단
+        if y == h - 1: return G_RED_D
+        return G_RED if (x * 5 + y) % 6 else G_RED_D
+    paint(T, 0, 32, 10, 13, 6, skirt)
+    paint(T, 48, 16, 3, 11, 3, lambda k, x, y, w, h: G_SKIN if y >= 8 else (G_WHITE if y == 7 else (G_PINK if (x + y) % 5 else G_PINK_D)))
+
+    # ---- 본모습
+    def fbody(k, x, y, w, h):
+        if k == "bottom": return F_CREAM
+        if k == "top": return F_FUR if (x + y) % 5 else F_FUR_D
+        if k == "north": return F_CREAM if y > 1 else F_FUR_L
+        if k == "south": return F_FUR if (x * 3 + y) % 7 else F_FUR_D
+        c = F_FUR if y < 4 else mix(F_FUR, F_CREAM, (y - 3) / 4.0)
+        return F_FUR_D if (x * 3 + y * 2) % 11 == 0 else c
+    paint(T, 64, 0, 7, 7, 14, fbody)
+
+    def fhead(k, x, y, w, h):
+        if k == "north":
+            if y == 1 and x in (1, 4): return F_AMBER                                  # 호박색 눈
+            if y == 2 and x in (1, 4): return F_NOSE
+            return F_CREAM if y >= 3 else F_FUR
+        if k in ("west", "east"): return F_FUR if y < 3 else F_CREAM
+        return F_FUR if (x + y) % 4 else F_FUR_D
+    paint(T, 64, 22, 6, 5, 5, fhead)
+    paint(T, 88, 22, 3, 2, 3, lambda k, x, y, w, h: F_NOSE if (k == "north" and y == 0 and x == 1) else (F_FUR_L if k == "top" else F_CREAM))
+    paint(T, 100, 22, 2, 3, 1, lambda k, x, y, w, h: F_NOSE if y == 0 else ((240, 180, 170) if (k == "north" and y >= 1) else F_FUR))
+    paint(T, 64, 34, 2, 7, 2, lambda k, x, y, w, h: F_SOCK if (y >= 4 or k == "bottom") else (F_FUR if (x + y) % 3 else F_FUR_D))
+
+    def tail(k, x, y, w, h):
+        if k == "top": return F_CREAM                                                  # 꼬리 끝
+        if k == "bottom": return F_FUR
+        if y < 3: return F_CREAM if (x + y) % 5 else (255, 252, 244)
+        if y < 5: return mix(F_CREAM, F_FUR_L, (y - 2) / 3.0)
+        return F_FUR_D if (x * 3 + y) % 9 == 0 else (F_FUR_L if y < 7 else F_FUR)
+    paint(T, 72, 34, 3, 12, 3, tail)
+    save(T, "gumiho")
+
+
 # ------------------------------------------------------------------ 아이템
 def items():
     def blob(seed, fn, outline_col=(30, 30, 36)):
@@ -176,10 +256,18 @@ def items():
     save_item("nurikabe_plaster", blob(7202, lambda x, y: (MOSS if y < 5 and x > 6 else (PLASTER if (x + y) % 4 else PLASTER_D)) if (3 <= x <= 13 and 2 <= y <= 13 and x + y > 7 and x - y < 9) else None))
     save_item("egg_ghost_hair", blob(7203, lambda x, y: (HAIR if (x + y) % 3 else (44, 44, 52)) if abs(x - (7.5 + 2.5 * math.sin(y * 0.6))) < 1.6 and 1 <= y <= 14 else None, (90, 90, 100)))
     save_item("popobawa_wing", blob(7204, lambda x, y: ((40, 28, 34) if (x - y) % 4 == 0 else MEMB) if (y >= 3 and y <= 13 and x >= 2 and x <= 13 and y <= 3 + x * 0.9 and not (y == 13 and x % 3 == 0)) else None))
+    def bead(x, y):                                                                    # 여우구슬: 푸른 빛이 도는 구슬
+        r = math.hypot(x - 7.5, y - 8.0)
+        if r > 5.2: return None
+        c = mix((236, 250, 255), (70, 150, 210), r / 5.2)
+        if (x, y) in ((5, 5), (6, 5), (5, 6)): return (255, 255, 255)                  # 반짝임
+        if r > 3.6 and (x + y) % 4 == 0: return mix(c, (255, 200, 110), 0.5)           # 둘레의 금빛 무늬
+        return c
+    save_item("gumiho_bead", blob(7206, bead, (36, 70, 120)))
     save_item("wendigo_antler", blob(7205, lambda x, y: ANTLER if (abs(x - y) <= 1 and 2 <= x <= 13) or (abs(x - 5) <= 0 and 1 <= y <= 5) or (abs(y - 9) <= 0 and 9 <= x <= 13) else None))
     for name, base, dark, spot in (("gusnsae", STRAW, STRAW_W, (20, 18, 14)), ("nurikabe", PLASTER, PLASTER_D, MOSS),
                                    ("egg_ghost", SOBOK, HAIR, EGG), ("popobawa", FUR, MEMB_D, (236, 206, 46)),
-                                   ("wendigo", SKIN_D, BONE, (176, 226, 255))):
+                                   ("wendigo", SKIN_D, BONE, (176, 226, 255)), ("gumiho", F_FUR, G_RED, F_CREAM)):
         save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
 
 
@@ -197,6 +285,7 @@ def data():
     loot("egg_ghost", [drop(f"{NS}:egg_ghost_hair", 0, 1), drop("minecraft:egg", 0, 1, 0, 0)])
     loot("popobawa", [drop(f"{NS}:popobawa_wing", 0, 1), drop("minecraft:gunpowder", 0, 1)])
     loot("wendigo", [drop(f"{NS}:wendigo_antler", 0, 1), drop("minecraft:bone", 0, 2)])
+    loot("gumiho", [drop(f"{NS}:gumiho_bead", 0, 1), drop("minecraft:chicken", 0, 2)])
 
     def spawn(mob, biomes, w, lo=1, hi=1):
         wjson(os.path.join(D, "neoforge", "biome_modifier", f"add_{mob}_spawns.json"), {
@@ -206,6 +295,7 @@ def data():
     spawn("egg_ghost", [f"minecraft:{b}" for b in ("plains", "meadow", "forest", "birch_forest", "old_growth_birch_forest", "dark_forest", "cherry_grove", "taiga")], 12)
     spawn("popobawa", [f"minecraft:{b}" for b in ("savanna", "savanna_plateau", "windswept_savanna", "beach", "jungle", "sparse_jungle", "bamboo_jungle")], 18)
     spawn("wendigo", [f"minecraft:{b}" for b in ("snowy_plains", "snowy_taiga", "ice_spikes", "grove", "snowy_slopes", "frozen_peaks", "jagged_peaks", "snowy_beach")], 20)
+    spawn("gumiho", [f"minecraft:{b}" for b in ("forest", "birch_forest", "old_growth_birch_forest", "dark_forest", "taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga", "cherry_grove", "windswept_forest", "grove")], 10)
 
     sp = os.path.join(A, "sounds.json")
     snd = json.load(open(sp, encoding="utf-8"))
@@ -217,12 +307,21 @@ def data():
     ev("entity.egg_ghost.weep", ["nightfolk/egg_ghost_weep1", "nightfolk/egg_ghost_weep2"], 16, "egg_ghost.weep")
     ev("entity.popobawa.screech", ["nightfolk/popobawa_screech1", "nightfolk/popobawa_screech2"], 32, "popobawa.screech")
     ev("entity.wendigo.call", ["nightfolk/wendigo_call1", "nightfolk/wendigo_call2"], 48, "wendigo.call")
+    ev("entity.gumiho.laugh", ["nightfolk/gumiho_laugh1", "nightfolk/gumiho_laugh2"], 24, "gumiho.laugh")
+    ev("entity.gumiho.cry", ["nightfolk/gumiho_cry"], 40, "gumiho.cry")
     wjson(sp, snd)
 
 
 LANG_KO = {
     "entity.animalfolklore.gusnsae": "그슨새", "entity.animalfolklore.nurikabe": "누리카베", "entity.animalfolklore.egg_ghost": "달걀귀신",
     "entity.animalfolklore.popobawa": "포포바와", "entity.animalfolklore.wendigo": "웬디고",
+    "entity.animalfolklore.gumiho": "구미호", "entity.animalfolklore.gumiho_clone": "구미호의 분신",
+    "item.animalfolklore.gumiho_spawn_egg": "구미호 생성 알",
+    "item.animalfolklore.gumiho_bead": "구미호의 여우구슬", "tooltip.animalfolklore.gumiho_bead.0": "푸른 빛이 은은히 도는 구슬. 쥐고 있으면 누가 속삭이는 것 같다",
+    "message.animalfolklore.gumiho.liver": "간이 서늘하다… 무언가 빠져나갔다!",
+    "message.animalfolklore.gumiho.illusion": "뒤에서 무언가 쉭쉭거린다… 환각일까?",
+    "subtitles.animalfolklore.gumiho.laugh": "어디선가 여인의 웃음소리",
+    "subtitles.animalfolklore.gumiho.cry": "구미호가 본모습을 드러냄",
     "item.animalfolklore.gusnsae_spawn_egg": "그슨새 생성 알", "item.animalfolklore.nurikabe_spawn_egg": "누리카베 생성 알",
     "item.animalfolklore.egg_ghost_spawn_egg": "달걀귀신 생성 알", "item.animalfolklore.popobawa_spawn_egg": "포포바와 생성 알",
     "item.animalfolklore.wendigo_spawn_egg": "웬디고 생성 알",
@@ -245,6 +344,13 @@ LANG_KO = {
 LANG_EN = {
     "entity.animalfolklore.gusnsae": "Geuseunsae", "entity.animalfolklore.nurikabe": "Nurikabe", "entity.animalfolklore.egg_ghost": "Egg Ghost",
     "entity.animalfolklore.popobawa": "Popobawa", "entity.animalfolklore.wendigo": "Wendigo",
+    "entity.animalfolklore.gumiho": "Gumiho", "entity.animalfolklore.gumiho_clone": "Gumiho Illusion",
+    "item.animalfolklore.gumiho_spawn_egg": "Gumiho Spawn Egg",
+    "item.animalfolklore.gumiho_bead": "Gumiho's Fox Bead", "tooltip.animalfolklore.gumiho_bead.0": "A softly glowing blue bead. Holding it, you hear faint whispers",
+    "message.animalfolklore.gumiho.liver": "Your liver feels cold... something is gone!",
+    "message.animalfolklore.gumiho.illusion": "Something hisses behind you... an illusion?",
+    "subtitles.animalfolklore.gumiho.laugh": "A woman laughs somewhere",
+    "subtitles.animalfolklore.gumiho.cry": "Gumiho reveals her true form",
     "item.animalfolklore.gusnsae_spawn_egg": "Geuseunsae Spawn Egg", "item.animalfolklore.nurikabe_spawn_egg": "Nurikabe Spawn Egg",
     "item.animalfolklore.egg_ghost_spawn_egg": "Egg Ghost Spawn Egg", "item.animalfolklore.popobawa_spawn_egg": "Popobawa Spawn Egg",
     "item.animalfolklore.wendigo_spawn_egg": "Wendigo Spawn Egg",
@@ -275,5 +381,5 @@ def lang():
 
 
 if __name__ == "__main__":
-    gusnsae(); nurikabe(); egg_ghost(); popobawa(); wendigo()
+    gusnsae(); nurikabe(); egg_ghost(); popobawa(); wendigo(); gumiho()
     items(); data(); lang()

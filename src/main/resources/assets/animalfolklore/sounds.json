@@ -599,5 +599,27 @@
         "attenuation_distance": 96
       }
     ]
+  },
+  "entity.gumiho.laugh": {
+    "subtitle": "subtitles.animalfolklore.gumiho.laugh",
+    "sounds": [
+      {
+        "name": "animalfolklore:nightfolk/gumiho_laugh1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "animalfolklore:nightfolk/gumiho_laugh2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "entity.gumiho.cry": {
+    "subtitle": "subtitles.animalfolklore.gumiho.cry",
+    "sounds": [
+      {
+        "name": "animalfolklore:nightfolk/gumiho_cry",
+        "attenuation_distance": 40
+      }
+    ]
   }
 }

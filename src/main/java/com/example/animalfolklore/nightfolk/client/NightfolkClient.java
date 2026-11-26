@@ -18,6 +18,7 @@ public final class NightfolkClient {
         event.registerLayerDefinition(EggGhostModel.LAYER, EggGhostModel::createBodyLayer);
         event.registerLayerDefinition(PopobawaModel.LAYER, PopobawaModel::createBodyLayer);
         event.registerLayerDefinition(WendigoModel.LAYER, WendigoModel::createBodyLayer);
+        event.registerLayerDefinition(GumihoModel.LAYER, GumihoModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -27,5 +28,7 @@ public final class NightfolkClient {
         event.registerEntityRenderer(NightfolkRegistry.EGG_GHOST.get(), ctx -> new NightfolkRenderer<>(ctx, new EggGhostModel(ctx.bakeLayer(EggGhostModel.LAYER)), "egg_ghost", 0.35f));
         event.registerEntityRenderer(NightfolkRegistry.POPOBAWA.get(), ctx -> new NightfolkRenderer<>(ctx, new PopobawaModel(ctx.bakeLayer(PopobawaModel.LAYER)), "popobawa", 0.4f));
         event.registerEntityRenderer(NightfolkRegistry.WENDIGO.get(), ctx -> new NightfolkRenderer<>(ctx, new WendigoModel(ctx.bakeLayer(WendigoModel.LAYER)), "wendigo", 0.5f));
+        event.registerEntityRenderer(NightfolkRegistry.GUMIHO.get(), ctx -> new NightfolkRenderer<>(ctx, new GumihoModel(ctx.bakeLayer(GumihoModel.LAYER)), "gumiho", 0.45f));
+        event.registerEntityRenderer(NightfolkRegistry.GUMIHO_CLONE.get(), ctx -> new NightfolkRenderer<>(ctx, new GumihoModel(ctx.bakeLayer(GumihoModel.LAYER)), "gumiho", 0.45f));
     }
 }

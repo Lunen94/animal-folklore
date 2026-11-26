@@ -222,6 +222,10 @@ M = {
     "머리 위 5~6블록을 맴돌다 3~4초마다 급강하 / 할퀴면 멀미 4초·나약함 6초, 잠든 사람은 깨우며 두 배 / 할퀴기 3", "", "급강하 때 맞받아치기", 5),
  "wendigo": ("일반급", "적대", "북미 알곤킨계 설화 (굶주린 식인 정령)", "눈 덮인 평원·타이가·얼음 가시·숲 비탈·봉우리의 밤 1", "얼지 않음",
     "할퀴면 얼어붙음 7초·허기 II 10초 / 쓰러뜨릴 때마다(최대 5) 크기 +10%·체력 +4·공격 +1·빨라짐·회복 / 사람 없으면 짐승 사냥 / 할퀴기 5", "", "먹이를 주기 전에 빨리 잡기", 7),
+ "gumiho": ("일반급", "적대", "한국 설화 (아홉 꼬리 여우)", "숲·자작나무 숲·어두운 숲·타이가·벚나무 숲·바람 부는 숲·숲 비탈의 밤 1 (날이 밝으면 사라짐)", "",
+    "미인으로 다가와 간 빼먹기: 마법 피해 4·허기 II 15초·나약함 20초, 빼앗은 만큼 회복 뒤 본모습 / 맞아도 본모습(체력 24·공격 3·빠름) / 분신술 12초마다 분신 3(체력 1·공격 1·15초·최대 6, 때리면 멀미 4초) / 환각 15초마다 16블록 안 사람 멀미 6초·등 뒤 가짜 소리 / 여우불 9초마다 푸른 불 셋이 1.2초 뒤 터짐(피해 3·반경 1.5) / 맞으면 가끔 분신과 자리 바꿈 / 30초 상대 없으면 다시 미인", "", "발치의 푸른 불꽃으로 미인·분신 알아보기, 분신은 한 방에 사라짐, 범위 공격", 5),
+ "gumiho_clone": ("일반급", "적대", "한국 설화 (구미호의 분신)", "구미호가 불러냄 (자연 출현 없음)", "",
+    "때리면 멀미 4초 / 체력 1·공격 1 / 15초 뒤 또는 구미호가 사라지면 사라짐 / 아무것도 떨구지 않음", "", "한 방에 사라짐", 0),
  "ghoul": ("일반급", "적대", "아랍 설화 (사막의 식시귀 굴)", "사막의 밤 2~3마리", "",
     "하이에나로 둔갑해 따라붙다 6블록 안·맞으면 정체를 드러냄(16블록 안 무리도) / 할퀴기 4 + 허기 10초 / 떨어진 고기를 먹고 체력 6 회복 / 처음 쓰러지면 3초 엎어져 있다가 한 번 더 치면 체력 10으로 되살아남(한 번)", "",
     "쓰러지면 3초 기다리기, 썩은 살점을 던져 따돌리기", 6),
@@ -234,13 +238,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "shun", "simurgh", "asena"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "gumiho", "gumiho_clone", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "shun", "simurgh", "asena"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "shun": "Emperor Shun", "simurgh": "Simurgh", "asena": "Asena"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "gumiho": "Gumiho", "gumiho_clone": "Gumiho Illusion", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "shun": "Emperor Shun", "simurgh": "Simurgh", "asena": "Asena"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -285,6 +289,7 @@ IT = {
  "egg_ghost_hair": ("몹 재료", "", "달걀귀신", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "popobawa_wing": ("몹 재료", "", "포포바와", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "wendigo_antler": ("몹 재료", "", "웬디고", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
+ "gumiho_bead": ("몹 재료", "", "구미호", "일반급 재료 (아직 쓰는 곳 없음, 간단한 총기모드 새 탄 재료 후보)"),
  "fly_agaric_cap": ("몹 재료 / 음식", "먹기", "광대버섯", "일반급 재료. 먹으면 독 II 10초·멀미 15초"),
  "chanterelle": ("음식", "먹기", "꾀꼬리버섯", "영양 4"),
  "borovik_cap": ("음식", "먹기", "보로비크", "영양 10, 재생 II 10초"),
@@ -640,7 +645,7 @@ BIOMES = [
 ]
 _MOBK = {k: v[0] for k, v in {
     "chupacabra": ("추파카브라",), "dokkaebi_fire": ("도깨비불",), "eodukshini": ("어둑시니",), "jackalope": ("잭알로프",), "jiangshi": ("강시",),
-    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",), "gusnsae": ("그슨새",), "nurikabe": ("누리카베",), "egg_ghost": ("달걀귀신",), "popobawa": ("포포바와",), "wendigo": ("웬디고",), "simurgh": ("시무르그",), "asena": ("아세나",)}.items()}
+    "kappa": ("갓파",), "phoenix": ("불사조",), "redcap": ("레드캡",), "bu_darya": ("부 다리야",), "siren": ("세이렌",), "milk_cap": ("젖버섯",), "fly_agaric": ("광대버섯",), "chanterelle": ("꾀꼬리버섯",), "borovik": ("보로비크",), "ghoul": ("구울",), "gusnsae": ("그슨새",), "nurikabe": ("누리카베",), "egg_ghost": ("달걀귀신",), "gumiho": ("구미호",), "popobawa": ("포포바와",), "wendigo": ("웬디고",), "simurgh": ("시무르그",), "asena": ("아세나",)}.items()}
 _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))

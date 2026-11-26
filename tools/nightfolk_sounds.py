@@ -1,4 +1,4 @@
-# 밤길의 요괴들 소리 합성: 그슨새 속삭임, 누리카베 쿵, 달걀귀신 비명·흐느낌, 포포바와 울음, 웬디고 부름.
+# 밤길의 요괴들 소리 합성: 그슨새 속삭임, 누리카베 쿵, 달걀귀신 비명·흐느낌, 포포바와 울음, 웬디고 부름, 구미호 웃음·울음.
 # 실행: python3 tools/nightfolk_sounds.py  → src/main/resources/assets/animalfolklore/sounds/nightfolk/*.ogg
 import os, sys
 import numpy as np
@@ -92,6 +92,28 @@ def call(seed):
     return lp(out, 4000)
 
 
+def laugh(seed):
+    """구미호: 낮고 부드럽게 '호호호…' 웃는 여인, 끝으로 갈수록 음이 내려가며 숨이 섞인다."""
+    r = np.random.default_rng(seed)
+    parts = []
+    base = r.uniform(430, 500)
+    for i in range(r.integers(3, 5)):
+        L = r.uniform(0.16, 0.22); k = int(L * SR); tt = np.linspace(0, 1, k)
+        f0 = base * (1 - 0.07 * i) * (1 + 0.12 * np.sin(np.pi * tt))
+        parts.append(voice(f0, [(700, 120, 1.0), (1150, 150, 0.6), (2800, 300, 0.2)], bright=1.0, breath=0.45) * np.hanning(k))
+        parts.append(np.zeros(int(r.uniform(0.07, 0.13) * SR)))
+    return lp(np.concatenate(parts), 7000)
+
+
+def cry():
+    """구미호: 여우가 '캬아악' 하고 울며 본모습을 드러낸다: 높이 치솟았다 떨리며 꺾인다."""
+    d = 0.95; n = int(d * SR); t = np.linspace(0, 1, n)
+    f0 = 700 + 800 * np.clip(t * 3, 0, 1) - 500 * np.clip(t - 0.6, 0, 1) * 2.5
+    f0 *= 1 + 0.04 * np.sin(2 * np.pi * 9 * t * d)
+    s = voice(f0, [(1300, 220, 1.0), (2400, 300, 0.7), (3600, 400, 0.4)], bright=1.6, breath=0.2, rough=0.05)
+    return s * env(n, 0.03, 0.3)
+
+
 if __name__ == "__main__":
     save("gusnsae_whisper1", whisper(1)); save("gusnsae_whisper2", whisper(2))
     save("nurikabe_rumble", rumble())
@@ -99,3 +121,5 @@ if __name__ == "__main__":
     save("egg_ghost_weep1", weep(3)); save("egg_ghost_weep2", weep(4))
     save("popobawa_screech1", screech(5)); save("popobawa_screech2", screech(6))
     save("wendigo_call1", call(7)); save("wendigo_call2", call(8))
+    save("gumiho_laugh1", laugh(9)); save("gumiho_laugh2", laugh(10))
+    save("gumiho_cry", cry())

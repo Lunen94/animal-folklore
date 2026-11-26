@@ -2,6 +2,8 @@ package com.example.animalfolklore.nightfolk.client;
 
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.nightfolk.EggGhostEntity;
+import com.example.animalfolklore.nightfolk.GumihoCloneEntity;
+import com.example.animalfolklore.nightfolk.GumihoEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -28,6 +30,7 @@ public class NightfolkRenderer<T extends Monster> extends MobRenderer<T, Nightfo
         s.attackTime = e.getAttackAnim(partial);
         s.hunting = e.isAggressive();
         s.turned = e instanceof EggGhostEntity g && g.isTurned();
+        s.fox = e instanceof GumihoCloneEntity || (e instanceof GumihoEntity m && m.isFox());
     }
 
     @Override

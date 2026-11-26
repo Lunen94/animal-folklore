@@ -1083,5 +1083,14 @@
   "message.animalfolklore.shun.thanks": "Ah, you have sealed Hundun, Qiongqi, Taowu and Taotie once more. I am truly grateful.",
   "message.animalfolklore.shun.reward": "Accept this small token on behalf of all under heaven.",
   "message.animalfolklore.shun.warning": "But someday the Four Perils will slip out of the ends of the world again.",
-  "message.animalfolklore.shun.farewell": "When that day comes, I will be counting on you once more."
+  "message.animalfolklore.shun.farewell": "When that day comes, I will be counting on you once more.",
+  "entity.animalfolklore.gumiho": "Gumiho",
+  "entity.animalfolklore.gumiho_clone": "Gumiho Illusion",
+  "item.animalfolklore.gumiho_spawn_egg": "Gumiho Spawn Egg",
+  "item.animalfolklore.gumiho_bead": "Gumiho's Fox Bead",
+  "tooltip.animalfolklore.gumiho_bead.0": "A softly glowing blue bead. Holding it, you hear faint whispers",
+  "message.animalfolklore.gumiho.liver": "Your liver feels cold... something is gone!",
+  "message.animalfolklore.gumiho.illusion": "Something hisses behind you... an illusion?",
+  "subtitles.animalfolklore.gumiho.laugh": "A woman laughs somewhere",
+  "subtitles.animalfolklore.gumiho.cry": "Gumiho reveals her true form"
 }

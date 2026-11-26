@@ -150,6 +150,12 @@ public final class SizeChart {
         });
         add("popobawa", "popobawa", 1f, PopobawaModel.createBodyLayer(), PopobawaModel::new, NightfolkRenderState::new);
         add("wendigo", "wendigo", 1f, WendigoModel.createBodyLayer(), WendigoModel::new, NightfolkRenderState::new);
+        add("gumiho", "gumiho", 1f, GumihoModel.createBodyLayer(), GumihoModel::new, NightfolkRenderState::new);
+        add("gumiho_fox", "gumiho", 1f, GumihoModel.createBodyLayer(), GumihoModel::new, () -> {
+            NightfolkRenderState s = new NightfolkRenderState();
+            s.fox = true;
+            return s;
+        });
         add("ghoul_revealed", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, () -> {
             GhoulRenderState s = new GhoulRenderState();
             s.revealed = true;
