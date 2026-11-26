@@ -58,7 +58,7 @@ def wyvern():
         if k in ("top", "bottom"):
             cut = int(scallop * abs(math.sin(x * 0.55)) + 1)
             if y >= h - cut and h > 4: return None                                         # 박쥐 날개처럼 파인 뒷가장자리
-            if x % 4 == 1 or (y % 5 == 0 and x > 2): return VEIN                           # 초록 핏줄
+            if x % 5 == 1: return VEIN                           # 초록 핏줄
             return MEM if (x * 3 + y) % 7 else MEM_D
         return MEM_D
     paint(T, 0, 64, 16, 1, 16, lambda k, x, y, w, h: membrane(k, x, y, w, h, 3.5))

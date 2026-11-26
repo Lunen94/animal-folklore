@@ -19,7 +19,7 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("wyvern"), "main");
 
     private final ModelPart body, neck, neck2, head, jaw, tail1, tail2, tail3, tail4;
-    private final ModelPart lWing, lFore, rWing, rFore;
+    private final ModelPart lWing, lFore, rWing, rFore, lInner, lMem, rInner, rMem;
     private final ModelPart lThigh, lShin, lFoot, rThigh, rShin, rFoot;
 
     public WyvernModel(ModelPart root) {
@@ -38,6 +38,10 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         this.lFore = this.lWing.getChild("l_fore");
         this.rWing = this.body.getChild("r_wing");
         this.rFore = this.rWing.getChild("r_fore");
+        this.lInner = this.lWing.getChild("l_inner");
+        this.lMem = this.lFore.getChild("l_mem");
+        this.rInner = this.rWing.getChild("r_inner");
+        this.rMem = this.rFore.getChild("r_mem");
         this.lThigh = all.getChild("l_thigh");
         this.lShin = this.lThigh.getChild("l_shin");
         this.lFoot = this.lShin.getChild("l_foot");
@@ -135,6 +139,12 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         int st = s.wyvernState;
         float atk = Mth.sin(s.attackTime * Mth.PI);
         float sway = Mth.sin(age * 0.08f);
+        // 앉았을 때는 날개막도 접어 작게 만든다
+        float fold = st == 0 ? 0.3f : 1.0f;
+        for (ModelPart m : new ModelPart[] {this.lInner, this.lMem, this.rInner, this.rMem}) {
+            m.xScale = fold;
+            m.zScale = st == 0 ? 0.5f : 1.0f;
+        }
 
         // 머리: 바라보는 쪽으로, 물 때 아래턱이 열린다
         this.neck.xRot = -0.55f + (st == 1 ? -0.1f : 0.0f);
