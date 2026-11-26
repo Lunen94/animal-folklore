@@ -49,7 +49,7 @@ public class GumihoModel extends EntityModel<NightfolkRenderState> {
     }
 
     private static float tailSpread(int i) {
-        return (i - (TAILS - 1) / 2.0f) * 0.23f;
+        return (i - (TAILS - 1) / 2.0f) * 0.27f;
     }
 
     public static LayerDefinition createBodyLayer() {

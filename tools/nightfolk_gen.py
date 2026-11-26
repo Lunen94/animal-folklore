@@ -216,7 +216,7 @@ def gumiho():
         if k == "north": return F_CREAM if y > 1 else F_FUR_L
         if k == "south": return F_FUR if (x * 3 + y) % 7 else F_FUR_D
         c = F_FUR if y < 4 else mix(F_FUR, F_CREAM, (y - 3) / 4.0)
-        return F_FUR_D if (x * 3 + y * 2) % 11 == 0 else c
+        return F_FUR_D if (x * 7 + y * 3) % 29 == 0 else c
     paint(T, 64, 0, 7, 7, 14, fbody)
 
     def fhead(k, x, y, w, h):
@@ -234,9 +234,9 @@ def gumiho():
     def tail(k, x, y, w, h):
         if k == "top": return F_CREAM                                                  # 꼬리 끝
         if k == "bottom": return F_FUR
-        if y < 3: return F_CREAM if (x + y) % 5 else (255, 252, 244)
-        if y < 5: return mix(F_CREAM, F_FUR_L, (y - 2) / 3.0)
-        return F_FUR_D if (x * 3 + y) % 9 == 0 else (F_FUR_L if y < 7 else F_FUR)
+        if y < 2: return F_CREAM if (x + y) % 3 else (255, 252, 244)
+        if y < 4: return mix(F_CREAM, F_FUR_L, (y - 1) / 3.0)
+        return F_FUR_D if (x * 3 + y) % 9 == 0 else (F_FUR_L if y < 8 else F_FUR)
     paint(T, 72, 34, 3, 12, 3, tail)
     save(T, "gumiho")
 
