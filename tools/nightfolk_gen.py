@@ -162,9 +162,10 @@ def wendigo():
 
 
 # ------------------------------------------------------------------ 구미호 (미인 + 아홉 꼬리 여우, 분신도 같은 텍스처)
-G_SKIN, G_HAIR, G_HAIR_L = (246, 224, 206), (22, 20, 28), (56, 50, 68)
+G_SKIN, G_HAIR, G_HAIR_L = (253, 247, 243), (22, 20, 28), (56, 50, 68)     # 백옥 같은 흰 피부
 G_PINK, G_PINK_D, G_RED, G_RED_D, G_GOLD, G_WHITE = (246, 196, 206), (222, 160, 176), (200, 42, 54), (156, 30, 44), (226, 192, 92), (252, 246, 240)
-F_FUR, F_FUR_D, F_FUR_L, F_CREAM, F_SOCK, F_AMBER, F_NOSE = (224, 130, 50), (178, 92, 34), (242, 172, 96), (246, 238, 218), (44, 32, 30), (255, 206, 48), (30, 24, 24)
+F_FUR, F_FUR_D, F_FUR_L, F_CREAM, F_SOCK, F_AMBER, F_NOSE = (248, 246, 242), (212, 216, 228), (255, 255, 255), (238, 232, 224), (96, 90, 108), (255, 196, 48), (44, 32, 38)   # 흰 털
+F_TIP = (214, 232, 255)
 
 
 def gumiho():
@@ -176,7 +177,7 @@ def gumiho():
             if y == 2 and x in (1, 2, 5, 6): return (58, 38, 38)                       # 눈썹
             if y == 3 and x in (1, 6): return (250, 246, 240)                          # 눈 흰자
             if y == 3 and x in (2, 5): return (214, 150, 40)                           # 호박색 눈동자
-            if y == 4 and x in (3, 4): return mix(G_SKIN, (200, 160, 150), 0.5)        # 코
+            if y == 4 and x in (3, 4): return mix(G_SKIN, (214, 176, 170), 0.5)        # 코
             if y == 5 and x in (1, 6): return mix(G_SKIN, (240, 150, 160), 0.55)       # 볼
             if y == 6 and x in (3, 4): return G_RED                                    # 입술
             return G_SKIN
@@ -232,10 +233,10 @@ def gumiho():
     paint(T, 64, 34, 2, 7, 2, lambda k, x, y, w, h: F_SOCK if (y >= 4 or k == "bottom") else (F_FUR if (x + y) % 3 else F_FUR_D))
 
     def tail(k, x, y, w, h):
-        if k == "top": return F_CREAM                                                  # 꼬리 끝
+        if k == "top": return F_TIP                                                    # 꼬리 끝
         if k == "bottom": return F_FUR
-        if y < 2: return F_CREAM if (x + y) % 3 else (255, 252, 244)
-        if y < 4: return mix(F_CREAM, F_FUR_L, (y - 1) / 3.0)
+        if y < 2: return F_TIP if (x + y) % 3 else (232, 244, 255)                      # 끝에 푸르스름한 빛
+        if y < 4: return mix(F_TIP, F_FUR_L, (y - 1) / 3.0)
         return F_FUR_D if (x * 3 + y) % 9 == 0 else (F_FUR_L if y < 8 else F_FUR)
     paint(T, 72, 34, 3, 12, 3, tail)
     save(T, "gumiho")
