@@ -126,6 +126,14 @@ public final class SizeChart {
         add("simurgh_totem", "simurgh_totem", 1.0f, SimurghTotemModel.createBodyLayer(), SimurghTotemModel::new, FriendRenderState::new);
         add("mokele_mbembe", "mokele_mbembe", 1.5f, MokeleModel.createBodyLayer(), MokeleModel::new, BeastRenderState::new);
         add("basilisk", "basilisk", 1.3f, BasiliskModel.createBodyLayer(), BasiliskModel::new, BeastRenderState::new);
+        for (int st = 0; st <= 2; st++) {
+            final int state = st;
+            add(st == 0 ? "wyvern" : "wyvern_" + st, "wyvern", 1.7f, WyvernModel.createBodyLayer(), WyvernModel::new, () -> {
+                BeastRenderState s = new BeastRenderState();
+                s.wyvernState = state;
+                return s;
+            });
+        }
         add("cockatrice", "cockatrice", 1.4f, CockatriceModel.createBodyLayer(), CockatriceModel::new, BeastRenderState::new);
         add("nue", "nue", 1.25f, NueModel.createBodyLayer(), NueModel::new, () -> {
             LegendRenderState s = new LegendRenderState();

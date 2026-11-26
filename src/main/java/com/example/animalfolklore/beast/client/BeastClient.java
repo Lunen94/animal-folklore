@@ -17,6 +17,7 @@ public final class BeastClient {
         event.registerLayerDefinition(MokeleModel.LAYER, MokeleModel::createBodyLayer);
         event.registerLayerDefinition(BasiliskModel.LAYER, BasiliskModel::createBodyLayer);
         event.registerLayerDefinition(CockatriceModel.LAYER, CockatriceModel::createBodyLayer);
+        event.registerLayerDefinition(WyvernModel.LAYER, WyvernModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -25,5 +26,6 @@ public final class BeastClient {
         event.registerEntityRenderer(BeastRegistry.MOKELE_MBEMBE.get(), ctx -> new BeastRenderer<>(ctx, new MokeleModel(ctx.bakeLayer(MokeleModel.LAYER)), "mokele_mbembe", 1.4f, 1.5f));
         event.registerEntityRenderer(BeastRegistry.BASILISK.get(), ctx -> new BeastRenderer<>(ctx, new BasiliskModel(ctx.bakeLayer(BasiliskModel.LAYER)), "basilisk", 0.7f, 1.3f));
         event.registerEntityRenderer(BeastRegistry.COCKATRICE.get(), ctx -> new BeastRenderer<>(ctx, new CockatriceModel(ctx.bakeLayer(CockatriceModel.LAYER)), "cockatrice", 0.8f, 1.4f));
+        event.registerEntityRenderer(BeastRegistry.WYVERN.get(), ctx -> new BeastRenderer<>(ctx, new WyvernModel(ctx.bakeLayer(WyvernModel.LAYER)), "wyvern", 1.6f, 1.7f));
     }
 }

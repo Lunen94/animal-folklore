@@ -113,7 +113,7 @@ public final class EliteEncounters {
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.NINGEN, Level.OVERWORLD, biomes("frozen_ocean", "deep_frozen_ocean", "cold_ocean", "deep_cold_ocean"),
                     Where.DEEP_WATER, true, false, ELITE_PER_DAY,
                     p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
-            // 전설의 괴수 (상급 엘리트, 하루 네 마리쯤): 로크(낮 하늘)·모켈레음벰베(물가)·바실리스크·코카트리스(밤)
+            // 전설의 괴수 (상급 엘리트, 하루 네 마리쯤): 로크(낮 하늘)·모켈레음벰베(물가)·바실리스크·코카트리스(밤)·와이번(산)
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.ROC, Level.OVERWORLD, biomes("desert", "badlands", "eroded_badlands", "wooded_badlands", "windswept_hills",
                     "windswept_gravelly_hills", "stony_peaks", "jagged_peaks"), Where.AIR, false, false, PER_DAY, p -> com.example.animalfolklore.beast.BeastRegistry.isDay(p.level())),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.MOKELE_MBEMBE, Level.OVERWORLD, biomes("swamp", "mangrove_swamp", "jungle", "sparse_jungle", "river"),
@@ -122,6 +122,9 @@ public final class EliteEncounters {
                     Where.SURFACE, true, false, PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.COCKATRICE, Level.OVERWORLD, biomes("plains", "sunflower_plains", "meadow", "forest", "flower_forest"),
                     Where.SURFACE, true, false, PER_DAY, p -> true),
+            new Encounter(com.example.animalfolklore.beast.BeastRegistry.WYVERN, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
+                    "stony_peaks", "jagged_peaks", "frozen_peaks", "snowy_slopes", "grove", "savanna_plateau", "old_growth_pine_taiga"),
+                    Where.SURFACE, false, false, PER_DAY, p -> true),
             // 독립 중간보스 (사흘에 한 번쯤): 사흉·훔바바·가루다
             new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUNDUN, Level.OVERWORLD, biomes("swamp", "mangrove_swamp"), Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.peril.PerilRegistry.QIONGQI, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest", "stony_peaks"),

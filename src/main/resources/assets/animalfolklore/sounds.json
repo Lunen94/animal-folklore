@@ -621,5 +621,27 @@
         "attenuation_distance": 40
       }
     ]
+  },
+  "entity.wyvern.roar": {
+    "subtitle": "subtitles.animalfolklore.wyvern.roar",
+    "sounds": [
+      {
+        "name": "animalfolklore:beast/wyvern_roar1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "animalfolklore:beast/wyvern_roar2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "entity.wyvern.hiss": {
+    "subtitle": "subtitles.animalfolklore.wyvern.hiss",
+    "sounds": [
+      {
+        "name": "animalfolklore:beast/wyvern_hiss",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }

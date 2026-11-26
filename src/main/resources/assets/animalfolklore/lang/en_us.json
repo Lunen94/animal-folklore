@@ -1092,5 +1092,13 @@
   "message.animalfolklore.gumiho.liver": "Your liver feels cold... something is gone!",
   "message.animalfolklore.gumiho.illusion": "Something hisses behind you... an illusion?",
   "subtitles.animalfolklore.gumiho.laugh": "A woman laughs somewhere",
-  "subtitles.animalfolklore.gumiho.cry": "Gumiho reveals her true form"
+  "subtitles.animalfolklore.gumiho.cry": "Gumiho reveals her true form",
+  "entity.animalfolklore.wyvern": "Wyvern",
+  "item.animalfolklore.wyvern_spawn_egg": "Wyvern Spawn Egg",
+  "item.animalfolklore.wyvern_scale": "Wyvern's Venom Scale",
+  "tooltip.animalfolklore.wyvern_scale.0": "A hard scale soaked in venom. Blades barely bite into it",
+  "message.animalfolklore.wyvern.spit": "The wyvern spits venom! The ground turns green",
+  "message.animalfolklore.wyvern.dive": "The wyvern dives from the sky!",
+  "subtitles.animalfolklore.wyvern.roar": "Wyvern roars",
+  "subtitles.animalfolklore.wyvern.hiss": "Wyvern hisses venom"
 }

@@ -10,4 +10,8 @@ public class BeastRenderState extends LivingEntityRenderState {
     /** 코카트리스: 닭 때문에 겁먹음. */
     public boolean afraid;
     public boolean inWater;
+    /** 와이번: 0 앉음 · 1 비행 · 2 내려앉음. */
+    public int wyvernState;
+    /** 와이번: 꼬리 독침을 모으는 중. */
+    public boolean tailRaised;
 }

@@ -1092,5 +1092,13 @@
   "message.animalfolklore.gumiho.liver": "간이 서늘하다… 무언가 빠져나갔다!",
   "message.animalfolklore.gumiho.illusion": "뒤에서 무언가 쉭쉭거린다… 환각일까?",
   "subtitles.animalfolklore.gumiho.laugh": "어디선가 여인의 웃음소리",
-  "subtitles.animalfolklore.gumiho.cry": "구미호가 본모습을 드러냄"
+  "subtitles.animalfolklore.gumiho.cry": "구미호가 본모습을 드러냄",
+  "entity.animalfolklore.wyvern": "와이번",
+  "item.animalfolklore.wyvern_spawn_egg": "와이번 생성 알",
+  "item.animalfolklore.wyvern_scale": "와이번의 독비늘",
+  "tooltip.animalfolklore.wyvern_scale.0": "독이 밴 단단한 비늘. 칼날이 좀처럼 들어가지 않는다",
+  "message.animalfolklore.wyvern.spit": "와이번이 독액을 뱉었다! 발밑이 퍼렇게 물든다",
+  "message.animalfolklore.wyvern.dive": "와이번이 하늘에서 내리꽂는다!",
+  "subtitles.animalfolklore.wyvern.roar": "와이번이 울부짖음",
+  "subtitles.animalfolklore.wyvern.hiss": "와이번이 독을 뿜음"
 }

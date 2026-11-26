@@ -176,6 +176,8 @@ M = {
  "chanterelle": ("일반급", "중립", "러시아 민담 (체면 때문에 빠진 버섯)", "버섯 들판 1~2마리", "", "싸우지 않고 달아남, 전쟁 중인 군대를 피함", "", "", 3),
  "tsar_gorokh": ("엘리트급", "적대 (전쟁)", "러시아 민담 「버섯들의 전쟁」 (완두콩 차르)", "숲의 전쟁터에만 (보로비크와 함께)", "넉백 저항 60%",
     "홀 8 / 일제 사격(8~11초마다): 완두콩 다섯 알 흩뿌리기 + 16블록 안 완두콩 병사가 함께 쏨 / 10블록 안 모든 생물 공격", "", "엄폐물 뒤에서 병사부터", 30),
+ "wyvern": ("상급 엘리트급", "적대", "서양 설화·문장학 (다리 둘 날개 둘의 독룡)", "산지·바람 부는 숲·사바나 고원·소나무 타이가, 하루 두 마리쯤(1~3) (초보 보호)", "날아다님, 넉백 80%, 낙하 피해 없음",
+    "평소 앉아 쉼 → 알아채면 날아올라 맴돌며 독 웅덩이(3.5초마다, 반경 2.5, 독 I) / 급강하(받아 치기 20 + 독 II 10초 + 밀침) 뒤 내려앉아 13초 싸움 / 독니(물기 15 + 독 II 8초) / 꼬리 독침(4.5초, 0.8초 모은 뒤 둘레 4블록 14 + 독 III 6초 + 밀침) / 날아오를 때 날갯바람", "", "내려앉았을 때 싸우기(하늘에서는 닿기 어려움), 꼬리 독침 모을 때 거리 벌리기", 40),
  "roc": ("상급 엘리트급", "적대", "아랍 설화 『천일야화』 (코끼리를 채가는 새)", "사막·악지·바람 부는 산의 낮 하늘, 하루 두 마리쯤(1~3) (초보 보호)", "날아다님, 넉백 100%",
     "바위 떨어뜨리기(7초, 셋 각 9) / 움켜쥐어 3초 날아올랐다 떨어뜨림(12초, 너비 1.5 이하) / 날갯바람(6블록 밀쳐냄) / 발톱 12", "", "붙잡혔을 때 두 번 때리면 놓침", 40),
  "mokele_mbembe": ("상급 엘리트급", "텃세", "콩고 분지 설화 (강물을 멈추게 하는 자)", "늪·맹그로브 늪·정글·강가, 하루 두 마리쯤(1~3)", "넉백 100%, 물속 호흡, 물에서 초당 체력 2 회복",
@@ -238,13 +240,13 @@ M = {
 ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
-ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "gumiho", "gumiho_clone", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "shun", "simurgh", "asena"]
+ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "gumiho", "gumiho_clone", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "wyvern", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "shun", "simurgh", "asena"]
 EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "white_tiger": "White Tiger", "azure_dragon": "Azure Dragon",
       "haetae": "Haetae", "bifang": "Bifang", "luwu": "Luwu", "bulgasari": "Bulgasari", "jangsanbeom": "Jangsanbeom", "phoenix": "Phoenix", "chupacabra": "Chupacabra",
       "jiangshi": "Jiangshi", "redcap": "Redcap", "dokkaebi_fire": "Dokkaebi Fire", "kappa": "Kappa", "eodukshini": "Eodukshini",
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
-      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "gumiho": "Gumiho", "gumiho_clone": "Gumiho Illusion", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "shun": "Emperor Shun", "simurgh": "Simurgh", "asena": "Asena"}
+      "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "gumiho": "Gumiho", "gumiho_clone": "Gumiho Illusion", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "wyvern": "Wyvern", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "shun": "Emperor Shun", "simurgh": "Simurgh", "asena": "Asena"}
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -275,6 +277,7 @@ IT = {
  "werewolf_pelt": ("몹 재료 (엘리트)", "", "늑대인간", "엘리트 재료 (아직 쓰는 곳 없음)"),
  "ningen_ice_skin": ("몹 재료 (엘리트)", "", "닌겐", "엘리트 재료 (아직 쓰는 곳 없음)"),
  "roc_feather": ("몹 재료 (상급 엘리트)", "", "로크", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
+ "wyvern_scale": ("몹 재료 (상급 엘리트)", "", "와이번", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
  "mokele_mbembe_hide": ("몹 재료 (상급 엘리트)", "", "모켈레음벰베", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
  "basilisk_crest": ("몹 재료 (상급 엘리트)", "", "바실리스크", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
  "cockatrice_comb": ("몹 재료 (상급 엘리트)", "", "코카트리스", "상급 엘리트 재료 (아직 쓰는 곳 없음)"),
@@ -661,7 +664,7 @@ _ej = open(os.path.join(_ROOT, "java/com/example/animalfolklore/entity/EliteEnco
 _EN = {"FIRE_RAT": "화서", "SALAMANDER": "살라만더", "JANGSANBEOM": "장산범", "DRAUGR": "드라우그", "WATER_GHOST": "물귀신", "RAIJU": "라이주", "HARPY": "하피",
        "UMIBOZU": "우미보즈(엘리트)", "NUE": "누에(엘리트)", "ANANSI": "아난시(엘리트)", "KELPIE": "켈피(엘리트)", "TROLL": "트롤(엘리트)",
        "WEREWOLF": "늑대인간(엘리트)", "NINGEN": "닌겐(엘리트)",
-       "ROC": "로크(상급 엘리트)", "MOKELE_MBEMBE": "모켈레음벰베(상급 엘리트)", "BASILISK": "바실리스크(상급 엘리트)", "COCKATRICE": "코카트리스(상급 엘리트)",
+       "ROC": "로크(상급 엘리트)", "MOKELE_MBEMBE": "모켈레음벰베(상급 엘리트)", "BASILISK": "바실리스크(상급 엘리트)", "COCKATRICE": "코카트리스(상급 엘리트)", "WYVERN": "와이번(상급 엘리트)",
        "HUNDUN": "혼돈(중간보스)", "QIONGQI": "궁기(중간보스)", "TAOWU": "도올(중간보스)", "TAOTIE": "도철(중간보스)", "HUMBABA": "훔바바(중간보스)", "GARUDA": "가루다(중간보스)"}
 for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs|[\w.]*LegendRegistry|[\w.]*BeastRegistry|[\w.]*PerilRegistry)\.(\w+), Level\.\w+, biomes\(([^)]*)\)", _ej, _re.S):
     for b in _re.findall(r'"(\w+)"', _m.group(2)):

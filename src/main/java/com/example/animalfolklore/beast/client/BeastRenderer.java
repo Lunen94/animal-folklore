@@ -3,6 +3,7 @@ package com.example.animalfolklore.beast.client;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.beast.CockatriceEntity;
 import com.example.animalfolklore.beast.RocEntity;
+import com.example.animalfolklore.beast.WyvernEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -34,6 +35,8 @@ public class BeastRenderer<T extends Monster> extends MobRenderer<T, BeastRender
         s.carrying = e instanceof RocEntity r && r.isCarrying();
         s.afraid = e instanceof CockatriceEntity c && c.isAfraid();
         s.inWater = e.isInWater();
+        s.wyvernState = e instanceof WyvernEntity w ? w.getState() : 0;
+        s.tailRaised = e instanceof WyvernEntity w2 && w2.isTailRaised();
     }
 
     @Override
