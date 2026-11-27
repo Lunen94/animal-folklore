@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:skoll_fur",
+    "animalfolklore:hati_fur",
+    "animalfolklore:ovinnik_fur",
+    "minecraft:string",
+    "minecraft:feather",
+    "minecraft:cod",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "animalfolklore:gleipnir_fragment",
+    "count": 1
+  }
+}

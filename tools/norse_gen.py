@@ -116,3 +116,166 @@ def lang():
 
 if __name__ == "__main__":
     dvergr(); muspel(); hel_dead(); items(); data(); lang()
+
+
+# ================================================================== 보스 6종 (요르문간드·수르트·펜리르·헬·니드호그·로키) + 부르는 물건 + 나글파르의 키
+def bosses():
+    from kelite_gen import big_dog
+
+    def serpent(name, scale, net, belly, eye, seed):
+        T = Tex(64, 64, seed)
+        def sc(k, x, y, w, h):
+            if k == "bottom": return belly
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0: return net
+            return noise(scale, x, y, 5, 14)
+        def head(k, x, y, w, h):
+            if k in ("east", "west") and y == 1 and x in (1, 2): return eye if x == 1 else (20, 16, 10)
+            if k == "north" and y == 3: return (60, 20, 20)
+            return sc(k, x, y, w, h)
+        paint(T, 0, 0, 7, 5, 7, head)
+        paint(T, 28, 0, 1, 1, 3, lambda k, x, y, w, h: (200, 40, 50))
+        paint(T, 0, 12, 6, 6, 6, sc)
+        paint(T, 24, 12, 3, 3, 6, sc)
+        save(T, name)
+    serpent("jormungandr", (40, 90, 80), (20, 50, 46), (160, 180, 140), (240, 200, 40), 9611)
+    serpent("nidhogg", (60, 50, 50), (200, 200, 190), (110, 140, 60), (120, 220, 60), 9612)
+    big_dog("fenrir", (90, 90, 96), (50, 50, 56), (240, 200, 60), 9613, shaggy=True)
+
+    T = Tex(64, 64, 9614)                                                           # 수르트: 검게 탄 바위 거인, 용암 틈
+    rock, lava = (40, 24, 20), (255, 120, 20)
+    cr = lambda c, x, y: lava if (x * 5 + y * 3) % 9 == 0 or (x + y * 2) % 11 == 0 else noise(c, x, y, 4, 12)
+    def face(x, y):
+        if y == 3 and x in (1, 2, 5, 6): return (255, 240, 160)
+        if y == 6 and 1 <= x <= 6: return (255, 200, 60)
+        return None
+    humanoid(T, rock, face, None, rock, rock, rock, rock, rock, rock)
+    for (u, v, w, h, d) in ((16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (0, 16, 4, 12, 4)):
+        paint(T, u, v, w, h, d, lambda k, x, y, ww, hh: cr(rock, x, y))
+    paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (255, 220, 100) if y == 0 else cr((70, 30, 20), x, y))
+    save(T, "surtr")
+
+    T = Tex(64, 64, 9615)                                                           # 로키: 녹색·금빛 옷, 뿔 달린 투구
+    skin, green = (220, 190, 160), (30, 110, 60)
+    humanoid(T, skin, eyes((120, 200, 60), 3, (150, 60, 60)), (20, 30, 20), green, tone(green, -20), green, skin, (30, 70, 40), (60, 40, 20), belt=(220, 180, 60))
+    paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (230, 190, 70))
+    save(T, "loki")
+
+    T = Tex(64, 64, 9616)                                                           # 헬: 반은 산 사람, 반은 썩은 시체
+    alive, dead = (226, 214, 200), (90, 100, 100)
+    def hface(x, y):
+        if x >= 4:
+            if y == 3 and x == 5: return (40, 200, 220)
+            return dead if (x + y) % 3 else (60, 70, 70)
+        if y == 3 and x == 2: return (60, 40, 80)
+        if y == 6 and x in (2, 3): return (150, 40, 60)
+        return alive
+    def half(base_l, base_r):
+        return lambda k, x, y, w, h: (base_l if x < w // 2 else base_r) if k in ("north", "south") else (base_l if k == "east" else base_r)
+    humanoid(T, alive, hface, (20, 16, 22), (40, 20, 50), (30, 14, 40), (40, 20, 50), alive, (30, 14, 40), (30, 20, 30))
+    paint(T, 0, 0, 8, 8, 8, lambda k, x, y, w, h: None if k == "north" else (dead if k == "west" else None))
+    paint(T, 16, 16, 8, 12, 4, half((60, 30, 70), (60, 70, 70)))
+    paint(T, 0, 32, 9, 6, 5, lambda k, x, y, w, h: noise((40, 20, 50), x, y, 3, -14))
+    save(T, "hel")
+
+    def blob(seed, fn, oc=(30, 30, 36)):
+        T = Tex(16, 16, seed)
+        for x in range(16):
+            for y in range(16):
+                c = fn(x, y)
+                if c: T.px(x, y, c, 4)
+        outline(T, oc)
+        return T.img
+    save_item("jormungandr_bait", blob(9621, lambda x, y: ((130, 70, 50) if (x + y) % 4 else (200, 120, 100)) if (x - 7.5) ** 2 / 30 + (y - 9) ** 2 / 20 <= 1 else ((230, 220, 190) if (y < 6 and (abs(x - 3) < 1 or abs(x - 12) < 1)) else None)))
+    save_item("surtr_brand", blob(9622, lambda x, y: ((255, 200, 60) if y < 5 else (60, 30, 24)) if abs(x - y * 0.4 - 4) < 1.4 and 1 <= y <= 14 else None))
+    save_item("gleipnir_fragment", blob(9623, lambda x, y: (230, 240, 255) if abs(y - (7.5 + 3 * math.sin(x * 0.8))) < 1.0 and 1 <= x <= 14 else None, (120, 140, 180)))
+    save_item("hel_call", blob(9624, lambda x, y: ((140, 20, 20) if abs(math.hypot(x - 7.5, y - 8) - 5) < 1.2 else ((150, 200, 220) if math.hypot(x - 7.5, y - 8) < 2.5 else None))))
+    save_item("gnawed_root", blob(9625, lambda x, y: ((110, 80, 50) if (x + y) % 3 else (80, 56, 34)) if abs(x - (7.5 + 2 * math.sin(y * 0.6))) < 2 - y * 0.08 and 1 <= y <= 14 else None))
+    save_item("loki_bond", blob(9626, lambda x, y: ((30, 110, 60) if (x + y) % 2 else (230, 190, 70)) if abs(math.hypot(x - 7.5, y - 7.5) - 4.5) < 1.2 or abs(x - y) == 0 else None))
+    save_item("jormungandr_scale", blob(9627, lambda x, y: ((40, 90, 80) if (x + y) % 3 else (20, 50, 46)) if abs(x - 7.5) + abs(y - 7.5) < 6.5 else None))
+    save_item("surtr_shard", blob(9628, lambda x, y: ((255, 140, 30) if (x + y) % 3 else (255, 220, 120)) if abs(x - y) <= 1 and 2 <= x <= 13 else None, (90, 30, 10)))
+    save_item("fenrir_fang", blob(9629, lambda x, y: (236, 230, 210) if abs(x - (5 + y * 0.4)) < 2.2 - y * 0.14 and 1 <= y <= 14 else None))
+    save_item("hel_crown", blob(9630, lambda x, y: (((220, 180, 60) if x < 8 else (120, 130, 130)) if (7 <= y <= 11 and 2 <= x <= 13) or (3 <= y < 7 and x in (3, 7, 11)) else None)))
+    save_item("nidhogg_scale", blob(9631, lambda x, y: ((60, 50, 50) if (x + y) % 3 else (110, 140, 60)) if abs(x - 7.5) + abs(y - 7.5) < 6.5 else None))
+    save_item("loki_mask", blob(9632, lambda x, y: (((30, 110, 60) if (x + y) % 3 else (230, 190, 70)) if (x - 7.5) ** 2 / 36 + (y - 8) ** 2 / 25 <= 1 and not (y == 7 and x in (5, 10)) else None)))
+
+    # 나글파르의 키 (부술 수 없는 블록): 텍스처·블록 상태·모델
+    T = Tex(16, 16, 9640)
+    for x in range(16):
+        for y in range(16):
+            T.px(x, y, (200, 196, 180) if (x + y) % 4 else (150, 146, 130), 6)
+            if x in (0, 15) or y in (0, 15): T.px(x, y, (100, 96, 90), 4)
+            if abs(x - 7.5) < 1 or abs(y - 7.5) < 1: T.px(x, y, (90, 80, 70), 4)
+    T.img.save(os.path.join(A, "textures", "block", "naglfar_helm.png"))
+    wjson(os.path.join(A, "blockstates", "naglfar_helm.json"), {"variants": {"": {"model": f"{NS}:block/naglfar_helm"}}})
+    wjson(os.path.join(A, "models", "block", "naglfar_helm.json"), {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/naglfar_helm"}})
+    wjson(os.path.join(A, "items", "naglfar_helm.json"), {"model": {"type": "minecraft:model", "model": f"{NS}:block/naglfar_helm"}})
+
+    def drop(item, lo, hi):
+        return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}]}
+    def loot(name, pools):
+        wjson(os.path.join(D, "loot_table", "entities", f"{name}.json"), {"type": "minecraft:entity", "pools": pools, "random_sequence": f"{NS}:entities/{name}"})
+    loot("jormungandr", [drop(f"{NS}:jormungandr_scale", 2, 3), drop("minecraft:netherite_scrap", 1, 2)])
+    loot("surtr", [drop(f"{NS}:surtr_shard", 2, 3), drop("minecraft:netherite_scrap", 1, 2)])
+    loot("fenrir", [drop(f"{NS}:fenrir_fang", 2, 3), drop("minecraft:netherite_scrap", 1, 2)])
+    loot("hel", [drop(f"{NS}:hel_crown", 1, 1), drop("minecraft:netherite_scrap", 1, 2)])
+    loot("nidhogg", [drop(f"{NS}:nidhogg_scale", 3, 5), drop("minecraft:netherite_ingot", 1, 2)])
+    loot("loki", [drop(f"{NS}:loki_mask", 1, 1), drop("minecraft:netherite_ingot", 1, 2)])
+
+    def shapeless(name, ings, result):
+        wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ings, "result": {"id": result, "count": 1}})
+    shapeless("jormungandr_bait", ["minecraft:beef", "minecraft:beef", "minecraft:beef", "minecraft:leather", f"{NS}:hel_bone", f"{NS}:muspel_ember", "minecraft:string"], f"{NS}:jormungandr_bait")
+    shapeless("surtr_brand", [f"{NS}:muspel_ember", f"{NS}:muspel_ember", f"{NS}:muspel_ember", f"{NS}:muspel_ember", "minecraft:blaze_rod", "minecraft:blaze_rod", f"{NS}:skoll_fur"], f"{NS}:surtr_brand")
+    shapeless("gleipnir_fragment", [f"{NS}:skoll_fur", f"{NS}:hati_fur", f"{NS}:ovinnik_fur", "minecraft:string", "minecraft:feather", "minecraft:cod", "minecraft:stone"], f"{NS}:gleipnir_fragment")
+    shapeless("hel_call", [f"{NS}:garm_collar", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", "minecraft:soul_torch"], f"{NS}:hel_call")
+    shapeless("gnawed_root", [f"{NS}:jormungandr_scale", f"{NS}:surtr_shard", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bone_block"], f"{NS}:gnawed_root")
+    shapeless("loki_bond", [f"{NS}:fenrir_fang", f"{NS}:hel_crown", "minecraft:iron_ingot", "minecraft:emerald"], f"{NS}:loki_bond")
+
+    L = {
+        "entity.animalfolklore.jormungandr": ("요르문간드", "Jörmungandr"), "entity.animalfolklore.surtr": ("수르트", "Surtr"),
+        "entity.animalfolklore.fenrir": ("펜리르", "Fenrir"), "entity.animalfolklore.hel": ("헬", "Hel"),
+        "entity.animalfolklore.nidhogg": ("니드호그", "Níðhöggr"), "entity.animalfolklore.loki": ("로키", "Loki"),
+        "block.animalfolklore.naglfar_helm": ("나글파르의 키", "Naglfar's Helm"),
+        "item.animalfolklore.jormungandr_bait": ("황소 머리 미끼", "Ox-head Bait"),
+        "tooltip.animalfolklore.jormungandr_bait.0": ("네더 용암 곁(12블록 안)에서 쓰면 요르문간드가 솟는다", "Use within 12 blocks of Nether lava to raise Jörmungandr"),
+        "tooltip.animalfolklore.jormungandr_bait.1": ("토르가 세계뱀을 낚을 때 쓴 미끼", "The bait Thor used to fish the World Serpent"),
+        "item.animalfolklore.surtr_brand": ("무스펠의 불씨 지팡이", "Muspel Brand"),
+        "tooltip.animalfolklore.surtr_brand.0": ("네더에서 쓰면 수르트를 불러낸다", "Use in the Nether to call Surtr"),
+        "tooltip.animalfolklore.surtr_brand.1": ("무스펠헤임의 불이 아직 꺼지지 않았다", "Muspelheim's fire still burns in it"),
+        "item.animalfolklore.gleipnir_fragment": ("글레이프니르 조각", "Gleipnir Fragment"),
+        "tooltip.animalfolklore.gleipnir_fragment.0": ("네더에서 쓰면 묶여 있던 펜리르가 풀려난다", "Use in the Nether and the bound Fenrir breaks free"),
+        "tooltip.animalfolklore.gleipnir_fragment.1": ("고양이 발소리·물고기 숨결·새 침으로 엮었다는 끈", "Woven from a cat's footfall, a fish's breath and a bird's spittle"),
+        "item.animalfolklore.hel_call": ("헬의 부름", "Call of Hel"),
+        "tooltip.animalfolklore.hel_call.0": ("네더에서 쓰면 저승의 여왕 헬이 나타난다", "Use in the Nether to summon Hel, queen of the dead"),
+        "tooltip.animalfolklore.hel_call.1": ("가름의 목줄을 고리 삼아 묶었다", "Bound with Garmr's collar"),
+        "item.animalfolklore.gnawed_root": ("갉힌 세계수 뿌리", "Gnawed World-root"),
+        "tooltip.animalfolklore.gnawed_root.0": ("네더에서 쓰면 니드호그가 뿌리를 쫓아온다", "Use in the Nether; Níðhöggr comes for the root"),
+        "tooltip.animalfolklore.gnawed_root.1": ("요르문간드의 비늘과 수르트의 검 조각이 있어야 만든다", "Made with Jörmungandr's scale and Surtr's shard"),
+        "item.animalfolklore.loki_bond": ("로키의 결박", "Loki's Bond"),
+        "tooltip.animalfolklore.loki_bond.0": ("나글파르의 키 12블록 안에서 쓰면 로키가 배에 오른다", "Use within 12 blocks of Naglfar's helm and Loki boards the ship"),
+        "tooltip.animalfolklore.loki_bond.1": ("펜리르의 송곳니와 헬의 왕관이 있어야 만든다", "Made with Fenrir's fang and Hel's crown"),
+        "item.animalfolklore.jormungandr_scale": ("요르문간드의 비늘", "Jörmungandr Scale"),
+        "tooltip.animalfolklore.jormungandr_scale.0": ("세계를 감던 뱀의 비늘. 용암에도 녹지 않는다", "A scale of the world-circling serpent. Lava cannot melt it"),
+        "item.animalfolklore.surtr_shard": ("수르트의 불꽃 검 조각", "Surtr's Sword Shard"),
+        "tooltip.animalfolklore.surtr_shard.0": ("세상을 태울 검에서 떨어진 조각", "A shard of the sword meant to burn the world"),
+        "item.animalfolklore.fenrir_fang": ("펜리르의 송곳니", "Fenrir's Fang"),
+        "tooltip.animalfolklore.fenrir_fang.0": ("신의 손을 물어 끊었다는 이빨", "The tooth that bit off a god's hand"),
+        "item.animalfolklore.hel_crown": ("헬의 반쪽 왕관", "Hel's Half-crown"),
+        "tooltip.animalfolklore.hel_crown.0": ("반은 금빛, 반은 썩은 뼈인 왕관", "Half gold, half rotten bone"),
+        "item.animalfolklore.nidhogg_scale": ("니드호그의 독 비늘", "Níðhöggr's Venom Scale"),
+        "tooltip.animalfolklore.nidhogg_scale.0": ("세계수 뿌리를 갉던 용의 독이 밴 비늘", "Soaked in the venom of the root-gnawing dragon"),
+        "item.animalfolklore.loki_mask": ("로키의 변신 가면", "Loki's Mask"),
+        "tooltip.animalfolklore.loki_mask.0": ("쓴 사람의 얼굴이 자꾸 바뀌는 것 같다", "The wearer's face seems to keep changing"),
+        "message.animalfolklore.norse.nether_only": ("네더에서만 쓸 수 있다", "Only usable in the Nether"),
+        "message.animalfolklore.norse.where.lava": ("가까이(12블록)에 용암이 있어야 한다", "There must be lava nearby (12 blocks)"),
+        "message.animalfolklore.norse.where.naglfar": ("나글파르의 키 곁에서 써야 한다", "Use it beside Naglfar's helm"),
+        "message.animalfolklore.norse.where.ground": ("여기서는 부를 수 없다", "Can't call it here"),
+    }
+    for code, i in (("ko_kr", 0), ("en_us", 1)):
+        p = os.path.join(A, "lang", f"{code}.json")
+        cur = json.load(open(p, encoding="utf-8"))
+        cur.update({k: v[i] for k, v in L.items()})
+        wjson(p, cur)
+
+
+if __name__ == "__main__" and "--bosses" in sys.argv:
+    bosses()

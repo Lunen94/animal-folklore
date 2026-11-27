@@ -15,10 +15,21 @@ import net.minecraft.world.entity.Mob;
 /** 1묶음 공용 렌더러 (종류마다 모델·텍스처·그림자). */
 public class KfolkRenderer<T extends Mob> extends MobRenderer<T, KfolkRenderState, EntityModel<KfolkRenderState>> {
     private final Identifier texture;
+    private final float scale;
 
     public KfolkRenderer(EntityRendererProvider.Context ctx, EntityModel<KfolkRenderState> model, String name, float shadow) {
-        super(ctx, model, shadow);
+        this(ctx, model, name, shadow, 1.0f);
+    }
+
+    public KfolkRenderer(EntityRendererProvider.Context ctx, EntityModel<KfolkRenderState> model, String name, float shadow, float scale) {
+        super(ctx, model, shadow * scale);
         this.texture = AnimalFolklore.id("textures/entity/" + name + ".png");
+        this.scale = scale;
+    }
+
+    @Override
+    protected void scale(KfolkRenderState s, com.mojang.blaze3d.vertex.PoseStack pose) {
+        if (this.scale != 1.0f) pose.scale(this.scale, this.scale, this.scale);
     }
 
     @Override
