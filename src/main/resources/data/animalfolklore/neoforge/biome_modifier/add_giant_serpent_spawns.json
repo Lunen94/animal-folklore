@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:taiga",
+    "minecraft:birch_forest",
+    "minecraft:cherry_grove"
+  ],
+  "spawners": {
+    "type": "animalfolklore:giant_serpent",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "animalfolklore:son_gaksi",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:mongdal_ghost",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:gaekgwi",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:agwi",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:egg_ghost",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:water_ghost",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:ghost_sailor",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:dead_captain",
+      "required": false
+    }
+  ]
+}

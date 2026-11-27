@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:badlands",
+    "minecraft:desert",
+    "minecraft:plains"
+  ],
+  "spawners": {
+    "type": "animalfolklore:agwi",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

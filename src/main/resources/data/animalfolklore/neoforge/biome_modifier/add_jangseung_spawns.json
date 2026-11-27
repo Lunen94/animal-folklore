@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:cherry_grove",
+    "minecraft:savanna"
+  ],
+  "spawners": {
+    "type": "animalfolklore:jangseung",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:plains",
+    "minecraft:old_growth_birch_forest"
+  ],
+  "spawners": {
+    "type": "animalfolklore:mongdal_ghost",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

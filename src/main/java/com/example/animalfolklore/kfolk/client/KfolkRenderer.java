@@ -1,0 +1,45 @@
+package com.example.animalfolklore.kfolk.client;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.kfolk.AmpaengiEntity;
+import com.example.animalfolklore.kfolk.BroomDokkaebiEntity;
+import com.example.animalfolklore.kfolk.ByeoljubuEntity;
+import com.example.animalfolklore.kfolk.GiantToadEntity;
+import com.example.animalfolklore.kfolk.LovelornGhostEntity;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Mob;
+
+/** 1묶음 공용 렌더러 (종류마다 모델·텍스처·그림자). */
+public class KfolkRenderer<T extends Mob> extends MobRenderer<T, KfolkRenderState, EntityModel<KfolkRenderState>> {
+    private final Identifier texture;
+
+    public KfolkRenderer(EntityRendererProvider.Context ctx, EntityModel<KfolkRenderState> model, String name, float shadow) {
+        super(ctx, model, shadow);
+        this.texture = AnimalFolklore.id("textures/entity/" + name + ".png");
+    }
+
+    @Override
+    public KfolkRenderState createRenderState() {
+        return new KfolkRenderState();
+    }
+
+    @Override
+    public void extractRenderState(T e, KfolkRenderState s, float partial) {
+        super.extractRenderState(e, s, partial);
+        s.attackTime = e.getAttackAnim(partial);
+        s.hunting = e.isAggressive();
+        s.lying = e instanceof BroomDokkaebiEntity b && b.isLying();
+        s.counting = e instanceof AmpaengiEntity a && a.isCounting();
+        s.shell = e instanceof ByeoljubuEntity t && t.inShell();
+        s.tongue = e instanceof GiantToadEntity g ? g.tongueLength() : 0;
+        s.wedding = e instanceof LovelornGhostEntity g && g.isWedding();
+    }
+
+    @Override
+    public Identifier getTextureLocation(KfolkRenderState s) {
+        return this.texture;
+    }
+}

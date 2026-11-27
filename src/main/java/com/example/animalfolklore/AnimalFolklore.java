@@ -34,6 +34,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.mushroom.MushroomRegistry.init(modEventBus);   // 버섯들의 전쟁
         com.example.animalfolklore.ghoul.GhoulRegistry.init(modEventBus);         // 구울 (사막의 식시귀)
         com.example.animalfolklore.nightfolk.NightfolkRegistry.init(modEventBus); // 밤길의 요괴들 (일반급 5종)
+        com.example.animalfolklore.kfolk.KfolkRegistry.init(modEventBus);         // 한국 설화 일반급 11종 (신규 구상 1묶음)
         com.example.animalfolklore.legend.LegendRegistry.init(modEventBus);       // 세계의 엘리트 요괴 6종
         com.example.animalfolklore.beast.BeastRegistry.init(modEventBus);         // 전설의 괴수 (상급 엘리트 4종)
         com.example.animalfolklore.peril.PerilRegistry.init(modEventBus);         // 독립 중간보스 (사흉·훔바바·가루다)

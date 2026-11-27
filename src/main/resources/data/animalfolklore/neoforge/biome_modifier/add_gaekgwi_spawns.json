@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:taiga",
+    "minecraft:forest",
+    "minecraft:windswept_hills",
+    "minecraft:badlands"
+  ],
+  "spawners": {
+    "type": "animalfolklore:gaekgwi",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

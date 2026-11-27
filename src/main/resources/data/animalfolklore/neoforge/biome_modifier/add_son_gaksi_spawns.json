@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:plains",
+    "minecraft:cherry_grove",
+    "minecraft:meadow"
+  ],
+  "spawners": {
+    "type": "animalfolklore:son_gaksi",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

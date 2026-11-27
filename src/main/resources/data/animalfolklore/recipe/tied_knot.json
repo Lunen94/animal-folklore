@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:son_gaksi_daenggi",
+    "animalfolklore:mongdal_gat"
+  ],
+  "result": {
+    "id": "animalfolklore:tied_knot",
+    "count": 1
+  }
+}

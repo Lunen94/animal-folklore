@@ -2,6 +2,9 @@
   "values": {
     "animalfolklore:phoenix_feather": {
       "burn_time": 2400
+    },
+    "animalfolklore:broom_tassel": {
+      "burn_time": 50
     }
   }
 }
