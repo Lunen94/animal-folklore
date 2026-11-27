@@ -176,7 +176,7 @@ public class NorseSitePiece extends StructurePiece {
             if (r != null) {
                 r.snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 180.0f, 0);
                 r.setPersistenceRequired();
-                r.startRiding(m, true);
+                r.startRiding(m);
             }
         }
         level.addFreshEntityWithPassengers(m);
