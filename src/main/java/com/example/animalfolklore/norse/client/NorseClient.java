@@ -15,9 +15,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class NorseClient {
     private NorseClient() {}
 
+    private static final net.minecraft.client.model.geom.ModelLayerLocation SLEIPNIR = new net.minecraft.client.model.geom.ModelLayerLocation(AnimalFolklore.id("sleipnir"), "main");
+
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"), com.example.animalfolklore.kelite.client.BigDogModel::createBodyLayer);
+        event.registerLayerDefinition(SLEIPNIR, () -> com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true));
     }
 
     @SubscribeEvent
@@ -30,6 +33,9 @@ public final class NorseClient {
         event.registerEntityRenderer(NorseRegistry.LOKI.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MUSPEL)), Kind.MUSPEL), "loki", 0.5f, 1.15f, false));
         event.registerEntityRenderer(NorseRegistry.HEL.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEAD)), Kind.HEL_DEAD), "hel", 0.5f, 1.5f, false));
         event.registerEntityRenderer(NorseRegistry.FENRIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.BigDogModel(ctx.bakeLayer(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"))), "fenrir", 0.6f, 2.4f, false));
+        event.registerEntityRenderer(NorseRegistry.THOR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.DVERGR)), Kind.DVERGR), "thor", 0.5f, 1.45f, false));
+        event.registerEntityRenderer(NorseRegistry.ODIN.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.LEPRECHAUN)), Kind.LEPRECHAUN), "odin", 0.5f, 1.3f, false));
+        event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 1.15f, false));
         event.registerEntityRenderer(NorseRegistry.HEL_DEAD.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEAD)), Kind.HEL_DEAD), "hel_dead", 0.5f, 1.0f, false));
     }
 }

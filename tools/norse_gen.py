@@ -279,3 +279,134 @@ def bosses():
 
 if __name__ == "__main__" and "--bosses" in sys.argv:
     bosses()
+
+
+# ================================================================== 토르·오딘·슬레이프니르, 신들의 물건, 왕좌, 구조물 셋
+def gods():
+    from wfolk_gen import humanoid as hum
+    T = Tex(64, 64, 9701)                                                           # 토르: 붉은 수염, 날개 투구, 망치 (DVERGR 뼈대)
+    skin, red, mail = (220, 170, 130), (190, 70, 30), (150, 150, 160)
+    hum(T, skin, eyes((60, 120, 200), 3), (190, 70, 30), mail, tone(mail, -20), (180, 40, 40), skin, (90, 70, 50), (60, 40, 30), belt=(200, 170, 60))
+    paint(T, 0, 32, 8, 8, 1, lambda k, x, y, w, h: None if (k == "north" and y == 0 and x in (2, 5)) else noise(red, x, y, 3, -24))
+    paint(T, 18, 32, 9, 2, 9, lambda k, x, y, w, h: (230, 230, 240) if (k in ("west", "east") and y == 0) else noise(mail, x, y))
+    paint(T, 56, 32, 1, 10, 1, lambda k, x, y, w, h: (120, 80, 40))
+    paint(T, 0, 44, 4, 3, 3, lambda k, x, y, w, h: (170, 200, 230) if (x + y) % 3 == 0 else (110, 120, 140))
+    save(T, "thor")
+    T = Tex(64, 64, 9702)                                                           # 오딘: 외눈, 넓은 챙 모자, 회색 수염, 푸른 망토 (LEPRECHAUN 뼈대)
+    skin, cloak, grey = (210, 180, 150), (40, 50, 90), (190, 190, 196)
+    def oface(x, y):
+        if y == 3 and x == 2: return (60, 90, 160)
+        if y == 3 and x == 5: return (30, 26, 24)                                     # 감은 한쪽 눈 (안대)
+        if y in (2, 4) and x in (4, 5, 6): return (30, 26, 24)
+        return None
+    hum(T, skin, oface, grey, cloak, tone(cloak, -16), cloak, skin, (60, 50, 40), (40, 30, 24), belt=(200, 170, 60))
+    paint(T, 0, 32, 10, 1, 10, lambda k, x, y, w, h: noise((50, 46, 56), x, y))
+    paint(T, 40, 32, 6, 5, 6, lambda k, x, y, w, h: noise((50, 46, 56), x, y))
+    paint(T, 0, 44, 8, 4, 1, lambda k, x, y, w, h: noise(grey, x, y, 3, -24))
+    save(T, "odin")
+    T = Tex(128, 64, 9703)                                                          # 슬레이프니르: 잿빛 말, 흰 갈기, 룬 무늬
+    coat, mane = (150, 150, 156), (236, 236, 240)
+    c = lambda x, y: (120, 200, 230) if (x * 5 + y * 3) % 29 == 0 else noise(coat, x, y, 4, -16)
+    paint(T, 0, 0, 10, 10, 20, lambda k, x, y, w, h: c(x, y))
+    paint(T, 0, 30, 6, 10, 6, lambda k, x, y, w, h: c(x, y))
+    paint(T, 12, 46, 2, 10, 6, lambda k, x, y, w, h: mane)
+    paint(T, 24, 30, 6, 6, 10, lambda k, x, y, w, h: (120, 200, 230) if (k in ("west", "east") and y == 1 and x == 2) else c(x, y))
+    paint(T, 28, 46, 1, 4, 1, lambda k, x, y, w, h: coat)
+    paint(T, 32, 46, 3, 1, 1, lambda k, x, y, w, h: coat)
+    paint(T, 40, 46, 11, 2, 8, lambda k, x, y, w, h: (60, 40, 30) if (x + y) % 5 else (200, 170, 60))
+    paint(T, 0, 46, 3, 12, 3, lambda k, x, y, w, h: mane)
+    paint(T, 64, 0, 4, 11, 4, lambda k, x, y, w, h: (60, 60, 66) if y >= 9 else c(x, y))
+    save(T, "sleipnir")
+
+    def blob(seed, fn, oc=(30, 30, 36)):
+        T = Tex(16, 16, seed)
+        for x in range(16):
+            for y in range(16):
+                cc = fn(x, y)
+                if cc: T.px(x, y, cc, 4)
+        outline(T, oc)
+        return T.img
+    save_item("mjolnir", blob(9711, lambda x, y: ((150, 150, 166) if (x + y) % 3 else (200, 210, 230)) if (2 <= y <= 6 and 2 <= x <= 13) else ((120, 80, 40) if abs(x - 7.5) < 1.2 and 7 <= y <= 14 else None)))
+    save_item("gungnir", blob(9712, lambda x, y: ((230, 230, 240) if x + y < 9 else (140, 100, 60)) if abs(x - y) <= 0 or (abs(x - y) <= 1 and x + y < 9) else None))
+    save_item("odin_helm", blob(9713, lambda x, y: ((150, 150, 160) if (x + y) % 4 else (200, 170, 60)) if (3 <= x <= 12 and 4 <= y <= 11 and not (y > 8 and 6 <= x <= 9)) else None))
+    save_item("odin_cloak", blob(9714, lambda x, y: ((40, 50, 90) if (x + y) % 4 else (200, 170, 60)) if (abs(x - 7.5) < 3 + y * 0.3 and 2 <= y <= 14) else None))
+    save_item("return_rune", blob(9715, lambda x, y: ((90, 90, 100) if (x + y) % 3 else (110, 110, 120)) if (x - 7.5) ** 2 / 30 + (y - 7.5) ** 2 / 40 <= 1 and not ((x == 7 or x == 8) and 3 <= y <= 12) and not (abs(x - y) == 0 and 4 <= x <= 7) else ((120, 200, 230) if (x - 7.5) ** 2 / 30 + (y - 7.5) ** 2 / 40 <= 1 else None)))
+    T = Tex(16, 16, 9716)
+    for x in range(16):
+        for y in range(16):
+            T.px(x, y, (220, 180, 60) if (x in (0, 15) or y in (0, 15) or (x + y) % 7 == 0) else (40, 36, 40), 6)
+    T.img.save(os.path.join(A, "textures", "block", "odin_throne.png"))
+    wjson(os.path.join(A, "blockstates", "odin_throne.json"), {"variants": {"": {"model": f"{NS}:block/odin_throne"}}})
+    wjson(os.path.join(A, "models", "block", "odin_throne.json"), {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/odin_throne"}})
+    wjson(os.path.join(A, "items", "odin_throne.json"), {"model": {"type": "minecraft:model", "model": f"{NS}:block/odin_throne"}})
+    for name, base, dark, spot in (("thor", (150, 150, 160), (190, 70, 30), (60, 120, 200)), ("odin", (40, 50, 90), (190, 190, 196), (200, 170, 60)),
+                                   ("sleipnir", (150, 150, 156), (236, 236, 240), (120, 200, 230))):
+        save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
+
+    def drop(item, lo, hi):
+        return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}]}
+    wjson(os.path.join(D, "loot_table", "entities", "thor.json"), {"type": "minecraft:entity", "pools": [drop(f"{NS}:mjolnir", 1, 1), drop("minecraft:netherite_ingot", 1, 2)], "random_sequence": f"{NS}:entities/thor"})
+    wjson(os.path.join(D, "loot_table", "entities", "odin.json"), {"type": "minecraft:entity", "pools": [drop("minecraft:netherite_ingot", 2, 3)], "random_sequence": f"{NS}:entities/odin"})
+    wjson(os.path.join(D, "loot_table", "entities", "sleipnir.json"), {"type": "minecraft:entity", "pools": [], "random_sequence": f"{NS}:entities/sleipnir"})
+
+    sets = {"colosseum": (40, 16, 7310341), "odin_temple": (56, 20, 7310342), "naglfar": (40, 14, 7310343)}
+    for i, (name, (spacing, sep, salt)) in enumerate(sets.items()):
+        st = {"type": f"{NS}:{name}", "biomes": f"#{NS}:has_structure/{name}", "step": "surface_structures", "terrain_adaptation": "none",
+              "spawn_overrides": {"monster": {"bounding_box": "full", "spawns": [{"type": f"{NS}:hel_dead", "weight": 10, "minCount": 1, "maxCount": 2}] if name == "naglfar" else []}}}
+        wjson(os.path.join(D, "worldgen", "structure", f"{name}.json"), st)
+        wjson(os.path.join(D, "worldgen", "structure_set", f"{name}s.json"), {"placement": {"type": "minecraft:random_spread", "salt": salt, "separation": sep, "spacing": spacing},
+                                                                             "structures": [{"structure": f"{NS}:{name}", "weight": 1}]})
+        biomes = ["minecraft:nether_wastes", "minecraft:soul_sand_valley"] if name == "naglfar" else ["minecraft:nether_wastes", "minecraft:crimson_forest", "minecraft:warped_forest", "minecraft:soul_sand_valley", "minecraft:basalt_deltas"]
+        wjson(os.path.join(D, "tags", "worldgen", "biome", "has_structure", f"{name}.json"), {"values": biomes})
+
+    L = {
+        "entity.animalfolklore.thor": ("토르", "Thor"), "entity.animalfolklore.odin": ("오딘", "Odin"), "entity.animalfolklore.sleipnir": ("슬레이프니르", "Sleipnir"),
+        "block.animalfolklore.odin_throne": ("오딘의 왕좌", "Odin's Throne"),
+        "item.animalfolklore.thor_spawn_egg": ("토르 생성 알", "Thor Spawn Egg"), "item.animalfolklore.odin_spawn_egg": ("오딘 생성 알", "Odin Spawn Egg"),
+        "item.animalfolklore.sleipnir_spawn_egg": ("슬레이프니르 생성 알", "Sleipnir Spawn Egg"),
+        "item.animalfolklore.mjolnir": ("묠니르", "Mjölnir"),
+        "tooltip.animalfolklore.mjolnir.0": ("우클릭: 보고 있는 곳(32블록)에 번개 (3초에 한 번)", "Right-click: lightning where you look (32 blocks, every 3s)"),
+        "tooltip.animalfolklore.mjolnir.1": ("토르를 쓰러뜨린 증표. 지니고 오딘에게 가면 자격을 인정받는다", "Proof you bested Thor. Carry it to Odin to be deemed worthy"),
+        "item.animalfolklore.gungnir": ("궁니르", "Gungnir"),
+        "tooltip.animalfolklore.gungnir.0": ("휘둘러 맞히면 방어력을 무시하는 피해 16", "Hits deal 16 damage that ignores armor"),
+        "tooltip.animalfolklore.gungnir.1": ("오딘의 창. 겨눈 것은 반드시 맞힌다고 한다", "Odin's spear. It is said never to miss"),
+        "item.animalfolklore.odin_helm": ("오딘의 투구", "Odin's Helm"),
+        "tooltip.animalfolklore.odin_helm.0": ("방어 6 · 강도 4", "Armor 6, toughness 4"),
+        "tooltip.animalfolklore.odin_helm.1": ("특별한 능력은 아직 정하지 않았다", "Special ability not decided yet"),
+        "item.animalfolklore.odin_cloak": ("오딘의 망토", "Odin's Cloak"),
+        "tooltip.animalfolklore.odin_cloak.0": ("방어 10 · 강도 4 (몸통 칸)", "Armor 10, toughness 4 (chest slot)"),
+        "tooltip.animalfolklore.odin_cloak.1": ("특별한 능력은 아직 정하지 않았다", "Special ability not decided yet"),
+        "item.animalfolklore.return_rune": ("귀환의 룬", "Rune of Return"),
+        "tooltip.animalfolklore.return_rune.0": ("쓰면 5초 동안 서 있다가 왕좌 앞으로 간다 (어느 차원에서든, 5분에 한 번)", "Stand still 5s to return to the throne (any dimension, every 5 min)"),
+        "tooltip.animalfolklore.return_rune.1": ("움직이거나 다치면 취소된다", "Moving or taking damage cancels it"),
+        "message.animalfolklore.duel.yes": ("[예]", "[Yes]"), "message.animalfolklore.duel.no": ("[아니오]", "[No]"),
+        "message.animalfolklore.thor.ask": ("토르: 하하! 망치가 근질근질하구나. 나와 한판 붙어 보겠느냐?", "Thor: Ha! My hammer itches. Will you fight me?"),
+        "message.animalfolklore.thor.yes": ("토르: 좋다! 천둥을 견뎌 보아라!", "Thor: Good! Withstand the thunder!"),
+        "message.animalfolklore.thor.no": ("토르: 겁쟁이 같으니. 마음이 바뀌면 또 오너라.", "Thor: Coward. Come back if you change your mind."),
+        "message.animalfolklore.thor.refuse": ("토르가 껄껄 웃는다. 싸우고 싶으면 말로 하라고 한다", "Thor laughs; if you want a fight, ask"),
+        "message.animalfolklore.odin.ask": ("오딘: 묠니르를 가져왔구나. 자격 있는 자여, 나와 겨루겠느냐?", "Odin: You bear Mjölnir. Worthy one, will you contest me?"),
+        "message.animalfolklore.odin.yes": ("오딘: 그렇다면 궁니르로 답하겠다.", "Odin: Then Gungnir shall answer."),
+        "message.animalfolklore.odin.no": ("오딘: 때가 아직 아닌가 보구나.", "Odin: The time is not yet, it seems."),
+        "message.animalfolklore.odin.refuse": ("오딘이 외눈으로 조용히 바라볼 뿐이다", "Odin only gazes at you with his one eye"),
+        "message.animalfolklore.odin.unworthy": ("오딘: 자격 없는 자와는 겨루지 않는다. (묠니르를 가져와야 한다)", "Odin: I do not contest the unworthy. (Bring Mjölnir)"),
+        "message.animalfolklore.odin.won": ("오딘의 자리를 이어받았다! 슬레이프니르와 왕좌가 너의 것이다", "You have taken Odin's seat! Sleipnir and the throne are yours"),
+        "message.animalfolklore.throne.empty": ("주인 없는 왕좌다", "The throne has no master"),
+        "message.animalfolklore.throne.denied": ("이 왕좌의 주인이 허락하지 않았다", "The throne's master has not admitted you"),
+        "message.animalfolklore.throne.added": ("%s 을(를) 권역에 들였다", "Admitted %s to the domain"),
+        "message.animalfolklore.throne.removed": ("%s 을(를) 권역에서 내보냈다", "Removed %s from the domain"),
+        "message.animalfolklore.throne.list": ("권역에 들인 사람: %s명", "Admitted players: %s"),
+        "message.animalfolklore.throne.rune": ("왕좌가 귀환의 룬을 내어 준다", "The throne grants you a Rune of Return"),
+        "message.animalfolklore.throne.pushed": ("보이지 않는 힘이 너를 밀어낸다 — 이곳은 남의 권역이다", "An unseen force pushes you out; this is another's domain"),
+        "message.animalfolklore.rune.start": ("룬이 빛난다… 5초 동안 움직이지 마라", "The rune glows... hold still for 5 seconds"),
+        "message.animalfolklore.rune.cancel": ("룬의 빛이 꺼졌다", "The rune's light fades"),
+        "message.animalfolklore.rune.blank": ("아무 왕좌와도 이어지지 않은 룬이다", "This rune is not bound to any throne"),
+    }
+    for code, i in (("ko_kr", 0), ("en_us", 1)):
+        p = os.path.join(A, "lang", f"{code}.json")
+        cur = json.load(open(p, encoding="utf-8"))
+        cur.update({k: v[i] for k, v in L.items()})
+        wjson(p, cur)
+
+
+if __name__ == "__main__" and "--gods" in sys.argv:
+    gods()

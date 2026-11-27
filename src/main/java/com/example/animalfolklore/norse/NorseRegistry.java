@@ -48,6 +48,55 @@ public final class NorseRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<NidhoggEntity>> NIDHOGG = mob("nidhogg", NidhoggEntity::new, MobCategory.MONSTER, 3.0f, 2.4f, 1.8f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<LokiEntity>> LOKI = mob("loki", LokiEntity::new, MobCategory.MONSTER, 0.7f, 2.3f, 2.0f, true);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ThorEntity>> THOR = mob("thor", ThorEntity::new, MobCategory.MONSTER, 0.9f, 2.6f, 2.3f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<OdinEntity>> ODIN = mob("odin", OdinEntity::new, MobCategory.MONSTER, 0.8f, 2.4f, 2.1f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<SleipnirEntity>> SLEIPNIR = mob("sleipnir", SleipnirEntity::new, MobCategory.CREATURE, 1.5f, 1.8f, 1.6f, true);
+
+    // ---- 왕좌 (블록 + 블록 엔티티) ----
+    public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            net.neoforged.neoforge.registries.DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, com.example.animalfolklore.AnimalFolklore.MODID);
+    public static final net.neoforged.neoforge.registries.DeferredBlock<ThroneBlock> ODIN_THRONE = com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerBlock("odin_throne", ThroneBlock::new,
+            p -> p.mapColor(net.minecraft.world.level.material.MapColor.GOLD).strength(-1.0f, 3600000.0f).noLootTable().noOcclusion()
+                    .sound(net.minecraft.world.level.block.SoundType.GILDED_BLACKSTONE).lightLevel(st -> 10));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> ODIN_THRONE_ITEM = ModItems.ITEMS.registerSimpleBlockItem("odin_throne", ODIN_THRONE);
+    public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<ThroneBlockEntity>> THRONE_BE =
+            BLOCK_ENTITIES.register("odin_throne", () -> new net.minecraft.world.level.block.entity.BlockEntityType<>(ThroneBlockEntity::new, java.util.Set.of(ODIN_THRONE.get())));
+
+    // ---- 구조물 ----
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.StructureType<?>, net.minecraft.world.level.levelgen.structure.StructureType<NorseSiteStructure.Colosseum>> COLOSSEUM =
+            com.example.animalfolklore.registry.ModStructures.STRUCTURE_TYPES.register("colosseum", () -> () -> NorseSiteStructure.Colosseum.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.StructureType<?>, net.minecraft.world.level.levelgen.structure.StructureType<NorseSiteStructure.Temple>> ODIN_TEMPLE =
+            com.example.animalfolklore.registry.ModStructures.STRUCTURE_TYPES.register("odin_temple", () -> () -> NorseSiteStructure.Temple.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.StructureType<?>, net.minecraft.world.level.levelgen.structure.StructureType<NorseSiteStructure.Naglfar>> NAGLFAR =
+            com.example.animalfolklore.registry.ModStructures.STRUCTURE_TYPES.register("naglfar", () -> () -> NorseSiteStructure.Naglfar.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> SITE_PIECE =
+            com.example.animalfolklore.registry.ModStructures.PIECE_TYPES.register("norse_site", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.ContextlessType) NorseSitePiece::new);
+
+    // ---- 신들의 물건 ----
+    private static net.minecraft.world.item.component.ItemAttributeModifiers weapon(String id, double dmg, double speed) {
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(com.example.animalfolklore.AnimalFolklore.id(id + "_damage"), dmg, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED, new net.minecraft.world.entity.ai.attributes.AttributeModifier(com.example.animalfolklore.AnimalFolklore.id(id + "_speed"), speed, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .build();
+    }
+    private static net.minecraft.world.item.component.ItemAttributeModifiers armor(String id, net.minecraft.world.entity.EquipmentSlotGroup g, double a, double t) {
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(com.example.animalfolklore.AnimalFolklore.id(id), a, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), g)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(com.example.animalfolklore.AnimalFolklore.id(id + "_t"), t, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), g)
+                .build();
+    }
+    public static final DeferredItem<NorseItems.Mjolnir> MJOLNIR = ModItems.ITEMS.registerItem("mjolnir", p -> new NorseItems.Mjolnir(p.stacksTo(1).durability(2500).fireResistant()
+            .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("mjolnir", 13, -3.0))));
+    public static final DeferredItem<NorseItems.Gungnir> GUNGNIR = ModItems.ITEMS.registerItem("gungnir", p -> new NorseItems.Gungnir(p.stacksTo(1).durability(3000).fireResistant()
+            .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("gungnir", 1, -2.6))));
+    public static final DeferredItem<TooltipItem> ODIN_HELM = ModItems.ITEMS.registerItem("odin_helm", p -> new TooltipItem(p.stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)
+            .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD).setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE).build())
+            .attributes(armor("odin_helm", net.minecraft.world.entity.EquipmentSlotGroup.HEAD, 6, 4)), "odin_helm", 2));
+    public static final DeferredItem<TooltipItem> ODIN_CLOAK = ModItems.ITEMS.registerItem("odin_cloak", p -> new TooltipItem(p.stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)
+            .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.CHEST).setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE).build())
+            .attributes(armor("odin_cloak", net.minecraft.world.entity.EquipmentSlotGroup.CHEST, 10, 4)), "odin_cloak", 2));
+    public static final DeferredItem<NorseItems.ReturnRune> RETURN_RUNE = ModItems.ITEMS.registerItem("return_rune", p -> new NorseItems.ReturnRune(p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+
     public static final net.neoforged.neoforge.registries.DeferredBlock<net.minecraft.world.level.block.Block> NAGLFAR_HELM =
             com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerSimpleBlock("naglfar_helm",
                     p -> p.mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GRAY).strength(-1.0f, 3600000.0f).noLootTable()
@@ -87,13 +136,21 @@ public final class NorseRegistry {
     public static List<DeferredItem<? extends Item>> tabItems() {
         return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
                 JORMUNGANDR_BAIT, SURTR_BRAND, GLEIPNIR, HEL_CALL, GNAWED_ROOT, LOKI_BOND,
-                JORMUNGANDR_SCALE, SURTR_SHARD, FENRIR_FANG, HEL_CROWN, NIDHOGG_SCALE, LOKI_MASK, NAGLFAR_HELM_ITEM));
+                JORMUNGANDR_SCALE, SURTR_SHARD, FENRIR_FANG, HEL_CROWN, NIDHOGG_SCALE, LOKI_MASK, NAGLFAR_HELM_ITEM,
+                MJOLNIR, GUNGNIR, ODIN_HELM, ODIN_CLOAK, RETURN_RUNE, ODIN_THRONE_ITEM));
     }
 
     public static void init(IEventBus modBus) {
         modBus.addListener(NorseRegistry::attributes);
         modBus.addListener(NorseRegistry::spawnPlacements);
         modBus.addListener(NorseRegistry::vanillaTabs);
+        BLOCK_ENTITIES.register(modBus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseItems::onAttack);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseItems::onPlayerTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onCommands);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onSpawn);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onBreak);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onPlace);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
@@ -106,6 +163,9 @@ public final class NorseRegistry {
         event.put(HEL.get(), HelEntity.createAttributes().build());
         event.put(NIDHOGG.get(), NidhoggEntity.createAttributes().build());
         event.put(LOKI.get(), LokiEntity.createAttributes().build());
+        event.put(THOR.get(), ThorEntity.createAttributes().build());
+        event.put(ODIN.get(), OdinEntity.createAttributes().build());
+        event.put(SLEIPNIR.get(), SleipnirEntity.createAttributes().build());
     }
 
     private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
