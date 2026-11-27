@@ -56,20 +56,20 @@ public class BestiaryItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (!(level instanceof ServerLevel server) || !(player instanceof net.minecraft.server.level.ServerPlayer sp)) return InteractionResult.SUCCESS;
         CompoundTag tag = data(stack);
         CompoundTag seen = tag.getCompoundOrEmpty(SEEN);
         List<EntityType<?>> all = entries();
         int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE);
         int page = player.isShiftKeyDown() ? 0 : tag.getIntOr(PAGE, 0) % pages;
-        player.sendSystemMessage(Component.translatable("message.animalfolklore.bestiary.head", seen.size(), all.size(), page + 1, pages).withStyle(ChatFormatting.GOLD));
+        sp.sendSystemMessage(Component.translatable("message.animalfolklore.bestiary.head", seen.size(), all.size(), page + 1, pages).withStyle(ChatFormatting.GOLD));
         for (int i = page * PER_PAGE; i < Math.min(all.size(), (page + 1) * PER_PAGE); i++) {
             EntityType<?> t = all.get(i);
             String id = BuiltInRegistries.ENTITY_TYPE.getKey(t).toString();
             if (seen.contains(id)) {
-                player.sendSystemMessage(Component.literal(" ■ ").append(t.getDescription()).withStyle(ChatFormatting.WHITE));
+                sp.sendSystemMessage(Component.literal(" ■ ").append(t.getDescription()).withStyle(ChatFormatting.WHITE));
             } else {
-                player.sendSystemMessage(Component.literal(" □ ???").withStyle(ChatFormatting.DARK_GRAY));
+                sp.sendSystemMessage(Component.literal(" □ ???").withStyle(ChatFormatting.DARK_GRAY));
             }
         }
         tag.putInt(PAGE, (page + 1) % pages);
