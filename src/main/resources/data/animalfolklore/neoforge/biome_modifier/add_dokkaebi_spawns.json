@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:meadow",
+    "minecraft:taiga"
+  ],
+  "spawners": {
+    "type": "animalfolklore:dokkaebi",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:taiga",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:dark_forest"
+  ],
+  "spawners": {
+    "type": "animalfolklore:kui",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

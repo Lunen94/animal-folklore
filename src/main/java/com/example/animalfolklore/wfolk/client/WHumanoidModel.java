@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -109,6 +109,12 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(3, -7, 0, 0, 0, 0.4f));
             }
             case HEL_DEAD -> body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));
+            case DOKKAEBI -> {
+                head.addOrReplaceChild("horn", CubeListBuilder.create().texOffs(0, 32).addBox(-1, -4, -1, 2, 4, 2), PartPose.offsetAndRotation(0, -8, -1, -0.2f, 0, 0));
+                PartDefinition club = rArm.addOrReplaceChild("club", CubeListBuilder.create().texOffs(8, 32).addBox(-1, -3, -1, 2, 6, 2), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                club.addOrReplaceChild("club_head", CubeListBuilder.create().texOffs(16, 32).addBox(-2, -10, -2, 4, 10, 4), PartPose.offset(0, -3, 0));
+                body.addOrReplaceChild("loincloth", CubeListBuilder.create().texOffs(32, 32).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
+            }
             case QALUPALIK -> {
                 head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
                 body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
@@ -143,6 +149,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             float a = Mth.sin(s.attackTime * Mth.PI);
             this.rightArm.xRot -= a * 1.6f;
             if (this.kind == Kind.SUNAKAKE) this.rightArm.zRot = -a * 0.6f;              // 모래 뿌리기
+            if (this.kind == Kind.DOKKAEBI) this.rightArm.xRot = -2.6f + a * 2.2f;           // 방망이를 치켜들었다 내리친다
         }
         if (this.rightWing != null) {
             float flap = s.airborne ? Mth.sin(s.ageInTicks * 0.9f) * 0.9f : 0.35f + Mth.sin(s.ageInTicks * 0.08f) * 0.1f;

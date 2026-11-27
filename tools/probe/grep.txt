@@ -8,3 +8,4 @@ net/minecraft/world/entity/npc/
 net/minecraft/world/item/trading/
 net/minecraft/world/entity/projectile/
 net/minecraft/client/renderer/(SubmitNodeCollector|OrderedSubmitNodeCollector|SubmitNodeStorage|block/BlockRenderDispatcher|block/ModelBlockRenderer|entity/ThrownItemRenderer)
+net/minecraft/world/entity/animal/.*(Horse|equine)

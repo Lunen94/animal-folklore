@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:sunflower_plains"
+  ],
+  "spawners": {
+    "type": "animalfolklore:centaur",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

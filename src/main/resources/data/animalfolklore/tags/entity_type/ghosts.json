@@ -32,6 +32,18 @@
     {
       "id": "animalfolklore:dead_captain",
       "required": false
+    },
+    {
+      "id": "animalfolklore:ghoul",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:jiangshi",
+      "required": false
+    },
+    {
+      "id": "animalfolklore:gusnsae",
+      "required": false
     }
   ]
 }

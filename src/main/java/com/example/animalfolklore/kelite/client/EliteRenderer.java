@@ -1,0 +1,59 @@
+package com.example.animalfolklore.kelite.client;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.kelite.EliteVisual;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+
+/** 엘리트 공용 렌더러 (종류마다 모델·텍스처·그림자·크기·발광). */
+public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderState, EntityModel<? super EliteRenderState>> {
+    private final Identifier texture;
+    private final float scale;
+    private final boolean glow;
+
+    public EliteRenderer(EntityRendererProvider.Context ctx, EntityModel<? super EliteRenderState> model, String name, float shadow, float scale, boolean glow) {
+        super(ctx, model, shadow * scale);
+        this.texture = AnimalFolklore.id("textures/entity/" + name + ".png");
+        this.scale = scale;
+        this.glow = glow;
+    }
+
+    @Override
+    public EliteRenderState createRenderState() {
+        return new EliteRenderState();
+    }
+
+    @Override
+    public void extractRenderState(T e, EliteRenderState s, float partial) {
+        super.extractRenderState(e, s, partial);
+        s.attackTime = e.getAttackAnim(partial);
+        s.hunting = e.isAggressive() || e.getTarget() != null;
+        s.airborne = !e.onGround();
+        s.sitting = e instanceof TamableAnimal t && t.isInSittingPose();
+        if (e instanceof EliteVisual v) {
+            s.form = v.visualForm();
+            s.flag = v.visualFlag();
+        }
+    }
+
+    @Override
+    protected void scale(EliteRenderState s, PoseStack pose) {
+        if (this.scale != 1.0f) pose.scale(this.scale, this.scale, this.scale);
+    }
+
+    @Override
+    protected int getBlockLightLevel(T e, BlockPos pos) {
+        return this.glow ? 15 : super.getBlockLightLevel(e, pos);
+    }
+
+    @Override
+    public Identifier getTextureLocation(EliteRenderState s) {
+        return this.texture;
+    }
+}

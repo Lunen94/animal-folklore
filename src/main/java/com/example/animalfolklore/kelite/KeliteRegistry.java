@@ -1,0 +1,156 @@
+package com.example.animalfolklore.kelite;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.item.TooltipItem;
+import com.example.animalfolklore.registry.ModEntities;
+import com.example.animalfolklore.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * 신규 엘리트 18종 (신규 구상 2장). 1차: 삽살개 · 도깨비 · 지하여장군 · 천하대장군 · 용마 · 와뉴도 · 기 · 누레온나 · 켄타우로스.
+ * 스폰·드롭·텍스처는 tools/kelite_gen.py.
+ */
+public final class KeliteRegistry {
+    private KeliteRegistry() {}
+
+    private static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> mob(String id, EntityType.EntityFactory<T> f, MobCategory c, float w, float h, float eye, boolean fire) {
+        return ModEntities.ENTITY_TYPES.registerEntityType(id, f, c, b -> {
+            b.sized(w, h).eyeHeight(eye).clientTrackingRange(10);
+            if (fire) b.fireImmune();
+            return b;
+        });
+    }
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SapsalEntity>> SAPSAL = mob("sapsal", SapsalEntity::new, MobCategory.CREATURE, 0.8f, 1.0f, 0.85f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<DokkaebiEntity>> DOKKAEBI = mob("dokkaebi", DokkaebiEntity::new, MobCategory.MONSTER, 0.9f, 2.5f, 2.2f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<GuardianPostEntity>> JIHA = mob("jiha_yeojanggun", GuardianPostEntity::new, MobCategory.MONSTER, 0.9f, 4.0f, 3.4f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<GuardianPostEntity>> CHEONHA = mob("cheonha_daejanggun", GuardianPostEntity::new, MobCategory.MONSTER, 0.9f, 4.0f, 3.4f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<YongmaEntity>> YONGMA = mob("yongma", YongmaEntity::new, MobCategory.CREATURE, 1.4f, 1.6f, 1.5f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<WanyudoEntity>> WANYUDO = mob("wanyudo", WanyudoEntity::new, MobCategory.MONSTER, 1.5f, 1.8f, 1.2f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<KuiEntity>> KUI = mob("kui", KuiEntity::new, MobCategory.MONSTER, 1.4f, 1.9f, 1.6f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<NureOnnaEntity>> NURE_ONNA = mob("nure_onna", NureOnnaEntity::new, MobCategory.MONSTER, 1.0f, 1.5f, 1.3f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<CentaurEntity>> CENTAUR = mob("centaur", CentaurEntity::new, MobCategory.CREATURE, 1.3f, 2.3f, 2.05f, false);
+
+    private static DeferredItem<TooltipItem> material(String id, int lines) {
+        return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p, id, lines));
+    }
+    public static final DeferredItem<TooltipItem> SAPSAL_ARMOR = ModItems.ITEMS.registerItem("sapsal_armor", p -> new TooltipItem(p.stacksTo(1)
+            .attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ARMOR, new AttributeModifier(AnimalFolklore.id("sapsal_armor"), 12.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
+                    .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(AnimalFolklore.id("sapsal_armor_t"), 3.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
+                    .add(Attributes.MAX_HEALTH, new AttributeModifier(AnimalFolklore.id("sapsal_armor_hp"), 20.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
+                    .build()), "sapsal_armor", 2));
+    public static final DeferredItem<Item> BUCKWHEAT_JELLY = ModItems.ITEMS.registerItem("buckwheat_jelly", p -> new Item(p.stacksTo(16)
+            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7f).build()).usingConvertsTo(net.minecraft.world.item.Items.BOWL)));
+    public static final DeferredItem<TooltipItem> GAMTU = ModItems.ITEMS.registerItem("dokkaebi_gamtu", p -> new TooltipItem(p.stacksTo(1)
+            .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()), "dokkaebi_gamtu", 2));
+    public static final DeferredItem<TooltipItem> JIHA_FACE = material("jiha_face", 1);
+    public static final DeferredItem<TooltipItem> CHEONHA_FACE = material("cheonha_face", 1);
+    public static final DeferredItem<TooltipItem> WANYUDO_SPOKE = material("wanyudo_spoke", 1);
+    public static final DeferredItem<TooltipItem> KUI_BONE = material("kui_bone", 1);
+    public static final DeferredItem<TooltipItem> KUI_HIDE = material("kui_hide", 1);
+    public static final DeferredItem<KuiDrumItem> KUI_DRUM = ModItems.ITEMS.registerItem("kui_drum", p -> new KuiDrumItem(p.stacksTo(1)));
+    public static final DeferredItem<TooltipItem> KUI_DRUMSTICK = material("kui_drumstick", 1);
+    public static final DeferredItem<TooltipItem> NURE_HAIR = material("nure_onna_hair", 1);
+    public static final DeferredItem<TooltipItem> HORSEHAIR = material("centaur_horsehair", 1);
+
+    private static final List<DeferredItem<? extends Item>> EGGS = new ArrayList<>();
+    static {
+        for (var t : List.of(SAPSAL, DOKKAEBI, JIHA, CHEONHA, YONGMA, WANYUDO, KUI, NURE_ONNA, CENTAUR)) {
+            EGGS.add(ModItems.ITEMS.registerItem(t.getId().getPath() + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(t.get()))));
+        }
+    }
+
+    private static List<DeferredItem<? extends Item>> materials() {
+        return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, WANYUDO_SPOKE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, NURE_HAIR, HORSEHAIR);
+    }
+
+    public static List<DeferredItem<? extends Item>> tabItems() {
+        var all = new ArrayList<DeferredItem<? extends Item>>(EGGS);
+        all.addAll(materials());
+        return all;
+    }
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener(KeliteRegistry::attributes);
+        modBus.addListener(KeliteRegistry::spawnPlacements);
+        modBus.addListener(KeliteRegistry::vanillaTabs);
+        NeoForge.EVENT_BUS.addListener(DokkaebiEntity::onPlayerTick);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(SAPSAL.get(), SapsalEntity.createAttributes().build());
+        event.put(DOKKAEBI.get(), DokkaebiEntity.createAttributes().build());
+        event.put(JIHA.get(), GuardianPostEntity.createAttributes().build());
+        event.put(CHEONHA.get(), GuardianPostEntity.createAttributes().build());
+        event.put(YONGMA.get(), YongmaEntity.createAttributes().build());
+        event.put(WANYUDO.get(), WanyudoEntity.createAttributes().build());
+        event.put(KUI.get(), KuiEntity.createAttributes().build());
+        event.put(NURE_ONNA.get(), NureOnnaEntity.createAttributes().build());
+        event.put(CENTAUR.get(), CentaurEntity.createAttributes().build());
+    }
+
+    /** 기: 비(폭풍우) 올 때만. */
+    private static boolean storm(EntityType<KuiEntity> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
+        return (reason != EntitySpawnReason.NATURAL || level.getLevel().isRainingAt(pos.above())) && Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Mob> EntityType<T> cast(DeferredHolder<EntityType<?>, ? extends EntityType<?>> h) {
+        return (EntityType<T>) h.get();
+    }
+
+    private static void spawnPlacements(RegisterSpawnPlacementsEvent event) {
+        var G = SpawnPlacementTypes.ON_GROUND;
+        var H = Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
+        var R = RegisterSpawnPlacementsEvent.Operation.REPLACE;
+        for (var t : List.of(DOKKAEBI, JIHA, CHEONHA, WANYUDO, NURE_ONNA)) {
+            event.register(KeliteRegistry.<Monster>cast(t), G, H, Monster::checkMonsterSpawnRules, R);
+        }
+        event.register(KUI.get(), G, H, KeliteRegistry::storm, R);
+        for (var t : List.of(SAPSAL, YONGMA, CENTAUR)) {
+            event.register(KeliteRegistry.<Mob>cast(t), G, H, Mob::checkMobSpawnRules, R);
+        }
+    }
+
+    private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            for (var e : EGGS) event.accept(e);
+        }
+    }
+
+    public static Identifier id(String s) {
+        return AnimalFolklore.id(s);
+    }
+}
