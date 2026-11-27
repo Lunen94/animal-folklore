@@ -19,3 +19,5 @@ net.minecraft.client.renderer.entity.state.SkeletonRenderState
 net.minecraft.client.renderer.entity.state.PlayerRenderState
 net.minecraft.client.renderer.entity.state.AvatarRenderState
 net.minecraft.client.model.HumanoidModel
+net.minecraft.world.item.component.BundleContents
+net.minecraft.world.item.component.BundleContents$Mutable
