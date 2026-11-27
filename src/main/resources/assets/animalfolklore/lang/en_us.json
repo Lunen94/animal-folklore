@@ -1217,5 +1217,20 @@
   "item.animalfolklore.alux_spawn_egg": "Alux Spawn Egg",
   "item.animalfolklore.tokoloshe_spawn_egg": "Tokoloshe Spawn Egg",
   "item.animalfolklore.krasue_spawn_egg": "Krasue Spawn Egg",
-  "item.animalfolklore.qalupalik_spawn_egg": "Qalupalik Spawn Egg"
+  "item.animalfolklore.qalupalik_spawn_egg": "Qalupalik Spawn Egg",
+  "entity.animalfolklore.dvergr": "Dvergr",
+  "entity.animalfolklore.muspel_minion": "Muspel Flame Minion",
+  "entity.animalfolklore.hel_dead": "Dead of Hel",
+  "item.animalfolklore.dvergr_spawn_egg": "Dvergr Spawn Egg",
+  "item.animalfolklore.muspel_minion_spawn_egg": "Muspel Flame Minion Spawn Egg",
+  "item.animalfolklore.hel_dead_spawn_egg": "Dead of Hel Spawn Egg",
+  "item.animalfolklore.dvergr_hammer_shard": "Dvergr Hammer Shard",
+  "tooltip.animalfolklore.dvergr_hammer_shard.0": "A shard of the hammer that forged the gods' treasures",
+  "item.animalfolklore.muspel_ember": "Muspel Ember",
+  "tooltip.animalfolklore.muspel_ember.0": "An ember with Muspelheim's fire still alive in it",
+  "item.animalfolklore.hel_bone": "Blue Bone of the Dead",
+  "tooltip.animalfolklore.hel_bone.0": "A bone tinged blue by the cold of Hel's realm",
+  "message.animalfolklore.dvergr.gift": "The dvergr forges something and hands it over",
+  "message.animalfolklore.dvergr.busy": "The dvergr is still hammering",
+  "message.animalfolklore.dvergr.more": "The dvergr holds up four fingers (4 ingots)"
 }

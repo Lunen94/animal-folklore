@@ -1217,5 +1217,20 @@
   "item.animalfolklore.alux_spawn_egg": "알룩스 생성 알",
   "item.animalfolklore.tokoloshe_spawn_egg": "토콜로셰 생성 알",
   "item.animalfolklore.krasue_spawn_egg": "크라수에 생성 알",
-  "item.animalfolklore.qalupalik_spawn_egg": "칼루팔릭 생성 알"
+  "item.animalfolklore.qalupalik_spawn_egg": "칼루팔릭 생성 알",
+  "entity.animalfolklore.dvergr": "드베르그",
+  "entity.animalfolklore.muspel_minion": "무스펠의 불꽃 졸개",
+  "entity.animalfolklore.hel_dead": "헬의 망자",
+  "item.animalfolklore.dvergr_spawn_egg": "드베르그 생성 알",
+  "item.animalfolklore.muspel_minion_spawn_egg": "무스펠의 불꽃 졸개 생성 알",
+  "item.animalfolklore.hel_dead_spawn_egg": "헬의 망자 생성 알",
+  "item.animalfolklore.dvergr_hammer_shard": "드베르그의 쇠망치 조각",
+  "tooltip.animalfolklore.dvergr_hammer_shard.0": "신들의 보물을 벼리던 망치에서 떨어진 쇳조각",
+  "item.animalfolklore.muspel_ember": "졸개의 불씨",
+  "tooltip.animalfolklore.muspel_ember.0": "무스펠헤임의 불이 아직 꺼지지 않은 불씨",
+  "item.animalfolklore.hel_bone": "망자의 푸른 뼛조각",
+  "tooltip.animalfolklore.hel_bone.0": "헬의 나라의 냉기가 스며 푸르스름한 뼈",
+  "message.animalfolklore.dvergr.gift": "드베르그가 무언가를 벼려 건넨다",
+  "message.animalfolklore.dvergr.busy": "드베르그가 아직 망치질 중이다",
+  "message.animalfolklore.dvergr.more": "드베르그가 손가락 넷을 펴 보인다 (주괴 4개)"
 }

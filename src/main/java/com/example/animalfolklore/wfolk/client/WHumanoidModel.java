@@ -18,11 +18,12 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
             case SUNAKAKE -> "sunakake_baba";
+            case MUSPEL -> "muspel_minion";
             default -> k.name().toLowerCase(java.util.Locale.ROOT);
         }), "main");
     }
@@ -97,6 +98,17 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(0, 32).addBox(-3, -2, -0.5f, 3, 4, 1), PartPose.offsetAndRotation(-4, -5, 0, 0, 0, -0.3f));
                 head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, -2, -0.5f, 3, 4, 1), PartPose.offsetAndRotation(4, -5, 0, 0, 0, 0.3f));
             }
+            case DVERGR -> {
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, -0.5f, 8, 8, 1), PartPose.offset(0, -3, -4.5f));
+                head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(18, 32).addBox(-4.5f, -2, -4.5f, 9, 2, 9), PartPose.offset(0, -7, 0));
+                PartDefinition ham = rArm.addOrReplaceChild("hammer", CubeListBuilder.create().texOffs(56, 32).addBox(-0.5f, -5, -0.5f, 1, 10, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                ham.addOrReplaceChild("hammer_head", CubeListBuilder.create().texOffs(0, 44).addBox(-2, -1.5f, -1.5f, 4, 3, 3), PartPose.offset(0, -5, 0));
+            }
+            case MUSPEL -> {
+                head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(0, 32).addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(-3, -7, 0, 0, 0, -0.4f));
+                head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(3, -7, 0, 0, 0, 0.4f));
+            }
+            case HEL_DEAD -> body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));
             case QALUPALIK -> {
                 head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
                 body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
@@ -117,11 +129,15 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.rightArm.xRot = -swing * 0.9f;
         this.leftArm.xRot = swing * 0.9f;
         if (this.kind == Kind.SACI) this.rightLeg.xRot = Math.abs(swing) * 0.4f;      // 외다리로 콩콩
-        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK) {                // 굽은 허리
+        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD) {                // 굽은 허리
             this.body.xRot = 0.35f;
             this.head.z = -2.5f;
             this.head.y = 1.0f;
             this.rightArm.z = this.leftArm.z = -2.0f;
+        }
+        if (this.kind == Kind.HEL_DEAD && s.hunting) {   // 두 팔을 앞으로 뻗고 걸어온다
+            this.rightArm.xRot = -1.4f + Mth.sin(s.ageInTicks * 0.1f) * 0.05f;
+            this.leftArm.xRot = -1.4f - Mth.sin(s.ageInTicks * 0.1f) * 0.05f;
         }
         if (s.attackTime > 0) {
             float a = Mth.sin(s.attackTime * Mth.PI);
