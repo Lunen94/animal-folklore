@@ -18,19 +18,20 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
             case SUNAKAKE -> "sunakake_baba";
             case MUSPEL -> "muspel_minion";
+            case JEOSEUNG -> "jeoseung_saja";
             default -> k.name().toLowerCase(java.util.Locale.ROOT);
         }), "main");
     }
 
     private final Kind kind;
     private final ModelPart head, body, rightArm, leftArm, rightLeg, leftLeg;
-    private final ModelPart rightWing, leftWing, leaf, tongue;
+    private final ModelPart rightWing, leftWing, leaf, tongue, beanArmor;
 
     public WHumanoidModel(ModelPart root, Kind kind) {
         super(root);
@@ -44,6 +45,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         boolean wings = kind == Kind.UPIR || kind == Kind.ASWANG;
         this.rightWing = wings ? this.body.getChild("right_wing") : null;
         this.leftWing = wings ? this.body.getChild("left_wing") : null;
+        this.beanArmor = kind == Kind.UTTURI ? this.body.getChild("bean_armor") : null;
         this.tongue = kind == Kind.ASWANG || kind == Kind.KRAMPUS ? this.head.getChild("tongue") : null;
         this.leaf = kind == Kind.KORPOKKUR ? this.rightArm.getChild("leaf") : null;
     }
@@ -133,6 +135,23 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(32, 32).mirror().addBox(0, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(1, 1, 2, 0, -0.5f, 0));
                 head.addOrReplaceChild("tongue", CubeListBuilder.create().texOffs(0, 32).addBox(-0.5f, -0.5f, -8, 1, 1, 8), PartPose.offset(0, -1.5f, -4));
             }
+            case UTTURI -> {
+                body.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 4, 6, 1), PartPose.offsetAndRotation(-4, 2, 1, 0, 0.4f, 0.2f));
+                body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, 0, 0, 4, 6, 1), PartPose.offsetAndRotation(4, 2, 1, 0, -0.4f, -0.2f));
+                head.addOrReplaceChild("topknot", CubeListBuilder.create().texOffs(10, 32).addBox(-1, -2, -1, 2, 2, 2), PartPose.offset(0, -8, 0));
+                body.addOrReplaceChild("bean_armor", CubeListBuilder.create().texOffs(18, 32).addBox(-4.5f, -0.5f, -2.5f, 9, 13, 5), PartPose.ZERO);
+            }
+            case JEOSEUNG -> {
+                PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 32).addBox(-6, 0, -6, 12, 1, 12), PartPose.offset(0, -8.5f, 0));
+                brim.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(48, 32).addBox(-2, -3, -2, 4, 3, 4), PartPose.ZERO);
+                body.addOrReplaceChild("robe", CubeListBuilder.create().texOffs(0, 48).addBox(-4.5f, 0, -2.5f, 9, 10, 5), PartPose.offset(0, 11, 0));
+            }
+            case MINOTAUR -> {
+                head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(0, 32).addBox(-6, -1, -1, 6, 2, 2), PartPose.offsetAndRotation(-3, -6, 0, 0, 0, 0.4f));
+                head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, -1, -1, 6, 2, 2), PartPose.offsetAndRotation(3, -6, 0, 0, 0, -0.4f));
+                head.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(16, 32).addBox(-2, -3, -2, 4, 3, 2), PartPose.offset(0, -1, -4));
+                body.addOrReplaceChild("loincloth", CubeListBuilder.create().texOffs(28, 32).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
+            }
             case QALUPALIK -> {
                 head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
                 body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
@@ -176,6 +195,10 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             this.tongue.zScale = 1.0f + Mth.sin(s.attackTime * Mth.PI) * 1.5f;
             this.rightLeg.visible = this.leftLeg.visible = s.role != 2;
             if (s.role == 2) s.airborne = true;
+        }
+        if (this.beanArmor != null) this.beanArmor.visible = s.role == 1;
+        if (this.kind == Kind.MINOTAUR && s.role == 1) {   // 돌진: 머리를 낮춘다
+            this.head.xRot = 0.7f;
         }
         if (this.kind == Kind.KRAMPUS) this.tongue.xRot = -0.2f + Mth.sin(s.ageInTicks * 0.15f) * 0.15f;
         if (this.rightWing != null) {

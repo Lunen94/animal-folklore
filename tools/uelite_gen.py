@@ -1,0 +1,198 @@
+# 신규 상급 엘리트 7종 (우투리·백택·저승사자·미노타우로스·알르고이 코르코이·아마루크·가름): 텍스처 + 아이템 + 루트테이블 + 스폰 + 조합법 + 번역
+# 실행: python3 tools/uelite_gen.py  (저장소 루트에서). UV: WHumanoidModel(UTTURI·JEOSEUNG·MINOTAUR) · QuadBeastModel(용마 층) · SerpentModel · BigDogModel.
+import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sea_gen import A, D, NS, Tex, wjson, save_item, outline, egg
+from sea_mobs_gen import paint
+from kfolk_gen import tone
+from wfolk_gen import humanoid, eyes, noise, save
+from kelite_gen import big_dog
+
+
+def utturi():
+    T = Tex(64, 64, 10001)
+    skin, cloth = (230, 190, 150), (220, 210, 190)
+    humanoid(T, skin, eyes((30, 20, 16), 3, (190, 100, 90)), (24, 20, 18), cloth, tone(cloth, -20), cloth, skin, (120, 90, 60), (90, 70, 50), belt=(170, 40, 40))
+    paint(T, 0, 32, 4, 6, 1, lambda k, x, y, w, h: (250, 250, 240) if (x + y) % 3 else (220, 220, 230))
+    paint(T, 10, 32, 2, 2, 2, lambda k, x, y, w, h: (24, 20, 18))
+    def beans(k, x, y, w, h):
+        r = (x * 7 + y * 5) % 4
+        return [(150, 100, 50), (120, 80, 40), (170, 120, 60), (100, 66, 34)][r]   # 볶은 콩을 엮은 갑옷
+    paint(T, 18, 32, 9, 13, 5, beans)
+    save(T, "utturi")
+
+
+def jeoseung():
+    T = Tex(64, 64, 10002)
+    skin, robe = (196, 200, 206), (20, 20, 24)
+    humanoid(T, skin, eyes((10, 10, 12), 3, (70, 40, 60)), (14, 14, 16), robe, tone(robe, 10), robe, skin, robe, (10, 10, 12))
+    paint(T, 0, 32, 12, 1, 12, lambda k, x, y, w, h: (16, 16, 18) if (x + y) % 4 else (40, 40, 46))
+    paint(T, 48, 32, 4, 3, 4, lambda k, x, y, w, h: (16, 16, 18))
+    paint(T, 0, 48, 9, 10, 5, lambda k, x, y, w, h: noise(robe, x, y, 4, 14))
+    save(T, "jeoseung_saja")
+
+
+def minotaur():
+    T = Tex(64, 64, 10003)
+    hide, skin = (80, 56, 40), (150, 110, 80)
+    def face(x, y):
+        if y == 3 and x in (1, 6): return (200, 40, 30)
+        return None
+    humanoid(T, hide, face, None, skin, tone(skin, -16), skin, skin, hide, (40, 30, 24))
+    paint(T, 0, 32, 6, 2, 2, lambda k, x, y, w, h: (230, 220, 190) if x > 2 else (200, 190, 160))
+    paint(T, 16, 32, 4, 3, 2, lambda k, x, y, w, h: (60, 40, 34) if (k == "north" and y == 1 and x in (0, 3)) else (110, 80, 66))
+    paint(T, 28, 32, 9, 4, 5, lambda k, x, y, w, h: noise((120, 30, 30), x, y))
+    save(T, "minotaur")
+
+
+def baekdaek():
+    T = Tex(128, 64, 10004)
+    white, gold = (236, 234, 226), (220, 180, 70)
+    w = lambda x, y: (60, 120, 200) if (x * 7 + y * 5) % 23 == 0 else noise(white, x, y, 4, -14)   # 몸 곳곳의 눈
+    paint(T, 0, 0, 10, 10, 20, lambda k, x, y, ww, h: w(x, y))
+    paint(T, 0, 30, 6, 10, 6, lambda k, x, y, ww, h: w(x, y))
+    paint(T, 12, 46, 2, 10, 6, lambda k, x, y, ww, h: noise(gold, x, y, 3, -20))
+    def head(k, x, y, ww, h):
+        if k in ("west", "east") and y == 1 and x in (2, 3): return (60, 120, 200) if x == 2 else (20, 20, 20)
+        if k == "top" and x in (2, 3) and y in (4, 5): return (60, 120, 200)          # 이마의 셋째 눈
+        return w(x, y)
+    paint(T, 24, 30, 6, 6, 10, head)
+    paint(T, 28, 46, 1, 4, 1, lambda k, x, y, ww, h: gold)
+    paint(T, 32, 46, 3, 1, 1, lambda k, x, y, ww, h: gold)
+    paint(T, 40, 46, 11, 2, 8, lambda k, x, y, ww, h: white)
+    paint(T, 0, 46, 3, 12, 3, lambda k, x, y, ww, h: noise(gold, x, y, 3, -20))
+    paint(T, 64, 0, 4, 11, 4, lambda k, x, y, ww, h: (90, 80, 70) if y >= 9 else w(x, y))
+    save(T, "baekdaek")
+
+
+def death_worm():
+    T = Tex(64, 64, 10005)
+    red, red_d = (170, 40, 40), (120, 24, 30)
+    def body(k, x, y, w, h):
+        if k == "bottom": return (210, 120, 110)
+        return red if (x + y * 2) % 4 else red_d
+    def head(k, x, y, w, h):
+        if k == "north" and 1 <= y <= 3 and 1 <= x <= 5: return (40, 10, 10) if (x + y) % 2 else (240, 220, 200)   # 이빨 둘린 입
+        return body(k, x, y, w, h)
+    paint(T, 0, 0, 7, 5, 7, head)
+    paint(T, 28, 0, 1, 1, 3, lambda k, x, y, w, h: (220, 220, 80))
+    paint(T, 0, 12, 6, 6, 6, body)
+    paint(T, 24, 12, 3, 3, 6, body)
+    save(T, "olgoi_khorkhoi")
+
+
+def items():
+    def blob(seed, fn, oc=(30, 30, 36)):
+        T = Tex(16, 16, seed)
+        for x in range(16):
+            for y in range(16):
+                c = fn(x, y)
+                if c: T.px(x, y, c, 4)
+        outline(T, oc)
+        return T.img
+    beans = [(5, 6), (9, 5), (7, 9), (11, 9), (4, 11), (9, 12)]
+    save_item("roasted_beans", blob(10101, lambda x, y: next(((150, 100, 50) if (x + y) % 2 else (110, 70, 36)) for _ in [0]) if any(math.hypot(x - bx, y - by) < 1.8 for bx, by in beans) else None))
+    def book(x, y):
+        if 2 <= x <= 13 and 1 <= y <= 14:
+            if x == 2: return (180, 150, 60)
+            if 5 <= x <= 10 and 5 <= y <= 9: return (236, 234, 226) if (x + y) % 3 else (60, 120, 200)
+            return (40, 90, 70)
+        return None
+    save_item("baekdaek_bestiary", blob(10102, book))
+    save_item("saja_register", blob(10103, lambda x, y: ((230, 220, 190) if not (y % 3 == 0 and 4 <= x <= 11) else (30, 26, 24)) if 3 <= x <= 12 and 2 <= y <= 13 else None))
+    save_item("minotaur_horn", blob(10104, lambda x, y: ((230, 220, 190) if y < 8 else (180, 160, 120)) if abs(x - (4 + (14 - y) * 0.6)) < 1.6 - y * 0.06 and 1 <= y <= 14 else None))
+    save_item("olgoi_khorkhoi_hide", blob(10105, lambda x, y: ((170, 40, 40) if (x + y * 2) % 4 else (120, 24, 30)) if 2 <= x <= 13 and 3 <= y <= 12 else None))
+    save_item("amarok_fur", blob(10106, lambda x, y: ((210, 214, 220) if (x + y) % 3 else (150, 156, 166)) if abs(x - (7.5 + 2 * math.sin(y * 0.7))) < 3 and 2 <= y <= 13 else None))
+    save_item("garm_collar", blob(10107, lambda x, y: ((140, 20, 20) if (x + y) % 3 else (90, 10, 10)) if abs(math.hypot(x - 7.5, y - 7.5) - 5) < 1.3 else ((200, 200, 210) if math.hypot(x - 7.5, y - 13) < 1.3 else None)))
+    for name, base, dark, spot in (("utturi", (220, 210, 190), (150, 100, 50), (250, 250, 240)), ("baekdaek", (236, 234, 226), (220, 180, 70), (60, 120, 200)),
+                                   ("jeoseung_saja", (20, 20, 24), (196, 200, 206), (90, 20, 20)), ("minotaur", (80, 56, 40), (150, 110, 80), (230, 220, 190)),
+                                   ("olgoi_khorkhoi", (170, 40, 40), (120, 24, 30), (220, 220, 80)), ("amarok", (190, 196, 206), (120, 126, 136), (240, 200, 60)),
+                                   ("garm", (50, 40, 40), (140, 20, 20), (240, 220, 200))):
+        save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
+
+
+def data():
+    def drop(item, lo, hi, loot_lo=0, loot_hi=1):
+        return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+            {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": loot_lo, "max": loot_hi}}]}]}
+    def loot(name, pools):
+        wjson(os.path.join(D, "loot_table", "entities", f"{name}.json"), {"type": "minecraft:entity", "pools": pools, "random_sequence": f"{NS}:entities/{name}"})
+    loot("utturi", [])
+    loot("baekdaek", [])
+    loot("jeoseung_saja", [drop(f"{NS}:saja_register", 1, 2), drop("minecraft:soul_torch", 1, 3)])
+    loot("minotaur", [drop(f"{NS}:minotaur_horn", 1, 2), drop("minecraft:leather", 2, 5)])
+    loot("olgoi_khorkhoi", [drop(f"{NS}:olgoi_khorkhoi_hide", 1, 2), drop("minecraft:redstone", 2, 6)])
+    loot("amarok", [drop(f"{NS}:amarok_fur", 1, 3), drop("minecraft:bone", 2, 4)])
+    loot("garm", [drop(f"{NS}:garm_collar", 1, 1), drop("minecraft:bone", 2, 4)])
+    def spawn(mob, biomes, w, lo=1, hi=1):
+        wjson(os.path.join(D, "neoforge", "biome_modifier", f"add_{mob}_spawns.json"), {
+            "type": "neoforge:add_spawns", "biomes": biomes, "spawners": {"type": f"{NS}:{mob}", "weight": w, "minCount": lo, "maxCount": hi}})
+    b = lambda *names: [f"minecraft:{n}" for n in names]
+    spawn("utturi", b("river", "plains", "meadow"), 1)          # 나오는 곳은 사용자 결정 전 (억새풀·탯줄 일화와 엮을 예정)
+    spawn("baekdaek", b("meadow", "stony_peaks", "plains", "cherry_grove"), 1)
+    spawn("jeoseung_saja", b("plains", "dark_forest", "taiga", "forest"), 1)
+    spawn("minotaur", b("badlands", "eroded_badlands", "savanna_plateau", "windswept_savanna"), 1)
+    spawn("olgoi_khorkhoi", b("desert"), 2)
+    spawn("amarok", b("snowy_plains", "snowy_taiga", "ice_spikes", "grove", "frozen_peaks"), 2)
+    spawn("garm", ["minecraft:soul_sand_valley"], 2)
+    for name, data_ in (("roasted_beans_from_cocoa", {"type": "minecraft:smelting", "category": "food", "cookingtime": 200, "experience": 0.2,
+                                                       "ingredient": "minecraft:cocoa_beans", "result": {"id": f"{NS}:roasted_beans", "count": 1}}),
+                        ("roasted_beans_from_pea", {"type": "minecraft:campfire_cooking", "category": "food", "cookingtime": 300, "experience": 0.2,
+                                                     "ingredient": f"{NS}:hard_pea", "result": {"id": f"{NS}:roasted_beans", "count": 1}})):
+        wjson(os.path.join(D, "recipe", f"{name}.json"), data_)
+
+
+LANG = {
+    "entity.animalfolklore.utturi": ("우투리", "Utturi"),
+    "entity.animalfolklore.baekdaek": ("백택", "Baize"),
+    "entity.animalfolklore.jeoseung_saja": ("저승사자", "Jeoseung Saja"),
+    "entity.animalfolklore.minotaur": ("미노타우로스", "Minotaur"),
+    "entity.animalfolklore.olgoi_khorkhoi": ("알르고이 코르코이", "Olgoi-khorkhoi"),
+    "entity.animalfolklore.amarok": ("아마루크", "Amarok"),
+    "entity.animalfolklore.garm": ("가름", "Garmr"),
+    "item.animalfolklore.roasted_beans": ("구운 콩", "Roasted Beans"),
+    "tooltip.animalfolklore.roasted_beans.0": ("우투리를 길들이고, 100개를 먹이면 콩 갑옷을 지어 완전체로 만든다", "Tames Utturi; feed 100 to build his bean armor"),
+    "tooltip.animalfolklore.roasted_beans.1": ("웅크려 주면 한꺼번에 먹인다. 코코아 콩을 굽거나 단단한 완두를 모닥불에 볶는다", "Sneak to feed many at once. Smelt cocoa beans or roast hard peas on a campfire"),
+    "item.animalfolklore.baekdaek_bestiary": ("백택의 도감", "Baize's Bestiary"),
+    "tooltip.animalfolklore.baekdaek_bestiary.0": ("드러난 몹: %s", "Revealed: %s"),
+    "tooltip.animalfolklore.baekdaek_bestiary.1": ("가방에 넣고 다니면 본 몹이 기록된다. 쓰면 한 장씩 넘긴다(웅크리면 처음으로)", "Records mobs you see while carried. Use to turn pages (sneak for the first page)"),
+    "item.animalfolklore.saja_register": ("사자 명부 조각", "Reaper's Register Scrap"),
+    "tooltip.animalfolklore.saja_register.0": ("저승 명부에서 찢겨 나온 조각. 이름 몇 개가 지워져 있다", "A torn page of the underworld register. A few names are erased"),
+    "item.animalfolklore.minotaur_horn": ("미노타우로스의 뿔", "Minotaur Horn"),
+    "tooltip.animalfolklore.minotaur_horn.0": ("미궁의 벽을 수없이 들이받은 단단한 뿔", "A horn hardened by ramming the labyrinth walls"),
+    "item.animalfolklore.olgoi_khorkhoi_hide": ("붉은 벌레 가죽", "Red Worm Hide"),
+    "tooltip.animalfolklore.olgoi_khorkhoi_hide.0": ("모래와 열을 견디는 핏빛 가죽. 만지면 찌릿하다", "Blood-red hide that resists sand and heat. It tingles to the touch"),
+    "item.animalfolklore.amarok_fur": ("아마루크의 두터운 털", "Amarok's Thick Fur"),
+    "tooltip.animalfolklore.amarok_fur.0": ("한겨울 바람도 뚫지 못하는 두툼한 털", "Fur too thick for the midwinter wind"),
+    "item.animalfolklore.garm_collar": ("가름의 핏빛 목줄", "Garmr's Blood Collar"),
+    "tooltip.animalfolklore.garm_collar.0": ("헬의 문을 지키던 개의 목줄. 늘 축축하다", "The collar of Hel's gate-hound. Always damp"),
+    "message.animalfolklore.utturi.tamed": ("우투리가 콩을 받아먹고 곁에 선다", "Utturi eats the beans and stands at your side"),
+    "message.animalfolklore.utturi.beans": ("콩 갑옷: %s / %s", "Bean armor: %s / %s"),
+    "message.animalfolklore.utturi.full": ("콩 갑옷이 다 지어졌다! 우투리가 장수의 모습이 된다", "The bean armor is complete! Utturi becomes a full general"),
+    "message.animalfolklore.baekdaek.gift": ("백택이 두툼한 도감 한 권을 건넨다", "The baize hands you a thick bestiary"),
+    "message.animalfolklore.baekdaek.again": ("백택이 이미 도감을 주었다는 듯 고개를 끄덕인다", "The baize nods; it has already given you its book"),
+    "message.animalfolklore.bestiary.head": ("— 백택의 도감 (%s / %s) %s/%s쪽 —", "— Baize's Bestiary (%s / %s) page %s/%s —"),
+    "message.animalfolklore.bestiary.new": ("도감에 새로 적혔다: %s", "New bestiary entry: %s"),
+    "message.animalfolklore.saja.marked": ("저승사자가 명부에서 네 이름을 찾았다…", "The reaper has found your name in the register..."),
+    "message.animalfolklore.amarok.alone": ("혼자인 너를 아마루크가 몰아붙인다!", "The amarok presses you, alone as you are!"),
+}
+for _n, _ko, _en in (("utturi", "우투리", "Utturi"), ("baekdaek", "백택", "Baize"), ("jeoseung_saja", "저승사자", "Jeoseung Saja"),
+                     ("minotaur", "미노타우로스", "Minotaur"), ("olgoi_khorkhoi", "알르고이 코르코이", "Olgoi-khorkhoi"),
+                     ("amarok", "아마루크", "Amarok"), ("garm", "가름", "Garmr")):
+    LANG[f"item.animalfolklore.{_n}_spawn_egg"] = (f"{_ko} 생성 알", f"{_en} Spawn Egg")
+
+
+def lang():
+    for code, i in (("ko_kr", 0), ("en_us", 1)):
+        p = os.path.join(A, "lang", f"{code}.json")
+        cur = json.load(open(p, encoding="utf-8"))
+        cur.update({k: v[i] for k, v in LANG.items()})
+        wjson(p, cur)
+
+
+if __name__ == "__main__":
+    utturi(); jeoseung(); minotaur(); baekdaek(); death_worm()
+    big_dog("amarok", (190, 196, 206), (120, 126, 136), (240, 200, 60), 10006, shaggy=True)
+    big_dog("garm", (50, 40, 40), (140, 20, 20), (240, 220, 200), 10007)
+    items(); data(); lang()

@@ -1,0 +1,225 @@
+package com.example.animalfolklore.uelite;
+
+import com.example.animalfolklore.kfolk.Kfolk;
+import com.example.animalfolklore.registry.ModEffects;
+import java.util.EnumSet;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+import com.example.animalfolklore.kelite.EliteVisual;
+import com.example.animalfolklore.kelite.YongmaEntity;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * 우투리 (한국, 아기장수 설화) — 겨드랑이에 작은 날개가 돋은 채 태어난 아기 장수. 억새풀로 탯줄을 잘랐다는 이야기가 전한다.
+ * 상급 엘리트 우호, 체력 220 · 방어 12. 물가 평원에서 드물게 만난다(나오는 곳은 사용자 결정 전의 임시 배치).
+ * <ul>
+ *   <li>구운 콩으로 길들인다(3분의 1 확률). 플레이어를 태우지 않고 곁에서 같이 싸우는 동료다(웅크려 우클릭하면 앉기/일어서기).</li>
+ *   <li>주인이 길들인 용마가 12블록 안에 비어 있으면 우투리가 그 용마에 올라탄다. 용마에 탄 동안은 어떤 피해도 받지 않고,
+ *       용마를 몰아 적에게 달려간다.</li>
+ *   <li>길들인 뒤 구운 콩을 100개 먹이면(콩 갑옷을 다 지어 주면) 완전체가 된다 — 체력 +100 · 공격 +8, 콩 갑옷을 두른다.
+ *       완전체의 보상은 아직 사용자 결정 전이다.</li>
+ * </ul>
+ */
+public class UtturiEntity extends TamableAnimal implements EliteVisual {
+    private static final EntityDataAccessor<Integer> DATA_BEANS = SynchedEntityData.defineId(UtturiEntity.class, EntityDataSerializers.INT);
+    public static final int FULL_BEANS = 100;
+    private static final Identifier FULL_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_full_hp");
+    private static final Identifier FULL_ATK = com.example.animalfolklore.AnimalFolklore.id("utturi_full_atk");
+
+    public UtturiEntity(EntityType<? extends UtturiEntity> type, Level level) {
+        super(type, level);
+        this.xpReward = 30;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 220.0).add(Attributes.ARMOR, 12.0).add(Attributes.MOVEMENT_SPEED, 0.32)
+                .add(Attributes.ATTACK_DAMAGE, 12.0).add(Attributes.FOLLOW_RANGE, 32.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BEANS, 0);
+    }
+
+    public boolean isFull() {
+        return this.entityData.get(DATA_BEANS) >= FULL_BEANS;
+    }
+
+    @Override
+    public int visualForm() {
+        return this.isFull() ? 1 : 0;
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
+        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.1, 8.0f, 2.5f));
+        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7));
+        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0f));
+        this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
+        this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
+        return null;
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!(this.level() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
+        if (stack.is(UeliteRegistry.ROASTED_BEANS.get())) {
+            if (!this.isTame()) {
+                stack.consume(1, player);
+                if (this.random.nextInt(3) == 0) {
+                    this.tame(player);
+                    this.setOrderedToSit(false);
+                    level.broadcastEntityEvent(this, (byte) 7);
+                    Kfolk.tell(player, "utturi.tamed", ChatFormatting.GOLD);
+                } else {
+                    level.broadcastEntityEvent(this, (byte) 6);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if (this.isOwnedBy(player) && !this.isFull()) {
+                int n = player.isShiftKeyDown() ? Math.min(stack.getCount(), FULL_BEANS - this.entityData.get(DATA_BEANS)) : 1;
+                stack.consume(n, player);
+                this.entityData.set(DATA_BEANS, this.entityData.get(DATA_BEANS) + n);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.0, this.getZ(), 4, 0.3, 0.4, 0.3, 0.0);
+                if (this.isFull()) {
+                    this.applyFull();
+                    this.setHealth(this.getMaxHealth());
+                    level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 1.0, this.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
+                    level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TOTEM_USE, SoundSource.NEUTRAL, 1.0f, 1.2f);
+                    Kfolk.tell(player, "utturi.full", ChatFormatting.GOLD);
+                } else {
+                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.utturi.beans", this.entityData.get(DATA_BEANS), FULL_BEANS), true);
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        if (this.isTame() && this.isOwnedBy(player) && stack.isEmpty()) {
+            if (this.isPassenger()) this.stopRiding();
+            this.setOrderedToSit(!this.isOrderedToSit());
+            this.navigation.stop();
+            this.setTarget(null);
+            return InteractionResult.SUCCESS;
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    private void applyFull() {
+        var hp = this.getAttribute(Attributes.MAX_HEALTH);
+        var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (!hp.hasModifier(FULL_HP)) hp.addPermanentModifier(new AttributeModifier(FULL_HP, 100.0, AttributeModifier.Operation.ADD_VALUE));
+        if (!atk.hasModifier(FULL_ATK)) atk.addPermanentModifier(new AttributeModifier(FULL_ATK, 8.0, AttributeModifier.Operation.ADD_VALUE));
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
+        LivingEntity owner = this.getOwner();
+        if (this.getVehicle() instanceof YongmaEntity horse) {
+            LivingEntity t = this.getTarget();
+            if (t != null && t.isAlive()) {
+                horse.getNavigation().moveTo(t, 1.6);
+                if (this.distanceToSqr(t) < 3.2 * 3.2 && this.tickCount % 20 == 0) {
+                    this.swing(InteractionHand.MAIN_HAND);
+                    this.doHurtTarget(level, t);
+                }
+            } else if (owner != null && horse.distanceToSqr(owner) > 6 * 6) {
+                horse.getNavigation().moveTo(owner, 1.3);
+            }
+            return;
+        }
+        if (this.isOrderedToSit() || this.tickCount % 20 != 0 || owner == null) return;
+        for (YongmaEntity horse : level.getEntitiesOfClass(YongmaEntity.class, this.getBoundingBox().inflate(12.0),
+                h -> h.isTamed() && owner.getUUID().equals(h.getOwnerReference() == null ? null : h.getOwnerReference().getUUID()) && !h.isVehicle())) {
+            this.startRiding(horse);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_SADDLE.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
+            break;
+        }
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.getVehicle() instanceof YongmaEntity) return false;   // 용마에 탄 동안은 다치지 않는다
+        return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putInt("Beans", this.entityData.get(DATA_BEANS));
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        this.entityData.set(DATA_BEANS, in.getIntOr("Beans", 0));
+        if (this.isFull()) this.applyFull();
+    }
+
+    @Override
+    protected @Nullable SoundEvent getAmbientSound() {
+        return null;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.PLAYER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.PLAYER_DEATH;
+    }
+}
