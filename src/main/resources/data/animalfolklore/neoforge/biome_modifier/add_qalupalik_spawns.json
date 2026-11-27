@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:frozen_river",
+    "minecraft:snowy_beach",
+    "minecraft:ice_spikes",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_plains"
+  ],
+  "spawners": {
+    "type": "animalfolklore:qalupalik",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

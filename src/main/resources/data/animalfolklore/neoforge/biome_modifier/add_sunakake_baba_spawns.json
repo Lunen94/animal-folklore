@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:beach",
+    "minecraft:badlands",
+    "minecraft:bamboo_jungle"
+  ],
+  "spawners": {
+    "type": "animalfolklore:sunakake_baba",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,0 +1,151 @@
+package com.example.animalfolklore.wfolk.client;
+
+import com.example.animalfolklore.AnimalFolklore;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
+
+/**
+ * 2묶음 사람꼴 열한 종 (텍스처 64x64, 기본 뼈대는 머리 8·몸 8x12x4·팔다리 4x12x4, 작은 종은 렌더러에서 줄인다).
+ * 종마다 붙는 것: 스나카케바바(쪽진 머리·긴 옷, 굽은 허리) · 키키모라(닭부리·볏·긴 치마) · 우피르(박쥐 날개) · 코볼트(뾰족 두건·곡괭이)
+ * · 브라우니(덥수룩한 머리·수염) · 레프러콘(높은 모자·수염) · 사시(붉은 모자, 외다리) · 코로폭쿠루(머위 잎) · 알룩스(깃털)
+ * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
+ */
+public class WHumanoidModel extends EntityModel<WfolkRenderState> {
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK }
+
+    public static ModelLayerLocation layer(Kind k) {
+        return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
+            case SUNAKAKE -> "sunakake_baba";
+            default -> k.name().toLowerCase(java.util.Locale.ROOT);
+        }), "main");
+    }
+
+    private final Kind kind;
+    private final ModelPart head, body, rightArm, leftArm, rightLeg, leftLeg;
+    private final ModelPart rightWing, leftWing, leaf;
+
+    public WHumanoidModel(ModelPart root, Kind kind) {
+        super(root);
+        this.kind = kind;
+        this.head = root.getChild("head");
+        this.body = root.getChild("body");
+        this.rightArm = root.getChild("right_arm");
+        this.leftArm = root.getChild("left_arm");
+        this.rightLeg = root.getChild("right_leg");
+        this.leftLeg = root.getChild("left_leg");
+        this.rightWing = kind == Kind.UPIR ? this.body.getChild("right_wing") : null;
+        this.leftWing = kind == Kind.UPIR ? this.body.getChild("left_wing") : null;
+        this.leaf = kind == Kind.KORPOKKUR ? this.rightArm.getChild("leaf") : null;
+    }
+
+    public static LayerDefinition create(Kind k) {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8), PartPose.ZERO);
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4), PartPose.ZERO);
+        PartDefinition rArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3, -2, -2, 4, 12, 4), PartPose.offset(-5, 2, 0));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1, -2, -2, 4, 12, 4), PartPose.offset(5, 2, 0));
+        boolean oneLeg = k == Kind.SACI;
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(oneLeg ? 0 : -1.9f, 12, 0));
+        root.addOrReplaceChild("left_leg", oneLeg ? CubeListBuilder.create() : CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(1.9f, 12, 0));
+        switch (k) {
+            case SUNAKAKE -> {
+                head.addOrReplaceChild("bun", CubeListBuilder.create().texOffs(32, 0).addBox(-2, -3, -2, 4, 3, 4), PartPose.offset(0, -8, 2));
+                body.addOrReplaceChild("robe", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
+            }
+            case KIKIMORA -> {
+                head.addOrReplaceChild("beak", CubeListBuilder.create().texOffs(32, 0).addBox(-1, -1, -3, 2, 2, 3), PartPose.offsetAndRotation(0, -3, -4, 0.3f, 0, 0));
+                head.addOrReplaceChild("comb", CubeListBuilder.create().texOffs(42, 0).addBox(-0.5f, -3, -2, 1, 3, 4), PartPose.offset(0, -8, 0));
+                body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
+            }
+            case UPIR -> {
+                body.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(32, 32).addBox(-12, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(-1, 1, 2, 0, 0.5f, 0));
+                body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(32, 32).mirror().addBox(0, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(1, 1, 2, 0, -0.5f, 0));
+            }
+            case KOBOLD -> {
+                PartDefinition hood = head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -7, 0));
+                hood.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(36, 32).addBox(-2, -3, -2, 4, 3, 4), PartPose.offsetAndRotation(0, -3, 1, -0.3f, 0, 0));
+                PartDefinition pick = rArm.addOrReplaceChild("pick", CubeListBuilder.create().texOffs(52, 32).addBox(-0.5f, -5, -0.5f, 1, 10, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                pick.addOrReplaceChild("pick_head", CubeListBuilder.create().texOffs(36, 40).addBox(-3, 0, -0.5f, 6, 1, 1), PartPose.offset(0, -5, 0));
+            }
+            case BROWNIE -> {
+                head.addOrReplaceChild("mop", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 4, 1), PartPose.offset(0, -2, -4.5f));
+            }
+            case LEPRECHAUN -> {
+                PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 32).addBox(-5, 0, -5, 10, 1, 10), PartPose.offset(0, -9, 0));
+                brim.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(40, 32).addBox(-3, -5, -3, 6, 5, 6), PartPose.ZERO);
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 44).addBox(-4, 0, -0.5f, 8, 4, 1), PartPose.offset(0, -2, -4.5f));
+            }
+            case SACI -> {
+                PartDefinition cap = head.addOrReplaceChild("cap", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));
+                cap.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(36, 32).addBox(-1.5f, -3, -1.5f, 3, 3, 3), PartPose.offsetAndRotation(0, -3, 2, -0.6f, 0, 0));
+            }
+            case KORPOKKUR -> {
+                PartDefinition stem = rArm.addOrReplaceChild("leaf", CubeListBuilder.create().texOffs(0, 32).addBox(-0.5f, 0, -0.5f, 1, 14, 1), PartPose.offset(-1, 9, 0));
+                stem.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(4, 32).addBox(-7, 0, -7, 14, 1, 14), PartPose.offset(0, 14, 0));
+            }
+            case ALUX -> head.addOrReplaceChild("feather", CubeListBuilder.create().texOffs(0, 32).addBox(-0.5f, -5, -1, 1, 5, 2), PartPose.offsetAndRotation(0, -8, 2, -0.3f, 0, 0));
+            case TOKOLOSHE -> {
+                head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(0, 32).addBox(-3, -2, -0.5f, 3, 4, 1), PartPose.offsetAndRotation(-4, -5, 0, 0, 0, -0.3f));
+                head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, -2, -0.5f, 3, 4, 1), PartPose.offsetAndRotation(4, -5, 0, 0, 0, 0.3f));
+            }
+            case QALUPALIK -> {
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
+                body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
+            }
+        }
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    @Override
+    public void setupAnim(WfolkRenderState s) {
+        super.setupAnim(s);
+        this.head.yRot = s.yRot * Mth.DEG_TO_RAD;
+        this.head.xRot = s.xRot * Mth.DEG_TO_RAD;
+        float pos = s.walkAnimationPos, spd = s.walkAnimationSpeed;
+        float swing = Mth.cos(pos * 0.6662f) * spd;
+        this.rightLeg.xRot = swing * 1.2f;
+        this.leftLeg.xRot = -swing * 1.2f;
+        this.rightArm.xRot = -swing * 0.9f;
+        this.leftArm.xRot = swing * 0.9f;
+        if (this.kind == Kind.SACI) this.rightLeg.xRot = Math.abs(swing) * 0.4f;      // 외다리로 콩콩
+        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK) {                // 굽은 허리
+            this.body.xRot = 0.35f;
+            this.head.z = -2.5f;
+            this.head.y = 1.0f;
+            this.rightArm.z = this.leftArm.z = -2.0f;
+        }
+        if (s.attackTime > 0) {
+            float a = Mth.sin(s.attackTime * Mth.PI);
+            this.rightArm.xRot -= a * 1.6f;
+            if (this.kind == Kind.SUNAKAKE) this.rightArm.zRot = -a * 0.6f;              // 모래 뿌리기
+        }
+        if (this.rightWing != null) {
+            float flap = s.airborne ? Mth.sin(s.ageInTicks * 0.9f) * 0.9f : 0.35f + Mth.sin(s.ageInTicks * 0.08f) * 0.1f;
+            this.rightWing.yRot = flap;
+            this.leftWing.yRot = -flap;
+        }
+        if (this.leaf != null) {
+            this.rightArm.xRot = s.hiding ? -2.6f : -3.0f + Mth.sin(s.ageInTicks * 0.1f) * 0.05f;   // 잎을 머리 위로 든다
+            if (s.hiding) {
+                for (ModelPart p : new ModelPart[]{this.head, this.body, this.rightArm, this.leftArm}) p.y += 5.0f;
+                this.rightLeg.xRot = this.leftLeg.xRot = -1.5f;
+                this.rightLeg.y = this.leftLeg.y = 17.0f;
+                this.rightLeg.z = this.leftLeg.z = -3.0f;
+            }
+        }
+        if (s.sitting) {
+            for (ModelPart p : new ModelPart[]{this.head, this.body, this.rightArm, this.leftArm}) p.y += 6.0f;
+            this.rightLeg.xRot = this.leftLeg.xRot = -1.5f;
+            this.rightLeg.y = this.leftLeg.y = 18.0f;
+        }
+    }
+}

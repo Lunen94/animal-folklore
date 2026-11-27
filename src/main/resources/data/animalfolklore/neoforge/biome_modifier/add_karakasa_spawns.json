@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:cherry_grove",
+    "minecraft:bamboo_jungle",
+    "minecraft:meadow",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest"
+  ],
+  "spawners": {
+    "type": "animalfolklore:karakasa",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

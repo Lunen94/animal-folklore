@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:sunflower_plains",
+    "minecraft:cherry_grove"
+  ],
+  "spawners": {
+    "type": "animalfolklore:leprechaun",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
