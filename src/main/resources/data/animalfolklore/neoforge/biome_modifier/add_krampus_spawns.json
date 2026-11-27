@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:grove",
+    "minecraft:snowy_slopes",
+    "minecraft:ice_spikes"
+  ],
+  "spawners": {
+    "type": "animalfolklore:krampus",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

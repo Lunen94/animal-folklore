@@ -38,7 +38,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 신규 엘리트 18종 (신규 구상 2장). 1차: 삽살개 · 도깨비 · 지하여장군 · 천하대장군 · 용마 · 와뉴도 · 기 · 누레온나 · 켄타우로스.
+ * 신규 엘리트 18종 (신규 구상 2장): 삽살개 · 도깨비 · 지하여장군 · 천하대장군 · 용마 · 와뉴도 · 기 · 누레온나 · 켄타우로스
+ * · 블랙 샥 · 푸카 · 크람푸스 · 쿠루피라 · 아스왕 · 부니입 · 고독 · 스콜 · 하티(네더).
  * 스폰·드롭·텍스처는 tools/kelite_gen.py.
  */
 public final class KeliteRegistry {
@@ -61,6 +62,15 @@ public final class KeliteRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<KuiEntity>> KUI = mob("kui", KuiEntity::new, MobCategory.MONSTER, 1.4f, 1.9f, 1.6f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<NureOnnaEntity>> NURE_ONNA = mob("nure_onna", NureOnnaEntity::new, MobCategory.MONSTER, 1.0f, 1.5f, 1.3f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<CentaurEntity>> CENTAUR = mob("centaur", CentaurEntity::new, MobCategory.CREATURE, 1.3f, 2.3f, 2.05f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackShuckEntity>> BLACK_SHUCK = mob("black_shuck", BlackShuckEntity::new, MobCategory.MONSTER, 1.0f, 1.3f, 1.1f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<PookaEntity>> POOKA = mob("pooka", PookaEntity::new, MobCategory.CREATURE, 1.2f, 1.6f, 1.4f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<KrampusEntity>> KRAMPUS = mob("krampus", KrampusEntity::new, MobCategory.MONSTER, 0.8f, 2.3f, 2.0f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<CurupiraEntity>> CURUPIRA = mob("curupira", CurupiraEntity::new, MobCategory.CREATURE, 0.6f, 1.6f, 1.4f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<AswangEntity>> ASWANG = mob("aswang", AswangEntity::new, MobCategory.MONSTER, 0.6f, 1.9f, 1.65f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<BunyipEntity>> BUNYIP = mob("bunyip", BunyipEntity::new, MobCategory.MONSTER, 1.4f, 1.6f, 1.3f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<GuEntity>> GU = mob("gu", GuEntity::new, MobCategory.MONSTER, 1.0f, 1.0f, 0.7f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<SkyWolfEntity>> SKOLL = mob("skoll", SkyWolfEntity::new, MobCategory.MONSTER, 1.0f, 1.3f, 1.1f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<SkyWolfEntity>> HATI = mob("hati", SkyWolfEntity::new, MobCategory.MONSTER, 1.0f, 1.3f, 1.1f, true);
 
     private static DeferredItem<TooltipItem> material(String id, int lines) {
         return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p, id, lines));
@@ -84,16 +94,26 @@ public final class KeliteRegistry {
     public static final DeferredItem<TooltipItem> KUI_DRUMSTICK = material("kui_drumstick", 1);
     public static final DeferredItem<TooltipItem> NURE_HAIR = material("nure_onna_hair", 1);
     public static final DeferredItem<TooltipItem> HORSEHAIR = material("centaur_horsehair", 1);
+    public static final DeferredItem<TooltipItem> SHUCK_FUR = material("black_shuck_fur", 1);
+    public static final DeferredItem<TooltipItem> POOKA_MANE = material("pooka_mane", 1);
+    public static final DeferredItem<TooltipItem> KRAMPUS_CHAIN = material("krampus_chain", 1);
+    public static final DeferredItem<TooltipItem> CURUPIRA_MANE = material("curupira_mane", 1);
+    public static final DeferredItem<TooltipItem> ASWANG_TONGUE = material("aswang_tongue", 1);
+    public static final DeferredItem<TooltipItem> BUNYIP_HIDE = material("bunyip_hide", 1);
+    public static final DeferredItem<TooltipItem> GU_SAC = material("gu_venom_sac", 1);
+    public static final DeferredItem<TooltipItem> SKOLL_FUR = material("skoll_fur", 1);
+    public static final DeferredItem<TooltipItem> HATI_FUR = material("hati_fur", 1);
 
     private static final List<DeferredItem<? extends Item>> EGGS = new ArrayList<>();
     static {
-        for (var t : List.of(SAPSAL, DOKKAEBI, JIHA, CHEONHA, YONGMA, WANYUDO, KUI, NURE_ONNA, CENTAUR)) {
+        for (var t : List.of(SAPSAL, DOKKAEBI, JIHA, CHEONHA, YONGMA, WANYUDO, KUI, NURE_ONNA, CENTAUR, BLACK_SHUCK, POOKA, KRAMPUS, CURUPIRA, ASWANG, BUNYIP, GU, SKOLL, HATI)) {
             EGGS.add(ModItems.ITEMS.registerItem(t.getId().getPath() + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(t.get()))));
         }
     }
 
     private static List<DeferredItem<? extends Item>> materials() {
-        return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, WANYUDO_SPOKE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, NURE_HAIR, HORSEHAIR);
+        return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, WANYUDO_SPOKE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, NURE_HAIR, HORSEHAIR,
+                SHUCK_FUR, POOKA_MANE, KRAMPUS_CHAIN, CURUPIRA_MANE, ASWANG_TONGUE, BUNYIP_HIDE, GU_SAC, SKOLL_FUR, HATI_FUR);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -119,6 +139,15 @@ public final class KeliteRegistry {
         event.put(KUI.get(), KuiEntity.createAttributes().build());
         event.put(NURE_ONNA.get(), NureOnnaEntity.createAttributes().build());
         event.put(CENTAUR.get(), CentaurEntity.createAttributes().build());
+        event.put(BLACK_SHUCK.get(), BlackShuckEntity.createAttributes().build());
+        event.put(POOKA.get(), PookaEntity.createAttributes().build());
+        event.put(KRAMPUS.get(), KrampusEntity.createAttributes().build());
+        event.put(CURUPIRA.get(), CurupiraEntity.createAttributes().build());
+        event.put(ASWANG.get(), AswangEntity.createAttributes().build());
+        event.put(BUNYIP.get(), BunyipEntity.createAttributes().build());
+        event.put(GU.get(), GuEntity.createAttributes().build());
+        event.put(SKOLL.get(), SkyWolfEntity.createAttributes().build());
+        event.put(HATI.get(), SkyWolfEntity.createAttributes().build());
     }
 
     /** 기: 비(폭풍우) 올 때만. */
@@ -135,11 +164,14 @@ public final class KeliteRegistry {
         var G = SpawnPlacementTypes.ON_GROUND;
         var H = Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
         var R = RegisterSpawnPlacementsEvent.Operation.REPLACE;
-        for (var t : List.of(DOKKAEBI, JIHA, CHEONHA, WANYUDO, NURE_ONNA)) {
+        for (var t : List.of(DOKKAEBI, JIHA, CHEONHA, WANYUDO, NURE_ONNA, BLACK_SHUCK, KRAMPUS, ASWANG, BUNYIP, GU)) {
             event.register(KeliteRegistry.<Monster>cast(t), G, H, Monster::checkMonsterSpawnRules, R);
         }
         event.register(KUI.get(), G, H, KeliteRegistry::storm, R);
-        for (var t : List.of(SAPSAL, YONGMA, CENTAUR)) {
+        for (var t : List.of(SKOLL, HATI)) {
+            event.register(KeliteRegistry.<Monster>cast(t), G, H, Monster::checkAnyLightMonsterSpawnRules, R);
+        }
+        for (var t : List.of(SAPSAL, YONGMA, CENTAUR, POOKA, CURUPIRA)) {
             event.register(KeliteRegistry.<Mob>cast(t), G, H, Mob::checkMobSpawnRules, R);
         }
     }

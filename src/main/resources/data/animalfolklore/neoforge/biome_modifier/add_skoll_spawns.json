@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:nether_wastes"
+  ],
+  "spawners": {
+    "type": "animalfolklore:skoll",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -13,7 +13,7 @@ import net.minecraft.world.entity.TamableAnimal;
 
 /** 엘리트 공용 렌더러 (종류마다 모델·텍스처·그림자·크기·발광). */
 public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderState, EntityModel<? super EliteRenderState>> {
-    private final Identifier texture;
+    protected final Identifier texture;
     private final float scale;
     private final boolean glow;
 
@@ -38,6 +38,7 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
         s.sitting = e instanceof TamableAnimal t && t.isInSittingPose();
         if (e instanceof EliteVisual v) {
             s.form = v.visualForm();
+            s.role = s.form;
             s.flag = v.visualFlag();
         }
     }
