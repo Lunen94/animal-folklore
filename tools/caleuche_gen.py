@@ -40,26 +40,54 @@ s.put(0, 3 + 2, -14, SD.S("soul_lantern", hanging="false", waterlogged="false"))
 os.makedirs(SD.SHIPS, exist_ok=True)
 print("caleuche blocks", s.export(os.path.join(SD.SHIPS, "caleuche.nbt"), 2))
 
-# ------------------------------------------------------------------ 망자 텍스처 (해골 64x32)
-def ghost(name, bone, bone_d, glow, cloth, cloth_d, stripes=False, coat=False):
-    T = Tex(64, 32, len(name) * 13)
+# ------------------------------------------------------------------ 망자 텍스처 (유령 64x64, 반투명): GhostModel 과 UV 같게
+# 머리 (0,0) · 몸 (16,16) · 팔 (40,16) · 꼬리 세 마디 (0,32) (0,40) (0,48)
+def ghost(name, skin, skin_d, glow, cloth, cloth_d, stripes=False, coat=False):
+    T = Tex(64, 64, len(name) * 13)
+
+    def al(c, a):
+        return (c[0], c[1], c[2], a)
+
     def head(k, x, y, w, h):
         if k == "north":
-            if y in (3, 4) and x in (1, 2, 5, 6): return glow
-            if y == 6 and x in (2, 3, 4, 5) and (x % 2 == 0): return bone_d
-        return bone if (x * 3 + y * 5) % 7 else bone_d
+            if y in (3, 4) and x in (1, 2, 5, 6): return al(glow, 255)                 # 속이 빈 듯 빛나는 눈
+            if y in (2, 5) and x in (1, 2, 5, 6): return al(mix(skin_d, glow, 0.35), 230)   # 눈 둘레 번짐
+            if y in (6, 7) and x in (3, 4): return al((14, 30, 50), 235)                # 벌어진 입
+            if y >= 6 and x in (2, 5): return al(skin_d, 210)
+        if y == 0 or (y < 3 and k in ("east", "west", "south", "top")): return al(mix(skin_d, cloth_d, 0.5), 215)   # 흐트러진 머리칼
+        return al(skin if (x * 3 + y * 5) % 7 else skin_d, 225)
     paint(T, 0, 0, 8, 8, 8, head)
+
     def body(k, x, y, w, h):
-        if y < 9:
-            c = cloth if not (stripes and y % 2 == 1) else (210, 214, 210)
-            if coat and k == "north" and x in (3, 4) and y % 3 == 1: return (226, 186, 70)
-            if (x + y * 2) % 9 == 0: return None                      # 해진 구멍
-            return c if (x + y) % 5 else cloth_d
-        return bone if (x + y) % 3 else bone_d
+        a = 215 - y * 5
+        if y >= 10 and x % 2 == 0: return None                                         # 해진 자락
+        if (x + y * 2) % 9 == 0: return al(skin_d, a - 60)                              # 해진 구멍으로 비치는 속
+        c = cloth if not (stripes and y % 2 == 1) else (196, 214, 222)
+        if coat and k == "north" and x in (3, 4) and y % 3 == 1: return al((226, 186, 70), 245)   # 금단추
+        if coat and k == "north" and x in (2, 5) and y < 9: return al(cloth_d, a)
+        return al(c if (x + y) % 5 else cloth_d, a)
     paint(T, 16, 16, 8, 12, 4, body)
-    paint(T, 40, 16, 2, 12, 2, lambda k, x, y, w, h: (cloth if y < 3 else bone if y % 4 else bone_d))
-    paint(T, 0, 16, 2, 12, 2, lambda k, x, y, w, h: (cloth_d if y < 6 else bone if y % 4 else bone_d))
+
+    def arm(k, x, y, w, h):
+        if y >= 8:
+            if y >= 10 and x % 2 == 1: return None                                      # 흩어지는 손
+            return al(skin if (x + y) % 3 else skin_d, 190 - (y - 8) * 25)
+        return al(cloth if (x + y) % 4 else cloth_d, 215)
+    paint(T, 40, 16, 4, 12, 4, arm)
+
+    def tail(shift, alpha):
+        def f(k, x, y, w, h):
+            if y == h - 1 and (x + shift) % 2 == 0: return None
+            if (x * 5 + y * 3 + shift) % 11 == 0: return None
+            c = mix(cloth_d, glow, 0.2 + 0.12 * shift) if (x + y + shift) % 4 else mix(cloth, glow, 0.35)
+            return al(c, max(40, alpha - y * 8))
+        return f
+    paint(T, 0, 32, 7, 4, 4, tail(0, 190))
+    paint(T, 0, 40, 6, 4, 3, tail(1, 140))
+    paint(T, 0, 48, 4, 4, 2, tail(2, 95))
     T.img.save(os.path.join(TEX, "entity", f"{name}.png"))
+
+
 ghost("ghost_sailor", (168, 206, 200), (110, 150, 146), (120, 255, 220), (44, 60, 92), (30, 40, 66), stripes=True)
 ghost("dead_captain", (176, 214, 210), (116, 156, 150), (150, 255, 235), (24, 28, 56), (14, 16, 36), coat=True)
 
