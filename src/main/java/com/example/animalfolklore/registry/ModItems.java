@@ -467,7 +467,27 @@ public final class ModItems {
             .title(Component.translatable("itemGroup.animalfolklore"))
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> CHUPACABRA_FANG.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
+            .displayItems((parameters, output) -> fillAll(CreativeTabSort.only(output, CreativeTabSort.Kind.MAIN)))
+            .build());
+
+    /** 무기·방어구·도구. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> GEAR_TAB = TABS.register("gear", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.animalfolklore.gear"))
+            .withTabsBefore(MAIN_TAB.getKey())
+            .icon(() -> com.example.animalfolklore.norse.NorseRegistry.MJOLNIR.get().getDefaultInstance())
+            .displayItems((parameters, output) -> fillAll(CreativeTabSort.only(output, CreativeTabSort.Kind.GEAR)))
+            .build());
+
+    /** 스폰 알: 등급순. */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EGG_TAB = TABS.register("spawn_eggs", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.animalfolklore.spawn_eggs"))
+            .withTabsBefore(GEAR_TAB.getKey())
+            .icon(() -> HAETAE_SPAWN_EGG.get().getDefaultInstance())
+            .displayItems((parameters, output) -> CreativeTabSort.spawnEggs(output))
+            .build());
+
+    /** 모드의 모든 아이템 (탭마다 걸러 쓴다). */
+    private static void fillAll(CreativeModeTab.Output output) {
                 output.accept(VERMILION_BIRD_SPAWN_EGG.get());
                 output.accept(BLACK_TORTOISE_SPAWN_EGG.get());
                 output.accept(WHITE_TIGER_SPAWN_EGG.get());
@@ -582,8 +602,8 @@ public final class ModItems {
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_CANNON_ITEM.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.CANNONBALL.get());
-            })
-            .build());
+    }
+
 
     private ModItems() {}
 

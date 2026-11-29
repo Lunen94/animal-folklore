@@ -1,5 +1,7 @@
 {
   "itemGroup.animalfolklore": "설화 속 동물들",
+  "itemGroup.animalfolklore.gear": "설화 속 동물들: 장비",
+  "itemGroup.animalfolklore.spawn_eggs": "설화 속 동물들: 스폰 알",
   "entity.animalfolklore.chupacabra": "추파카브라",
   "item.animalfolklore.chupacabra_spawn_egg": "추파카브라 생성 알",
   "item.animalfolklore.chupacabra_fang": "추파카브라 송곳니",

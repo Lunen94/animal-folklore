@@ -1,5 +1,7 @@
 {
   "itemGroup.animalfolklore": "Animal Folklore",
+  "itemGroup.animalfolklore.gear": "Animal Folklore: Gear",
+  "itemGroup.animalfolklore.spawn_eggs": "Animal Folklore: Spawn Eggs",
   "entity.animalfolklore.chupacabra": "Chupacabra",
   "item.animalfolklore.chupacabra_spawn_egg": "Chupacabra Spawn Egg",
   "item.animalfolklore.chupacabra_fang": "Chupacabra Fang",
