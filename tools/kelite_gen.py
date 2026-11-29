@@ -50,9 +50,9 @@ def sapsal():
         return c
 
     paint(T, 0, 0, 8, 8, 16, lambda k, x, y, w, h: fur(base, dark, light, x, y))
-    paint(T, 0, 24, 10, 4, 15, lambda k, x, y, w, h: fur(base, dark, light, x, y, 1))
+    paint(T, 0, 24, 10, 4, 16, lambda k, x, y, w, h: fur(base, dark, light, x, y, 1))
     paint(T, 0, 44, 10, 5, 14, lambda k, x, y, w, h: hem(k, y, h, x, fur(base, dark, light, x, y, 2)))
-    paint(T, 0, 64, 10, 9, 5, lambda k, x, y, w, h: hem(k, y, h, x, fur(cream, light, (240, 228, 196), x, y, 3)))
+    paint(T, 0, 64, 11, 10, 5, lambda k, x, y, w, h: hem(k, y, h, x, fur(cream, light, (240, 228, 196), x, y, 3)))
     # 머리
     def head(k, x, y, w, h):
         if k == "north" and y == 3 and x in (1, 5): return (30, 24, 20)               # 앞머리 틈으로 비치는 눈

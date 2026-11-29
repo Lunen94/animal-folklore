@@ -38,9 +38,9 @@ public class SapsalModel extends EntityModel<EliteRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -4, -8, 8, 8, 16), PartPose.offset(0, 13, 0));
-        body.addOrReplaceChild("coat", CubeListBuilder.create().texOffs(0, 24).addBox(-5, -5, -7, 10, 4, 15), PartPose.ZERO);
+        body.addOrReplaceChild("coat", CubeListBuilder.create().texOffs(0, 24).addBox(-5, -5, -7.5f, 10, 4, 16), PartPose.ZERO);
         body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 44).addBox(-5, 0, -7, 10, 5, 14), PartPose.ZERO);
-        body.addOrReplaceChild("ruff", CubeListBuilder.create().texOffs(0, 64).addBox(-5, -5, -10, 10, 9, 5), PartPose.ZERO);
+        body.addOrReplaceChild("ruff", CubeListBuilder.create().texOffs(0, 64).addBox(-5.5f, -5.5f, -10, 11, 10, 5), PartPose.ZERO);
         body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(96, 10).addBox(-2, 0, -2, 4, 9, 4), PartPose.offsetAndRotation(0, -3, 8, 0.7f, 0, 0));
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(64, 0).addBox(-3.5f, -3.5f, -5, 7, 7, 5)
                 .texOffs(64, 12).addBox(-2, -1, -8, 4, 3, 3)
