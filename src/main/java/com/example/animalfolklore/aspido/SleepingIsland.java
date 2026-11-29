@@ -93,6 +93,8 @@ public final class SleepingIsland {
 
     /** 섬을 거두어 깨운 아스피도켈론 (중간보스 자리에서도 쓴다). */
     public static @org.jetbrains.annotations.Nullable AspidochelonEntity wakeAt(ServerLevel level, BlockPos heart) {
+        // 이미 깨어난 거북이 근처에 있으면 또 깨우지 않는다
+        if (!level.getEntitiesOfClass(AspidochelonEntity.class, new AABB(heart).inflate(64), AspidochelonEntity::isAlive).isEmpty()) return null;
         Map<BlockPos, BlockState> island = new HashMap<>();
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {
@@ -100,6 +102,7 @@ public final class SleepingIsland {
                     BlockPos p = heart.offset(dx, dy, dz);
                     BlockState s = level.getBlockState(p);
                     if (partOfSea(s) || s.is(Blocks.BEDROCK)) continue;
+                    if (s.is(Blocks.FIRE) || s.is(Blocks.SOUL_FIRE)) { level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); continue; }   // 등에 불을 싣지 않는다
                     island.put(new BlockPos(dx, dy, dz), s);
                 }
             }

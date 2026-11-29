@@ -89,10 +89,17 @@ public final class MidbossLair {
         int stage = state.getValue(LAIR);
         switch (stage) {
             case READY -> {
-                if (kind == Kind.ASPIDOCHELONE) islandHeart(level, pos, true);   // 잠든 섬은 멀리서도 보이게 미리 띄워 둔다
-                Player p = trigger(kind, level, pos);
-                if (p != null && summon(kind, level, pos, p)) {
+                Entity already = kind == Kind.ASPIDOCHELONE ? find(kind, level, pos) : null;
+                if (already != null) {
+                    // 섬의 빛·발길로 이미 깨어난 거북이 있다: 새 섬을 또 띄우지 않고 자리에 묶는다 (예전엔 불붙은 섬에서 계속 복사됐다)
+                    if (already instanceof Bound b && b.lair() == null) b.setLair(pos);
                     level.setBlock(pos, state.setValue(LAIR, AWAKE), Block.UPDATE_CLIENTS);
+                } else {
+                    if (kind == Kind.ASPIDOCHELONE) islandHeart(level, pos, true);   // 잠든 섬은 멀리서도 보이게 미리 띄워 둔다
+                    Player p = trigger(kind, level, pos);
+                    if (p != null && summon(kind, level, pos, p)) {
+                        level.setBlock(pos, state.setValue(LAIR, AWAKE), Block.UPDATE_CLIENTS);
+                    }
                 }
             }
             case AWAKE -> {
@@ -159,7 +166,7 @@ public final class MidbossLair {
             case ASPIDOCHELONE -> AspidochelonEntity.class;
         };
         List<? extends Entity> found = level.getEntitiesOfClass(cls, new AABB(lair).inflate(SEARCH),
-                e -> e.isAlive() && e instanceof Bound b && lair.equals(b.lair()));
+                e -> e.isAlive() && e instanceof Bound b && (lair.equals(b.lair()) || (kind == Kind.ASPIDOCHELONE && b.lair() == null)));
         return found.isEmpty() ? null : found.get(0);
     }
 
