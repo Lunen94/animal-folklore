@@ -10,6 +10,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 /**
  * 네더 북유럽 구조물 셋을 한 조각으로 짓는다 (블록을 직접 놓는다).
  * <ul>
- *   <li>0 콜로세움: 지름 34의 둥근 투기장, 벽마다 아치, 계단식 관중석. 한가운데 토르가 서 있다.</li>
+ *   <li>0 콜로세움: 지름 43의 둥근 투기장, 아치창이 열린 바깥벽, 계단식 관중석, 네 곳의 문. 한가운데 토르가 서 있다.</li>
  *   <li>1 신전과 왕좌: 기둥이 늘어선 흑요암·금빛 신전, 안쪽 단 위에 오딘의 왕좌. 슬레이프니르를 탄 오딘이 있다.</li>
  *   <li>2 나글파르: 용암 바다에 뜬 죽은 자의 손발톱(뼈)으로 만든 배, 고물에 나글파르의 키. 헬의 망자가 꼬인다.</li>
  * </ul>
@@ -44,7 +45,7 @@ public class NorseSitePiece extends StructurePiece {
 
     private static BoundingBox box(int kind, BlockPos c) {
         return switch (kind) {
-            case COLOSSEUM -> new BoundingBox(c.getX() - 21, c.getY() - 5, c.getZ() - 21, c.getX() + 21, c.getY() + 13, c.getZ() + 21);
+            case COLOSSEUM -> new BoundingBox(c.getX() - 21, c.getY() - 5, c.getZ() - 21, c.getX() + 21, c.getY() + 17, c.getZ() + 21);
             case TEMPLE -> new BoundingBox(c.getX() - 12, c.getY() - 5, c.getZ() - 17, c.getX() + 12, c.getY() + 16, c.getZ() + 17);
             default -> new BoundingBox(c.getX() - 7, c.getY() - 4, c.getZ() - 19, c.getX() + 7, c.getY() + 16, c.getZ() + 19);
         };
@@ -77,25 +78,99 @@ public class NorseSitePiece extends StructurePiece {
         return ((h * 1103515245 + 12345) >>> 16) & 0xFF;
     }
 
+    private static Direction outward(int dx, int dz) {
+        return Math.abs(dx) >= Math.abs(dz) ? (dx >= 0 ? Direction.EAST : Direction.WEST) : (dz >= 0 ? Direction.SOUTH : Direction.NORTH);
+    }
+
+    private BlockState floorAt(int dx, int dz, double r) {
+        if (r <= 2.7) return Blocks.GILDED_BLACKSTONE.defaultBlockState();
+        if ((r >= 10 && r < 11) || (r >= 6 && r < 6.8)) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
+        if ((dx == 0 || dz == 0) && r < 10) return Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
+        return hash(dx, dz) % 9 == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+    }
+
+    /**
+     * 콜로세움: 가운데 둥근 모래판(여기선 검은 돌판, 붉은 고리와 금빛 중심), 낮은 담(단상), 바깥으로 오를수록 높아지는 계단식 관중석,
+     * 맨 위 둘레길, 아치창이 열린 두꺼운 바깥벽과 성가퀴. 동서남북 네 곳에 문이 뚫려 있고, 판 안쪽에는 번개 기둥 넷과 횃불 기둥 여덟이 선다.
+     */
     private void colosseum(WorldGenLevel level, BoundingBox chunk) {
-        BlockState floor = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), wall = Blocks.RED_NETHER_BRICKS.defaultBlockState(),
-                base = Blocks.BLACKSTONE.defaultBlockState(), air = Blocks.AIR.defaultBlockState(), seat = Blocks.NETHER_BRICKS.defaultBlockState();
+        BlockState pbb = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), base = Blocks.BLACKSTONE.defaultBlockState(),
+                air = Blocks.AIR.defaultBlockState(), seatFill = Blocks.NETHER_BRICKS.defaultBlockState(),
+                chiseled = Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState(), gild = Blocks.GILDED_BLACKSTONE.defaultBlockState();
+        BlockState seat = Blocks.RED_NETHER_BRICK_STAIRS.defaultBlockState(), aisle = Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState();
         for (int dx = -21; dx <= 21; dx++) for (int dz = -21; dz <= 21; dz++) {
             double r = Math.sqrt(dx * dx + dz * dz);
-            if (r > 21) continue;
-            for (int dy = -4; dy <= 0; dy++) this.set(level, chunk, dx, dy, dz, r < 15 && dy == 0 ? (hash(dx, dz) % 9 == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : floor) : base);
-            if (r < 15) {
-                for (int dy = 1; dy <= 12; dy++) this.set(level, chunk, dx, dy, dz, air);
-            } else if (r < 17) {
-                double ang = Math.toDegrees(Math.atan2(dz, dx)) + 360;
-                boolean arch = (ang % 30) < 7;
-                for (int dy = 1; dy <= 9; dy++) this.set(level, chunk, dx, dy, dz, arch && dy <= 4 ? air : wall);
-                if (((int) ang) % 30 == 15) this.set(level, chunk, dx, 10, dz, Blocks.SOUL_LANTERN.defaultBlockState());
-            } else {
-                int h = 2 + (int) ((r - 17) * 1.8);
-                for (int dy = 1; dy <= Math.min(h, 9); dy++) this.set(level, chunk, dx, dy, dz, seat);
-                for (int dy = Math.min(h, 9) + 1; dy <= 12; dy++) this.set(level, chunk, dx, dy, dz, air);
+            if (r > 21.5) continue;
+            boolean gateX = Math.abs(dz) <= 2 && Math.abs(dx) >= 12, gateZ = Math.abs(dx) <= 2 && Math.abs(dz) >= 12, gate = gateX || gateZ;
+            int perp = gateX ? Math.abs(dz) : Math.abs(dx);
+            for (int dy = -4; dy <= -1; dy++) this.set(level, chunk, dx, dy, dz, base);
+            this.set(level, chunk, dx, 0, dz, r <= 11.5 ? this.floorAt(dx, dz, r) : (gate ? pbb : base));
+            int top = 0;
+            if (r <= 11.5) {
+                top = 0;
+            } else if (r <= 12.5) {                                                   // 단상 (담)
+                if (!gate) {
+                    for (int dy = 1; dy <= 3; dy++) this.set(level, chunk, dx, dy, dz, pbb);
+                    this.set(level, chunk, dx, 4, dz, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB.defaultBlockState());
+                    top = 4;
+                }
+            } else if (r <= 18.5) {                                                   // 계단식 관중석
+                int h = 4 + (int) (r - 12.5);
+                if (gate && r < 16.5) {
+                    top = 0;                                                          // 앞쪽은 하늘이 열린 통로
+                } else {
+                    int from = gate ? 7 : 1;
+                    for (int dy = from; dy < h; dy++) this.set(level, chunk, dx, dy, dz, seatFill);
+                    this.set(level, chunk, dx, h, dz, (perp <= 1 ? aisle : seat).setValue(StairBlock.FACING, outward(dx, dz)));
+                    top = h;
+                }
+            } else if (r <= 19.5) {                                                   // 맨 위 둘레길
+                for (int dy = gate ? 7 : 1; dy <= 9; dy++) this.set(level, chunk, dx, dy, dz, pbb);
+                top = 9;
+            } else {                                                                  // 바깥벽
+                double ang = (Math.toDegrees(Math.atan2(dz, dx)) + 360) % 360, off = ang % 22.5, half = Math.toDegrees(1.5 / r);
+                boolean win = !gate && Math.abs(off - 11.25) <= half;
+                boolean win2 = !gate && Math.abs(off - 11.25) <= Math.toDegrees(0.6 / r);
+                boolean pier = !gate && (off < Math.toDegrees(0.8 / r) || off > 22.5 - Math.toDegrees(0.8 / r));
+                for (int dy = 1; dy <= 13; dy++) {
+                    BlockState st = pbb;
+                    if (gate) {
+                        if (dy <= 6 && perp <= 2) st = air;
+                        else if (dy <= 6 && perp == 3) st = chiseled;
+                        else if (dy == 7 && perp <= 3) st = gild;
+                    } else {
+                        if ((dy == 10 || dy == 11) && win) st = air;
+                        else if (dy == 12 && win2) st = air;
+                        else if (dy == 13 && win) st = chiseled;
+                        else if (pier && dy >= 9 && dy <= 12) st = chiseled;
+                    }
+                    this.set(level, chunk, dx, dy, dz, st);
+                }
+                if ((dx + dz) % 2 == 0) this.set(level, chunk, dx, 14, dz, Blocks.NETHER_BRICK_FENCE.defaultBlockState());     // 성가퀴
+                if (pier && r > 20 && r < 21) this.set(level, chunk, dx, 14, dz, Blocks.SOUL_LANTERN.defaultBlockState());
+                top = 14;
             }
+            for (int dy = top + 1; dy <= 16; dy++) {
+                if (gate && r >= 19.5 && dy <= 6) continue;
+                if (dy <= 13 && r > 19.5 && top == 14) continue;
+                this.set(level, chunk, dx, dy, dz, air);
+            }
+        }
+        // 문 위에 매단 영혼 등불
+        for (int[] g : new int[][]{{20, 0}, {-20, 0}, {0, 20}, {0, -20}})
+            this.set(level, chunk, g[0], 6, g[1], Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        // 단상 위 횃불 기둥 여덟
+        for (int k = 0; k < 8; k++) {
+            double a = Math.toRadians(22.5 + k * 45);
+            int x = (int) Math.round(12 * Math.cos(a)), z = (int) Math.round(12 * Math.sin(a));
+            this.set(level, chunk, x, 4, z, pbb);
+            this.set(level, chunk, x, 5, z, Blocks.NETHER_BRICK_FENCE.defaultBlockState());
+            this.set(level, chunk, x, 6, z, Blocks.SOUL_CAMPFIRE.defaultBlockState());
+        }
+        // 판 안쪽 번개 기둥 넷
+        for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2) {
+            for (int dy = 1; dy <= 5; dy++) this.set(level, chunk, sx * 7, dy, sz * 7, chiseled);
+            this.set(level, chunk, sx * 7, 6, sz * 7, Blocks.LIGHTNING_ROD.defaultBlockState());
         }
         this.spawn(level, chunk, NorseRegistry.THOR.get(), 0, 1, 0, null);
     }

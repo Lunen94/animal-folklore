@@ -326,7 +326,8 @@ def gods():
                 if cc: T.px(x, y, cc, 4)
         outline(T, oc)
         return T.img
-    save_item("mjolnir", blob(9711, lambda x, y: ((150, 150, 166) if (x + y) % 3 else (200, 210, 230)) if (2 <= y <= 6 and 2 <= x <= 13) else ((120, 80, 40) if abs(x - 7.5) < 1.2 and 7 <= y <= 14 else None)))
+    from mjolnir_gen import mjolnir_img
+    save_item("mjolnir", mjolnir_img())                                             # 새로 그린 묠니르 (tools/mjolnir_gen.py)
     save_item("gungnir", blob(9712, lambda x, y: ((230, 230, 240) if x + y < 9 else (140, 100, 60)) if abs(x - y) <= 0 or (abs(x - y) <= 1 and x + y < 9) else None))
     save_item("odin_helm", blob(9713, lambda x, y: ((150, 150, 160) if (x + y) % 4 else (200, 170, 60)) if (3 <= x <= 12 and 4 <= y <= 11 and not (y > 8 and 6 <= x <= 9)) else None))
     save_item("odin_cloak", blob(9714, lambda x, y: ((40, 50, 90) if (x + y) % 4 else (200, 170, 60)) if (abs(x - 7.5) < 3 + y * 0.3 and 2 <= y <= 14) else None))
