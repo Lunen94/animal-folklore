@@ -32,6 +32,52 @@ def big_dog(name, fur, fur_d, eye, seed, shaggy=False, one_eye=False, glow=None)
     save(T, name)
 
 
+# ------------------------------------------------------------------ 삽살개 (SapsalModel 128x128): 긴 털, 눈을 가린 앞머리(틈으로 눈이 비친다)
+def sapsal():
+    T = Tex(128, 128, 9700)
+    base, dark, light, cream = (180, 154, 114), (128, 102, 70), (216, 194, 154), (228, 212, 176)
+    SIDES = ("west", "north", "east", "south")
+
+    def fur(c, d, l, x, y, salt=0):
+        sc = (x * 3 + salt) % 5
+        col = d if sc == 0 else (l if sc == 3 and (y // 2) % 3 == 0 else c)
+        if (x * 5 + y * 3 + salt) % 11 == 0: col = tone(col, -14)
+        return col
+
+    def hem(k, y, fh, x, c):
+        """아랫단을 들쭉날쭉하게 (옆면만)."""
+        if k in SIDES and y == fh - 1 and x % 2 == 0: return None
+        return c
+
+    paint(T, 0, 0, 8, 8, 16, lambda k, x, y, w, h: fur(base, dark, light, x, y))
+    paint(T, 0, 24, 10, 4, 15, lambda k, x, y, w, h: fur(base, dark, light, x, y, 1))
+    paint(T, 0, 44, 10, 5, 14, lambda k, x, y, w, h: hem(k, y, h, x, fur(base, dark, light, x, y, 2)))
+    paint(T, 0, 64, 10, 9, 5, lambda k, x, y, w, h: hem(k, y, h, x, fur(cream, light, (240, 228, 196), x, y, 3)))
+    # 머리
+    def head(k, x, y, w, h):
+        if k == "north" and y == 3 and x in (1, 5): return (30, 24, 20)               # 앞머리 틈으로 비치는 눈
+        return fur(base, dark, light, x, y, 4)
+    paint(T, 64, 0, 7, 7, 5, head)
+    def muzzle(k, x, y, w, h):
+        if k == "north":
+            if y == 0 and x in (1, 2): return (28, 24, 24)                             # 코
+            if y == 2: return (96, 70, 60)                                             # 입
+        return tone(cream, -6) if (x + y) % 3 else cream
+    paint(T, 64, 12, 4, 3, 3, muzzle)
+    def fringe(k, x, y, w, h):
+        if k == "north" and y == h - 1 and (x in (2, 6) or x % 2 == 1): return None   # 아랫단 + 눈구멍
+        c = fur(tone(base, -6), dark, base, x, y, 5)
+        return c
+    paint(T, 64, 18, 9, 5, 7, fringe)
+    paint(T, 64, 30, 6, 3, 3, lambda k, x, y, w, h: hem(k, y, h, x, fur(cream, light, (240, 228, 196), x, y, 6)))
+    paint(T, 96, 0, 3, 5, 2, lambda k, x, y, w, h: hem(k, y, h, x, fur(dark, tone(dark, -16), base, x, y, 7)))
+    # 꼬리: 굵은 깃털꼬리
+    paint(T, 96, 10, 4, 9, 4, lambda k, x, y, w, h: hem(k, y, h, x, fur(base, dark, light if y > 5 else base, x, y, 8)))
+    # 다리: 보송한 털, 발목은 밝게
+    paint(T, 64, 40, 4, 7, 4, lambda k, x, y, w, h: hem(k, y, h, x, (cream if y >= 5 else fur(base, dark, light, x, y, 9))))
+    save(T, "sapsal")
+
+
 # ------------------------------------------------------------------ 도깨비 (WHumanoid DOKKAEBI)
 def dokkaebi():
     T = Tex(64, 64, 9701)
@@ -324,7 +370,7 @@ def lang():
 
 
 if __name__ == "__main__":
-    big_dog("sapsal", (160, 140, 110), (110, 92, 70), (30, 24, 20), 9700, shaggy=True)
+    sapsal()
     dokkaebi(); yongma(); centaur(); wanyudo(); kui(); nure_onna()
     post("jiha_yeojanggun", 9711, (130, 40, 40), (220, 90, 90), False)
     post("cheonha_daejanggun", 9712, (40, 36, 34), None, True)
