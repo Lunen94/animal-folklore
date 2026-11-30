@@ -48,7 +48,7 @@ h, rs = rows("사방신 기술")
 md += "# 사방신 기술\n\n" + table(h, rs)
 open(os.path.join(OUT, "AnimalFolklore_01_몬스터.md"), "w").write(md)
 
-for sheet, fn, title in [("드랍", "AnimalFolklore_02_드랍.md", "몬스터별 드랍"), ("아이템", "AnimalFolklore_03_아이템.md", "아이템·블록"),
+for sheet, fn, title in [("보상 및 드랍", "AnimalFolklore_02_드랍.md", "몬스터별 보상 및 드랍"), ("아이템", "AnimalFolklore_03_아이템.md", "아이템·블록"),
                          ("제작법", "AnimalFolklore_04_제작법.md", "제작법"), ("상태 효과", "AnimalFolklore_05_상태효과.md", "상태 효과")]:
     h, rs = rows(sheet)
     md = f"# 설화 속 동물들 — {title}\n\n" + HDR + table(h, rs)

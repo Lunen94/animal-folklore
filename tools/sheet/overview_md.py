@@ -12,7 +12,7 @@ mons = [r for r in wb["몬스터"].iter_rows(min_row=2, values_only=True)]
 T = collections.defaultdict(list)
 for r in mons:
     T[r[2]].append(r)
-n_items = wb["아이템"].max_row - 1; n_rec = wb["제작법"].max_row - 1; n_drop = wb["드랍"].max_row - 1
+n_items = wb["아이템"].max_row - 1; n_rec = wb["제작법"].max_row - 1; n_drop = wb["보상 및 드랍"].max_row - 1
 
 
 def names(t):
@@ -53,7 +53,7 @@ md = f"""# 설화 속 동물들 (Animal Folklore) — 개요
 
 - 몬스터 **{total}종** (바다 먹거리 물고기 5종 제외), 아이템·블록 {n_items}종, 조합법 {n_rec}개, 드롭 행 {n_drop}개, 상태 효과 5종, 구조물 13종.
 - 크리에이티브 탭 셋: **메인**(재료·블록), **장비**(방어구·무기·도구·Curios 장신구), **스폰 알**(등급순: 바다 먹거리 → 일반 → 엘리트 → 상급 엘리트 → 중간보스 → 사방신급 → 신급).
-- 정리표(엑셀) 시트: 개요·몬스터·사방신 기술·드랍·제작법·재료별 제작·아이템·상태 효과·바이옴별 출현.
+- 정리표(엑셀) 시트: 개요·몬스터·사방신 기술·보상 및 드랍·제작법·재료별 제작·아이템·상태 효과·바이옴별 출현.
 
 ## 문서 목록 (이 프로젝트)
 
@@ -61,7 +61,7 @@ md = f"""# 설화 속 동물들 (Animal Folklore) — 개요
 |---|---|
 | `AnimalFolklore_00_개요.md` | 이 문서: 기본 정보, 규모, 등급 체계, 진행 흐름, 주요 규칙, 최근 변경, 남은 일 |
 | `AnimalFolklore_01_몬스터.md` | 몬스터 {total}종: 등급·성향·능력치·출현·면역·능력·약점, 사방신 기술표 |
-| `AnimalFolklore_02_드랍.md` | 몬스터별 드롭 (ID·수량·약탈·확률) |
+| `AnimalFolklore_02_드랍.md` | 몬스터별 보상 및 드랍 (ID·수량·약탈·확률) |
 | `AnimalFolklore_03_아이템.md` | 아이템·블록 {n_items}종: 분류·얻는 곳·효과·만들 수 있는 것 |
 | `AnimalFolklore_04_제작법.md` | 조합법 전체와 재료별 역색인 (간단한 총기모드 연동 조합 포함) |
 | `AnimalFolklore_05_상태효과.md` | 출혈·마비·기절·눈가림·신수의 저항 규칙 |
