@@ -132,6 +132,15 @@ public final class NorseRegistry {
     public static final DeferredItem<SpawnEggItem> DVERGR_EGG = egg("dvergr", DVERGR);
     public static final DeferredItem<SpawnEggItem> MUSPEL_EGG = egg("muspel_minion", MUSPEL_MINION);
     public static final DeferredItem<SpawnEggItem> HEL_DEAD_EGG = egg("hel_dead", HEL_DEAD);
+    public static final DeferredItem<SpawnEggItem> JORMUNGANDR_EGG = egg("jormungandr", JORMUNGANDR);
+    public static final DeferredItem<SpawnEggItem> SURTR_EGG = egg("surtr", SURTR);
+    public static final DeferredItem<SpawnEggItem> FENRIR_EGG = egg("fenrir", FENRIR);
+    public static final DeferredItem<SpawnEggItem> HEL_EGG = egg("hel", HEL);
+    public static final DeferredItem<SpawnEggItem> NIDHOGG_EGG = egg("nidhogg", NIDHOGG);
+    public static final DeferredItem<SpawnEggItem> LOKI_EGG = egg("loki", LOKI);
+    public static final DeferredItem<SpawnEggItem> THOR_EGG = egg("thor", THOR);
+    public static final DeferredItem<SpawnEggItem> ODIN_EGG = egg("odin", ODIN);
+    public static final DeferredItem<SpawnEggItem> SLEIPNIR_EGG = egg("sleipnir", SLEIPNIR);
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
@@ -177,7 +186,7 @@ public final class NorseRegistry {
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            for (var e : List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG)) event.accept(e);
+            for (var e : List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, JORMUNGANDR_EGG, SURTR_EGG, FENRIR_EGG, HEL_EGG, NIDHOGG_EGG, LOKI_EGG, THOR_EGG, ODIN_EGG, SLEIPNIR_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             for (var e : List.of(HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE)) event.accept(e);
         }

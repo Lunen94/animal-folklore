@@ -411,3 +411,26 @@ def gods():
 
 if __name__ == "__main__" and "--gods" in sys.argv:
     gods()
+
+
+# ================================================================== 네더 보스 6종 생성 알 (토르·오딘·슬레이프니르 알은 gods()에서)
+def boss_eggs():
+    eggs = {"jormungandr": ((60, 110, 70), (30, 60, 40), (200, 180, 60), "요르문간드", "Jörmungandr"),
+            "surtr": ((50, 30, 26), (220, 90, 30), (255, 200, 80), "수르트", "Surtr"),
+            "fenrir": ((90, 90, 96), (40, 40, 44), (190, 190, 200), "펜리르", "Fenrir"),
+            "hel": ((200, 196, 186), (40, 40, 52), (120, 200, 180), "헬", "Hel"),
+            "nidhogg": ((40, 50, 36), (110, 30, 30), (160, 200, 60), "니드호그", "Níðhöggr"),
+            "loki": ((40, 90, 50), (190, 160, 50), (230, 230, 220), "로키", "Loki")}
+    L = {}
+    for name, (base, dark, spot, ko, en) in eggs.items():
+        save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
+        L[f"item.animalfolklore.{name}_spawn_egg"] = (f"{ko} 생성 알", f"{en} Spawn Egg")
+    for code, i in (("ko_kr", 0), ("en_us", 1)):
+        p = os.path.join(A, "lang", f"{code}.json")
+        cur = json.load(open(p, encoding="utf-8"))
+        cur.update({k: v[i] for k, v in L.items()})
+        wjson(p, cur)
+
+
+if __name__ == "__main__" and "--eggs" in sys.argv:
+    boss_eggs()

@@ -1444,5 +1444,11 @@
   "message.animalfolklore.throne.pushed": "보이지 않는 힘이 너를 밀어낸다 — 이곳은 남의 권역이다",
   "message.animalfolklore.rune.start": "룬이 빛난다… 5초 동안 움직이지 마라",
   "message.animalfolklore.rune.cancel": "룬의 빛이 꺼졌다",
-  "message.animalfolklore.rune.blank": "아무 왕좌와도 이어지지 않은 룬이다"
+  "message.animalfolklore.rune.blank": "아무 왕좌와도 이어지지 않은 룬이다",
+  "item.animalfolklore.jormungandr_spawn_egg": "요르문간드 생성 알",
+  "item.animalfolklore.surtr_spawn_egg": "수르트 생성 알",
+  "item.animalfolklore.fenrir_spawn_egg": "펜리르 생성 알",
+  "item.animalfolklore.hel_spawn_egg": "헬 생성 알",
+  "item.animalfolklore.nidhogg_spawn_egg": "니드호그 생성 알",
+  "item.animalfolklore.loki_spawn_egg": "로키 생성 알"
 }

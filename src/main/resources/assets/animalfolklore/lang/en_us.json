@@ -1444,5 +1444,11 @@
   "message.animalfolklore.throne.pushed": "An unseen force pushes you out; this is another's domain",
   "message.animalfolklore.rune.start": "The rune glows... hold still for 5 seconds",
   "message.animalfolklore.rune.cancel": "The rune's light fades",
-  "message.animalfolklore.rune.blank": "This rune is not bound to any throne"
+  "message.animalfolklore.rune.blank": "This rune is not bound to any throne",
+  "item.animalfolklore.jormungandr_spawn_egg": "Jörmungandr Spawn Egg",
+  "item.animalfolklore.surtr_spawn_egg": "Surtr Spawn Egg",
+  "item.animalfolklore.fenrir_spawn_egg": "Fenrir Spawn Egg",
+  "item.animalfolklore.hel_spawn_egg": "Hel Spawn Egg",
+  "item.animalfolklore.nidhogg_spawn_egg": "Níðhöggr Spawn Egg",
+  "item.animalfolklore.loki_spawn_egg": "Loki Spawn Egg"
 }
