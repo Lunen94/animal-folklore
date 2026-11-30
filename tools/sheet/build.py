@@ -260,6 +260,11 @@ for _id in _mn.ORDER2:
     M[_id] = _mn.tier_row(_ROOT_REPO, _id, _ents0[_id], _gmap)
 EN.update(_mn.EN2)
 ORDER += _mn.ORDER2
+# 등급 높은 순으로 정렬 (같은 등급 안에서는 기존 순서 유지)
+_RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트급": 3, "엘리트급": 4, "일반급": 5}
+_bad = [m for m in ORDER if M[m][0] not in _RANK]
+assert not _bad, _bad
+ORDER.sort(key=lambda m: _RANK[M[m][0]])
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
