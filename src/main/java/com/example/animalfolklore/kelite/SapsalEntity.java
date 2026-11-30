@@ -50,8 +50,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * 삽살개 (한국) — 귀신을 쫓는다는 털북숭이 토종개. 엘리트 우호, 체력 60 · 방어 4 · 공격 8.
- * 뼈로 길들인다(3분의 1 확률). 길들이면 따라다니며 주인을 지키고, 웅크려 우클릭하면 앉는다.
- * 길들인 삽살개 둘에게 뼈를 주면(체력이 가득할 때) 새끼를 낳는다. 새끼도 같은 주인을 따른다.
+ * 고기(날것·익힌 것, 태그 minecraft:meat)로 길들인다(3분의 1 확률). 길들이면 따라다니며 주인을 지키고, 웅크려 우클릭하면 앉는다.
+ * 길들인 삽살개 둘에게 고기를 주면(체력이 가득할 때) 새끼를 낳는다. 다쳤을 때 고기를 주면 회복. 새끼도 같은 주인을 따른다.
  * 귀신 계열(태그 animalfolklore:ghosts — 손각시·몽달귀신·객귀·아귀·달걀귀신·물귀신·구울 등)은 길들이지 않아도 먼저 문다(귀신에게 피해 2배).
  * 주인이 <b>삽살개 방어구</b>를 들고 우클릭하면 입힌다(방어 +12 · 강도 +3 · 체력 +20). 빈손으로 웅크려 우클릭하면 벗긴다.
  */
@@ -86,7 +86,7 @@ public class SapsalEntity extends TamableAnimal {
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return stack.is(Items.BONE);
+        return stack.is(net.minecraft.tags.ItemTags.MEAT);
     }
 
     @Override
@@ -100,7 +100,7 @@ public class SapsalEntity extends TamableAnimal {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(this.level() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
-        if (!this.isTame() && stack.is(Items.BONE)) {
+        if (!this.isTame() && this.isFood(stack)) {
             stack.consume(1, player);
             if (this.random.nextInt(3) == 0) {
                 this.tame(player);
@@ -132,7 +132,7 @@ public class SapsalEntity extends TamableAnimal {
                 this.setTarget(null);
                 return InteractionResult.SUCCESS;
             }
-            if (stack.is(Items.BONE) && this.getHealth() < this.getMaxHealth()) {
+            if (this.isFood(stack) && this.getHealth() < this.getMaxHealth()) {
                 stack.consume(1, player);
                 this.heal(10.0f);
                 return InteractionResult.SUCCESS;
