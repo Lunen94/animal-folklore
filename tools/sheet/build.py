@@ -247,6 +247,19 @@ EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "w
       "jackalope": "Jackalope", "draugr": "Draugr", "water_ghost": "Water Ghost", "raiju": "Raiju", "harpy": "Harpy", "poludnitsa": "Poludnitsa", "fire_rat": "Fire Rat", "salamander": "Salamander",
       "bu_darya": "Bu Darya", "siren": "Siren", "mermaid": "Mermaid", "pincoya": "Pincoya", "umibozu": "Umibozu", "dragon_king": "Dragon King", "qilin": "Qilin", "aspidochelone": "Aspidochelone", "catfish_minister": "Catfish Minister",
       "borovik": "Borovik", "milk_cap": "Milk Cap", "fly_agaric": "Fly Agaric", "chanterelle": "Chanterelle", "tsar_gorokh": "Tsar Gorokh", "pea_soldier": "Pea Soldier", "ghoul": "Ghoul", "gusnsae": "Geuseunsae", "nurikabe": "Nurikabe", "egg_ghost": "Egg Ghost", "popobawa": "Popobawa", "wendigo": "Wendigo", "gumiho": "Gumiho", "gumiho_clone": "Gumiho Illusion", "nue": "Nue", "anansi": "Anansi", "kelpie": "Kelpie", "troll": "Troll", "werewolf": "Werewolf", "ningen": "Ningen", "roc": "Roc", "mokele_mbembe": "Mokele-mbembe", "basilisk": "Basilisk", "cockatrice": "Cockatrice", "wyvern": "Wyvern", "hundun": "Hundun", "qiongqi": "Qiongqi", "taowu": "Taowu", "taotie": "Taotie", "humbaba": "Humbaba", "garuda": "Garuda", "shun": "Emperor Shun", "simurgh": "Simurgh", "asena": "Asena"}
+# 신규 몹 63종 (mobs_new.py): 등급은 CreativeTabSort 등급표, 능력치·경험치는 extract.py가 코드에서 뽑은 값
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mobs_new as _mn
+for _k, _v in _mn.VAN2.items():
+    VAN.setdefault(_k, _v)
+_ROOT_REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+_gmap = _mn.grades(_ROOT_REPO)
+_ents0 = {e["id"]: e for e in D["entities"]}
+for _id in _mn.ORDER2:
+    M[_id] = _mn.tier_row(_ROOT_REPO, _id, _ents0[_id], _gmap)
+EN.update(_mn.EN2)
+ORDER += _mn.ORDER2
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
@@ -523,7 +536,7 @@ def drop_summary(mid):
     parts = []
     for r in loot.get(mid, []):
         q = f"{r['lo']}~{r['hi']}" if r["lo"] != r["hi"] else f"{r['lo']}"
-        parts.append(f"{nm(r['name'])} {q}" + (" (확률)" if r["chance"] else ""))
+        parts.append(f"{nm(r['name'])} {q}" + (" (확률)" if r["chance"] else "") + (f" (묶음 {r['pick']}중 1)" if r.get("pick") else ""))
     for m, n, q, *_ in EXTRA_DROPS:
         if m == mid:
             parts.append(f"{n} {q}")
@@ -566,6 +579,9 @@ for mid in ORDER:
         else:
             chs = "100%" if r["lo"] > 0 else f"{r['hi'] / (r['hi'] + 1):.1%} (1개 이상, 약탈 없을 때)"
         note = NOTES.get((mid, r["item"]), "")
+        if r.get("pick"):
+            note = (note + " / " if note else "") + f"같은 묶음 {r['pick']}가지 중 한 번에 하나만 (한 번 쓰러질 때 하나)"
+            chs = f"묶음 중 1/{r['pick']}"
         drows.append([ents[mid]["name"], M[mid][0], nm(r["name"]), r["item"], q, lt, "예" if r["player"] else "", chs, note])
     for m, n, q, lt, note, ch in EXTRA_DROPS:
         if m == mid:
@@ -615,7 +631,16 @@ irows = []
 for it in D["items"]:
     if "spawn_egg" in it["id"]:
         continue
-    cat, slot, src, eff = IT.get(it["id"], ("", "", "", ""))
+    cat, slot, src, eff = IT.get(it["id"], _mn.IT2.get(it["id"], ("", "", "", "")))
+    if not cat:
+        _by = [ents[m]["name"] for m in ORDER if any(x["item"] == "animalfolklore:" + it["id"] for x in loot.get(m, []))]
+        if _by:
+            cat = "몹 재료 (" + M[[m for m in ORDER if ents[m]["name"] == _by[0]][0]][0].replace("급", "") + ")"
+            src = src or ", ".join(_by)
+    if not eff:
+        eff = it.get("tip", "")
+    if craftable.get(it["name"]) and "아직 쓰는 곳 없음" in eff:   # 나중에 쓰이게 된 재료는 옛 문구를 뺀다
+        eff = eff.replace(" (아직 쓰는 곳 없음)", "").replace("(아직 쓰는 곳 없음)", "").replace("아직 쓰는 곳 없음, ", "").strip()
     made = "예" if any(r["result"] == "animalfolklore:" + it["id"] for r in rec) else ""
     irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
@@ -653,6 +678,8 @@ _natural, _elite, _struct = {}, {}, {}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/neoforge/biome_modifier/add_*_spawns.json"))):
     _d = json.load(open(f, encoding="utf-8"))
     _n = _MOBK.get(_d["spawners"]["type"].split(":")[1])
+    if _n is None and _d["spawners"]["type"].split(":")[1] in ents and _d["spawners"]["type"].split(":")[1] in _mn.M2:
+        _n = ents[_d["spawners"]["type"].split(":")[1]]["name"]
     if _n is None:
         continue   # 바다 먹거리 물고기
     _bl = _d["biomes"]
@@ -670,7 +697,7 @@ for _m in _re.finditer(r"new Encounter\((?:ModEntities|[\w.]*SeaMobs|[\w.]*Legen
     for b in _re.findall(r'"(\w+)"', _m.group(2)):
         if _EN[_m.group(1)] not in _elite.setdefault(b, []): _elite[b].append(_EN[_m.group(1)])
 _SN = {"hanok_village": "한옥 마을 (해태 중간보스)", "vermilion_volcano": "주작 화산 둥지", "black_tortoise_temple": "현무 해저 신전",
-       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)", "sleeping_island": "잠든 섬 (아스피도켈론)"}
+       "white_tiger_shrine": "백호 산신각", "azure_dragon_island": "청룡 하늘섬", "mermaid_isle": "인어 섬 (인어)", "yonggung": "용궁 (용왕·메기 신하)", "qilin_temple": "기린의 신전 (기린)", "sleeping_island": "잠든 섬 (아스피도켈론)", "colosseum": "콜로세움 (토르)", "odin_temple": "오딘 신전 (오딘·왕좌)", "naglfar": "나글파르 (로키의 배)", "imugi_pool": "용소 (이무기)"}
 for f in sorted(_glob.glob(os.path.join(_ROOT, "resources/data/animalfolklore/tags/worldgen/biome/has_structure/*.json"))):
     _k = os.path.basename(f)[:-5]
     for b in json.load(open(f, encoding="utf-8"))["values"]:

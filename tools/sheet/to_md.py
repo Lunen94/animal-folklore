@@ -32,7 +32,7 @@ HDR = (f"> 설화 속 동물들(Animal Folklore, 모드 ID `animalfolklore`) 1.0
        "> 코드·데이터에서 뽑은 정리표(`tools/sheet`, 엑셀과 같은 내용). 게임 안 테스트는 아직 없음.\n\n")
 
 h, rs = rows("몬스터")
-md = "# 설화 속 동물들 — 몬스터 22종\n\n" + HDR
+md = f"# 설화 속 동물들 — 몬스터 {len(rs)}종\n\n" + HDR
 md += "| # | 이름 | 등급 | 성향 | ID | 체력 | 방어 | 공격 |\n|---|---|---|---|---|---|---|---|\n"
 for r in rs:
     md += f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | `animalfolklore:{r[5].split(':')[-1]}` | {r[7]} | {r[8]} | {r[10]} |\n"

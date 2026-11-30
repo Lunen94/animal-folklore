@@ -24,8 +24,27 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java
         for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
             attrs[a]=float(consts.get(v,v).rstrip("f"))
         sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("AspidochelonEntity.SINK","4.0").replace("f","")) for x in size.split(",")]
+        _x=re.search(r"xpReward\s*=\s*(\d+)", src)
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
-                      fire="fireImmune" in rest,attrs=attrs))
+                      fire="fireImmune" in rest,attrs=attrs,xpr=int(_x.group(1)) if _x else None))
+# 신규 레지스트리 (mob("id", Cls::new, MobCategory.X, w, h, eye[, fire]) 형태)
+for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java"):
+    src_r=open(JAVA+"/"+reg).read()
+    for m in re.finditer(r'= mob\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f(?:,\s*(true|false))?\)', src_r):
+        id_,cls,cat,w,h,eye,fi=m.groups()
+        path=glob.glob(f"{JAVA}/**/{cls}.java", recursive=True)[0]
+        src=open(path).read()
+        consts=dict(re.findall(r"(\w+)\s*=\s*([\d.]+)f?;", src))
+        i0=src.find("createAttributes"); blk=src[i0:]; blk=blk[:blk.find(";")+1]
+        attrs={}
+        for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
+            try: attrs[a]=float(consts.get(v,v).rstrip("f"))
+            except ValueError: pass
+        mb=re.search(r"base\(([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)\)", blk)
+        if mb:
+            attrs.update(MAX_HEALTH=float(mb.group(1)),ARMOR=float(mb.group(2)),ATTACK_DAMAGE=float(mb.group(3)),MOVEMENT_SPEED=float(mb.group(4)),KNOCKBACK_RESISTANCE=1.0,FOLLOW_RANGE=64.0,STEP_HEIGHT=1.5)
+        xp=re.search(r"xpReward\s*=\s*(\d+)", src)
+        E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=float(w),h=float(h),fire=(fi=="true"),attrs=attrs,xp=int(xp.group(1)) if xp else None))
 # 버섯들의 전쟁 (folk("id", w, h) + attributes(health, speed, attack, armor))
 _mr=open(JAVA+"/mushroom/MushroomRegistry.java").read()
 for id_,w,h in re.findall(r'folk\("(\w+)",\s*([\d.]+)f,\s*([\d.]+)f\)', _mr):
@@ -60,14 +79,15 @@ for p in glob.glob(RES+"/data/animalfolklore/loot_table/entities/*.json"):
                     else: chance=ch
                     if "enchanted" in c["condition"] or "unenchanted_chance" in c: 
                         chance=c.get("unenchanted_chance",chance); cb=c.get("enchanted_chance")
-            rows.append(dict(item=e["name"],name=iname(e["name"]),lo=lo,hi=hi,loot=loot,player="minecraft:killed_by_player" in conds,
+            _ni=sum(1 for x in pool.get("entries",[]) if x.get("type")=="minecraft:item"); _ro=pool.get("rolls",1)
+            rows.append(dict(item=e["name"],name=iname(e["name"]),lo=lo,hi=hi,loot=loot,player="minecraft:killed_by_player" in conds,pick=_ni if (_ni>1 and _ro==1) else 0,
                              chance=chance,cb=cb))
     L[mob]=rows
 # recipes
 def ingname(x):
     if isinstance(x,list): return " 또는 ".join(ingname(i) for i in x)
     if isinstance(x,dict): x=x.get("item") or ("#"+x.get("tag",""))
-    if x.startswith("#"): return {"#minecraft:coals":"석탄/목탄"}.get(x,x)
+    if x.startswith("#"): return {"#minecraft:coals":"석탄/목탄","#minecraft:planks":"판자(아무 종류)","#minecraft:logs":"원목(아무 종류)"}.get(x,x)
     return iname(x)
 R=[]
 for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
@@ -91,7 +111,16 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
 items=[]
 for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java","aspido/AspidoRegistry.java","pet/PetRegistry.java","midboss/MidbossRegistry.java"):
     items+=re.findall(r'(?:register\w*Item|wardPiece|\bpiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
-I=[dict(id=i,name=iname("animalfolklore:"+i)) for i in items]
+seen=set(items)
+for k in ko:
+    if k.startswith(("item.animalfolklore.","block.animalfolklore.")):
+        i=k.split(".")[-1]
+        if i not in seen and not i.endswith("spawn_egg"): items.append(i); seen.add(i)
+def tip(i):
+    t=[]; n=0
+    while f"tooltip.animalfolklore.{i}.{n}" in ko: t.append(ko[f"tooltip.animalfolklore.{i}.{n}"]); n+=1
+    return " / ".join(t)
+I=[dict(id=i,name=iname("animalfolklore:"+i),tip=tip(i)) for i in items]
 json.dump(dict(entities=E,loot=L,recipes=R,items=I),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data.json"),"w"),ensure_ascii=False,indent=1)
 for e in E: print(e["name"],e["cat"],e["w"],e["h"],e["attrs"])
 for k,v in L.items(): print(k,[(r["name"],r["lo"],r["hi"],r["loot"],r["player"],r["chance"],r["cb"]) for r in v])
