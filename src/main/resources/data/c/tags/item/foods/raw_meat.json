@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "animalfolklore:glyptodon_meat",
-    "animalfolklore:steller_meat"
+    "animalfolklore:steller_meat",
+    "animalfolklore:mammoth_meat",
+    "animalfolklore:aurochs_beef",
+    "animalfolklore:entelodon_pork",
+    "animalfolklore:elk_venison"
   ]
 }

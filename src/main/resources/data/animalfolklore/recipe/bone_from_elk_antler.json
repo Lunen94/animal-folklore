@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:elk_antler"
+  ],
+  "result": {
+    "id": "minecraft:bone",
+    "count": 4
+  }
+}

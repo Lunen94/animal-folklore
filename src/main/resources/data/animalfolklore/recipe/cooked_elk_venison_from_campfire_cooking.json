@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:elk_venison",
+  "result": {
+    "id": "animalfolklore:cooked_elk_venison"
+  }
+}

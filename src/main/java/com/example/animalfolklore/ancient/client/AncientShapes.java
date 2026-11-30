@@ -62,6 +62,79 @@ final class AncientShapes {
             new P("head", "", 0.0f, 18.0f, -10.0f, -3.5f, -3.0f, -6.0f, 7, 6, 6, 0, 30, 0.0f, 0.0f, 0.0f, false),
             new P("snout", "head", 0.0f, 0.5f, -6.0f, -3.0f, -1.5f, -3.0f, 6, 5, 3, 26, 30, 0.0f, 0.0f, 0.0f, false),
     });
+    static final Shape MAMMOTH = new Shape(128, 128, 9.0f, new P[]{
+            new P("body", "", 0.0f, 8.0f, 0.0f, -7.0f, -7.0f, -10.0f, 14, 14, 20, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("hump", "body", 0.0f, 0.0f, 0.0f, -5.0f, -10.0f, -9.0f, 10, 4, 10, 0, 57, 0.0f, 0.0f, 0.0f, false),
+            new P("skirt", "body", 0.0f, 0.0f, 0.0f, -7.5f, 5.0f, -9.5f, 15, 4, 19, 0, 34, 0.0f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -4.0f, 10.0f, -1.0f, 0.0f, 0.0f, 2, 6, 2, 96, 71, 0.3f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 4.0f, -10.0f, -5.0f, -5.0f, -7.0f, 10, 11, 7, 68, 34, 0.0f, 0.0f, 0.0f, false),
+            new P("dome", "head", 0.0f, 0.0f, 0.0f, -4.0f, -8.0f, -6.0f, 8, 3, 6, 56, 71, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_r", "head", -5.0f, -2.0f, -2.0f, -1.0f, 0.0f, -1.5f, 1, 4, 3, 16, 82, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_l", "head", 5.0f, -2.0f, -2.0f, 0.0f, 0.0f, -1.5f, 1, 4, 3, 24, 82, 0.0f, 0.0f, 0.0f, true),
+            new P("trunk1", "head", 0.0f, 5.0f, -6.0f, -2.0f, 0.0f, -2.0f, 4, 7, 4, 0, 71, 0.15f, 0.0f, 0.0f, false),
+            new P("trunk2", "trunk1", 0.0f, 7.0f, 0.0f, -1.5f, 0.0f, -1.5f, 3, 6, 3, 84, 71, -0.5f, 0.0f, 0.0f, false),
+            new P("tusk_r", "head", -3.0f, 4.0f, -6.0f, -1.0f, -1.0f, -8.0f, 2, 2, 8, 16, 71, 0.6f, 0.25f, 0.0f, false),
+            new P("tusk_r2", "tusk_r", 0.0f, 0.0f, -8.0f, -1.0f, -1.0f, -6.0f, 2, 2, 6, 104, 71, -1.2f, 0.0f, 0.0f, false),
+            new P("tusk_l", "head", 3.0f, 4.0f, -6.0f, -1.0f, -1.0f, -8.0f, 2, 2, 8, 36, 71, 0.6f, -0.25f, 0.0f, true),
+            new P("tusk_l2", "tusk_l", 0.0f, 0.0f, -8.0f, -1.0f, -1.0f, -6.0f, 2, 2, 6, 0, 82, -1.2f, 0.0f, 0.0f, true),
+            new P("leg0", "", -4.0f, 15.0f, -6.0f, -2.5f, 0.0f, -2.5f, 5, 9, 5, 40, 57, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 4.0f, 15.0f, -6.0f, -2.5f, 0.0f, -2.5f, 5, 9, 5, 60, 57, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -4.0f, 15.0f, 6.0f, -2.5f, 0.0f, -2.5f, 5, 9, 5, 80, 57, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 4.0f, 15.0f, 6.0f, -2.5f, 0.0f, -2.5f, 5, 9, 5, 100, 57, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape AUROCHS = new Shape(128, 64, 11.0f, new P[]{
+            new P("body", "", 0.0f, 8.0f, 0.0f, -6.0f, -5.0f, -9.0f, 12, 10, 18, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("hump", "body", 0.0f, 0.0f, 0.0f, -5.0f, -7.0f, -8.0f, 10, 3, 7, 36, 28, 0.0f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -4.0f, 9.0f, -1.0f, 0.0f, 0.0f, 2, 9, 2, 28, 28, 0.15f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 5.0f, -9.0f, -4.0f, -3.0f, -6.0f, 8, 8, 6, 0, 28, 0.0f, 0.0f, 0.0f, false),
+            new P("snout", "head", 0.0f, 3.0f, -6.0f, -3.0f, -1.0f, -2.0f, 6, 4, 2, 86, 28, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_r", "head", -4.0f, -1.0f, -3.0f, -3.0f, 0.0f, -1.0f, 3, 1, 2, 14, 42, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_l", "head", 4.0f, -1.0f, -3.0f, 0.0f, 0.0f, -1.0f, 3, 1, 2, 24, 42, 0.0f, 0.0f, 0.0f, true),
+            new P("horn_r", "head", -4.0f, -2.0f, -3.0f, -5.0f, -1.0f, -1.0f, 5, 2, 2, 102, 28, 0.0f, 0.3f, 0.3f, false),
+            new P("horn_r2", "horn_r", -5.0f, 0.0f, 0.0f, -1.0f, -5.0f, -1.0f, 2, 5, 2, 70, 28, 0.6f, 0.0f, 0.0f, false),
+            new P("horn_l", "head", 4.0f, -2.0f, -3.0f, 0.0f, -1.0f, -1.0f, 5, 2, 2, 0, 42, 0.0f, -0.3f, -0.3f, true),
+            new P("horn_l2", "horn_l", 5.0f, 0.0f, 0.0f, -1.0f, -5.0f, -1.0f, 2, 5, 2, 78, 28, 0.6f, 0.0f, 0.0f, true),
+            new P("leg0", "", -4.0f, 13.0f, -6.0f, -2.0f, 0.0f, -2.0f, 4, 11, 4, 60, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 4.0f, 13.0f, -6.0f, -2.0f, 0.0f, -2.0f, 4, 11, 4, 76, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -4.0f, 13.0f, 6.0f, -2.0f, 0.0f, -2.0f, 4, 11, 4, 92, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 4.0f, 13.0f, 6.0f, -2.0f, 0.0f, -2.0f, 4, 11, 4, 108, 0, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape ENTELODON = new Shape(128, 64, 9.0f, new P[]{
+            new P("body", "", 0.0f, 10.0f, 0.0f, -5.0f, -5.0f, -8.0f, 10, 10, 16, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("hump", "body", 0.0f, 0.0f, 0.0f, -4.0f, -7.0f, -8.0f, 8, 3, 8, 12, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -3.0f, 8.0f, -0.5f, 0.0f, 0.0f, 1, 5, 1, 90, 26, 0.3f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 8.0f, -8.0f, -4.0f, -4.0f, -9.0f, 8, 8, 9, 52, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("jaw", "head", 0.0f, 4.0f, -1.0f, -3.5f, 0.0f, -8.0f, 7, 3, 8, 44, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("flange_r", "head", -4.0f, 2.0f, -6.0f, -1.0f, 0.0f, -1.5f, 1, 4, 3, 74, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("flange_l", "head", 4.0f, 2.0f, -6.0f, 0.0f, 0.0f, -1.5f, 1, 4, 3, 82, 26, 0.0f, 0.0f, 0.0f, true),
+            new P("tusk_r", "head", -2.5f, 4.0f, -8.5f, -0.5f, -1.0f, -0.5f, 1, 3, 1, 94, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("tusk_l", "head", 2.5f, 4.0f, -8.5f, -0.5f, -1.0f, -0.5f, 1, 3, 1, 98, 26, 0.0f, 0.0f, 0.0f, true),
+            new P("ear_r", "head", -3.0f, -4.0f, -1.0f, -1.0f, -3.0f, 0.0f, 2, 3, 1, 102, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_l", "head", 3.0f, -4.0f, -1.0f, -1.0f, -3.0f, 0.0f, 2, 3, 1, 108, 26, 0.0f, 0.0f, 0.0f, true),
+            new P("leg0", "", -3.0f, 15.0f, -5.0f, -1.5f, 0.0f, -1.5f, 3, 9, 3, 86, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 3.0f, 15.0f, -5.0f, -1.5f, 0.0f, -1.5f, 3, 9, 3, 98, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -3.0f, 15.0f, 5.0f, -1.5f, 0.0f, -1.5f, 3, 9, 3, 110, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 3.0f, 15.0f, 5.0f, -1.5f, 0.0f, -1.5f, 3, 9, 3, 0, 26, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape IRISH_ELK = new Shape(128, 64, 11.0f, new P[]{
+            new P("body", "", 0.0f, 8.0f, 0.0f, -5.0f, -5.0f, -9.0f, 10, 10, 18, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("neck", "body", 0.0f, -3.0f, -8.0f, -2.5f, -9.0f, -2.5f, 5, 10, 5, 56, 0, 0.4f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -4.0f, 9.0f, -1.0f, 0.0f, 0.0f, 2, 3, 2, 72, 28, 0.3f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, -3.0f, -11.5f, -2.5f, -3.0f, -5.0f, 5, 5, 6, 0, 28, 0.0f, 0.0f, 0.0f, false),
+            new P("snout", "head", 0.0f, 0.0f, -5.0f, -2.0f, -1.0f, -3.0f, 4, 3, 3, 58, 28, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_r", "head", -2.5f, -2.5f, -1.0f, -2.0f, -0.5f, -1.0f, 2, 1, 2, 88, 28, 0.0f, 0.0f, 0.4f, false),
+            new P("ear_l", "head", 2.5f, -2.5f, -1.0f, 0.0f, -0.5f, -1.0f, 2, 1, 2, 96, 28, 0.0f, 0.0f, -0.4f, true),
+            new P("antler_r", "head", -2.0f, -3.0f, -1.0f, -7.0f, -0.5f, -0.5f, 7, 1, 1, 104, 28, 0.0f, 0.0f, 0.25f, false),
+            new P("palm_r", "antler_r", -7.0f, 0.0f, 0.0f, -7.0f, -7.0f, -0.5f, 8, 7, 1, 22, 28, -1.0f, 0.0f, 0.2f, false),
+            new P("tine_r", "palm_r", -7.0f, -7.0f, 0.0f, -0.5f, -3.0f, -0.5f, 1, 3, 1, 80, 28, 0.0f, 0.0f, -0.3f, false),
+            new P("antler_l", "head", 2.0f, -3.0f, -1.0f, 0.0f, -0.5f, -0.5f, 7, 1, 1, 0, 39, 0.0f, 0.0f, -0.25f, true),
+            new P("palm_l", "antler_l", 7.0f, 0.0f, 0.0f, -1.0f, -7.0f, -0.5f, 8, 7, 1, 40, 28, -1.0f, 0.0f, -0.2f, true),
+            new P("tine_l", "palm_l", 7.0f, -7.0f, 0.0f, -0.5f, -3.0f, -0.5f, 1, 3, 1, 84, 28, 0.0f, 0.0f, 0.3f, true),
+            new P("leg0", "", -3.0f, 13.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 76, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 3.0f, 13.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 88, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -3.0f, 13.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 100, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 3.0f, 13.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 112, 0, 0.0f, 0.0f, 0.0f, true),
+    });
 
     static Shape get(String kind) {
         return switch (kind) {
@@ -69,6 +142,10 @@ final class AncientShapes {
             case "bulgae" -> BULGAE;
             case "glyptodon" -> GLYPTODON;
             case "steller_sea_cow" -> STELLER_SEA_COW;
+            case "mammoth" -> MAMMOTH;
+            case "aurochs" -> AUROCHS;
+            case "entelodon" -> ENTELODON;
+            case "irish_elk" -> IRISH_ELK;
             default -> throw new IllegalArgumentException(kind);
         };
     }

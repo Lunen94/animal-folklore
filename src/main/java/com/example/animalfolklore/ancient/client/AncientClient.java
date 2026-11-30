@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class AncientClient {
     private AncientClient() {}
 
-    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow"};
+    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow", "mammoth", "aurochs", "entelodon", "irish_elk"};
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -25,6 +25,10 @@ public final class AncientClient {
         event.registerEntityRenderer(AncientRegistry.BAEKROK.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("baekrok")), "baekrok"), "baekrok", 0.5f, 1.1f, false));
         event.registerEntityRenderer(AncientRegistry.BULGAE.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("bulgae")), "bulgae"), "bulgae", 0.5f, 1.15f, true));
         event.registerEntityRenderer(AncientRegistry.GLYPTODON.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("glyptodon")), "glyptodon"), "glyptodon", 0.8f, 1.3f, false));
+        event.registerEntityRenderer(AncientRegistry.MAMMOTH.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("mammoth")), "mammoth"), "mammoth", 0.8f, 2.0f, false));
+        event.registerEntityRenderer(AncientRegistry.AUROCHS.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("aurochs")), "aurochs"), "aurochs", 0.7f, 1.3f, false));
+        event.registerEntityRenderer(AncientRegistry.ENTELODON.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("entelodon")), "entelodon"), "entelodon", 0.6f, 1.25f, false));
+        event.registerEntityRenderer(AncientRegistry.IRISH_ELK.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("irish_elk")), "irish_elk"), "irish_elk", 0.6f, 1.35f, false));
         event.registerEntityRenderer(AncientRegistry.STELLER.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("steller_sea_cow")), "steller_sea_cow"), "steller_sea_cow", 0.8f, 1.8f, false));
     }
 }

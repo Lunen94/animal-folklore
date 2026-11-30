@@ -68,7 +68,73 @@ def steller():
     return p, 0
 
 
-SHAPES = {"baekrok": baekrok, "bulgae": bulgae, "glyptodon": glyptodon, "steller_sea_cow": steller}
+def mammoth():
+    p = [P("body", "", (0, 8, 0), (-7, -7, -10), (14, 14, 20)),
+         P("hump", "body", (0, 0, 0), (-5, -10, -9), (10, 4, 10)),
+         P("skirt", "body", (0, 0, 0), (-7.5, 5, -9.5), (15, 4, 19)),
+         P("tail", "body", (0, -4, 10), (-1, 0, 0), (2, 6, 2), (0.3, 0, 0)),
+         P("head", "", (0, 4, -10), (-5, -5, -7), (10, 11, 7)),
+         P("dome", "head", (0, 0, 0), (-4, -8, -6), (8, 3, 6)),
+         P("ear_r", "head", (-5, -2, -2), (-1, 0, -1.5), (1, 4, 3)),
+         P("ear_l", "head", (5, -2, -2), (0, 0, -1.5), (1, 4, 3), mirror=True),
+         P("trunk1", "head", (0, 5, -6), (-2, 0, -2), (4, 7, 4), (0.15, 0, 0)),
+         P("trunk2", "trunk1", (0, 7, 0), (-1.5, 0, -1.5), (3, 6, 3), (-0.5, 0, 0)),
+         P("tusk_r", "head", (-3, 4, -6), (-1, -1, -8), (2, 2, 8), (0.6, 0.25, 0)),
+         P("tusk_r2", "tusk_r", (0, 0, -8), (-1, -1, -6), (2, 2, 6), (-1.2, 0, 0)),
+         P("tusk_l", "head", (3, 4, -6), (-1, -1, -8), (2, 2, 8), (0.6, -0.25, 0), True),
+         P("tusk_l2", "tusk_l", (0, 0, -8), (-1, -1, -6), (2, 2, 6), (-1.2, 0, 0), True)]
+    return p + legs4(5, 9, 4, -6, 6, 15), 9
+
+
+def aurochs():
+    p = [P("body", "", (0, 8, 0), (-6, -5, -9), (12, 10, 18)),
+         P("hump", "body", (0, 0, 0), (-5, -7, -8), (10, 3, 7)),
+         P("tail", "body", (0, -4, 9), (-1, 0, 0), (2, 9, 2), (0.15, 0, 0)),
+         P("head", "", (0, 5, -9), (-4, -3, -6), (8, 8, 6)),
+         P("snout", "head", (0, 3, -6), (-3, -1, -2), (6, 4, 2)),
+         P("ear_r", "head", (-4, -1, -3), (-3, 0, -1), (3, 1, 2)),
+         P("ear_l", "head", (4, -1, -3), (0, 0, -1), (3, 1, 2), mirror=True),
+         P("horn_r", "head", (-4, -2, -3), (-5, -1, -1), (5, 2, 2), (0, 0.3, 0.3)),
+         P("horn_r2", "horn_r", (-5, 0, 0), (-1, -5, -1), (2, 5, 2), (0.6, 0, 0)),
+         P("horn_l", "head", (4, -2, -3), (0, -1, -1), (5, 2, 2), (0, -0.3, -0.3), True),
+         P("horn_l2", "horn_l", (5, 0, 0), (-1, -5, -1), (2, 5, 2), (0.6, 0, 0), True)]
+    return p + legs4(4, 11, 4, -6, 6, 13), 11
+
+
+def entelodon():
+    p = [P("body", "", (0, 10, 0), (-5, -5, -8), (10, 10, 16)),
+         P("hump", "body", (0, 0, 0), (-4, -7, -8), (8, 3, 8)),
+         P("tail", "body", (0, -3, 8), (-0.5, 0, 0), (1, 5, 1), (0.3, 0, 0)),
+         P("head", "", (0, 8, -8), (-4, -4, -9), (8, 8, 9)),
+         P("jaw", "head", (0, 4, -1), (-3.5, 0, -8), (7, 3, 8)),
+         P("flange_r", "head", (-4, 2, -6), (-1, 0, -1.5), (1, 4, 3)),
+         P("flange_l", "head", (4, 2, -6), (0, 0, -1.5), (1, 4, 3), mirror=True),
+         P("tusk_r", "head", (-2.5, 4, -8.5), (-0.5, -1, -0.5), (1, 3, 1)),
+         P("tusk_l", "head", (2.5, 4, -8.5), (-0.5, -1, -0.5), (1, 3, 1), mirror=True),
+         P("ear_r", "head", (-3, -4, -1), (-1, -3, 0), (2, 3, 1)),
+         P("ear_l", "head", (3, -4, -1), (-1, -3, 0), (2, 3, 1), mirror=True)]
+    return p + legs4(3, 9, 3, -5, 5, 15), 9
+
+
+def irish_elk():
+    p = [P("body", "", (0, 8, 0), (-5, -5, -9), (10, 10, 18)),
+         P("neck", "body", (0, -3, -8), (-2.5, -9, -2.5), (5, 10, 5), (0.4, 0, 0)),
+         P("tail", "body", (0, -4, 9), (-1, 0, 0), (2, 3, 2), (0.3, 0, 0)),
+         P("head", "", (0, -3, -11.5), (-2.5, -3, -5), (5, 5, 6)),
+         P("snout", "head", (0, 0, -5), (-2, -1, -3), (4, 3, 3)),
+         P("ear_r", "head", (-2.5, -2.5, -1), (-2, -0.5, -1), (2, 1, 2), (0, 0, 0.4)),
+         P("ear_l", "head", (2.5, -2.5, -1), (0, -0.5, -1), (2, 1, 2), (0, 0, -0.4), True),
+         P("antler_r", "head", (-2, -3, -1), (-7, -0.5, -0.5), (7, 1, 1), (0, 0, 0.25)),
+         P("palm_r", "antler_r", (-7, 0, 0), (-7, -7, -0.5), (8, 7, 1), (-1.0, 0, 0.2)),
+         P("tine_r", "palm_r", (-7, -7, 0), (-0.5, -3, -0.5), (1, 3, 1), (0, 0, -0.3)),
+         P("antler_l", "head", (2, -3, -1), (0, -0.5, -0.5), (7, 1, 1), (0, 0, -0.25), True),
+         P("palm_l", "antler_l", (7, 0, 0), (-1, -7, -0.5), (8, 7, 1), (-1.0, 0, -0.2), True),
+         P("tine_l", "palm_l", (7, -7, 0), (-0.5, -3, -0.5), (1, 3, 1), (0, 0, 0.3), True)]
+    return p + legs4(3, 11, 3, -7, 7, 13), 11
+
+
+SHAPES = {"baekrok": baekrok, "bulgae": bulgae, "glyptodon": glyptodon, "steller_sea_cow": steller,
+          "mammoth": mammoth, "aurochs": aurochs, "entelodon": entelodon, "irish_elk": irish_elk}
 
 
 def allocate(parts, tw=128):
@@ -119,13 +185,21 @@ PAL = {
                    hoof=(30, 10, 10), flame=(255, 120, 30), flame_l=(255, 214, 80), inner=(200, 70, 30)),
     "glyptodon": dict(base=(120, 98, 76), dark=(78, 60, 46), belly=(150, 128, 104), eye=(20, 16, 14), nose=(60, 44, 36),
                       hoof=(66, 56, 48), shell=(108, 78, 52), shell_d=(70, 48, 30), shell_l=(156, 120, 80)),
+    "mammoth": dict(base=(112, 72, 40), dark=(72, 44, 24), belly=(92, 58, 32), eye=(16, 12, 10), nose=(80, 60, 50),
+                    hoof=(60, 50, 44), horn=(238, 228, 204), horn_d=(214, 200, 170), light=(150, 100, 60)),
+    "aurochs": dict(base=(40, 30, 26), dark=(22, 16, 14), belly=(56, 42, 34), eye=(12, 10, 10), nose=(176, 160, 140),
+                    hoof=(30, 26, 24), horn=(226, 214, 186), horn_d=(40, 36, 32), stripe=(170, 140, 100)),
+    "entelodon": dict(base=(96, 84, 76), dark=(58, 50, 46), belly=(140, 120, 108), eye=(30, 14, 10), nose=(170, 128, 120),
+                      hoof=(52, 44, 40), horn=(230, 220, 196), horn_d=(200, 186, 160), inner=(170, 120, 110)),
+    "irish_elk": dict(base=(146, 94, 56), dark=(104, 64, 36), belly=(190, 150, 110), eye=(20, 16, 14), nose=(50, 40, 36),
+                      hoof=(54, 44, 38), horn=(214, 196, 160), horn_d=(170, 148, 110), rump=(226, 214, 190), inner=(200, 150, 140)),
     "steller_sea_cow": dict(base=(92, 86, 82), dark=(60, 56, 54), belly=(132, 124, 116), eye=(16, 16, 16), nose=(150, 140, 126),
                             hoof=(70, 66, 62)),
 }
 
 
 def role(name):
-    for r in ("antler", "tine", "horn", "tusk", "shell_top", "shell", "snout", "head", "helm", "ear", "neck", "mane", "tail", "leg", "fluke", "flipper", "rear", "body"):
+    for r in ("antler", "palm", "tine", "horn", "tusk", "trunk", "dome", "hump", "skirt", "jaw", "flange", "shell_top", "shell", "snout", "head", "helm", "ear", "neck", "mane", "tail", "leg", "fluke", "flipper", "rear", "body"):
         if name.startswith(r):
             return r
     return "body"
@@ -159,7 +233,7 @@ def pixel(kind, c, r, k, x, y, w, h, T):
     rnd = T.rnd.random()
     base, dark, belly = c["base"], c["dark"], c["belly"]
     fur = base if rnd > 0.15 else dark
-    if r in ("antler", "tine", "horn", "tusk"):
+    if r in ("antler", "palm", "tine", "horn", "tusk"):
         return c.get("horn", base) if (x + y) % 3 else c.get("horn_d", dark)
     if kind == "bulgae":
         if r in ("mane", "tail"):
@@ -199,6 +273,40 @@ def pixel(kind, c, r, k, x, y, w, h, T):
         if k == "bottom": return belly
         if y % 4 == 0 and rnd < 0.7: return dark
         return mix(base, belly, 0.5) if (k in ("west", "east") and y > h * 0.7) else fur
+    if kind == "mammoth":
+        if r in ("head", "dome") and r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r == "leg" and y >= h - 1: return c["hoof"]
+        if r == "trunk" and k == "north" and y >= h - 1: return c["nose"]
+        # 길게 늘어진 털: 옆면은 세로줄, 아래로 갈수록 어둡게
+        if k in ("west", "east", "north", "south"):
+            t = y / max(1, h - 1)
+            col = mix(c["light"] if (x * 7) % 5 == 0 else base, dark, t * 0.6 if r in ("skirt", "body", "hump") else 0.2)
+            return dark if rnd < 0.12 else col
+        return belly if k == "bottom" else (dark if rnd < 0.2 else base)
+    if kind == "aurochs":
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r == "snout": return c["nose"] if k != "bottom" else dark
+        if r in ("body", "hump") and k == "top" and abs(x - (w - 1) / 2) < 1: return c["stripe"]   # 등줄 (오록스 황소의 흰 등줄)
+        if r == "tail" and y >= h - 2: return dark
+        if r == "leg" and y >= h - 2: return c["hoof"]
+        return belly if k == "bottom" else (dark if rnd < 0.2 else base)
+    if kind == "entelodon":
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r in ("jaw", "flange"): return c["nose"] if (k == "north" or rnd < 0.3) else mix(base, c["nose"], 0.4)
+        if r == "head" and k == "north": return c["nose"]
+        if r == "ear" and k == "north": return c["inner"]
+        if r == "hump": return dark if (x + y) % 2 == 0 else (30, 26, 24)    # 어깨의 뻣뻣한 갈기
+        if r == "leg" and y >= h - 1: return c["hoof"]
+        return belly if k == "bottom" else (dark if rnd < 0.25 else base)
+    if kind == "irish_elk":
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r == "snout" and k == "north": return c["nose"]
+        if r == "ear" and k == "north": return c["inner"]
+        if r == "body" and k == "south": return c["rump"]
+        if r == "neck" and (k == "north" or k == "bottom"): return dark
+        if r == "tail": return c["rump"]
+        if r == "leg" and y >= h - 1: return c["hoof"]
+        return belly if k == "bottom" else (dark if rnd < 0.12 else base)
     if kind == "baekrok":
         if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
         if r == "snout" and k == "north" and y <= 1: return c["nose"]
@@ -272,6 +380,46 @@ def velvet_icon():
     return T.img
 
 
+def wool_icon():
+    T = icon()
+    for x in range(16):
+        for y in range(16):
+            if (x - 7.5) ** 2 / 42 + (y - 8.5) ** 2 / 25 <= 1:
+                col = (130, 86, 50) if (x + 2 * y) % 5 else (88, 56, 30)
+                if (x * 3 + y) % 7 == 0: col = (170, 120, 76)
+                T.px(x, y, col, 6)
+    outline(T, (50, 30, 16))
+    return T.img
+
+
+def tusk_icon():
+    T = icon()
+    for i in range(60):
+        t = i / 59
+        a = math.pi * (0.95 - 0.75 * t)
+        cx, cy = 8 + 6 * math.cos(a), 12 - 9 * math.sin(a) * 0.95
+        r = 1.6 - 1.1 * t
+        for x in range(16):
+            for y in range(16):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                    T.px(x, y, (238, 228, 204) if (x + y) % 4 else (212, 198, 166), 4)
+    outline(T, (110, 96, 70))
+    return T.img
+
+
+def palm_icon():
+    T = icon()
+    for x in range(16):
+        for y in range(16):
+            stem = abs(x - y * 0.5 - 1) < 1.2 and y > 8
+            palm = (x - 9) ** 2 / 30 + (y - 6) ** 2 / 14 <= 1 and y < 10
+            tine = palm is False and y < 6 and x > 4 and (x - 4) % 3 == 0 and (x - 9) ** 2 / 36 + (y - 5) ** 2 / 20 <= 1.4
+            if stem or palm or tine:
+                T.px(x, y, (214, 196, 160) if (x + y) % 3 else (170, 148, 110), 5)
+    outline(T, (90, 74, 50))
+    return T.img
+
+
 ITEMS = {  # id: (그림, 종류)
     "glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), False, 11),
     "cooked_glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), True, 12),
@@ -280,10 +428,24 @@ ITEMS = {  # id: (그림, 종류)
     "glyptodon_scute": scute_icon,
     "steller_blubber": blubber_icon,
     "baekrok_velvet": velvet_icon,
+    "mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), False, 21),
+    "cooked_mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), True, 22),
+    "aurochs_beef": lambda: meat_icon((190, 44, 50), (246, 220, 210), False, 23),
+    "cooked_aurochs_beef": lambda: meat_icon((190, 44, 50), (246, 220, 210), True, 24),
+    "entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), False, 25),
+    "cooked_entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), True, 26),
+    "elk_venison": lambda: meat_icon((150, 36, 44), (226, 190, 180), False, 27),
+    "cooked_elk_venison": lambda: meat_icon((150, 36, 44), (226, 190, 180), True, 28),
+    "mammoth_wool": lambda: wool_icon(),
+    "mammoth_tusk": lambda: tusk_icon(),
+    "elk_antler": lambda: palm_icon(),
 }
 EGGS = {"baekrok": ((236, 238, 242), (190, 196, 206), (232, 214, 176)), "bulgae": ((70, 22, 18), (36, 10, 10), (255, 140, 40)),
-        "glyptodon": ((108, 78, 52), (70, 48, 30), (156, 120, 80)), "steller_sea_cow": ((92, 86, 82), (60, 56, 54), (150, 140, 126))}
-COOK = [("glyptodon_meat", "cooked_glyptodon_meat"), ("steller_meat", "cooked_steller_meat")]
+        "glyptodon": ((108, 78, 52), (70, 48, 30), (156, 120, 80)), "steller_sea_cow": ((92, 86, 82), (60, 56, 54), (150, 140, 126)),
+        "mammoth": ((112, 72, 40), (72, 44, 24), (238, 228, 204)), "aurochs": ((40, 30, 26), (22, 16, 14), (226, 214, 186)),
+        "entelodon": ((96, 84, 76), (58, 50, 46), (170, 128, 120)), "irish_elk": ((146, 94, 56), (104, 64, 36), (214, 196, 160))}
+COOK = [("glyptodon_meat", "cooked_glyptodon_meat"), ("steller_meat", "cooked_steller_meat"), ("mammoth_meat", "cooked_mammoth_meat"),
+        ("aurochs_beef", "cooked_aurochs_beef"), ("entelodon_pork", "cooked_entelodon_pork"), ("elk_venison", "cooked_elk_venison")]
 
 
 def items():
@@ -311,12 +473,20 @@ LOOT = {
     "bulgae": [],
     "glyptodon": [pool(f"{NS}:glyptodon_meat", 1, 3, smelt=True), pool(f"{NS}:glyptodon_scute", 1, 2)],
     "steller_sea_cow": [pool(f"{NS}:steller_meat", 3, 6, smelt=True), pool(f"{NS}:steller_blubber", 1, 3), pool("minecraft:leather", 1, 3)],
+    "mammoth": [pool(f"{NS}:mammoth_meat", 3, 6, smelt=True), pool(f"{NS}:mammoth_wool", 2, 4), pool(f"{NS}:mammoth_tusk", 0, 1)],
+    "aurochs": [pool(f"{NS}:aurochs_beef", 1, 3, smelt=True), pool("minecraft:leather", 0, 2)],
+    "entelodon": [pool(f"{NS}:entelodon_pork", 1, 3, smelt=True)],
+    "irish_elk": [pool(f"{NS}:elk_venison", 1, 3, smelt=True), pool(f"{NS}:elk_antler", 0, 1), pool("minecraft:leather", 0, 1)],
 }
 SPAWNS = {  # id: (바이옴, 무게, 최소, 최대)
     "baekrok": (["meadow", "cherry_grove"], 2, 1, 1),
     "bulgae": (["crimson_forest", "nether_wastes"], 2, 1, 2),
     "glyptodon": (["savanna", "savanna_plateau", "wooded_badlands"], 5, 1, 3),
     "steller_sea_cow": (["cold_ocean", "deep_cold_ocean", "frozen_ocean", "deep_frozen_ocean"], 3, 1, 3),
+    "mammoth": (["snowy_plains", "snowy_taiga", "grove"], 3, 1, 2),
+    "aurochs": (["plains", "sunflower_plains", "forest"], 5, 2, 4),
+    "entelodon": (["forest", "birch_forest", "taiga"], 4, 1, 2),
+    "irish_elk": (["taiga", "old_growth_pine_taiga", "windswept_forest"], 4, 1, 3),
 }
 
 
@@ -339,6 +509,11 @@ def data():
     wjson(os.path.join(D, "recipe", "candle_from_steller_blubber.json"), {
         "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [f"{NS}:steller_blubber", "minecraft:string"],
         "result": {"id": "minecraft:candle", "count": 2}})
+    for name, ing, res, n in (("white_wool_from_mammoth_wool", "mammoth_wool", "minecraft:white_wool", 2),
+                              ("bone_block_from_mammoth_tusk", "mammoth_tusk", "minecraft:bone_block", 2),
+                              ("bone_from_elk_antler", "elk_antler", "minecraft:bone", 4)):
+        wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
+                                                         "ingredients": [f"{NS}:{ing}"], "result": {"id": res, "count": n}})
     root = os.path.join(D, "..")
     fp = os.path.join(root, "neoforge", "data_maps", "item", "furnace_fuels.json")   # 다른 연료(불사조 깃털 등)와 합친다
     fuels = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {"values": {}}
@@ -366,6 +541,18 @@ LANG_KO = {
     "tooltip.animalfolklore.steller_blubber.0": "화로 연료 (아이템 12개를 구움), 실과 함께 초 2개",
     "tooltip.animalfolklore.baekrok_velvet.0": "먹으면 재생 II 10초 (배불러도 먹을 수 있음)",
     "message.animalfolklore.baekrok.velvet": "백록이 녹용을 떨어뜨렸다",
+    "entity.animalfolklore.mammoth": "매머드", "item.animalfolklore.mammoth_spawn_egg": "매머드 생성 알",
+    "entity.animalfolklore.aurochs": "오록스", "item.animalfolklore.aurochs_spawn_egg": "오록스 생성 알",
+    "entity.animalfolklore.entelodon": "엔텔로돈", "item.animalfolklore.entelodon_spawn_egg": "엔텔로돈 생성 알",
+    "entity.animalfolklore.irish_elk": "큰뿔사슴", "item.animalfolklore.irish_elk_spawn_egg": "큰뿔사슴 생성 알",
+    "item.animalfolklore.mammoth_meat": "매머드 고기", "item.animalfolklore.cooked_mammoth_meat": "구운 매머드 고기",
+    "item.animalfolklore.aurochs_beef": "오록스 고기", "item.animalfolklore.cooked_aurochs_beef": "오록스 스테이크",
+    "item.animalfolklore.entelodon_pork": "엔텔로돈 고기", "item.animalfolklore.cooked_entelodon_pork": "구운 엔텔로돈 고기",
+    "item.animalfolklore.elk_venison": "사슴 고기", "item.animalfolklore.cooked_elk_venison": "구운 사슴 고기",
+    "item.animalfolklore.mammoth_wool": "매머드 털", "item.animalfolklore.mammoth_tusk": "매머드 상아", "item.animalfolklore.elk_antler": "큰뿔사슴 뿔",
+    "tooltip.animalfolklore.mammoth_wool.0": "조합대에 하나 넣으면 흰색 양털 2개",
+    "tooltip.animalfolklore.mammoth_tusk.0": "조합대에 하나 넣으면 뼈 블록 2개",
+    "tooltip.animalfolklore.elk_antler.0": "조합대에 하나 넣으면 뼈 4개",
 }
 LANG_EN = {
     "entity.animalfolklore.baekrok": "Baengnok", "entity.animalfolklore.bulgae": "Bulgae",
@@ -380,6 +567,18 @@ LANG_EN = {
     "tooltip.animalfolklore.steller_blubber.0": "Furnace fuel (smelts 12 items); with String makes 2 Candles",
     "tooltip.animalfolklore.baekrok_velvet.0": "Eat for Regeneration II for 10s (even when full)",
     "message.animalfolklore.baekrok.velvet": "The Baengnok shed its velvet antler",
+    "entity.animalfolklore.mammoth": "Mammoth", "item.animalfolklore.mammoth_spawn_egg": "Mammoth Spawn Egg",
+    "entity.animalfolklore.aurochs": "Aurochs", "item.animalfolklore.aurochs_spawn_egg": "Aurochs Spawn Egg",
+    "entity.animalfolklore.entelodon": "Entelodon", "item.animalfolklore.entelodon_spawn_egg": "Entelodon Spawn Egg",
+    "entity.animalfolklore.irish_elk": "Irish Elk", "item.animalfolklore.irish_elk_spawn_egg": "Irish Elk Spawn Egg",
+    "item.animalfolklore.mammoth_meat": "Raw Mammoth", "item.animalfolklore.cooked_mammoth_meat": "Cooked Mammoth",
+    "item.animalfolklore.aurochs_beef": "Raw Aurochs", "item.animalfolklore.cooked_aurochs_beef": "Aurochs Steak",
+    "item.animalfolklore.entelodon_pork": "Raw Entelodon", "item.animalfolklore.cooked_entelodon_pork": "Cooked Entelodon",
+    "item.animalfolklore.elk_venison": "Raw Venison", "item.animalfolklore.cooked_elk_venison": "Cooked Venison",
+    "item.animalfolklore.mammoth_wool": "Mammoth Wool", "item.animalfolklore.mammoth_tusk": "Mammoth Tusk", "item.animalfolklore.elk_antler": "Irish Elk Antler",
+    "tooltip.animalfolklore.mammoth_wool.0": "Craft one into 2 White Wool",
+    "tooltip.animalfolklore.mammoth_tusk.0": "Craft one into 2 Bone Blocks",
+    "tooltip.animalfolklore.elk_antler.0": "Craft one into 4 Bones",
 }
 
 

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:entelodon_pork",
+  "result": {
+    "id": "animalfolklore:cooked_entelodon_pork"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:windswept_forest"
+  ],
+  "spawners": {
+    "type": "animalfolklore:irish_elk",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

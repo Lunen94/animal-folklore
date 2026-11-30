@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:mammoth_wool"
+  ],
+  "result": {
+    "id": "minecraft:white_wool",
+    "count": 2
+  }
+}

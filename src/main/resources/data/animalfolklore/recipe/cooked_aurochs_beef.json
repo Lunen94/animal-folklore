@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:aurochs_beef",
+  "result": {
+    "id": "animalfolklore:cooked_aurochs_beef"
+  }
+}

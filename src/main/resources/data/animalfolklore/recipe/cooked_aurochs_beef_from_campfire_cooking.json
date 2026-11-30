@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:aurochs_beef",
+  "result": {
+    "id": "animalfolklore:cooked_aurochs_beef"
+  }
+}

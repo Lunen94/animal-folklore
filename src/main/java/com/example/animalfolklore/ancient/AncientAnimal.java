@@ -27,7 +27,8 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 땅에서 기르는 멸종 동물 (글립토돈 …): 소·돼지처럼 먹이로 꾀고 번식시키고, 잡으면 고기·재료를 준다.
+ * 땅에서 기르는 멸종 동물 (글립토돈·매머드·오록스·엔텔로돈·큰뿔사슴 …): 소·돼지처럼 먹이로 꾀고 번식시키고, 잡으면 고기·재료를 준다.
+ * 매머드·오록스·엔텔로돈은 때리면 맞서 싸우고, 나머지는 달아난다.
  * 종류별 값은 {@link AncientKind}.
  */
 public class AncientAnimal extends Animal {
@@ -77,6 +78,10 @@ public class AncientAnimal extends Animal {
     protected @Nullable SoundEvent getAmbientSound() {
         return switch (this.kind()) {
             case GLYPTODON -> SoundEvents.TURTLE_AMBIENT_LAND;
+            case MAMMOTH -> SoundEvents.RAVAGER_AMBIENT;
+            case AUROCHS -> SoundEvents.COW_AMBIENT;
+            case ENTELODON -> SoundEvents.HOGLIN_AMBIENT;
+            case IRISH_ELK -> this.random.nextInt(3) == 0 ? SoundEvents.HORSE_AMBIENT : null;
             default -> null;
         };
     }
@@ -85,6 +90,9 @@ public class AncientAnimal extends Animal {
     protected SoundEvent getHurtSound(DamageSource source) {
         return switch (this.kind()) {
             case GLYPTODON -> SoundEvents.TURTLE_HURT;
+            case MAMMOTH -> SoundEvents.RAVAGER_HURT;
+            case AUROCHS -> SoundEvents.COW_HURT;
+            case ENTELODON -> SoundEvents.HOGLIN_HURT;
             default -> SoundEvents.HORSE_HURT;
         };
     }
@@ -93,12 +101,21 @@ public class AncientAnimal extends Animal {
     protected SoundEvent getDeathSound() {
         return switch (this.kind()) {
             case GLYPTODON -> SoundEvents.TURTLE_DEATH;
+            case MAMMOTH -> SoundEvents.RAVAGER_DEATH;
+            case AUROCHS -> SoundEvents.COW_DEATH;
+            case ENTELODON -> SoundEvents.HOGLIN_DEATH;
             default -> SoundEvents.HORSE_DEATH;
         };
     }
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * (this.kind() == AncientKind.GLYPTODON ? 0.6f : 1.0f);
+        return super.getVoicePitch() * switch (this.kind()) {
+            case GLYPTODON -> 0.6f;
+            case MAMMOTH -> 0.7f;
+            case AUROCHS, IRISH_ELK -> 0.8f;
+            case ENTELODON -> 1.15f;
+            default -> 1.0f;
+        };
     }
 }
