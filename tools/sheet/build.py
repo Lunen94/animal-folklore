@@ -840,6 +840,7 @@ def _lines(text, width):
 for _ws in wb.worksheets:
     if _ws.title == "개요":
         continue
+    _ws.freeze_panes = "C2"   # 1행 + A·B열 고정
     _cols = {}
     for _row in _ws.iter_rows():
         for _c in _row:
