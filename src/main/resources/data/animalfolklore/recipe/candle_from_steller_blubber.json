@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:steller_blubber",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "minecraft:candle",
+    "count": 2
+  }
+}

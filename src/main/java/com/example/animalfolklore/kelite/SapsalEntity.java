@@ -51,6 +51,7 @@ import net.minecraft.world.item.Items;
 /**
  * 삽살개 (한국) — 귀신을 쫓는다는 털북숭이 토종개. 엘리트 우호, 체력 60 · 방어 4 · 공격 8.
  * 뼈로 길들인다(3분의 1 확률). 길들이면 따라다니며 주인을 지키고, 웅크려 우클릭하면 앉는다.
+ * 길들인 삽살개 둘에게 뼈를 주면(체력이 가득할 때) 새끼를 낳는다. 새끼도 같은 주인을 따른다.
  * 귀신 계열(태그 animalfolklore:ghosts — 손각시·몽달귀신·객귀·아귀·달걀귀신·물귀신·구울 등)은 길들이지 않아도 먼저 문다(귀신에게 피해 2배).
  * 주인이 <b>삽살개 방어구</b>를 들고 우클릭하면 입힌다(방어 +12 · 강도 +3 · 체력 +20). 빈손으로 웅크려 우클릭하면 벗긴다.
  */
@@ -71,7 +72,9 @@ public class SapsalEntity extends TamableAnimal {
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
+        this.goalSelector.addGoal(4, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.1, 8.0f, 2.5f));
+        this.goalSelector.addGoal(6, new FollowParentGoal(this, 1.1));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -88,7 +91,9 @@ public class SapsalEntity extends TamableAnimal {
 
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
-        return null;
+        SapsalEntity baby = KeliteRegistry.SAPSAL.get().create(level, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
+        if (baby != null && this.isTame() && this.getOwner() instanceof Player p) baby.tame(p);   // 새끼도 주인을 따른다
+        return baby;
     }
 
     @Override

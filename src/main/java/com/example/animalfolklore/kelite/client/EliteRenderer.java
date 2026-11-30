@@ -45,7 +45,8 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
 
     @Override
     protected void scale(EliteRenderState s, PoseStack pose) {
-        if (this.scale != 1.0f) pose.scale(this.scale, this.scale, this.scale);
+        float k = this.scale * (s.isBaby ? 0.5f : 1.0f);   // 새끼는 절반 (번식하는 동물)
+        if (k != 1.0f) pose.scale(k, k, k);
     }
 
     @Override

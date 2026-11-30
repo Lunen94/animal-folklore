@@ -41,7 +41,8 @@ public class AnimalFolklore {
         com.example.animalfolklore.legend.LegendRegistry.init(modEventBus);       // 세계의 엘리트 요괴 6종
         com.example.animalfolklore.beast.BeastRegistry.init(modEventBus);         // 전설의 괴수 (상급 엘리트 4종)
         com.example.animalfolklore.peril.PerilRegistry.init(modEventBus);         // 독립 중간보스 (사흉·훔바바·가루다)
-        com.example.animalfolklore.friend.FriendRegistry.init(modEventBus);       // 우호 신수 (시무르그·아세나)
+        com.example.animalfolklore.friend.FriendRegistry.init(modEventBus);
+        com.example.animalfolklore.ancient.AncientRegistry.init(modEventBus);     // 멸종·설화 동물 (가축·동반자)       // 우호 신수 (시무르그·아세나)
         com.example.animalfolklore.ship.ShipRegistry.init(modEventBus);   // 대형 선박
         com.example.animalfolklore.qilin.QilinRegistry.init(modEventBus);   // 기린 (신급 최종 보스)
         com.example.animalfolklore.gear.GearRegistry.init(modEventBus);

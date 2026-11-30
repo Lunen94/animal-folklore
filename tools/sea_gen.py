@@ -544,6 +544,8 @@ def items():
 
 
 if __name__ == "__main__":
+    # 바다 먹거리는 2026-11-30 모드에서 뺐다 (현존 동물 제외). 이 파일은 다른 생성기가 쓰는 공용 도우미로만 남긴다.
+    raise SystemExit("바다 먹거리는 삭제됨: 생성하지 않음")
     for n in SPECS: fish_texture(n)
     prawn_texture(); scallop_texture(); block_textures(); items()
     recipes(); loot(); worldgen(); lang()

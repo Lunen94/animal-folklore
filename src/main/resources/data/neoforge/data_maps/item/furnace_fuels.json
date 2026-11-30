@@ -5,6 +5,9 @@
     },
     "animalfolklore:broom_tassel": {
       "burn_time": 50
+    },
+    "animalfolklore:steller_blubber": {
+      "burn_time": 2400
     }
   }
 }
