@@ -44,7 +44,8 @@ for r in rs:
             continue
         md += f"- **{k}**: {cell(r[i])}\n"
     md += "\n"
-h, rs = rows("사방신 기술")
+h, rs = rows("기술")
+rs = [r for r in rs if r[2] or r[4]]
 md += "# 사방신 기술\n\n" + table(h, rs)
 open(os.path.join(OUT, "AnimalFolklore_01_몬스터.md"), "w").write(md)
 

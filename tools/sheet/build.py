@@ -73,7 +73,7 @@ M = {
     "사바나 고원·바람 부는 사바나·악지 마크 하루 약 8마리 (64블록 안 한 마리씩, 초보 보호: 사흘 또는 방어 10)",
     "불·용암·낙하 피해 무시",
     "불사의 환단으로 길들이기(1/3) / 주인 따라다니며 할퀴기+불 4초 / 환생: 쓰러지면 그 자리에서 완전 회복(5분 대기) / "
-    "주인 부활(24블록 안, 불사의 토템처럼) / 길들이면 5~10분마다 불사조 깃털 / 진 각성(불의 정수): 체력 80, 공격 10, 방어 6, 불꽃 숨결 6+불, 환생 2분, 주인 화염 저항 오라, 탈것",
+    "주인 부활(24블록 안, 불사의 토템처럼) / 진 각성(불의 정수): 체력 80, 공격 10, 방어 6, 불꽃 숨결 6+불, 환생 2분, 주인 화염 저항 오라, 탈것",
     "불붙음", "환생 대기 중 쓰러지면 불사조의 재를 남김(땅에 쓰면 부활)", "1~3"),
  "draugr": ("상급 엘리트급", "적대", "북유럽 설화 (얼어붙은 채 되살아난 바이킹 시체)",
     "밤, 눈 덮인 바닷가·얼어붙은 강·눈 덮인 평원·역고드름·얼어붙은 바다, 마크 하루 약 2마리 (64블록 안 한 마리씩, 초보 보호: 사흘 또는 방어 10)", "냉기 피해·얼어붙음 면역, 넉백 저항 60%",
@@ -135,7 +135,7 @@ M = {
     "죽이면 바다의 원한 (불운 10분)", 3),
  "shun": ("신급", "우호 (NPC)", "중국 『서경』 「순전」·『사기』 (사흉을 사방 끝으로 쫓아낸 성군)",
     "사흉의 증표 넷(혼돈의 심장·궁기의 날개깃·도올의 엄니·도철의 뿔)을 지니고 하늘 아래 있으면 곁에 내려옴 (5분 머묾, 플레이어마다 10분에 한 번)", "다치지 않음, 밀리지 않음",
-    "우클릭: 증표 넷을 받고 감사 → 보상(순임금의 진기 1·마법이 부여된 황금 사과 3·다이아몬드 24·에메랄드 48·마을의 영웅 II 하루·행운 사흘) → 사흉이 또 빠져나올 테니 다시 부탁한다며 하늘로", "",
+    "우클릭: 증표 넷을 받고 감사 → 보상 → 사흉이 또 빠져나올 테니 다시 부탁한다며 하늘로", "",
     "증표가 모자라면 무엇이 모자란지 알려 줌", 0),
  "simurgh": ("엘리트급", "우호", "페르시아 신화 『샤나메』 (모든 씨앗의 나무에 사는 신조, 깃털로 상처를 낫게 함)", "돌 봉우리·뾰족 봉우리·초원·벚나무 숲에 아주 드물게", "날아다님, 낙하 피해 없음",
     "공격하지 않음, 맞으면 달아남 / 아무 씨앗이나 건네면 시무르그의 깃털 1개 (한 마리당 10분에 한 번)", "", "때린 플레이어는 마크 하루 동안 깃털을 못 받음", 0),
@@ -283,6 +283,7 @@ EXTRA_DROPS = [
     ("leprechaun", "모은 금 (죽을 때)", "모은 만큼", "", "8블록 안 떨어진 금을 주워 모음. 죽으면 모두 떨어뜨림", "100%", ""),
     ("dvergr", "쇠 연장·무기·사슬 갑옷 중 하나", "1", "", "거래: 철 주괴 4개를 건네면", "", ""),
     ("dvergr", "황금 사과", "1", "", "거래: 금 주괴 4개를 건네면 (한 번 받으면 30초 쉼)", "", "minecraft:golden_apple"),
+    ("odin", "슬레이프니르 (탈것)", "1", "", "보상: 이긴 사람의 말이 됨 (안장을 얹어 탐)", "100%", ""),
     ("odin", "궁니르 · 오딘의 투구 · 오딘의 망토", "셋 중 하나", "", "보상: 오딘을 이기고 고름", "100%", "animalfolklore:gungnir / odin_helm / odin_cloak"),
 ]
 
@@ -573,14 +574,27 @@ for i, mid in enumerate(ORDER, 1):
                  drop_summary(mid)])
 ws_m = sheet("몬스터", ["번호", "이름", "등급", "성향", "영어 이름", "ID", "기원", "체력", "방어", "방어 강도", "기본 공격력",
                       "이동 속도", "비행 속도", "넉백 저항", "추적 거리", "크기 (폭×높이, 블록)", "경험치", "출현·만나는 법",
-                      "면역·저항", "주요 능력·공격", "거는 상태 효과", "약점·공략", "드랍 요약"], rows,
+                      "면역·저항", "주요 능력·공격", "거는 상태 효과", "약점·공략", "보상 및 드랍 요약"], rows,
              [6, 12, 11, 8, 15, 28, 24, 8, 7, 9, 10, 9, 9, 9, 9, 14, 8, 40, 36, 70, 22, 44, 40], fill_col=2)
 for row in ws_m.iter_rows(min_row=2, min_col=14, max_col=14):
     for c in row:
         c.number_format = "0%"
 
 # 사방신 기술
-sheet("사방신 기술", ["보스", "단계", "기술", "피해", "부가 효과", "예고·비고"], SK, [8, 7, 20, 30, 22, 50])
+_sk_by = {}
+for _r in SK:
+    _sk_by.setdefault(_r[0], []).append(_r)
+krows = []
+for mid in ORDER:
+    _nm = ents[mid]["name"]
+    if _nm in _sk_by:
+        for _r in _sk_by[_nm]:
+            krows.append([_nm, M[mid][0], *_r[1:]])
+    else:
+        for _seg in [x.strip() for x in M[mid][5].split(" / ")]:
+            if _seg and _seg != "-":
+                krows.append([_nm, M[mid][0], "", _seg, "", "", ""])
+sheet("기술", ["몬스터", "등급", "단계", "기술", "피해", "부가 효과", "예고·비고"], krows, [10, 11, 7, 60, 30, 22, 50], fill_col=1)
 
 # 드랍
 drows = []
@@ -639,7 +653,43 @@ urows.append(["푸른 불씨", "설화 속 동물들", "간단한 총기모드 �
 urows.append(["강시 손톱", "설화 속 동물들", "간단한 총기모드 독 소총탄 (소총탄 8 + 강시 손톱 1)", 8, 1, SF])
 urows.append(["그림자 조각", "설화 속 동물들", "간단한 총기모드 약화 소총탄 (소총탄 8 + 그림자 조각 1)", 8, 1, SF])
 urows.append(["잭알로프 뿔", "설화 속 동물들", "간단한 총기모드 마비 소총탄 (소총탄 8 + 잭알로프 뿔 1, 유일한 제작법)", 8, 1, SF])
-urows.sort(key=lambda x: x[0])
+# 아이템이 어느 몹(등급 순서)과 이어지는지: 드랍 → 얻는 곳 글 → 제작 재료 순으로 찾음
+_mob_idx = {ents[m]["name"]: i for i, m in enumerate(ORDER)}
+_mob_names = sorted(_mob_idx, key=len, reverse=True)
+_ikey = {}
+
+
+def item_key(iid, _stack=()):
+    if iid in _ikey:
+        return _ikey[iid]
+    if iid in _stack:
+        return 999
+    full = "animalfolklore:" + iid
+    ks = []
+    for i, m in enumerate(ORDER):
+        if any(x["item"] == full for x in loot.get(m, [])):
+            ks.append(i)
+    for m, n, q, lt, note, ch, *xid in EXTRA_DROPS:
+        if xid and xid[0] == full and m in ORDER:
+            ks.append(ORDER.index(m))
+    src = (IT.get(iid) or _mn.IT2.get(iid) or ("", "", "", ""))[2]
+    for nmx in _mob_names:
+        if nmx in src:
+            ks.append(_mob_idx[nmx]); src = src.replace(nmx, "")
+    if not ks:
+        for r in rec:
+            if r["result"] == full:
+                for ik in r["ings"]:
+                    if ik.startswith("animalfolklore:"):
+                        ks.append(item_key(ik.split(":", 1)[1], _stack + (iid,)))
+    _ikey[iid] = min(ks) if ks else 999
+    return _ikey[iid]
+
+
+_name_key = {}
+for _it in D["items"]:
+    _name_key[_it["name"]] = item_key(_it["id"])
+urows.sort(key=lambda x: (_name_key.get(x[0], 1000), x[0], x[2]))
 sheet("재료별 제작", ["재료", "출처", "만들 수 있는 것", "만들어지는 개수", "필요 개수", "방식"], urows, [24, 10, 46, 14, 10, 30])
 
 # 아이템
@@ -662,6 +712,7 @@ for it in D["items"]:
         eff = eff.replace(" (아직 쓰는 곳 없음)", "").replace("(아직 쓰는 곳 없음)", "").replace("아직 쓰는 곳 없음, ", "").strip()
     made = "예" if any(r["result"] == "animalfolklore:" + it["id"] for r in rec) else ""
     irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
+irows.sort(key=lambda r: _name_key.get(r[0], 1000))   # 몬스터 등급 순서 (몹과 이어지지 않는 건 맨 뒤, 원래 순서)
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
              [24, 36, 18, 22, 34, 9, 70, 40])
 
@@ -745,6 +796,8 @@ for dim, cat, lst in BIOMES:
         empty = cnt == 0
         brows.append([dim, cat, kn, f"minecraft:{bid}", ", ".join(nat) or "-", ", ".join(eli) or "-",
                       ", ".join(_struct.get(bid, [])), cnt, ("비어 있음. " if empty else "") + SUGGEST.get(bid, "")])
+_dr = {"오버월드": 0, "네더": 1, "엔드": 2}
+brows.sort(key=lambda r: (_dr.get(r[0], 9), r[2]))
 ws_b = sheet("바이옴별 출현", ["차원", "분류", "바이옴", "ID", "일반급·엘리트 (자연 스폰)", "상급 엘리트·중간보스 (직접 출현)", "구조물·보스", "몹 종류 수", "비고·추천"],
              brows, [9, 12, 22, 34, 40, 34, 26, 9, 52])
 for row in ws_b.iter_rows(min_row=2):
@@ -794,7 +847,7 @@ for c in ws[5][:5]:
 ws["A14"] = "시트 안내"
 ws["A14"].font = Font(name=F, bold=True)
 guide = [("몬스터", f"몬스터 {len(ORDER)}종: 등급·성향·능력치·출현·면역·능력·상태 효과·약점·드랍 요약"),
-         ("사방신 기술", "사방신 넷과 기린의 기술별 피해·부가 효과·예고"),
+         ("기술", "전체 몹의 기술·능력 (등급순). 사방신 넷과 기린은 단계·피해·부가 효과·예고까지"),
          ("보상 및 드랍", "몬스터별 드랍·보상(NPC 보상·선물·거래 포함) 아이템, 수량, 약탈, 조건, 확률"),
          ("아이템", f"아이템·블록 {len(irows)}종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
          ("제작법", f"조합법 {len(rrows)}개: 재료와 배치"),
