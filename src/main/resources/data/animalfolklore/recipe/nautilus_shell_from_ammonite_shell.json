@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:ammonite_shell",
+    "animalfolklore:ammonite_shell",
+    "animalfolklore:ammonite_shell"
+  ],
+  "result": {
+    "id": "minecraft:nautilus_shell",
+    "count": 1
+  }
+}

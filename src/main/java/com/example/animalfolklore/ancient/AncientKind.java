@@ -18,7 +18,11 @@ public enum AncientKind {
     MAMMOTH("mammoth", 80, 0.20, 6, 10, s -> s.is(Items.WHEAT), true),
     AUROCHS("aurochs", 30, 0.25, 2, 6, s -> s.is(Items.WHEAT), true),
     ENTELODON("entelodon", 28, 0.27, 2, 6, s -> s.is(Items.CARROT) || s.is(Items.POTATO) || s.is(Items.BEETROOT), true),
-    IRISH_ELK("irish_elk", 28, 0.30, 1, 0, s -> s.is(Items.WHEAT), false);
+    IRISH_ELK("irish_elk", 28, 0.30, 1, 0, s -> s.is(Items.WHEAT), false),
+    MOA("moa", 30, 0.28, 2, 0, s -> s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES), false),
+    DODO("dodo", 8, 0.22, 0, 0, s -> s.is(Items.MELON_SLICE) || s.is(Items.WHEAT_SEEDS) || s.is(Items.BEETROOT_SEEDS), false),
+    AMMONITE("ammonite", 6, 1.0, 0, 0, s -> false, false),
+    TRILOBITE("trilobite", 4, 1.0, 2, 0, s -> false, false);
 
     public final String id;
     public final double health, speed, armor, attack;

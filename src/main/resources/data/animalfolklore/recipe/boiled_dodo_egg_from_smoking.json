@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "animalfolklore:dodo_egg",
+  "result": {
+    "id": "animalfolklore:boiled_dodo_egg"
+  }
+}

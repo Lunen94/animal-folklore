@@ -133,8 +133,54 @@ def irish_elk():
     return p + legs4(3, 11, 3, -7, 7, 13), 11
 
 
+def moa():
+    p = [P("body", "", (0, 10, 0), (-4, -4, -6), (8, 8, 12)),
+         P("neck", "body", (0, -2, -5), (-1.5, -12, -1.5), (3, 13, 3), (0.15, 0, 0)),
+         P("tail", "body", (0, -2, 6), (-3, 0, 0), (6, 4, 4), (-0.4, 0, 0)),
+         P("head", "", (0, -4, -7), (-2, -2, -4), (4, 3, 5)),
+         P("beak", "head", (0, 0.5, -4), (-1, -0.5, -3), (2, 2, 3)),
+         P("legR", "", (-2.5, 14, 0), (-1.5, 0, -1.5), (3, 10, 3)),
+         P("legL", "", (2.5, 14, 0), (-1.5, 0, -1.5), (3, 10, 3), mirror=True),
+         P("foot_r", "legR", (0, 10, 0), (-2, -1, -3), (4, 1, 4)),
+         P("foot_l", "legL", (0, 10, 0), (-2, -1, -3), (4, 1, 4), mirror=True)]
+    return p, 10
+
+
+def dodo():
+    p = [P("body", "", (0, 16, 0), (-4, -4, -5), (8, 8, 10)),
+         P("neck", "body", (0, -3, -4), (-2, -4, -2), (4, 4, 3)),
+         P("wing_r", "body", (-4, -2, -1), (-1, 0, -2), (1, 4, 5)),
+         P("wing_l", "body", (4, -2, -1), (0, 0, -2), (1, 4, 5), mirror=True),
+         P("tail", "body", (0, -3, 5), (-2, -2, 0), (4, 4, 2), (0.5, 0, 0)),
+         P("head", "", (0, 10, -6), (-2.5, -4, -3), (5, 5, 4)),
+         P("beak", "head", (0, -1, -3), (-1.5, -1, -4), (3, 3, 4)),
+         P("hook", "beak", (0, 1, -4), (-1, -0.5, -1), (2, 2, 1)),
+         P("legR", "", (-2, 20, 0), (-1, 0, -1), (2, 4, 2)),
+         P("legL", "", (2, 20, 0), (-1, 0, -1), (2, 4, 2), mirror=True)]
+    return p, 4
+
+
+def ammonite():
+    p = [P("shell", "", (0, 19, 0), (-2, -5, -2), (4, 9, 9)),
+         P("coil", "shell", (0, 0, 0), (-2.5, -3, 0), (5, 5, 5)),
+         P("head", "", (0, 20, -2), (-2.5, -2, -3), (5, 5, 3))]
+    for i, (x, y) in enumerate(((-1.5, -1), (0, -1.5), (1.5, -1), (-1.5, 1), (0, 1.5), (1.5, 1))):
+        p.append(P(f"tentacle{i}", "head", (x, y + 0.5, -3), (-0.5, -0.5, -5), (1, 1, 5), (y * 0.06, x * 0.08, 0)))
+    return p, 0
+
+
+def trilobite():
+    p = [P("body", "", (0, 23, 0), (-3, -1.5, -4), (6, 2, 9)),
+         P("pygidium", "body", (0, 0, 5), (-2.5, -1, 0), (5, 1, 3)),
+         P("head", "", (0, 23, -4), (-4, -1.5, -4), (8, 2, 4)),
+         P("antenna_r", "head", (-1.5, -0.5, -4), (-0.5, -0.5, -4), (1, 1, 4), (0, 0.4, 0)),
+         P("antenna_l", "head", (1.5, -0.5, -4), (-0.5, -0.5, -4), (1, 1, 4), (0, -0.4, 0), True)]
+    return p, 0
+
+
 SHAPES = {"baekrok": baekrok, "bulgae": bulgae, "glyptodon": glyptodon, "steller_sea_cow": steller,
-          "mammoth": mammoth, "aurochs": aurochs, "entelodon": entelodon, "irish_elk": irish_elk}
+          "mammoth": mammoth, "aurochs": aurochs, "entelodon": entelodon, "irish_elk": irish_elk,
+          "moa": moa, "dodo": dodo, "ammonite": ammonite, "trilobite": trilobite}
 
 
 def allocate(parts, tw=128):
@@ -193,13 +239,19 @@ PAL = {
                       hoof=(52, 44, 40), horn=(230, 220, 196), horn_d=(200, 186, 160), inner=(170, 120, 110)),
     "irish_elk": dict(base=(146, 94, 56), dark=(104, 64, 36), belly=(190, 150, 110), eye=(20, 16, 14), nose=(50, 40, 36),
                       hoof=(54, 44, 38), horn=(214, 196, 160), horn_d=(170, 148, 110), rump=(226, 214, 190), inner=(200, 150, 140)),
+    "moa": dict(base=(122, 88, 56), dark=(82, 58, 36), belly=(150, 116, 80), eye=(20, 16, 12), light=(166, 128, 88),
+                beak=(206, 196, 164), hoof=(150, 140, 100)),
+    "dodo": dict(base=(118, 122, 134), dark=(84, 88, 100), belly=(170, 168, 160), eye=(250, 220, 90), beak=(200, 194, 120),
+                 beak_d=(70, 64, 40), face=(226, 222, 206), hoof=(214, 182, 60), tail=(240, 234, 214)),
+    "ammonite": dict(base=(226, 210, 170), dark=(150, 112, 70), belly=(240, 228, 200), eye=(16, 16, 16), flesh=(206, 150, 124), flesh_d=(170, 110, 92)),
+    "trilobite": dict(base=(96, 84, 72), dark=(58, 50, 44), belly=(130, 118, 100), eye=(30, 30, 24), light=(140, 126, 104)),
     "steller_sea_cow": dict(base=(92, 86, 82), dark=(60, 56, 54), belly=(132, 124, 116), eye=(16, 16, 16), nose=(150, 140, 126),
                             hoof=(70, 66, 62)),
 }
 
 
 def role(name):
-    for r in ("antler", "palm", "tine", "horn", "tusk", "trunk", "dome", "hump", "skirt", "jaw", "flange", "shell_top", "shell", "snout", "head", "helm", "ear", "neck", "mane", "tail", "leg", "fluke", "flipper", "rear", "body"):
+    for r in ("beak", "hook", "foot", "wing", "coil", "pygidium", "antenna", "antler", "palm", "tine", "horn", "tusk", "trunk", "dome", "hump", "skirt", "jaw", "flange", "shell_top", "shell", "snout", "head", "helm", "ear", "neck", "mane", "tail", "leg", "fluke", "flipper", "rear", "body"):
         if name.startswith(r):
             return r
     return "body"
@@ -273,6 +325,45 @@ def pixel(kind, c, r, k, x, y, w, h, T):
         if k == "bottom": return belly
         if y % 4 == 0 and rnd < 0.7: return dark
         return mix(base, belly, 0.5) if (k in ("west", "east") and y > h * 0.7) else fur
+    if kind == "moa":
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r == "beak": return c["beak"]
+        if r in ("leg", "foot"): return c["hoof"] if rnd > 0.2 else mix(c["hoof"], dark, 0.4)
+        if r == "head": return mix(base, (110, 110, 110), 0.4)
+        # 털 같은 깃: 세로로 늘어진 결
+        if k in ("west", "east", "north", "south"):
+            return c["light"] if (x * 5 + y // 2) % 7 == 0 else (dark if rnd < 0.25 or y % 3 == 2 else base)
+        return belly if k == "bottom" else base
+    if kind == "dodo":
+        if r == "head":
+            if eye_at(k, x, y, w, h): return c["eye"]
+            if k in ("west", "east") and y >= 1 and ((k == "west" and x >= w - 3) or (k == "east" and x <= 2)): return c["face"]   # 맨살 얼굴
+            return base
+        if r == "beak": return c["beak"] if not (k in ("west", "east") and y == h - 1) else c["beak_d"]
+        if r == "hook": return c["beak_d"]
+        if r == "tail": return c["tail"]
+        if r == "wing": return dark if (x + y) % 3 == 0 else base
+        if r == "leg": return c["hoof"]
+        return belly if (k == "bottom" or (k in ("west", "east", "north") and y > h * 0.6)) else (dark if rnd < 0.12 else base)
+    if kind == "ammonite":
+        if r in ("shell", "coil"):
+            if k in ("west", "east"):
+                d = math.hypot(x - (w - 1) / 2, y - (h - 1) / 2)
+                return c["dark"] if int(d * 1.3) % 2 == 0 else c["base"]      # 감긴 나선
+            return c["dark"] if (x if k in ("north", "south") else y) % 2 == 0 else c["base"]   # 가로 늑골
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r in ("head", "tentacle"): return c["flesh_d"] if rnd < 0.3 else c["flesh"]
+        return base
+    if kind == "trilobite":
+        if r == "head" and k == "top" and y == 1 and x in (1, 2, w - 3, w - 2): return c["eye"]
+        if r == "antenna": return dark
+        if k == "bottom": return belly
+        if r in ("body", "pygidium"):
+            if k == "top":
+                axis = abs(x - (w - 1) / 2) < 1.1
+                return c["light"] if axis else (dark if y % 2 == 0 else base)
+            return dark if (x % 2 == 0) else base
+        return c["light"] if (x + y) % 4 == 0 else base
     if kind == "mammoth":
         if r in ("head", "dome") and r == "head" and eye_at(k, x, y, w, h): return c["eye"]
         if r == "leg" and y >= h - 1: return c["hoof"]
@@ -420,6 +511,57 @@ def palm_icon():
     return T.img
 
 
+def drumstick_icon(raw, cooked, seed, big=False):
+    T = Tex(16, 16, seed)
+    meat = raw if not cooked else mix(raw, (150, 90, 40), 0.7)
+    for x in range(16):
+        for y in range(16):
+            dx, dy = (x - (6.5 if big else 6)) / (5.6 if big else 4.8), (y - 6.5) / (5.2 if big else 4.4)
+            bone = abs((x - 10) - (y - 10)) < 1.0 and 9 <= x <= 14 and 9 <= y <= 14
+            knob = (x - 14) ** 2 + (y - 13) ** 2 <= 2 or (x - 13) ** 2 + (y - 14) ** 2 <= 2
+            if dx * dx + dy * dy <= 1:
+                col = meat if (x + y) % 5 else mix(meat, (255, 255, 255) if not cooked else (90, 50, 20), 0.25)
+                T.px(x, y, col, 6)
+            elif bone or knob:
+                T.px(x, y, (236, 230, 214), 3)
+    outline(T)
+    return T.img
+
+
+def bird_egg_icon(base, spot, seed, boiled=False):
+    T = Tex(16, 16, seed)
+    for x in range(16):
+        for y in range(16):
+            dx = (x - 7.5) / 5.0; dy = (y - 8.5) / (6.4 if y < 8.5 else 5.4); d = dx * dx + dy * dy
+            if d <= 1:
+                col = base if T.rnd.random() > 0.12 else spot
+                if boiled and d < 0.35: col = (246, 200, 60)           # 반으로 자른 노른자
+                elif boiled and d < 0.8: col = (250, 248, 240)
+                T.px(x, y, col, 4)
+    outline(T, (90, 86, 76))
+    return T.img
+
+
+def shell_icon(kind):
+    T = icon()
+    for x in range(16):
+        for y in range(16):
+            if kind == "ammonite":
+                dd = math.hypot(x - 7.5, y - 8)
+                if dd <= 6.5:
+                    a = math.atan2(y - 8, x - 7.5)
+                    col = (150, 112, 70) if int(dd * 1.2 + a * 0.6) % 2 == 0 else (226, 210, 170)
+                    T.px(x, y, col, 5)
+            else:
+                if abs(x - 7.5) <= 4.5 - max(0, y - 11) * 0.8 and 2 <= y <= 14:
+                    axis = abs(x - 7.5) < 1.1
+                    col = (140, 126, 104) if axis else ((58, 50, 44) if y % 2 == 0 else (96, 84, 72))
+                    if y <= 4: col = (110, 98, 84)
+                    T.px(x, y, col, 4)
+    outline(T, (40, 34, 28))
+    return T.img
+
+
 ITEMS = {  # id: (그림, 종류)
     "glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), False, 11),
     "cooked_glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), True, 12),
@@ -439,13 +581,42 @@ ITEMS = {  # id: (그림, 종류)
     "mammoth_wool": lambda: wool_icon(),
     "mammoth_tusk": lambda: tusk_icon(),
     "elk_antler": lambda: palm_icon(),
+    "moa_meat": lambda: drumstick_icon((214, 120, 110), False, 31, True),
+    "cooked_moa_meat": lambda: drumstick_icon((214, 120, 110), True, 32, True),
+    "dodo_meat": lambda: drumstick_icon((226, 150, 140), False, 33),
+    "cooked_dodo_meat": lambda: drumstick_icon((226, 150, 140), True, 34),
+    "dodo_egg": lambda: bird_egg_icon((240, 236, 222), (196, 190, 170), 35),
+    "boiled_dodo_egg": lambda: bird_egg_icon((240, 236, 222), (196, 190, 170), 36, True),
+    "ammonite_meat": lambda: disc_like((226, 180, 160), (200, 140, 120), 37, False),
+    "cooked_ammonite_meat": lambda: disc_like((226, 180, 160), (200, 140, 120), 38, True),
+    "ammonite_shell": lambda: shell_icon("ammonite"),
+    "trilobite_shell": lambda: shell_icon("trilobite"),
 }
+
+
+def disc_like(base, edge, seed, cooked):
+    T = Tex(16, 16, seed)
+    b = base if not cooked else mix(base, (170, 110, 60), 0.6)
+    e = edge if not cooked else mix(edge, (120, 70, 30), 0.6)
+    for x in range(16):
+        for y in range(16):
+            dd = ((x - 7.5) / 6.0) ** 2 + ((y - 8.5) / 3.6) ** 2
+            if dd <= 1:
+                col = e if dd > 0.6 else b
+                if cooked and (x + y) % 4 == 0 and dd < 0.6: col = mix(col, (80, 40, 20), 0.5)
+                T.px(x, y, col, 5)
+    outline(T)
+    return T.img
 EGGS = {"baekrok": ((236, 238, 242), (190, 196, 206), (232, 214, 176)), "bulgae": ((70, 22, 18), (36, 10, 10), (255, 140, 40)),
         "glyptodon": ((108, 78, 52), (70, 48, 30), (156, 120, 80)), "steller_sea_cow": ((92, 86, 82), (60, 56, 54), (150, 140, 126)),
         "mammoth": ((112, 72, 40), (72, 44, 24), (238, 228, 204)), "aurochs": ((40, 30, 26), (22, 16, 14), (226, 214, 186)),
-        "entelodon": ((96, 84, 76), (58, 50, 46), (170, 128, 120)), "irish_elk": ((146, 94, 56), (104, 64, 36), (214, 196, 160))}
+        "entelodon": ((96, 84, 76), (58, 50, 46), (170, 128, 120)), "irish_elk": ((146, 94, 56), (104, 64, 36), (214, 196, 160)),
+        "moa": ((122, 88, 56), (82, 58, 36), (206, 196, 164)), "dodo": ((118, 122, 134), (84, 88, 100), (200, 194, 120)),
+        "ammonite": ((226, 210, 170), (150, 112, 70), (206, 150, 124)), "trilobite": ((96, 84, 72), (58, 50, 44), (140, 126, 104))}
 COOK = [("glyptodon_meat", "cooked_glyptodon_meat"), ("steller_meat", "cooked_steller_meat"), ("mammoth_meat", "cooked_mammoth_meat"),
-        ("aurochs_beef", "cooked_aurochs_beef"), ("entelodon_pork", "cooked_entelodon_pork"), ("elk_venison", "cooked_elk_venison")]
+        ("aurochs_beef", "cooked_aurochs_beef"), ("entelodon_pork", "cooked_entelodon_pork"), ("elk_venison", "cooked_elk_venison"),
+        ("moa_meat", "cooked_moa_meat"), ("dodo_meat", "cooked_dodo_meat"), ("ammonite_meat", "cooked_ammonite_meat")]
+EGG_COOK = [("dodo_egg", "boiled_dodo_egg")]
 
 
 def items():
@@ -477,6 +648,10 @@ LOOT = {
     "aurochs": [pool(f"{NS}:aurochs_beef", 1, 3, smelt=True), pool("minecraft:leather", 0, 2)],
     "entelodon": [pool(f"{NS}:entelodon_pork", 1, 3, smelt=True)],
     "irish_elk": [pool(f"{NS}:elk_venison", 1, 3, smelt=True), pool(f"{NS}:elk_antler", 0, 1), pool("minecraft:leather", 0, 1)],
+    "moa": [pool(f"{NS}:moa_meat", 2, 4, smelt=True), pool("minecraft:feather", 2, 5), pool("minecraft:leather", 1, 2)],
+    "dodo": [pool(f"{NS}:dodo_meat", 1, 2, smelt=True), pool("minecraft:feather", 1, 2)],
+    "ammonite": [pool(f"{NS}:ammonite_meat", 1, 1, smelt=True), pool(f"{NS}:ammonite_shell", 1, 1, looting=False), pool("minecraft:ink_sac", 0, 1)],
+    "trilobite": [pool(f"{NS}:trilobite_shell", 1, 2)],
 }
 SPAWNS = {  # id: (바이옴, 무게, 최소, 최대)
     "baekrok": (["meadow", "cherry_grove"], 2, 1, 1),
@@ -487,6 +662,10 @@ SPAWNS = {  # id: (바이옴, 무게, 최소, 최대)
     "aurochs": (["plains", "sunflower_plains", "forest"], 5, 2, 4),
     "entelodon": (["forest", "birch_forest", "taiga"], 4, 1, 2),
     "irish_elk": (["taiga", "old_growth_pine_taiga", "windswept_forest"], 4, 1, 3),
+    "moa": (["old_growth_birch_forest", "flower_forest", "meadow"], 4, 1, 3),
+    "dodo": (["jungle", "sparse_jungle", "beach"], 6, 2, 4),
+    "ammonite": (["warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean"], 6, 1, 3),
+    "trilobite": (["lukewarm_ocean", "deep_lukewarm_ocean", "ocean", "warm_ocean"], 6, 2, 4),
 }
 
 
@@ -497,7 +676,7 @@ def data():
         wjson(os.path.join(D, "neoforge", "biome_modifier", f"add_{k}_spawns.json"), {
             "type": "neoforge:add_spawns", "biomes": [f"minecraft:{b}" for b in biomes],
             "spawners": {"type": f"{NS}:{k}", "weight": w, "minCount": lo, "maxCount": hi}})
-    for raw, cooked in COOK:
+    for raw, cooked in COOK + EGG_COOK:
         for kind, t in (("smelting", 200), ("smoking", 100), ("campfire_cooking", 600)):
             suffix = "" if kind == "smelting" else f"_from_{kind}"
             wjson(os.path.join(D, "recipe", f"{cooked}{suffix}.json"), {
@@ -511,16 +690,20 @@ def data():
         "result": {"id": "minecraft:candle", "count": 2}})
     for name, ing, res, n in (("white_wool_from_mammoth_wool", "mammoth_wool", "minecraft:white_wool", 2),
                               ("bone_block_from_mammoth_tusk", "mammoth_tusk", "minecraft:bone_block", 2),
-                              ("bone_from_elk_antler", "elk_antler", "minecraft:bone", 4)):
+                              ("bone_from_elk_antler", "elk_antler", "minecraft:bone", 4),
+                              ("bone_meal_from_trilobite_shell", "trilobite_shell", "minecraft:bone_meal", 3)):
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
                                                          "ingredients": [f"{NS}:{ing}"], "result": {"id": res, "count": n}})
+    wjson(os.path.join(D, "recipe", "nautilus_shell_from_ammonite_shell.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
+          "ingredients": [f"{NS}:ammonite_shell"] * 3, "result": {"id": "minecraft:nautilus_shell", "count": 1}})
     root = os.path.join(D, "..")
     fp = os.path.join(root, "neoforge", "data_maps", "item", "furnace_fuels.json")   # 다른 연료(불사조 깃털 등)와 합친다
     fuels = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {"values": {}}
     fuels["values"][f"{NS}:steller_blubber"] = {"burn_time": 2400}
     wjson(fp, fuels)
     raws = [r for r, _ in COOK]
-    for tag, vals in (("raw_meat", raws), ("cooked_meat", [c for _, c in COOK])):
+    raws = [r for r in raws if r != "ammonite_meat"]
+    for tag, vals in (("raw_meat", raws), ("cooked_meat", [c for _, c in COOK if c != "cooked_ammonite_meat"]), ("../eggs", ["dodo_egg"])):
         tp = os.path.join(root, "c", "tags", "item", "foods", f"{tag}.json")
         cur = json.load(open(tp, encoding="utf-8")) if os.path.exists(tp) else {"replace": False, "values": []}
         for v in vals:
@@ -553,6 +736,18 @@ LANG_KO = {
     "tooltip.animalfolklore.mammoth_wool.0": "조합대에 하나 넣으면 흰색 양털 2개",
     "tooltip.animalfolklore.mammoth_tusk.0": "조합대에 하나 넣으면 뼈 블록 2개",
     "tooltip.animalfolklore.elk_antler.0": "조합대에 하나 넣으면 뼈 4개",
+    "entity.animalfolklore.moa": "모아", "item.animalfolklore.moa_spawn_egg": "모아 생성 알",
+    "entity.animalfolklore.dodo": "도도", "item.animalfolklore.dodo_spawn_egg": "도도 생성 알",
+    "entity.animalfolklore.ammonite": "암모나이트", "item.animalfolklore.ammonite_spawn_egg": "암모나이트 생성 알",
+    "entity.animalfolklore.trilobite": "삼엽충", "item.animalfolklore.trilobite_spawn_egg": "삼엽충 생성 알",
+    "item.animalfolklore.moa_meat": "모아 다리살", "item.animalfolklore.cooked_moa_meat": "구운 모아 다리살",
+    "item.animalfolklore.dodo_meat": "도도 고기", "item.animalfolklore.cooked_dodo_meat": "구운 도도 고기",
+    "item.animalfolklore.dodo_egg": "도도 알", "item.animalfolklore.boiled_dodo_egg": "삶은 도도 알",
+    "item.animalfolklore.ammonite_meat": "암모나이트 살", "item.animalfolklore.cooked_ammonite_meat": "구운 암모나이트 살",
+    "item.animalfolklore.ammonite_shell": "암모나이트 껍데기", "item.animalfolklore.trilobite_shell": "삼엽충 껍질",
+    "tooltip.animalfolklore.dodo_egg.0": "도도가 가끔 낳는 알. 화로·훈연기·모닥불에 익히면 삶은 도도 알",
+    "tooltip.animalfolklore.ammonite_shell.0": "조합대에 3개 넣으면 앵무조개 껍데기 1개",
+    "tooltip.animalfolklore.trilobite_shell.0": "조합대에 하나 넣으면 뼛가루 3개",
 }
 LANG_EN = {
     "entity.animalfolklore.baekrok": "Baengnok", "entity.animalfolklore.bulgae": "Bulgae",
@@ -579,6 +774,18 @@ LANG_EN = {
     "tooltip.animalfolklore.mammoth_wool.0": "Craft one into 2 White Wool",
     "tooltip.animalfolklore.mammoth_tusk.0": "Craft one into 2 Bone Blocks",
     "tooltip.animalfolklore.elk_antler.0": "Craft one into 4 Bones",
+    "entity.animalfolklore.moa": "Moa", "item.animalfolklore.moa_spawn_egg": "Moa Spawn Egg",
+    "entity.animalfolklore.dodo": "Dodo", "item.animalfolklore.dodo_spawn_egg": "Dodo Spawn Egg",
+    "entity.animalfolklore.ammonite": "Ammonite", "item.animalfolklore.ammonite_spawn_egg": "Ammonite Spawn Egg",
+    "entity.animalfolklore.trilobite": "Trilobite", "item.animalfolklore.trilobite_spawn_egg": "Trilobite Spawn Egg",
+    "item.animalfolklore.moa_meat": "Raw Moa Drumstick", "item.animalfolklore.cooked_moa_meat": "Cooked Moa Drumstick",
+    "item.animalfolklore.dodo_meat": "Raw Dodo", "item.animalfolklore.cooked_dodo_meat": "Cooked Dodo",
+    "item.animalfolklore.dodo_egg": "Dodo Egg", "item.animalfolklore.boiled_dodo_egg": "Boiled Dodo Egg",
+    "item.animalfolklore.ammonite_meat": "Raw Ammonite", "item.animalfolklore.cooked_ammonite_meat": "Cooked Ammonite",
+    "item.animalfolklore.ammonite_shell": "Ammonite Shell", "item.animalfolklore.trilobite_shell": "Trilobite Shell",
+    "tooltip.animalfolklore.dodo_egg.0": "Laid now and then by dodos. Cook it into a Boiled Dodo Egg",
+    "tooltip.animalfolklore.ammonite_shell.0": "Craft 3 into 1 Nautilus Shell",
+    "tooltip.animalfolklore.trilobite_shell.0": "Craft one into 3 Bone Meal",
 }
 
 

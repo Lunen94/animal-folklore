@@ -135,6 +135,47 @@ final class AncientShapes {
             new P("leg2", "", -3.0f, 13.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 100, 0, 0.0f, 0.0f, 0.0f, false),
             new P("leg3", "", 3.0f, 13.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 11, 3, 112, 0, 0.0f, 0.0f, 0.0f, true),
     });
+    static final Shape MOA = new Shape(128, 64, 10.0f, new P[]{
+            new P("body", "", 0.0f, 10.0f, 0.0f, -4.0f, -4.0f, -6.0f, 8, 8, 12, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("neck", "body", 0.0f, -2.0f, -5.0f, -1.5f, -12.0f, -1.5f, 3, 13, 3, 40, 0, 0.15f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -2.0f, 6.0f, -3.0f, 0.0f, 0.0f, 6, 4, 4, 76, 0, -0.4f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, -4.0f, -7.0f, -2.0f, -2.0f, -4.0f, 4, 3, 5, 96, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("beak", "head", 0.0f, 0.5f, -4.0f, -1.0f, -0.5f, -3.0f, 2, 2, 3, 114, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("legR", "", -2.5f, 14.0f, 0.0f, -1.5f, 0.0f, -1.5f, 3, 10, 3, 52, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("legL", "", 2.5f, 14.0f, 0.0f, -1.5f, 0.0f, -1.5f, 3, 10, 3, 64, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("foot_r", "legR", 0.0f, 10.0f, 0.0f, -2.0f, -1.0f, -3.0f, 4, 1, 4, 0, 20, 0.0f, 0.0f, 0.0f, false),
+            new P("foot_l", "legL", 0.0f, 10.0f, 0.0f, -2.0f, -1.0f, -3.0f, 4, 1, 4, 16, 20, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape DODO = new Shape(128, 64, 4.0f, new P[]{
+            new P("body", "", 0.0f, 16.0f, 0.0f, -4.0f, -4.0f, -5.0f, 8, 8, 10, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("neck", "body", 0.0f, -3.0f, -4.0f, -2.0f, -4.0f, -2.0f, 4, 4, 3, 78, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("wing_r", "body", -4.0f, -2.0f, -1.0f, -1.0f, 0.0f, -2.0f, 1, 4, 5, 36, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("wing_l", "body", 4.0f, -2.0f, -1.0f, 0.0f, 0.0f, -2.0f, 1, 4, 5, 48, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("tail", "body", 0.0f, -3.0f, 5.0f, -2.0f, -2.0f, 0.0f, 4, 4, 2, 106, 0, 0.5f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 10.0f, -6.0f, -2.5f, -4.0f, -3.0f, 5, 5, 4, 60, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("beak", "head", 0.0f, -1.0f, -3.0f, -1.5f, -1.0f, -4.0f, 3, 3, 4, 92, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("hook", "beak", 0.0f, 1.0f, -4.0f, -1.0f, -0.5f, -1.0f, 2, 2, 1, 8, 18, 0.0f, 0.0f, 0.0f, false),
+            new P("legR", "", -2.0f, 20.0f, 0.0f, -1.0f, 0.0f, -1.0f, 2, 4, 2, 118, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("legL", "", 2.0f, 20.0f, 0.0f, -1.0f, 0.0f, -1.0f, 2, 4, 2, 0, 18, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape AMMONITE = new Shape(128, 64, 0.0f, new P[]{
+            new P("shell", "", 0.0f, 19.0f, 0.0f, -2.0f, -5.0f, -2.0f, 4, 9, 9, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("coil", "shell", 0.0f, 0.0f, 0.0f, -2.5f, -3.0f, 0.0f, 5, 5, 5, 26, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 20.0f, -2.0f, -2.5f, -2.0f, -3.0f, 5, 5, 3, 46, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("tentacle0", "head", -1.5f, -0.5f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 62, 0, -0.06f, -0.12f, 0.0f, false),
+            new P("tentacle1", "head", 0.0f, -1.0f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 74, 0, -0.09f, 0.0f, 0.0f, false),
+            new P("tentacle2", "head", 1.5f, -0.5f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 86, 0, -0.06f, 0.12f, 0.0f, false),
+            new P("tentacle3", "head", -1.5f, 1.5f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 98, 0, 0.06f, -0.12f, 0.0f, false),
+            new P("tentacle4", "head", 0.0f, 2.0f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 110, 0, 0.09f, 0.0f, 0.0f, false),
+            new P("tentacle5", "head", 1.5f, 1.5f, -3.0f, -0.5f, -0.5f, -5.0f, 1, 1, 5, 0, 18, 0.06f, 0.12f, 0.0f, false),
+    });
+    static final Shape TRILOBITE = new Shape(128, 64, 0.0f, new P[]{
+            new P("body", "", 0.0f, 23.0f, 0.0f, -3.0f, -1.5f, -4.0f, 6, 2, 9, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("pygidium", "body", 0.0f, 0.0f, 5.0f, -2.5f, -1.0f, 0.0f, 5, 1, 3, 74, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 23.0f, -4.0f, -4.0f, -1.5f, -4.0f, 8, 2, 4, 30, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("antenna_r", "head", -1.5f, -0.5f, -4.0f, -0.5f, -0.5f, -4.0f, 1, 1, 4, 54, 0, 0.0f, 0.4f, 0.0f, false),
+            new P("antenna_l", "head", 1.5f, -0.5f, -4.0f, -0.5f, -0.5f, -4.0f, 1, 1, 4, 64, 0, 0.0f, -0.4f, 0.0f, true),
+    });
 
     static Shape get(String kind) {
         return switch (kind) {
@@ -146,6 +187,10 @@ final class AncientShapes {
             case "aurochs" -> AUROCHS;
             case "entelodon" -> ENTELODON;
             case "irish_elk" -> IRISH_ELK;
+            case "moa" -> MOA;
+            case "dodo" -> DODO;
+            case "ammonite" -> AMMONITE;
+            case "trilobite" -> TRILOBITE;
             default -> throw new IllegalArgumentException(kind);
         };
     }

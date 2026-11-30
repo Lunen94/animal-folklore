@@ -28,10 +28,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 땅에서 기르는 멸종 동물 (글립토돈·매머드·오록스·엔텔로돈·큰뿔사슴 …): 소·돼지처럼 먹이로 꾀고 번식시키고, 잡으면 고기·재료를 준다.
- * 매머드·오록스·엔텔로돈은 때리면 맞서 싸우고, 나머지는 달아난다.
+ * 매머드·오록스·엔텔로돈은 때리면 맞서 싸우고, 나머지는 달아난다. 도도는 5~10분마다 알을 낳는다.
  * 종류별 값은 {@link AncientKind}.
  */
 public class AncientAnimal extends Animal {
+    /** 도도가 다음 알을 낳기까지 (틱). */
+    private int eggTime = 6000 + (int) (Math.random() * 6000);
+
     public AncientAnimal(EntityType<? extends AncientAnimal> type, Level level) {
         super(type, level);
     }
@@ -64,6 +67,16 @@ public class AncientAnimal extends Animal {
     }
 
     @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.kind() == AncientKind.DODO && this.level() instanceof net.minecraft.server.level.ServerLevel level && this.isAlive() && !this.isBaby() && --this.eggTime <= 0) {
+            this.playSound(SoundEvents.CHICKEN_EGG, 1.0f, (this.random.nextFloat() - this.random.nextFloat()) * 0.2f + 0.8f);
+            this.spawnAtLocation(level, new ItemStack(AncientRegistry.DODO_EGG.get()));
+            this.eggTime = 6000 + this.random.nextInt(6000);
+        }
+    }
+
+    @Override
     public boolean isFood(ItemStack stack) {
         return this.kind().food.test(stack);
     }
@@ -82,6 +95,8 @@ public class AncientAnimal extends Animal {
             case AUROCHS -> SoundEvents.COW_AMBIENT;
             case ENTELODON -> SoundEvents.HOGLIN_AMBIENT;
             case IRISH_ELK -> this.random.nextInt(3) == 0 ? SoundEvents.HORSE_AMBIENT : null;
+            case MOA -> SoundEvents.PARROT_AMBIENT;
+            case DODO -> SoundEvents.CHICKEN_AMBIENT;
             default -> null;
         };
     }
@@ -93,6 +108,8 @@ public class AncientAnimal extends Animal {
             case MAMMOTH -> SoundEvents.RAVAGER_HURT;
             case AUROCHS -> SoundEvents.COW_HURT;
             case ENTELODON -> SoundEvents.HOGLIN_HURT;
+            case MOA -> SoundEvents.PARROT_HURT;
+            case DODO -> SoundEvents.CHICKEN_HURT;
             default -> SoundEvents.HORSE_HURT;
         };
     }
@@ -104,6 +121,8 @@ public class AncientAnimal extends Animal {
             case MAMMOTH -> SoundEvents.RAVAGER_DEATH;
             case AUROCHS -> SoundEvents.COW_DEATH;
             case ENTELODON -> SoundEvents.HOGLIN_DEATH;
+            case MOA -> SoundEvents.PARROT_DEATH;
+            case DODO -> SoundEvents.CHICKEN_DEATH;
             default -> SoundEvents.HORSE_DEATH;
         };
     }
@@ -115,6 +134,8 @@ public class AncientAnimal extends Animal {
             case MAMMOTH -> 0.7f;
             case AUROCHS, IRISH_ELK -> 0.8f;
             case ENTELODON -> 1.15f;
+            case MOA -> 0.45f;
+            case DODO -> 0.6f;
             default -> 1.0f;
         };
     }

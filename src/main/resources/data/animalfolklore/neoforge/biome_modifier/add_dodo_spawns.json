@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:beach"
+  ],
+  "spawners": {
+    "type": "animalfolklore:dodo",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

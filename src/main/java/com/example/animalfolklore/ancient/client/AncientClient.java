@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class AncientClient {
     private AncientClient() {}
 
-    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow", "mammoth", "aurochs", "entelodon", "irish_elk"};
+    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow", "mammoth", "aurochs", "entelodon", "irish_elk", "moa", "dodo", "ammonite", "trilobite"};
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -29,6 +29,10 @@ public final class AncientClient {
         event.registerEntityRenderer(AncientRegistry.AUROCHS.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("aurochs")), "aurochs"), "aurochs", 0.7f, 1.3f, false));
         event.registerEntityRenderer(AncientRegistry.ENTELODON.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("entelodon")), "entelodon"), "entelodon", 0.6f, 1.25f, false));
         event.registerEntityRenderer(AncientRegistry.IRISH_ELK.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("irish_elk")), "irish_elk"), "irish_elk", 0.6f, 1.35f, false));
+        event.registerEntityRenderer(AncientRegistry.MOA.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("moa")), "moa"), "moa", 0.5f, 1.5f, false));
+        event.registerEntityRenderer(AncientRegistry.DODO.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("dodo")), "dodo"), "dodo", 0.4f, 1.0f, false));
+        event.registerEntityRenderer(AncientRegistry.AMMONITE.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("ammonite")), "ammonite"), "ammonite", 0.3f, 1.2f, false));
+        event.registerEntityRenderer(AncientRegistry.TRILOBITE.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("trilobite")), "trilobite"), "trilobite", 0.3f, 1.0f, false));
         event.registerEntityRenderer(AncientRegistry.STELLER.get(), ctx -> new EliteRenderer<>(ctx, new AncientModel(ctx.bakeLayer(AncientModel.layer("steller_sea_cow")), "steller_sea_cow"), "steller_sea_cow", 0.8f, 1.8f, false));
     }
 }

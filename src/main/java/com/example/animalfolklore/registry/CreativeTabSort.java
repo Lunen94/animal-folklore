@@ -30,7 +30,7 @@ public final class CreativeTabSort {
     }
 
     static {
-        put(Grade.OTHER, "baekrok bulgae glyptodon steller_sea_cow mammoth aurochs entelodon irish_elk");   // 동물 (가축·동반자)
+        put(Grade.OTHER, "baekrok bulgae glyptodon steller_sea_cow mammoth aurochs entelodon irish_elk moa dodo ammonite trilobite");   // 동물 (가축·동반자)
         put(Grade.NORMAL, "agwi alux ampaengi broom_dokkaebi brownie bu_darya byeoljubu catfish_minister chanterelle chupacabra dokkaebi_fire dvergr egg_ghost eodukshini fly_agaric gaekgwi ghost_sailor ghoul giant_centipede giant_serpent giant_toad gumiho gumiho_clone gusnsae hel_dead jackalope jangseung jiangshi kamaitachi kappa karakasa kikimora kobold korpokkur krasue leprechaun mermaid milk_cap mongdal_ghost muspel_minion nurikabe ovinnik pea_soldier poludnitsa popobawa qalupalik redcap saci siren son_gaksi sunakake_baba tokoloshe upir wendigo");
         put(Grade.ELITE, "anansi asena aswang black_shuck borovik bunyip centaur cheonha_daejanggun curupira dead_captain dokkaebi gu hati jiha_yeojanggun kelpie krampus kui ningen nue nure_onna phoenix pincoya pooka sapsal simurgh skoll troll tsar_gorokh umibozu wanyudo werewolf yongma");
         put(Grade.UPPER_ELITE, "amarok baekdaek basilisk bulgasari caleuche cockatrice draugr fire_rat garm harpy jangsanbeom jeoseung_saja minotaur mokele_mbembe olgoi_khorkhoi roc salamander utturi water_ghost wyvern");
