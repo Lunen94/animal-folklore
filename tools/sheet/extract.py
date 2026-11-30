@@ -54,6 +54,13 @@ for id_,hp,sp,ar,at in re.findall(r'\w+\("(\w+)",\s*([\d.]+),\s*([\d.]+),\s*([\d
             if float(at)>0: e["attrs"]["ATTACK_DAMAGE"]=float(at)
             else: e["attrs"].pop("ATTACK_DAMAGE",None)
             if id_=="mammoth": e["attrs"]["KNOCKBACK_RESISTANCE"]=0.8
+# 니드호그의 일곱 뱀: 능력치는 NidSerpentEntity.Kind (id, 체력, 방어, 공격, 속도, 상급)
+_ns=open(JAVA+"/norse/NidSerpentEntity.java").read()
+for id_,hp,ar,at,sp,up in re.findall(r'\w+\("(\w+)",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*(true|false)\)', _ns):
+    for e in E:
+        if e["id"]==id_:
+            e["attrs"].update(MAX_HEALTH=float(hp),ARMOR=float(ar),ATTACK_DAMAGE=float(at),MOVEMENT_SPEED=float(sp),FOLLOW_RANGE=40.0,KNOCKBACK_RESISTANCE=0.6 if up=="true" else 0.3)
+            e["xp"]=30 if up=="true" else 20
 # 버섯들의 전쟁 (folk("id", w, h) + attributes(health, speed, attack, armor))
 _mr=open(JAVA+"/mushroom/MushroomRegistry.java").read()
 for id_,w,h in re.findall(r'folk\("(\w+)",\s*([\d.]+)f,\s*([\d.]+)f\)', _mr):
