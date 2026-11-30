@@ -50,6 +50,7 @@ F = ids[ids.index("son_gaksi"):ids.index("giant_toad") + 1]
 U = ids[ids.index("utturi"):ids.index("garm") + 1]
 W = ids[ids.index("karakasa"):ids.index("qalupalik") + 1]
 N = ids[ids.index("dvergr"):ids.index("sleipnir") + 1]
+AN = ids[ids.index("baekrok"):ids.index("trilobite") + 1]
 
 NORSE = """### 북유럽 (네더) — 일반급 3 · 중간보스급 5 · 사방신급 3 · 신급 1 (+ 상급 엘리트 가름, 엘리트 스콜·하티)
 네더에 신화의 인물들이 삽니다. 보스는 **직접 만든 물건**으로 불러내거나 구조물에서 만나며, 재료는 서로 이어져 있어요.
@@ -74,7 +75,9 @@ block = "\n".join([START, "", group("켈리트 — 엘리트급 18종", "엘리�
                    group("한국 민속 — 일반급 11종", "귀신·도깨비·구렁이처럼 한국 설화에서 온 흔한 몹입니다.", F),
                    group("새 상급 엘리트 — 7종", "체력 200~280. 드롭은 상급 엘리트 재료입니다.", U),
                    group("세계 요정 — 일반급 15종", "세계 곳곳의 작은 요정·요괴입니다. 우호·중립인 몹도 섞여 있어요.", W),
-                   NORSE + "\n".join(entry(i) for i in N) + "\n", END, ""])
+                   NORSE + "\n".join(entry(i) for i in N) + "\n",
+                   group("멸종·설화 동물 — 12종", "가축처럼 먹이로 꾀어 번식시키고 고기·재료를 얻거나(글립토돈·스텔러바다소·매머드·오록스·엔텔로돈·큰뿔사슴·모아·도도), 길들여 같이 다니는(백록·불개) 동물, 그리고 따뜻한 바다의 옛 생물(암모나이트·삼엽충)입니다. 새끼는 절반 크기로 태어납니다. 삽살개도 길들인 둘에게 뼈를 주면 새끼를 낳습니다.", AN),
+                   END, ""])
 
 p = ROOT + "/README.md"
 s = open(p, encoding="utf-8").read()

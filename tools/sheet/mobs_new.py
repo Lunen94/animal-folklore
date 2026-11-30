@@ -3,7 +3,8 @@
 # id: (성향, 기원, 출현 조건, 면역·저항, 주요 능력·공격, 거는 상태 효과, 약점·공략)
 import os, re
 
-BK = {"plains": "평원", "meadow": "초원", "sunflower_plains": "해바라기 평원", "cherry_grove": "벚나무 숲", "forest": "숲", "birch_forest": "자작나무 숲",
+BK = {"cold_ocean": "차가운 바다", "deep_cold_ocean": "깊고 차가운 바다", "frozen_ocean": "얼어붙은 바다", "deep_frozen_ocean": "깊고 얼어붙은 바다", "warm_ocean": "따뜻한 바다", "lukewarm_ocean": "미지근한 바다", "deep_lukewarm_ocean": "깊고 미지근한 바다", "ocean": "바다", "jungle": "정글", "sparse_jungle": "듬성듬성한 정글", "beach": "해변", "flower_forest": "꽃 숲", "old_growth_birch_forest": "오래된 자작나무 숲", "savanna_plateau": "사바나 고원", "wooded_badlands": "나무가 우거진 악지", "crimson_forest": "진홍빛 숲", "nether_wastes": "네더 황무지",
+      "plains": "평원", "meadow": "초원", "sunflower_plains": "해바라기 평원", "cherry_grove": "벚나무 숲", "forest": "숲", "birch_forest": "자작나무 숲",
       "dark_forest": "어두운 숲", "taiga": "타이가", "badlands": "악지", "wooded_badlands": "나무가 우거진 악지", "eroded_badlands": "침식된 악지",
       "savanna": "사바나", "savanna_plateau": "사바나 고원", "windswept_savanna": "바람 부는 사바나", "river": "강", "beach": "해변", "windswept_hills": "바람 부는 언덕",
       "windswept_forest": "바람 부는 숲", "jagged_peaks": "뾰족한 봉우리", "stony_peaks": "돌 봉우리", "swamp": "늪", "mangrove_swamp": "맹그로브 늪",
@@ -18,7 +19,7 @@ BK = {"plains": "평원", "meadow": "초원", "sunflower_plains": "해바라기 
 M2 = {
  # ---------------------------------------------------------------- 켈리트 (엘리트) 18종
  "sapsal": ("우호", "한국 (귀신을 쫓는 토종개)", "-", "",
-    "뼈로 길들임(1/3) / 길들이면 따라다니며 주인을 지킴, 웅크려 우클릭하면 앉기 / 귀신 계열(태그 ghosts: 손각시·몽달귀신·객귀·아귀·달걀귀신·물귀신·구울 등)과 좀비·스켈레톤 같은 적대 언데드를 먼저 물고 귀신에게 피해 2배 / 삽살개 방어구를 입힐 수 있음(방어 +12·강도 +3·체력 +20)", "", "-"),
+    "뼈로 길들임(1/3) / 길들이면 따라다니며 주인을 지킴, 웅크려 우클릭하면 앉기 / 길들인 둘에게 뼈를 주면(체력이 가득할 때) 새끼, 새끼도 주인을 따름 / 귀신 계열(태그 ghosts: 손각시·몽달귀신·객귀·아귀·달걀귀신·물귀신·구울 등)과 좀비·스켈레톤 같은 적대 언데드를 먼저 물고 귀신에게 피해 2배 / 삽살개 방어구를 입힐 수 있음(방어 +12·강도 +3·체력 +20)", "", "-"),
  "dokkaebi": ("중립", "한국 (뿔 하나에 방망이를 든 장난꾸러기 거인)", "밤", "",
     "건드리면 싸움: 6초마다 방망이로 땅 내리치기(4블록 충격파 8 + 공중으로 튕김) / 메밀묵을 건네면 5분 동안 싸움을 멈춤", "", "메밀묵으로 달래기"),
  "jiha_yeojanggun": ("중립", "한국 (마을 어귀 장승 한 쌍)", "천하대장군과 함께 둘이 나옴", "움직이지 못하고 밀리지 않음",
@@ -160,9 +161,35 @@ M2 = {
     "갑판을 오가다가 배가 붙으면 상대 배로 넘어와 싸움(구리 커틀러스) / 바다에 빠지면 안개가 되어 배로 돌아감 / 반투명한 유령 모습(다리 대신 연기 꼬리)", "", "-"),
  "dead_captain": ("적대", "칠레 칠로에 섬 설화 (칼레우체의 망자 선장)", "칼레우체 갑판 위", "넉백 저항 60%",
     "갑판을 오가다가 배가 붙으면 넘어와 싸움(다이아몬드급 커틀러스) / 마구잡이 휘젓기: 가끔 2초 동안 미친 듯이 뛰며 둘레 3.5블록을 0.25초마다 벰(6 + 밀침)", "", "휘젓는 2초 동안 거리 두기"),
+ # 멸종·설화 동물 (가축·동반자)
+ "baekrok": ("우호 (동반자)", "한국 설화 (한라산 백록담의 흰 사슴, 신선이 탄다)", "", "",
+    "산삼으로 길들임(1/3) / 싸우지 않고 달아남 / 길들이면 따라다니고, 곁(10블록)의 주인에게 5초마다 재생 I / 10~20분마다 녹용을 떨어뜨림 / 사과로 번식·회복, 새끼도 주인을 따름", "", "-"),
+ "bulgae": ("중립 (동반자)", "한국 설화 (가막나라 임금의 개, 해·달을 물려다 일식·월식을 냄)", "", "불 면역",
+    "블레이즈 막대로 길들임(1/3) / 길들이면 따라다니며 주인이 때린 상대·주인을 때린 상대를 묾 / 문 상대에게 불 4초 / 몸에서 불티가 남 / 고기로 번식·회복", "불붙음", "물"),
+ "glyptodon": ("우호 (가축)", "멸종 동물 (남미의 거대 아르마딜로, 1만 년 전)", "", "방어 12",
+    "달콤한 열매로 꾀고 번식 / 맞으면 달아남", "", "-"),
+ "steller_sea_cow": ("우호 (가축)", "멸종 동물 (베링 해의 거대 바다소, 1768년 멸종)", "", "숨 막히지 않음",
+    "차가운 바다를 느릿느릿 헤엄침 / 다시마로 꾀고 번식 / 물 밖에선 거의 못 움직임", "", "-"),
+ "mammoth": ("중립 (가축)", "멸종 동물 (털매머드, 빙하기)", "", "넉백 저항 80%",
+    "밀로 꾀고 번식 / 때리면 맞서 싸움(10)", "", "-"),
+ "aurochs": ("중립 (가축)", "멸종 동물 (집소의 야생 조상, 1627년 멸종)", "", "",
+    "밀로 꾀고 번식 / 때리면 맞서 싸움(6)", "", "-"),
+ "entelodon": ("중립 (가축)", "멸종 동물 (지옥 돼지라 불린 거대 잡식 짐승)", "", "",
+    "당근·감자·비트로 꾀고 번식 / 때리면 맞서 싸움(6)", "", "-"),
+ "irish_elk": ("우호 (가축)", "멸종 동물 (큰뿔사슴, 뿔 폭 3.6m)", "", "",
+    "밀로 꾀고 번식 / 맞으면 달아남", "", "-"),
+ "moa": ("우호 (가축)", "멸종 동물 (뉴질랜드의 날지 못하는 거대 새)", "", "",
+    "사과·달콤한 열매로 꾀고 번식 / 맞으면 달아남", "", "-"),
+ "dodo": ("우호 (가축)", "멸종 동물 (모리셔스의 날지 못하는 새, 1681년 멸종)", "", "",
+    "수박 조각·씨앗으로 꾀고 번식 / 5~10분마다 도도 알을 낳음 / 맞으면 달아남", "", "-"),
+ "ammonite": ("우호", "멸종 동물 (감긴 껍데기의 두족류)", "", "물속 호흡",
+    "물고기처럼 떠다님 / 양동이로 뜰 수 없음", "", "-"),
+ "trilobite": ("우호", "멸종 동물 (고생대 바다 바닥의 절지동물)", "", "물속 호흡, 방어 2",
+    "바닥에 붙어 지내다 가끔 기어 옮김(가까이 가면 자주) / 양동이로 뜰 수 없음", "", "-"),
 }
 
-EN2 = {"sapsal": "Sapsal", "dokkaebi": "Dokkaebi", "jiha_yeojanggun": "Jiha Yeojanggun", "cheonha_daejanggun": "Cheonha Daejanggun", "yongma": "Yongma",
+EN2 = {"baekrok": "Baengnok", "bulgae": "Bulgae", "glyptodon": "Glyptodon", "steller_sea_cow": "Steller's Sea Cow", "mammoth": "Mammoth", "aurochs": "Aurochs", "entelodon": "Entelodon", "irish_elk": "Irish Elk", "moa": "Moa", "dodo": "Dodo", "ammonite": "Ammonite", "trilobite": "Trilobite",
+       "sapsal": "Sapsal", "dokkaebi": "Dokkaebi", "jiha_yeojanggun": "Jiha Yeojanggun", "cheonha_daejanggun": "Cheonha Daejanggun", "yongma": "Yongma",
        "wanyudo": "Wanyudo", "kui": "Kui", "nure_onna": "Nure-onna", "centaur": "Centaur", "black_shuck": "Black Shuck", "pooka": "Pooka", "krampus": "Krampus",
        "curupira": "Curupira", "aswang": "Aswang", "bunyip": "Bunyip", "gu": "Gu (Poison Jar)", "skoll": "Skoll", "hati": "Hati",
        "son_gaksi": "Son Gaksi", "mongdal_ghost": "Mongdal Ghost", "broom_dokkaebi": "Broom Dokkaebi", "ampaengi": "Ampaengi", "agwi": "Agwi", "jangseung": "Jangseung",
@@ -175,7 +202,7 @@ EN2 = {"sapsal": "Sapsal", "dokkaebi": "Dokkaebi", "jiha_yeojanggun": "Jiha Yeoj
 
 ORDER2 = list(M2)
 
-_GR = {"NORMAL": "일반급", "ELITE": "엘리트급", "UPPER_ELITE": "상급 엘리트급", "MIDBOSS": "중간보스급", "GUARDIAN": "사방신급", "GOD": "신급"}
+_GR = {"OTHER": "동물", "NORMAL": "일반급", "ELITE": "엘리트급", "UPPER_ELITE": "상급 엘리트급", "MIDBOSS": "중간보스급", "GUARDIAN": "사방신급", "GOD": "신급"}
 _DEF_XP = {"일반급": 5, "엘리트급": 20, "상급 엘리트급": 30, "중간보스급": 150, "사방신급": 500, "신급": 1000}
 
 
@@ -220,6 +247,23 @@ def tier_row(root, mid, e, gmap):
 # ---------------------------------------------------------------- 아이템 설명 보충 (정리표 '아이템' 시트에 없던 것)
 # id: (분류, 착용 칸/쓰임, 얻는 곳, 효과·능력치)
 IT2 = {
+ "baekrok_velvet": ("음식 (보약)", "먹기", "길들인 백록이 10~20분마다 떨어뜨림", "재생 II 10초, 배불러도 먹음, 영양 2"),
+ "dodo_egg": ("재료 (알)", "익히기", "도도가 5~10분마다 낳음", "화로·훈연기·모닥불에 익히면 삶은 도도 알. c:eggs 태그"),
+ "boiled_dodo_egg": ("음식", "먹기", "도도 알을 익힘", "영양 5"),
+ "glyptodon_meat": ("음식 (날것)", "먹기", "글립토돈", "영양 3, 익히면 구운 글립토돈 고기"), "cooked_glyptodon_meat": ("음식", "먹기", "글립토돈 고기를 익힘", "영양 8"),
+ "steller_meat": ("음식 (날것)", "먹기", "스텔러바다소", "영양 3, 익히면 구운 바다소 고기"), "cooked_steller_meat": ("음식", "먹기", "바다소 고기를 익힘", "영양 9"),
+ "mammoth_meat": ("음식 (날것)", "먹기", "매머드", "영양 4, 익히면 구운 매머드 고기"), "cooked_mammoth_meat": ("음식", "먹기", "매머드 고기를 익힘", "영양 10"),
+ "aurochs_beef": ("음식 (날것)", "먹기", "오록스", "영양 3, 익히면 오록스 스테이크"), "cooked_aurochs_beef": ("음식", "먹기", "오록스 고기를 익힘", "영양 8"),
+ "entelodon_pork": ("음식 (날것)", "먹기", "엔텔로돈", "영양 3, 익히면 구운 엔텔로돈 고기"), "cooked_entelodon_pork": ("음식", "먹기", "엔텔로돈 고기를 익힘", "영양 8"),
+ "elk_venison": ("음식 (날것)", "먹기", "큰뿔사슴", "영양 3, 익히면 구운 사슴 고기"), "cooked_elk_venison": ("음식", "먹기", "사슴 고기를 익힘", "영양 7"),
+ "moa_meat": ("음식 (날것)", "먹기", "모아", "영양 3, 익히면 구운 모아 다리살"), "cooked_moa_meat": ("음식", "먹기", "모아 다리살을 익힘", "영양 8"),
+ "dodo_meat": ("음식 (날것)", "먹기", "도도", "영양 2, 익히면 구운 도도 고기"), "cooked_dodo_meat": ("음식", "먹기", "도도 고기를 익힘", "영양 6"),
+ "ammonite_meat": ("음식 (날것)", "먹기", "암모나이트", "영양 2, 익히면 구운 암모나이트 살"), "cooked_ammonite_meat": ("음식", "먹기", "암모나이트 살을 익힘", "영양 6"),
+ "glyptodon_scute": ("동물 재료", "", "글립토돈", "조합: 1개 → 아르마딜로 인갑 2"),
+ "steller_blubber": ("동물 재료 / 연료", "화로 연료", "스텔러바다소", "화로 연료(아이템 12개), 실과 함께 초 2"),
+ "mammoth_wool": ("동물 재료", "", "매머드", "조합: 1개 → 흰색 양털 2"), "mammoth_tusk": ("동물 재료", "", "매머드", "조합: 1개 → 뼈 블록 2"),
+ "elk_antler": ("동물 재료", "", "큰뿔사슴", "조합: 1개 → 뼈 4"),
+ "ammonite_shell": ("동물 재료", "", "암모나이트", "조합: 3개 → 앵무조개 껍데기 1"), "trilobite_shell": ("동물 재료", "", "삼엽충", "조합: 1개 → 뼛가루 3"),
  "kraken_ink": ("몹 재료 (중간보스)", "", "크라켄 (2~4)", ""),
  "imugi_fang": ("몹 재료 (사방신급)", "대장장이 작업대", "이무기", ""),
  "imugi_hide": ("몹 재료 (사방신급)", "대장장이 작업대", "이무기", ""),

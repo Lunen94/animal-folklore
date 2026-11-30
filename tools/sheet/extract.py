@@ -11,7 +11,7 @@ def iname(full):
 # entities (설화 몹만: 바다 먹거리 물고기는 뺀다)
 FISH={"mackerel","spanish_mackerel","tuna","prawn","scallop"}
 E=[]
-for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java","aspido/AspidoRegistry.java","kraken/KrakenRegistry.java","imugi/ImugiRegistry.java","caleuche/CaleucheRegistry.java","midboss/MidbossRegistry.java","ghoul/GhoulRegistry.java","nightfolk/NightfolkRegistry.java","legend/LegendRegistry.java","beast/BeastRegistry.java","peril/PerilRegistry.java","friend/FriendRegistry.java"):
+for reg in ("registry/ModEntities.java","sea/SeaMobs.java","palace/PalaceRegistry.java","qilin/QilinRegistry.java","aspido/AspidoRegistry.java","kraken/KrakenRegistry.java","imugi/ImugiRegistry.java","caleuche/CaleucheRegistry.java","midboss/MidbossRegistry.java","ghoul/GhoulRegistry.java","nightfolk/NightfolkRegistry.java","legend/LegendRegistry.java","beast/BeastRegistry.java","peril/PerilRegistry.java","friend/FriendRegistry.java"):
     ents=open(JAVA+"/"+reg).read()
     for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*(?:builder|b) -> (?:builder|b)\.sized\(([^)]*)\)([^;]*);', ents, re.S):
         id_,cls,cat,size,rest=m.groups()
@@ -28,7 +28,7 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","sea/SeaRegistry.java
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
                       fire="fireImmune" in rest,attrs=attrs,xpr=int(_x.group(1)) if _x else None))
 # 신규 레지스트리 (mob("id", Cls::new, MobCategory.X, w, h, eye[, fire]) 형태)
-for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java"):
+for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java","ancient/AncientRegistry.java"):
     src_r=open(JAVA+"/"+reg).read()
     for m in re.finditer(r'= mob\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f(?:,\s*(true|false))?\)', src_r):
         id_,cls,cat,w,h,eye,fi=m.groups()
@@ -45,6 +45,15 @@ for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","uelite/Ueli
             attrs.update(MAX_HEALTH=float(mb.group(1)),ARMOR=float(mb.group(2)),ATTACK_DAMAGE=float(mb.group(3)),MOVEMENT_SPEED=float(mb.group(4)),KNOCKBACK_RESISTANCE=1.0,FOLLOW_RANGE=64.0,STEP_HEIGHT=1.5)
         xp=re.search(r"xpReward\s*=\s*(\d+)", src)
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=float(w),h=float(h),fire=(fi=="true"),attrs=attrs,xp=int(xp.group(1)) if xp else None))
+# 멸종·설화 동물: 능력치는 AncientKind 열거형 (id, 체력, 속도, 방어, 공격, …)
+_ak=open(JAVA+"/ancient/AncientKind.java").read()
+for id_,hp,sp,ar,at in re.findall(r'\w+\("(\w+)",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),', _ak):
+    for e in E:
+        if e["id"]==id_:
+            e["attrs"].update(MAX_HEALTH=float(hp),MOVEMENT_SPEED=float(sp),ARMOR=float(ar))
+            if float(at)>0: e["attrs"]["ATTACK_DAMAGE"]=float(at)
+            else: e["attrs"].pop("ATTACK_DAMAGE",None)
+            if id_=="mammoth": e["attrs"]["KNOCKBACK_RESISTANCE"]=0.8
 # 버섯들의 전쟁 (folk("id", w, h) + attributes(health, speed, attack, armor))
 _mr=open(JAVA+"/mushroom/MushroomRegistry.java").read()
 for id_,w,h in re.findall(r'folk\("(\w+)",\s*([\d.]+)f,\s*([\d.]+)f\)', _mr):
@@ -109,7 +118,7 @@ for p in sorted(glob.glob(RES+"/data/animalfolklore/recipe/*.json")):
         pat="대장장이 작업대"; keys=(f"견본={ingname(d['template'])}, " if d.get("template") else "")+f"바탕={ingname(d['base'])}, 더할 것={ingname(d['addition'])}"
     R.append(dict(file=os.path.basename(p),type=t,result=rid,rname=iname(rid),count=n,ings=ings,pattern=pat,keys=keys))
 items=[]
-for reg in ("registry/ModItems.java","sea/SeaRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java","aspido/AspidoRegistry.java","pet/PetRegistry.java","midboss/MidbossRegistry.java"):
+for reg in ("registry/ModItems.java","ancient/AncientRegistry.java","sea/SeaMobs.java","palace/PalaceRegistry.java","mushroom/MushroomRegistry.java","qilin/QilinRegistry.java","gear/GearRegistry.java","aspido/AspidoRegistry.java","pet/PetRegistry.java","midboss/MidbossRegistry.java"):
     items+=re.findall(r'(?:register\w*Item|wardPiece|\bpiece|\bfood|\bbucket)\("(\w+)"', open(JAVA+"/"+reg).read())
 seen=set(items)
 for k in ko:

@@ -261,7 +261,7 @@ for _id in _mn.ORDER2:
 EN.update(_mn.EN2)
 ORDER += _mn.ORDER2
 # 등급 높은 순으로 정렬 (같은 등급 안에서는 기존 순서 유지)
-_RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트급": 3, "엘리트급": 4, "일반급": 5}
+_RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트급": 3, "엘리트급": 4, "일반급": 5, "동물": 6}
 _bad = [m for m in ORDER if M[m][0] not in _RANK]
 assert not _bad, _bad
 ORDER.sort(key=lambda m: _RANK[M[m][0]])
@@ -515,7 +515,7 @@ EFF = [
 # ------------------------------------------------------------------ 시트 만들기
 F = "Arial"
 HEAD = PatternFill("solid", fgColor="1F3A5F")
-TIER_FILL = {"신급": "E8D5F5", "사방신급": "F8D7DA", "중간보스급": "FFE5CC", "상급 엘리트급": "FFEFB0", "엘리트급": "FFF8DA", "일반급": "FFFFFF"}
+TIER_FILL = {"신급": "E8D5F5", "사방신급": "F8D7DA", "중간보스급": "FFE5CC", "상급 엘리트급": "FFEFB0", "엘리트급": "FFF8DA", "일반급": "FFFFFF", "동물": "E2F0D9"}
 thin = Side(style="thin", color="C8C8C8")
 BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 wb = Workbook()
@@ -819,7 +819,7 @@ ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
 ws["A5"] = "등급 \\ 성향"
-tiers = ["신급", "사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급"]
+tiers = ["신급", "사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급", "동물"]
 disp = ["우호", "중립", "적대"]
 for j, d in enumerate(disp):
     ws.cell(5, 2 + j, d)
@@ -830,16 +830,17 @@ for i, t in enumerate(tiers):
     ws.cell(r, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
     for j, d in enumerate(disp):
         col = get_column_letter(2 + j)
-        ws.cell(r, 2 + j, f'=COUNTIFS(몬스터!$C$2:$C${n},$A{r},몬스터!$D$2:$D${n},{col}$5)')
+        ws.cell(r, 2 + j, f'=COUNTIFS(몬스터!$C$2:$C${n},$A{r},몬스터!$D$2:$D${n},{col}$5&"*")')   # "우호 (가축)"처럼 괄호 붙은 성향도 셈
     ws.cell(r, 5, f"=SUM(B{r}:D{r})")
-ws.cell(12, 1, "합계")
+_tot = 6 + len(tiers)
+ws.cell(_tot, 1, "합계")
 for j in range(4):
     col = get_column_letter(2 + j)
-    ws.cell(12, 2 + j, f"=SUM({col}6:{col}11)")
-for row in ws.iter_rows(min_row=5, max_row=12, max_col=5):
+    ws.cell(_tot, 2 + j, f"=SUM({col}6:{col}{_tot - 1})")
+for row in ws.iter_rows(min_row=5, max_row=_tot, max_col=5):
     for c in row:
         c.border = BORDER
-        c.font = Font(name=F, bold=c.row in (5, 12) or c.column == 1)
+        c.font = Font(name=F, bold=c.row in (5, _tot) or c.column == 1)
         c.alignment = Alignment(horizontal="center")
 for c in ws[5][:5]:
     c.fill = HEAD
@@ -864,7 +865,8 @@ for i, (t, d) in enumerate([("신급", "사방신 위의 신수, 체력 2400~300
                             ("중간보스급", "체력 300 이상 (해태 320)"),
                             ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩 (주작: 화서·살라만더, 백호: 불가사리·장산범, 현무: 드라우그·물귀신, 청룡: 라이주·하피)"),
                             ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
-                            ("일반급", "자주 나오는 몹 (체력 6~22)")]):
+                            ("일반급", "자주 나오는 몹 (체력 6~22)"),
+                            ("동물", "멸종·설화 동물: 가축처럼 기르거나(번식·고기) 같이 다니는 동물")]):
     ws.cell(25 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
     ws.cell(25 + i, 1).font = Font(name=F)
     ws.cell(25 + i, 2, d).font = Font(name=F)
