@@ -38,7 +38,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 
 /**
- * 슬레이프니르 — 오딘이 타는 여덟 다리의 회색 말. 따로 나오지 않고 오딘의 신전에서 오딘을 태우고 있다.
+ * 슬레이프니르 — 오딘이 타는 여덟 다리의 회색 말. 로키의 자식으로 형제 펜리르·요르문간드·헬처럼 중간보스급(체력 400 · 방어 14). 따로 나오지 않고 오딘의 신전에서 오딘을 태우고 있다.
  * 오딘을 이기면 이긴 사람의 말이 된다(안장을 얹어 탄다). 매우 빠르고, 두 칸 높이를 그냥 오르며, 떨어져도 다치지 않는다. 불에 타지 않는다.
  */
 public class SleipnirEntity extends AbstractHorse implements com.example.animalfolklore.kelite.EliteVisual {
@@ -48,7 +48,7 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.ARMOR, 10.0)
+        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 400.0).add(Attributes.ARMOR, 14.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.42).add(Attributes.JUMP_STRENGTH, 1.1).add(Attributes.STEP_HEIGHT, 2.0).add(Attributes.SAFE_FALL_DISTANCE, 64.0);
     }
 
