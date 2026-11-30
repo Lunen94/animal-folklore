@@ -36,8 +36,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * 핀코야 (칠레 칠로에 설화): 바다의 여성 정령. 바닷가에서 춤을 추는데, <b>바다를 보고 추면 풍어</b>, <b>뭍을 보고 추면 흉어</b>.
  * <ul>
  *   <li>해변·돌 해안에서 <b>새벽이나 해 질 녘</b>에 가끔 물가에 나타나 1분 동안 춤춘다 (우호, 다치지 않는다).</li>
- *   <li>바다를 보고 추면(4번 중 3번): 15초마다 앞바다에 물고기 떼(고등어·삼치·대하·가리비·대구·연어)가 몰려오고
- *       바다 바닥에 키조개·전복이 생긴다. 춤이 끝나면 곁의 사람에게 행운 10분 (낚시가 잘 된다).
+ *   <li>바다를 보고 추면(4번 중 3번): 15초마다 앞바다에 물고기 떼(대구·연어)가 몰려온다.
+ *       춤이 끝나면 곁의 사람에게 행운 10분 (낚시가 잘 된다).
  *       간단한 농작물 모드가 있으면 생멸치·생새우도 풍족해진다 ({@link PincoyaFarmingCompat}).</li>
  *   <li>뭍을 보고 추면: 곁의 물고기가 달아나고, 곁의 사람에게 불운 5분.</li>
  *   <li>때리면 춤을 멈추고 물거품이 되어 사라진다 (축복도 없다).</li>
@@ -154,10 +154,9 @@ public class PincoyaEntity extends PathfinderMob {
         return null;
     }
 
-    /** 풍어: 물고기 떼가 몰려오고 바닥에 조개가 생긴다. */
+    /** 풍어: 물고기 떼가 몰려온다. */
     private void bounty(ServerLevel level) {
-        List<EntityType<? extends Mob>> fish = List.of(SeaRegistry.MACKEREL.get(), SeaRegistry.SPANISH_MACKEREL.get(), SeaRegistry.PRAWN.get(),
-                SeaRegistry.SCALLOP.get(), EntityType.COD, EntityType.SALMON);
+        List<EntityType<? extends Mob>> fish = List.of(EntityType.COD, EntityType.SALMON);
         for (int school = 0; school < 2; school++) {
             BlockPos at = this.seaSpot(level, 6, 18);
             if (at == null) continue;
@@ -168,13 +167,6 @@ public class PincoyaEntity extends PathfinderMob {
                 if (level.getFluidState(p).is(FluidTags.WATER)) type.spawn(level, p, EntitySpawnReason.MOB_SUMMONED);
             }
             level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, at.getX() + 0.5, at.getY() + 2, at.getZ() + 0.5, 30, 1.0, 1.0, 1.0, 0.1);
-        }
-        for (int i = 0; i < 3; i++) {
-            BlockPos at = this.seaSpot(level, 4, 14);
-            if (at == null) continue;
-            var block = this.random.nextBoolean() ? SeaRegistry.PEN_SHELL.get() : SeaRegistry.ABALONE.get();
-            var state = block.defaultBlockState().setValue(ShellfishBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(this.random));
-            if (level.getBlockState(at).is(Blocks.WATER) && state.canSurvive(level, at)) level.setBlockAndUpdate(at, state);
         }
         PincoyaFarmingCompat.leap(this, level, this.seaSpot(level, 5, 10));   // 간단한 농작물 모드가 있으면 생멸치·생새우도 튀어 오른다
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.2, this.getZ(), 12, 0.6, 0.6, 0.6, 0.0);

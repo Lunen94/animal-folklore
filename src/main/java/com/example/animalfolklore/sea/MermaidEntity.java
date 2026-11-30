@@ -120,9 +120,7 @@ public class MermaidEntity extends PathfinderMob {
     }
 
     private static boolean isFish(ItemStack stack) {
-        return stack.is(ItemTags.FISHES) || stack.is(SeaRegistry.MACKEREL_RAW.get()) || stack.is(SeaRegistry.SPANISH_MACKEREL_RAW.get())
-                || stack.is(SeaRegistry.TUNA_RAW.get()) || stack.is(SeaRegistry.PRAWN_RAW.get()) || stack.is(SeaRegistry.SCALLOP_RAW.get())
-                || stack.is(SeaRegistry.MACKEREL_COOKED.get()) || stack.is(SeaRegistry.SPANISH_MACKEREL_COOKED.get()) || stack.is(SeaRegistry.TUNA_COOKED.get());
+        return stack.is(ItemTags.FISHES);
     }
 
     @Override

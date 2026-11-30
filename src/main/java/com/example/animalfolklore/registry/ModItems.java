@@ -574,7 +574,6 @@ public final class ModItems {
                 output.accept(THATCH.get());
                 output.accept(THATCH_STAIRS.get());
                 output.accept(THATCH_SLAB.get());
-                for (var it : com.example.animalfolklore.sea.SeaRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.sea.SeaMobs.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.palace.PalaceRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.mushroom.MushroomRegistry.tabItems()) output.accept(it.get());

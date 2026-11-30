@@ -36,7 +36,6 @@ public final class CreativeTabSort {
         put(Grade.MIDBOSS, "sleipnir jormungandr surtr fenrir hel aspidochelone bifang garuda haetae humbaba hundun kraken luwu qiongqi raiju taotie taowu");
         put(Grade.GUARDIAN, "nidhogg loki azure_dragon black_tortoise imugi thor vermilion_bird white_tiger");
         put(Grade.GOD, "divine_dragon dragon_king odin qilin shun");
-        put(Grade.OTHER, "mackerel prawn scallop spanish_mackerel tuna");
     }
 
     private CreativeTabSort() {}

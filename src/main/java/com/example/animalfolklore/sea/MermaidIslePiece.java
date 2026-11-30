@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * <pre>
  *   가운데 바위 언덕(돌·안산암·이끼 낀 조약돌, S+5까지) → 풀밭(S+2) → 모래 해변(S) → 얕은 모래 여울(S-2) → 비탈(S-4)
  *   둘레 반경 12쯤에 인어가 걸터앉는 바위 3개(물 높이와 같은 높이), 해변 한쪽에 야자수 한 그루.
- *   물속 바닥엔 해초·바다 피클·키조개·전복. 처음 생길 때 인어 3마리가 둘레에 산다.
+ *   물속 바닥엔 해초·바다 피클. 처음 생길 때 인어 3마리가 둘레에 산다.
  * </pre>
  */
 public class MermaidIslePiece extends StructurePiece {
@@ -113,8 +113,6 @@ public class MermaidIslePiece extends StructurePiece {
                     if (!level.getFluidState(p).isEmpty()) {
                         if (roll < 14) level.setBlock(p, Blocks.SEAGRASS.defaultBlockState(), 2);
                         else if (roll < 17) level.setBlock(p, Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.PICKLES, 1 + (roll & 3)), 2);
-                        else if (roll < 19) level.setBlock(p, SeaRegistry.PEN_SHELL.get().defaultBlockState().setValue(ShellfishBlock.FACING, Direction.from2DDataValue(roll & 3)), 2);
-                        else if (roll < 21) level.setBlock(p, SeaRegistry.ABALONE.get().defaultBlockState().setValue(ShellfishBlock.FACING, Direction.from2DDataValue(roll & 3)), 2);
                     }
                 } else if (top > S && r >= 3.5 && level.getBlockState(p).isAir()) {
                     if (roll < 18) level.setBlock(p, Blocks.SHORT_GRASS.defaultBlockState(), 2);
