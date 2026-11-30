@@ -1491,5 +1491,21 @@
   "message.animalfolklore.sleipnir.arrive": "Sleipnir crosses between worlds and lands before Odin's throne",
   "message.animalfolklore.sleipnir.back": "Sleipnir returns to where you set out",
   "key.animalfolklore.sleipnir_warp": "Sleipnir World Leap (while riding)",
-  "key.category.animalfolklore.norse": "Animal Folklore: Norse"
+  "key.category.animalfolklore.norse": "Animal Folklore: Norse",
+  "entity.animalfolklore.goinn": "Góinn",
+  "item.animalfolklore.goinn_spawn_egg": "Góinn Spawn Egg",
+  "entity.animalfolklore.moinn": "Móinn",
+  "item.animalfolklore.moinn_spawn_egg": "Móinn Spawn Egg",
+  "entity.animalfolklore.grafvitnir": "Grafvitnir",
+  "item.animalfolklore.grafvitnir_spawn_egg": "Grafvitnir Spawn Egg",
+  "entity.animalfolklore.grabakr": "Grábakr",
+  "item.animalfolklore.grabakr_spawn_egg": "Grábakr Spawn Egg",
+  "entity.animalfolklore.grafvolludr": "Grafvölluðr",
+  "item.animalfolklore.grafvolludr_spawn_egg": "Grafvölluðr Spawn Egg",
+  "entity.animalfolklore.ofnir": "Ófnir",
+  "item.animalfolklore.ofnir_spawn_egg": "Ófnir Spawn Egg",
+  "entity.animalfolklore.svafnir": "Sváfnir",
+  "item.animalfolklore.svafnir_spawn_egg": "Sváfnir Spawn Egg",
+  "message.animalfolklore.nidhogg.doom": "Ragnarök — Níðhöggr's breath withers all around",
+  "message.animalfolklore.nidhogg.serpents": "The seven serpents that gnaw the root burst from the ground!"
 }

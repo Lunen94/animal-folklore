@@ -39,11 +39,20 @@ import net.minecraft.world.BossEvent;
 /**
  * 니드호그 (북유럽) — 세계수 이그드라실의 뿌리를 갉고 시체를 뜯는 독룡. 사방신급, 체력 1200 · 방어 18 · 공격 24.
  * 요르문간드와 수르트를 쓰러뜨려 얻은 재료로 만든 "갉힌 세계수 뿌리"를 쓰면 불러낸다. 공중을 떠다니며 싸운다.
- * 6초마다 독 숨결(앞쪽 10블록 부채꼴 10 피해 + 독 Ⅱ·시듦 5초), 10초마다 상대 주위에 뼈 조각을 쏟아붓고(다섯 군데 8 피해),
- * 8초마다 내리꽂혀 문다. 드롭: 니드호그의 독 비늘.
+ * <ul>
+ *   <li>독 숨결 (6초): 앞쪽 10블록 부채꼴 10 피해 + 독 Ⅱ·시듦 5초.</li>
+ *   <li>뼈 조각 비 (10초): 상대 주위 다섯 군데 8 피해.</li>
+ *   <li>돌진 (8초): 하늘을 올려다보며 0.5초 멈췄다가 상대를 향해 일직선으로 내리꽂힌다 (부딪히면 물기 24 + 밀침).</li>
+ *   <li>세상의 종말 (25초): 둘레 24블록의 모든 생물에게 시듦 5초.</li>
+ *   <li>부하 소환 (체력 2/3 아래, 한 번): 함께 뿌리를 갉는 일곱 뱀 — 고인·모인·그라프비트니르·그라바크(엘리트급),
+ *       그라프볼루드·오프니르·스바프니르(상급 엘리트급) — 이 상대 둘레의 땅에서 솟아오른다.</li>
+ * </ul>
+ * 드롭: 니드호그의 독 비늘.
  */
 public class NidhoggEntity extends NorseBoss {
-    private int breath = 100, rain = 200, dive = 160, diving;
+    private int breath = 100, rain = 200, dash = 160, doom = 300, rearing, dashing;
+    private boolean summoned;
+    private Vec3 dashDir = Vec3.ZERO;
 
     public NidhoggEntity(EntityType<? extends NidhoggEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN);
@@ -57,7 +66,7 @@ public class NidhoggEntity extends NorseBoss {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 32.0f));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, NidSerpentEntity.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
 
@@ -68,28 +77,54 @@ public class NidhoggEntity extends NorseBoss {
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) {
             this.setDeltaMovement(this.getDeltaMovement().scale(0.8));
+            this.rearing = this.dashing = 0;
+            return;
+        }
+        if (!this.summoned && this.getHealth() <= this.getMaxHealth() * (2.0f / 3.0f)) this.summonSerpents(level, t);
+        if (this.rearing > 0) {
+            // 하늘을 올려다보며 멈춤
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.5));
+            this.setXRot(-70.0f);
+            if (--this.rearing == 0) {
+                this.dashDir = t.getEyePosition().subtract(this.position()).normalize();
+                this.dashing = 30;
+                this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 3.0f, 0.6f);
+            }
+            return;
+        }
+        if (this.dashing > 0) {
+            this.dashing--;
+            this.setDeltaMovement(this.dashDir.scale(1.4));
+            this.setYRot((float) (Math.atan2(this.dashDir.z, this.dashDir.x) * (180 / Math.PI)) - 90.0f);
+            level.sendParticles(ParticleTypes.SNEEZE, this.getX(), this.getY() + 1.0, this.getZ(), 4, 0.8, 0.5, 0.8, 0.01);
+            if (this.distanceToSqr(t) < 3.5 * 3.5) {
+                this.doHurtTarget(level, t);
+                t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
+                this.dashing = 0;
+            } else if (this.horizontalCollision || this.verticalCollision) {
+                this.dashing = 0;
+            }
             return;
         }
         this.getLookControl().setLookAt(t, 20, 20);
-        Vec3 goal = this.diving > 0 ? t.position().add(0, 0.5, 0) : t.position().add(Math.sin(this.tickCount * 0.03) * 8, 6, Math.cos(this.tickCount * 0.03) * 8);
+        Vec3 goal = t.position().add(Math.sin(this.tickCount * 0.03) * 8, 6, Math.cos(this.tickCount * 0.03) * 8);
         Vec3 to = goal.subtract(this.position());
-        double speed = this.diving > 0 ? 0.9 : 0.35;
-        if (to.lengthSqr() > 1) this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(to.normalize().scale(speed * 0.4)));
+        if (to.lengthSqr() > 1) this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(to.normalize().scale(0.35 * 0.4)));
         this.setYRot((float) (Math.atan2(to.z, to.x) * (180 / Math.PI)) - 90.0f);
-        if (this.diving > 0 && --this.diving > 0 && this.distanceToSqr(t) < 3 * 3) {
-            this.doHurtTarget(level, t);
-            this.diving = 0;
-        }
-        if (--this.dive <= 0) {
-            this.dive = 160;
-            this.diving = 40;
+        if (--this.dash <= 0) {
+            this.dash = 160;
+            this.rearing = 10;
             this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.0f, 0.7f);
+        }
+        if (--this.doom <= 0) {
+            this.doom = 500;
+            this.endOfTheWorld(level);
         }
         if (--this.breath <= 0 && this.inRange(t, 0, 12)) {
             this.breath = 120;
             Vec3 face = t.position().subtract(this.position()).normalize();
             for (int i = 1; i <= 10; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 10, 0.6, 0.6, 0.6, 0.01);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0), e -> e != this)) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0), e -> e != this && !(e instanceof NidSerpentEntity))) {
                 if (e.position().subtract(this.position()).normalize().dot(face) > 0.6 && e.hurtServer(level, this.damageSources().indirectMagic(this, this), 10.0f)) {
                     e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
                     e.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0), this);
@@ -101,13 +136,61 @@ public class NidhoggEntity extends NorseBoss {
             this.rain = 200;
             for (int i = 0; i < 5; i++) {
                 double x = t.getX() + this.random.nextInt(9) - 4, z = t.getZ() + this.random.nextInt(9) - 4;
-                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.BONE_BLOCK.defaultBlockState()), x, t.getY() + 0.5, z, 20, 0.5, 0.5, 0.5, 0.2);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(x - 1.5, t.getY() - 1, z - 1.5, x + 1.5, t.getY() + 3, z + 1.5), e -> e != this)) {
+                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.BONE_BLOCK.defaultBlockState()), x, t.getY() + 0.5, z, 20, 0.5, 0.5, 0.5, 0.1);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(x - 1.5, t.getY() - 1, z - 1.5, x + 1.5, t.getY() + 3, z + 1.5), e -> e != this && !(e instanceof NidSerpentEntity))) {
                     e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
                 }
             }
             this.playSound(SoundEvents.SKELETON_HURT, 2.0f, 0.4f);
         }
+    }
+
+    /** 세상의 종말: 둘레 24블록의 모든 생물(일곱 뱀 제외)에게 시듦 5초. */
+    private void endOfTheWorld(ServerLevel level) {
+        for (int i = 0; i < 48; i++) {
+            double a = i * Math.PI * 2 / 48;
+            for (double r = 6; r <= 24; r += 6) {
+                level.sendParticles(ParticleTypes.SOUL, this.getX() + Math.cos(a) * r, this.getY() - 2, this.getZ() + Math.sin(a) * r, 1, 0.2, 0.4, 0.2, 0.01);
+            }
+        }
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1, this.getZ(), 60, 3, 2, 3, 0.05);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && !(e instanceof NidSerpentEntity))) {
+            if (e.distanceToSqr(this) <= 24 * 24) e.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0), this);
+        }
+        this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.4f);
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(32.0))) {
+            com.example.animalfolklore.kfolk.Kfolk.tell(p, "nidhogg.doom", net.minecraft.ChatFormatting.DARK_GREEN);
+        }
+    }
+
+    /** 부하 소환: 일곱 뱀이 상대 둘레의 땅에서 솟는다. */
+    private void summonSerpents(ServerLevel level, LivingEntity t) {
+        this.summoned = true;
+        var types = java.util.List.of(NorseRegistry.GOINN, NorseRegistry.MOINN, NorseRegistry.GRAFVITNIR, NorseRegistry.GRABAKR,
+                NorseRegistry.GRAFVOLLUDR, NorseRegistry.OFNIR, NorseRegistry.SVAFNIR);
+        for (int i = 0; i < types.size(); i++) {
+            double a = i * Math.PI * 2 / types.size();
+            NidSerpentEntity s = types.get(i).get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+            if (s == null) continue;
+            s.snapTo(t.getX() + Math.cos(a) * 6, t.getY(), t.getZ() + Math.sin(a) * 6, (float) (a * 180 / Math.PI), 0);
+            s.setTarget(t);
+            level.addFreshEntity(s);
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.NETHERRACK.defaultBlockState()), s.getX(), s.getY() + 0.3, s.getZ(), 30, 0.6, 0.3, 0.6, 0.1);
+        }
+        this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.5f);
+        com.example.animalfolklore.kfolk.Kfolk.tell(t, "nidhogg.serpents", net.minecraft.ChatFormatting.DARK_GREEN);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putBoolean("Summoned", this.summoned);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        this.summoned = in.getBooleanOr("Summoned", false);
     }
 
     @Override

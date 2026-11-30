@@ -1491,5 +1491,21 @@
   "message.animalfolklore.sleipnir.arrive": "슬레이프니르가 세계 사이를 건너 오딘의 왕좌 앞에 내려섰다",
   "message.animalfolklore.sleipnir.back": "슬레이프니르가 떠나온 자리로 돌아왔다",
   "key.animalfolklore.sleipnir_warp": "슬레이프니르 차원 도약 (탄 채로)",
-  "key.category.animalfolklore.norse": "설화 속 동물들: 북유럽"
+  "key.category.animalfolklore.norse": "설화 속 동물들: 북유럽",
+  "entity.animalfolklore.goinn": "고인",
+  "item.animalfolklore.goinn_spawn_egg": "고인 생성 알",
+  "entity.animalfolklore.moinn": "모인",
+  "item.animalfolklore.moinn_spawn_egg": "모인 생성 알",
+  "entity.animalfolklore.grafvitnir": "그라프비트니르",
+  "item.animalfolklore.grafvitnir_spawn_egg": "그라프비트니르 생성 알",
+  "entity.animalfolklore.grabakr": "그라바크",
+  "item.animalfolklore.grabakr_spawn_egg": "그라바크 생성 알",
+  "entity.animalfolklore.grafvolludr": "그라프볼루드",
+  "item.animalfolklore.grafvolludr_spawn_egg": "그라프볼루드 생성 알",
+  "entity.animalfolklore.ofnir": "오프니르",
+  "item.animalfolklore.ofnir_spawn_egg": "오프니르 생성 알",
+  "entity.animalfolklore.svafnir": "스바프니르",
+  "item.animalfolklore.svafnir_spawn_egg": "스바프니르 생성 알",
+  "message.animalfolklore.nidhogg.doom": "세상의 종말 — 니드호그의 숨이 둘레를 시들게 한다",
+  "message.animalfolklore.nidhogg.serpents": "뿌리를 함께 갉던 일곱 뱀이 땅에서 솟아오른다!"
 }
