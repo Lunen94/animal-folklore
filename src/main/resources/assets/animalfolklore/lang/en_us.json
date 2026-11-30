@@ -1482,5 +1482,14 @@
   "item.animalfolklore.trilobite_shell": "Trilobite Shell",
   "tooltip.animalfolklore.dodo_egg.0": "Laid now and then by dodos. Cook it into a Boiled Dodo Egg",
   "tooltip.animalfolklore.ammonite_shell.0": "Craft 3 into 1 Nautilus Shell",
-  "tooltip.animalfolklore.trilobite_shell.0": "Craft one into 3 Bone Meal"
+  "tooltip.animalfolklore.trilobite_shell.0": "Craft one into 3 Bone Meal",
+  "message.animalfolklore.odin.mount": "Odin calls Sleipnir and mounts! Don't stand behind the horse",
+  "message.animalfolklore.sleipnir.refuse": "Sleipnir snorts and turns away (only one who defeated Odin may ride)",
+  "message.animalfolklore.sleipnir.no_throne": "Sleipnir knows no throne to go to (only the horse won from Odin does)",
+  "message.animalfolklore.sleipnir.cooldown": "Sleipnir is still catching its breath (%ss)",
+  "message.animalfolklore.sleipnir.warp_start": "Sleipnir stamps with eight legs…",
+  "message.animalfolklore.sleipnir.arrive": "Sleipnir crosses between worlds and lands before Odin's throne",
+  "message.animalfolklore.sleipnir.back": "Sleipnir returns to where you set out",
+  "key.animalfolklore.sleipnir_warp": "Sleipnir World Leap (while riding)",
+  "key.category.animalfolklore.norse": "Animal Folklore: Norse"
 }

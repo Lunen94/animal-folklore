@@ -1,5 +1,3 @@
-net.minecraft.client.renderer.entity.state.LivingEntityRenderState
-net.minecraft.world.entity.animal.Animal
-net.minecraft.world.entity.ai.goal.TemptGoal
-net.minecraft.sounds.SoundEvents
-net.minecraft.world.entity.animal.chicken.Chicken
+net.minecraft.world.entity.animal.equine.AbstractHorse
+net.minecraft.world.entity.Entity
+net.minecraft.world.level.storage.ValueInput

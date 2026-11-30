@@ -17,6 +17,28 @@ public final class NorseClient {
 
     private static final net.minecraft.client.model.geom.ModelLayerLocation SLEIPNIR = new net.minecraft.client.model.geom.ModelLayerLocation(AnimalFolklore.id("sleipnir"), "main");
 
+    private static final net.minecraft.client.KeyMapping.Category CATEGORY = new net.minecraft.client.KeyMapping.Category(AnimalFolklore.id("norse"));
+    /** 슬레이프니르를 탄 채: 오딘의 왕좌로 차원 도약. */
+    private static final net.minecraft.client.KeyMapping WARP = new net.minecraft.client.KeyMapping("key.animalfolklore.sleipnir_warp",
+            net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM,
+            org.lwjgl.glfw.GLFW.GLFW_KEY_R, CATEGORY);
+
+    @SubscribeEvent
+    static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
+        event.register(WARP);
+    }
+
+    @SubscribeEvent
+    static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        while (WARP.consumeClick()) {
+            if (mc.player != null && mc.screen == null && mc.player.getVehicle() instanceof com.example.animalfolklore.norse.SleipnirEntity) {
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(com.example.animalfolklore.norse.SleipnirWarpPayload.INSTANCE);
+            }
+        }
+    }
+
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"), com.example.animalfolklore.kelite.client.BigDogModel::createBodyLayer);

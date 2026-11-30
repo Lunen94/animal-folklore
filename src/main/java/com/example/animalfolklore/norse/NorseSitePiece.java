@@ -203,7 +203,8 @@ public class NorseSitePiece extends StructurePiece {
             this.set(level, chunk, -6, 1, dz, Blocks.SOUL_CAMPFIRE.defaultBlockState());
             this.set(level, chunk, 6, 1, dz, Blocks.SOUL_CAMPFIRE.defaultBlockState());
         }
-        this.spawn(level, chunk, NorseRegistry.SLEIPNIR.get(), 0, 1, 4, NorseRegistry.ODIN.get());
+        this.spawn(level, chunk, NorseRegistry.ODIN.get(), 0, 1, 4, null);
+        this.spawn(level, chunk, NorseRegistry.SLEIPNIR.get(), 4, 1, 6, null);   // 오딘 곁에 따로 서 있다가 2단계에 불려 온다
     }
 
     private void naglfar(WorldGenLevel level, BoundingBox chunk) {

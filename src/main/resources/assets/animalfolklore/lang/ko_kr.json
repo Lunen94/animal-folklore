@@ -1482,5 +1482,14 @@
   "item.animalfolklore.trilobite_shell": "삼엽충 껍질",
   "tooltip.animalfolklore.dodo_egg.0": "도도가 가끔 낳는 알. 화로·훈연기·모닥불에 익히면 삶은 도도 알",
   "tooltip.animalfolklore.ammonite_shell.0": "조합대에 3개 넣으면 앵무조개 껍데기 1개",
-  "tooltip.animalfolklore.trilobite_shell.0": "조합대에 하나 넣으면 뼛가루 3개"
+  "tooltip.animalfolklore.trilobite_shell.0": "조합대에 하나 넣으면 뼛가루 3개",
+  "message.animalfolklore.odin.mount": "오딘이 슬레이프니르를 불러 올라탔다! 말 뒤에 서면 뒷발에 차인다",
+  "message.animalfolklore.sleipnir.refuse": "슬레이프니르가 콧김을 뿜으며 고개를 돌린다 (오딘을 이긴 자만 탈 수 있다)",
+  "message.animalfolklore.sleipnir.no_throne": "슬레이프니르가 갈 곳을 모른다 (오딘을 이기고 받은 말만 왕좌를 안다)",
+  "message.animalfolklore.sleipnir.cooldown": "슬레이프니르가 아직 숨을 고르고 있다 (%s초)",
+  "message.animalfolklore.sleipnir.warp_start": "슬레이프니르가 여덟 다리로 땅을 박찬다…",
+  "message.animalfolklore.sleipnir.arrive": "슬레이프니르가 세계 사이를 건너 오딘의 왕좌 앞에 내려섰다",
+  "message.animalfolklore.sleipnir.back": "슬레이프니르가 떠나온 자리로 돌아왔다",
+  "key.animalfolklore.sleipnir_warp": "슬레이프니르 차원 도약 (탄 채로)",
+  "key.category.animalfolklore.norse": "설화 속 동물들: 북유럽"
 }
