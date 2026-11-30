@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
  *   <li>상급 엘리트: 지역에 머물면 마인크래프트 하루(20분)에 약 <b>2마리</b> (1~3마리).
  *       밤에만 나오는 몹은 어두운 동안(약 10분)에, 네더·깊은 동굴은 하루 내내 나눠서.</li>
  *   <li>같은 몹이 64블록 안에 이미 있으면 더 부르지 않는다 (한 마리씩).</li>
+ *   <li>중간보스: 종류와 상관없이 한 사람에게 마크 사흘에 한 마리, 128블록 안에 이미 중간보스가 있으면 나오지 않는다.</li>
  *   <li>초보 보호: 마크 사흘(72000틱) 넘게 놀았거나 방어구 방어 10 이상이어야 나온다.</li>
  *   <li>엘리트(우미보즈·누에·아난시·켈피·트롤·늑대인간·닌겐)는 하루 네 마리쯤으로 종종 보인다 (늑대인간은 보름달 밤에 두 배).</li>
  *   <li>중간보스(필방·사흉·훔바바·가루다)는 그 지역에 머물러도 사흘에 한 번쯤. 라이주는 뇌우 칠 때만, 뇌우 치는 밤 한 번에 한 번쯤
@@ -53,6 +54,9 @@ public final class EliteEncounters {
     /** 밤(몹이 나올 만큼 어두운 시간)의 길이와 하루의 길이 (틱). */
     private static final double NIGHT_TICKS = 10000.0, DAY_TICKS = 24000.0;
     private static final int MAX_NEARBY = 1;
+    /** 중간보스는 종류와 상관없이 한 사람에게 마크 사흘에 한 마리만, 128블록 안에 이미 중간보스가 있으면 나오지 않는다. */
+    private static final long MIDBOSS_COOLDOWN = 72000L;
+    private static final String MIDBOSS_TAG = "animalfolklore_last_midboss";
     /** 초보 보호: 이 시간(마크 사흘)을 넘게 놀았거나 방어구 방어가 10 이상(철 갑옷 정도)이어야 상급 엘리트가 나온다. */
     private static final int GRACE_PLAY_TICKS = 72000, GRACE_ARMOR = 10;
 
@@ -170,17 +174,32 @@ public final class EliteEncounters {
                 continue;
             }
             EntityType<? extends Mob> type = e.type().get();
+            boolean midboss = e.perDay() == MIDBOSS_PER_DAY;
+            if (midboss) {
+                long last = player.getPersistentData().getLongOr(MIDBOSS_TAG, -MIDBOSS_COOLDOWN);
+                if (level.getGameTime() - last < MIDBOSS_COOLDOWN && level.getGameTime() >= last) continue;
+                if (!level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(128.0), m -> m.isAlive() && isMidboss(m.getType())).isEmpty()) continue;
+            }
             if (level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(64.0), m -> m.getType() == type && m.isAlive()).size() >= MAX_NEARBY) {
                 continue;
             }
             for (int attempt = 0; attempt < 12; attempt++) {
                 BlockPos pos = findSpot(level, player, e, type, random);
                 if (pos != null) {
-                    type.spawn(level, pos, EntitySpawnReason.NATURAL);
+                    if (type.spawn(level, pos, EntitySpawnReason.NATURAL) != null && midboss) {
+                        player.getPersistentData().putLong(MIDBOSS_TAG, level.getGameTime());
+                    }
                     break;
                 }
             }
         }
+    }
+
+    private static boolean isMidboss(EntityType<?> type) {
+        for (Encounter e : ALL) {
+            if (e.perDay() == MIDBOSS_PER_DAY && e.type().get() == type) return true;
+        }
+        return false;
     }
 
     private static @Nullable BlockPos findSpot(ServerLevel level, ServerPlayer player, Encounter e, EntityType<?> type, RandomSource random) {
