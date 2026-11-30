@@ -820,6 +820,47 @@ for col in "BCDE":
     ws.column_dimensions[col].width = 12
 ws.column_dimensions["B"].width = 14
 
+# ------------------------------------------------------------------ 열 너비·줄 높이 자동 맞춤 (개요 시트 제외)
+import math as _math
+import unicodedata as _ud
+
+
+def _dw(t):
+    return sum(2 if _ud.east_asian_width(ch) in "WF" else 1 for ch in t)
+
+
+def _lines(text, width):
+    """칸 너비(글자 수 단위)에 맞춰 줄바꿈했을 때의 줄 수"""
+    n = 0
+    for para in str(text).split("\n"):
+        n += max(1, _math.ceil(_dw(para) * 1.08 / max(width - 1, 1)))
+    return n
+
+
+for _ws in wb.worksheets:
+    if _ws.title == "개요":
+        continue
+    _cols = {}
+    for _row in _ws.iter_rows():
+        for _c in _row:
+            if _c.value is not None and _c.value != "":
+                _cols.setdefault(_c.column, []).append(_c)
+    for _ci, _cells in _cols.items():
+        _hdr = _dw(str(_cells[0].value)) * 1.08 + 3
+        _body = sorted(_dw(max(str(c.value).split("\n"), key=_dw)) for c in _cells[1:]) or [0]
+        _p = _body[min(len(_body) - 1, int(len(_body) * 0.9))]
+        _w = max(_hdr if len(str(_cells[0].value)) <= 6 else 8, min(_p * 1.08 + 3, 70), 6)
+        _w = min(_w, 70)
+        _ws.column_dimensions[get_column_letter(_ci)].width = round(_w, 1)
+    for _row in _ws.iter_rows():
+        _h = 1
+        for _c in _row:
+            if _c.value is None or _c.value == "":
+                continue
+            _w = _ws.column_dimensions[get_column_letter(_c.column)].width or 10
+            _h = max(_h, _lines(_c.value, _w))
+        _ws.row_dimensions[_row[0].row].height = min(409, _h * 15 + 4)
+
 out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "설화속동물들_몬스터_아이템_정리.xlsx")
 wb.save(out)
 print(out)
