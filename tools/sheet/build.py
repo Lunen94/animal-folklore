@@ -237,7 +237,7 @@ M = {
  "salamander": ("상급 엘리트급", "적대", "서양 연금술 설화", "네더(네더 황무지·현무암 삼각주), 주작의 화산 둥지, 마크 하루 약 2마리 (64블록 안 한 마리씩, 초보 보호: 사흘 또는 방어 10)", "불·용암 면역",
     "용암 위를 걷고 1초마다 체력 1 회복 / 4~16블록에서 0.5초 예고 뒤 작은 불덩이 3발 부채꼴(2.5초마다) / 물면 14+불 3초", "불붙음", "물·비에 약함", 40),
 }
-ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
+ORDER = ["vermilion_bird", "black_tortoise", "white_tiger", "azure_dragon", "haetae", "bifang", "luwu", "aspidochelone", "bulgasari", "jangsanbeom", "fire_rat", "salamander", "draugr", "water_ghost", "raiju", "harpy",
          "phoenix", "poludnitsa", "chupacabra", "jiangshi", "redcap", "dokkaebi_fire", "kappa", "eodukshini", "jackalope"]
 ORDER[0:0] = ["qilin", "dragon_king"]
 ORDER += ["umibozu", "pincoya", "bu_darya", "siren", "mermaid", "catfish_minister", "borovik", "tsar_gorokh", "milk_cap", "fly_agaric", "chanterelle", "pea_soldier", "ghoul", "gusnsae", "nurikabe", "egg_ghost", "popobawa", "wendigo", "gumiho", "gumiho_clone", "nue", "anansi", "kelpie", "troll", "werewolf", "ningen", "roc", "mokele_mbembe", "basilisk", "cockatrice", "wyvern", "hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "shun", "simurgh", "asena"]
@@ -265,6 +265,8 @@ _RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트
 _bad = [m for m in ORDER if M[m][0] not in _RANK]
 assert not _bad, _bad
 ORDER.sort(key=lambda m: _RANK[M[m][0]])
+_missing = sorted(set(M) - set(ORDER))   # 설명은 있는데 순서 목록에 빠진 몹이 있으면 멈춘다 (아스피도켈론이 빠졌던 일)
+assert not _missing, _missing
 # 루트 테이블 밖의 드롭
 EXTRA_DROPS = [
     ("phoenix", "불사조 깃털", "1", "", "길들인 불사조가 5~10분마다 떨어뜨림 (시간당 약 8개)", ""),
