@@ -41,11 +41,19 @@ import net.minecraft.world.entity.LightningBolt;
 /**
  * 토르 (북유럽) — 번개를 부르는 망치 묠니르를 든 천둥의 신. 사방신급 중립, 체력 1300 · 방어 18 · 공격 22. 네더 어딘가의 콜로세움에 있다.
  * 호전적이라 말을 걸면 싸울지 묻는다(예 → 결투, 아니오 → 그대로 중립, 다시 말하면 또 묻는다).
- * 결투: 5초마다 상대 곁에 번개, 8초마다 묠니르를 던져 맞힌다(12 피해 + 크게 밀침), 체력이 절반 아래면 번개가 둘. 번개에는 다치지 않는다.
- * 쓰러뜨리면 묠니르를 떨어뜨린다 — 그것을 가지고 오딘에게 가면 자격 있는 자로 인정받는다.
+ * <ul>
+ *   <li>6초마다 상대 곁에 번개 (2단계는 둘), 10초마다 묠니르를 던져 맞힌다(12 피해 + 크게 밀침).</li>
+ *   <li>20초마다 <b>천둥 내려찍기</b>: 묠니르를 치켜들고 하늘로 날아올랐다가 상대를 향해 내리꽂는다 —
+ *       떨어진 곳에서 40블록 안 모두에게 14 피해 + 마비 2겹 + 번개.</li>
+ *   <li>2단계 (체력 절반 아래, 한 번): "내 이름은 토르, 오딘의 아들!"이라 외치며 갑옷을 입는다 —
+ *       방어 18 → 28, 이동 속도 1.3배, 곁(6블록)에 1초마다 번개 피해 2.</li>
+ * </ul>
+ * 번개·불에는 다치지 않는다. 쓰러뜨리면 묠니르를 떨어뜨린다 — 그것을 가지고 오딘에게 가면 자격 있는 자로 인정받는다.
  */
-public class ThorEntity extends DuelBoss {
-    private int bolt = 100, hammer = 160;
+public class ThorEntity extends DuelBoss implements com.example.animalfolklore.kelite.EliteVisual {
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_ARMORED =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(ThorEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks;
 
     public ThorEntity(EntityType<? extends ThorEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
@@ -56,15 +64,43 @@ public class ThorEntity extends DuelBoss {
     }
 
     @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ARMORED, false);
+    }
+
+    @Override
+    public boolean visualFlag() {
+        return this.entityData.get(DATA_ARMORED);
+    }
+
+    @Override
     protected String key() {
         return "thor";
     }
 
-    private void strike(ServerLevel level, double x, double y, double z) {
+    private void strike(ServerLevel level, double x, double y, double z, boolean visual) {
         LightningBolt b = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
         if (b == null) return;
         b.snapTo(x, y, z);
+        if (visual) b.setVisualOnly(true);
         level.addFreshEntity(b);
+    }
+
+    private void armor(boolean on) {
+        this.entityData.set(DATA_ARMORED, on);
+        var a = this.getAttribute(Attributes.ARMOR);
+        if (a != null) a.setBaseValue(on ? 28.0 : 18.0);
+        var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (sp != null) sp.setBaseValue(on ? 0.39 : 0.3);
+    }
+
+    @Override
+    protected void endDuel() {
+        super.endDuel();
+        this.armor(false);
+        this.slamPhase = 0;
+        this.setNoGravity(false);
     }
 
     @Override
@@ -73,13 +109,43 @@ public class ThorEntity extends DuelBoss {
         if (!(this.level() instanceof ServerLevel level) || !this.dueling()) return;
         LivingEntity t = this.getTarget();
         if (t == null) return;
+        if (!this.visualFlag() && this.getHealth() < this.getMaxHealth() * 0.5f) {
+            this.armor(true);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 1.2, this.getZ(), 80, 0.8, 1.2, 0.8, 0.3);
+            this.strike(level, this.getX(), this.getY(), this.getZ(), true);
+            for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(48.0))) {
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.thor.armor").withStyle(net.minecraft.ChatFormatting.AQUA), false);
+            }
+        }
+        if (this.visualFlag() && this.tickCount % 20 == 0) {   // 갑옷에 두른 번개
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 1.0, this.getZ(), 20, 3.0, 1.0, 3.0, 0.1);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this)) {
+                e.hurtServer(level, this.damageSources().lightningBolt(), 2.0f);
+            }
+        }
+        if (this.slamPhase > 0) {
+            this.slamStep(level, t);
+            return;
+        }
+        if (--this.slam <= 0 && this.onGround()) {
+            this.slam = 400;
+            this.slamPhase = 1;
+            this.slamTicks = 20;
+            this.setNoGravity(true);
+            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 3.0f, 0.6f);
+            for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(48.0))) {
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.thor.slam").withStyle(net.minecraft.ChatFormatting.YELLOW), true);
+            }
+            return;
+        }
         if (--this.bolt <= 0) {
-            this.bolt = 100;
-            int n = this.getHealth() < this.getMaxHealth() * 0.5f ? 2 : 1;
-            for (int i = 0; i < n; i++) this.strike(level, t.getX() + this.random.nextInt(3) - 1, t.getY(), t.getZ() + this.random.nextInt(3) - 1);
+            this.bolt = 120;
+            int n = this.visualFlag() ? 2 : 1;
+            for (int i = 0; i < n; i++) this.strike(level, t.getX() + this.random.nextInt(3) - 1, t.getY(), t.getZ() + this.random.nextInt(3) - 1, false);
         }
         if (--this.hammer <= 0 && this.inRange(t, 3, 20)) {
-            this.hammer = 160;
+            this.hammer = 200;
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.ELECTRIC_SPARK, 20);
             if (t.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
@@ -88,6 +154,62 @@ public class ThorEntity extends DuelBoss {
             }
             this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 2.0f, 1.0f);
         }
+    }
+
+    /** 천둥 내려찍기: 1 날아오름(1초) → 2 머묾(0.5초) → 3 내리꽂힘 → 땅에 닿으면 40블록 안 모두에게. */
+    private void slamStep(ServerLevel level, LivingEntity t) {
+        this.getNavigation().stop();
+        switch (this.slamPhase) {
+            case 1 -> {
+                this.setDeltaMovement(0, 0.6, 0);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(), this.getZ(), 6, 0.4, 0.2, 0.4, 0.05);
+                if (--this.slamTicks <= 0) { this.slamPhase = 2; this.slamTicks = 10; }
+            }
+            case 2 -> {
+                this.setDeltaMovement(0, 0, 0);
+                this.getLookControl().setLookAt(t, 30, 30);
+                if (--this.slamTicks <= 0) { this.slamPhase = 3; this.slamTicks = 40; }
+            }
+            default -> {
+                Vec3 to = t.position().subtract(this.position());
+                Vec3 h = to.multiply(1, 0, 1);
+                Vec3 v = (h.lengthSqr() > 1 ? h.normalize().scale(Math.min(1.2, h.length() * 0.15)) : Vec3.ZERO).add(0, -1.6, 0);
+                this.setDeltaMovement(v);
+                if (this.onGround() || --this.slamTicks <= 0) this.land(level);
+            }
+        }
+    }
+
+    private void land(ServerLevel level) {
+        this.slamPhase = 0;
+        this.setNoGravity(false);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 150, 6.0, 0.5, 6.0, 0.4);
+        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 4.0f, 0.7f);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(40.0), e -> e != this && e.distanceToSqr(this) < 40 * 40)) {
+            if (e.hurtServer(level, this.damageSources().indirectMagic(this, this), 14.0f)) {
+                com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+                com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+            }
+            if (e instanceof Player) this.strike(level, e.getX(), e.getY(), e.getZ(), true);
+        }
+    }
+
+    @Override
+    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putBoolean("Armored", this.visualFlag());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        this.armor(in.getBooleanOr("Armored", false));
     }
 
     @Override

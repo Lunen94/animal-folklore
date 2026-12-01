@@ -13,7 +13,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class AncientClient {
     private AncientClient() {}
 
-    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow", "mammoth", "aurochs", "entelodon", "irish_elk", "moa", "dodo", "ammonite", "trilobite"};
+    private static final String[] KINDS = {"baekrok", "bulgae", "glyptodon", "steller_sea_cow", "mammoth", "aurochs", "entelodon", "irish_elk", "moa", "dodo", "ammonite", "trilobite",
+            "loki_mare", "svadilfari", "loki_hawk", "loki_seal", "loki_fly"};   // 로키의 변신·스바딜파리 (렌더러는 NorseClient)
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {

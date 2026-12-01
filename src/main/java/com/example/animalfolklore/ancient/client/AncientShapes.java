@@ -176,6 +176,56 @@ final class AncientShapes {
             new P("antenna_r", "head", -1.5f, -0.5f, -4.0f, -0.5f, -0.5f, -4.0f, 1, 1, 4, 54, 0, 0.0f, 0.4f, 0.0f, false),
             new P("antenna_l", "head", 1.5f, -0.5f, -4.0f, -0.5f, -0.5f, -4.0f, 1, 1, 4, 64, 0, 0.0f, -0.4f, 0.0f, true),
     });
+    static final Shape LOKI_MARE = new Shape(128, 64, 12.0f, new P[]{
+            new P("body", "", 0.0f, 8.0f, 0.0f, -4.0f, -4.0f, -9.0f, 8, 8, 18, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("neck", "body", 0.0f, -2.0f, -8.0f, -2.0f, -10.0f, -2.0f, 4, 10, 5, 52, 0, 0.5f, 0.0f, 0.0f, false),
+            new P("mane", "neck", 0.0f, 0.0f, 0.0f, -1.0f, -10.0f, 2.5f, 2, 10, 1, 36, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -3.0f, 9.0f, -1.5f, 0.0f, 0.0f, 3, 10, 3, 0, 26, 0.3f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, -2.5f, -12.5f, -2.5f, -2.0f, -7.0f, 5, 5, 7, 12, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_r", "head", -1.5f, -2.0f, -1.0f, -0.5f, -2.0f, -0.5f, 1, 2, 1, 42, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_l", "head", 1.5f, -2.0f, -1.0f, -0.5f, -2.0f, -0.5f, 1, 2, 1, 46, 26, 0.0f, 0.0f, 0.0f, true),
+            new P("leg0", "", -2.5f, 12.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 70, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 2.5f, 12.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 82, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -2.5f, 12.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 94, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 2.5f, 12.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 106, 0, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape SVADILFARI = new Shape(128, 64, 12.0f, new P[]{
+            new P("body", "", 0.0f, 8.0f, 0.0f, -4.0f, -4.0f, -9.0f, 8, 8, 18, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("neck", "body", 0.0f, -2.0f, -8.0f, -2.0f, -10.0f, -2.0f, 4, 10, 5, 52, 0, 0.5f, 0.0f, 0.0f, false),
+            new P("mane", "neck", 0.0f, 0.0f, 0.0f, -1.0f, -10.0f, 2.5f, 2, 10, 1, 36, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("tail", "body", 0.0f, -3.0f, 9.0f, -1.5f, 0.0f, 0.0f, 3, 10, 3, 0, 26, 0.3f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, -2.5f, -12.5f, -2.5f, -2.0f, -7.0f, 5, 5, 7, 12, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_r", "head", -1.5f, -2.0f, -1.0f, -0.5f, -2.0f, -0.5f, 1, 2, 1, 42, 26, 0.0f, 0.0f, 0.0f, false),
+            new P("ear_l", "head", 1.5f, -2.0f, -1.0f, -0.5f, -2.0f, -0.5f, 1, 2, 1, 46, 26, 0.0f, 0.0f, 0.0f, true),
+            new P("leg0", "", -2.5f, 12.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 70, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg1", "", 2.5f, 12.0f, -7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 82, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("leg2", "", -2.5f, 12.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 94, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("leg3", "", 2.5f, 12.0f, 7.0f, -1.5f, 0.0f, -1.5f, 3, 12, 3, 106, 0, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape LOKI_HAWK = new Shape(128, 64, 5.0f, new P[]{
+            new P("body", "", 0.0f, 16.0f, 0.0f, -3.0f, -3.0f, -5.0f, 6, 6, 10, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("wing_r", "body", -3.0f, -2.0f, -2.0f, -12.0f, 0.0f, -3.0f, 12, 1, 8, 32, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("wing_l", "body", 3.0f, -2.0f, -2.0f, 0.0f, 0.0f, -3.0f, 12, 1, 8, 72, 0, 0.0f, 0.0f, 0.0f, true),
+            new P("tail", "body", 0.0f, -2.0f, 5.0f, -3.0f, 0.0f, 0.0f, 6, 1, 6, 18, 16, 0.0f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 13.0f, -5.0f, -2.5f, -3.0f, -4.0f, 5, 5, 4, 0, 16, 0.0f, 0.0f, 0.0f, false),
+            new P("beak", "head", 0.0f, -0.5f, -4.0f, -1.0f, -1.0f, -2.0f, 2, 2, 2, 50, 16, 0.0f, 0.0f, 0.0f, false),
+            new P("legR", "", -1.5f, 19.0f, 0.0f, -0.5f, 0.0f, -0.5f, 1, 5, 1, 42, 16, 0.0f, 0.0f, 0.0f, false),
+            new P("legL", "", 1.5f, 19.0f, 0.0f, -0.5f, 0.0f, -0.5f, 1, 5, 1, 46, 16, 0.0f, 0.0f, 0.0f, true),
+    });
+    static final Shape LOKI_SEAL = new Shape(128, 64, 0.0f, new P[]{
+            new P("body", "", 0.0f, 20.0f, 0.0f, -5.0f, -4.0f, -8.0f, 10, 8, 16, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("flipper_r", "body", -5.0f, 2.0f, -4.0f, -4.0f, 0.0f, -1.5f, 4, 1, 3, 114, 0, 0.0f, 0.0f, -0.3f, false),
+            new P("flipper_l", "body", 5.0f, 2.0f, -4.0f, 0.0f, 0.0f, -1.5f, 4, 1, 3, 0, 24, 0.0f, 0.0f, 0.3f, true),
+            new P("fluke", "body", 0.0f, 1.0f, 8.0f, -4.0f, -0.5f, 0.0f, 8, 1, 4, 78, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("head", "", 0.0f, 18.0f, -8.0f, -3.5f, -3.0f, -6.0f, 7, 6, 6, 52, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("snout", "head", 0.0f, 1.0f, -6.0f, -2.0f, -1.0f, -2.0f, 4, 3, 2, 102, 0, 0.0f, 0.0f, 0.0f, false),
+    });
+    static final Shape LOKI_FLY = new Shape(128, 64, 0.0f, new P[]{
+            new P("body", "", 0.0f, 20.0f, 0.0f, -2.0f, -2.0f, -2.0f, 4, 4, 5, 0, 0, 0.0f, 0.0f, 0.0f, false),
+            new P("wing_r", "body", -1.0f, -2.0f, 0.0f, -5.0f, 0.0f, -1.0f, 5, 1, 4, 32, 0, 0.0f, 0.0f, 0.3f, false),
+            new P("wing_l", "body", 1.0f, -2.0f, 0.0f, 0.0f, 0.0f, -1.0f, 5, 1, 4, 50, 0, 0.0f, 0.0f, -0.3f, true),
+            new P("head", "", 0.0f, 20.0f, -2.0f, -2.0f, -2.0f, -3.0f, 4, 4, 3, 18, 0, 0.0f, 0.0f, 0.0f, false),
+    });
 
     static Shape get(String kind) {
         return switch (kind) {
@@ -191,6 +241,11 @@ final class AncientShapes {
             case "dodo" -> DODO;
             case "ammonite" -> AMMONITE;
             case "trilobite" -> TRILOBITE;
+            case "loki_mare" -> LOKI_MARE;
+            case "svadilfari" -> SVADILFARI;
+            case "loki_hawk" -> LOKI_HAWK;
+            case "loki_seal" -> LOKI_SEAL;
+            case "loki_fly" -> LOKI_FLY;
             default -> throw new IllegalArgumentException(kind);
         };
     }

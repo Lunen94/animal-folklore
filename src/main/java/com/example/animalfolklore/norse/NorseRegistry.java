@@ -46,6 +46,7 @@ public final class NorseRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<FenrirEntity>> FENRIR = mob("fenrir", FenrirEntity::new, MobCategory.MONSTER, 2.2f, 2.6f, 2.2f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<HelEntity>> HEL = mob("hel", HelEntity::new, MobCategory.MONSTER, 0.9f, 3.0f, 2.7f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<NidhoggEntity>> NIDHOGG = mob("nidhogg", NidhoggEntity::new, MobCategory.MONSTER, 3.0f, 2.4f, 1.8f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<SvadilfariEntity>> SVADILFARI = mob("svadilfari", SvadilfariEntity::new, MobCategory.MONSTER, 1.4f, 1.9f, 1.7f, true);
     // 니드호그의 일곱 뱀 (니드호그가 불러냄)
     public static final DeferredHolder<EntityType<?>, EntityType<NidSerpentEntity>> GOINN = mob("goinn", NidSerpentEntity::new, MobCategory.MONSTER, 1.6f, 1.1f, 0.8f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<NidSerpentEntity>> MOINN = mob("moinn", NidSerpentEntity::new, MobCategory.MONSTER, 1.6f, 1.1f, 0.8f, true);
@@ -145,6 +146,7 @@ public final class NorseRegistry {
     public static final DeferredItem<SpawnEggItem> FENRIR_EGG = egg("fenrir", FENRIR);
     public static final DeferredItem<SpawnEggItem> HEL_EGG = egg("hel", HEL);
     public static final DeferredItem<SpawnEggItem> NIDHOGG_EGG = egg("nidhogg", NIDHOGG);
+    public static final DeferredItem<SpawnEggItem> SVADILFARI_EGG = egg("svadilfari", SVADILFARI);
     public static final DeferredItem<SpawnEggItem> GOINN_EGG = egg("goinn", GOINN);
     public static final DeferredItem<SpawnEggItem> MOINN_EGG = egg("moinn", MOINN);
     public static final DeferredItem<SpawnEggItem> GRAFVITNIR_EGG = egg("grafvitnir", GRAFVITNIR);
@@ -188,6 +190,7 @@ public final class NorseRegistry {
         event.put(FENRIR.get(), FenrirEntity.createAttributes().build());
         event.put(HEL.get(), HelEntity.createAttributes().build());
         event.put(NIDHOGG.get(), NidhoggEntity.createAttributes().build());
+        event.put(SVADILFARI.get(), SvadilfariEntity.createAttributes().build());
         event.put(GOINN.get(), NidSerpentEntity.createAttributes(NidSerpentEntity.Kind.GOINN).build());
         event.put(MOINN.get(), NidSerpentEntity.createAttributes(NidSerpentEntity.Kind.MOINN).build());
         event.put(GRAFVITNIR.get(), NidSerpentEntity.createAttributes(NidSerpentEntity.Kind.GRAFVITNIR).build());
@@ -210,7 +213,7 @@ public final class NorseRegistry {
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            for (var e : List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, JORMUNGANDR_EGG, SURTR_EGG, FENRIR_EGG, HEL_EGG, NIDHOGG_EGG, GOINN_EGG, MOINN_EGG, GRAFVITNIR_EGG, GRABAKR_EGG, GRAFVOLLUDR_EGG, OFNIR_EGG, SVAFNIR_EGG, LOKI_EGG, THOR_EGG, ODIN_EGG, SLEIPNIR_EGG)) event.accept(e);
+            for (var e : List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, JORMUNGANDR_EGG, SURTR_EGG, FENRIR_EGG, HEL_EGG, NIDHOGG_EGG, SVADILFARI_EGG, GOINN_EGG, MOINN_EGG, GRAFVITNIR_EGG, GRABAKR_EGG, GRAFVOLLUDR_EGG, OFNIR_EGG, SVAFNIR_EGG, LOKI_EGG, THOR_EGG, ODIN_EGG, SLEIPNIR_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             for (var e : List.of(HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE)) event.accept(e);
         }

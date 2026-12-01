@@ -178,9 +178,51 @@ def trilobite():
     return p, 0
 
 
+def horse():
+    p = [P("body", "", (0, 8, 0), (-4, -4, -9), (8, 8, 18)),
+         P("neck", "body", (0, -2, -8), (-2, -10, -2), (4, 10, 5), (0.5, 0, 0)),
+         P("mane", "neck", (0, 0, 0), (-1, -10, 2.5), (2, 10, 1)),
+         P("tail", "body", (0, -3, 9), (-1.5, 0, 0), (3, 10, 3), (0.3, 0, 0)),
+         P("head", "", (0, -2.5, -12.5), (-2.5, -2, -7), (5, 5, 7)),
+         P("ear_r", "head", (-1.5, -2, -1), (-0.5, -2, -0.5), (1, 2, 1)),
+         P("ear_l", "head", (1.5, -2, -1), (-0.5, -2, -0.5), (1, 2, 1), mirror=True)]
+    return p + legs4(3, 12, 2.5, -7, 7, 12), 12
+
+
+def hawk():
+    p = [P("body", "", (0, 16, 0), (-3, -3, -5), (6, 6, 10)),
+         P("wing_r", "body", (-3, -2, -2), (-12, 0, -3), (12, 1, 8)),
+         P("wing_l", "body", (3, -2, -2), (0, 0, -3), (12, 1, 8), mirror=True),
+         P("tail", "body", (0, -2, 5), (-3, 0, 0), (6, 1, 6)),
+         P("head", "", (0, 13, -5), (-2.5, -3, -4), (5, 5, 4)),
+         P("beak", "head", (0, -0.5, -4), (-1, -1, -2), (2, 2, 2)),
+         P("legR", "", (-1.5, 19, 0), (-0.5, 0, -0.5), (1, 5, 1)),
+         P("legL", "", (1.5, 19, 0), (-0.5, 0, -0.5), (1, 5, 1), mirror=True)]
+    return p, 5
+
+
+def seal():
+    p = [P("body", "", (0, 20, 0), (-5, -4, -8), (10, 8, 16)),
+         P("flipper_r", "body", (-5, 2, -4), (-4, 0, -1.5), (4, 1, 3), (0, 0, -0.3)),
+         P("flipper_l", "body", (5, 2, -4), (0, 0, -1.5), (4, 1, 3), (0, 0, 0.3), True),
+         P("fluke", "body", (0, 1, 8), (-4, -0.5, 0), (8, 1, 4)),
+         P("head", "", (0, 18, -8), (-3.5, -3, -6), (7, 6, 6)),
+         P("snout", "head", (0, 1, -6), (-2, -1, -2), (4, 3, 2))]
+    return p, 0
+
+
+def insect():
+    p = [P("body", "", (0, 20, 0), (-2, -2, -2), (4, 4, 5)),
+         P("wing_r", "body", (-1, -2, 0), (-5, 0, -1), (5, 1, 4), (0, 0, 0.3)),
+         P("wing_l", "body", (1, -2, 0), (0, 0, -1), (5, 1, 4), (0, 0, -0.3), True),
+         P("head", "", (0, 20, -2), (-2, -2, -3), (4, 4, 3))]
+    return p, 0
+
+
 SHAPES = {"baekrok": baekrok, "bulgae": bulgae, "glyptodon": glyptodon, "steller_sea_cow": steller,
           "mammoth": mammoth, "aurochs": aurochs, "entelodon": entelodon, "irish_elk": irish_elk,
-          "moa": moa, "dodo": dodo, "ammonite": ammonite, "trilobite": trilobite}
+          "moa": moa, "dodo": dodo, "ammonite": ammonite, "trilobite": trilobite,
+          "loki_mare": horse, "svadilfari": horse, "loki_hawk": hawk, "loki_seal": seal, "loki_fly": insect}
 
 
 def allocate(parts, tw=128):
@@ -245,6 +287,11 @@ PAL = {
                  beak_d=(70, 64, 40), face=(226, 222, 206), hoof=(214, 182, 60), tail=(240, 234, 214)),
     "ammonite": dict(base=(226, 210, 170), dark=(150, 112, 70), belly=(240, 228, 200), eye=(16, 16, 16), flesh=(206, 150, 124), flesh_d=(170, 110, 92)),
     "trilobite": dict(base=(96, 84, 72), dark=(58, 50, 44), belly=(130, 118, 100), eye=(30, 30, 24), light=(140, 126, 104)),
+    "loki_mare": dict(base=(40, 52, 40), dark=(22, 30, 22), belly=(60, 76, 58), eye=(120, 230, 90), nose=(30, 30, 30), hoof=(26, 26, 26), mane=(150, 200, 60)),
+    "svadilfari": dict(base=(110, 104, 98), dark=(70, 66, 62), belly=(150, 144, 136), eye=(20, 20, 20), nose=(60, 56, 52), hoof=(40, 38, 36), mane=(36, 34, 32)),
+    "loki_hawk": dict(base=(110, 80, 50), dark=(60, 44, 30), belly=(200, 186, 150), eye=(150, 230, 90), nose=(230, 200, 80), hoof=(230, 200, 80), mane=(40, 70, 40)),
+    "loki_seal": dict(base=(90, 96, 92), dark=(50, 56, 54), belly=(150, 150, 140), eye=(140, 230, 90), nose=(40, 40, 40), hoof=(60, 60, 60), mane=(60, 66, 64)),
+    "loki_fly": dict(base=(30, 60, 40), dark=(14, 24, 18), belly=(60, 90, 60), eye=(200, 40, 40), nose=(20, 20, 20), hoof=(20, 20, 20), mane=(200, 230, 220)),
     "steller_sea_cow": dict(base=(92, 86, 82), dark=(60, 56, 54), belly=(132, 124, 116), eye=(16, 16, 16), nose=(150, 140, 126),
                             hoof=(70, 66, 62)),
 }
@@ -364,6 +411,20 @@ def pixel(kind, c, r, k, x, y, w, h, T):
                 return c["light"] if axis else (dark if y % 2 == 0 else base)
             return dark if (x % 2 == 0) else base
         return c["light"] if (x + y) % 4 == 0 else base
+    if kind.startswith("loki_") or kind == "svadilfari":
+        if r == "head" and eye_at(k, x, y, w, h): return c["eye"]
+        if r in ("beak", "snout") and k == "north": return c["nose"]
+        if r == "beak": return c["nose"]
+        if r in ("mane",) or (r == "tail" and kind != "loki_hawk" and kind != "loki_seal"): return c["mane"] if rnd > 0.2 else c["dark"]
+        if r == "leg" and y >= h - 2: return c["hoof"]
+        if r == "leg" and kind == "loki_hawk": return c["hoof"]
+        if r == "wing":
+            if kind == "loki_fly": return (c["mane"][0], c["mane"][1], c["mane"][2]) if (x + y) % 3 else (150, 180, 170)
+            return c["dark"] if (x % 3 == 0) else c["base"]
+        if kind == "loki_fly" and r == "head" and k in ("west", "east", "north"): return c["eye"]   # 겹눈
+        if kind == "svadilfari" and rnd < 0.12: return mix(c["base"], (230, 230, 230), 0.4)   # 얼룩 무늬
+        if kind == "loki_seal" and rnd < 0.1: return c["dark"]
+        return belly if k == "bottom" else (dark if rnd < 0.15 else base)
     if kind == "mammoth":
         if r in ("head", "dome") and r == "head" and eye_at(k, x, y, w, h): return c["eye"]
         if r == "leg" and y >= h - 1: return c["hoof"]

@@ -1507,5 +1507,11 @@
   "entity.animalfolklore.svafnir": "스바프니르",
   "item.animalfolklore.svafnir_spawn_egg": "스바프니르 생성 알",
   "message.animalfolklore.nidhogg.doom": "세상의 종말 — 니드호그의 숨이 둘레를 시들게 한다",
-  "message.animalfolklore.nidhogg.serpents": "뿌리를 함께 갉던 일곱 뱀이 땅에서 솟아오른다!"
+  "message.animalfolklore.nidhogg.serpents": "뿌리를 함께 갉던 일곱 뱀이 땅에서 솟아오른다!",
+  "message.animalfolklore.thor.armor": "토르: \"내 이름은 토르, 오딘의 아들!\" — 토르가 갑옷을 입고 번개를 두른다",
+  "message.animalfolklore.thor.slam": "토르가 묠니르를 치켜들고 하늘로 날아오른다!",
+  "message.animalfolklore.loki.mare": "로키가 암말로 변해 스바딜파리를 꾀어냈다 (스바딜파리가 곁에 있으면 로키가 받는 피해 절반)",
+  "message.animalfolklore.loki.fly_hit": "파리를 맞혔다! 로키가 크게 다쳐 본모습으로 돌아온다",
+  "entity.animalfolklore.svadilfari": "스바딜파리",
+  "item.animalfolklore.svadilfari_spawn_egg": "스바딜파리 생성 알"
 }

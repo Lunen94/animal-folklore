@@ -1507,5 +1507,11 @@
   "entity.animalfolklore.svafnir": "Sváfnir",
   "item.animalfolklore.svafnir_spawn_egg": "Sváfnir Spawn Egg",
   "message.animalfolklore.nidhogg.doom": "Ragnarök — Níðhöggr's breath withers all around",
-  "message.animalfolklore.nidhogg.serpents": "The seven serpents that gnaw the root burst from the ground!"
+  "message.animalfolklore.nidhogg.serpents": "The seven serpents that gnaw the root burst from the ground!",
+  "message.animalfolklore.thor.armor": "Thor: \"My name is Thor, son of Odin!\" — Thor dons his armor, crackling with lightning",
+  "message.animalfolklore.thor.slam": "Thor raises Mjölnir and leaps into the sky!",
+  "message.animalfolklore.loki.mare": "Loki becomes a mare and lures Svaðilfari (Loki takes half damage while Svaðilfari is near)",
+  "message.animalfolklore.loki.fly_hit": "You swatted the fly! Loki is badly hurt and returns to his true form",
+  "entity.animalfolklore.svadilfari": "Svaðilfari",
+  "item.animalfolklore.svadilfari_spawn_egg": "Svaðilfari Spawn Egg"
 }
