@@ -37,8 +37,8 @@ import org.jspecify.annotations.Nullable;
  * 도철 (饕餮, 사흉) — 청동기에 새겨진 커다란 얼굴의 탐욕스러운 괴수. 무엇이든 삼켜 끝내 제 몸까지 먹어 머리만 남았다고 한다. 독립 중간보스.
  * <ul>
  *   <li>사바나·들판에 마인크래프트 하루 한 번쯤. 체력 600, 방어 14(강도 8), 넉백 면역.</li>
- *   <li><b>삼키기</b> (12초마다, 3초 동안): 10블록 안의 사람과 떨어진 아이템을 입으로 빨아들인다. 닿은 아이템은 삼켜 하나에 체력 2를 회복하고,
- *       곁(3블록)의 작은 몹(너비 1 이하, 길들인 짐승·주민·이름 붙인 몹은 빼고)은 통째로 삼켜 체력 10을 회복한다. 입 앞에 끌려온 사람은 피해 10 + 허기 II 10초.</li>
+ *   <li><b>삼키기</b> (12초마다, 3초 동안): 10블록 안의 사람·몹·떨어진 아이템을 입으로 빨아들인다. 닿은 아이템은 삼켜 하나에 체력 2를 회복하고,
+ *       입에 닿은 몹(좀비·주민·철 골렘·길들인 짐승까지, 보스급만 빼고)은 통째로 삼켜 그 몹 남은 체력의 절반(최소 4)을 회복한다. 입 앞에 끌려온 사람은 피해 10 + 허기 II 10초.</li>
  *   <li><b>탐욕</b>: 삼킨 것이 열 개를 넘으면 <b>배가 터질 듯</b> 10초 동안 느려지고 받는 피해 1.5배, 그동안 삼키지 못한다.
  *       아무 아이템이나 던져 주면 일부러 배를 채울 수 있다.</li>
  *   <li>깨물기 16.</li>
@@ -107,12 +107,10 @@ public class TaotieEntity extends PerilBoss {
         return super.isImmobile() || this.state() == DEVOUR;
     }
 
-    /** 삼켜도 되는 몹: 길들인 짐승·주민·이름 붙인 몹·붙잡아 둔 몹·영물·보스는 삼키지 않는다. */
+    /** 삼켜도 되는 몹: 살아 있는 몹은 다 먹는다 (좀비·주민·철 골렘·길들인 짐승까지). 보스급(최대 체력 300 넘음)과 다치지 않는 몹만 뺀다. */
     private static boolean edible(Mob m) {
-        if (m instanceof PerilBoss || m.hasCustomName() || m.isPersistenceRequired()) return false;
-        if (m instanceof net.minecraft.world.entity.TamableAnimal ta && ta.isTame()) return false;
-        if (m instanceof net.minecraft.world.entity.npc.villager.AbstractVillager) return false;
-        return !(m instanceof com.example.animalfolklore.pet.SpiritPetEntity);
+        if (m instanceof PerilBoss || m.isInvulnerable() || m.getMaxHealth() > 300.0f) return false;
+        return m.getType() != EntityType.ENDER_DRAGON && m.getType() != EntityType.WITHER && m.getType() != EntityType.WARDEN && m.getType() != EntityType.ELDER_GUARDIAN;
     }
 
     private void swallow(ServerLevel level, int count, float heal) {
@@ -150,10 +148,11 @@ public class TaotieEntity extends PerilBoss {
         Vec3 mouth = this.position().add(this.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(1.8)).add(0, 1.2, 0);
         if (this.state() == DEVOUR) {
             if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 6, 2.0, 1.0, 2.0, -0.2);
-            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0), e -> (e instanceof ItemEntity it && !it.getPersistentData().getBooleanOr(LOOT_TAG, false)) || (e instanceof Player p && !p.isCreative() && !p.isSpectator()))) {
+            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0), e -> (e instanceof ItemEntity it && !it.getPersistentData().getBooleanOr(LOOT_TAG, false))
+                    || (e instanceof Player p && !p.isCreative() && !p.isSpectator()) || (e instanceof Mob m && m.isAlive() && edible(m)))) {
                 Vec3 pull = mouth.subtract(e.position());
                 if (pull.lengthSqr() < 0.01) continue;
-                e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(e instanceof Player ? 0.12 : 0.25)));
+                e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(e instanceof ItemEntity ? 0.25 : 0.12)));
                 e.hurtMarked = true;
                 if (e.position().distanceToSqr(mouth) < 2.0 * 2.0) {
                     if (e instanceof ItemEntity item) {
@@ -161,17 +160,17 @@ public class TaotieEntity extends PerilBoss {
                         item.discard();
                         this.swallow(level, n, n * 2.0f);
                         if (this.state() == STUFFED) return;
+                    } else if (e instanceof Mob m) {   // 통째로 삼킨다: 남은 체력의 절반(최소 4)을 회복
+                        level.sendParticles(ParticleTypes.POOF, m.getX(), m.getY() + 0.5, m.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
+                        float heal = Math.max(4.0f, m.getHealth() * 0.5f);
+                        m.discard();
+                        this.swallow(level, 1, heal);
+                        if (this.state() == STUFFED) return;
                     } else if (e instanceof Player p && this.tickCount % 10 == 0) {
                         p.hurtServer(level, this.damageSources().mobAttack(this), 10.0f);
                         p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 1), this);
                     }
                 }
-            }
-            for (Mob m : level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(3.0), m -> m != this && m.isAlive() && m.getBbWidth() <= 1.0f && edible(m))) {
-                level.sendParticles(ParticleTypes.POOF, m.getX(), m.getY() + 0.5, m.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
-                m.discard();
-                this.swallow(level, 1, 10.0f);
-                if (this.state() == STUFFED) return;
             }
             return;
         }
