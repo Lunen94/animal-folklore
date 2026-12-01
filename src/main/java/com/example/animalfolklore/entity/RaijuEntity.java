@@ -56,6 +56,9 @@ import org.jetbrains.annotations.Nullable;
  *       벽에 박으면 스스로 2초 기절.</li>
  *   <li>원거리 공격(투사체)을 40% 확률로 뛰어올라 피한다 (기절 중엔 못 피함).</li>
  *   <li>싸움이 10초 이어지면 몸에서 번개가 터지며 <b>늑대</b>로 진화: 최대 체력 1.3배, 체력 절반 회복, 몸이 커진다.</li>
+ *   <li><b>번개 꼬리</b> (5초): 상대가 옆·뒤 7블록 안에 있으면 꼬리를 휘둘러 번개 줄기 (10 + 밀침).</li>
+ *   <li><b>천둥 발구르기</b> (늑대 모습, 7초): 앞발로 땅을 내리쳐 둘레 6블록 10 + 마비.</li>
+ *   <li><b>뇌수 낙하</b> (15초): 하늘로 뛰어올라 사라졌다가, 1초 예고(상대 발밑에 번개 불꽃) 뒤 번개와 함께 그 자리에 떨어진다 (반경 3, 16 + 마비 2겹).</li>
  *   <li>자리 밖에서는 들판·숲의 뇌우 치는 밤에만 드물게 떨어진다 ({@link EliteEncounters}).</li>
  * </ul>
  */
@@ -86,6 +89,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     private record Strike(Vec3 pos, int ticks) {}
     private final java.util.List<Strike> strikes = new java.util.ArrayList<>();
     private int thunderCooldown = 100, aloneTicks;
+    private int tailCooldown = 100, stompCooldown = 140, dropCooldown = 240, dropTicks;
+    private Vec3 dropAt = Vec3.ZERO;
     private @Nullable BlockPos lair;
     private @Nullable Vec3 seat;
     private float seatYaw;
@@ -221,6 +226,37 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
                 if (this.tickCount % 20 == 0) this.getNavigation().moveTo(this.seat.x, this.seat.y, this.seat.z, 0.8);
             }
         }
+        if (this.dropTicks == 0 && (this.isInvisible() || this.isNoGravity())) {   // 낙하 도중 저장·불러오기 된 경우
+            this.setInvisible(false);
+            this.setNoGravity(false);
+        }
+        if (this.dropTicks > 0) {   // 뇌수 낙하 중
+            this.tickDrop(level);
+            return;
+        }
+        if (this.tailCooldown > 0) this.tailCooldown--;
+        if (this.stompCooldown > 0) this.stompCooldown--;
+        if (this.dropCooldown > 0) this.dropCooldown--;
+        if (fighting && this.getState() == PROWL) {
+            double d = this.distanceTo(target);
+            if (this.dropCooldown == 0 && d > 5.0 && d < 24.0) {
+                this.dropCooldown = (this.isWolf() ? 240 : 300) + this.random.nextInt(60);
+                this.startDrop(level, target);
+                return;
+            }
+            if (this.isWolf() && this.stompCooldown == 0 && d < 6.0) {
+                this.stompCooldown = 140 + this.random.nextInt(40);
+                this.stomp(level);
+            }
+            if (this.tailCooldown == 0 && d < 7.0) {
+                Vec3 fwd = Vec3.directionFromRotation(0.0f, this.getYRot());
+                Vec3 to = target.position().subtract(this.position()).multiply(1, 0, 1).normalize();
+                if (fwd.dot(to) < 0.3) {   // 옆이나 뒤
+                    this.tailCooldown = 100 + this.random.nextInt(30);
+                    this.tailLash(level, fwd);
+                }
+            }
+        }
         if (this.thunderCooldown > 0) this.thunderCooldown--;
         if (fighting && this.thunderCooldown == 0 && this.getState() != STUNNED && this.hasLineOfSight(target)) {
             this.callThunder(level, target);
@@ -309,6 +345,86 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         if (this.stateTicks >= DASH_TICKS) {
             this.setState(RECOVER);
         }
+    }
+
+    private DamageSource bolt(ServerLevel level) {
+        return new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
+    }
+
+    /** 번개 꼬리: 옆·뒤 7블록 부채꼴에 번개 줄기. */
+    private void tailLash(ServerLevel level, Vec3 fwd) {
+        this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 1.4f);
+        for (int i = 0; i < 24; i++) {
+            double a = Math.atan2(fwd.z, fwd.x) + Math.PI * 0.35 + i / 23.0 * Math.PI * 1.3;
+            for (double r = 1.5; r <= 7.0; r += 1.1) {
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX() + Math.cos(a) * r, this.getY(0.4), this.getZ() + Math.sin(a) * r, 1, 0.05, 0.05, 0.05, 0.0);
+            }
+        }
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+            Vec3 to = hit.position().subtract(this.position()).multiply(1, 0, 1);
+            if (to.length() > 7.0 || fwd.dot(to.normalize()) >= 0.3) continue;
+            if (hit.hurtServer(level, this.bolt(level), 10.0f)) hit.knockback(1.5, this.getX() - hit.getX(), this.getZ() - hit.getZ());
+        }
+    }
+
+    /** 천둥 발구르기 (늑대): 둘레 6블록 10 + 마비. */
+    private void stomp(ServerLevel level) {
+        this.playSound(SoundEvents.LIGHTNING_BOLT_IMPACT, 2.0f, 0.7f);
+        for (int i = 0; i < 40; i++) {
+            double a = i / 40.0 * Math.PI * 2.0;
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX() + Math.cos(a) * 5.0, this.getY() + 0.2, this.getZ() + Math.sin(a) * 5.0, 2, 0.2, 0.1, 0.2, 0.05);
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0, 0, 0, 0);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+            if (hit.distanceTo(this) < 6.0 && hit.hurtServer(level, this.bolt(level), 10.0f)) ParalysisEffect.addStack(level, hit);
+        }
+    }
+
+    /** 뇌수 낙하: 뛰어올라 사라짐 → 상대 발밑 1초 예고 → 번개와 함께 떨어짐. */
+    private void startDrop(ServerLevel level, LivingEntity target) {
+        this.getNavigation().stop();
+        this.dropAt = target.position();
+        this.dropTicks = 30;
+        this.setState(PROWL);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(0.5), this.getZ(), 40, 0.6, 0.6, 0.6, 0.3);
+        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.5f, 1.8f);
+        this.setDeltaMovement(0, 1.6, 0);
+        this.hurtMarked = true;
+    }
+
+    private void tickDrop(ServerLevel level) {
+        this.dropTicks--;
+        this.getNavigation().stop();
+        if (this.dropTicks > 20) return;   // 솟구치는 중
+        if (this.dropTicks == 20) {
+            this.setNoGravity(true);
+            this.setInvisible(true);
+            this.setDeltaMovement(Vec3.ZERO);
+            LivingEntity t = this.getTarget();
+            if (t != null) this.dropAt = t.position();   // 마지막으로 상대 자리를 노린다
+        }
+        if (this.dropTicks % 3 == 0) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.dropAt.x, this.dropAt.y + 0.1, this.dropAt.z, 12, 1.5, 0.05, 1.5, 0.02);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, this.dropAt.x, this.dropAt.y + 8.0, this.dropAt.z, 6, 1.0, 0.3, 1.0, 0.0);
+        }
+        if (this.dropTicks > 0) return;
+        this.setNoGravity(false);
+        this.setInvisible(false);
+        this.teleportTo(this.dropAt.x, this.dropAt.y, this.dropAt.z);
+        LightningBolt lb = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        if (lb != null) {
+            lb.snapTo(this.dropAt.x, this.dropAt.y, this.dropAt.z);
+            lb.setVisualOnly(true);
+            level.addFreshEntity(lb);
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.dropAt.x, this.dropAt.y, this.dropAt.z, 1, 0, 0, 0, 0);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+            if (hit.distanceTo(this) < 3.5 && hit.hurtServer(level, this.bolt(level), 16.0f)) {
+                ParalysisEffect.addStack(level, hit);
+                ParalysisEffect.addStack(level, hit);
+            }
+        }
+        this.dashCooldown = Math.max(this.dashCooldown, 30);
     }
 
     private void faceTowards(Vec3 point) {

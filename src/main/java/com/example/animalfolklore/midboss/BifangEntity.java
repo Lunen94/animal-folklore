@@ -44,12 +44,14 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>불 날개바람</b>: 멈춰 떠서 앞쪽 원뿔(18블록)로 불바람 (0.2초마다 4 + 불, 2초).</li>
  *   <li><b>외발 내려찍기</b>: 내리꽂아 한 발로 내려앉으며 불의 고리 (반경 8, 14 + 불 + 밀침). 내려앉은 1.5초가 빈틈.</li>
  *   <li><b>괴이한 울음</b>: 24블록 안의 모두에게 5초 불이 붙는다.</li>
+ *   <li><b>불새 돌진</b>: 낮게 내려와 상대 쪽으로 활공하며 지나간 자리에 불길을 남긴다 (부딪히면 12 + 불).</li>
+ *   <li><b>불기둥</b>: 상대 발밑(체력 절반 아래면 둘레 두 곳 더)에 1초 예고 뒤 불기둥이 솟는다 (12 + 불 + 높이 띄움).</li>
  *   <li>체력 절반 아래: 기술 간격이 짧아지고 불씨가 늘어난다.</li>
  *   <li>불 면역. <b>물에 약하다</b>: 물·비에 닿으면 1초마다 2씩 다치고, 비 속에선 불 날개바람을 못 쓴다.</li>
  * </ul>
  */
 public class BifangEntity extends Monster implements MidbossLair.Bound {
-    public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9;
+    public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
     private static final float PATCH_DAMAGE = 4.0f, BREATH_DAMAGE = 4.0f, STOMP_DAMAGE = 14.0f;
     private static final double BREATH_RANGE = 18.0, STOMP_RADIUS = 8.0, WAKE_RANGE = 22.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(BifangEntity.class, EntityDataSerializers.INT);
@@ -67,6 +69,8 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     private int aloneTicks;
     private float orbitAngle;
     private boolean diveHit;
+    private Vec3 glideDir = Vec3.ZERO;
+    private final List<Vec3> pillars = new ArrayList<>();
     private @Nullable Vec3 wanderTo;
     private @Nullable Vec3 seat;
     private float seatYaw;
@@ -300,6 +304,58 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
                 if (this.stateTicks == 8) this.cry(level);
                 if (this.stateTicks >= 24) this.backToCircle();
             }
+            case GLIDE -> {
+                if (this.stateTicks < 12) {   // 낮게 내려온다
+                    this.flyTowards(target.position().subtract(this.glideDir.scale(14.0)).add(0, 2.0, 0), 0.7);
+                    this.faceTowards(target.position());
+                } else {
+                    this.setDeltaMovement(this.glideDir.x * 0.95, (target.getY() + 1.5 - this.getY()) * 0.2, this.glideDir.z * 0.95);
+                    this.faceTowards(this.position().add(this.glideDir));
+                    if (this.stateTicks % 2 == 0) {
+                        int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(this.getX()), Mth.floor(this.getZ()));
+                        if (this.getY() - ground < 8) this.patches.add(new Patch(new Vec3(this.getX(), ground, this.getZ()), this.isPhaseTwo() ? 120 : 80));
+                    }
+                    level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(0.5), this.getZ(), 8, 1.5, 0.5, 1.5, 0.02);
+                    if (!this.diveHit && this.getBoundingBox().inflate(0.8).intersects(target.getBoundingBox())) {
+                        this.diveHit = true;
+                        if (target.hurtServer(level, this.fire(level), 12.0f)) target.igniteForSeconds(4.0f);
+                    }
+                }
+                if (this.stateTicks >= 44 || (this.stateTicks > 12 && this.horizontalCollision)) this.setState(CLIMB);
+            }
+            case PILLAR -> {
+                this.setDeltaMovement(this.getDeltaMovement().scale(0.6));
+                this.faceTowards(target.position());
+                if (this.stateTicks == 1) {
+                    this.pillars.clear();
+                    this.pillars.add(target.position());
+                    if (this.isPhaseTwo()) {
+                        for (int i = 0; i < 2; i++) {
+                            double a = this.random.nextDouble() * Math.PI * 2;
+                            this.pillars.add(target.position().add(Math.cos(a) * 3.5, 0, Math.sin(a) * 3.5));
+                        }
+                    }
+                    this.playSound(SoundEvents.BLAZE_AMBIENT, 2.0f, 0.5f);
+                }
+                if (this.stateTicks < 20 && this.stateTicks % 3 == 0) {
+                    for (Vec3 p : this.pillars) level.sendParticles(ParticleTypes.SMALL_FLAME, p.x, p.y + 0.1, p.z, 10, 1.0, 0.05, 1.0, 0.01);
+                }
+                if (this.stateTicks == 20) {
+                    for (Vec3 p : this.pillars) {
+                        for (int h = 0; h < 8; h++) level.sendParticles(ParticleTypes.FLAME, p.x, p.y + h, p.z, 12, 0.5, 0.4, 0.5, 0.05);
+                        level.sendParticles(ParticleTypes.LAVA, p.x, p.y + 1, p.z, 6, 0.4, 0.4, 0.4, 0.0);
+                        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p.x - 1.5, p.y - 0.5, p.z - 1.5, p.x + 1.5, p.y + 6, p.z + 1.5), e -> e != this && e.isAlive())) {
+                            if (e.hurtServer(level, this.fire(level), 12.0f)) {
+                                e.igniteForSeconds(4.0f);
+                                e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
+                                e.hurtMarked = true;
+                            }
+                        }
+                    }
+                    this.playSound(SoundEvents.FIRECHARGE_USE, 3.0f, 0.6f);
+                }
+                if (this.stateTicks >= 32) this.backToCircle();
+            }
             case CLIMB -> {
                 Vec3 up = this.position().add(0, 8.0, 0);
                 this.flyTowards(up, 0.5);
@@ -318,11 +374,18 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
         }
         float r = this.random.nextFloat();
         boolean rain = this.isInWaterOrRain();
-        if (r < 0.35f) {
+        if (r < 0.25f) {
             this.setState(EMBERS);
-        } else if (r < 0.7f && !rain) {
+        } else if (r < 0.45f && !rain) {
             this.setState(BREATH);
             this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.5f);
+        } else if (r < 0.63f) {
+            Vec3 to = target.position().subtract(this.position()).multiply(1, 0, 1);
+            this.glideDir = to.lengthSqr() < 1.0e-4 ? new Vec3(1, 0, 0) : to.normalize();
+            this.setState(GLIDE);
+            this.playSound(SoundEvents.PHANTOM_SWOOP, 2.0f, 0.6f);
+        } else if (r < 0.8f) {
+            this.setState(PILLAR);
         } else {
             this.setState(DIVE);
             this.playSound(SoundEvents.PHANTOM_SWOOP, 2.0f, 0.8f);

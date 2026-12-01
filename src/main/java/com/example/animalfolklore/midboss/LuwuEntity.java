@@ -46,10 +46,11 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>아홉 꼬리 휘두르기</b>: 꼬리를 치켜세웠다가 한 바퀴 휘두른다 (반경 7.5, 12 + 크게 밀침).</li>
  *   <li><b>아홉 경계</b>: 상대 자리와 둘레 여덟 곳(체력 절반 아래 열두 곳)에 표시가 뜨고 1.5초 뒤 쇠 칼날이 솟는다 (14 + 출혈).</li>
  *   <li><b>천제의 문지기</b>: 사람 목소리로 꾸짖는다. 14블록 안 플레이어에게 나약함 6초·구속 II 2초와 4 피해.</li>
+ *   <li><b>곤륜의 포효</b> (18초): 크게 울부짖어 16블록 안 상대를 2초 굳히고(기절) 어둠을 건 뒤, 곧바로 덮치기로 이어 간다.</li>
  * </ul>
  */
 public class LuwuEntity extends Monster implements MidbossLair.Bound {
-    public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8;
+    public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
     private static final double WAKE_RANGE = 24.0, TAIL_RADIUS = 7.5, POUNCE_RADIUS = 4.0;
     private static final float POUNCE_DAMAGE = 18.0f, TAIL_DAMAGE = 12.0f, BLADE_DAMAGE = 14.0f, ROAR_DAMAGE = 4.0f;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(LuwuEntity.class, EntityDataSerializers.INT);
@@ -61,7 +62,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
     private @Nullable BlockPos lair;
     private @Nullable Vec3 seat;
     private float seatYaw;
-    private int stateTicks, skillCooldown = 60, roarCooldown = 200, idleTicks, aloneTicks;
+    private int stateTicks, skillCooldown = 60, roarCooldown = 200, kunlunCooldown = 160, idleTicks, aloneTicks;
     private boolean landed;
 
     public LuwuEntity(EntityType<? extends Monster> type, Level level) {
@@ -166,6 +167,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
         this.stateTicks++;
         if (this.skillCooldown > 0) this.skillCooldown--;
         if (this.roarCooldown > 0) this.roarCooldown--;
+        if (this.kunlunCooldown > 0) this.kunlunCooldown--;
 
         if (this.getState() == SIT) {
             this.getNavigation().stop();
@@ -245,7 +247,28 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
                 if (this.stateTicks == 8) this.roar(level);
                 if (this.stateTicks >= 24) this.endSkill(50);
             }
+            case KUNLUN -> {
+                this.getNavigation().stop();
+                this.getLookControl().setLookAt(target, 30.0f, 30.0f);
+                if (this.stateTicks == 10) this.kunlunRoar(level);
+                if (this.stateTicks >= 18) this.setState(POUNCE_WIND);   // 굳은 상대에게 곧장 덮치기
+            }
             default -> this.setState(PROWL);
+        }
+    }
+
+    /** 곤륜의 포효: 16블록 안 상대 2초 기절 + 어둠 4초. */
+    private void kunlunRoar(ServerLevel level) {
+        this.playSound(ModSounds.WHITE_TIGER_ROAR.get(), 4.0f, 0.6f);
+        for (int i = 0; i < 16; i++) {
+            double a = i / 16.0 * Math.PI * 2.0;
+            for (double r = 5; r <= 15; r += 5) {
+                level.sendParticles(ParticleTypes.SONIC_BOOM, this.getX() + Math.cos(a) * r, this.getY(0.6), this.getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
+            }
+        }
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0), p -> !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 16.0)) {
+            p.addEffect(new MobEffectInstance(com.example.animalfolklore.registry.ModEffects.STUN, 40, 0), this);
+            p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
         }
     }
 
@@ -258,7 +281,10 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
         if (this.skillCooldown > 0) return;
         double d = this.distanceTo(target);
         boolean see = this.hasLineOfSight(target);
-        if (this.roarCooldown <= 0 && d < 14.0) {
+        if (this.kunlunCooldown <= 0 && see && d < 16.0 && d > 4.0) {
+            this.kunlunCooldown = this.phaseTwo() ? 260 : 360;
+            this.setState(KUNLUN);
+        } else if (this.roarCooldown <= 0 && d < 14.0) {
             this.roarCooldown = this.phaseTwo() ? 260 : 400;
             this.setState(ROAR);
         } else if (d < TAIL_RADIUS - 1.0 && this.random.nextFloat() < 0.6f) {
