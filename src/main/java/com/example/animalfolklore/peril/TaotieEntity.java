@@ -50,6 +50,8 @@ public class TaotieEntity extends PerilBoss {
     private int devourCooldown = 120;
     private int stateTicks;
     private int eaten;
+    /** 도철이 쓰러지며 떨어뜨린 전리품 표시: 어느 도철도 삼키지 않는다. */
+    private static final String LOOT_TAG = "animalfolklore_taotie_loot";
 
     public TaotieEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossEvent.BossBarColor.GREEN);
@@ -124,9 +126,19 @@ public class TaotieEntity extends PerilBoss {
     }
 
     @Override
+    public void die(net.minecraft.world.damagesource.DamageSource source) {
+        super.die(source);
+        if (this.level() instanceof ServerLevel level) {
+            for (ItemEntity it : level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(3.0), it -> it.getAge() <= 1)) {
+                it.getPersistentData().putBoolean(LOOT_TAG, true);
+            }
+        }
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
-        if (!(this.level() instanceof ServerLevel level)) return;
+        if (!(this.level() instanceof ServerLevel level) || this.isDeadOrDying()) return;   // 쓰러지는 동안엔 삼키지 않는다 (제 전리품을 삼키던 문제)
         var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(this.state() == STUFFED ? 0.12 : 0.24);
         if (this.stateTicks > 0 && --this.stateTicks == 0) this.setState(IDLE, 0);
@@ -134,7 +146,7 @@ public class TaotieEntity extends PerilBoss {
         Vec3 mouth = this.position().add(this.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(1.8)).add(0, 1.2, 0);
         if (this.state() == DEVOUR) {
             if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 6, 2.0, 1.0, 2.0, -0.2);
-            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0), e -> e instanceof ItemEntity || (e instanceof Player p && !p.isCreative() && !p.isSpectator()))) {
+            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0), e -> (e instanceof ItemEntity it && !it.getPersistentData().getBooleanOr(LOOT_TAG, false)) || (e instanceof Player p && !p.isCreative() && !p.isSpectator()))) {
                 Vec3 pull = mouth.subtract(e.position());
                 if (pull.lengthSqr() < 0.01) continue;
                 e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(e instanceof Player ? 0.12 : 0.25)));
