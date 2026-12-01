@@ -32,12 +32,15 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>날아 덮치기</b> (8초마다): 날개를 펴 높이 솟았다가 상대에게 내리꽂힌다 (피해 16 + 밀쳐 냄).</li>
  *   <li><b>악을 돕는다</b> (10초마다): 16블록 안 다른 적대 몹에게 힘 I·신속 I 10초 + 체력 6 회복.</li>
  *   <li><b>바른 자를 문다</b>: 체력이 가득한 상대를 물면 피해 1.5배.</li>
+ *   <li><b>코 물어뜯기</b>: 물면 출혈을 걸고, 상대에게 걸린 이로운 효과 하나를 빼앗아 제가 가진다 (정직한 자의 코를 먹는다).</li>
+ *   <li><b>짐승 선물</b> (25초마다): 늑대 둘(체력 절반 아래면 셋)을 붙잡아 와 상대에게 풀어 놓는다.</li>
+ *   <li><b>날개 바람</b> (7초마다, 10블록): 앞쪽 원뿔로 바람을 일으켜 8 + 밀쳐 띄운다.</li>
  * </ul>
  */
 public class QiongqiEntity extends PerilBoss {
     private int flyCooldown = 100;
     private int flyTicks;
-    private int aidCooldown = 100;
+    private int aidCooldown = 100, giftCooldown = 300, gustCooldown = 140;
 
     public QiongqiEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED);
@@ -100,6 +103,14 @@ public class QiongqiEntity extends PerilBoss {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.1f);
         }
+        if (--this.giftCooldown <= 0 && this.distanceToSqr(t) < 24 * 24) {
+            this.giftCooldown = 500;
+            this.giftBeasts(level, t);
+        }
+        if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10) {
+            this.gustCooldown = 140;
+            this.gust(level);
+        }
         if (--this.aidCooldown <= 0) {
             this.aidCooldown = 200;
             for (Monster m : level.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(16), m -> m != this && m.isAlive())) {
@@ -111,10 +122,53 @@ public class QiongqiEntity extends PerilBoss {
         }
     }
 
+    /** 짐승 선물: 늑대 둘(절반 아래 셋)을 상대에게 풀어 놓는다. */
+    private void giftBeasts(ServerLevel level, LivingEntity t) {
+        int n = this.getHealth() < this.getMaxHealth() * 0.5f ? 3 : 2;
+        for (int i = 0; i < n; i++) {
+            if (!(EntityType.WOLF.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED) instanceof net.minecraft.world.entity.Mob w)) continue;
+            double a = this.random.nextDouble() * Math.PI * 2;
+            w.snapTo(this.getX() + Math.cos(a) * 2.5, this.getY(), this.getZ() + Math.sin(a) * 2.5, (float) (a * 180 / Math.PI), 0);
+            level.addFreshEntity(w);
+            w.setTarget(t);
+            if (w instanceof net.minecraft.world.entity.NeutralMob angry) angry.startPersistentAngerTimer();
+            level.sendParticles(ParticleTypes.CLOUD, w.getX(), w.getY() + 0.5, w.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
+        }
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.3f);
+    }
+
+    /** 날개 바람: 앞쪽 원뿔 10블록, 8 + 밀쳐 띄움. */
+    private void gust(ServerLevel level) {
+        Vec3 fwd = this.getViewVector(1.0f).multiply(1, 0, 1).normalize();
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.5f, 0.7f);
+        for (int i = 1; i <= 10; i++) {
+            level.sendParticles(ParticleTypes.CLOUD, this.getX() + fwd.x * i, this.getY() + 1.2, this.getZ() + fwd.z * i, 4, i * 0.2, 0.4, i * 0.2, 0.05);
+        }
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0, 3.0, 10.0), e -> e != this && e.isAlive())) {
+            Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
+            if (to.length() > 10.0 || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.6) continue;
+            if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+                Vec3 push = to.normalize().scale(1.5);
+                e.setDeltaMovement(push.x, 0.6, push.z);
+                e.hurtMarked = true;
+            }
+        }
+    }
+
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean full = target instanceof LivingEntity l && l.getHealth() >= l.getMaxHealth();
         boolean hit = super.doHurtTarget(level, target);
+        if (hit && target instanceof LivingEntity bitten) {
+            com.example.animalfolklore.effect.BleedingEffect.apply(bitten, 60, this);
+            for (MobEffectInstance fx : java.util.List.copyOf(bitten.getActiveEffects())) {   // 코를 먹는다: 이로운 효과 하나를 빼앗음
+                if (fx.getEffect().value().isBeneficial()) {
+                    bitten.removeEffect(fx.getEffect());
+                    this.addEffect(new MobEffectInstance(fx.getEffect(), Math.min(fx.getDuration(), 600), fx.getAmplifier()));
+                    break;
+                }
+            }
+        }
         if (hit && full && target instanceof LivingEntity l2) {
             l2.hurtServer(level, this.damageSources().mobAttack(this), 7.0f);   // 바른 자를 문다: +50%
         }

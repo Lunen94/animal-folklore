@@ -42,12 +42,16 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>탐욕</b>: 삼킨 것이 열 개를 넘으면 <b>배가 터질 듯</b> 10초 동안 느려지고 받는 피해 1.5배, 그동안 삼키지 못한다.
  *       아무 아이템이나 던져 주면 일부러 배를 채울 수 있다.</li>
  *   <li>깨물기 16.</li>
+ *   <li><b>뿔 들이받기</b> (8초마다, 5~14블록): 짧게 내달려 들이받는다 (12 + 밀침).</li>
+ *   <li><b>강약약강</b>: 방어 10 미만인 상대에게 주는 피해 1.5배. 방어 20 이상인 상대가 가까이 오면 가끔 3초 엎드려 굽신대며 공격하지 않고, 그동안 받는 피해 1.5배.</li>
  * </ul>
  */
 public class TaotieEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(TaotieEntity.class, EntityDataSerializers.INT);
-    public static final int IDLE = 0, DEVOUR = 1, STUFFED = 2;
-    private int devourCooldown = 120;
+    public static final int IDLE = 0, DEVOUR = 1, STUFFED = 2, COWER = 3;
+    private int devourCooldown = 120, hornCooldown = 100, hornTicks, cowerCooldown = 200;
+    private Vec3 hornDir = Vec3.ZERO;
+    private final java.util.Set<Integer> gored = new java.util.HashSet<>();
     private int stateTicks;
     private int eaten;
     /** 도철이 쓰러지며 떨어뜨린 전리품 표시: 어느 도철도 삼키지 않는다. */
@@ -90,7 +94,7 @@ public class TaotieEntity extends PerilBoss {
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true) {
             @Override
             public boolean canUse() {
-                return TaotieEntity.this.state() != DEVOUR && super.canUse();
+                return TaotieEntity.this.state() != DEVOUR && TaotieEntity.this.state() != COWER && TaotieEntity.this.hornTicks <= 0 && super.canUse();
             }
         });
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
@@ -172,8 +176,49 @@ public class TaotieEntity extends PerilBoss {
             return;
         }
         if (this.state() == STUFFED) return;
+        if (this.state() == COWER) {   // 강한 자 앞에 엎드려 굽신댄다
+            this.getNavigation().stop();
+            this.setDeltaMovement(this.getDeltaMovement().multiply(0, 1, 0));
+            if (this.tickCount % 10 == 0) level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.8, this.getZ(), 4, 0.6, 0.2, 0.6, 0.0);
+            return;
+        }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (this.hornTicks > 0) {
+            this.hornTicks--;
+            this.setDeltaMovement(this.hornDir.x, this.getDeltaMovement().y, this.hornDir.z);
+            this.setYRot((float) (Math.atan2(this.hornDir.z, this.hornDir.x) * 180 / Math.PI) - 90.0f);
+            this.yBodyRot = this.getYRot();
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6), e -> e != this && e.isAlive())) {
+                if (this.gored.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
+                    e.push(this.hornDir.x * 1.6, 0.5, this.hornDir.z * 1.6);
+                    e.hurtMarked = true;
+                }
+            }
+            if (this.horizontalCollision) this.hornTicks = 0;
+            return;
+        }
+        if (--this.cowerCooldown <= 0 && this.distanceToSqr(t) < 6 * 6 && t.getArmorValue() >= 20) {
+            this.cowerCooldown = 300;
+            if (this.random.nextFloat() < 0.6f) {
+                this.setState(COWER, 60);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PIGLIN_RETREAT, SoundSource.HOSTILE, 2.0f, 0.6f);
+                if (t instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.taotie.cower").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                }
+                return;
+            }
+        }
+        double hd = this.distanceToSqr(t);
+        if (--this.hornCooldown <= 0 && hd > 5 * 5 && hd < 14 * 14 && this.onGround()) {
+            this.hornCooldown = 160;
+            this.hornTicks = 16;
+            this.hornDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.8);
+            this.gored.clear();
+            this.getNavigation().stop();
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.0f, 0.9f);
+            return;
+        }
         if (--this.devourCooldown <= 0 && this.distanceToSqr(t) < 10 * 10) {
             this.devourCooldown = 240;
             this.setState(DEVOUR, 60);
@@ -184,8 +229,17 @@ public class TaotieEntity extends PerilBoss {
     }
 
     @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit && target instanceof LivingEntity l && l.getArmorValue() < 10) {   // 약한 자는 더 괴롭힌다
+            l.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5f);
+        }
+        return hit;
+    }
+
+    @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (this.state() == STUFFED) amount *= 1.5f;
+        if (this.state() == STUFFED || this.state() == COWER) amount *= 1.5f;
         return super.hurtServer(level, source, amount);
     }
 

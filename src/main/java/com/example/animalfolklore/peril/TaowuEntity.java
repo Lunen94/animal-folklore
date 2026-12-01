@@ -41,13 +41,17 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>꺾이지 않는 고집</b>: 구속·속박·기절·공중 부양이 듣지 않는다.</li>
  *   <li><b>들이받기</b> (7초마다, 6~22블록): 고개를 숙이고 한 방향으로 3초 동안 내달린다. 길에 있는 것은 피해 16 + 크게 날아간다.
  *       <b>벽에 부딪히면 3초 동안 멍하니</b> 서서 받는 피해 1.5배.</li>
- *   <li><b>긴 꼬리 후리기</b> (5초마다, 4블록): 둘레 피해 10. 엄니 16.</li>
+ *   <li><b>긴 꼬리 한 바퀴</b> (5초마다, 8블록): 한 장 반 꼬리로 한 바퀴 휘두른다 (12 + 크게 밀침). 엄니 16.</li>
+ *   <li><b>엄니 쳐올리기</b> (6초마다, 3.5블록): 멧돼지 엄니로 퍼 올린다 (14 + 높이 띄움).</li>
+ *   <li><b>마구 짓밟기</b> (8초마다, 5블록): 앞발로 네 번 연달아 내리찍는다 (반경 4, 번마다 6).</li>
+ *   <li><b>난훈</b>: 가르쳐도 듣지 않고 죽을 때까지 싸운다 — 체력 30% 아래면 공격 1.5배, 빨라진다.</li>
  * </ul>
  */
 public class TaowuEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_CHARGE = SynchedEntityData.defineId(TaowuEntity.class, EntityDataSerializers.INT);
     private int chargeCooldown = 100;
-    private int tailCooldown = 60;
+    private int tailCooldown = 60, tuskCooldown = 80, stompCooldown = 120, stompLeft;
+    private boolean berserk;
     private int dazed;
     private Vec3 chargeDir = Vec3.ZERO;
     private final Set<Integer> rammed = new HashSet<>();
@@ -149,6 +153,45 @@ public class TaowuEntity extends PerilBoss {
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
         double d = this.distanceToSqr(t);
+        if (!this.berserk && this.getHealth() < this.getMaxHealth() * 0.3f) {
+            this.berserk = true;   // 난훈: 죽을 때까지 싸운다
+            var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
+            if (atk != null) atk.setBaseValue(24.0);
+            var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
+            if (sp != null) sp.setBaseValue(0.36);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
+            level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getEyeY() + 0.5, this.getZ(), 10, 0.8, 0.4, 0.8, 0.0);
+            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
+                p.displayClientMessage(Component.translatable("message.animalfolklore.taowu.berserk").withStyle(ChatFormatting.RED), true);
+            }
+        }
+        if (this.stompLeft > 0) {
+            this.getNavigation().stop();
+            if (this.tickCount % 6 == 0) {
+                this.stompLeft--;
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0f, 0.6f);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
+                        this.getX(), this.getY() + 0.1, this.getZ(), 30, 2.0, 0.1, 2.0, 0.1);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.0, 4.0), e -> e != this && e.isAlive())) {
+                    e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+                }
+            }
+            return;
+        }
+        if (--this.stompCooldown <= 0 && d < 5 * 5) {
+            this.stompCooldown = 160;
+            this.stompLeft = 4;
+            return;
+        }
+        if (--this.tuskCooldown <= 0 && d < 3.5 * 3.5) {
+            this.tuskCooldown = 120;
+            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (t.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
+                t.setDeltaMovement(t.getDeltaMovement().add(0, 1.0, 0));
+                t.hurtMarked = true;
+            }
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ATTACK, SoundSource.HOSTILE, 2.0f, 0.6f);
+        }
         if (--this.chargeCooldown <= 0 && d > 6 * 6 && d < 22 * 22 && this.onGround()) {
             this.chargeCooldown = 140;
             this.chargeDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.75);
@@ -158,12 +201,17 @@ public class TaowuEntity extends PerilBoss {
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
         }
-        if (--this.tailCooldown <= 0 && d < 4 * 4) {
+        if (--this.tailCooldown <= 0 && d < 8 * 8) {
             this.tailCooldown = 100;
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.5f);
-            level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1, this.getZ(), 6, 2.0, 0.2, 2.0, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0, 1.0, 3.0), e -> e != this && e.isAlive())) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
+            for (int i = 0; i < 16; i++) {
+                double a = i / 16.0 * Math.PI * 2;
+                level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(a) * 5, this.getY() + 1, this.getZ() + Math.sin(a) * 5, 1, 0, 0, 0, 0);
+            }
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0, 1.5, 8.0), e -> e != this && e.isAlive() && e.distanceTo(this) < 8.0)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
+                    e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
+                }
             }
         }
     }
@@ -172,6 +220,18 @@ public class TaowuEntity extends PerilBoss {
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (this.chargeState() == 2) amount *= 1.5f;
         return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putBoolean("Berserk", this.berserk);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        this.berserk = in.getBooleanOr("Berserk", false);
     }
 
     @Override

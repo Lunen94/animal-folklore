@@ -1513,5 +1513,8 @@
   "message.animalfolklore.loki.mare": "Loki becomes a mare and lures Svaðilfari (Loki takes half damage while Svaðilfari is near)",
   "message.animalfolklore.loki.fly_hit": "You swatted the fly! Loki is badly hurt and returns to his true form",
   "entity.animalfolklore.svadilfari": "Svaðilfari",
-  "item.animalfolklore.svadilfari_spawn_egg": "Svaðilfari Spawn Egg"
+  "item.animalfolklore.svadilfari_spawn_egg": "Svaðilfari Spawn Egg",
+  "message.animalfolklore.hundun.laugh": "Hundun laughs at the sky… your head spins",
+  "message.animalfolklore.taowu.berserk": "Taowu heeds nothing — it will fight to the death (attack and speed up)",
+  "message.animalfolklore.taotie.cower": "Taotie grovels before the strong (takes 1.5x damage for now)"
 }

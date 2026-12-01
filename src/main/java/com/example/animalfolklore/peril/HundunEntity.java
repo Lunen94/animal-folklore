@@ -44,12 +44,17 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>덮치기</b> (6초마다, 4~14블록): 크게 뛰어올라 내려앉으며 둘레 3블록 피해 14. 들이받기 12.</li>
  *   <li><b>일곱 구멍</b>: 투사체(화살·총탄·삼지창…)에 맞을 때마다 구멍이 하나씩 뚫린다(1초에 하나, 최대 7). 구멍마다 받는 피해 +15%,
  *       <b>일곱 구멍이 다 뚫리면</b> 받는 피해가 두 배가 되고 1초마다 체력이 1%씩 새어 나간다.</li>
+ *   <li><b>꼬리 물고 맴돌기</b> (10초마다, 8블록 안): 3초 동안 제자리에서 빙빙 돌며 둘레 5블록을 빨아들이고(0.5초마다 4), 끝에 사방으로 튕겨 낸다.</li>
+ *   <li><b>하늘 보고 웃기</b> (15초마다): 16블록 안 사람들에게 멀미와 무작위 해로운 효과 하나(6초).</li>
+ *   <li><b>냄새로 쫓는다</b>: 눈·귀가 없어 냄새로 찾는다 — 투명·웅크리기로 숨을 수 없다 (24블록).</li>
+ *   <li><b>덕망 있는 자를 미워한다</b>: 마을의 영웅 효과가 있는 상대에게 주는 피해 1.5배.</li>
  * </ul>
  */
 public class HundunEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_HOLES = SynchedEntityData.defineId(HundunEntity.class, EntityDataSerializers.INT);
     private int danceCooldown = 120;
     private int pounceCooldown = 80;
+    private int spinCooldown = 160, spinTicks, laughCooldown = 240;
     private long lastHole;
 
     public HundunEntity(EntityType<? extends Monster> type, Level level) {
@@ -104,8 +109,28 @@ public class HundunEntity extends PerilBoss {
             level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1.4, this.getZ(), 10, 0.8, 0.6, 0.8, 0.02);
         }
         LivingEntity t = this.getTarget();
-        if (t == null || !t.isAlive()) return;
+        if (t == null || !t.isAlive()) {
+            // 냄새로 찾는다: 투명하거나 웅크려도 24블록 안이면 안다
+            Player near = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), 24.0, e -> e instanceof Player p && !p.isCreative() && !p.isSpectator());
+            if (near != null) this.setTarget(near);
+            return;
+        }
         double d = this.distanceToSqr(t);
+        if (this.spinTicks > 0) {
+            this.spin(level);
+            return;
+        }
+        if (--this.spinCooldown <= 0 && d < 8 * 8) {
+            this.spinCooldown = 200;
+            this.spinTicks = 60;
+            this.getNavigation().stop();
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.4f);
+            return;
+        }
+        if (--this.laughCooldown <= 0 && d < 16 * 16) {
+            this.laughCooldown = 300;
+            this.laugh(level);
+        }
         if (--this.danceCooldown <= 0 && d < 12 * 12) {
             this.danceCooldown = 240;
             this.dance(level);
@@ -129,6 +154,50 @@ public class HundunEntity extends PerilBoss {
     }
 
     private boolean slamPending;
+
+    /** 꼬리 물고 맴돌기: 3초 빨아들이고(0.5초마다 4) 끝에 튕겨 낸다. */
+    private void spin(ServerLevel level) {
+        this.spinTicks--;
+        this.getNavigation().stop();
+        this.setDeltaMovement(this.getDeltaMovement().multiply(0, 1, 0));
+        this.setYRot(this.getYRot() + 36.0f);
+        this.yBodyRot = this.getYRot();
+        if (this.spinTicks % 3 == 0) level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1, this.getZ(), 3, 2.5, 0.3, 2.5, 0.0);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0, 2.0, 5.0), e -> e != this && e.isAlive())) {
+            if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
+            Vec3 pull = this.position().subtract(e.position()).multiply(1, 0, 1);
+            if (this.spinTicks > 0) {
+                if (pull.lengthSqr() > 0.5) e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(0.08)));
+                if (this.spinTicks % 10 == 0) e.hurtServer(level, this.damageSources().mobAttack(this), 4.0f);
+            } else {
+                Vec3 out = pull.lengthSqr() > 1.0e-4 ? pull.normalize().scale(-1.6) : new Vec3(1.6, 0, 0);
+                e.setDeltaMovement(out.x, 0.6, out.z);
+            }
+            e.hurtMarked = true;
+        }
+        if (this.spinTicks == 0) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.5f);
+    }
+
+    /** 하늘 보고 웃기: 16블록 안 사람들에게 멀미 + 무작위 해로운 효과. */
+    private void laugh(ServerLevel level) {
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WITCH_AMBIENT, SoundSource.HOSTILE, 3.0f, 0.5f);
+        level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + 2.8, this.getZ(), 8, 1.0, 0.4, 1.0, 0.0);
+        var bad = java.util.List.of(MobEffects.WEAKNESS, MobEffects.SLOWNESS, MobEffects.MINING_FATIGUE, MobEffects.HUNGER, MobEffects.POISON);
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
+            p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0), this);
+            p.addEffect(new MobEffectInstance(bad.get(this.random.nextInt(bad.size())), 120, 0), this);
+            if (p instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.animalfolklore.hundun.laugh").withStyle(ChatFormatting.YELLOW), true);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(ServerLevel level, net.minecraft.world.entity.Entity target) {
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit && target instanceof LivingEntity l && l.hasEffect(MobEffects.HERO_OF_THE_VILLAGE)) {
+            l.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5f);   // 덕망 있는 자를 미워한다
+        }
+        return hit;
+    }
 
     /** 노래하며 춤추면 둘레 사람들이 아무 데로나 뒤섞인다. */
     private void dance(ServerLevel level) {
