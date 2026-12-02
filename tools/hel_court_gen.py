@@ -31,22 +31,42 @@ def ganglati():
 
 
 def hrymr():
+    """서리 거인 선봉장: 잿빛 푸른 살갗, 서리 낀 흰 수염, 리벳 박힌 판금 중갑, 얼음 가시, 흰 털 목도리, 두꺼운 쇠테 방패 둘."""
+    from pattern_lib import soft, shade, vnoise, mix as pmix, tone as ptone
     T = Tex(64, 64, 9803)
-    skin, mail, cloak = (170, 150, 140), (120, 124, 130), (100, 40, 36)
-    humanoid(T, skin, eyes((200, 60, 40), 3, mouth=(60, 30, 30)), (90, 70, 50), mail, tone(mail, -20), cloak, skin, (70, 60, 50), (50, 40, 34), belt=(140, 110, 60))
-    fill(T, 0, 32, 9, 4, 9, (110, 112, 118), 3, -24)
-    fill(T, 36, 32, 1, 4, 1, (150, 150, 156))
-    # 둥근 방패: 붉은 바탕에 쇠 테두리와 가운데 돌기
+    skin, plate, plate_d, fur, ice = (146, 166, 176), (104, 116, 128), (64, 72, 84), (226, 230, 234), (176, 220, 238)
+    beard = (220, 228, 234)
+    def face(x, y):
+        if y == 3 and x in (1, 2, 5, 6): return (150, 240, 255) if x in (2, 5) else (30, 40, 50)   # 서리빛 눈
+        if y == 2 and x in (1, 2, 5, 6): return (200, 210, 216)                                   # 흰 눈썹
+        if y >= 5 and 1 <= x <= 6: return beard if not (y == 5 and x in (3, 4)) else (60, 40, 40)  # 흰 수염, 입
+        return None
+    humanoid(T, skin, face, beard, plate, plate_d, plate, skin, plate_d, (50, 56, 64), belt=(90, 70, 50))
+    def armor(k, x, y, w, h, s):
+        c = shade(plate, plate_d, k, y, h, 9810 + s, x, 5)
+        if y % 4 == 0: c = ptone(c, -18)                                   # 판금 이음매
+        if y % 4 == 1 and x % 3 == 1: c = (170, 176, 184)                  # 리벳
+        if vnoise(x, y, 2.0, 9811 + s) > 0.82: c = pmix(c, ice, 0.5)       # 서리
+        return c
+    paint(T, 16, 16, 8, 12, 4, lambda k, x, y, w, h: (90, 70, 50) if y == 9 and k not in ("top", "bottom") else armor(k, x, y, w, h, 0))
+    paint(T, 40, 16, 4, 12, 4, lambda k, x, y, w, h: skin if y >= 10 else armor(k, x, y, w, h, 1))
+    paint(T, 0, 16, 4, 12, 4, lambda k, x, y, w, h: (50, 56, 64) if y >= 10 else armor(k, x, y, w, h, 2))
+    paint(T, 0, 32, 9, 4, 9, lambda k, x, y, w, h: armor(k, x, y, w, h, 3))                     # 투구
+    paint(T, 36, 32, 1, 4, 1, lambda k, x, y, w, h: (170, 176, 184))
+    paint(T, 40, 32, 6, 4, 6, lambda k, x, y, w, h: armor(k, x, y, w, h, 4))                    # 어깨갑
+    paint(T, 24, 45, 2, 5, 2, lambda k, x, y, w, h: pmix(ice, (240, 252, 255), 1 - y / max(1, h - 1)))   # 얼음 가시
+    paint(T, 32, 45, 10, 2, 6, lambda k, x, y, w, h: ptone(fur, (vnoise(x, y, 1.3, 9812) - 0.5) * 26))   # 털 목도리
+    paint(T, 24, 53, 9, 4, 5, lambda k, x, y, w, h: None if k == "bottom" else armor(k, x, y + 1, w, h, 5))   # 판금 치마
     def shield(k, x, y, w, h):
-        if k not in ("north", "south"): return (90, 70, 50)
+        if k in ("west", "east", "top", "bottom"): return (70, 76, 86)                      # 쇠테 두께
         cx, cy = (w - 1) / 2, (h - 1) / 2
-        d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-        if d < 1.6: return (190, 190, 196)
-        if d > 5.2: return (130, 130, 136)
-        return (150, 40, 36) if (x + y) % 5 else (120, 30, 30)
-    paint(T, 0, 45, 12, 12, 1, shield)
-    fill(T, 40, 32, 1, 3, 1, (80, 60, 40))
-    fill(T, 44, 32, 2, 12, 1, (200, 204, 210), 3, -30)
+        if x in (0, w - 1) or y in (0, h - 1): return (150, 156, 166)                        # 쇠 테두리
+        if abs(x - cx) < 1.2 and abs(y - cy) < 1.2: return (200, 206, 214)                   # 가운데 돌기
+        if abs(x - cx) < 0.6 or abs(y - cy) < 0.6: return (120, 126, 136)                    # 십자 덧쇠
+        c = soft((70, 96, 120), x, y, 6, 3.0, 9813)                                          # 서리 낀 검푸른 판
+        if vnoise(x, y, 2.0, 9814) > 0.78: c = pmix(c, ice, 0.55)
+        return c
+    paint(T, 0, 45, 10, 14, 2, shield)
     save(T, "hrymr")
 
 

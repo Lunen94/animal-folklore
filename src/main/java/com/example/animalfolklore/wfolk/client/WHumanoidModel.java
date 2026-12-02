@@ -166,12 +166,19 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 9, 9), PartPose.ZERO);
                 head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 7, 1), PartPose.offset(0, -2, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
             }
-            case HRYMR -> {   // 나글파르의 선장: 코가리개 투구, 왼팔에 둥근 방패, 오른손에 넓은 칼
+            case HRYMR -> {   // 서리 거인 선봉장: 중갑, 얼음 가시 돋은 어깨갑, 털 목도리, 두 팔에 두꺼운 큰 방패 (칼 없이 방패로 들이받는다)
                 head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
-                head.addOrReplaceChild("nasal", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, 0, -1, 1, 4, 1), PartPose.offset(0, -5, -4.5f));
-                root.getChild("left_arm").addOrReplaceChild("shield", CubeListBuilder.create().texOffs(0, 45).addBox(-6, -6, -1, 12, 12, 1), PartPose.offsetAndRotation(3.5f, 5, 0, 0, Mth.HALF_PI, 0));
-                PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(40, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
-                sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(44, 32).addBox(-1, -12, -0.5f, 2, 12, 1), PartPose.offset(0, -1, 0));
+                head.addOrReplaceChild("nasal", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, 0, -1, 1, 4, 1), PartPose.offset(0, -5, -4.6f));
+                body.addOrReplaceChild("collar", CubeListBuilder.create().texOffs(32, 45).addBox(-5, -1, -3, 10, 2, 6), PartPose.offset(0, 0.5f, 0));
+                body.addOrReplaceChild("tasset", CubeListBuilder.create().texOffs(24, 53).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
+                for (String side : new String[]{"r", "l"}) {
+                    boolean r = side.equals("r");
+                    PartDefinition arm = root.getChild(r ? "right_arm" : "left_arm");
+                    PartDefinition pad = arm.addOrReplaceChild(side + "_pauldron", CubeListBuilder.create().texOffs(40, 32).addBox(-3, -2.5f, -3, 6, 4, 6), PartPose.offset(r ? -1 : 1, -1, 0));
+                    pad.addOrReplaceChild(side + "_spike0", CubeListBuilder.create().texOffs(24, 45).addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(r ? -1.5f : 1.5f, -2.5f, -1, 0.2f, 0, r ? -0.5f : 0.5f));
+                    pad.addOrReplaceChild(side + "_spike1", CubeListBuilder.create().texOffs(24, 45).addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(r ? -1 : 1, -2.5f, 1.5f, -0.35f, 0, r ? -0.3f : 0.3f));
+                    arm.addOrReplaceChild(side + "_shield", CubeListBuilder.create().texOffs(0, 45).addBox(-5, -7, -2, 10, 14, 2), PartPose.offset(r ? -1 : 1, 7, -2.2f));   // 두께 있는 큰 방패
+                }
             }
             case MODGUDR -> {   // 걀라르브루의 수문장: 헝클어진 긴 머리, 두 손에 도끼
                 head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -1.5f, 9, 14, 7), PartPose.ZERO);   // 앞면이 몸·팔 앞면과 겹치지 않게 반 칸 뒤로
@@ -253,7 +260,13 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             this.rightArm.xRot = -1.8f + Mth.sin(s.ageInTicks * 0.9f) * 1.2f;
             this.leftArm.xRot = -1.8f - Mth.sin(s.ageInTicks * 0.9f) * 1.2f;
         }
-        if (this.kind == Kind.HRYMR) this.leftArm.xRot = -0.9f;   // 방패를 앞으로
+        if (this.kind == Kind.HRYMR) {   // 두 방패를 앞으로 세운 자세, 칠 때는 두 방패로 함께 밀어붙인다
+            float bash = s.attackTime > 0 ? Mth.sin(s.attackTime * Mth.PI) : 0;
+            this.rightArm.xRot = -0.55f - bash * 0.9f;
+            this.leftArm.xRot = -0.55f - bash * 0.9f;
+            this.rightArm.zRot = 0.08f;
+            this.leftArm.zRot = -0.08f;
+        }
         if (this.kind == Kind.KRAMPUS) this.tongue.xRot = -0.2f + Mth.sin(s.ageInTicks * 0.15f) * 0.15f;
         if (this.rightWing != null) {
             float flap = s.airborne ? Mth.sin(s.ageInTicks * 0.9f) * 0.9f : 0.35f + Mth.sin(s.ageInTicks * 0.08f) * 0.1f;

@@ -35,8 +35,12 @@ def jeoseung():
 def minotaur():
     T = Tex(64, 64, 10003)
     hide, skin = (80, 56, 40), (150, 110, 80)
-    def face(x, y):
-        if y == 3 and x in (1, 6): return (200, 40, 30)
+    def face(x, y):                                                     # 성난 황소 눈: 흰자에 핏발 선 붉은 눈동자, 짙은 눈두덩
+        if y == 2 and x in (0, 1, 2, 5, 6, 7): return (40, 26, 20)
+        if y == 3 and x in (0, 7): return (236, 226, 210)
+        if y == 3 and x in (1, 6): return (255, 70, 40)
+        if y == 3 and x in (2, 5): return (20, 12, 10)
+        if y == 4 and x in (1, 2, 5, 6): return (120, 40, 30)
         return None
     humanoid(T, hide, face, None, skin, tone(skin, -16), skin, skin, hide, (40, 30, 24))
     paint(T, 0, 32, 6, 2, 2, lambda k, x, y, w, h: (230, 220, 190) if x > 2 else (200, 190, 160))
@@ -46,22 +50,44 @@ def minotaur():
 
 
 def baekdaek():
+    """백택 (QuadBeastModel 용마꼴 128x64): 흰 털, 금빛 갈기·뿔·꼬리, 옆구리마다 또렷한 눈 셋, 이마에 셋째 눈. 안장은 없다."""
+    from pattern_lib import soft
     T = Tex(128, 64, 10004)
-    white, gold = (236, 234, 226), (220, 180, 70)
-    w = lambda x, y: (60, 120, 200) if (x * 7 + y * 5) % 23 == 0 else noise(white, x, y, 4, -14)   # 몸 곳곳의 눈
-    paint(T, 0, 0, 10, 10, 20, lambda k, x, y, ww, h: w(x, y))
-    paint(T, 0, 30, 6, 10, 6, lambda k, x, y, ww, h: w(x, y))
-    paint(T, 12, 46, 2, 10, 6, lambda k, x, y, ww, h: noise(gold, x, y, 3, -20))
-    def head(k, x, y, ww, h):
-        if k in ("west", "east") and y == 1 and x in (2, 3): return (60, 120, 200) if x == 2 else (20, 20, 20)
-        if k == "top" and x in (2, 3) and y in (4, 5): return (60, 120, 200)          # 이마의 셋째 눈
-        return w(x, y)
+    white, gold = (238, 236, 228), (222, 182, 72)
+    LID, SCLERA, IRIS, PUPIL = (60, 44, 40), (252, 250, 242), (70, 130, 200), (16, 14, 20)
+    def eye_px(x, y, cx, cy):
+        """가로로 긴 아몬드 눈 (폭 7, 높이 4): 눈꺼풀 테, 흰자, 푸른 눈동자, 세로로 긴 검은 동공. (cx, cy)는 왼쪽 위."""
+        dx, dy = x - cx, y - cy
+        if not (0 <= dx <= 6 and 0 <= dy <= 3): return None
+        if dy in (0, 3): return LID if 1 <= dx <= 5 else None
+        if dx in (0, 6): return LID
+        if dx == 3: return PUPIL
+        if dx in (2, 4): return IRIS
+        return SCLERA
+    body_eyes = ((1, 1), (7, 5), (13, 1))                                  # 옆구리 눈 셋 (면 안 좌표)
+    def body(k, x, y, w, h):
+        if k in ("west", "east"):
+            for cx, cy in body_eyes:
+                c = eye_px(x, y, cx, cy)
+                if c: return c
+        if k == "bottom": return soft(tone(white, -10), x, y, 4)
+        return soft(white, x, y, 4, 4.0, 10005)
+    paint(T, 0, 0, 10, 10, 20, body)
+    paint(T, 0, 30, 6, 10, 6, lambda k, x, y, w, h: soft(white, x, y, 4, 4.0, 10006))
+    paint(T, 12, 46, 2, 10, 6, lambda k, x, y, w, h: soft(gold, x, y, 8, 2.0, 10007))           # 갈기
+    def head(k, x, y, w, h):
+        if k == "west" and y == 1 and x in (5, 6, 7): return IRIS if x == 6 else LID      # 두 눈 (서쪽 면은 오른쪽이 앞)
+        if k == "east" and y == 1 and x in (2, 3, 4): return IRIS if x == 3 else LID      # (동쪽 면은 왼쪽이 앞)
+        if k == "top" and 3 <= y <= 5:                                     # 이마의 셋째 눈 (세로로 선 눈)
+            if x in (2, 3) and y == 4: return PUPIL if x == 2 else IRIS
+            if x in (2, 3) and y in (3, 5): return LID
+            if x in (1, 4) and y == 4: return LID
+        return soft(white, x, y, 4, 3.0, 10008)
     paint(T, 24, 30, 6, 6, 10, head)
-    paint(T, 28, 46, 1, 4, 1, lambda k, x, y, ww, h: gold)
-    paint(T, 32, 46, 3, 1, 1, lambda k, x, y, ww, h: gold)
-    paint(T, 40, 46, 11, 2, 8, lambda k, x, y, ww, h: white)
-    paint(T, 0, 46, 3, 12, 3, lambda k, x, y, ww, h: noise(gold, x, y, 3, -20))
-    paint(T, 64, 0, 4, 11, 4, lambda k, x, y, ww, h: (90, 80, 70) if y >= 9 else w(x, y))
+    paint(T, 28, 46, 1, 4, 1, lambda k, x, y, w, h: gold)
+    paint(T, 32, 46, 3, 1, 1, lambda k, x, y, w, h: gold)
+    paint(T, 0, 46, 3, 12, 3, lambda k, x, y, w, h: soft(gold, x, y, 8, 2.0, 10009))            # 꼬리
+    paint(T, 64, 0, 4, 11, 4, lambda k, x, y, w, h: (90, 80, 70) if y >= 9 else soft(white, x, y, 4, 3.0, 10010))
     save(T, "baekdaek")
 
 
