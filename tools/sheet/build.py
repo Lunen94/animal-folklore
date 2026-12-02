@@ -881,12 +881,12 @@ ws.column_dimensions["B"].width = 14
 import math as _m2
 import size_chart as _sc
 _wsz = wb.create_sheet("크기 비교")
-_wsz["A1"] = "몬스터 크기 비교 — 한 칸 = 0.5블록. 히트박스(폭 × 높이) 기준이고, 맨 앞 파란 기둥이 사람(0.6 × 1.8)입니다. 날개·꼬리처럼 히트박스 밖으로 나온 부분은 실제가 더 클 수 있어요."
+_wsz["A1"] = "몬스터 크기 비교 — 한 칸 = 0.5블록. 히트박스(폭 × 높이) 기준이고, 맨 앞 파란 기둥이 사람(0.6 × 1.8)입니다. 날개·꼬리처럼 히트박스 밖으로 나온 부분은 실제가 더 클 수 있어요. *표(청룡·주작·백호·현무·이무기·신룡)는 판정 상자가 여러 개라 실제 몸길이·날개 폭으로 그렸습니다."
 _wsz["A1"].font = Font(name=F, bold=True, size=12)
 _BAR = {"신급": "B48ED6", "사방신급": "E57373", "중간보스급": "F0A458", "상급 엘리트급": "E6C430",
         "엘리트급": "D8C77A", "일반급": "9FB0C2", "동물": "84B86B", None: "4A86D9"}
 _CELL = 0.5
-_rows_all = [(ents[m]["name"], *_sc.size_of(ents[m]), M[m][0]) for m in ORDER]
+_rows_all = [(ents[m]["name"] + ("*" if m in _sc.BODY else ""), *_sc.size_of(ents[m]), M[m][0]) for m in ORDER]
 _groups = [("가장 큰 몬스터 15종", sorted(sorted(_rows_all, key=lambda r: -(r[2] * max(r[1], 1)))[:15], key=lambda r: -r[2]))]
 for _g in ["신급", "사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급", "동물"]:
     _ms = sorted([r for r in _rows_all if r[3] == _g], key=lambda r: -r[2])

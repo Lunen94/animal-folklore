@@ -23,7 +23,14 @@ FILL = {"신급": "#E8D5F5", "사방신급": "#F8D7DA", "중간보스급": "#FFE
 PLAYER = ("사람 (플레이어)", 0.6, 1.8)
 
 
+# 판정 상자를 여러 개 쓰는 거대 보스: 본체 상자는 머리·몸통 하나뿐이라 실제 몸(길이·날개 폭 × 높이)으로 그린다.
+BODY = {"azure_dragon": (37.0, 3.9), "vermilion_bird": (26.0, 3.9), "white_tiger": (20.0, 9.1), "black_tortoise": (20.0, 9.1),
+        "imugi": (24.0, 2.0), "divine_dragon": (30.0, 4.0)}
+
+
 def size_of(e):
+    if e["id"] in BODY:
+        return BODY[e["id"]]
     s = e["attrs"].get("SCALE", 1.0)
     return round(e["w"] * s, 2), round(e["h"] * s, 2)
 
