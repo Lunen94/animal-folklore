@@ -53,11 +53,37 @@ public class SurtrEntity extends NorseBoss {
                 .add(Attributes.SCALE, 2.6);   // 배만 한 거인
     }
 
+    /** 몸이 타오른다: 온몸 곳곳에서 불꽃이 솟고, 어깨·머리 위로 불길과 연기, 가끔 용암 방울이 떨어진다 (보는 쪽에서만 그림). */
+    private void burnFx() {
+        Level lv = this.level();
+        double w = this.getBbWidth() * 0.5, h = this.getBbHeight();
+        var r = this.getRandom();
+        for (int i = 0; i < 6; i++) {                       // 온몸에서 솟는 불꽃
+            double a = r.nextDouble() * Math.PI * 2, d = w * (0.6 + 0.4 * r.nextDouble());
+            double y = this.getY() + h * r.nextDouble();
+            lv.addParticle(r.nextInt(3) == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.FLAME,
+                    this.getX() + Math.cos(a) * d, y, this.getZ() + Math.sin(a) * d,
+                    (r.nextDouble() - 0.5) * 0.02, 0.04 + r.nextDouble() * 0.06, (r.nextDouble() - 0.5) * 0.02);
+        }
+        for (int i = 0; i < 2; i++) {                       // 어깨·머리 위로 치솟는 불길
+            lv.addParticle(ParticleTypes.FLAME, this.getX() + (r.nextDouble() - 0.5) * w * 1.6, this.getY() + h * (0.8 + 0.25 * r.nextDouble()),
+                    this.getZ() + (r.nextDouble() - 0.5) * w * 1.6, 0.0, 0.1 + r.nextDouble() * 0.08, 0.0);
+        }
+        if (this.tickCount % 3 == 0) lv.addParticle(ParticleTypes.LARGE_SMOKE, this.getX() + (r.nextDouble() - 0.5) * w, this.getY() + h + 0.3,
+                this.getZ() + (r.nextDouble() - 0.5) * w, 0.0, 0.06, 0.0);
+        if (r.nextInt(6) == 0) lv.addParticle(ParticleTypes.DRIPPING_LAVA, this.getX() + (r.nextDouble() - 0.5) * w * 1.6, this.getY() + h * (0.3 + 0.5 * r.nextDouble()),
+                this.getZ() + (r.nextDouble() - 0.5) * w * 1.6, 0.0, 0.0, 0.0);
+        if (r.nextInt(10) == 0) lv.addParticle(ParticleTypes.LAVA, this.getX(), this.getY() + h * 0.6, this.getZ(), 0.0, 0.0, 0.0);
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.level().isClientSide()) {
+            this.burnFx();
+            return;
+        }
         if (!(this.level() instanceof ServerLevel level)) return;
-        if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 3.0, this.getZ(), 3, 0.8, 1.5, 0.8, 0.02);
         LivingEntity t = this.getTarget();
         if (t == null) return;
         if (--this.swing <= 0 && this.inRange(t, 0 * this.reach(), 7 * this.reach())) {
