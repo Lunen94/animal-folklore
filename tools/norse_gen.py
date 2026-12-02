@@ -141,7 +141,7 @@ def bosses():
         save(T, name)
     # 요르문간드 텍스처는 tools/jormungandr_gen.py (전용 모델)
     import nidhogg_skin; nidhogg_skin.main()   # 서양 드래곤 텍스처는 nidhogg_skin.py
-    big_dog("fenrir", (90, 90, 96), (50, 50, 56), (240, 200, 60), 9613, shaggy=True)
+    import fenrir_hel_gen; fenrir_hel_gen.fenrir()   # 펜리르는 전용 모델 (fenrir_hel_gen.py)
 
     T = Tex(64, 64, 9614)                                                           # 수르트: 검게 탄 바위 거인, 용암 틈
     rock, lava = (40, 24, 20), (255, 120, 20)
@@ -162,22 +162,7 @@ def bosses():
     paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (230, 190, 70))
     save(T, "loki")
 
-    T = Tex(64, 64, 9616)                                                           # 헬: 반은 산 사람, 반은 썩은 시체
-    alive, dead = (226, 214, 200), (90, 100, 100)
-    def hface(x, y):
-        if x >= 4:
-            if y == 3 and x == 5: return (40, 200, 220)
-            return dead if (x + y) % 3 else (60, 70, 70)
-        if y == 3 and x == 2: return (60, 40, 80)
-        if y == 6 and x in (2, 3): return (150, 40, 60)
-        return alive
-    def half(base_l, base_r):
-        return lambda k, x, y, w, h: (base_l if x < w // 2 else base_r) if k in ("north", "south") else (base_l if k == "east" else base_r)
-    humanoid(T, alive, hface, (20, 16, 22), (40, 20, 50), (30, 14, 40), (40, 20, 50), alive, (30, 14, 40), (30, 20, 30))
-    paint(T, 0, 0, 8, 8, 8, lambda k, x, y, w, h: None if k == "north" else (dead if k == "west" else None))
-    paint(T, 16, 16, 8, 12, 4, half((60, 30, 70), (60, 70, 70)))
-    paint(T, 0, 32, 9, 6, 5, lambda k, x, y, w, h: noise((40, 20, 50), x, y, 3, -14))
-    save(T, "hel")
+    fenrir_hel_gen.hel()                                                            # 헬: 여신 모델 (fenrir_hel_gen.py)
 
     def blob(seed, fn, oc=(30, 30, 36)):
         T = Tex(16, 16, seed)

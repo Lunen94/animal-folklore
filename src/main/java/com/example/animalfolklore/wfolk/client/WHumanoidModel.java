@@ -18,13 +18,14 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
             case SUNAKAKE -> "sunakake_baba";
             case MUSPEL -> "muspel_minion";
             case JEOSEUNG -> "jeoseung_saja";
+            case HEL_GODDESS -> "hel";
             default -> k.name().toLowerCase(java.util.Locale.ROOT);
         }), "main");
     }
@@ -55,8 +56,9 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         PartDefinition root = mesh.getRoot();
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8), PartPose.ZERO);
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4), PartPose.ZERO);
-        PartDefinition rArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3, -2, -2, 4, 12, 4), PartPose.offset(-5, 2, 0));
-        root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1, -2, -2, 4, 12, 4), PartPose.offset(5, 2, 0));
+        boolean slim = k == Kind.HEL_GODDESS;   // 가는 팔 (3 폭)
+        PartDefinition rArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(slim ? -2 : -3, -2, -2, slim ? 3 : 4, 12, 4), PartPose.offset(-5, 2, 0));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1, -2, -2, slim ? 3 : 4, 12, 4), PartPose.offset(5, 2, 0));
         boolean oneLeg = k == Kind.SACI;
         root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(oneLeg ? 0 : -1.9f, 12, 0));
         root.addOrReplaceChild("left_leg", oneLeg ? CubeListBuilder.create() : CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2, 0, -2, 4, 12, 4), PartPose.offset(1.9f, 12, 0));
@@ -200,6 +202,20 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 PartDefinition fork = rArm.addOrReplaceChild("fork", CubeListBuilder.create().texOffs(0, 42).addBox(-0.5f, -10, -0.5f, 1, 16, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
                 fork.addOrReplaceChild("prongs", CubeListBuilder.create().texOffs(4, 42).addBox(-2, -3, -0.5f, 5, 1, 1), PartPose.offset(0, -10, 0));
             }
+            case HEL_GODDESS -> {   // 헬: 반은 산 사람·반은 서리 낀 죽음의 여왕. 은빛 긴 머리, 검은 가지 관, 붉은 드레스와 털 망토, 푸른 불꽃 지팡이
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(28, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4.1f));
+                head.addOrReplaceChild("lock_r", CubeListBuilder.create().texOffs(52, 32).addBox(-1, 0, -0.5f, 2, 8, 1), PartPose.offset(-3.4f, -6, -4.2f));
+                head.addOrReplaceChild("lock_l", CubeListBuilder.create().texOffs(52, 32).mirror().addBox(-1, 0, -0.5f, 2, 8, 1), PartPose.offset(3.4f, -6, -4.2f));
+                float[][] tine = {{-3.2f, -0.55f, 3}, {-1.6f, -0.25f, 4}, {0, 0, 5}, {1.6f, 0.25f, 4}, {3.2f, 0.55f, 3}};
+                for (int i = 0; i < tine.length; i++) {
+                    head.addOrReplaceChild("tine" + i, CubeListBuilder.create().texOffs(46, 32).addBox(-0.5f, -tine[i][2], -0.5f, 1, tine[i][2], 1),
+                            PartPose.offsetAndRotation(tine[i][0], -7.8f, -1.5f, -0.15f, 0, tine[i][1]));
+                }
+                body.addOrReplaceChild("gown", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 13, 5), PartPose.offset(0, 10, 0));
+                body.addOrReplaceChild("mantle", CubeListBuilder.create().texOffs(0, 50).addBox(-5.5f, -0.5f, -3, 11, 3, 6), PartPose.ZERO);
+                PartDefinition staff = rArm.addOrReplaceChild("staff", CubeListBuilder.create().texOffs(58, 32).addBox(-0.5f, -18, -0.5f, 1, 24, 1), PartPose.offsetAndRotation(-0.5f, 9, -1, 0.55f, 0, 0));
+                staff.addOrReplaceChild("gem", CubeListBuilder.create().texOffs(46, 44).addBox(-1, -3, -1, 2, 3, 2), PartPose.offset(0, -18, 0));
+            }
             case HEL_WARRIOR -> {   // 헬의 망자 전사: 녹슨 투구와 칼, 해진 갑옷
                 body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));
                 head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 44).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
@@ -266,6 +282,19 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             this.leftArm.xRot = -0.55f - bash * 0.9f;
             this.rightArm.zRot = 0.08f;
             this.leftArm.zRot = -0.08f;
+        }
+        if (this.kind == Kind.HEL_GODDESS) {   // 곧게 선 여왕: 오른손엔 지팡이를 세워 들고, 왼손은 우아하게. 칠 때는 왼손을 뻗어 저주를 건다
+            float a = s.attackTime > 0 ? Mth.sin(s.attackTime * Mth.PI) : 0;
+            float breathe = Mth.sin(s.ageInTicks * 0.06f);
+            this.rightLeg.xRot *= 0.4f;
+            this.leftLeg.xRot *= 0.4f;
+            this.rightArm.xRot = -0.55f + breathe * 0.03f - a * 0.5f;
+            this.rightArm.zRot = 0.05f;
+            this.leftArm.xRot = (s.hunting ? -1.1f : -0.12f + swing * 0.25f) - a * 1.2f;
+            this.leftArm.zRot = s.hunting ? -0.25f : -0.12f;
+            this.leftArm.yRot = s.hunting ? -0.2f : 0.0f;
+            this.head.zRot = 0.06f;
+            this.body.xRot = 0.0f;
         }
         if (this.kind == Kind.KRAMPUS) this.tongue.xRot = -0.2f + Mth.sin(s.ageInTicks * 0.15f) * 0.15f;
         if (this.rightWing != null) {
