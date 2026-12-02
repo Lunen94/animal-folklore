@@ -877,19 +877,61 @@ for col in "BCDE":
     ws.column_dimensions[col].width = 12
 ws.column_dimensions["B"].width = 14
 
-# ------------------------------------------------------------------ 크기 비교 (그림)
+# ------------------------------------------------------------------ 크기 비교 (칸으로 그린 그림: 그림 파일을 못 띄우는 앱에서도 보이게)
+import math as _m2
 import size_chart as _sc
-from openpyxl.drawing.image import Image as _XlImage
-from PIL import Image as _PILImage
 _wsz = wb.create_sheet("크기 비교")
-_wsz["A1"] = "몬스터 크기 비교 — 히트박스(폭 × 높이, 블록) 기준. 파란 기둥이 사람(0.6 × 1.8), 점선이 사람 키. 날개·꼬리처럼 히트박스 밖으로 나온 부분은 그림보다 클 수 있어요."
+_wsz["A1"] = "몬스터 크기 비교 — 한 칸 = 0.5블록. 히트박스(폭 × 높이) 기준이고, 맨 앞 파란 기둥이 사람(0.6 × 1.8)입니다. 날개·꼬리처럼 히트박스 밖으로 나온 부분은 실제가 더 클 수 있어요."
 _wsz["A1"].font = Font(name=F, bold=True, size=12)
-_wsz.column_dimensions["A"].width = 12
-_row = 3
-for _p in _sc.make(ORDER, ents, lambda m: M[m][0]):
-    _img = _XlImage(_p)
-    _wsz.add_image(_img, f"A{_row}")
-    _row += _PILImage.open(_p).size[1] // 20 + 3
+_BAR = {"신급": "B48ED6", "사방신급": "E57373", "중간보스급": "F0A458", "상급 엘리트급": "E6C430",
+        "엘리트급": "D8C77A", "일반급": "9FB0C2", "동물": "84B86B", None: "4A86D9"}
+_CELL = 0.5
+_rows_all = [(ents[m]["name"], *_sc.size_of(ents[m]), M[m][0]) for m in ORDER]
+_groups = [("가장 큰 몬스터 15종", sorted(sorted(_rows_all, key=lambda r: -(r[2] * max(r[1], 1)))[:15], key=lambda r: -r[2]))]
+for _g in ["신급", "사방신급", "중간보스급", "상급 엘리트급", "엘리트급", "일반급", "동물"]:
+    _ms = sorted([r for r in _rows_all if r[3] == _g], key=lambda r: -r[2])
+    _groups.append((f"{_g} ({len(_ms)}종)", _ms))
+_maxcol = 2
+_r = 3
+for _title, _ms in _groups:
+    _items = [("사람", 0.6, 1.8, None)] + _ms
+    _maxh = max(x[2] for x in _items)
+    _hr = _m2.ceil(_maxh / _CELL)
+    _t = _wsz.cell(row=_r, column=1, value=_title)
+    _t.font = Font(name=F, bold=True, size=12, color=_BAR.get(_ms[0][3] if _title[0] != "가" else None, "333333"))
+    _top = _r + 2                 # 숫자 칸
+    _base = _top + _hr            # 맨 아래 막대 줄
+    for _k in range(_hr):         # 왼쪽 높이 눈금 (1블록마다)
+        _row = _base - _k
+        _blocks = (_k + 1) * _CELL
+        if _blocks == int(_blocks):
+            _c = _wsz.cell(row=_row, column=1, value=f"{int(_blocks)}")
+            _c.font = Font(name=F, size=8, color="888888"); _c.alignment = Alignment(horizontal="right", vertical="top")
+    _col = 3
+    for _name, _w, _h, _g in _items:
+        _nc = max(1, round(_w / _CELL))
+        _nr = max(1, round(_h / _CELL))
+        _fill = PatternFill("solid", fgColor=_BAR[_g])
+        for _cc in range(_col, _col + _nc):
+            for _rr in range(_base - _nr + 1, _base + 1):
+                _cell = _wsz.cell(row=_rr, column=_cc)
+                _cell.fill = _fill
+                _cell.border = Border(left=thin if _cc == _col else None, right=thin if _cc == _col + _nc - 1 else None,
+                                      top=thin if _rr == _base - _nr + 1 else None, bottom=thin if _rr == _base else None)
+        _v = _wsz.cell(row=_base - _nr, column=_col, value=f"{_h:g}")
+        _v.font = Font(name=F, size=8, color="555555")
+        _n = _wsz.cell(row=_base + 1, column=_col, value=f"{_name}  {_w:g}×{_h:g}")
+        _n.font = Font(name=F, size=9, bold=_g is None)
+        _n.alignment = Alignment(text_rotation=90, vertical="bottom", horizontal="center")
+        _col += _nc + 1
+    _maxcol = max(_maxcol, _col)
+    _wsz.row_dimensions[_base + 1].height = 110
+    _r = _base + 4
+_wsz.column_dimensions["A"].width = 5
+_wsz.column_dimensions["B"].width = 1.5
+for _cc in range(3, _maxcol + 1):
+    _wsz.column_dimensions[get_column_letter(_cc)].width = 2.6
+_wsz.freeze_panes = "C2"
 wb.move_sheet("크기 비교", offset=-(len(wb.sheetnames) - 1 - wb.sheetnames.index("몬스터") - 1))
 
 # ------------------------------------------------------------------ 열 너비·줄 높이 자동 맞춤 (개요 시트 제외)
