@@ -139,7 +139,7 @@ def bosses():
         paint(T, 24, 12, 3, 3, 6, sc)
         save(T, name)
     # 요르문간드 텍스처는 tools/jormungandr_gen.py (전용 모델)
-    from serpent_skins import paint_skin; paint_skin("nidhogg")   # 무늬는 serpent_skins.py
+    import nidhogg_skin; nidhogg_skin.main()   # 서양 드래곤 텍스처는 nidhogg_skin.py
     big_dog("fenrir", (90, 90, 96), (50, 50, 56), (240, 200, 60), 9613, shaggy=True)
 
     T = Tex(64, 64, 9614)                                                           # 수르트: 검게 탄 바위 거인, 용암 틈

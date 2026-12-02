@@ -289,7 +289,7 @@ public final class SizeChart {
         addM("grafvolludr", "grafvolludr", 1.8f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("ofnir", "ofnir", 1.8f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("svafnir", "svafnir", 1.8f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
-        addM("nidhogg", "nidhogg", 3.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
+        addM("nidhogg", "nidhogg", 1.0f, com.example.animalfolklore.norse.client.NidhoggModel.createBodyLayer(), r -> new com.example.animalfolklore.norse.client.NidhoggModel(r));
         addM("sleipnir", "sleipnir", 2.0f, com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true), r -> new com.example.animalfolklore.kelite.client.QuadBeastModel(r, false));
         addM("svadilfari", "svadilfari", 1.5f, com.example.animalfolklore.ancient.client.AncientModel.create("svadilfari"), r -> new com.example.animalfolklore.ancient.client.AncientModel(r, "svadilfari"));
         addM("baekrok", "baekrok", 1.1f, com.example.animalfolklore.ancient.client.AncientModel.create("baekrok"), r -> new com.example.animalfolklore.ancient.client.AncientModel(r, "baekrok"));

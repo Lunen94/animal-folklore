@@ -42,6 +42,7 @@ public final class NorseClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"), com.example.animalfolklore.kelite.client.BigDogModel::createBodyLayer);
+        event.registerLayerDefinition(NidhoggModel.LAYER, NidhoggModel::createBodyLayer);
         event.registerLayerDefinition(JormungandrModel.LAYER, JormungandrModel::createBodyLayer);
         event.registerLayerDefinition(SLEIPNIR, () -> com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true));
     }
@@ -58,7 +59,7 @@ public final class NorseClient {
         event.registerEntityRenderer(NorseRegistry.GRAFVOLLUDR.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "grafvolludr", 0.6f, 1.8f));
         event.registerEntityRenderer(NorseRegistry.OFNIR.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "ofnir", 0.6f, 1.8f));
         event.registerEntityRenderer(NorseRegistry.SVAFNIR.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "svafnir", 0.6f, 1.8f));
-        event.registerEntityRenderer(NorseRegistry.NIDHOGG.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "nidhogg", 0.6f, 3.4f));
+        event.registerEntityRenderer(NorseRegistry.NIDHOGG.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new NidhoggModel(ctx.bakeLayer(NidhoggModel.LAYER)), "nidhogg", 2.0f, 1.0f));
         event.registerEntityRenderer(NorseRegistry.SURTR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MUSPEL)), Kind.MUSPEL), "surtr", 0.5f, 2.6f, true));
         event.registerEntityRenderer(NorseRegistry.LOKI.get(), LokiRenderer::new);
         event.registerEntityRenderer(NorseRegistry.HEL.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEAD)), Kind.HEL_DEAD), "hel", 0.5f, 1.5f, false));
