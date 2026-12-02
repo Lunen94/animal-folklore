@@ -35,13 +35,13 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public class YggdrasilPiece extends StructurePiece {
     public static final int R_CAVE = 58, R_WALL = 46, HALL_H = 26, ALTAR_Z = 17, SEAL_Z0 = 20, SEAL_Z1 = 24;
     public static final int TUNNEL = 40;      // 굴 밖으로 뚫린 네 갈래 길의 길이
-    public static final int CH_TOP = -12, CH_FLOOR = -38, CH_R = 40, CH_CY = -26, CH_HALF = 14;
+    public static final int CH_TOP = -8, CH_FLOOR = -50, CH_R = 54, CH_CY = -31, CH_HALF = 23;   // 니드호그(거북선 세 배)가 날 수 있게 넓힌 뿌리 방
     private final BlockPos c;
     private final int top;                       // 줄기 꼭대기 (절대 Y)
     private List<double[]> roots, branches, blobs;
 
     public YggdrasilPiece(BlockPos center) {
-        super(NorseRegistry.YGG_PIECE.get(), 0, new BoundingBox(center.getX() - R_CAVE - TUNNEL, center.getY() - 44, center.getZ() - R_CAVE - TUNNEL,
+        super(NorseRegistry.YGG_PIECE.get(), 0, new BoundingBox(center.getX() - R_CAVE - TUNNEL, center.getY() - 56, center.getZ() - R_CAVE - TUNNEL,
                 center.getX() + R_CAVE + TUNNEL, 122, center.getZ() + R_CAVE + TUNNEL));
         this.c = center;
         this.top = Math.min(center.getY() + 72, 112);

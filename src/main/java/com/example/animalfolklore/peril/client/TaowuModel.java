@@ -40,10 +40,13 @@ public class TaowuModel extends EntityModel<PerilRenderState> {
                 PartPose.offset(0.0f, 11.5f, 0.0f));
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(58, 0).addBox(-4.0f, -4.0f, -7.0f, 8.0f, 8.0f, 7.0f),
                 PartPose.offset(0.0f, -1.0f, -10.0f));
+        // 으르렁대는 범 주둥이 (윗니·송곳니가 드러난다) + 아래턱에서 치솟은 멧돼지 엄니
+        head.addOrReplaceChild("muzzle", CubeListBuilder.create().texOffs(92, 0).addBox(-3.0f, 0.0f, -3.0f, 6.0f, 3.0f, 3.0f),
+                PartPose.offset(0.0f, 1.0f, -6.9f));
         head.addOrReplaceChild("right_tusk", CubeListBuilder.create().texOffs(88, 0).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
-                PartPose.offsetAndRotation(-2.5f, 3.5f, -6.5f, -0.3f, 0.0f, -0.3f));
+                PartPose.offsetAndRotation(-3.4f, 4.3f, -8.8f, -0.25f, 0.0f, -0.35f));
         head.addOrReplaceChild("left_tusk", CubeListBuilder.create().texOffs(88, 0).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
-                PartPose.offsetAndRotation(2.5f, 3.5f, -6.5f, -0.3f, 0.0f, 0.3f));
+                PartPose.offsetAndRotation(3.4f, 4.3f, -8.8f, -0.25f, 0.0f, 0.35f));
         PartDefinition t1 = body.addOrReplaceChild("tail1", CubeListBuilder.create().texOffs(16, 29).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 10.0f),
                 PartPose.offsetAndRotation(0.0f, -3.0f, 10.0f, -0.2f, 0.0f, 0.0f));
         PartDefinition t2 = t1.addOrReplaceChild("tail2", CubeListBuilder.create().texOffs(16, 29).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 10.0f),

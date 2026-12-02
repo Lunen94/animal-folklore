@@ -92,7 +92,7 @@ public class YggdrasilAltarBlock extends Block {
         // 뿌리 방에 니드호그가 깨어난다
         Mob mob = NorseRegistry.NIDHOGG.get().create(server, EntitySpawnReason.TRIGGERED);
         if (mob != null) {
-            BlockPos at = c.offset(18, YggdrasilPiece.CH_CY + 2, -12);
+            BlockPos at = c.offset(0, YggdrasilPiece.CH_CY - 6, -26);   // 뿌리목을 피해 방 앞쪽 허공
             mob.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180.0f, 0.0f);
             mob.setPersistenceRequired();
             server.addFreshEntity(mob);

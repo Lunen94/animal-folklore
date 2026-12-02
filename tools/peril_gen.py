@@ -85,15 +85,31 @@ def taowu():
     paint(T, 0, 0, 9, 9, 20, lambda k, x, y, w, h: fur(x, y, k, h))
 
     def head(k, x, y, w, h):
-        if k == "north":                                          # 성난 사람 얼굴
-            SK = (196, 150, 120)
-            if y == 2 and x in (1, 2, 5, 6): return (40, 30, 30)  # 찌푸린 눈썹
-            if y == 3 and x in (2, 5): return (230, 60, 40)
-            if y == 6 and 2 <= x <= 5: return (80, 30, 30)
+        if k == "north":                                          # 험상궂은 범 얼굴: 치켜 찢어진 눈썹, 노려보는 금빛 눈, 콧등 주름
+            FACE, FACE_D, BLK = (204, 126, 54), (150, 84, 36), (26, 18, 16)
             if x in (0, 7) or y == 0: return mane(x, y)          # 갈기 테두리
-            return soft(SK, x, y, 4)
+            if (x, y) in ((1, 1), (2, 1), (3, 2), (6, 1), (5, 1), (4, 2)): return BLK   # 가운데로 내리꽂힌 눈썹
+            if y == 3 and x in (1, 6): return (255, 196, 40)       # 금빛 눈
+            if y == 3 and x in (2, 5): return BLK                  # 좁은 동공
+            if y == 2 and x in (1, 2, 5, 6): return FACE_D         # 눈 위 그늘
+            if y == 4 and x in (1, 2, 5, 6): return FACE_D         # 눈 밑 그늘
+            if x in (3, 4) and y in (3, 4): return FACE_D          # 콧등 주름
+            if y == 1 and x in (3, 4): return BLK                  # 이마의 범 줄
+            if y >= 5 and x in (1, 6): return STRIPE               # 볼의 범 줄
+            return soft(FACE, x, y, 4)
         return mane(x, y, 1)
     paint(T, 58, 0, 8, 8, 7, head)
+    def muzzle(k, x, y, w, h):                                    # 주둥이 6x3x3: 앞은 코·윗니·송곳니·붉은 입속
+        TAN, BLK = (226, 190, 140), (26, 18, 16)
+        if k == "north":
+            if y == 0: return BLK if x in (2, 3) else TAN          # 검은 코
+            if y == 1: return (240, 232, 210) if x not in (0, 5) else TAN   # 윗니
+            return (240, 232, 210) if x in (1, 4) else (120, 20, 24)   # 송곳니 + 붉은 입속
+        if k == "top": return BLK if (y == h - 1 and x in (2, 3)) else soft((204, 126, 54), x, y, 4)
+        if k in ("west", "east") and y == 2: return (120, 20, 24)   # 벌어진 입꼬리
+        if k == "bottom": return (100, 20, 22)
+        return TAN
+    paint(T, 92, 0, 6, 3, 3, muzzle)
     paint(T, 88, 0, 1, 4, 1, lambda k, x, y, w, h: (236, 226, 196))
     paint(T, 16, 29, 2, 2, 10, lambda k, x, y, w, h: mane(x, y, 2) if (k in ("north", "south") or x >= 6) else fur(x, y, k, 2, 3))
     paint(T, 0, 29, 4, 8, 4, lambda k, x, y, w, h: (40, 34, 30) if y >= 7 else fur(x, y, k, h, 4))

@@ -64,7 +64,7 @@ public class QuadBeastModel extends EntityModel<EliteRenderState> {
             head.addOrReplaceChild("whiskers", CubeListBuilder.create().texOffs(32, 46).addBox(-5, 0, 0, 3, 1, 1).texOffs(32, 46).addBox(2, 0, 0, 3, 1, 1), PartPose.offset(0, 1, -8));
             body.addOrReplaceChild("saddle", CubeListBuilder.create().texOffs(40, 46).addBox(-5.5f, -1, -4, 11, 2, 8), PartPose.offset(0, -5, -2));
         }
-        float[][] at = eight ? new float[][]{{-3, -7}, {3, -7}, {-3, 9}, {3, 9}, {-3, -3}, {3, -3}, {-3, 5}, {3, 5}} : new float[][]{{-3, -7}, {3, -7}, {-3, 9}, {3, 9}};
+        float[][] at = eight ? new float[][]{{-2.9f, -7}, {2.9f, -7}, {-2.9f, 9}, {2.9f, 9}, {-2.9f, -3}, {2.9f, -3}, {-2.9f, 5}, {2.9f, 5}} : new float[][]{{-2.9f, -7}, {2.9f, -7}, {-2.9f, 9}, {2.9f, 9}};   // 다리 바깥면이 몸 옆면과 겹치면 깜빡이므로 0.1 안쪽으로
         for (int i = 0; i < at.length; i++) root.addOrReplaceChild("leg" + i, CubeListBuilder.create().texOffs(64, 0).addBox(-2, 0, -2, 4, 11, 4), PartPose.offset(at[i][0], 13, at[i][1]));
         return LayerDefinition.create(mesh, 128, 64);
     }

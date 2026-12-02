@@ -59,7 +59,7 @@ public class WhiteTigerModel extends EntityModel<WhiteTigerRenderState> {
             head.addOrReplaceChild(side < 0 ? "right_ear" : "left_ear", ear.addBox(-1.0f, -2.0f, -0.5f, 2.0f, 2.0f, 1.0f),
                     PartPose.offsetAndRotation(side * 3.0f, -4.0f, -3.0f, 0.0f, 0.0f, side * 0.2f));
         }
-        float[][] legPos = {{-3, -7}, {3, -7}, {-3, 8}, {3, 8}};
+        float[][] legPos = {{-2.9f, -7}, {2.9f, -7}, {-2.9f, 8}, {2.9f, 8}};   // 몸 옆면과 겹치지 않게 0.1 안쪽
         for (int i = 0; i < 4; i++) {
             PartDefinition leg = body.addOrReplaceChild("leg_" + i,
                     CubeListBuilder.create().texOffs(82, 16).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 11.0f, 4.0f),

@@ -76,7 +76,7 @@ public class BulgasariModel extends EntityModel<BulgasariRenderState> {
         trunk2.addOrReplaceChild("trunk3",
                 CubeListBuilder.create().texOffs(102, 0).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 3.0f, 2.0f),
                 PartPose.offsetAndRotation(0.0f, 4.0f, 0.0f, 0.2f, 0.0f, 0.0f));
-        float[][] at = {{-3.0f, -3.5f}, {3.0f, -3.5f}, {-3.0f, 7.5f}, {3.0f, 7.5f}};
+        float[][] at = {{-2.9f, -3.5f}, {2.9f, -3.5f}, {-2.9f, 7.5f}, {2.9f, 7.5f}};   // 몸 옆면과 겹치지 않게
         String[] names = {"right_front_leg", "left_front_leg", "right_hind_leg", "left_hind_leg"};
         for (int i = 0; i < 4; i++) {
             CubeListBuilder leg = CubeListBuilder.create().texOffs(0, 25);
