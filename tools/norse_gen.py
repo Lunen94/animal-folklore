@@ -14,7 +14,8 @@ def dvergr():
     skin, tunic, leather = (190, 140, 110), (110, 60, 40), (80, 56, 36)
     humanoid(T, skin, eyes((40, 30, 20), 3), None, tunic, tone(tunic, -20), tunic, skin, leather, (50, 40, 30), belt=(170, 140, 60))
     paint(T, 16, 16, 8, 12, 4, lambda k, x, y, w, h: (60, 54, 50) if k == "north" and 2 <= y <= 9 and 1 <= x <= 6 else None)   # 가죽 앞치마
-    paint(T, 0, 32, 8, 8, 1, lambda k, x, y, w, h: None if (k == "north" and y == 0 and x in (2, 5)) else noise((170, 80, 40), x, y, 3, -24))
+    from pattern_lib import soft as psoft, vnoise as pv, tone as ptone
+    paint(T, 0, 32, 8, 8, 1, lambda k, x, y, w, h: ptone(psoft((170, 80, 40), x, y, 6, 3.0, 9502), (pv(x, y * 0.4, 1.4, 9503) - 0.5) * 24))   # 빈틈 없이 꽉 찬 수염, 결 따라 흐르는 음영
     paint(T, 18, 32, 9, 2, 9, lambda k, x, y, w, h: noise((120, 120, 130), x, y))
     paint(T, 56, 32, 1, 10, 1, lambda k, x, y, w, h: (110, 80, 50))
     paint(T, 0, 44, 4, 3, 3, lambda k, x, y, w, h: noise((90, 90, 100), x, y))

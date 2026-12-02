@@ -85,18 +85,38 @@ def sapsal():
 
 # ------------------------------------------------------------------ 도깨비 (WHumanoid DOKKAEBI)
 def dokkaebi():
+    """한국 도깨비: 덩치 큰 사내, 그을린 피부에 온몸 털, 짙은 눈썹·콧수염·턱수염, 삐죽삐죽 뻗친 검은 머리,
+    흰 바지저고리에 대님, 짚신, 나무 방망이. 붉은 것을 싫어한다니 붉은빛은 쓰지 않는다."""
+    from pattern_lib import soft, vnoise
     T = Tex(64, 64, 9701)
-    skin = (170, 60, 50)
+    skin, hair, white = (184, 130, 96), (28, 24, 22), (236, 232, 220)
     def face(x, y):
-        if y == 3 and x in (1, 2, 5, 6): return (255, 220, 60) if x in (2, 5) else (250, 250, 240)
-        if y == 2 and x in (1, 2, 5, 6): return (40, 20, 20)                         # 짙은 눈썹
-        if y == 6 and 1 <= x <= 6: return (250, 250, 240) if x in (2, 5) else (60, 20, 20)   # 송곳니
+        if y == 2 and 0 <= x <= 7 and x not in (3, 4): return hair                               # 굵고 짙은 눈썹
+        if y == 3 and x in (1, 2, 5, 6): return (250, 248, 240) if x in (1, 6) else (24, 20, 18)  # 눈
+        if y == 4 and x in (3, 4): return tone(skin, -24)                                          # 큰 코
+        if y == 5 and 1 <= x <= 6: return hair                                                     # 팔자 콧수염
+        if y >= 6: return hair                                                                     # 턱수염
+        if y == 4 and x in (1, 6): return tone(skin, 10)                                           # 불그레한 볼은 쓰지 않고 그을린 볼
         return None
-    humanoid(T, skin, face, (30, 24, 24), skin, tone(skin, -10), skin, skin, skin, tone(skin, -40))
-    paint(T, 0, 32, 2, 4, 2, lambda k, x, y, w, h: (240, 230, 200) if y < 3 else (200, 180, 140))
-    paint(T, 8, 32, 2, 6, 2, lambda k, x, y, w, h: (120, 80, 40))
-    paint(T, 16, 32, 4, 10, 4, lambda k, x, y, w, h: (200, 200, 210) if (x + y) % 4 == 0 else noise((130, 90, 50), x, y))   # 쇠 징 박힌 방망이
-    paint(T, 32, 32, 9, 4, 5, lambda k, x, y, w, h: (30, 26, 20) if (x + y * 2) % 5 == 0 else (230, 170, 50))                 # 호피 두렁이
+    humanoid(T, skin, face, hair, white, tone(white, -14), white, skin, white, (196, 166, 110))
+    hairy = lambda c, x, y, s=0: hair if vnoise(x, y, 1.2, 9702 + s) > 0.8 else soft(c, x, y, 5, 3.0, 9703 + s)   # 털 많은 살갗
+    def body(k, x, y, w, h):
+        if k == "north" and y <= 4 and 3 <= x <= 4 + (y // 2) - (y // 2) and abs(x - 3.5) <= 0.5 + y * 0.35: return hairy(skin, x, y)   # 앞섶 사이 털 난 가슴
+        if k == "north" and y <= 5 and abs(x - 3.5) <= 0.5 + y * 0.35 + 1: return white            # 깃
+        if y == 9 and k not in ("top", "bottom"): return (200, 196, 186)                          # 허리끈
+        return soft(white if y < 9 else tone(white, -10), x, y, 4, 4.0, 9704)
+    paint(T, 16, 16, 8, 12, 4, body)
+    paint(T, 40, 16, 4, 12, 4, lambda k, x, y, w, h: hairy(skin, x, y, 1) if (y >= 10 or k == "bottom") else soft(white, x, y, 4, 3.0, 9705))
+    paint(T, 0, 16, 4, 12, 4, lambda k, x, y, w, h: ((176, 146, 92) if (k == "bottom" or y == h - 1) else (196, 166, 110) if y >= 10 else soft(white, x, y, 4, 3.0, 9706)))   # 짚신
+    paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: soft(hair, x, y, 6, 2.0, 9707))                       # 뻗친 머리털
+    paint(T, 8, 32, 8, 3, 1, lambda k, x, y, w, h: soft(hair, x, y, 6, 2.0, 9708))                       # 덥수룩한 턱수염
+    paint(T, 26, 32, 2, 8, 2, lambda k, x, y, w, h: soft((120, 84, 50), x, y, 6, 3.0, 9709))            # 방망이 자루
+    paint(T, 0, 46, 4, 4, 7, lambda k, x, y, w, h: soft((140, 100, 60), x, y, 8, 3.0, 9710) if k not in ("west", "east") else (110, 76, 44))   # 방망이 머리 (마구리는 나이테 빛)
+    def baji(k, x, y, w, h):
+        if k == "bottom": return None
+        if y == h - 1: return (120, 130, 150)                                                     # 대님
+        return soft(tone(white, -6 if (x % 5 == 0) else 0), x, y, 4, 3.0, 9711)                  # 주름
+    paint(T, 36, 32, 5, 9, 5, baji)
     save(T, "dokkaebi")
 
 

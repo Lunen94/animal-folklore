@@ -82,12 +82,12 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             }
             case BROWNIE -> {
                 head.addOrReplaceChild("mop", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));
-                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 4, 1), PartPose.offset(0, -2, -4.5f));
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 4, 1), PartPose.offset(0, -2, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
             }
             case LEPRECHAUN -> {
                 PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 32).addBox(-5, 0, -5, 10, 1, 10), PartPose.offset(0, -9, 0));
                 brim.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(40, 32).addBox(-3, -5, -3, 6, 5, 6), PartPose.ZERO);
-                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 44).addBox(-4, 0, -0.5f, 8, 4, 1), PartPose.offset(0, -2, -4.5f));
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 44).addBox(-4, 0, -0.5f, 8, 4, 1), PartPose.offset(0, -2, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
             }
             case SACI -> {
                 PartDefinition cap = head.addOrReplaceChild("cap", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));
@@ -103,7 +103,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, -2, -0.5f, 3, 4, 1), PartPose.offsetAndRotation(4, -5, 0, 0, 0, 0.3f));
             }
             case DVERGR -> {
-                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, -0.5f, 8, 8, 1), PartPose.offset(0, -3, -4.5f));
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, -0.5f, 8, 8, 1), PartPose.offset(0, -3, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
                 head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(18, 32).addBox(-4.5f, -2, -4.5f, 9, 2, 9), PartPose.offset(0, -7, 0));
                 PartDefinition ham = rArm.addOrReplaceChild("hammer", CubeListBuilder.create().texOffs(56, 32).addBox(-0.5f, -5, -0.5f, 1, 10, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
                 ham.addOrReplaceChild("hammer_head", CubeListBuilder.create().texOffs(0, 44).addBox(-2, -1.5f, -1.5f, 4, 3, 3), PartPose.offset(0, -5, 0));
@@ -113,11 +113,17 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(3, -7, 0, 0, 0, 0.4f));
             }
             case HEL_DEAD -> body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));
-            case DOKKAEBI -> {
-                head.addOrReplaceChild("horn", CubeListBuilder.create().texOffs(0, 32).addBox(-1, -4, -1, 2, 4, 2), PartPose.offsetAndRotation(0, -8, -1, -0.2f, 0, 0));
-                PartDefinition club = rArm.addOrReplaceChild("club", CubeListBuilder.create().texOffs(8, 32).addBox(-1, -3, -1, 2, 6, 2), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
-                club.addOrReplaceChild("club_head", CubeListBuilder.create().texOffs(16, 32).addBox(-2, -10, -2, 4, 10, 4), PartPose.offset(0, -3, 0));
-                body.addOrReplaceChild("loincloth", CubeListBuilder.create().texOffs(32, 32).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
+            case DOKKAEBI -> {   // 한국 도깨비: 삐죽삐죽 뻗친 검은 머리, 덥수룩한 수염, 흰 바지저고리, 나무 방망이 (뿔·호피 없음)
+                float[][] tufts = {{-3, -8, -2, -0.3f, 0, -0.6f}, {0, -8, -2.5f, -0.5f, 0, 0}, {3, -8, -2, -0.3f, 0, 0.6f}, {-2, -8, 1.5f, 0.5f, 0, -0.4f}, {2, -8, 1.5f, 0.5f, 0, 0.4f}, {0, -8, 3, 0.8f, 0, 0}};
+                for (int i = 0; i < tufts.length; i++) {
+                    float[] t = tufts[i];
+                    head.addOrReplaceChild("tuft" + i, CubeListBuilder.create().texOffs(0, 32).addBox(-1, -5, -1, 2, 5, 2), PartPose.offsetAndRotation(t[0], t[1], t[2], t[3], t[4], t[5]));
+                }
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(8, 32).addBox(-4, 0, -0.5f, 8, 3, 1), PartPose.offset(0, -1, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
+                PartDefinition club = rArm.addOrReplaceChild("club", CubeListBuilder.create().texOffs(26, 32).addBox(-1, -8, -1, 2, 8, 2), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                club.addOrReplaceChild("club_head", CubeListBuilder.create().texOffs(0, 46).addBox(-2, -4, -3.5f, 4, 4, 7), PartPose.offset(0, -7, 0));   // 망치처럼 가로로 박힌 방망이 머리
+                root.getChild("right_leg").addOrReplaceChild("baji", CubeListBuilder.create().texOffs(36, 32).addBox(-2.5f, 0, -2.5f, 5, 9, 5), PartPose.ZERO);    // 펑퍼짐한 바지
+                root.getChild("left_leg").addOrReplaceChild("baji", CubeListBuilder.create().texOffs(36, 32).mirror().addBox(-2.5f, 0, -2.5f, 5, 9, 5), PartPose.ZERO);
             }
             case KRAMPUS -> {
                 head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(0, 32).addBox(-1, -6, -1, 2, 6, 2), PartPose.offsetAndRotation(-3, -7, 1, -0.5f, 0, -0.5f));
@@ -158,7 +164,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             }
             case GANGLATI -> {   // 헬의 하인: 두건과 늘어진 수염
                 head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 9, 9), PartPose.ZERO);
-                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 7, 1), PartPose.offset(0, -2, -4.5f));
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 7, 1), PartPose.offset(0, -2, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
             }
             case HRYMR -> {   // 나글파르의 선장: 코가리개 투구, 왼팔에 둥근 방패, 오른손에 넓은 칼
                 head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
