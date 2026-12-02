@@ -12,7 +12,7 @@ def save(T, name):
 
 
 def noise(c, x, y, k=5, d=-14):
-    return c if (x * 3 + y * 7) % k else tone(c, d)
+    return c   # 사선 줄무늬 없앰 (예전: (x * 3 + y * 7) % k 마다 어둡게)
 
 
 def humanoid(T, skin, face, hair, top, top_d, sleeve, hand, pants, foot, hair_top=True, belt=None):
