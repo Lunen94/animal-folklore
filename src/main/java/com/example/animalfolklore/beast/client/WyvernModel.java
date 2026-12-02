@@ -12,14 +12,16 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * 와이번 모델 (텍스처 128x128): 다리 둘, 날개 둘, 가시 돋은 등줄기, 끝에 독침이 달린 긴 꼬리.
- * 상태: 0 앉음(날개 접음) · 1 비행(날갯짓, 다리 접음) · 2 내려앉음(날개를 반쯤 펴고 버팀). 좌표계: Y=24 지면, 앞 -Z.
+ * 와이번 모델 (텍스처 128x128): 박쥐처럼 날개가 곧 앞발인 네발짐승. 뒷다리 둘, 날개 팔 둘(위팔·아래팔·손목의 발톱·긴 날개 손가락),
+ * 가시 돋은 등줄기, 끝에 독침이 달린 긴 꼬리.
+ * 땅에서는 날개 손가락을 접어 팔에 붙이고 손목으로 땅을 짚어 네 발로 걷는다. 하늘에서는 팔과 손가락을 쭉 펴 날개막을 편다.
+ * 상태: 0 앉음 · 1 비행 · 2 내려앉음(네 발로 버팀). 좌표계: Y=24 지면, 앞 -Z.
  */
 public class WyvernModel extends EntityModel<BeastRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("wyvern"), "main");
 
     private final ModelPart body, neck, neck2, head, jaw, tail1, tail2, tail3, tail4;
-    private final ModelPart lWing, lFore, rWing, rFore, lInner, lMem, rInner, rMem;
+    private final ModelPart lWing, lFore, rWing, rFore, lInner, lMem, rInner, rMem, lFinger, rFinger;
     private final ModelPart lThigh, lShin, lFoot, rThigh, rShin, rFoot;
 
     public WyvernModel(ModelPart root) {
@@ -39,9 +41,11 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         this.rWing = this.body.getChild("r_wing");
         this.rFore = this.rWing.getChild("r_fore");
         this.lInner = this.lWing.getChild("l_inner");
-        this.lMem = this.lFore.getChild("l_mem");
+        this.lFinger = this.lFore.getChild("l_finger");
+        this.lMem = this.lFinger.getChild("l_mem");
         this.rInner = this.rWing.getChild("r_inner");
-        this.rMem = this.rFore.getChild("r_mem");
+        this.rFinger = this.rFore.getChild("r_finger");
+        this.rMem = this.rFinger.getChild("r_mem");
         this.lThigh = all.getChild("l_thigh");
         this.lShin = this.lThigh.getChild("l_shin");
         this.lFoot = this.lShin.getChild("l_foot");
@@ -110,13 +114,19 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         lw.addOrReplaceChild("l_inner", CubeListBuilder.create().texOffs(64, 64).addBox(0.0f, 0.0f, 1.5f, 12.0f, 1.0f, 12.0f), PartPose.ZERO);
         PartDefinition lf = lw.addOrReplaceChild("l_fore", CubeListBuilder.create().texOffs(94, 48).addBox(0.0f, -1.0f, -1.0f, 14.0f, 2.0f, 2.0f),
                 PartPose.offset(12.0f, 0.0f, 0.0f));
-        lf.addOrReplaceChild("l_mem", CubeListBuilder.create().texOffs(0, 64).addBox(0.0f, 0.0f, 1.0f, 16.0f, 1.0f, 16.0f), PartPose.ZERO);
+        lf.addOrReplaceChild("l_hand", CubeListBuilder.create().texOffs(24, 48).addBox(-1.5f, -1.0f, -2.5f, 3.0f, 3.0f, 3.0f), PartPose.offset(14.0f, 0.0f, 0.0f));
+        PartDefinition lfi = lf.addOrReplaceChild("l_finger", CubeListBuilder.create().texOffs(94, 48).addBox(0.0f, -1.0f, -1.0f, 14.0f, 2.0f, 2.0f),
+                PartPose.offset(14.0f, 0.0f, 0.0f));
+        lfi.addOrReplaceChild("l_mem", CubeListBuilder.create().texOffs(0, 64).addBox(-14.0f, 0.0f, 1.0f, 16.0f, 1.0f, 16.0f), PartPose.ZERO);
         PartDefinition rw = body.addOrReplaceChild("r_wing", CubeListBuilder.create().texOffs(64, 48).mirror().addBox(-12.0f, -1.5f, -1.5f, 12.0f, 3.0f, 3.0f),
                 PartPose.offset(-6.0f, -3.0f, -5.0f));
         rw.addOrReplaceChild("r_inner", CubeListBuilder.create().texOffs(64, 64).mirror().addBox(-12.0f, 0.0f, 1.5f, 12.0f, 1.0f, 12.0f), PartPose.ZERO);
         PartDefinition rf = rw.addOrReplaceChild("r_fore", CubeListBuilder.create().texOffs(94, 48).mirror().addBox(-14.0f, -1.0f, -1.0f, 14.0f, 2.0f, 2.0f),
                 PartPose.offset(-12.0f, 0.0f, 0.0f));
-        rf.addOrReplaceChild("r_mem", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-16.0f, 0.0f, 1.0f, 16.0f, 1.0f, 16.0f), PartPose.ZERO);
+        rf.addOrReplaceChild("r_hand", CubeListBuilder.create().texOffs(24, 48).addBox(-1.5f, -1.0f, -2.5f, 3.0f, 3.0f, 3.0f), PartPose.offset(-14.0f, 0.0f, 0.0f));
+        PartDefinition rfi = rf.addOrReplaceChild("r_finger", CubeListBuilder.create().texOffs(94, 48).mirror().addBox(-14.0f, -1.0f, -1.0f, 14.0f, 2.0f, 2.0f),
+                PartPose.offset(-14.0f, 0.0f, 0.0f));
+        rfi.addOrReplaceChild("r_mem", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2.0f, 0.0f, 1.0f, 16.0f, 1.0f, 16.0f), PartPose.ZERO);
 
         // 뒷다리 둘
         for (int side = 0; side < 2; side++) {
@@ -139,13 +149,12 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         int st = s.wyvernState;
         float atk = Mth.sin(s.attackTime * Mth.PI);
         float sway = Mth.sin(age * 0.08f);
-        // 앉았을 때는 날개막도 접어 작게 만든다
-        float fold = st == 0 ? 0.3f : 1.0f;
+        // 땅에서는 날개막을 손가락에 붙여 접는다 (하늘에서만 편다)
+        boolean air = st == 1;
         for (ModelPart m : new ModelPart[] {this.lInner, this.lMem, this.rInner, this.rMem}) {
-            m.xScale = fold;
-            m.zScale = st == 0 ? 0.5f : 1.0f;
+            m.xScale = air ? 1.0f : 0.25f;
+            m.zScale = air ? 1.0f : 0.35f;
         }
-
         // 머리: 바라보는 쪽으로, 물 때 아래턱이 열린다
         this.neck.xRot = -0.55f + (st == 1 ? -0.1f : 0.0f);
         this.neck2.xRot = 0.4f + atk * 0.5f;
@@ -165,48 +174,44 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         this.tail3.yRot = Mth.sin(age * 0.07f - 1.4f) * 0.22f;
         this.tail4.yRot = Mth.sin(age * 0.07f - 2.1f) * 0.25f;
 
-        if (st == 1) {
-            // 비행: 날갯짓, 다리는 뒤로 접는다
+        float walk = Mth.cos(s.walkAnimationPos * 0.6f) * Math.min(1.0f, s.walkAnimationSpeed);
+        if (air) {
+            // 비행: 팔·손가락을 쭉 펴고 날갯짓, 뒷다리는 뒤로 접는다
             float flap = Mth.sin(age * 0.32f);
             this.lWing.zRot = -flap * 0.9f - 0.15f;
             this.rWing.zRot = flap * 0.9f + 0.15f;
             this.lFore.zRot = -flap * 0.4f;
             this.rFore.zRot = flap * 0.4f;
-            this.lWing.yRot = 0.0f;
-            this.rWing.yRot = 0.0f;
-            this.lFore.yRot = 0.0f;
-            this.rFore.yRot = 0.0f;
+            this.lFinger.zRot = -flap * 0.25f;
+            this.rFinger.zRot = flap * 0.25f;
+            this.lWing.yRot = this.rWing.yRot = this.lFore.yRot = this.rFore.yRot = 0.0f;
+            this.lFinger.yRot = this.rFinger.yRot = 0.0f;
             this.body.y = 8.0f + Mth.cos(age * 0.32f) * 0.8f;
+            this.body.xRot = 0.0f;
             this.lThigh.xRot = this.rThigh.xRot = 0.7f;
             this.lShin.xRot = this.rShin.xRot = 0.9f;
             this.lFoot.xRot = this.rFoot.xRot = 0.2f;
-        } else if (st == 2) {
-            // 내려앉음: 날개를 반쯤 들어 균형을 잡고 다리로 버틴다
-            float shake = Mth.sin(age * 0.1f) * 0.05f;
-            this.lWing.zRot = -0.55f + shake;
-            this.rWing.zRot = 0.55f - shake;
-            this.lFore.zRot = 0.5f;
-            this.rFore.zRot = -0.5f;
-            this.lWing.yRot = 0.35f;
-            this.rWing.yRot = -0.35f;
-            this.lFore.yRot = -0.5f;
-            this.rFore.yRot = 0.5f;
-            this.body.y = 8.0f;
-            this.lThigh.xRot = this.rThigh.xRot = -0.55f;
-            this.lShin.xRot = this.rShin.xRot = 1.2f;
-            this.lFoot.xRot = this.rFoot.xRot = -0.65f;
         } else {
-            // 앉음: 날개를 접고 숨을 쉰다
-            this.lWing.zRot = 1.0f + sway * 0.03f;
-            this.rWing.zRot = -1.0f - sway * 0.03f;
-            this.lFore.zRot = 0.2f;
-            this.rFore.zRot = -0.2f;
-            this.lWing.yRot = 0.3f;
-            this.rWing.yRot = -0.3f;
-            this.lFore.yRot = -1.35f;
-            this.rFore.yRot = 1.35f;
-            this.body.y = 8.0f + sway * 0.2f;
-            this.lThigh.xRot = this.rThigh.xRot = -0.55f;
+            // 땅: 박쥐처럼 날개 팔로 땅을 짚는다. 위팔은 아래·바깥으로, 아래팔은 손목이 땅에 닿게,
+            // 날개 손가락은 팔을 따라 뒤·위로 접어 붙인다. 걸을 때 앞발(날개 팔)과 뒷다리가 엇갈린다.
+            float crouch = st == 2 ? 1.0f : 0.0f;
+            float breathe = st == 0 ? sway * 0.03f : 0.0f;
+            this.lWing.zRot = 0.9f + breathe;
+            this.rWing.zRot = -0.9f - breathe;
+            this.lFore.zRot = -0.15f;
+            this.rFore.zRot = 0.15f;
+            this.lWing.yRot = 0.25f + walk * 0.35f;
+            this.rWing.yRot = -0.25f + walk * 0.35f;
+            this.lFore.yRot = -0.25f;
+            this.rFore.yRot = 0.25f;
+            this.lFinger.zRot = -2.7f;
+            this.rFinger.zRot = 2.7f;
+            this.lFinger.yRot = -0.6f;
+            this.rFinger.yRot = 0.6f;
+            this.body.y = 8.0f + sway * 0.2f + crouch * 0.6f;
+            this.body.xRot = 0.0f;
+            this.lThigh.xRot = -0.55f - walk * 0.4f;
+            this.rThigh.xRot = -0.55f + walk * 0.4f;
             this.lShin.xRot = this.rShin.xRot = 1.2f;
             this.lFoot.xRot = this.rFoot.xRot = -0.65f;
         }
