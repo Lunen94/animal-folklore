@@ -82,16 +82,39 @@ public class YggdrasilPiece extends StructurePiece {
         if (this.roots != null) return;
         int F = this.c.getY();
         this.roots = new ArrayList<>();
-        for (int i = 0; i < 10; i++) {                                  // 뿌리 방: 천장에서 바닥으로 휘며 뻗는 뿌리 열 갈래
-            double a0 = i * Math.PI * 2 / 10 + hash(i, 1, 7) * 0.5;
+        for (int i = 0; i < 14; i++) {                                  // 큰 뿌리 열넷: 천장을 따라 퍼지다가 벽을 타고 바닥으로, 바닥을 기어 벽까지
+            double a0 = i * Math.PI * 2 / 14 + hash(i, 1, 7) * 0.4;
             double px = 0, py = 0, pz = 0;
-            for (int k = 0; k <= 26; k++) {
-                double t = k / 20.0;
-                double a = a0 + 0.35 * Math.sin(t * 4 + i);
-                double rr = 5 + 30 * Math.min(t, 1.0) + (t > 1 ? (t - 1) * 24 : 0);
-                double y = Math.max(F + CH_FLOOR + 1, F + CH_TOP + 1 - 27 * Math.pow(Math.min(t, 1.0), 1.3));
+            for (int k = 0; k <= 30; k++) {
+                double t = k / 30.0;
+                double a = a0 + 0.3 * Math.sin(t * 5 + i);
+                double rr, y;
+                if (t < 0.55) {                                         // 천장 아래
+                    rr = 5 + 26 * (t / 0.55);
+                    y = F + CH_CY + CH_HALF * Math.sqrt(Math.max(0, 1 - (rr / CH_R) * (rr / CH_R))) - 2.5;
+                } else if (t < 0.8) {                                   // 벽을 타고 내려감
+                    double u = (t - 0.55) / 0.25;
+                    rr = 31 + 5 * u;
+                    double yTop = F + CH_CY + CH_HALF * Math.sqrt(Math.max(0, 1 - (31.0 / CH_R) * (31.0 / CH_R))) - 2.5;
+                    y = yTop + (F + CH_FLOOR + 1.5 - yTop) * u;
+                } else {                                                // 바닥을 기어감
+                    rr = 36 - 22 * (t - 0.8) / 0.2 * (i % 2 == 0 ? 1 : -0.1);
+                    y = F + CH_FLOOR + 1.5;
+                }
                 double x = Math.cos(a) * rr, z = Math.sin(a) * rr;
-                if (k > 0) this.roots.add(new double[]{px, py, pz, x, y, z, Math.max(1.2, 3.4 - 2.0 * t)});
+                if (k > 0) this.roots.add(new double[]{px, py, pz, x, y, z, Math.max(1.4, 4.2 - 2.6 * t)});
+                px = x; py = y; pz = z;
+            }
+        }
+        for (int i = 0; i < 9; i++) {                                   // 천장에서 바닥까지 늘어진 기둥 뿌리 아홉
+            double a = hash(i, 2, 5) * Math.PI * 2, rr = 12 + hash(i, 6, 1) * 18;
+            double bx = Math.cos(a) * rr, bz = Math.sin(a) * rr;
+            double yTop = F + CH_CY + CH_HALF * Math.sqrt(Math.max(0, 1 - (rr / CH_R) * (rr / CH_R)));
+            double px = bx, py = yTop, pz = bz;
+            for (int k = 1; k <= 10; k++) {
+                double t = k / 10.0;
+                double x = bx + 2.5 * Math.sin(t * 4 + i), z = bz + 2.5 * Math.cos(t * 3 + i), y = yTop + (F + CH_FLOOR + 1 - yTop) * t;
+                this.roots.add(new double[]{px, py, pz, x, y, z, 2.8 - 0.8 * t + (k == 10 ? 1.2 : 0)});
                 px = x; py = y; pz = z;
             }
         }
@@ -108,11 +131,11 @@ public class YggdrasilPiece extends StructurePiece {
                 double y = y0 + (yEnd - y0) * Math.sin(t * Math.PI / 2);
                 double x = Math.cos(a + 0.2 * Math.sin(t * 3 + i)) * rr, z = Math.sin(a + 0.2 * Math.sin(t * 3 + i)) * rr;
                 this.branches.add(new double[]{px, py, pz, x, y, z, Math.max(1.0, 3.2 - 2.2 * t)});
-                if (k >= 5 && k % 2 == 1) this.blobs.add(new double[]{x, Math.min(118, y + 2), z, 6 + hash(i, k, 3) * 3});
+                if (k >= 4 && k % 2 == 0) this.blobs.add(new double[]{x, Math.min(116, y), z, 8 + hash(i, k, 3) * 4});
                 px = x; py = y; pz = z;
             }
         }
-        this.blobs.add(new double[]{0, Math.min(116, this.top + 4), 0, 14});   // 꼭대기 잎 덩이
+        this.blobs.add(new double[]{0, Math.min(114, this.top + 2), 0, 18});   // 꼭대기 잎 덩이
     }
 
     private static double segDist(double[] s, double x, double y, double z) {
@@ -220,7 +243,7 @@ public class YggdrasilPiece extends StructurePiece {
             return Blocks.DARK_OAK_WOOD.defaultBlockState();
         }
         // 가지와 잎 (꼭대기 근처)
-        if (wy >= this.top - 16) {
+        if (wy >= this.top - 22) {
             if (inTube(this.branches, dx, wy, dz) >= 0) return Blocks.DARK_OAK_WOOD.defaultBlockState();
             for (double[] b : this.blobs) {
                 double ex = (dx - b[0]) / b[3], ey = (wy - b[1]) / (b[3] * 0.6), ez = (dz - b[2]) / b[3];
