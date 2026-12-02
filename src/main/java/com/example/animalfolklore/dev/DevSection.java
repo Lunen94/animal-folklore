@@ -19,7 +19,7 @@ public final class DevSection {
     private DevSection() {}
 
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("afsection").requires(s -> s.hasPermission(2))
+        event.getDispatcher().register(Commands.literal("afsection")
                 .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())
                         .then(Commands.argument("z", IntegerArgumentType.integer()).then(Commands.argument("r", IntegerArgumentType.integer(4, 96))
                                 .then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
