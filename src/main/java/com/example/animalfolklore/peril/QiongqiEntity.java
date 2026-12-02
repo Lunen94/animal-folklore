@@ -56,7 +56,7 @@ public class QiongqiEntity extends PerilBoss {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
-                .add(Attributes.SCALE, 7.0)   // 배만 한 거인;
+                .add(Attributes.SCALE, 7.0);   // 배만 한 거인
     }
 
     @Override

@@ -50,7 +50,7 @@ public class HelEntity extends NorseBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return base(540, 12, 16, 0.24)
-                .add(Attributes.SCALE, 5.2)   // 배만 한 거인;
+                .add(Attributes.SCALE, 5.2);   // 배만 한 거인
     }
 
     @Override

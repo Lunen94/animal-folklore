@@ -127,7 +127,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.SCALE, 3.5)   // 배만 한 거인;
+                .add(Attributes.SCALE, 3.5);   // 배만 한 거인
     }
 
     @Override

@@ -50,7 +50,7 @@ public class SurtrEntity extends NorseBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return base(600, 14, 20, 0.25)
-                .add(Attributes.SCALE, 2.6)   // 배만 한 거인;
+                .add(Attributes.SCALE, 2.6);   // 배만 한 거인
     }
 
     @Override

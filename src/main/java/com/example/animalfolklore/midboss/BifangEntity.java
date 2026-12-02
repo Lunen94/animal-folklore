@@ -137,7 +137,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
-                .add(Attributes.SCALE, 2.1)   // 배만 한 거인;
+                .add(Attributes.SCALE, 2.1);   // 배만 한 거인
     }
 
     @Override
