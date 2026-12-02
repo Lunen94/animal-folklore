@@ -269,18 +269,7 @@ def gods():
     paint(T, 56, 32, 1, 10, 1, lambda k, x, y, w, h: (120, 80, 40))
     paint(T, 0, 44, 4, 3, 3, lambda k, x, y, w, h: (170, 200, 230) if (x + y) % 3 == 0 else (110, 120, 140))
     save(T, "thor")
-    T = Tex(64, 64, 9702)                                                           # 오딘: 외눈, 넓은 챙 모자, 회색 수염, 푸른 망토 (LEPRECHAUN 뼈대)
-    skin, cloak, grey = (210, 180, 150), (40, 50, 90), (190, 190, 196)
-    def oface(x, y):
-        if y == 3 and x == 2: return (60, 90, 160)
-        if y == 3 and x == 5: return (30, 26, 24)                                     # 감은 한쪽 눈 (안대)
-        if y in (2, 4) and x in (4, 5, 6): return (30, 26, 24)
-        return None
-    hum(T, skin, oface, grey, cloak, tone(cloak, -16), cloak, skin, (60, 50, 40), (40, 30, 24), belt=(200, 170, 60))
-    paint(T, 0, 32, 10, 1, 10, lambda k, x, y, w, h: noise((50, 46, 56), x, y))
-    paint(T, 40, 32, 6, 5, 6, lambda k, x, y, w, h: noise((50, 46, 56), x, y))
-    paint(T, 0, 44, 8, 4, 1, lambda k, x, y, w, h: noise(grey, x, y, 3, -24))
-    save(T, "odin")
+    import fenrir_hel_gen; fenrir_hel_gen.odin()                                    # 오딘: 전용 모델 (fenrir_hel_gen.py)
     T = Tex(128, 64, 9703)                                                          # 슬레이프니르: 잿빛 말, 흰 갈기, 룬 무늬
     coat, mane = (150, 150, 156), (236, 236, 240)
     c = lambda x, y: (120, 200, 230) if (x * 5 + y * 3) % 29 == 0 else noise(coat, x, y, 4, -16)

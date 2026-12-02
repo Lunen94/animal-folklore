@@ -136,5 +136,71 @@ def hel():
     save(T, "hel")
 
 
+def odin():
+    """오딘 (WHumanoidModel ODIN 64x64): 황금 갑옷·두 뿔 황금 투구·긴 흰 수염·외눈 안대·푸른 망토·창 궁니르."""
+    T = Tex(64, 64, 9702)
+    GOLD, GOLD_D, GOLD_L = (214, 168, 60), (150, 108, 34), (250, 222, 130)
+    BLUE, BLUE_D = (40, 60, 132), (26, 38, 88)
+    SKIN, SKIN_D, WHITE, WHITE_S = (214, 176, 146), (176, 136, 110), (236, 236, 240), (196, 198, 206)
+    LEATHER = (60, 40, 30)
+
+    def gold(x, y, salt=0):
+        n = vnoise(x, y, 2.5, 9702 + salt)
+        return GOLD_L if n > 0.78 else GOLD_D if n < 0.22 else GOLD
+
+    def face(x, y):
+        if y in (0, 1): return WHITE if y == 0 else (WHITE if x in (0, 7) else SKIN_D)    # 흰 머리, 이마 주름
+        if y == 2 and x in (1, 2): return WHITE_S                                          # 흰 눈썹
+        if y == 2 and x in (5, 6): return LEATHER                                         # 안대 끈
+        if y == 3 and x == 1: return (240, 240, 236)
+        if y == 3 and x == 2: return (70, 110, 190)                                       # 남은 푸른 눈
+        if y in (3, 4) and x in (5, 6): return (24, 18, 16)                               # 안대
+        if y == 3 and x == 7: return LEATHER
+        if y == 4 and x in (3, 4): return SKIN_D                                          # 코
+        if y >= 5: return WHITE if (x + y) % 3 else WHITE_S                               # 수염
+        if x in (0, 7): return WHITE                                                      # 옆머리
+        return SKIN
+    def head(k, x, y, w, h):
+        if k == "north": return face(x, y)
+        if k == "bottom": return WHITE_S
+        return WHITE if (x * 3 + y) % 5 else WHITE_S
+    paint(T, 0, 0, 8, 8, 8, head)
+
+    def body(k, x, y, w, h):
+        if y == 7 and k not in ("top", "bottom"): return GOLD_L if (k == "north" and x in (3, 4)) else LEATHER   # 가죽 띠와 금 고리
+        if y >= 8:
+            if k == "north" and 2 <= x <= 5: return (180, 176, 168) if x not in (2, 5) else (150, 146, 140)   # 앞자락
+            return BLUE
+        if k == "north":
+            if x in (3, 4) and y >= 2: return GOLD_D                                       # 가슴판 가운데 골
+            if y in (2, 5) and x in (1, 2, 5, 6): return GOLD_L                            # 가슴·배 갑옷 마디
+            if y == 0: return GOLD_L
+        return gold(x, y, 1)
+    paint(T, 16, 16, 8, 12, 4, body)
+    paint(T, 40, 16, 4, 12, 4, lambda k, x, y, w, h: (gold(x, y, 2) if (y < 2 or y >= 6) else BLUE) if k != "bottom" else GOLD_D)   # 어깨·건틀릿 금, 소매 푸름
+    paint(T, 0, 16, 4, 12, 4, lambda k, x, y, w, h: GOLD_D if (y == 11 or k == "bottom") else (gold(x, y, 3) if y >= 6 else BLUE if y > 0 else LEATHER))   # 푸른 바지, 금 정강이받이
+
+    def helm(k, x, y, w, h):
+        if k == "north" and x == 4 and y >= 1: return GOLD_D                               # 코가리개
+        if k in ("north", "south", "west", "east") and y == h - 1: return GOLD_D            # 투구 테
+        if k in ("north", "south", "west", "east") and y == 1 and x % 3 == 0: return GOLD_L  # 장식 못
+        return gold(x, y, 4)
+    paint(T, 0, 32, 9, 3, 9, helm)
+    paint(T, 36, 32, 1, 5, 1, lambda k, x, y, w, h: GOLD if y > 1 else GOLD_L)             # 뿔 뿌리
+    paint(T, 40, 32, 1, 4, 1, lambda k, x, y, w, h: GOLD_L if y < 2 else GOLD)            # 뿔 끝
+    paint(T, 0, 44, 8, 5, 1, lambda k, x, y, w, h: None if (y == h - 1 and x in (0, 7)) else (WHITE if (x + y) % 3 else WHITE_S))   # 긴 흰 수염
+
+    def cape(k, x, y, w, h):
+        if k in ("north", "south") and (x in (0, w - 1) or y == h - 1): return GOLD_D      # 금빛 테두리
+        n = vnoise(x * 0.8, y * 0.2, 1.5, 9703)
+        return BLUE_D if n < 0.4 else BLUE
+    paint(T, 18, 44, 10, 18, 1, cape)
+    paint(T, 44, 38, 5, 3, 5, lambda k, x, y, w, h: GOLD_L if (k == "top" and (x + y) % 3 == 0) or (y == 0 and k != "bottom") else gold(x, y, 5))   # 어깨받이
+    paint(T, 60, 0, 1, 28, 1, lambda k, x, y, w, h: GOLD if y < 3 or y % 9 == 0 else (60, 90, 170))   # 창대: 푸른 자루에 금테
+    paint(T, 40, 0, 4, 1, 1, lambda k, x, y, w, h: GOLD_L)                                 # 창날 밑 가로대
+    paint(T, 32, 0, 1, 6, 3, lambda k, x, y, w, h: None if (y == 0 and x != 1 and k in ("west", "east")) else (236, 236, 244) if x == 1 or k in ("north", "south") else (196, 200, 214))   # 은빛 창날
+    save(T, "odin")
+
+
 if __name__ == "__main__":
-    fenrir(); hel()
+    fenrir(); hel(); odin()
