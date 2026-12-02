@@ -19,6 +19,4 @@ tail -5 gradle-cp.log >> sizechart.log; echo "CP length ${#CP}" >> sizechart.log
 mkdir -p build/sizechart sizechart_out
 javac -nowarn -encoding UTF-8 -d build/sizechart -cp "$CP$MC" tools/sizechart/SizeChart.java >> sizechart.log 2>&1 || { echo "javac failed" >> sizechart.log; exit 0; }
 java -Djava.awt.headless=true -cp "build/sizechart:$CP$MC" SizeChart src/main/resources/assets/animalfolklore/textures/entity sizechart_out >> sizechart.log 2>&1
-javac -nowarn -encoding UTF-8 -d build/sizechart -cp "$CP$MC" tools/sizechart/StructSection.java >> sizechart.log 2>&1 && \
-  java -Djava.awt.headless=true -cp "build/sizechart:$CP$MC" StructSection sizechart_out >> sizechart.log 2>&1 || echo "section failed" >> sizechart.log
 (cd sizechart_out && zip -q ../sizechart.zip *)

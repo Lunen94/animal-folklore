@@ -68,6 +68,7 @@ neoForge {
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'animalfolklore.dev', 'true'   // 개발용 /afsection (CI 단면도)
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
