@@ -95,7 +95,8 @@ all_ids = [i for i in chart if i != "steve"]
 BIG_ELITE = {"umibozu"}   # 엘리트지만 몸집이 커서 큰 판에
 normal = [i for i in all_ids if TIER.get(i) == "NORMAL"]
 elite = [i for i in all_ids if TIER.get(i) == "ELITE" and i not in BIG_ELITE]
-beasts = [i for i in all_ids if TIER.get(i) is None]
+_G = json.load(open(os.path.join(ROOT, "tools/sheet/grades.json"), encoding="utf-8"))
+beasts = [i for i in all_ids if _G.get(i) == "동물"]
 upper = [i for i in all_ids if TIER.get(i) == "UPPER_ELITE"]
 HUGE_MID = {"kraken", "aspidochelone"}   # 중간보스지만 아주 커서 큰 판에
 mid = [i for i in all_ids if TIER.get(i) == "MIDBOSS" and i not in HUGE_MID]
