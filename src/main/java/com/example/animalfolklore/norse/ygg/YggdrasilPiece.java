@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 /**
  * 위그드라실 한 조각. 바닥 F를 기준으로 (앞 = +Z 남쪽):
  * <ul>
- *   <li>동굴: 반지름 58을 비워 둥근 굴을 만들고 바닥을 고른다.</li>
+ *   <li>동굴: 반지름 58을 비워 둥근 굴을 만들고 바닥을 고른다. 동서남북으로 40블록씩 길을 뚫어 둘레 동굴과 잇는다.</li>
  *   <li>세계수: 밑동 반지름 14(뿌리 펼침) → 12 → 꼭대기 8, 높이 최대 Y 112. 가지 열두 갈래가 천장 아래로 퍼지고 잎이 덮는다.</li>
  *   <li>홀: 줄기 둘레 반지름 46의 고리 벽(높이 26) 안을 반으로 나눈다. 서쪽은 수르트의 무스펠 홀(용암 틈이 갈라진 흑암 바닥),
  *       동쪽은 요르문간드의 독의 바다(용암 호수에 현무암 섬). 남쪽 문에서 줄기까지 복도가 두 홀을 가르고, 복도 양옆 문으로 홀에 들어간다.</li>
@@ -34,14 +34,15 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  */
 public class YggdrasilPiece extends StructurePiece {
     public static final int R_CAVE = 58, R_WALL = 46, HALL_H = 26, ALTAR_Z = 17, SEAL_Z0 = 20, SEAL_Z1 = 24;
+    public static final int TUNNEL = 40;      // 굴 밖으로 뚫린 네 갈래 길의 길이
     public static final int CH_TOP = -12, CH_FLOOR = -38, CH_R = 40, CH_CY = -26, CH_HALF = 14;
     private final BlockPos c;
     private final int top;                       // 줄기 꼭대기 (절대 Y)
     private List<double[]> roots, branches, blobs;
 
     public YggdrasilPiece(BlockPos center) {
-        super(NorseRegistry.YGG_PIECE.get(), 0, new BoundingBox(center.getX() - R_CAVE - 4, center.getY() - 44, center.getZ() - R_CAVE - 4,
-                center.getX() + R_CAVE + 4, 122, center.getZ() + R_CAVE + 4));
+        super(NorseRegistry.YGG_PIECE.get(), 0, new BoundingBox(center.getX() - R_CAVE - TUNNEL, center.getY() - 44, center.getZ() - R_CAVE - TUNNEL,
+                center.getX() + R_CAVE + TUNNEL, 122, center.getZ() + R_CAVE + TUNNEL));
         this.c = center;
         this.top = Math.min(center.getY() + 72, 112);
     }
@@ -159,7 +160,16 @@ public class YggdrasilPiece extends StructurePiece {
             for (int wz = z0; wz <= z1; wz++) {
                 int dx = wx - this.c.getX(), dz = wz - this.c.getZ();
                 double r = Math.sqrt(dx * dx + dz * dz), ang = Math.atan2(dz, dx);
-                if (r > R_CAVE + 3) continue;
+                if (r > R_CAVE + 3) {                                                // 네 갈래 길: 굴 밖 동굴과 이어 준다
+                    if (Math.min(Math.abs(dx), Math.abs(dz)) > 3) continue;
+                    for (int wy = Math.max(chunk.minY(), F); wy <= Math.min(chunk.maxY(), F + 8); wy++) {
+                        p.set(wx, wy, wz);
+                        BlockState st = wy == F ? (hash(dx, 0, dz) < 0.5 ? Blocks.BLACKSTONE.defaultBlockState() : Blocks.NETHERRACK.defaultBlockState()) : Blocks.AIR.defaultBlockState();
+                        if (wy == F + 8 && Math.min(Math.abs(dx), Math.abs(dz)) == 3) continue;   // 둥근 천장
+                        this.set(level, chunk, p, st);
+                    }
+                    continue;
+                }
                 for (int wy = Math.max(chunk.minY(), F - 44); wy <= Math.min(chunk.maxY(), 121); wy++) {
                     p.set(wx, wy, wz);
                     BlockState st = this.block(dx, wy - F, dz, r, ang, level, p);
