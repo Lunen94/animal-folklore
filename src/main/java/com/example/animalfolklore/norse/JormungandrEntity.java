@@ -52,7 +52,8 @@ public class JormungandrEntity extends NorseBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(520, 12, 16, 0.26);
+        return base(520, 12, 16, 0.26)
+                .add(Attributes.SCALE, 3.4)   // 배만 한 거인;
     }
 
     @Override

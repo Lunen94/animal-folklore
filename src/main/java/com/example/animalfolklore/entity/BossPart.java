@@ -36,6 +36,15 @@ public class BossPart extends PartEntity<Mob> {
         this.refreshDimensions();
     }
 
+    /** 크기를 그대로 쓰는 부위 (거대 몹: {@link GiantBody}). */
+    public BossPart(Mob parent, String name, EntityDimensions size, float damageMultiplier) {
+        super(parent);
+        this.name = name;
+        this.damageMultiplier = damageMultiplier;
+        this.size = size;
+        this.refreshDimensions();
+    }
+
     /** 본체 기준 위치로 옮긴다 (발 밑 중심 좌표). 이전 위치도 맞춰 부드럽게 보간되게 한다. */
     public void moveTo(Vec3 pos) {
         this.xo = this.getX();

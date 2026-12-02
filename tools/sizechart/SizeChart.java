@@ -135,12 +135,12 @@ public final class SizeChart {
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
         add("ghoul", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
         add("roc", "roc", 2.0f, RocModel.createBodyLayer(), RocModel::new, BeastRenderState::new);
-        add("hundun", "hundun", 2.0f, HundunModel.createBodyLayer(), HundunModel::new, PerilRenderState::new);
-        add("qiongqi", "qiongqi", 1.7f, QiongqiModel.createBodyLayer(), QiongqiModel::new, PerilRenderState::new);
-        add("taowu", "taowu", 1.7f, TaowuModel.createBodyLayer(), TaowuModel::new, PerilRenderState::new);
-        add("taotie", "taotie", 2.2f, TaotieModel.createBodyLayer(), TaotieModel::new, PerilRenderState::new);
-        add("humbaba", "humbaba", 1.8f, HumbabaModel.createBodyLayer(), HumbabaModel::new, PerilRenderState::new);
-        add("garuda", "garuda", 1.6f, GarudaModel.createBodyLayer(), GarudaModel::new, PerilRenderState::new);
+        add("hundun", "hundun", 2.0f * 6.5f, HundunModel.createBodyLayer(), HundunModel::new, PerilRenderState::new);
+        add("qiongqi", "qiongqi", 1.7f * 7.0f, QiongqiModel.createBodyLayer(), QiongqiModel::new, PerilRenderState::new);
+        add("taowu", "taowu", 1.7f * 4.9f, TaowuModel.createBodyLayer(), TaowuModel::new, PerilRenderState::new);
+        add("taotie", "taotie", 2.2f * 4.0f, TaotieModel.createBodyLayer(), TaotieModel::new, PerilRenderState::new);
+        add("humbaba", "humbaba", 1.8f * 3.8f, HumbabaModel.createBodyLayer(), HumbabaModel::new, PerilRenderState::new);
+        add("garuda", "garuda", 1.6f * 4.7f, GarudaModel.createBodyLayer(), GarudaModel::new, PerilRenderState::new);
         add("shun", "shun", 2.6f, ShunModel.createBodyLayer(), ShunModel::new, PerilRenderState::new);
         add("simurgh", "simurgh", 1.6f, SimurghModel.createBodyLayer(), SimurghModel::new, FriendRenderState::new);
         add("asena", "asena", 1.3f, AsenaModel.createBodyLayer(), AsenaModel::new, FriendRenderState::new);
@@ -218,8 +218,8 @@ public final class SizeChart {
         });
         add("aspidochelone", "aspidochelone", 4.0f, AspidoModel.createBodyLayer(), AspidoModel::new, AspidoRenderState::new);
         add("divine_dragon", "divine_dragon", AzureDragonBody.SCALE * 0.8f, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
-        add("luwu", "luwu", 2.4f, com.example.animalfolklore.midboss.client.LuwuModel.createBodyLayer(), com.example.animalfolklore.midboss.client.LuwuModel::new, com.example.animalfolklore.midboss.client.LuwuRenderState::new);
-        add("bifang", "bifang", 3.0f, com.example.animalfolklore.midboss.client.BifangModel.createBodyLayer(), com.example.animalfolklore.midboss.client.BifangModel::new, com.example.animalfolklore.midboss.client.BifangRenderState::new);
+        add("luwu", "luwu", 2.4f * 3.5f, com.example.animalfolklore.midboss.client.LuwuModel.createBodyLayer(), com.example.animalfolklore.midboss.client.LuwuModel::new, com.example.animalfolklore.midboss.client.LuwuRenderState::new);
+        add("bifang", "bifang", 3.0f * 2.1f, com.example.animalfolklore.midboss.client.BifangModel.createBodyLayer(), com.example.animalfolklore.midboss.client.BifangModel::new, com.example.animalfolklore.midboss.client.BifangRenderState::new);
         addM("wyvern", "wyvern", 1.7f, com.example.animalfolklore.beast.client.WyvernModel.createBodyLayer(), r -> new com.example.animalfolklore.beast.client.WyvernModel(r));
         addM("sapsal", "sapsal", 1.0f, com.example.animalfolklore.kelite.client.SapsalModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.SapsalModel(r));
         addM("dokkaebi", "dokkaebi", 1.35f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DOKKAEBI), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DOKKAEBI));
@@ -236,7 +236,7 @@ public final class SizeChart {
         addM("bunyip", "bunyip", 1.5f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("amarok", "amarok", 1.7f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("garm", "garm", 1.7f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
-        addM("fenrir", "fenrir", 2.4f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
+        addM("fenrir", "fenrir", 2.4f * 6.0f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("pooka", "pooka", 1.0f, com.example.animalfolklore.kelite.client.PookaModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.PookaModel(r));
         addM("gu", "gu", 1.0f, com.example.animalfolklore.kelite.client.GuModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.GuModel(r));
         addM("krampus", "krampus", 1.15f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KRAMPUS), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KRAMPUS));
@@ -272,8 +272,8 @@ public final class SizeChart {
         addM("dvergr", "dvergr", 0.62f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DVERGR), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DVERGR));
         addM("muspel_minion", "muspel_minion", 1.05f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL));
         addM("hel_dead", "hel_dead", 1.0f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD));
-        addM("surtr", "surtr", 2.6f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL));
-        addM("hel", "hel", 1.5f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD));
+        addM("surtr", "surtr", 2.6f * 2.6f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL));
+        addM("hel", "hel", 1.5f * 5.2f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.HEL_DEAD));
         addM("odin", "odin", 2.5f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.LEPRECHAUN), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.LEPRECHAUN));
         addM("thor", "thor", 2.9f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DVERGR), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.DVERGR));
         addM("loki", "loki", 2.65f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MUSPEL));
@@ -282,7 +282,7 @@ public final class SizeChart {
         addM("kamaitachi", "kamaitachi", 1.0f, com.example.animalfolklore.wfolk.client.KamaitachiModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.KamaitachiModel(r));
         addM("ovinnik", "ovinnik", 1.0f, com.example.animalfolklore.wfolk.client.OvinnikModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.OvinnikModel(r));
         addM("krasue", "krasue", 1.0f, com.example.animalfolklore.wfolk.client.KrasueModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.KrasueModel(r));
-        addM("jormungandr", "jormungandr", 2.6f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
+        addM("jormungandr", "jormungandr", 2.6f * 3.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("goinn", "goinn", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("moinn", "moinn", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("grafvitnir", "grafvitnir", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));

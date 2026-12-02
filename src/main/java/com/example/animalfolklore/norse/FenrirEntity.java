@@ -50,7 +50,8 @@ public class FenrirEntity extends NorseBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(560, 12, 20, 0.33);
+        return base(560, 12, 20, 0.33)
+                .add(Attributes.SCALE, 6.0)   // 배만 한 거인;
     }
 
     @Override

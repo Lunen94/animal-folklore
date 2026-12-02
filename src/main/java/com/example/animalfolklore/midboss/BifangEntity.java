@@ -50,7 +50,53 @@ import org.jetbrains.annotations.Nullable;
  *   <li>불 면역. <b>물에 약하다</b>: 물·비에 닿으면 1초마다 2씩 다치고, 비 속에선 불 날개바람을 못 쓴다.</li>
  * </ul>
  */
-public class BifangEntity extends Monster implements MidbossLair.Bound {
+public class BifangEntity extends Monster implements MidbossLair.Bound, com.example.animalfolklore.entity.BossPart.Host {
+    // ---------------------------------------------------------------- 거인 몸 (모델 모양대로 부위 판정)
+    private final com.example.animalfolklore.entity.@org.jspecify.annotations.Nullable GiantBody giant = com.example.animalfolklore.entity.GiantBody.create(this, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath());
+
+    {
+        if (this.giant != null) {
+            this.setId(ENTITY_COUNTER.getAndAdd(this.giant.parts.length + 1) + 1);
+            this.refreshDimensions();
+        }
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return this.giant != null;
+    }
+
+    @Override
+    public net.neoforged.neoforge.entity.PartEntity<?> @org.jspecify.annotations.Nullable [] getParts() {
+        return this.giant != null ? this.giant.parts : null;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.giant != null) this.giant.setIds(id);
+    }
+
+    @Override
+    public boolean hurtFromPart(ServerLevel level, com.example.animalfolklore.entity.BossPart part, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return this.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        return com.example.animalfolklore.entity.GiantBody.bodyDimensions(super.getDefaultDimensions(pose), this.getScale());
+    }
+
+    @Override
+    protected net.minecraft.world.phys.AABB getAttackBoundingBox(double reach) {
+        return com.example.animalfolklore.entity.GiantBody.attackBox(super.getAttackBoundingBox(reach), this.getScale(), this.getType().getWidth());
+    }
+
+    /** 몸이 커진 만큼 기술 거리를 늘리는 배수. */
+    private double reach() {
+        return Math.max(1.0, this.getScale() * 0.6);
+    }
+
     public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
     private static final float PATCH_DAMAGE = 4.0f, BREATH_DAMAGE = 4.0f, STOMP_DAMAGE = 14.0f;
     private static final double BREATH_RANGE = 18.0, STOMP_RADIUS = 8.0, WAKE_RANGE = 22.0;
@@ -90,7 +136,8 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
                 .add(Attributes.FLYING_SPEED, 0.6)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
-                .add(Attributes.FOLLOW_RANGE, 48.0);
+                .add(Attributes.FOLLOW_RANGE, 48.0)
+                .add(Attributes.SCALE, 2.1)   // 배만 한 거인;
     }
 
     @Override
@@ -580,6 +627,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.giant != null) this.giant.tick();
         if (this.level().isClientSide()) this.clientStateAge++;
         if (this.level().isClientSide() && this.getState() != SIT && this.random.nextInt(3) == 0) {
             // 불꽃 꼬리와 볏에서 불티

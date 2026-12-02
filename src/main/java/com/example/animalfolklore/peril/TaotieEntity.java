@@ -70,7 +70,8 @@ public class TaotieEntity extends PerilBoss {
                 .add(Attributes.ATTACK_DAMAGE, 16.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.FOLLOW_RANGE, 40.0);
+                .add(Attributes.FOLLOW_RANGE, 40.0)
+                .add(Attributes.SCALE, 4.0)   // 배만 한 거인;
     }
 
     @Override

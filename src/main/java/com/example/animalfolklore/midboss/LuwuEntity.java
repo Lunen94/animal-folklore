@@ -49,7 +49,53 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>곤륜의 포효</b> (18초): 크게 울부짖어 16블록 안 상대를 2초 굳히고(기절) 어둠을 건 뒤, 곧바로 덮치기로 이어 간다.</li>
  * </ul>
  */
-public class LuwuEntity extends Monster implements MidbossLair.Bound {
+public class LuwuEntity extends Monster implements MidbossLair.Bound, com.example.animalfolklore.entity.BossPart.Host {
+    // ---------------------------------------------------------------- 거인 몸 (모델 모양대로 부위 판정)
+    private final com.example.animalfolklore.entity.@org.jspecify.annotations.Nullable GiantBody giant = com.example.animalfolklore.entity.GiantBody.create(this, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath());
+
+    {
+        if (this.giant != null) {
+            this.setId(ENTITY_COUNTER.getAndAdd(this.giant.parts.length + 1) + 1);
+            this.refreshDimensions();
+        }
+    }
+
+    @Override
+    public boolean isMultipartEntity() {
+        return this.giant != null;
+    }
+
+    @Override
+    public net.neoforged.neoforge.entity.PartEntity<?> @org.jspecify.annotations.Nullable [] getParts() {
+        return this.giant != null ? this.giant.parts : null;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (this.giant != null) this.giant.setIds(id);
+    }
+
+    @Override
+    public boolean hurtFromPart(ServerLevel level, com.example.animalfolklore.entity.BossPart part, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return this.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        return com.example.animalfolklore.entity.GiantBody.bodyDimensions(super.getDefaultDimensions(pose), this.getScale());
+    }
+
+    @Override
+    protected net.minecraft.world.phys.AABB getAttackBoundingBox(double reach) {
+        return com.example.animalfolklore.entity.GiantBody.attackBox(super.getAttackBoundingBox(reach), this.getScale(), this.getType().getWidth());
+    }
+
+    /** 몸이 커진 만큼 기술 거리를 늘리는 배수. */
+    private double reach() {
+        return Math.max(1.0, this.getScale() * 0.6);
+    }
+
     public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
     private static final double WAKE_RANGE = 24.0, TAIL_RADIUS = 7.5, POUNCE_RADIUS = 4.0;
     private static final float POUNCE_DAMAGE = 18.0f, TAIL_DAMAGE = 12.0f, BLADE_DAMAGE = 14.0f, ROAR_DAMAGE = 4.0f;
@@ -80,7 +126,8 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
-                .add(Attributes.STEP_HEIGHT, 1.5);
+                .add(Attributes.STEP_HEIGHT, 1.5)
+                .add(Attributes.SCALE, 3.5)   // 배만 한 거인;
     }
 
     @Override
@@ -145,6 +192,12 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound {
     }
 
     // ------------------------------------------------------------------ 행동
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.giant != null) this.giant.tick();
+    }
 
     @Override
     protected void customServerAiStep(ServerLevel level) {
