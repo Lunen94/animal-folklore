@@ -46,20 +46,13 @@ PLASTER, PLASTER_D, CRACK, MOSS = (200, 190, 166), (168, 156, 132), (90, 80, 66)
 def nurikabe():
     T = Tex(128, 64, 7102)
 
-    def wall(k, x, y, w, h):
-        if k == "top": return MOSS if (x + y) % 3 else mix(MOSS, PLASTER, 0.5)
+    def wall(k, x, y, w, h):                                                          # 몸통은 단색 회벽
+        if k == "top": return MOSS
         if k == "bottom": return (90, 72, 54)
-        if y >= h - 3: return (110, 90, 66) if (x + y) % 3 else (90, 72, 54)            # 흙탕 튄 밑동
-        if y <= 1 and (x * 3) % 5 != 0: return MOSS                                    # 머리에 낀 이끼
-        if k == "north":
-            if y in (26, 27) and 9 <= x <= 22 and not (y == 26 and x in (9, 22)): return (40, 34, 28)   # 입처럼 벌어진 금
-            # 금: 몇 갈래 대각선
-            for (x0, y0, dx) in ((3, 4, 1), (27, 14, -1), (16, 33, 1)):
-                if 0 <= y - y0 < 8 and x == x0 + (y - y0) * dx // 2: return CRACK
-            if y > 30 and (x * 5 + y) % 11 == 0: return MOSS
-        c = PLASTER if (x * 7 + y * 3) % 13 else PLASTER_D
-        if (x // 4 + y // 5) % 7 == 0: c = mix(c, PLASTER_D, 0.5)                         # 얼룩
-        return c
+        if y >= h - 3: return (104, 84, 62)                                             # 흙탕 튄 밑동
+        if y <= 1: return MOSS                                                          # 머리에 낀 이끼
+        if k == "north" and y in (26, 27) and 9 <= x <= 22 and not (y == 26 and x in (9, 22)): return (40, 34, 28)   # 입처럼 벌어진 금
+        return PLASTER
     paint(T, 0, 0, 32, 40, 6, wall)
     paint(T, 80, 0, 5, 2, 1, lambda k, x, y, w, h: ((20, 18, 16) if x == 2 else (236, 232, 214)) if k == "north" else (60, 54, 46))
     paint(T, 80, 4, 5, 2, 1, lambda k, x, y, w, h: (CRACK if (k == "north" and y == 1) else PLASTER_D))
