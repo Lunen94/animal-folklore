@@ -64,7 +64,7 @@ md = f"""# 설화 속 동물들 (Animal Folklore) — 개요
 | `AnimalFolklore_02_드랍.md` | 몬스터별 보상 및 드랍 (ID·수량·약탈·확률) |
 | `AnimalFolklore_03_아이템.md` | 아이템·블록 {n_items}종: 분류·얻는 곳·효과·만들 수 있는 것 |
 | `AnimalFolklore_04_제작법.md` | 조합법 전체와 재료별 역색인 (간단한 총기모드 연동 조합 포함) |
-| `AnimalFolklore_05_상태효과.md` | 출혈·마비·기절·눈가림·신수의 저항 규칙 |
+| `AnimalFolklore_05_상태효과.md` | 출혈·마비·기절·눈가림·아홉 걸음의 맹독·신수의 저항 규칙 |
 | `AnimalFolklore_06_스크랩파이어_연동.md` | 간단한 총기모드 쪽에 필요한 ID·규칙·등급표 |
 | `AnimalFolklore_README_1_생물.md` | 저장소 README 앞부분: 몹·구조물 설명 (공략·조합 그림 포함) |
 | `AnimalFolklore_README_2_보스_장비.md` | 저장소 README 뒷부분: 사방신 4종 상세, 신수 장비·혼·영물, 최대 체력, 장비, 실행·파일 구조 |
