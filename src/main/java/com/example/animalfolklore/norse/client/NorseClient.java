@@ -64,8 +64,8 @@ public final class NorseClient {
         event.registerEntityRenderer(NorseRegistry.FENRIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.BigDogModel(ctx.bakeLayer(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"))), "fenrir", 0.6f, 2.4f, false));
         event.registerEntityRenderer(NorseRegistry.THOR.get(), ThorRenderer::new);
         event.registerEntityRenderer(NorseRegistry.SVADILFARI.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.ancient.client.AncientModel(ctx.bakeLayer(com.example.animalfolklore.ancient.client.AncientModel.layer("svadilfari")), "svadilfari"), "svadilfari", 0.6f, 1.5f, false));
-        event.registerEntityRenderer(NorseRegistry.ODIN.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.LEPRECHAUN)), Kind.LEPRECHAUN), "odin", 0.5f, 1.3f, false));
-        event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 1.15f, false));
+        event.registerEntityRenderer(NorseRegistry.ODIN.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.LEPRECHAUN)), Kind.LEPRECHAUN), "odin", 0.5f, 2.5f, false));
+        event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 2.0f, false));
         event.registerEntityRenderer(NorseRegistry.HEL_DEAD.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEAD)), Kind.HEL_DEAD), "hel_dead", 0.5f, 1.0f, false));
     }
 }

@@ -56,7 +56,7 @@ public final class PerilRegistry {
     /** 순임금: 사흉을 유배했던 성군 (신급 우호 NPC). 사흉의 증표 넷을 지니면 내려와 받아 가고 보상을 준다. */
     public static final DeferredHolder<EntityType<?>, EntityType<ShunEntity>> SHUN =
             ModEntities.ENTITY_TYPES.registerEntityType("shun", ShunEntity::new, MobCategory.MISC,
-                    b -> b.sized(1.4f, 4.2f).eyeHeight(3.8f).clientTrackingRange(16));
+                    b -> b.sized(2.0f, 5.8f).eyeHeight(5.3f).clientTrackingRange(16));
 
     /** 가루다가 세 배로 다치게 하는 뱀·용 무리 (나가의 천적). */
     public static final TagKey<EntityType<?>> SERPENTS = TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("serpents"));

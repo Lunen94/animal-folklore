@@ -75,7 +75,7 @@ def panel(title, ids, scale, max_w):
             label, col = TK[TIER.get(i)] if i != "steve" else ("기준", (60, 60, 60))
             cx = x + slot // 2
             ty = gy + below + 12
-            for txt, fnt, c in ((name(i), f_name, (30, 30, 30)), (label, f_small, col), (f"높이 {e['top']:.1f}", f_small, (100, 100, 100))):
+            for txt, fnt, c in ((name(i), f_name, (30, 30, 30)), (label, f_small, col), ((f"길이 {e['w']} · 물 위 높이 {e['top']}") if i in SHIP_NAMES else f"높이 {e['top']:.1f}", f_small, (100, 100, 100))):
                 tw = d.textlength(txt, font=fnt)
                 d.text((cx - tw / 2, ty), txt, font=fnt, fill=c)
                 ty += 28 if fnt == f_name else 24
@@ -91,30 +91,82 @@ def panel(title, ids, scale, max_w):
         out.alpha_composite(b, (0, y)); y += b.height
     return out
 
+# ------------------------------------------------------------------ 배 4종: 설계(nbt)를 옆에서 본 모습으로 (1블록 = PPB 픽셀, 물에 잠긴 층은 물선 아래)
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "tools"))
+import nbt as _nbt
+import yonggung_preview as _YP
+_YP.COL.update({"dark_oak_planks": (66, 43, 20), "spruce_planks": (114, 84, 48), "oak_planks": (162, 130, 78), "pale_oak_planks": (226, 214, 210),
+                "stripped_spruce_log": (115, 89, 52), "stripped_dark_oak_log": (96, 76, 49), "stripped_pale_oak_log": (220, 210, 205), "dark_oak_fence": (66, 43, 20),
+                "spruce_fence": (114, 84, 48), "pale_oak_fence": (220, 210, 205), "barrel": (134, 100, 58), "polished_blackstone": (54, 49, 57),
+                "green_terracotta": (76, 83, 42), "cyan_terracotta": (86, 91, 91), "blue_terracotta": (74, 59, 91), "black_terracotta": (37, 22, 16),
+                "yellow_wool": (248, 197, 39), "iron_bars": (150, 150, 150), "iron_block": (220, 220, 220), "ship_helm": (200, 150, 60), "dark_oak_door": (66, 43, 20),
+                "white_terracotta": (209, 178, 161), "light_gray_wool": (142, 142, 134), "gray_wool": (62, 68, 71), "black_wool": (20, 21, 25),
+                "soul_lantern": (90, 220, 230), "cobweb": (230, 230, 230), "cyan_stained_glass": (76, 127, 153), "chest": (160, 110, 50),
+                "dark_oak_log": (60, 46, 26), "spruce_log": (58, 37, 16), "oak_log": (109, 85, 50), "red_concrete": (142, 32, 32),
+                "gold_block": (246, 208, 62), "dark_oak_trapdoor": (66, 43, 20), "spruce_trapdoor": (114, 84, 48)})
+SHIP_NAMES = {"ship_sailboat": "돛단배", "ship_galleon": "범선", "ship_turtle_ship": "거북선", "ship_caleuche": "칼레우체"}
+
+
+def _ship_png(key):
+    d = _nbt.load(os.path.join(ROOT, "src/main/resources/data/animalfolklore/ships", key + ".nbt"))
+    pal = [p["Name"] for p in d["Palette"]]
+    pos, st, draft = d["Pos"][2], d["State"][2], int(d["Draft"])
+    cells = {}
+    for p, si in zip(pos, st):
+        v = p & 0xFFFFFFFF
+        x, y, z = ((v >> 20) & 1023) - 512, ((v >> 10) & 1023) - 512, (v & 1023) - 512
+        n = pal[si]
+        if n.endswith(":air"): continue
+        if (z, y) not in cells or x > cells[(z, y)][0]: cells[(z, y)] = (x, n)
+    zs = [k[0] for k in cells]; ys = [k[1] for k in cells]
+    z0, z1, y0, y1 = min(zs), max(zs), min(ys), max(ys)
+    W, H = (z1 - z0 + 1) * PPB, (y1 - y0 + 1) * PPB
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    for (z, y), (x, n) in cells.items():
+        c = _YP.col(n)
+        if c == (255, 0, 255): c = (130, 110, 90)
+        px, py = (z1 - z) * PPB, (y1 - y) * PPB            # 뱃머리(-z)가 오른쪽
+        dr.rectangle([px, py, px + PPB - 1, py + PPB - 1], fill=c + (255,), outline=tuple(max(0, v - 35) for v in c) + (255,))
+    ground = (draft - y0) * PPB                           # 물선(땅)은 아래에서 draft층
+    im.save(os.path.join(SRC, "ship_" + key + ".png"))
+    chart["ship_" + key] = {"id": "ship_" + key, "ground": ground, "top": (y1 + 1 - draft), "w": (z1 - z0 + 1)}
+
+
+for _k in ("sailboat", "galleon", "turtle_ship", "caleuche"):
+    _ship_png(_k)
+    TIER["ship_" + _k] = "SHIP"
+TK["SHIP"] = ("배", (40, 90, 160))
+_old_name = name
+def name(i):
+    return SHIP_NAMES.get(i) or _old_name(i)
+
+
 all_ids = [i for i in chart if i != "steve"]
-BIG_ELITE = {"umibozu"}   # 엘리트지만 몸집이 커서 큰 판에
+SEA = {"umibozu", "kraken", "aspidochelone"}   # 배와 나란히 보는 바다 괴물
 normal = [i for i in all_ids if TIER.get(i) == "NORMAL"]
-elite = [i for i in all_ids if TIER.get(i) == "ELITE" and i not in BIG_ELITE]
+elite = [i for i in all_ids if TIER.get(i) == "ELITE" and i not in SEA]
 _G = json.load(open(os.path.join(ROOT, "tools/sheet/grades.json"), encoding="utf-8"))
 beasts = [i for i in all_ids if _G.get(i) == "동물"]
-upper = [i for i in all_ids if TIER.get(i) == "UPPER_ELITE"]
-HUGE_MID = {"kraken", "aspidochelone"}   # 중간보스지만 아주 커서 큰 판에
-mid = [i for i in all_ids if TIER.get(i) == "MIDBOSS" and i not in HUGE_MID]
-big = [i for i in all_ids if TIER.get(i) in ("GUARDIAN", "GOD") or i in BIG_ELITE or i in HUGE_MID]
+upper = [i for i in all_ids if TIER.get(i) == "UPPER_ELITE" and i not in SEA]
+mid = [i for i in all_ids if TIER.get(i) == "MIDBOSS" and i not in SEA]
+big = [i for i in all_ids if TIER.get(i) in ("GUARDIAN", "GOD")]
+sea = [i for i in all_ids if i in SEA or TIER.get(i) == "SHIP"]
 MAXW = 2600
 panels = [panel("일반급", normal, 2.0, MAXW),
           panel("엘리트급", elite, 2.0, MAXW),
           panel("동물·생물", beasts, 2.0, MAXW),
           panel("상급 엘리트", upper, 2.0, MAXW),
           panel("중간보스", mid, 1.0, MAXW),
-          panel("큰 몹: 우미보즈 · 크라켄 · 아스피도켈론 · 사방신급 · 신급", big, 0.5, MAXW)]
+          panel("사방신급 · 신급", big, 0.5, MAXW),
+          panel("배와 바다 괴물: 돛단배 · 범선 · 거북선 · 칼레우체 · 우미보즈 · 크라켄 · 아스피도켈론", sea, 0.5, MAXW)]
 W = max(p.width for p in panels) + 40
 title_h = 90
 final = Image.new("RGB", (W, title_h + sum(p.height + 30 for p in panels)), (255, 255, 255))
 d = ImageDraw.Draw(final)
 d.text((20, 18), "설화 속 동물들 — 스티브와 크기 비교", font=f_title, fill=(20, 20, 40))
 d.text((W - 900, 20), "모델을 게임 배율 그대로 렌더 · 판마다 확대 배율이 다름 (눈금 = 블록)", font=f_small, fill=(110, 110, 120))
-d.text((W - 900, 46), "아스피도켈론은 등의 섬(블록) 빼고 몸만 · 칼레우체(배)는 빠짐 · 이무기는 머리를 쳐든 자세", font=f_small, fill=(110, 110, 120))
+d.text((W - 900, 46), "아스피도켈론은 등의 섬(블록) 빼고 몸만 · 배는 옆에서 본 모습(물선 아래는 잠긴 부분) · 이무기는 머리를 쳐든 자세", font=f_small, fill=(110, 110, 120))
 y = title_h
 for p in panels:
     final.paste(p, (20, y), p); y += p.height + 30

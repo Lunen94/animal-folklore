@@ -52,7 +52,7 @@ public final class SeaMobs {
                     b -> b.sized(0.6f, 1.85f).eyeHeight(1.6f).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<UmibozuEntity>> UMIBOZU =
             ModEntities.ENTITY_TYPES.registerEntityType("umibozu", UmibozuEntity::new, MobCategory.MONSTER,
-                    b -> b.sized(3.4f, 8.0f).eyeHeight(6.6f).clientTrackingRange(12).updateInterval(1));
+                    b -> b.sized(3.0f, 7.2f).eyeHeight(5.9f).clientTrackingRange(12).updateInterval(1));
 
     // ---- 소리 ----
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {

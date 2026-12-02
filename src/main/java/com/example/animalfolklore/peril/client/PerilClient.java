@@ -30,6 +30,6 @@ public final class PerilClient {
         event.registerEntityRenderer(PerilRegistry.TAOTIE.get(), ctx -> new PerilRenderer<>(ctx, new TaotieModel(ctx.bakeLayer(TaotieModel.LAYER)), "taotie", 1.5f, 2.2f));
         event.registerEntityRenderer(PerilRegistry.HUMBABA.get(), ctx -> new PerilRenderer<>(ctx, new HumbabaModel(ctx.bakeLayer(HumbabaModel.LAYER)), "humbaba", 1.2f, 1.8f));
         event.registerEntityRenderer(PerilRegistry.GARUDA.get(), ctx -> new PerilRenderer<>(ctx, new GarudaModel(ctx.bakeLayer(GarudaModel.LAYER)), "garuda", 1.0f, 1.6f));
-        event.registerEntityRenderer(PerilRegistry.SHUN.get(), ctx -> new PerilRenderer<>(ctx, new ShunModel(ctx.bakeLayer(ShunModel.LAYER)), "shun", 1.4f, 1.9f));
+        event.registerEntityRenderer(PerilRegistry.SHUN.get(), ctx -> new PerilRenderer<>(ctx, new ShunModel(ctx.bakeLayer(ShunModel.LAYER)), "shun", 1.4f, 2.6f));
     }
 }

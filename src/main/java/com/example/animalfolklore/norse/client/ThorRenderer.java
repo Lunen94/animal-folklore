@@ -13,7 +13,7 @@ public class ThorRenderer extends EliteRenderer<ThorEntity> {
     private static final Identifier ARMORED = AnimalFolklore.id("textures/entity/thor_armored.png");
 
     public ThorRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(WHumanoidModel.Kind.DVERGR)), WHumanoidModel.Kind.DVERGR), "thor", 0.5f, 1.45f, false);
+        super(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(WHumanoidModel.Kind.DVERGR)), WHumanoidModel.Kind.DVERGR), "thor", 0.5f, 2.9f, false);
     }
 
     @Override

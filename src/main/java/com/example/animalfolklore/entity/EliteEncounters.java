@@ -97,9 +97,9 @@ public final class EliteEncounters {
                     p -> p.level().isThundering() && p.level().getEntitiesOfClass(AzureDragonEntity.class, p.getBoundingBox().inflate(160)).isEmpty()),
             new Encounter(ModEntities.HARPY, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
                     "stony_peaks", "jagged_peaks", "stony_shore"), Where.AIR, true, false),
-            // 우미보즈 (엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 2마리쯤
+            // 우미보즈 (상급 엘리트): 깊은 바다에서 배를 타거나 헤엄치는 사람 곁에, 밤에 하루 2마리쯤
             new Encounter(com.example.animalfolklore.sea.SeaMobs.UMIBOZU, Level.OVERWORLD, biomes("deep_ocean", "deep_cold_ocean",
-                    "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, ELITE_PER_DAY,
+                    "deep_lukewarm_ocean", "deep_frozen_ocean", "warm_ocean"), Where.DEEP_WATER, true, false, PER_DAY,
                     p -> p.isInWater() || p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat),
             // 세계의 엘리트 요괴 (하루 두 마리쯤): 누에·아난시·켈피·트롤·늑대인간(보름달엔 두 배)·닌겐
             new Encounter(com.example.animalfolklore.legend.LegendRegistry.NUE, Level.OVERWORLD, biomes("forest", "flower_forest", "birch_forest", "old_growth_birch_forest", "dark_forest",

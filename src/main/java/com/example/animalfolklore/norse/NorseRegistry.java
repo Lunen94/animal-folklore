@@ -55,11 +55,11 @@ public final class NorseRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<NidSerpentEntity>> GRAFVOLLUDR = mob("grafvolludr", NidSerpentEntity::new, MobCategory.MONSTER, 2.0f, 1.4f, 1.0f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<NidSerpentEntity>> OFNIR = mob("ofnir", NidSerpentEntity::new, MobCategory.MONSTER, 2.0f, 1.4f, 1.0f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<NidSerpentEntity>> SVAFNIR = mob("svafnir", NidSerpentEntity::new, MobCategory.MONSTER, 2.0f, 1.4f, 1.0f, true);
-    public static final DeferredHolder<EntityType<?>, EntityType<LokiEntity>> LOKI = mob("loki", LokiEntity::new, MobCategory.MONSTER, 0.7f, 2.3f, 2.0f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<LokiEntity>> LOKI = mob("loki", LokiEntity::new, MobCategory.MONSTER, 1.6f, 5.8f, 5.2f, true);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<ThorEntity>> THOR = mob("thor", ThorEntity::new, MobCategory.MONSTER, 0.9f, 2.6f, 2.3f, true);
-    public static final DeferredHolder<EntityType<?>, EntityType<OdinEntity>> ODIN = mob("odin", OdinEntity::new, MobCategory.MONSTER, 0.8f, 2.4f, 2.1f, true);
-    public static final DeferredHolder<EntityType<?>, EntityType<SleipnirEntity>> SLEIPNIR = mob("sleipnir", SleipnirEntity::new, MobCategory.CREATURE, 1.5f, 1.8f, 1.6f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<ThorEntity>> THOR = mob("thor", ThorEntity::new, MobCategory.MONSTER, 1.8f, 5.8f, 5.2f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<OdinEntity>> ODIN = mob("odin", OdinEntity::new, MobCategory.MONSTER, 1.6f, 5.8f, 5.2f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<SleipnirEntity>> SLEIPNIR = mob("sleipnir", SleipnirEntity::new, MobCategory.CREATURE, 2.6f, 3.1f, 2.8f, true);
 
     // ---- 왕좌 (블록 + 블록 엔티티) ----
     public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =

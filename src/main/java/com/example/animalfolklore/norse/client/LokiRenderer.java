@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
  */
 public class LokiRenderer extends EliteRenderer<LokiEntity> {
     private static final String[] TEX = {"loki", "loki_mare", "loki_hawk", "loki_seal", "loki_fly"};
-    private static final float[] SCALE = {1.15f, 1.4f, 1.2f, 1.3f, 0.6f};
+    private static final float[] SCALE = {2.65f, 3.2f, 2.8f, 3.0f, 0.6f};   // 파리는 작은 그대로
     private final Identifier[] textures = new Identifier[TEX.length];
 
     public LokiRenderer(EntityRendererProvider.Context ctx) {

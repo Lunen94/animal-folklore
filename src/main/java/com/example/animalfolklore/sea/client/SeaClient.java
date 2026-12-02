@@ -30,6 +30,6 @@ public final class SeaClient {
         event.registerEntityRenderer(com.example.animalfolklore.sea.SeaMobs.PINCOYA.get(),
                 ctx -> new SeaMobRenderer<>(ctx, new PincoyaModel(ctx.bakeLayer(PincoyaModel.LAYER)), "pincoya", 0.45f, 0.95f));
         event.registerEntityRenderer(com.example.animalfolklore.sea.SeaMobs.UMIBOZU.get(),
-                ctx -> new SeaMobRenderer<>(ctx, new UmibozuModel(ctx.bakeLayer(UmibozuModel.LAYER)), "umibozu", 0.0f, 4.0f));
+                ctx -> new SeaMobRenderer<>(ctx, new UmibozuModel(ctx.bakeLayer(UmibozuModel.LAYER)), "umibozu", 0.0f, 3.6f));
     }
 }

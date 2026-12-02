@@ -38,7 +38,7 @@ public final class PalaceRegistry {
     // ---- 몹 ----
     public static final DeferredHolder<EntityType<?>, EntityType<DragonKingEntity>> DRAGON_KING =
             ModEntities.ENTITY_TYPES.registerEntityType("dragon_king", DragonKingEntity::new, MobCategory.MISC,
-                    b -> b.sized(1.5f, 4.4f).eyeHeight(3.9f).clientTrackingRange(12).fireImmune());
+                    b -> b.sized(2.0f, 5.8f).eyeHeight(5.2f).clientTrackingRange(12).fireImmune());
     public static final DeferredHolder<EntityType<?>, EntityType<CatfishMinisterEntity>> CATFISH_MINISTER =
             ModEntities.ENTITY_TYPES.registerEntityType("catfish_minister", CatfishMinisterEntity::new, MobCategory.MISC,
                     b -> b.sized(0.7f, 1.9f).eyeHeight(1.65f).clientTrackingRange(10));
