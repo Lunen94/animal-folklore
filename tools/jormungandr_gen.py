@@ -1,11 +1,12 @@
 # 요르문간드 새 모델 텍스처 (norse/client/JormungandrModel.java, 128x128) + 아홉 걸음의 맹독 아이콘 + 번역.
 # 실행: python3 tools/jormungandr_gen.py
-import json, os, sys
+import json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 from sea_gen import A, Tex, wjson
 from sea_mobs_gen import paint
 
+_R = random.Random(9641)
 NAVY, NAVY_D, NAVY_L = (28, 36, 66), (16, 20, 40), (48, 62, 104)
 GOLD, GOLD_D = (214, 168, 60), (150, 104, 30)
 RED, RED_D, BONE = (196, 40, 36), (110, 20, 22), (236, 228, 204)
@@ -13,21 +14,18 @@ CYAN, PURPLE, PINK = (90, 240, 250), (150, 60, 200), (236, 110, 150)
 
 
 def scale(x, y):
-    """비늘: 엇갈린 반달 무늬, 가끔 금빛 틈."""
-    if (x * 5 + y * 11) % 23 == 0: return GOLD
-    if (y % 3 == 0 and (x + (y // 3) * 2) % 4 == 0): return NAVY_D
-    return NAVY_L if (x + y) % 7 == 0 else NAVY
+    """비늘: 무늬 없이 검푸른 바탕, 드문드문 금빛 틈 (줄무늬 없음)."""
+    return GOLD if _R.random() < 0.025 else NAVY
 
 
 def belly(x, y):
-    return GOLD_D if y % 3 == 0 else GOLD
+    return GOLD
 
 
 def body(T, u, v, w, h, d):
     def f(k, x, y, fw, fh):
         if k == "down": return belly(x, y)
         if k == "up": return scale(x, y)
-        if k in ("east", "west"): return GOLD if y >= fh - 2 else scale(x, y)
         return scale(x, y)
     paint(T, u, v, w, h, d, f)
 
@@ -45,7 +43,7 @@ def main():
         if k in ("east", "west"):
             if y == 2 and 1 <= x <= 4: return CYAN
             if y == fh - 1: return RED
-            return GOLD if (x + y) % 9 == 0 else scale(x, y)
+            return scale(x, y)
         if k == "down": return RED_D
         return scale(x, y)
     paint(T, 0, 32, 10, 8, 12, skull)
@@ -59,9 +57,9 @@ def main():
     paint(T, 36, 56, 2, 6, 2, lambda k, x, y, fw, fh: RED if (k == "up" or y < 2) else RED_D if y < 3 else NAVY_D)
     # 관과 보석
     paint(T, 44, 56, 10, 3, 1, lambda k, x, y, fw, fh: GOLD_D if y == fh - 1 else (PURPLE if k == "north" and x in (2, 7) and y == 1 else GOLD))
-    paint(T, 66, 56, 2, 3, 1, lambda k, x, y, fw, fh: (200, 120, 250) if (x + y) % 3 == 0 else PURPLE)
+    paint(T, 66, 56, 2, 3, 1, lambda k, x, y, fw, fh: PURPLE)
     # 꼬리 갈퀴 (분홍, 결 무늬), 꼬리 끝, 볏
-    paint(T, 0, 72, 1, 10, 10, lambda k, x, y, fw, fh: (196, 70, 110) if x % 3 == 0 else PINK)
+    paint(T, 0, 72, 1, 10, 10, lambda k, x, y, fw, fh: PINK)
     body(T, 24, 72, 4, 4, 8)
     paint(T, 48, 72, 1, 6, 8, lambda k, x, y, fw, fh: RED if y < 3 else RED_D)
     T.img.save(os.path.join(A, "textures", "entity", "jormungandr.png"))
