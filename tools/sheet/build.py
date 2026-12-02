@@ -877,6 +877,21 @@ for col in "BCDE":
     ws.column_dimensions[col].width = 12
 ws.column_dimensions["B"].width = 14
 
+# ------------------------------------------------------------------ 크기 비교 (그림)
+import size_chart as _sc
+from openpyxl.drawing.image import Image as _XlImage
+from PIL import Image as _PILImage
+_wsz = wb.create_sheet("크기 비교")
+_wsz["A1"] = "몬스터 크기 비교 — 히트박스(폭 × 높이, 블록) 기준. 파란 기둥이 사람(0.6 × 1.8), 점선이 사람 키. 날개·꼬리처럼 히트박스 밖으로 나온 부분은 그림보다 클 수 있어요."
+_wsz["A1"].font = Font(name=F, bold=True, size=12)
+_wsz.column_dimensions["A"].width = 12
+_row = 3
+for _p in _sc.make(ORDER, ents, lambda m: M[m][0]):
+    _img = _XlImage(_p)
+    _wsz.add_image(_img, f"A{_row}")
+    _row += _PILImage.open(_p).size[1] // 20 + 3
+wb.move_sheet("크기 비교", offset=-(len(wb.sheetnames) - 1 - wb.sheetnames.index("몬스터") - 1))
+
 # ------------------------------------------------------------------ 열 너비·줄 높이 자동 맞춤 (개요 시트 제외)
 import math as _math
 import unicodedata as _ud
@@ -895,7 +910,7 @@ def _lines(text, width):
 
 
 for _ws in wb.worksheets:
-    if _ws.title == "개요":
+    if _ws.title in ("개요", "크기 비교"):
         continue
     _ws.freeze_panes = "C2"   # 1행 + A·B열 고정
     _cols = {}
