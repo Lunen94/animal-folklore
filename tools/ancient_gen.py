@@ -322,10 +322,23 @@ def paint_kind(kind, parts, tw, th):
         for k, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
             for x in range(fw):
                 for y in range(fh):
-                    col = pixel(kind, c, r, k, x, y, fw, fh, T)
+                    col = aurochs_horn(q["name"], k, x, y, fw, fh) if (kind == "aurochs" and r == "horn") else pixel(kind, c, r, k, x, y, fw, fh, T)
                     if col is not None:
                         T.px(x0 + x, y0 + y, col)
     T.img.save(os.path.join(A, "textures", "entity", f"{kind}.png"))
+
+
+def aurochs_horn(name, k, x, y, w, h):
+    """오록스 뿔: 꺾이는 가운데(가로 뿔 끝 ~ 세운 뿔 밑)는 검고 나머지는 흰빛. 가로 뿔은 텍스처 왼쪽(남쪽면은 오른쪽)이 바깥 끝."""
+    WHITE, BLACK = (232, 226, 210), (30, 26, 24)
+    if name.endswith("2"):                                  # 위로 선 뿔: 아래(꺾인 곳) 검정 → 끝 흰빛
+        if k == "bottom": return BLACK
+        if k == "top": return WHITE
+        return BLACK if y >= h - 2 else mix(WHITE, (210, 200, 180), y / max(1, h))
+    if k == "west": return BLACK                            # 바깥 끝 마구리
+    if k == "east": return WHITE                            # 머리에 붙는 쪽
+    outer = x if k != "south" else w - 1 - x                # 바깥 끝에서 떨어진 칸 수
+    return BLACK if outer <= 1 else WHITE
 
 
 def pixel(kind, c, r, k, x, y, w, h, T):
@@ -471,6 +484,26 @@ def pixel(kind, c, r, k, x, y, w, h, T):
 
 
 # ------------------------------------------------------------------ 아이템 그림
+def marbled_icon(raw, fat, cooked, seed):
+    """마블링 소고기 한 점: 비스듬한 납작한 덩이, 진홍 살에 가는 흰 기름결, 위 가장자리에 흰 지방. 구우면 겉이 갈색, 석쇠 자국 두 줄."""
+    from pattern_lib import cracks, fbm
+    T = Tex(16, 16, seed)
+    meat = raw if not cooked else (128, 72, 42)
+    fa = fat if not cooked else (214, 170, 110)
+    for x in range(16):
+        for y in range(16):
+            u = (x - 7.5) * 0.92 + (y - 8.0) * 0.38          # 덩이 길이 방향
+            v = -(x - 7.5) * 0.38 + (y - 8.0) * 0.92         # 두께 방향
+            if abs(u) > 7.0 or abs(v) > 4.2 or (abs(u) > 5.6 and abs(v) > 2.8): continue
+            col = mix(meat, (0, 0, 0), (fbm(x, y, 4.0, seed) - 0.5) * 0.2)
+            if cracks(x, y, 3.0, 0.05, seed) > 0.5: col = mix(fa, col, 0.35 if not cooked else 0.6)   # 가는 기름결
+            if v < -3.0: col = fa                                                                     # 위 가장자리 지방
+            if cooked and abs(((u + v * 0.3) % 5.0) - 2.5) < 0.5 and abs(v) < 3.0: col = (64, 36, 20)   # 석쇠 자국
+            T.px(x, y, col, 4)
+    outline(T, (100, 28, 32) if not cooked else (60, 34, 20))
+    return T.img
+
+
 def meat_icon(raw, fat, cooked, seed):
     T = Tex(16, 16, seed)
     meat = raw if not cooked else mix(raw, (110, 70, 40), 0.65)
@@ -633,8 +666,8 @@ ITEMS = {  # id: (그림, 종류)
     "baekrok_velvet": velvet_icon,
     "mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), False, 21),
     "cooked_mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), True, 22),
-    "aurochs_beef": lambda: meat_icon((190, 44, 50), (246, 220, 210), False, 23),
-    "cooked_aurochs_beef": lambda: meat_icon((190, 44, 50), (246, 220, 210), True, 24),
+    "aurochs_beef": lambda: marbled_icon((196, 40, 52), (246, 222, 214), False, 23),
+    "cooked_aurochs_beef": lambda: marbled_icon((196, 40, 52), (246, 222, 214), True, 24),
     "entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), False, 25),
     "cooked_entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), True, 26),
     "elk_venison": lambda: meat_icon((150, 36, 44), (226, 190, 180), False, 27),
