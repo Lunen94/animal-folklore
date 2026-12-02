@@ -1,0 +1,8 @@
+{
+  "type": "animalfolklore:midboss_den",
+  "kind": 7,
+  "biomes": "#animalfolklore:has_structure/surtr_den",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

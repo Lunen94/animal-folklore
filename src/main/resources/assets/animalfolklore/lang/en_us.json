@@ -1519,5 +1519,16 @@
   "message.animalfolklore.taotie.cower": "Taotie grovels before the strong (takes 1.5x damage for now)",
   "message.animalfolklore.humbaba.heard": "Humbaba heard that! The forest's guardian is coming",
   "message.animalfolklore.humbaba.glare": "Humbaba's eyes flash — look away!",
-  "message.animalfolklore.humbaba.petrified": "You met Humbaba's gaze and froze"
+  "message.animalfolklore.humbaba.petrified": "You met Humbaba's gaze and froze",
+  "block.animalfolklore.den_stone": "Den Stone",
+  "message.animalfolklore.den.hundun": "The swamp twists, and faceless Hundun awakens!",
+  "message.animalfolklore.den.qiongqi": "Qiongqi spreads its wings over the rock nest!",
+  "message.animalfolklore.den.taowu": "Taowu rises, shaking the badland canyon!",
+  "message.animalfolklore.den.taotie": "Taotie opens its maw over the bronze court!",
+  "message.animalfolklore.den.humbaba": "Humbaba, guardian of the Cedar Forest, awakens!",
+  "message.animalfolklore.den.garuda": "Garuda takes off from the golden nest!",
+  "message.animalfolklore.den.jormungandr": "Jormungandr rises from the lava sea!",
+  "message.animalfolklore.den.surtr": "Surtr stands with his flaming sword!",
+  "message.animalfolklore.den.fenrir": "Fenrir breaks his chains and howls!",
+  "message.animalfolklore.den.hel": "Hel, queen of the dead, rises from her throne!"
 }

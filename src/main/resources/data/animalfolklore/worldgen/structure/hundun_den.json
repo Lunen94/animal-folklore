@@ -1,0 +1,8 @@
+{
+  "type": "animalfolklore:midboss_den",
+  "kind": 0,
+  "biomes": "#animalfolklore:has_structure/hundun_den",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

@@ -51,6 +51,16 @@ public final class MidbossRegistry {
     public static final DeferredItem<SpawnEggItem> LUWU_EGG = ModItems.ITEMS.registerItem("luwu_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(LUWU.get())));
 
+    // ---- 독립 중간보스의 보금자리 (Den) ----
+    public static final net.neoforged.neoforge.registries.DeferredBlock<DenStoneBlock> DEN_STONE =
+            com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerBlock("den_stone", DenStoneBlock::new,
+                    p -> p.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).noLootTable()
+                            .lightLevel(st -> 9).sound(net.minecraft.world.level.block.SoundType.STONE));
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.StructureType<?>, net.minecraft.world.level.levelgen.structure.StructureType<DenStructure>> DEN =
+            com.example.animalfolklore.registry.ModStructures.STRUCTURE_TYPES.register("midboss_den", () -> () -> DenStructure.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> DEN_PIECE =
+            com.example.animalfolklore.registry.ModStructures.PIECE_TYPES.register("midboss_den", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.ContextlessType) DenPiece::new);
+
     private static DeferredItem<TooltipItem> core(String name) {
         return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 2), p -> p.rarity(Rarity.RARE));
     }

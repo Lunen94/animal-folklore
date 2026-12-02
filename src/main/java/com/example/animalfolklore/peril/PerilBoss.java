@@ -10,7 +10,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
 /** 독립 중간보스 공통: 체력바(48블록, 싸우는 동안), 멀어져도 사라지지 않음, 낙하·끼임 피해 없음. */
-public abstract class PerilBoss extends Monster implements com.example.animalfolklore.entity.BossPart.Host {
+public abstract class PerilBoss extends Monster implements com.example.animalfolklore.entity.BossPart.Host, com.example.animalfolklore.midboss.MidbossLair.Bound {
     protected final MidbossBar bossBar;
     /** 배만 한 거인이면 모델 모양대로 부위 판정 (SCALE 속성 > 1이고 부위 파일이 있을 때). */
     protected final com.example.animalfolklore.entity.@org.jspecify.annotations.Nullable GiantBody giant;
@@ -95,10 +95,37 @@ public abstract class PerilBoss extends Monster implements com.example.animalfol
         return super.hurtServer(level, source, amount);
     }
 
+    // ---- 보금자리 (midboss/Den): 쓰러지면 보금자리 돌이 7일 쉰다 ----
+    private net.minecraft.core.@org.jspecify.annotations.Nullable BlockPos lair;
+
+    @Override
+    public net.minecraft.core.@org.jspecify.annotations.Nullable BlockPos lair() {
+        return this.lair;
+    }
+
+    @Override
+    public void setLair(net.minecraft.core.@org.jspecify.annotations.Nullable BlockPos lair) {
+        this.lair = lair;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        if (this.lair != null) out.putLong("DenPos", this.lair.asLong());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
+        super.readAdditionalSaveData(in);
+        long l = in.getLongOr("DenPos", Long.MIN_VALUE);
+        this.lair = l == Long.MIN_VALUE ? null : net.minecraft.core.BlockPos.of(l);
+    }
+
     @Override
     public void die(DamageSource source) {
         super.die(source);
         this.bossBar.clear();
+        if (this.level() instanceof ServerLevel sl) com.example.animalfolklore.midboss.MidbossLair.report(sl, this.lair);
     }
 
     @Override

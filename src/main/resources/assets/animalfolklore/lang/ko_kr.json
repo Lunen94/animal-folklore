@@ -1519,5 +1519,16 @@
   "message.animalfolklore.taotie.cower": "도철이 강한 자 앞에 엎드려 굽신댄다 (지금 받는 피해 1.5배)",
   "message.animalfolklore.humbaba.heard": "훔바바가 그 소리를 들었다! 숲의 수호자가 다가온다",
   "message.animalfolklore.humbaba.glare": "훔바바의 눈이 번뜩인다 — 눈을 돌려라!",
-  "message.animalfolklore.humbaba.petrified": "훔바바의 눈을 보고 몸이 굳었다"
+  "message.animalfolklore.humbaba.petrified": "훔바바의 눈을 보고 몸이 굳었다",
+  "block.animalfolklore.den_stone": "보금자리 돌",
+  "message.animalfolklore.den.hundun": "늪이 뒤틀리며 얼굴 없는 혼돈이 깨어났다!",
+  "message.animalfolklore.den.qiongqi": "바위 둥지에서 궁기가 날개를 편다!",
+  "message.animalfolklore.den.taowu": "악지의 협곡을 울리며 도올이 일어섰다!",
+  "message.animalfolklore.den.taotie": "청동 마당 위로 도철이 입을 벌린다!",
+  "message.animalfolklore.den.humbaba": "삼나무 숲의 수호자 훔바바가 깨어났다!",
+  "message.animalfolklore.den.garuda": "금빛 둥지에서 가루다가 날아오른다!",
+  "message.animalfolklore.den.jormungandr": "용암 바다에서 요르문간드가 몸을 일으킨다!",
+  "message.animalfolklore.den.surtr": "불꽃 검을 든 수르트가 일어섰다!",
+  "message.animalfolklore.den.fenrir": "사슬을 끊고 펜리르가 울부짖는다!",
+  "message.animalfolklore.den.hel": "망자의 여왕 헬이 왕좌에서 일어섰다!"
 }
