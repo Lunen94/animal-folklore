@@ -6,6 +6,7 @@ from sea_gen import A, D, NS, Tex, wjson, save_item, outline, egg
 from sea_mobs_gen import paint
 from kfolk_gen import tone
 from wfolk_gen import humanoid, eyes, noise, save
+from pattern_lib import lava_rock
 
 
 def dvergr():
@@ -23,15 +24,15 @@ def dvergr():
 def muspel():
     T = Tex(64, 64, 9502)
     rock, lava = (60, 30, 24), (255, 140, 30)
-    def cracked(c, x, y):
-        return lava if (x * 5 + y * 3) % 11 == 0 or (x + y * 2) % 13 == 0 else noise(c, x, y, 4, 12)
+    def cracked(c, x, y, seed=0):
+        return lava_rock(c, lava, x, y, seed)                                   # 이어진 용암 틈
     def face(x, y):
         if y == 3 and x in (1, 2, 5, 6): return (255, 230, 120)
         if y == 6 and 2 <= x <= 5: return (255, 180, 60)
         return None
     humanoid(T, rock, face, None, rock, tone(rock, -10), rock, rock, rock, tone(rock, -10))
     for (u, v, w, h, d) in ((0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (0, 16, 4, 12, 4)):
-        paint(T, u, v, w, h, d, lambda k, x, y, ww, hh: lava if (x * 5 + y * 3) % 11 == 0 and not (k == "north" and (u, v) == (0, 0) and y in (3, 6)) else None)
+        paint(T, u, v, w, h, d, lambda k, x, y, ww, hh, u=u, v=v: None if (k == "north" and (u, v) == (0, 0) and (y in (3, 6) or y < 2)) else cracked(rock, x, y, u * 7 + v * 3 + len(k)))
     paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (255, 200, 80) if y == 0 else cracked((90, 40, 30), x, y))
     save(T, "muspel_minion")
 
@@ -138,19 +139,19 @@ def bosses():
         paint(T, 24, 12, 3, 3, 6, sc)
         save(T, name)
     # 요르문간드 텍스처는 tools/jormungandr_gen.py (전용 모델)
-    serpent("nidhogg", (60, 50, 50), (200, 200, 190), (110, 140, 60), (120, 220, 60), 9612)
+    from serpent_skins import paint_skin; paint_skin("nidhogg")   # 무늬는 serpent_skins.py
     big_dog("fenrir", (90, 90, 96), (50, 50, 56), (240, 200, 60), 9613, shaggy=True)
 
     T = Tex(64, 64, 9614)                                                           # 수르트: 검게 탄 바위 거인, 용암 틈
     rock, lava = (40, 24, 20), (255, 120, 20)
-    cr = lambda c, x, y: lava if (x * 5 + y * 3) % 9 == 0 or (x + y * 2) % 11 == 0 else noise(c, x, y, 4, 12)
+    cr = lambda c, x, y, seed=0: lava_rock(c, lava, x, y, seed, 7.0, 0.06)   # 이어진 용암 틈
     def face(x, y):
         if y == 3 and x in (1, 2, 5, 6): return (255, 240, 160)
         if y == 6 and 1 <= x <= 6: return (255, 200, 60)
         return None
     humanoid(T, rock, face, None, rock, rock, rock, rock, rock, rock)
     for (u, v, w, h, d) in ((16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (0, 16, 4, 12, 4)):
-        paint(T, u, v, w, h, d, lambda k, x, y, ww, hh: cr(rock, x, y))
+        paint(T, u, v, w, h, d, lambda k, x, y, ww, hh, u=u, v=v: cr(rock, x, y, u * 7 + v * 3 + len(k)))
     paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (255, 220, 100) if y == 0 else cr((70, 30, 20), x, y))
     save(T, "surtr")
 

@@ -4,6 +4,7 @@ import json, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sea_gen import A, D, NS, wjson, save_item, egg
+from serpent_skins import paint_skin
 
 S = [  # id, 한글, 영어, 어두운 색, 밝은 색, 무늬 색
     ("goinn", "고인", "Góinn", (40, 60, 30), (120, 150, 70), (200, 190, 60)),
@@ -37,7 +38,7 @@ if __name__ == "__main__":
     ko = json.load(open(os.path.join(A, "lang", "ko_kr.json"), encoding="utf-8"))
     en = json.load(open(os.path.join(A, "lang", "en_us.json"), encoding="utf-8"))
     for i, k, e, dk, lt, mk in S:
-        recolor(src, dk, lt, mk).save(os.path.join(A, "textures", "entity", f"{i}.png"))
+        paint_skin(i)   # 무늬는 serpent_skins.py
         save_item(f"{i}_spawn_egg", egg(i, lt, dk, mk))
         wjson(os.path.join(D, "loot_table", "entities", f"{i}.json"), {"type": "minecraft:entity", "pools": [], "random_sequence": f"{NS}:entities/{i}"})
         ko[f"entity.{NS}.{i}"] = k; ko[f"item.{NS}.{i}_spawn_egg"] = f"{k} 생성 알"

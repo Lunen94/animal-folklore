@@ -323,6 +323,7 @@ def serpent():
     paint(T, 0, 12, 6, 6, 6, scale)
     paint(T, 24, 12, 3, 3, 6, scale)
     save(T, "giant_serpent")
+    from serpent_skins import paint_skin; paint_skin("giant_serpent")   # 무늬는 serpent_skins.py
 
 
 # ------------------------------------------------------------------ 거대 두꺼비

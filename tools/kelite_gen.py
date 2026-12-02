@@ -12,23 +12,28 @@ ROOT_DATA = os.path.join(D, "..")
 
 # ------------------------------------------------------------------ 큰 개 (BigDogModel 64x64)
 def big_dog(name, fur, fur_d, eye, seed, shaggy=False, one_eye=False, glow=None):
+    """큰 개·늑대 (BigDogModel 64x64). 등은 짙고 배는 옅은 털, 긴 털은 결 따라 흐르는 음영, 불·영혼 늑대는 드문드문 타는 털."""
+    from pattern_lib import shade, vnoise, spots, tone as ptone, soft
     T = Tex(64, 64, seed)
-    def f(c, x, y):
-        if glow and (x * 5 + y * 3) % 9 == 0: return glow
-        if shaggy: return c if (x + y * 2) % 3 else fur_d
-        return noise(c, x, y, 4, -12)
-    paint(T, 0, 0, 8, 8, 16, lambda k, x, y, w, h: f(fur, x, y))
-    paint(T, 0, 24, 10, 3, 2, lambda k, x, y, w, h: f(fur_d, x, y))
-    paint(T, 48, 0, 3, 10, 3, lambda k, x, y, w, h: f(fur, x, y))
+    belly = ptone(fur, 28)
+    def f(c, x, y, k="west", h=8, salt=0):
+        col = shade(c, ptone(c, 28) if c == fur else c, k, y, h, seed + salt, x, 6)
+        if shaggy:
+            col = ptone(col, (vnoise(x, y * 0.35, 1.6, seed + salt) - 0.5) * 22)   # 결 따라 흐르는 긴 털
+        if glow and k != "bottom" and spots(x, y, 6, 0.9, seed + salt, 0.45): return glow
+        return col
+    paint(T, 0, 0, 8, 8, 16, lambda k, x, y, w, h: f(fur, x, y, k, h, 1))
+    paint(T, 0, 24, 10, 3, 2, lambda k, x, y, w, h: f(fur_d, x, y, k, h, 2))
+    paint(T, 48, 0, 3, 10, 3, lambda k, x, y, w, h: f(fur, x, y, k, h, 3))
     def head(k, x, y, w, h):
         if k == "north":
-            if shaggy and y < 3: return f(fur_d, x, y)                               # 눈을 덮은 털
+            if shaggy and y < 3: return f(fur_d, x, y, k, h, 4)                       # 눈을 덮은 털
             if y == 3 and (x == 2 or (x == 4 and not one_eye)): return eye
-        return f(fur, x, y)
+        return f(fur, x, y, k, h, 4)
     paint(T, 0, 32, 7, 7, 4, head)
-    paint(T, 22, 32, 4, 4, 3, lambda k, x, y, w, h: (30, 26, 26) if (k == "north" and y == 0 and x in (1, 2)) else f(tone(fur, 10), x, y))
-    paint(T, 36, 32, 2, 4, 2, lambda k, x, y, w, h: f(fur_d, x, y))
-    paint(T, 46, 16, 3, 7, 3, lambda k, x, y, w, h: tone(fur_d, -20) if y >= 6 else f(fur, x, y))
+    paint(T, 22, 32, 4, 4, 3, lambda k, x, y, w, h: (30, 26, 26) if (k == "north" and y == 0 and x in (1, 2)) else f(tone(fur, 10), x, y, k, h, 5))
+    paint(T, 36, 32, 2, 4, 2, lambda k, x, y, w, h: f(fur_d, x, y, k, h, 6))
+    paint(T, 46, 16, 3, 7, 3, lambda k, x, y, w, h: tone(fur_d, -20) if y >= 6 else f(fur, x, y, k, h, 7))
     save(T, name)
 
 

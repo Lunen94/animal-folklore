@@ -4,6 +4,7 @@ import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sea_gen import A, D, NS, Tex, mix, wjson, save_item, outline, egg
 from sea_mobs_gen import paint
+from pattern_lib import vnoise, soft, tone as ptone
 
 
 def save(T, name):
@@ -16,19 +17,22 @@ SAND_F, SAND_FD, WING_TIP, BEAK, TALON = (196, 160, 104), (150, 116, 70), (90, 6
 
 def roc():
     T = Tex(128, 64, 9101)
-    feather = lambda x, y: SAND_F if (x + y * 2) % 5 else SAND_FD
+    def feather(x, y):                                                   # 비늘처럼 겹친 깃: 줄마다 끝이 조금 짙다
+        j = int(vnoise(x, 0, 2.0, 9102) * 2)
+        c = soft(SAND_F, x, y, 7, 4.0, 9103)
+        return ptone(c, -16) if (y + j) % 3 == 2 else c
     paint(T, 0, 0, 8, 8, 16, lambda k, x, y, w, h: mix(feather(x, y), (236, 220, 190), 0.4) if k == "bottom" else feather(x, y))
 
     def head(k, x, y, w, h):
         if k in ("west", "east") and y == 1 and x in (1, 4): return (250, 200, 40)      # 매서운 눈
         return mix(feather(x, y), (240, 230, 210), 0.3)
     paint(T, 80, 0, 5, 5, 6, head)
-    paint(T, 102, 0, 3, 3, 5, lambda k, x, y, w, h: BEAK if (x + y) % 4 else (200, 150, 50))
+    paint(T, 102, 0, 3, 3, 5, lambda k, x, y, w, h: soft(BEAK, x, y, 6, 2.0, 9105))
 
     def wing(k, x, y, w, h, outer=False):
         if k in ("top", "bottom"):
-            if outer and x < 4: return WING_TIP if (x + y) % 2 else (70, 50, 34)          # 짙은 날개 끝
-            return feather(x, y) if (y % 3) else SAND_FD                                   # 깃 줄
+            if outer and x < 4: return soft(mix(WING_TIP, (70, 50, 34), x / 4), x, y, 6, 3.0, 9104)   # 짙은 날개 끝
+            return feather(x, y)
         return SAND_FD
     paint(T, 0, 24, 14, 1, 10, wing)
     paint(T, 0, 35, 14, 1, 9, lambda k, x, y, w, h: wing(k, x, y, w, h, True))

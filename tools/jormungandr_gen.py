@@ -24,8 +24,8 @@ def belly(x, y):
 
 def body(T, u, v, w, h, d):
     def f(k, x, y, fw, fh):
-        if k == "down": return belly(x, y)
-        if k == "up": return scale(x, y)
+        if k == "bottom": return belly(x, y)
+        if k == "top": return scale(x, y)
         return scale(x, y)
     paint(T, u, v, w, h, d, f)
 
@@ -44,17 +44,17 @@ def main():
             if y == 2 and 1 <= x <= 4: return CYAN
             if y == fh - 1: return RED
             return scale(x, y)
-        if k == "down": return RED_D
+        if k == "bottom": return RED_D
         return scale(x, y)
     paint(T, 0, 32, 10, 8, 12, skull)
-    paint(T, 44, 32, 6, 4, 8, lambda k, x, y, fw, fh: RED if k == "down" else (NAVY_D if k == "north" and y == 2 and x in (1, 4) else scale(x, y)))
-    paint(T, 72, 32, 6, 2, 8, lambda k, x, y, fw, fh: RED if k == "up" else GOLD if k == "down" else NAVY)
+    paint(T, 44, 32, 6, 4, 8, lambda k, x, y, fw, fh: RED if k == "bottom" else (NAVY_D if k == "north" and y == 2 and x in (1, 4) else scale(x, y)))
+    paint(T, 72, 32, 6, 2, 8, lambda k, x, y, fw, fh: RED if k == "top" else GOLD if k == "bottom" else NAVY)
     paint(T, 100, 32, 1, 4, 1, lambda k, x, y, fw, fh: BONE)
     # 뿔 (뿌리는 짙고 끝은 붉게)
-    paint(T, 0, 56, 2, 2, 8, lambda k, x, y, fw, fh: RED_D if (k in ("up", "down") and y < 4) or (k in ("east", "west") and x < 4) else RED)
+    paint(T, 0, 56, 2, 2, 8, lambda k, x, y, fw, fh: RED_D if (k in ("top", "bottom") and y < 4) or (k in ("east", "west") and x < 4) else RED)
     paint(T, 20, 56, 2, 2, 6, lambda k, x, y, fw, fh: RED)
     # 가시: 뿌리 검푸름 → 끝 붉음 (y 0 이 끝)
-    paint(T, 36, 56, 2, 6, 2, lambda k, x, y, fw, fh: RED if (k == "up" or y < 2) else RED_D if y < 3 else NAVY_D)
+    paint(T, 36, 56, 2, 6, 2, lambda k, x, y, fw, fh: RED if (k == "top" or y < 2) else RED_D if y < 3 else NAVY_D)
     # 관과 보석
     paint(T, 44, 56, 10, 3, 1, lambda k, x, y, fw, fh: GOLD_D if y == fh - 1 else (PURPLE if k == "north" and x in (2, 7) and y == 1 else GOLD))
     paint(T, 66, 56, 2, 3, 1, lambda k, x, y, fw, fh: PURPLE)

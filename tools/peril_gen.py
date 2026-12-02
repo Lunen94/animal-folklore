@@ -4,6 +4,7 @@ import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sea_gen import A, D, NS, Tex, mix, wjson, save_item, outline, egg
 from sea_mobs_gen import paint
+from pattern_lib import fbm, vnoise, soft, shade, tiger, curls, tone as ptone
 
 
 def save(T, name):
@@ -14,43 +15,74 @@ BRONZE, BRONZE_D, BRONZE_L, VERD = (150, 110, 60), (100, 70, 36), (196, 156, 90)
 
 
 def hundun():
+    """혼돈: 얼굴 없는 붉은 자루 몸. 가운데는 누렇게 달아오르고 가장자리는 불꽃처럼 일렁인다 (사흉도의 둥근 불덩이 느낌)."""
     T = Tex(128, 64, 9301)
-    SACK, SACK_D, RED = (226, 176, 70), (190, 130, 40), (210, 70, 40)
+    SACK, RED, DEEP = (232, 168, 70), (206, 72, 38), (150, 40, 26)
 
     def body(k, x, y, w, h):
-        r = math.hypot(x - w / 2, y - h / 2) / (w / 2)
-        c = mix(SACK, RED, max(0.0, r - 0.3))                 # 가운데는 누렇고 가장자리로 갈수록 불처럼 붉다
-        if (x * 7 + y * 5) % 19 == 0: c = SACK_D
-        return c                                               # 얼굴은 없다
+        r = math.hypot(x - (w - 1) / 2, y - (h - 1) / 2) / (w / 2)
+        r += (fbm(x, y, 3.0, 9311 + len(k)) - 0.5) * 0.5               # 불꽃처럼 일렁이는 경계
+        c = mix(SACK, RED, (r - 0.25) * 1.6) if r < 0.9 else mix(RED, DEEP, (r - 0.9) * 2.5)
+        return soft(c, x, y, 6, 3.0, 9312)                              # 얼굴은 없다
     paint(T, 0, 0, 14, 12, 14, body)
-    paint(T, 0, 26, 2, 4, 2, lambda k, x, y, w, h: (120, 60, 30) if y >= 3 else RED)
-    paint(T, 8, 26, 10, 1, 6, lambda k, x, y, w, h: (RED if x % 3 else (240, 120, 60)) if k in ("top", "bottom") else (150, 50, 30))
+    paint(T, 0, 26, 2, 4, 2, lambda k, x, y, w, h: soft((110, 50, 28), x, y, 5) if y >= 3 else soft(RED, x, y, 6))
+    def wing(k, x, y, w, h):                                           # 날개 넷: 끝으로 갈수록 노란 불꽃 혀
+        if k not in ("top", "bottom"): return DEEP
+        t = x / max(1, w - 1) + (vnoise(x, y, 2.0, 9313) - 0.5) * 0.5
+        return soft(mix(RED, (250, 196, 80), t), x, y, 6, 2.0, 9314)
+    paint(T, 8, 26, 10, 1, 6, wing)
     save(T, "hundun")
 
 
 def qiongqi():
+    """궁기: 검붉은 털에 끝이 가는 검은 범 줄, 엷은 배, 잿빛 푸른 깃의 날개."""
     T = Tex(128, 64, 9302)
-    FUR, STRIPE, BELLY = (150, 60, 40), (40, 20, 20), (210, 170, 130)
-    fur = lambda x, y, k: BELLY if k == "bottom" else (STRIPE if ((x // 2 + y) % 5 == 0 and k != "top") or (k == "top" and x % 4 == 0) else FUR)
-    paint(T, 0, 0, 8, 8, 18, lambda k, x, y, w, h: fur(x, y, k))
+    FUR, STRIPE, BELLY = (156, 58, 38), (34, 18, 18), (214, 176, 136)
+    WING, WING_D = (96, 110, 128), (52, 60, 74)
+
+    def fur(x, y, k, h=8, salt=0):
+        if k == "bottom": return soft(BELLY, x, y, 5, 4.0, 9320)
+        c = shade(FUR, BELLY, k, y, h, 9321 + salt, x, 6)
+        if k == "top":
+            return soft(STRIPE, x, y, 4) if tiger(y, x, 4.5, 0.3, 9322 + salt) else c
+        if k in ("west", "east") and y / max(1, h - 1) < 0.78 and tiger(x, y, 4.5, 0.32, 9323 + salt):
+            return soft(STRIPE, x, y, 4)
+        return c
+    paint(T, 0, 0, 8, 8, 18, lambda k, x, y, w, h: fur(x, y, k, h))
 
     def head(k, x, y, w, h):
         if k == "north" and y == 2 and x in (1, 5): return (250, 210, 40)
-        if k == "north" and y >= 5: return BELLY
-        return fur(x, y, k)
+        if k == "north" and y >= 5: return soft(BELLY, x, y, 4)
+        if k == "north" and y < 2 and tiger(x, y, 3.0, 0.3, 9324): return STRIPE    # 이마 줄
+        return fur(x, y, k, h, 1)
     paint(T, 52, 0, 7, 7, 6, head)
-    paint(T, 78, 0, 4, 3, 2, lambda k, x, y, w, h: (40, 20, 20) if (k == "north" and y == 0) else BELLY)
-    paint(T, 12, 26, 14, 1, 9, lambda k, x, y, w, h: ((60, 30, 30) if x % 4 == 0 else (110, 40, 40)) if k in ("top", "bottom") else (60, 30, 30))
-    paint(T, 58, 26, 2, 12, 2, lambda k, x, y, w, h: STRIPE if y % 3 == 0 else FUR)
-    paint(T, 0, 26, 3, 9, 3, lambda k, x, y, w, h: (40, 30, 30) if y >= 8 else fur(x, y, k))
+    paint(T, 78, 0, 4, 3, 2, lambda k, x, y, w, h: (40, 20, 20) if (k == "north" and y == 0) else soft(BELLY, x, y, 4))
+
+    def wing(k, x, y, w, h):                                           # 칸칸이 겹친 깃, 끝으로 갈수록 짙어짐
+        if k not in ("top", "bottom"): return WING_D
+        c = mix(WING, WING_D, x / max(1, w - 1) * 0.8)
+        j = int(vnoise(x, 0, 2.0, 9325) * 2)
+        if (y + j) % 3 == 2: c = mix(c, WING_D, 0.35)
+        return soft(c if k == "top" else mix(c, (160, 170, 180), 0.3), x, y, 5, 3.0, 9326)
+    paint(T, 12, 26, 14, 1, 9, wing)
+    paint(T, 58, 26, 2, 12, 2, lambda k, x, y, w, h: soft(STRIPE, x, y, 4) if tiger(y, x, 3.5, 0.35, 9327) else soft(FUR, x, y, 6))
+    paint(T, 0, 26, 3, 9, 3, lambda k, x, y, w, h: (40, 30, 30) if y >= 8 else fur(x, y, k, h, 2))
     save(T, "qiongqi")
 
 
 def taowu():
+    """도올: 범의 몸(누런 바탕에 검은 범 줄), 성난 사람 얼굴을 덮수룩한 검은 갈기가 감싸고, 긴 꼬리 끝은 검은 털뭉치."""
     T = Tex(128, 64, 9303)
-    FUR, FUR_D = (110, 100, 84), (76, 68, 56)
-    fur = lambda x, y: FUR if (x * 2 + y) % 5 else FUR_D
-    paint(T, 0, 0, 9, 9, 20, lambda k, x, y, w, h: fur(x, y))
+    FUR, STRIPE, BELLY, MANE = (196, 128, 58), (40, 28, 22), (230, 206, 160), (52, 44, 40)
+
+    def fur(x, y, k, h=9, salt=0):
+        if k == "bottom": return soft(BELLY, x, y, 5, 4.0, 9330)
+        c = shade(FUR, BELLY, k, y, h, 9331 + salt, x, 6)
+        if k == "top" and tiger(y, x, 5.0, 0.3, 9332 + salt): return soft(STRIPE, x, y, 4)
+        if k in ("west", "east") and y / max(1, h - 1) < 0.8 and tiger(x, y, 5.0, 0.3, 9333 + salt): return soft(STRIPE, x, y, 4)
+        return c
+    mane = lambda x, y, salt=0: ptone(MANE, (vnoise(x, y * 0.35, 1.6, 9334 + salt) - 0.5) * 30)   # 결 따라 흐르는 갈기
+    paint(T, 0, 0, 9, 9, 20, lambda k, x, y, w, h: fur(x, y, k, h))
 
     def head(k, x, y, w, h):
         if k == "north":                                          # 성난 사람 얼굴
@@ -58,35 +90,43 @@ def taowu():
             if y == 2 and x in (1, 2, 5, 6): return (40, 30, 30)  # 찌푸린 눈썹
             if y == 3 and x in (2, 5): return (230, 60, 40)
             if y == 6 and 2 <= x <= 5: return (80, 30, 30)
-            if x in (0, 7) or y == 0: return FUR_D                # 머리털 테두리
-            return SK
-        return fur(x, y)
+            if x in (0, 7) or y == 0: return mane(x, y)          # 갈기 테두리
+            return soft(SK, x, y, 4)
+        return mane(x, y, 1)
     paint(T, 58, 0, 8, 8, 7, head)
     paint(T, 88, 0, 1, 4, 1, lambda k, x, y, w, h: (236, 226, 196))
-    paint(T, 16, 29, 2, 2, 10, lambda k, x, y, w, h: fur(x, y))
-    paint(T, 0, 29, 4, 8, 4, lambda k, x, y, w, h: (40, 34, 30) if y >= 7 else fur(x, y))
+    paint(T, 16, 29, 2, 2, 10, lambda k, x, y, w, h: mane(x, y, 2) if (k in ("north", "south") or x >= 6) else fur(x, y, k, 2, 3))
+    paint(T, 0, 29, 4, 8, 4, lambda k, x, y, w, h: (40, 34, 30) if y >= 7 else fur(x, y, k, h, 4))
     save(T, "taowu")
 
 
 def taotie():
+    """도철: 잿빛 녹색 가죽에 붉은 얼룩, 등줄기는 짙고, 몸은 곱슬 털. 뼈빛 뿔에는 마디가 지고, 부릅뜬 금빛 눈과 큰 이빨."""
     T = Tex(128, 64, 9304)
+    HIDE, HIDE_D, RUST, BONE, WOOL = (92, 104, 88), (54, 62, 54), (150, 64, 48), (226, 214, 184), (120, 124, 104)
+
+    def hide(x, y, k="west", h=12, salt=0):
+        c = shade(HIDE, (150, 150, 126), k, y, h, 9340 + salt, x, 7)
+        if fbm(x, y, 3.5, 9341 + salt) > 0.64: c = soft(mix(c, RUST, 0.6), x, y, 6)   # 붉은 얼룩
+        return c
 
     def head(k, x, y, w, h):
-        if k == "north":                                          # 청동기 도철 무늬: 좌우 대칭 눈과 소용돌이
+        if k == "north":
             cx = abs(x - 7.5)
             if 2 <= y <= 4 and 2.5 <= cx <= 5.5:
-                return (250, 230, 120) if (y == 3 and 3 <= cx <= 4) else (30, 24, 18)   # 부릅뜬 큰 눈
-            if (int(cx) + y) % 4 == 0: return BRONZE_L
-            if (int(cx) * 3 + y * 2) % 7 == 0: return VERD
-            if y >= 9 and int(cx) % 2 == 0: return (236, 226, 196)                         # 윗니
-            return BRONZE
-        if (x + y) % 6 == 0: return VERD                          # 녹청
-        return BRONZE if (x * 3 + y) % 5 else BRONZE_D
+                return (250, 210, 80) if (y == 3 and 3 <= cx <= 4) else (30, 24, 18)   # 부릅뜬 큰 눈
+            if y == 1 and 2 <= cx <= 6: return HIDE_D                                   # 찌푸린 눈두덩
+            if y >= 9 and int(cx) % 2 == 0: return BONE                                 # 윗니
+            return hide(x, y, k, h, 1)
+        return hide(x, y, k, h, 2)
     paint(T, 0, 0, 16, 12, 12, head)
-    paint(T, 56, 0, 2, 8, 2, lambda k, x, y, w, h: BRONZE_L if y < 3 else BRONZE)
-    paint(T, 0, 24, 14, 2, 10, lambda k, x, y, w, h: ((236, 226, 196) if (k == "north" or (k == "top" and y == 0)) and x % 2 == 0 else ((120, 30, 30) if k == "top" else BRONZE_D)))
-    paint(T, 48, 24, 12, 10, 10, lambda k, x, y, w, h: BRONZE_D if (x + y) % 4 == 0 else BRONZE)
-    paint(T, 0, 36, 3, 8, 3, lambda k, x, y, w, h: (40, 30, 24) if y >= 7 else BRONZE_D)
+    paint(T, 56, 0, 2, 8, 2, lambda k, x, y, w, h: ptone(BONE, -18 if y % 2 == 0 else 0) if y >= 2 else ptone(BONE, -40))   # 마디진 뿔
+    paint(T, 0, 24, 14, 2, 10, lambda k, x, y, w, h: (BONE if (k == "north" or (k == "top" and y == 0)) and x % 2 == 0 else ((120, 30, 30) if k == "top" else hide(x, y, k, 2, 3))))
+    def wool(k, x, y, w, h):                                        # 곱슬곱슬한 몸 털
+        if k == "bottom": return soft(HIDE_D, x, y, 5)
+        return ptone(soft(WOOL, x, y, 6, 4.0, 9342), curls(x, y, 9343) * 18)
+    paint(T, 48, 24, 12, 10, 10, wool)
+    paint(T, 0, 36, 3, 8, 3, lambda k, x, y, w, h: (40, 30, 24) if y >= 7 else hide(x, y, k, h, 4))
     save(T, "taotie")
 
 

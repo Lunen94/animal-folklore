@@ -79,6 +79,7 @@ def death_worm():
     paint(T, 0, 12, 6, 6, 6, body)
     paint(T, 24, 12, 3, 3, 6, body)
     save(T, "olgoi_khorkhoi")
+    from serpent_skins import paint_skin; paint_skin("olgoi_khorkhoi")   # 무늬는 serpent_skins.py
 
 
 def items():

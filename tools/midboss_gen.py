@@ -4,6 +4,7 @@ import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sea_gen import A, D, NS, Tex, mix, wjson, save_item, outline, egg, icon
 from sea_mobs_gen import paint
+from pattern_lib import fbm, vnoise, soft, tiger, tone as ptone
 
 ROOT_DATA = os.path.join(os.path.dirname(D), "minecraft")
 
@@ -17,25 +18,25 @@ FLAME, FLAME_L, FLAME_D = (250, 140, 30), (255, 220, 90), (220, 70, 20)
 LEG, LEG_D = (60, 50, 50), (36, 28, 30)
 
 def red_mark(x, y):
-    # 붉은 무늬: 비스듬한 줄무늬 점
-    return (x * 3 + y * 5) % 11 == 0 or ((x + 2 * y) % 13 == 0 and y % 2 == 0)
+    # 붉은 무늬(赤文): 푸른 깃 사이사이 불규칙한 붉은 얼룩
+    return fbm(x, y, 3.0, 815) > 0.66
 
 def body(k, x, y, w, h):
     if k == "bottom":
         return mix(BLUE_L, WHITE, 0.35)
     if red_mark(x, y):
-        return REDM if (x + y) % 3 else REDM_D
-    return mix(BLUE, BLUE_D, (y / max(1, h)) * 0.35) if k != "top" else (BLUE if (x + y) % 5 else BLUE_L)
+        return soft(REDM, x, y, 8, 3.0, 816)
+    return soft(mix(BLUE, BLUE_D, (y / max(1, h)) * 0.35) if k != "top" else BLUE, x, y, 7, 4.0, 817)
 paint(T, 0, 0, 7, 7, 12, body)
 
 def tail_fan(k, x, y, w, h):
     t = y / max(1, h)
-    return mix(BLUE_D, FLAME_D, t * 1.3) if (x + y) % 4 else REDM_D
+    return soft(mix(BLUE_D, FLAME_D, t * 1.3), x, y, 8, 3.0, 818)
 paint(T, 40, 0, 6, 1, 7, tail_fan)
 
 def flame(k, x, y, w, h):
-    t = (x + y) % 5
-    return FLAME_L if t == 0 else FLAME if t < 3 else FLAME_D
+    t = vnoise(x, y * 0.5, 1.6, 819)                               # 일렁이는 불꽃
+    return FLAME_L if t > 0.7 else FLAME if t > 0.35 else FLAME_D
 paint(T, 40, 10, 3, 2, 6, flame)
 
 def neck(k, x, y, w, h):
@@ -46,7 +47,7 @@ paint(T, 14, 20, 2, 7, 2, lambda k, x, y, w, h: mix((120, 170, 196), BLUE_L, y /
 
 def head(k, x, y, w, h):
     if k == "top":
-        return (210, 30, 30) if (x + y) % 4 else (240, 70, 50)   # 붉은 정수리
+        return soft((214, 38, 32), x, y, 10, 2.5, 820)                # 붉은 정수리
     if k in ("west", "east"):
         # 눈: 옆면 앞쪽
         ex = 1 if k == "west" else w - 2
@@ -62,9 +63,9 @@ def folded(k, x, y, w, h):
     # 옆면(13x6): 앞은 푸르고, 뒤로 갈수록 짙어지며 깃 끝은 붉다
     t = x / max(1, w)
     if k in ("west", "east"):
-        if y >= h - 1: return REDM_D if x % 2 else REDM
+        if y >= h - 1: return soft(REDM_D, x, y, 8, 2.0, 821)
         if red_mark(x, y): return REDM
-        return mix(BLUE, BLUE_D, t) if (x + y) % 6 else BLUE_L
+        return soft(mix(BLUE, BLUE_D, t), x, y, 7, 3.0, 822)
     return BLUE_D
 paint(T, 0, 32, 1, 6, 13, folded)
 
@@ -73,13 +74,14 @@ def wing(k, x, y, w, h, outer=False):
     if k not in ("top", "bottom"):
         return REDM_D
     if k == "bottom":
-        return mix(BLUE_L, WHITE, 0.3) if (x + y) % 5 else BLUE_L
+        return soft(mix(BLUE_L, WHITE, 0.3), x, y, 6, 3.0, 823)
     t = x / max(1, w)
     feather = (x // 2) % 2 == 0
     c = mix(BLUE, BLUE_D, (t * 0.5 + (0.5 if outer else 0.0)))
-    if not feather: c = mix(c, BLUE_D, 0.25)
-    if y >= h - 2: c = REDM if (x + y) % 2 else REDM_D            # 뒤쪽 깃 끝: 붉은 테
-    if outer and y >= h - 3 and x > w - 4: c = FLAME if (x + y) % 2 else FLAME_D   # 날개 끝 불꽃
+    if not feather: c = mix(c, BLUE_D, 0.12)                       # 칸칸이 늘어선 깃
+    c = soft(c, x, y, 5, 3.0, 824)
+    if y >= h - 2: c = soft(REDM, x, y, 10, 2.0, 825)             # 뒤쪽 깃 끝: 붉은 테
+    if outer and y >= h - 3 and x > w - 4: c = flame(k, x, y, w, h)   # 날개 끝 불꽃
     if red_mark(x, y): c = REDM
     return c
 paint(T, 30, 32, 13, 1, 9, lambda k, x, y, w, h: wing(k, x, y, w, h))
@@ -100,25 +102,25 @@ HAIR, HAIR_L = (28, 24, 26), (54, 48, 52)
 TAILC, TIP = (232, 206, 140), (248, 244, 232)
 
 def stripe(x, y):
-    return (x * 2 + (y // 3) * 5) % 9 < 2 and (y % 6) < 4
+    return tiger(x, y, 5.0, 0.3, 4431)                             # 끝이 가늘고 휘어진 범 줄
 
 def tbody(k, x, y, w, h):
     if k == "bottom":
         return BELLY
     if k in ("west", "east"):
         if y > h * 0.75: return mix(FUR, BELLY, 0.6)
-        return STRIPE if stripe(x, y) else (FUR if (x + y) % 5 else FUR_D)
+        return STRIPE if stripe(x, y) else soft(mix(FUR_D, FUR, y / max(1, h) * 1.6), x, y, 6, 4.0, 4432)
     if k == "top":
-        return STRIPE if (y % 5 < 2 and (x % 7) not in (0, 6)) else FUR
+        return STRIPE if tiger(y, x, 5.0, 0.3, 4433) else soft(FUR_D, x, y, 6, 4.0, 4434)
     return FUR_D
 paint(T, 0, 0, 10, 10, 22, tbody)
 
 def tleg(k, x, y, w, h):
     if y >= h - 2: return BELLY if k != "bottom" else (90, 80, 70)
-    return STRIPE if (y % 4 == 1 and k in ("west", "east", "north")) else FUR
+    return STRIPE if (k in ("west", "east", "north") and tiger(y, x, 4.0, 0.28, 4435)) else soft(FUR, x, y, 6, 3.0, 4436)
 paint(T, 64, 0, 4, 10, 4, tleg)
 
-paint(T, 0, 32, 12, 12, 6, lambda k, x, y, w, h: HAIR if (x + y * 3) % 7 else HAIR_L)
+paint(T, 0, 32, 12, 12, 6, lambda k, x, y, w, h: ptone(HAIR, (vnoise(x, y * 0.35, 1.6, 4437) - 0.5) * 26))   # 흐르는 검은 갈기
 
 def thead(k, x, y, w, h):
     if k == "north":
@@ -135,7 +137,7 @@ def thead(k, x, y, w, h):
         return HAIR if y < 3 or x > w - 3 else SKIN
     return HAIR
 paint(T, 40, 32, 8, 9, 7, thead)
-paint(T, 72, 32, 9, 2, 7, lambda k, x, y, w, h: HAIR if (x + y) % 5 else HAIR_L)
+paint(T, 72, 32, 9, 2, 7, lambda k, x, y, w, h: ptone(HAIR, (vnoise(x, y * 0.35, 1.6, 4438) - 0.5) * 26))
 paint(T, 106, 32, 4, 4, 2, lambda k, x, y, w, h: HAIR)
 
 def ttail(k, x, y, w, h, tip=False):
@@ -143,7 +145,7 @@ def ttail(k, x, y, w, h, tip=False):
         return TIP if tip else TAILC
     t = x / max(1, w)
     if tip and t > 0.5: return TIP
-    return STRIPE if (x % 5 == 2) else TAILC
+    return STRIPE if tiger(x, y, 4.5, 0.3, 4439) else soft(TAILC, x, y, 6, 3.0, 4440)
 paint(T, 0, 52, 2, 2, 14, lambda k, x, y, w, h: ttail(k, x, y, w, h))
 paint(T, 34, 52, 2, 2, 10, lambda k, x, y, w, h: ttail(k, x, y, w, h, True))
 T.img.save(os.path.join(A, "textures", "entity", "luwu.png"))
