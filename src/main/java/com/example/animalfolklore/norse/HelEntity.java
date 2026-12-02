@@ -60,7 +60,7 @@ public class HelEntity extends NorseBoss {
         if (this.tickCount % 4 == 0) level.sendParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0.4, 0.8, 0.4, 0.01);
         LivingEntity t = this.getTarget();
         if (t == null) return;
-        if (--this.drain <= 0 && this.inRange(t, 3, 16)) {
+        if (--this.drain <= 0 && this.inRange(t, 3 * this.reach(), 16 * this.reach())) {
             this.drain = 120;
             this.line(level, t.getEyePosition(), this.getEyePosition(), ParticleTypes.SCULK_SOUL, 16);
             float before = t.getHealth();

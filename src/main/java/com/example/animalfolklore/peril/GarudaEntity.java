@@ -96,11 +96,11 @@ public class GarudaEntity extends PerilBoss {
         }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
-        if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10) {
+        if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.gustCooldown = 200;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 3.0f, 1.0f);
             level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY(), this.getZ(), 60, 4.0, 1.0, 4.0, 0.2);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0), e -> e != this && e.isAlive())) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach()), e -> e != this && e.isAlive())) {
                 Vec3 away = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                 e.push(away.x * 1.5, 1.0, away.z * 1.5);
                 e.hurtMarked = true;
@@ -118,7 +118,7 @@ public class GarudaEntity extends PerilBoss {
             this.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 1));
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TOTEM_USE, SoundSource.HOSTILE, 2.0f, 0.8f);
             level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 1.5, this.getZ(), 80, 1.0, 1.5, 1.0, 0.4);
-            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(32))) {
+            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(32 * this.reach()))) {
                 p.displayClientMessage(Component.translatable("message.animalfolklore.garuda.amrita").withStyle(ChatFormatting.GOLD), true);
             }
         }

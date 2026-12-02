@@ -204,7 +204,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
         super.customServerAiStep(level);
         this.tickBlades(level);
         LivingEntity target = this.getTarget();
-        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 40 * 40
+        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 40 * 40 * this.reach() * this.reach()
                 && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
         this.bossBar.tick(level, this, fighting && this.getState() != SIT);
         if (this.lair != null) {
@@ -319,7 +319,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
                 level.sendParticles(ParticleTypes.SONIC_BOOM, this.getX() + Math.cos(a) * r, this.getY(0.6), this.getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
             }
         }
-        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0), p -> !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 16.0)) {
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()), p -> !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 16.0 * this.reach())) {
             p.addEffect(new MobEffectInstance(com.example.animalfolklore.registry.ModEffects.STUN, 40, 0), this);
             p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
         }
@@ -440,8 +440,8 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
         this.playSound(ModSounds.WHITE_TIGER_ROAR.get(), 3.0f, 0.6f);
         this.playSound(SoundEvents.EVOKER_CAST_SPELL, 2.0f, 0.5f);
         level.sendParticles(ParticleTypes.SONIC_BOOM, this.getX(), this.getY(0.7), this.getZ(), 1, 0, 0, 0, 0);
-        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(14.0),
-                p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 14.0)) {
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(14.0 * this.reach()),
+                p -> p.isAlive() && !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 14.0 * this.reach())) {
             p.hurtServer(level, this.damageSources().mobAttack(this), ROAR_DAMAGE);
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), this);
             p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);

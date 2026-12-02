@@ -72,6 +72,11 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     /** 족제비 때 키 약 1블록, 늑대가 되면 약 5블록 (귀 끝까지). */
     public static final double WEASEL_SCALE = 1.7;
     public static final double WOLF_SCALE = 10.4;   // 배만 한 늑대 (족제비는 작은 그대로)
+
+    /** 늑대가 커진 만큼 기술 거리를 늘리는 배수 (족제비 1, 늑대 2.6). */
+    private double reach() {
+        return Math.max(1.0, this.getScale() / 4.0);
+    }
     private static final double WAKE_RANGE = 12.0;
     private static final float BOLT_DAMAGE = 12.0f;
     private static final int EVOLVE_AFTER = 200;
@@ -189,7 +194,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         LivingEntity target = this.getTarget();
-        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 40.0 * 40.0;
+        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 40.0 * 40.0 * this.reach() * this.reach();
         this.combatTicks = fighting ? this.combatTicks + 1 : Math.max(0, this.combatTicks - 2);
         this.bossBar.tick(level, this, fighting);
         this.tickStrikes(level);
@@ -324,7 +329,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         this.setDeltaMovement(this.dashDir.x * speed, this.getDeltaMovement().y, this.dashDir.z * speed);
         this.faceTowards(this.position().add(this.dashDir));
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(0.5), this.getZ(), 3, 0.2, 0.2, 0.2, 0.05);
-        AABB box = this.getBoundingBox().inflate(0.4);
+        AABB box = this.getBoundingBox().inflate(0.4 * this.reach());
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
             DamageSource charge = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
             if (hit.hurtServer(level, charge, CHARGE_AMOUNT)) {
@@ -360,7 +365,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX() + Math.cos(a) * r, this.getY(0.4), this.getZ() + Math.sin(a) * r, 1, 0.05, 0.05, 0.05, 0.0);
             }
         }
-        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
             Vec3 to = hit.position().subtract(this.position()).multiply(1, 0, 1);
             if (to.length() > 7.0 || fwd.dot(to.normalize()) >= 0.3) continue;
             if (hit.hurtServer(level, this.bolt(level), 10.0f)) hit.knockback(1.5, this.getX() - hit.getX(), this.getZ() - hit.getZ());
@@ -375,8 +380,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX() + Math.cos(a) * 5.0, this.getY() + 0.2, this.getZ() + Math.sin(a) * 5.0, 2, 0.2, 0.1, 0.2, 0.05);
         }
         level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0, 0, 0, 0);
-        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
-            if (hit.distanceTo(this) < 6.0 && hit.hurtServer(level, this.bolt(level), 10.0f)) ParalysisEffect.addStack(level, hit);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+            if (hit.distanceTo(this) < 6.0 * this.reach() && hit.hurtServer(level, this.bolt(level), 10.0f)) ParalysisEffect.addStack(level, hit);
         }
     }
 
@@ -418,8 +423,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             level.addFreshEntity(lb);
         }
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.dropAt.x, this.dropAt.y, this.dropAt.z, 1, 0, 0, 0, 0);
-        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
-            if (hit.distanceTo(this) < 3.5 && hit.hurtServer(level, this.bolt(level), 16.0f)) {
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
+            if (hit.distanceTo(this) < 3.5 * this.reach() && hit.hurtServer(level, this.bolt(level), 16.0f)) {
                 ParalysisEffect.addStack(level, hit);
                 ParalysisEffect.addStack(level, hit);
             }
@@ -453,8 +458,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             level.addFreshEntity(bolt);
         }
         DamageSource burst = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
-        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0), e -> e != this && e.isAlive())) {
-            if (hit.distanceTo(this) < 8.0 && hit.hurtServer(level, burst, 10.0f)) {
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && e.isAlive())) {
+            if (hit.distanceTo(this) < 8.0 * this.reach() && hit.hurtServer(level, burst, 10.0f)) {
                 ParalysisEffect.addStack(level, hit);
             }
         }

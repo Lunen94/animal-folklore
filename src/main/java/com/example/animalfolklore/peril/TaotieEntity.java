@@ -122,7 +122,7 @@ public class TaotieEntity extends PerilBoss {
             this.eaten = 0;
             this.setState(STUFFED, 200);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_BURP, SoundSource.HOSTILE, 3.0f, 0.4f);
-            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
+            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24 * this.reach()))) {
                 p.displayClientMessage(Component.translatable("message.animalfolklore.taotie.stuffed").withStyle(ChatFormatting.GOLD), true);
             }
         }
@@ -132,7 +132,7 @@ public class TaotieEntity extends PerilBoss {
     public void die(net.minecraft.world.damagesource.DamageSource source) {
         super.die(source);
         if (this.level() instanceof ServerLevel level) {
-            for (ItemEntity it : level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(3.0), it -> it.getAge() <= 1)) {
+            for (ItemEntity it : level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), it -> it.getAge() <= 1)) {
                 it.getPersistentData().putBoolean(LOOT_TAG, true);
             }
         }
@@ -149,7 +149,7 @@ public class TaotieEntity extends PerilBoss {
         Vec3 mouth = this.position().add(this.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(1.8)).add(0, 1.2, 0);
         if (this.state() == DEVOUR) {
             if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 6, 2.0, 1.0, 2.0, -0.2);
-            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0), e -> (e instanceof ItemEntity it && !it.getPersistentData().getBooleanOr(LOOT_TAG, false))
+            for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(10.0 * this.reach()), e -> (e instanceof ItemEntity it && !it.getPersistentData().getBooleanOr(LOOT_TAG, false))
                     || (e instanceof Player p && !p.isCreative() && !p.isSpectator()) || (e instanceof Mob m && m.isAlive() && edible(m)))) {
                 Vec3 pull = mouth.subtract(e.position());
                 if (pull.lengthSqr() < 0.01) continue;
@@ -189,7 +189,7 @@ public class TaotieEntity extends PerilBoss {
             this.setDeltaMovement(this.hornDir.x, this.getDeltaMovement().y, this.hornDir.z);
             this.setYRot((float) (Math.atan2(this.hornDir.z, this.hornDir.x) * 180 / Math.PI) - 90.0f);
             this.yBodyRot = this.getYRot();
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6), e -> e != this && e.isAlive())) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
                 if (this.gored.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
                     e.push(this.hornDir.x * 1.6, 0.5, this.hornDir.z * 1.6);
                     e.hurtMarked = true;
@@ -198,7 +198,7 @@ public class TaotieEntity extends PerilBoss {
             if (this.horizontalCollision) this.hornTicks = 0;
             return;
         }
-        if (--this.cowerCooldown <= 0 && this.distanceToSqr(t) < 6 * 6 && t.getArmorValue() >= 20) {
+        if (--this.cowerCooldown <= 0 && this.distanceToSqr(t) < 6 * 6 * this.reach() * this.reach() && t.getArmorValue() >= 20) {
             this.cowerCooldown = 300;
             if (this.random.nextFloat() < 0.6f) {
                 this.setState(COWER, 60);
@@ -210,7 +210,7 @@ public class TaotieEntity extends PerilBoss {
             }
         }
         double hd = this.distanceToSqr(t);
-        if (--this.hornCooldown <= 0 && hd > 5 * 5 && hd < 14 * 14 && this.onGround()) {
+        if (--this.hornCooldown <= 0 && hd > 5 * 5 * this.reach() * this.reach() && hd < 14 * 14 * this.reach() * this.reach() && this.onGround()) {
             this.hornCooldown = 160;
             this.hornTicks = 16;
             this.hornDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.8);
@@ -219,7 +219,7 @@ public class TaotieEntity extends PerilBoss {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.0f, 0.9f);
             return;
         }
-        if (--this.devourCooldown <= 0 && this.distanceToSqr(t) < 10 * 10) {
+        if (--this.devourCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.devourCooldown = 240;
             this.setState(DEVOUR, 60);
             this.getNavigation().stop();

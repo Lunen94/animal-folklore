@@ -66,7 +66,7 @@ public class JormungandrEntity extends NorseBoss {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
         LivingEntity t = this.getTarget();
-        if (--this.spit <= 0 && this.inRange(t, 4, 16)) {
+        if (--this.spit <= 0 && this.inRange(t, 4 * this.reach(), 16 * this.reach())) {
             this.spit = 100;
             this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.ITEM_SLIME, 14);
             t.hurtServer(level, this.damageSources().mobProjectile(this, this), 8.0f);
@@ -76,7 +76,7 @@ public class JormungandrEntity extends NorseBoss {
         if (this.getHealth() < this.getMaxHealth() * 0.5f && --this.sweep <= 0 && t != null) {
             this.sweep = 140;
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.0, this.getZ(), 10, 3.0, 0.3, 3.0, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0), e -> e != this)) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0 * this.reach()), e -> e != this)) {
                 if (e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
             }
             this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 0.4f);

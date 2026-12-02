@@ -85,7 +85,7 @@ public class QiongqiEntity extends PerilBoss {
                 Vec3 v = want.subtract(this.position());
                 double sp = this.flyTicks > 20 ? 0.6 : 1.4;
                 this.setDeltaMovement(v.length() > sp ? v.normalize().scale(sp) : v);
-                if (this.flyTicks <= 20 && this.getBoundingBox().inflate(0.5).intersects(t.getBoundingBox())) {
+                if (this.flyTicks <= 20 && this.getBoundingBox().inflate(0.5 * this.reach()).intersects(t.getBoundingBox())) {
                     t.hurtServer(level, this.damageSources().mobAttack(this), 16.0f);
                     Vec3 away = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                     t.push(away.x * 1.2, 0.5, away.z * 1.2);
@@ -98,23 +98,23 @@ public class QiongqiEntity extends PerilBoss {
             return;
         }
         if (t == null || !t.isAlive()) return;
-        if (--this.flyCooldown <= 0 && this.distanceToSqr(t) > 5 * 5) {
+        if (--this.flyCooldown <= 0 && this.distanceToSqr(t) > 5 * 5 * this.reach() * this.reach()) {
             this.flyCooldown = 160;
             this.flyTicks = 50;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.1f);
         }
-        if (--this.giftCooldown <= 0 && this.distanceToSqr(t) < 24 * 24) {
+        if (--this.giftCooldown <= 0 && this.distanceToSqr(t) < 24 * 24 * this.reach() * this.reach()) {
             this.giftCooldown = 500;
             this.giftBeasts(level, t);
         }
-        if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10) {
+        if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.gustCooldown = 140;
             this.gust(level);
         }
         if (--this.aidCooldown <= 0) {
             this.aidCooldown = 200;
-            for (Monster m : level.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(16), m -> m != this && m.isAlive())) {
+            for (Monster m : level.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(16 * this.reach()), m -> m != this && m.isAlive())) {
                 m.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 200, 0), this);
                 m.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 0), this);
                 m.heal(6.0f);
@@ -145,7 +145,7 @@ public class QiongqiEntity extends PerilBoss {
         for (int i = 1; i <= 10; i++) {
             level.sendParticles(ParticleTypes.CLOUD, this.getX() + fwd.x * i, this.getY() + 1.2, this.getZ() + fwd.z * i, 4, i * 0.2, 0.4, i * 0.2, 0.05);
         }
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0, 3.0, 10.0), e -> e != this && e.isAlive())) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach(), 3.0 * this.reach(), 10.0 * this.reach()), e -> e != this && e.isAlive())) {
             Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
             if (to.length() > 10.0 || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.6) continue;
             if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {

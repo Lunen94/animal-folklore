@@ -237,7 +237,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
             level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY(0.6), this.getZ(), 6, 0.4, 0.4, 0.4, 0.02);
         }
         LivingEntity target = this.getTarget();
-        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 64 * 64
+        boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 64 * 64 * this.reach() * this.reach()
                 && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
         this.bossBar.tick(level, this, fighting && this.getState() != SIT);
         this.tickAlone(level);
@@ -332,7 +332,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                 Vec3 cur = this.getDeltaMovement();
                 this.setDeltaMovement(this.stateTicks < 10 ? cur.add(want.subtract(cur).scale(0.35)) : cur);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
-                if (!this.diveHit && this.getBoundingBox().inflate(0.6).intersects(target.getBoundingBox())) {
+                if (!this.diveHit && this.getBoundingBox().inflate(0.6 * this.reach()).intersects(target.getBoundingBox())) {
                     this.diveHit = true;
                     target.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 }
@@ -363,7 +363,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                         if (this.getY() - ground < 8) this.patches.add(new Patch(new Vec3(this.getX(), ground, this.getZ()), this.isPhaseTwo() ? 120 : 80));
                     }
                     level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(0.5), this.getZ(), 8, 1.5, 0.5, 1.5, 0.02);
-                    if (!this.diveHit && this.getBoundingBox().inflate(0.8).intersects(target.getBoundingBox())) {
+                    if (!this.diveHit && this.getBoundingBox().inflate(0.8 * this.reach()).intersects(target.getBoundingBox())) {
                         this.diveHit = true;
                         if (target.hurtServer(level, this.fire(level), 12.0f)) target.igniteForSeconds(4.0f);
                     }
@@ -591,8 +591,8 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
         this.playSound(ModSounds.VERMILION_AMBIENT.get(), 4.0f, 1.9f);
         this.playSound(SoundEvents.FIRECHARGE_USE, 3.0f, 0.4f);
         level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(0.8), this.getZ(), 80, 2.0, 1.0, 2.0, 0.15);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0),
-                e -> e != this && e.isAlive() && !(e instanceof BifangEntity) && e.distanceTo(this) < 24.0)) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0 * this.reach()),
+                e -> e != this && e.isAlive() && !(e instanceof BifangEntity) && e.distanceTo(this) < 24.0 * this.reach())) {
             if (e.fireImmune()) continue;
             e.igniteForSeconds(5.0f);
             level.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY(0.5), e.getZ(), 12, 0.3, 0.5, 0.3, 0.05);

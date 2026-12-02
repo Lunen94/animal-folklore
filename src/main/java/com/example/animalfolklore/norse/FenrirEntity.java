@@ -60,7 +60,7 @@ public class FenrirEntity extends NorseBoss {
         if (!(this.level() instanceof ServerLevel level)) return;
         LivingEntity t = this.getTarget();
         if (t == null) return;
-        if (--this.leap <= 0 && this.onGround() && this.inRange(t, 4, 14)) {
+        if (--this.leap <= 0 && this.onGround() && this.inRange(t, 4 * this.reach(), 14 * this.reach())) {
             this.leap = 100;
             Vec3 to = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             this.setDeltaMovement(to.x * 1.4, 0.6, to.z * 1.4);
@@ -69,12 +69,12 @@ public class FenrirEntity extends NorseBoss {
         }
         if (this.leap == 85) {
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 3, 1.0, 0.1, 1.0, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0), e -> e != this)) e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this)) e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
         }
         if (--this.howl <= 0) {
             this.howl = 200;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.legend.LegendRegistry.WEREWOLF_HOWL.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
-            for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0))) {
+            for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()))) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
             }

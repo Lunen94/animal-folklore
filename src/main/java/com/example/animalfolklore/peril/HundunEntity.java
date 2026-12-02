@@ -121,22 +121,22 @@ public class HundunEntity extends PerilBoss {
             this.spin(level);
             return;
         }
-        if (--this.spinCooldown <= 0 && d < 8 * 8) {
+        if (--this.spinCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.spinCooldown = 200;
             this.spinTicks = 60;
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.4f);
             return;
         }
-        if (--this.laughCooldown <= 0 && d < 16 * 16) {
+        if (--this.laughCooldown <= 0 && d < 16 * 16 * this.reach() * this.reach()) {
             this.laughCooldown = 300;
             this.laugh(level);
         }
-        if (--this.danceCooldown <= 0 && d < 12 * 12) {
+        if (--this.danceCooldown <= 0 && d < 12 * 12 * this.reach() * this.reach()) {
             this.danceCooldown = 240;
             this.dance(level);
         }
-        if (--this.pounceCooldown <= 0 && this.onGround() && d > 4 * 4 && d < 14 * 14) {
+        if (--this.pounceCooldown <= 0 && this.onGround() && d > 4 * 4 * this.reach() * this.reach() && d < 14 * 14 * this.reach() * this.reach()) {
             this.pounceCooldown = 120;
             Vec3 to = t.position().subtract(this.position());
             Vec3 h = new Vec3(to.x, 0, to.z).normalize().scale(Math.min(1.5, Math.sqrt(d) * 0.11));
@@ -148,7 +148,7 @@ public class HundunEntity extends PerilBoss {
             this.slamPending = false;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 4, 1.5, 0.2, 1.5, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0, 1.0, 3.0), e -> e != this)) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach(), 1.0 * this.reach(), 3.0 * this.reach()), e -> e != this)) {
                 e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f);
             }
         }
@@ -164,7 +164,7 @@ public class HundunEntity extends PerilBoss {
         this.setYRot(this.getYRot() + 36.0f);
         this.yBodyRot = this.getYRot();
         if (this.spinTicks % 3 == 0) level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1, this.getZ(), 3, 2.5, 0.3, 2.5, 0.0);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0, 2.0, 5.0), e -> e != this && e.isAlive())) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0 * this.reach(), 2.0 * this.reach(), 5.0 * this.reach()), e -> e != this && e.isAlive())) {
             if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
             Vec3 pull = this.position().subtract(e.position()).multiply(1, 0, 1);
             if (this.spinTicks > 0) {
@@ -184,7 +184,7 @@ public class HundunEntity extends PerilBoss {
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WITCH_AMBIENT, SoundSource.HOSTILE, 3.0f, 0.5f);
         level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + 2.8, this.getZ(), 8, 1.0, 0.4, 1.0, 0.0);
         var bad = java.util.List.of(MobEffects.WEAKNESS, MobEffects.SLOWNESS, MobEffects.MINING_FATIGUE, MobEffects.HUNGER, MobEffects.POISON);
-        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16 * this.reach()), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
             p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0), this);
             p.addEffect(new MobEffectInstance(bad.get(this.random.nextInt(bad.size())), 120, 0), this);
             if (p instanceof ServerPlayer sp) sp.displayClientMessage(Component.translatable("message.animalfolklore.hundun.laugh").withStyle(ChatFormatting.YELLOW), true);
@@ -204,7 +204,7 @@ public class HundunEntity extends PerilBoss {
     private void dance(ServerLevel level) {
         level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.HUNDUN_SONG.get(), SoundSource.HOSTILE, 3.0f, 1.0f);
         level.sendParticles(ParticleTypes.NOTE, this.getX(), this.getY() + 2.6, this.getZ(), 12, 1.2, 0.5, 1.2, 1.0);
-        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(12), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(12 * this.reach()), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
             for (int tries = 0; tries < 10; tries++) {
                 double a = this.random.nextDouble() * Math.PI * 2, r = 2 + this.random.nextDouble() * 4;
                 BlockPos at = BlockPos.containing(this.getX() + Math.cos(a) * r, this.getY() + 2, this.getZ() + Math.sin(a) * r);

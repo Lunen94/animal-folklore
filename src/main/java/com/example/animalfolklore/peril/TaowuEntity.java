@@ -132,7 +132,7 @@ public class TaowuEntity extends PerilBoss {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                         this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.8, 0.1, 0.8, 0.1);
             }
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6), e -> e != this && e.isAlive())) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
                 if (this.rammed.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 16.0f)) {
                     e.push(this.chargeDir.x * 2.0, 0.7, this.chargeDir.z * 2.0);
                     e.hurtMarked = true;
@@ -143,7 +143,7 @@ public class TaowuEntity extends PerilBoss {
                 this.entityData.set(DATA_CHARGE, 2);
                 this.dazed = 60;
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5f, 0.5f);
-                for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
+                for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24 * this.reach()))) {
                     p.displayClientMessage(Component.translatable("message.animalfolklore.taowu.dazed").withStyle(ChatFormatting.GOLD), true);
                 }
             } else if (--this.dazed <= 0) {
@@ -162,7 +162,7 @@ public class TaowuEntity extends PerilBoss {
             if (sp != null) sp.setBaseValue(0.36);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getEyeY() + 0.5, this.getZ(), 10, 0.8, 0.4, 0.8, 0.0);
-            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
+            for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24 * this.reach()))) {
                 p.displayClientMessage(Component.translatable("message.animalfolklore.taowu.berserk").withStyle(ChatFormatting.RED), true);
             }
         }
@@ -173,18 +173,18 @@ public class TaowuEntity extends PerilBoss {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0f, 0.6f);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                         this.getX(), this.getY() + 0.1, this.getZ(), 30, 2.0, 0.1, 2.0, 0.1);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.0, 4.0), e -> e != this && e.isAlive())) {
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0 * this.reach(), 1.0 * this.reach(), 4.0 * this.reach()), e -> e != this && e.isAlive())) {
                     e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
                 }
             }
             return;
         }
-        if (--this.stompCooldown <= 0 && d < 5 * 5) {
+        if (--this.stompCooldown <= 0 && d < 5 * 5 * this.reach() * this.reach()) {
             this.stompCooldown = 160;
             this.stompLeft = 4;
             return;
         }
-        if (--this.tuskCooldown <= 0 && d < 3.5 * 3.5) {
+        if (--this.tuskCooldown <= 0 && d < 3.5 * 3.5 * this.reach() * this.reach()) {
             this.tuskCooldown = 120;
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             if (t.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
@@ -193,7 +193,7 @@ public class TaowuEntity extends PerilBoss {
             }
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ATTACK, SoundSource.HOSTILE, 2.0f, 0.6f);
         }
-        if (--this.chargeCooldown <= 0 && d > 6 * 6 && d < 22 * 22 && this.onGround()) {
+        if (--this.chargeCooldown <= 0 && d > 6 * 6 * this.reach() * this.reach() && d < 22 * 22 * this.reach() * this.reach() && this.onGround()) {
             this.chargeCooldown = 140;
             this.chargeDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.75);
             this.rammed.clear();
@@ -202,14 +202,14 @@ public class TaowuEntity extends PerilBoss {
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
         }
-        if (--this.tailCooldown <= 0 && d < 8 * 8) {
+        if (--this.tailCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.tailCooldown = 100;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
             for (int i = 0; i < 16; i++) {
                 double a = i / 16.0 * Math.PI * 2;
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(a) * 5, this.getY() + 1, this.getZ() + Math.sin(a) * 5, 1, 0, 0, 0, 0);
             }
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0, 1.5, 8.0), e -> e != this && e.isAlive() && e.distanceTo(this) < 8.0)) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0 * this.reach(), 1.5 * this.reach(), 8.0 * this.reach()), e -> e != this && e.isAlive() && e.distanceTo(this) < 8.0 * this.reach())) {
                 if (e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
                     e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
                 }

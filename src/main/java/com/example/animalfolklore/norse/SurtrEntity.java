@@ -60,11 +60,11 @@ public class SurtrEntity extends NorseBoss {
         if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 3.0, this.getZ(), 3, 0.8, 1.5, 0.8, 0.02);
         LivingEntity t = this.getTarget();
         if (t == null) return;
-        if (--this.swing <= 0 && this.inRange(t, 0, 7)) {
+        if (--this.swing <= 0 && this.inRange(t, 0 * this.reach(), 7 * this.reach())) {
             this.swing = 120;
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             Vec3 face = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0), e -> e != this && !(e instanceof MuspelMinionEntity))) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && !(e instanceof MuspelMinionEntity))) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                 if (to.dot(face) > 0.4 && e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) e.igniteForSeconds(6.0f);
             }
