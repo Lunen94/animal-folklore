@@ -1,13 +1,13 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
-    "salt": 7321007,
-    "separation": 10,
-    "spacing": 28
+    "salt": 7321110,
+    "separation": 20,
+    "spacing": 48
   },
   "structures": [
     {
-      "structure": "animalfolklore:surtr_den",
+      "structure": "animalfolklore:yggdrasil",
       "weight": 1
     }
   ]

@@ -52,7 +52,7 @@ public final class Den {
         int stage = state.getValue(MidbossLair.LAIR);
         switch (stage) {
             case MidbossLair.READY -> {
-                Player p = near(level, Vec3.atCenterOf(pos));
+                Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : RADIUS);   // 위그드라실 홀은 홀 안에 들어와야 깨어난다
                 if (p != null && summon(kind, level, pos)) {
                     level.setBlock(pos, state.setValue(MidbossLair.LAIR, MidbossLair.AWAKE), Block.UPDATE_CLIENTS);
                 }
@@ -74,11 +74,11 @@ public final class Den {
         }
     }
 
-    private static Player near(ServerLevel level, Vec3 c) {
+    private static Player near(ServerLevel level, Vec3 c, int radius) {
         for (Player p : level.players()) {
             if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
             double dx = p.getX() - c.x, dz = p.getZ() - c.z;
-            if (dx * dx + dz * dz <= RADIUS * RADIUS && Math.abs(p.getY() - c.y) <= 48) return p;
+            if (dx * dx + dz * dz <= radius * radius && Math.abs(p.getY() - c.y) <= 48) return p;
         }
         return null;
     }

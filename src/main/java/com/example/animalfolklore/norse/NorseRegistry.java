@@ -88,6 +88,16 @@ public final class NorseRegistry {
     public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> SITE_PIECE =
             com.example.animalfolklore.registry.ModStructures.PIECE_TYPES.register("norse_site", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.ContextlessType) NorseSitePiece::new);
 
+    // ---- 위그드라실 (니드호그 던전) ----
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.StructureType<?>, net.minecraft.world.level.levelgen.structure.StructureType<com.example.animalfolklore.norse.ygg.YggdrasilStructure>> YGGDRASIL =
+            com.example.animalfolklore.registry.ModStructures.STRUCTURE_TYPES.register("yggdrasil", () -> () -> com.example.animalfolklore.norse.ygg.YggdrasilStructure.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> YGG_PIECE =
+            com.example.animalfolklore.registry.ModStructures.PIECE_TYPES.register("yggdrasil", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType.ContextlessType) com.example.animalfolklore.norse.ygg.YggdrasilPiece::new);
+    public static final net.neoforged.neoforge.registries.DeferredBlock<com.example.animalfolklore.norse.ygg.YggdrasilAltarBlock> YGG_ALTAR =
+            com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerBlock("yggdrasil_altar", com.example.animalfolklore.norse.ygg.YggdrasilAltarBlock::new,
+                    p -> p.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).noLootTable()
+                            .lightLevel(st -> 10).sound(net.minecraft.world.level.block.SoundType.GILDED_BLACKSTONE));
+
     // ---- 신들의 물건 ----
     private static net.minecraft.world.item.component.ItemAttributeModifiers weapon(String id, double dmg, double speed) {
         return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
@@ -122,11 +132,10 @@ public final class NorseRegistry {
     private static DeferredItem<NorseSummonItem> summon(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> boss, NorseSummonItem.Where where) {
         return ModItems.ITEMS.registerItem(id, p -> new NorseSummonItem(p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC), id, boss, where));
     }
-    public static final DeferredItem<NorseSummonItem> JORMUNGANDR_BAIT = summon("jormungandr_bait", JORMUNGANDR, NorseSummonItem.Where.LAVA);
-    public static final DeferredItem<NorseSummonItem> SURTR_BRAND = summon("surtr_brand", SURTR, NorseSummonItem.Where.GROUND);
     public static final DeferredItem<NorseSummonItem> GLEIPNIR = summon("gleipnir_fragment", FENRIR, NorseSummonItem.Where.GROUND);
     public static final DeferredItem<NorseSummonItem> HEL_CALL = summon("hel_call", HEL, NorseSummonItem.Where.GROUND);
-    public static final DeferredItem<NorseSummonItem> GNAWED_ROOT = summon("gnawed_root", NIDHOGG, NorseSummonItem.Where.GROUND);
+    /** 갉힌 세계수 뿌리: 위그드라실 제단에 바치는 제물 (니드호그는 던전에서만 나온다). */
+    public static final DeferredItem<TooltipItem> GNAWED_ROOT = ModItems.ITEMS.registerItem("gnawed_root", p -> new TooltipItem(p.rarity(net.minecraft.world.item.Rarity.EPIC), "gnawed_root", 2));
     public static final DeferredItem<NorseSummonItem> LOKI_BOND = summon("loki_bond", LOKI, NorseSummonItem.Where.NAGLFAR);
 
     private static DeferredItem<TooltipItem> material(String id) {
@@ -174,7 +183,7 @@ public final class NorseRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, GANGLOT_EGG, GANGLATI_EGG, HEL_WARRIOR_EGG, HRYMR_EGG, MODGUDR_EGG, HEL_DEMON_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
-                JORMUNGANDR_BAIT, SURTR_BRAND, GLEIPNIR, HEL_CALL, GNAWED_ROOT, LOKI_BOND,
+                GLEIPNIR, HEL_CALL, GNAWED_ROOT, LOKI_BOND,
                 JORMUNGANDR_SCALE, SURTR_SHARD, FENRIR_FANG, HEL_CROWN, NIDHOGG_SCALE, LOKI_MASK, NAGLFAR_HELM_ITEM,
                 MJOLNIR, GUNGNIR, ODIN_HELM, ODIN_CLOAK, RETURN_RUNE, ODIN_THRONE_ITEM));
     }

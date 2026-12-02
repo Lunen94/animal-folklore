@@ -186,8 +186,6 @@ def bosses():
                 if c: T.px(x, y, c, 4)
         outline(T, oc)
         return T.img
-    save_item("jormungandr_bait", blob(9621, lambda x, y: ((130, 70, 50) if (x + y) % 4 else (200, 120, 100)) if (x - 7.5) ** 2 / 30 + (y - 9) ** 2 / 20 <= 1 else ((230, 220, 190) if (y < 6 and (abs(x - 3) < 1 or abs(x - 12) < 1)) else None)))
-    save_item("surtr_brand", blob(9622, lambda x, y: ((255, 200, 60) if y < 5 else (60, 30, 24)) if abs(x - y * 0.4 - 4) < 1.4 and 1 <= y <= 14 else None))
     save_item("gleipnir_fragment", blob(9623, lambda x, y: (230, 240, 255) if abs(y - (7.5 + 3 * math.sin(x * 0.8))) < 1.0 and 1 <= x <= 14 else None, (120, 140, 180)))
     save_item("hel_call", blob(9624, lambda x, y: ((140, 20, 20) if abs(math.hypot(x - 7.5, y - 8) - 5) < 1.2 else ((150, 200, 220) if math.hypot(x - 7.5, y - 8) < 2.5 else None))))
     save_item("gnawed_root", blob(9625, lambda x, y: ((110, 80, 50) if (x + y) % 3 else (80, 56, 34)) if abs(x - (7.5 + 2 * math.sin(y * 0.6))) < 2 - y * 0.08 and 1 <= y <= 14 else None))
@@ -224,8 +222,6 @@ def bosses():
 
     def shapeless(name, ings, result):
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ings, "result": {"id": result, "count": 1}})
-    shapeless("jormungandr_bait", ["minecraft:beef", "minecraft:beef", "minecraft:beef", "minecraft:leather", f"{NS}:hel_bone", f"{NS}:muspel_ember", "minecraft:string"], f"{NS}:jormungandr_bait")
-    shapeless("surtr_brand", [f"{NS}:muspel_ember", f"{NS}:muspel_ember", f"{NS}:muspel_ember", f"{NS}:muspel_ember", "minecraft:blaze_rod", "minecraft:blaze_rod", f"{NS}:skoll_fur"], f"{NS}:surtr_brand")
     shapeless("gleipnir_fragment", [f"{NS}:skoll_fur", f"{NS}:hati_fur", f"{NS}:ovinnik_fur", "minecraft:string", "minecraft:feather", "minecraft:cod", "minecraft:stone"], f"{NS}:gleipnir_fragment")
     shapeless("hel_call", [f"{NS}:garm_collar", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", "minecraft:soul_torch"], f"{NS}:hel_call")
     shapeless("gnawed_root", [f"{NS}:jormungandr_scale", f"{NS}:surtr_shard", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bone_block"], f"{NS}:gnawed_root")
@@ -236,12 +232,6 @@ def bosses():
         "entity.animalfolklore.fenrir": ("펜리르", "Fenrir"), "entity.animalfolklore.hel": ("헬", "Hel"),
         "entity.animalfolklore.nidhogg": ("니드호그", "Níðhöggr"), "entity.animalfolklore.loki": ("로키", "Loki"),
         "block.animalfolklore.naglfar_helm": ("나글파르의 키", "Naglfar's Helm"),
-        "item.animalfolklore.jormungandr_bait": ("황소 머리 미끼", "Ox-head Bait"),
-        "tooltip.animalfolklore.jormungandr_bait.0": ("네더 용암 곁(12블록 안)에서 쓰면 요르문간드가 솟는다", "Use within 12 blocks of Nether lava to raise Jörmungandr"),
-        "tooltip.animalfolklore.jormungandr_bait.1": ("토르가 세계뱀을 낚을 때 쓴 미끼", "The bait Thor used to fish the World Serpent"),
-        "item.animalfolklore.surtr_brand": ("무스펠의 불씨 지팡이", "Muspel Brand"),
-        "tooltip.animalfolklore.surtr_brand.0": ("네더에서 쓰면 수르트를 불러낸다", "Use in the Nether to call Surtr"),
-        "tooltip.animalfolklore.surtr_brand.1": ("무스펠헤임의 불이 아직 꺼지지 않았다", "Muspelheim's fire still burns in it"),
         "item.animalfolklore.gleipnir_fragment": ("글레이프니르 조각", "Gleipnir Fragment"),
         "tooltip.animalfolklore.gleipnir_fragment.0": ("네더에서 쓰면 묶여 있던 펜리르가 풀려난다", "Use in the Nether and the bound Fenrir breaks free"),
         "tooltip.animalfolklore.gleipnir_fragment.1": ("고양이 발소리·물고기 숨결·새 침으로 엮었다는 끈", "Woven from a cat's footfall, a fish's breath and a bird's spittle"),
@@ -249,8 +239,8 @@ def bosses():
         "tooltip.animalfolklore.hel_call.0": ("네더에서 쓰면 저승의 여왕 헬이 나타난다", "Use in the Nether to summon Hel, queen of the dead"),
         "tooltip.animalfolklore.hel_call.1": ("가름의 목줄을 고리 삼아 묶었다", "Bound with Garmr's collar"),
         "item.animalfolklore.gnawed_root": ("갉힌 세계수 뿌리", "Gnawed World-root"),
-        "tooltip.animalfolklore.gnawed_root.0": ("네더에서 쓰면 니드호그가 뿌리를 쫓아온다", "Use in the Nether; Níðhöggr comes for the root"),
-        "tooltip.animalfolklore.gnawed_root.1": ("요르문간드의 비늘과 수르트의 검 조각이 있어야 만든다", "Made with Jörmungandr's scale and Surtr's shard"),
+        "tooltip.animalfolklore.gnawed_root.0": ("네더의 위그드라실 제단에 바치면 뿌리 방이 열린다", "Offer at Yggdrasil's altar in the Nether to open the root chamber"),
+        "tooltip.animalfolklore.gnawed_root.1": ("수르트와 요르문간드를 둘 다 쓰러뜨린 뒤에만 받는다", "Accepted only after Surtr and Jörmungandr both fall"),
         "item.animalfolklore.loki_bond": ("로키의 결박", "Loki's Bond"),
         "tooltip.animalfolklore.loki_bond.0": ("나글파르의 키 12블록 안에서 쓰면 로키가 배에 오른다", "Use within 12 blocks of Naglfar's helm and Loki boards the ship"),
         "tooltip.animalfolklore.loki_bond.1": ("펜리르의 송곳니와 헬의 왕관이 있어야 만든다", "Made with Fenrir's fang and Hel's crown"),

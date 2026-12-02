@@ -1,8 +1,0 @@
-{
-  "type": "animalfolklore:midboss_den",
-  "kind": 6,
-  "biomes": "#animalfolklore:has_structure/jormungandr_den",
-  "step": "surface_structures",
-  "terrain_adaptation": "none",
-  "spawn_overrides": {}
-}
