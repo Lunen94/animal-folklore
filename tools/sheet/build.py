@@ -932,7 +932,8 @@ _wsz.column_dimensions["B"].width = 1.5
 for _cc in range(3, _maxcol + 1):
     _wsz.column_dimensions[get_column_letter(_cc)].width = 2.6
 _wsz.freeze_panes = "C2"
-_sc.stack(_sc.make(ORDER, ents, lambda m: M[m][0]))   # 대화창에 올릴 그림 (size/크기비교.png)
+_sc.stack(_sc.make(ORDER, ents, lambda m: M[m][0]))
+__import__("json").dump({m: M[m][0] for m in ORDER}, open(__import__("os").path.join(_sc._HERE, "grades.json"), "w", encoding="utf-8"), ensure_ascii=False)   # 대화창에 올릴 그림 (size/크기비교.png)
 wb.move_sheet("크기 비교", offset=-(len(wb.sheetnames) - 1 - wb.sheetnames.index("몬스터") - 1))
 
 # ------------------------------------------------------------------ 열 너비·줄 높이 자동 맞춤 (개요 시트 제외)

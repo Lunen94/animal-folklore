@@ -17,13 +17,18 @@ src = open(os.path.join(ROOT, "src/main/java/com/example/animalfolklore/compat/j
 import re
 for m in re.finditer(r'Map\.entry\("([a-z_]+)", new Info\(Tier\.([A-Z_]+)', src):
     TIER[m.group(1)] = m.group(2)
+_KO = {"신급": "GOD", "사방신급": "GUARDIAN", "중간보스급": "MIDBOSS", "상급 엘리트급": "UPPER_ELITE", "엘리트급": "ELITE", "일반급": "NORMAL", "동물": None}
+for _id, _g in json.load(open(os.path.join(ROOT, "tools/sheet/grades.json"), encoding="utf-8")).items():
+    TIER[_id] = _KO[_g]   # 정리표 등급이 기준
 TIER["raiju_wolf"] = TIER.get("raiju")   # 변신한 라이주
 TIER["ghoul_revealed"] = TIER.get("ghoul")   # 정체를 드러낸 구울
+TIER["thor_armored"] = TIER.get("thor")
+TIER["gumiho_fox"] = TIER.get("gumiho")
 TK = {"GOD": ("신급", (200, 90, 220)), "GUARDIAN": ("사방신급", (190, 40, 40)), "MIDBOSS": ("중간보스", (215, 140, 20)),
       "UPPER_ELITE": ("상급 엘리트", (190, 170, 20)), "ELITE": ("엘리트", (30, 160, 190)), "NORMAL": ("일반", (90, 90, 90)), None: ("생물", (90, 120, 90))}
 
 def name(i):
-    return {"steve": "스티브", "raiju": "라이주 (족제비)", "raiju_wolf": "라이주 (늑대)", "ghoul": "구울 (하이에나 둔갑)", "ghoul_revealed": "구울 (정체)"}.get(i) or lang.get("entity.animalfolklore." + i, i)
+    return {"steve": "스티브", "raiju": "라이주 (족제비)", "raiju_wolf": "라이주 (늑대)", "ghoul": "구울 (하이에나 둔갑)", "ghoul_revealed": "구울 (정체)", "thor_armored": "토르 (갑옷)", "gumiho_fox": "구미호 (여우)"}.get(i) or lang.get("entity.animalfolklore." + i, i)
 
 def load(i, scale):
     im = Image.open(os.path.join(SRC, i + ".png")).convert("RGBA")
@@ -88,16 +93,20 @@ def panel(title, ids, scale, max_w):
 
 all_ids = [i for i in chart if i != "steve"]
 BIG_ELITE = {"umibozu"}   # 엘리트지만 몸집이 커서 큰 판에
-small = [i for i in all_ids if TIER.get(i) in (None, "NORMAL", "ELITE") and i not in BIG_ELITE]
+normal = [i for i in all_ids if TIER.get(i) == "NORMAL"]
+elite = [i for i in all_ids if TIER.get(i) == "ELITE" and i not in BIG_ELITE]
+beasts = [i for i in all_ids if TIER.get(i) is None]
 upper = [i for i in all_ids if TIER.get(i) == "UPPER_ELITE"]
 HUGE_MID = {"kraken", "aspidochelone"}   # 중간보스지만 아주 커서 큰 판에
 mid = [i for i in all_ids if TIER.get(i) == "MIDBOSS" and i not in HUGE_MID]
 big = [i for i in all_ids if TIER.get(i) in ("GUARDIAN", "GOD") or i in BIG_ELITE or i in HUGE_MID]
 MAXW = 2600
-panels = [panel("일반 · 엘리트 · 바다 생물", small, 2.0, MAXW),
+panels = [panel("일반급", normal, 2.0, MAXW),
+          panel("엘리트급", elite, 2.0, MAXW),
+          panel("동물·생물", beasts, 2.0, MAXW),
           panel("상급 엘리트", upper, 2.0, MAXW),
           panel("중간보스", mid, 1.0, MAXW),
-          panel("큰 몹: 우미보즈 · 크라켄 · 아스피도켈론(현무의 중간보스) · 사방신급 · 신급", big, 0.5, MAXW)]
+          panel("큰 몹: 우미보즈 · 크라켄 · 아스피도켈론 · 사방신급 · 신급", big, 0.5, MAXW)]
 W = max(p.width for p in panels) + 40
 title_h = 90
 final = Image.new("RGB", (W, title_h + sum(p.height + 30 for p in panels)), (255, 255, 255))

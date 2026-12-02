@@ -43,3 +43,4 @@ tools/sheet/*.xlsx
 tools/__pycache__/
 __pycache__/
 tools/sheet/size/
+tools/sheet/grades.json
