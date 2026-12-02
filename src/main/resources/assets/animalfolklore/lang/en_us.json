@@ -1516,5 +1516,8 @@
   "item.animalfolklore.svadilfari_spawn_egg": "Svaðilfari Spawn Egg",
   "message.animalfolklore.hundun.laugh": "Hundun laughs at the sky… your head spins",
   "message.animalfolklore.taowu.berserk": "Taowu heeds nothing — it will fight to the death (attack and speed up)",
-  "message.animalfolklore.taotie.cower": "Taotie grovels before the strong (takes 1.5x damage for now)"
+  "message.animalfolklore.taotie.cower": "Taotie grovels before the strong (takes 1.5x damage for now)",
+  "message.animalfolklore.humbaba.heard": "Humbaba heard that! The forest's guardian is coming",
+  "message.animalfolklore.humbaba.glare": "Humbaba's eyes flash — look away!",
+  "message.animalfolklore.humbaba.petrified": "You met Humbaba's gaze and froze"
 }

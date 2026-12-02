@@ -105,7 +105,28 @@ def humbaba():
     paint(T, 0, 16, 10, 12, 6, lambda k, x, y, w, h: MOSS if (k == "south" and (x + y) % 3 == 0) else (SKIN if (x * 3 + y) % 5 else SKIN_D))
     paint(T, 32, 16, 4, 13, 4, lambda k, x, y, w, h: MANE if y < 3 else (SKIN if (x + y) % 4 else SKIN_D))
     paint(T, 48, 16, 4, 3, 4, lambda k, x, y, w, h: (30, 24, 20) if (k == "north" or y == 2) else SKIN_D)
-    paint(T, 64, 16, 5, 12, 5, lambda k, x, y, w, h: (60, 40, 24) if y >= 11 else (MANE if y > 6 else SKIN_D))
+    SCALE, SCALE_D, CLAW, HORN, HORN_D = (210, 170, 70), (170, 130, 50), (40, 34, 30), (226, 214, 180), (170, 150, 110)
+    SNAKE, SNAKE_D = (90, 120, 60), (50, 76, 40)
+    # 독수리 다리: 위는 털, 아래는 누런 비늘
+    paint(T, 64, 16, 5, 10, 5, lambda k, x, y, w, h: (MANE if y < 4 else (SCALE if (x + y) % 2 else SCALE_D)))
+    paint(T, 88, 16, 6, 2, 6, lambda k, x, y, w, h: CLAW if (k == "north" and x % 2 == 0) or (k == "up" and y == 0) else (SCALE if (x + y) % 2 else SCALE_D))
+    paint(T, 88, 26, 2, 2, 3, lambda k, x, y, w, h: CLAW if k == "south" else SCALE_D)
+    # 소뿔: 뿌리는 짙고 끝은 상아빛
+    paint(T, 64, 0, 4, 2, 2, lambda k, x, y, w, h: HORN_D if (k in ("east", "west") or (x + y) % 3 == 0) else HORN)
+    paint(T, 80, 0, 2, 4, 2, lambda k, x, y, w, h: (60, 50, 40) if (k == "up" or y == 0) else (HORN if y < 3 else HORN_D))
+    # 뱀 꼬리: 등은 짙은 비늘, 배는 밝은 띠
+    def snake(k, x, y, w, h):
+        if k == "down": return (200, 190, 130) if y % 2 else (170, 160, 100)
+        return SNAKE if (x + y) % 2 else SNAKE_D
+    paint(T, 0, 36, 3, 3, 8, snake)
+    paint(T, 24, 36, 2, 2, 7, snake)
+    def shead(k, x, y, w, h):
+        if k == "south":                                           # 꼬리 끝(뒤쪽)이 뱀의 얼굴
+            if y == 0 and x in (0, 2): return (250, 210, 40)
+            if y == 2: return (120, 20, 20) if x == 1 else SNAKE_D
+            return SNAKE
+        return snake(k, x, y, w, h)
+    paint(T, 44, 36, 3, 3, 4, shead)
     save(T, "humbaba")
 
 
@@ -242,6 +263,9 @@ LANG_KO = {
     "message.animalfolklore.humbaba.woken": "숲의 나무를 베자 훔바바가 깨어났다!",
     "message.animalfolklore.humbaba.aura": "훔바바의 광휘를 한 겹 벗겼다 (남은 광휘 %s)",
     "message.animalfolklore.humbaba.bare": "일곱 광휘를 모두 벗겼다! 이제 훔바바가 다친다",
+    "message.animalfolklore.humbaba.heard": "훔바바가 그 소리를 들었다! 숲의 수호자가 다가온다",
+    "message.animalfolklore.humbaba.glare": "훔바바의 눈이 번뜩인다 — 눈을 돌려라!",
+    "message.animalfolklore.humbaba.petrified": "훔바바의 눈을 보고 몸이 굳었다",
     "message.animalfolklore.garuda.amrita": "가루다가 불사의 감로를 마셨다!",
     "subtitles.animalfolklore.hundun.song": "혼돈이 노래함",
     "subtitles.animalfolklore.peril.roar": "흉수가 포효함",
@@ -280,6 +304,9 @@ LANG_EN = {
     "message.animalfolklore.humbaba.woken": "You cut the forest's trees, and Humbaba awakens!",
     "message.animalfolklore.humbaba.aura": "You stripped one of Humbaba's auras (%s left)",
     "message.animalfolklore.humbaba.bare": "All seven auras are gone! Now Humbaba can be hurt",
+    "message.animalfolklore.humbaba.heard": "Humbaba heard that! The forest's guardian is coming",
+    "message.animalfolklore.humbaba.glare": "Humbaba's eyes flash — look away!",
+    "message.animalfolklore.humbaba.petrified": "You met Humbaba's gaze and froze",
     "message.animalfolklore.garuda.amrita": "Garuda drinks the nectar of immortality!",
     "subtitles.animalfolklore.hundun.song": "Hundun sings",
     "subtitles.animalfolklore.peril.roar": "Beast roars",

@@ -1516,5 +1516,8 @@
   "item.animalfolklore.svadilfari_spawn_egg": "스바딜파리 생성 알",
   "message.animalfolklore.hundun.laugh": "혼돈이 하늘을 보고 웃는다… 머리가 어지럽다",
   "message.animalfolklore.taowu.berserk": "도올이 아무 말도 듣지 않는다 — 죽을 때까지 싸울 기세다 (공격·속도 증가)",
-  "message.animalfolklore.taotie.cower": "도철이 강한 자 앞에 엎드려 굽신댄다 (지금 받는 피해 1.5배)"
+  "message.animalfolklore.taotie.cower": "도철이 강한 자 앞에 엎드려 굽신댄다 (지금 받는 피해 1.5배)",
+  "message.animalfolklore.humbaba.heard": "훔바바가 그 소리를 들었다! 숲의 수호자가 다가온다",
+  "message.animalfolklore.humbaba.glare": "훔바바의 눈이 번뜩인다 — 눈을 돌려라!",
+  "message.animalfolklore.humbaba.petrified": "훔바바의 눈을 보고 몸이 굳었다"
 }
