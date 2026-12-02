@@ -390,8 +390,12 @@ public final class SizeChart {
         double[] world = {1e9, -1e9, 1e9, -1e9, 1e9, -1e9};   // x, y, z 범위 (월드, 블록)
         java.util.Set<String> hidden = new java.util.HashSet<>();
         hiddenPaths(root, "", hidden);
+        java.util.Map<String, double[]> groups = new java.util.LinkedHashMap<>();   // 부위 판정용: 경로 앞 두 단계마다 상자
         root.visit(pose, (p, path, index, cube) -> {
             for (String h : hidden) if (path.equals(h) || path.startsWith(h + "/")) return;   // 숨긴 부분 (예: 라이주 족제비/늑대)
+            String[] seg = path.split("/");
+            String gk = seg.length > 2 ? "/" + seg[1] + "/" + seg[2] : path;
+            double[] g = groups.computeIfAbsent(gk, k -> new double[]{1e9, -1e9, 1e9, -1e9, 1e9, -1e9});
             Matrix4f m = p.pose();
             for (ModelPart.Polygon poly : cube.polygons) {
                 ModelPart.Vertex[] vs = poly.vertices();
@@ -401,6 +405,8 @@ public final class SizeChart {
                     world[0] = Math.min(world[0], w.x); world[1] = Math.max(world[1], w.x);
                     world[2] = Math.min(world[2], w.y); world[3] = Math.max(world[3], w.y);
                     world[4] = Math.min(world[4], w.z); world[5] = Math.max(world[5], w.z);
+                    g[0] = Math.min(g[0], w.x); g[1] = Math.max(g[1], w.x); g[2] = Math.min(g[2], w.y); g[3] = Math.max(g[3], w.y);
+                    g[4] = Math.min(g[4], w.z); g[5] = Math.max(g[5], w.z);
                     Vector3f c = cam.transformPosition(w, new Vector3f());
                     q[i] = new float[]{c.x, c.y, c.z, vs[i].u(), vs[i].v(), w.x, w.y, w.z};
                 }
@@ -438,6 +444,17 @@ public final class SizeChart {
             }
         }
         ImageIO.write(img, "png", file);
+        // 부위 상자 (블록, 몸 기준: 앞 = -z, 위 = +y, 발 = y 0)
+        try (PrintWriter w = new PrintWriter(new File(file.getParentFile(), e.id + ".parts.json"), "UTF-8")) {
+            StringBuilder sb = new StringBuilder("[");
+            for (var en : groups.entrySet()) {
+                double[] g = en.getValue();
+                if (g[0] > g[1]) continue;
+                if (sb.length() > 1) sb.append(",");
+                sb.append(String.format(java.util.Locale.ROOT, "{\"n\":\"%s\",\"b\":[%.3f,%.3f,%.3f,%.3f,%.3f,%.3f]}", en.getKey(), g[0], g[2], g[4], g[1], g[3], g[5]));
+            }
+            w.print(sb.append("]"));
+        }
         int groundPx = (int) Math.round((groundCam.y - minY) * PPB) + pad;
         return new double[]{world[1] - world[0], world[5] - world[4], world[3], world[2], groundPx, H};
     }
