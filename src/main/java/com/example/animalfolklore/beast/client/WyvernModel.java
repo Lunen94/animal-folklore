@@ -21,7 +21,7 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("wyvern"), "main");
 
     private final ModelPart body, neck, neck2, head, jaw, tail1, tail2, tail3, tail4;
-    private final ModelPart lWing, lFore, rWing, rFore, lInner, lMem, rInner, rMem, lFinger, rFinger;
+    private final ModelPart lWing, lFore, rWing, rFore, lInner, lMem, rInner, rMem, lFinger, rFinger, lFold, rFold;
     private final ModelPart lThigh, lShin, lFoot, rThigh, rShin, rFoot;
 
     public WyvernModel(ModelPart root) {
@@ -46,6 +46,8 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         this.rInner = this.rWing.getChild("r_inner");
         this.rFinger = this.rFore.getChild("r_finger");
         this.rMem = this.rFinger.getChild("r_mem");
+        this.lFold = this.body.getChild("l_fold");
+        this.rFold = this.body.getChild("r_fold");
         this.lThigh = all.getChild("l_thigh");
         this.lShin = this.lThigh.getChild("l_shin");
         this.lFoot = this.lShin.getChild("l_foot");
@@ -128,6 +130,18 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
                 PartPose.offset(-14.0f, 0.0f, 0.0f));
         rfi.addOrReplaceChild("r_mem", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2.0f, 0.0f, 1.0f, 16.0f, 1.0f, 16.0f), PartPose.ZERO);
 
+        // 땅에서 접은 날개: 옆구리에 세워 붙인 날개막 + 위 모서리의 날개 손가락뼈 (끝이 어깨 위로 솟는다)
+        for (int side = 0; side < 2; side++) {
+            float sx = side == 0 ? 6.3f : -7.3f;
+            CubeListBuilder fold = CubeListBuilder.create().texOffs(40, 100).addBox(0.0f, -1.0f, 0.0f, 1.0f, 9.0f, 16.0f);
+            if (side == 1) fold.mirror();
+            PartDefinition f = body.addOrReplaceChild(side == 0 ? "l_fold" : "r_fold", fold,
+                    PartPose.offsetAndRotation(sx, -7.0f, -7.0f, 0.12f, 0.0f, side == 0 ? -0.18f : 0.18f));
+            f.addOrReplaceChild("rod", CubeListBuilder.create().texOffs(76, 100).addBox(-0.5f, -2.0f, -1.0f, 2.0f, 2.0f, 16.0f), PartPose.ZERO);
+            f.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(28, 96).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
+                    PartPose.offsetAndRotation(0.5f, -1.5f, 0.0f, -0.5f, 0.0f, 0.0f));
+        }
+
         // 뒷다리 둘
         for (int side = 0; side < 2; side++) {
             String p = side == 0 ? "l_" : "r_";
@@ -152,8 +166,10 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         // 땅에서는 날개막을 손가락에 붙여 접는다 (하늘에서만 편다)
         boolean air = st == 1;
         for (ModelPart m : new ModelPart[] {this.lInner, this.lMem, this.rInner, this.rMem}) {
-            m.visible = air;   // 땅에선 막을 손가락에 말아 붙여 보이지 않게
+            m.visible = air;   // 땅에선 펼친 막 대신 옆구리에 접은 날개를 보인다
         }
+        this.lFinger.visible = this.rFinger.visible = air;
+        this.lFold.visible = this.rFold.visible = !air;
         // 머리: 바라보는 쪽으로, 물 때 아래턱이 열린다
         this.neck.xRot = -0.55f + (st == 1 ? -0.1f : 0.0f);
         this.neck2.xRot = 0.4f + atk * 0.5f;

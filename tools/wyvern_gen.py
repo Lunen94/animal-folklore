@@ -38,9 +38,14 @@ def wyvern():
 
     def head(k, x, y, w, h):
         if k == "north":
-            if y == 1 and x in (0, 1, 2, 5, 6, 7): return SCD                              # 눈두덩
-            if y == 2 and x in (1, 2, 5, 6): return EYE                                    # 독기 어린 눈
-            if y == 3 and x in (1, 6): return (20, 24, 10)                                 # 세로 동공
+            if y == 0 and x in (0, 1, 2, 5, 6, 7): return SCD                              # 눈두덩 (주둥이 위로 보이는 줄)
+            if y == 1 and x in (0, 1, 6, 7): return EYE                                    # 앞에서 보이는 눈
+            if y == 1 and x in (2, 5): return (20, 24, 10)
+        if k in ("west", "east"):                                                          # 옆얼굴의 큰 눈 (서쪽은 x 큰 쪽이 앞, 동쪽은 작은 쪽)
+            fx = (w - 1 - x) if k == "west" else x
+            if y == 0 and 1 <= fx <= 4: return SCD                                         # 눈두덩
+            if y in (1, 2) and 1 <= fx <= 4: return (20, 24, 10) if fx == 2 else EYE       # 노란 눈 + 세로 동공
+            if y == 3 and 2 <= fx <= 3: return SCD
         if k == "bottom": return BELLY_D
         return scl(x, y)
     paint(T, 0, 32, 8, 7, 9, head)
@@ -52,7 +57,7 @@ def wyvern():
     paint(T, 24, 48, 4, 8, 4, lambda k, x, y, w, h: scl(x + 1, y))                                                                                         # 정강이
     paint(T, 40, 48, 5, 2, 7, lambda k, x, y, w, h: (BONE if (k == "north" and x % 2 == 0) else (BONE_D if k == "bottom" else scl(x, y))))                 # 발 + 발톱
     paint(T, 64, 48, 12, 3, 3, lambda k, x, y, w, h: scl(x, y))                                                                                            # 날개 위팔
-    paint(T, 94, 48, 14, 2, 2, lambda k, x, y, w, h: BONE if (x + y) % 5 else BONE_D)                                                                       # 날개 아래팔뼈
+    paint(T, 94, 48, 14, 2, 2, lambda k, x, y, w, h: SCL if x in (0, 13) else scl(x, y))                                                                   # 날개 아래팔·손가락: 위팔과 같은 비늘 가죽
 
     def membrane(k, x, y, w, h, scallop):
         if k in ("top", "bottom"):
@@ -68,6 +73,16 @@ def wyvern():
         paint(T, u, 82, w, hh, 8, lambda k, x, y, ww, h: (BELLY_D if k == "bottom" else scl(x, y)))
     paint(T, 0, 96, 6, 1, 8, lambda k, x, y, w, h: VENOM if (x + y) % 3 else (60, 150, 40))                                # 독침 날
     paint(T, 0, 106, 1, 6, 8, lambda k, x, y, w, h: VENOM if (x + y) % 3 else (60, 150, 40))
+    def fold(k, x, y, w, h):                                                               # 접은 날개막 1x9x16: 아래 가장자리가 물결로 파인다
+        if k in ("west", "east"):
+            cut = int(2.2 * abs(math.sin(x * 0.6)))
+            if y >= h - cut: return None
+            if y == 0: return MEM_D
+            if (x + (y // 3)) % 6 == 0: return VEIN                                         # 접힌 주름마다 핏줄
+            return MEM if (x * 3 + y) % 7 else MEM_D
+        return MEM_D
+    paint(T, 40, 100, 1, 9, 16, fold)
+    paint(T, 76, 100, 2, 2, 16, lambda k, x, y, w, h: SCL if (x + y) % 4 == 0 else scl(x, y))                              # 접은 날개 손가락
     paint(T, 28, 96, 1, 3, 1, lambda k, x, y, w, h: BONE if y < 2 else BONE_D)                                              # 등 가시
     save(T, "wyvern")
 

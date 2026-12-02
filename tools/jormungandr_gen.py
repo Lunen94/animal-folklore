@@ -14,8 +14,9 @@ CYAN, PURPLE, PINK = (90, 240, 250), (150, 60, 200), (236, 110, 150)
 
 
 def scale(x, y):
-    """비늘: 무늬 없이 검푸른 바탕, 드문드문 금빛 틈 (줄무늬 없음)."""
-    return GOLD if _R.random() < 0.025 else NAVY
+    """비늘: 검푸른 바탕, 드문드문 금빛 틈과 밝은 비늘 (줄무늬 없음)."""
+    r = _R.random()
+    return GOLD if r < 0.025 else NAVY_L if r < 0.09 else NAVY
 
 
 def belly(x, y):
@@ -61,6 +62,8 @@ def main():
     # 꼬리 갈퀴 (분홍, 결 무늬), 꼬리 끝, 볏
     paint(T, 0, 72, 1, 10, 10, lambda k, x, y, fw, fh: PINK)
     body(T, 24, 72, 4, 4, 8)
+    for (u, w) in ((0, 8), (40, 6), (76, 4)):                                             # 길게 이어지는 몸통 마디 셋 (굵기별)
+        body(T, u, 96, w, w, 10)
     paint(T, 48, 72, 1, 6, 8, lambda k, x, y, fw, fh: RED if y < 3 else RED_D)
     T.img.save(os.path.join(A, "textures", "entity", "jormungandr.png"))
     # 아홉 걸음의 맹독 아이콘 18x18: 녹색 독방울 + 발자국 셋
