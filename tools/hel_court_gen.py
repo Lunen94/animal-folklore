@@ -55,8 +55,17 @@ def modgudr():
     skin, hide, hair = (176, 150, 132), (96, 70, 50), (200, 200, 196)
     humanoid(T, skin, eyes((220, 50, 40), 3, mouth=(80, 30, 30)), hair, hide, tone(hide, -14), skin, skin, hide, (60, 44, 32), belt=(70, 50, 30))
     fill(T, 0, 32, 9, 14, 7, hair, 3, -30)                 # 헝클어진 흰 머리
-    fill(T, 32, 32, 1, 12, 1, (90, 66, 40))
-    fill(T, 36, 32, 1, 4, 4, (180, 184, 190), 3, -30)
+    # 수염 도끼 (바이킹 도끼): 나무 자루에 가죽 감개, 쇠 소켓, 아래로 늘어진 날
+    paint(T, 32, 32, 1, 14, 1, lambda k, x, y, w, h: (70, 52, 40) if y >= 10 else (120, 82, 48) if (y % 5) else (104, 70, 40))
+    paint(T, 36, 32, 2, 3, 2, lambda k, x, y, w, h: (70, 72, 80) if y != 1 else (150, 120, 60))
+    def blade(k, x, y, w, h):
+        if k not in ("west", "east"): return None                   # 두께 쪽은 비운다 (네모 테두리 방지)
+        t = (w - 1 - x) if k == "east" else x                        # 소켓에서 떨어진 칸 수 (서쪽 면은 오른쪽 끝, 동쪽 면은 왼쪽 끝이 날 끝)
+        top, bot = 2.0 - t * 0.45, 3.2 + t * 0.75                    # 위는 곧고 아래로 수염처럼 늘어진다
+        if y < top or y > bot: return None
+        if t >= w - 1.2: return (226, 230, 236)                      # 벼린 날 끝
+        return (150, 156, 166) if (y - top) > 0.6 else (110, 114, 124)
+    paint(T, 44, 32, 1, 7, 6, blade)
     fill(T, 32, 48, 9, 6, 5, (110, 84, 60))
     save(T, "modgudr")
 

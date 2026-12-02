@@ -40,7 +40,7 @@ public class TrollModel extends EntityModel<LegendRenderState> {
                 PartPose.offsetAndRotation(0.0f, -12.0f, 3.0f, 0.3f, 0.0f, 0.0f));
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(48, 0).addBox(-4.0f, -7.0f, -6.0f, 8.0f, 7.0f, 7.0f)
-                        .texOffs(78, 0).addBox(-1.0f, -4.0f, -9.0f, 2.0f, 5.0f, 3.0f),
+                        .texOffs(78, 0).addBox(-1.0f, -4.0f, -8.5f, 2.0f, 5.0f, 3.0f)   /* 코: 머리 속으로 반 칸 박아 앞면 겹침(깜빡임) 없앰 */,
                 PartPose.offsetAndRotation(0.0f, -13.0f, -3.0f, -LEAN, 0.0f, 0.0f));
         head.addOrReplaceChild("right_tusk", CubeListBuilder.create().texOffs(88, 0).addBox(-0.5f, -3.0f, -0.5f, 1.0f, 3.0f, 1.0f),
                 PartPose.offset(-2.5f, 0.0f, -5.5f));

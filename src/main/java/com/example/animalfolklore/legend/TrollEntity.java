@@ -161,7 +161,11 @@ public class TrollEntity extends Monster {
     }
 
     /** 돌이 되어 쓰러진다. 그 자리에 이끼 낀 바위가 남는다. */
+    private boolean petrified;
+
     private void petrify(ServerLevel level) {
+        if (this.isDeadOrDying() || this.petrified) return;   // 한 번만 (쓰러지는 동안 다시 돌이 되며 바위를 쌓아 올리던 문제)
+        this.petrified = true;
         BlockPos at = this.blockPosition();
         for (BlockPos p : new BlockPos[] {at, at.above(), at.east(), at.north().above(0)}) {
             if (level.getBlockState(p).canBeReplaced()) {
@@ -173,8 +177,6 @@ public class TrollEntity extends Monster {
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(24))) {
             p.displayClientMessage(Component.translatable("message.animalfolklore.troll.stone").withStyle(ChatFormatting.GRAY), true);
         }
-        // 고정된 바위 속에 끼지 않도록 위로 옮긴 뒤 쓰러뜨린다
-        this.setPos(this.getX(), this.getY() + 2.0, this.getZ());
         this.hurtServer(level, this.damageSources().genericKill(), Float.MAX_VALUE);
     }
 

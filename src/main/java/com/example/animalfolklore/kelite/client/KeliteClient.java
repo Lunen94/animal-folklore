@@ -43,7 +43,7 @@ public final class KeliteClient {
         event.registerEntityRenderer(KeliteRegistry.HATI.get(), ctx -> new EliteRenderer<>(ctx, new BigDogModel(ctx.bakeLayer(BigDogModel.layer("hati"))), "hati", 0.6f, 1.3f, true));
         event.registerEntityRenderer(KeliteRegistry.BUNYIP.get(), ctx -> new EliteRenderer<>(ctx, new BigDogModel(ctx.bakeLayer(BigDogModel.layer("bunyip"))), "bunyip", 0.6f, 1.5f, false));
         event.registerEntityRenderer(KeliteRegistry.POOKA.get(), ctx -> new EliteRenderer<>(ctx, new PookaModel(ctx.bakeLayer(PookaModel.LAYER)), "pooka", 0.7f, 1.0f, false));
-        event.registerEntityRenderer(KeliteRegistry.GU.get(), ctx -> new EliteRenderer<>(ctx, new GuModel(ctx.bakeLayer(GuModel.LAYER)), "gu", 0.6f, 1.0f, false));
+        event.registerEntityRenderer(KeliteRegistry.GU.get(), ctx -> new EliteRenderer<>(ctx, new GuModel(ctx.bakeLayer(GuModel.LAYER)), "gu", 1.2f, 2.0f, false));
         event.registerEntityRenderer(KeliteRegistry.KRAMPUS.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.KRAMPUS)), Kind.KRAMPUS), "krampus", 0.5f, 1.15f, false));
         event.registerEntityRenderer(KeliteRegistry.CURUPIRA.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.CURUPIRA)), Kind.CURUPIRA), "curupira", 0.5f, 0.85f, false));
         event.registerEntityRenderer(KeliteRegistry.ASWANG.get(), AswangRenderer::new);

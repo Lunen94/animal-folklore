@@ -174,11 +174,12 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(44, 32).addBox(-1, -12, -0.5f, 2, 12, 1), PartPose.offset(0, -1, 0));
             }
             case MODGUDR -> {   // 걀라르브루의 수문장: 헝클어진 긴 머리, 두 손에 도끼
-                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -2, 9, 14, 7), PartPose.ZERO);
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -1.5f, 9, 14, 7), PartPose.ZERO);   // 앞면이 몸·팔 앞면과 겹치지 않게 반 칸 뒤로
                 for (String side : new String[]{"r", "l"}) {
                     PartDefinition arm = root.getChild(side.equals("r") ? "right_arm" : "left_arm");
-                    PartDefinition haft = arm.addOrReplaceChild(side + "_axe", CubeListBuilder.create().texOffs(32, 32).addBox(-0.5f, -9, -0.5f, 1, 12, 1), PartPose.offsetAndRotation(side.equals("r") ? -1 : 1, 9, -1, Mth.HALF_PI, 0, 0));
-                    haft.addOrReplaceChild(side + "_axe_head", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, -1, -4, 1, 4, 4), PartPose.offset(0, -8, 0));
+                    PartDefinition haft = arm.addOrReplaceChild(side + "_axe", CubeListBuilder.create().texOffs(32, 32).addBox(-0.5f, -11, -0.5f, 1, 14, 1), PartPose.offsetAndRotation(side.equals("r") ? -1 : 1, 9, -1, Mth.HALF_PI, 0, 0));
+                    PartDefinition socket = haft.addOrReplaceChild(side + "_axe_socket", CubeListBuilder.create().texOffs(36, 32).addBox(-1, -1.5f, -1, 2, 3, 2), PartPose.offset(0, -9.5f, 0));
+                    socket.addOrReplaceChild(side + "_axe_head", CubeListBuilder.create().texOffs(44, 32).addBox(-0.5f, -3.5f, -6, 1, 7, 6), PartPose.offset(0, 0, -1));   // 수염 도끼날 (모양은 텍스처의 투명으로)
                 }
                 body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(32, 48).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 10, 0));
             }

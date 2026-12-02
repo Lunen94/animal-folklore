@@ -29,20 +29,45 @@ def pooka():
 
 
 def gu():
-    T = Tex(64, 64, 9902)
+    """고독 (GuModel 128x64): 항아리 / 지네·구렁이·두꺼비가 한 몸이 된 독충."""
+    from pattern_lib import soft, shade, spots, vnoise, tone as ptone, mix as pmix
+    T = Tex(128, 64, 9902)
     clay = (150, 90, 60)
     def jar(k, x, y, w, h):
-        if k == "top": return (40, 30, 24) if math.hypot(x - 5.5, y - 5.5) < 3 else noise(clay, x, y)
+        if k == "top": return (40, 30, 24) if math.hypot(x - 5.5, y - 5.5) < 3 else soft(clay, x, y, 6)
         if y in (3, 4) and k != "bottom": return (200, 180, 120)                    # 봉인 끈
-        if k == "north" and 5 <= y <= 9 and 4 <= x <= 7: return (220, 200, 150) if (x + y) % 3 else (180, 30, 30)   # 부적
-        return noise(clay, x, y, 5, -20)
+        if k == "north" and 5 <= y <= 9 and 4 <= x <= 7: return (180, 30, 30) if (x, y) in ((5, 7), (6, 6), (5, 6)) else (220, 200, 150)   # 부적
+        return soft(clay, x, y, 8, 3.0, 9903)
     paint(T, 0, 0, 12, 14, 12, jar)
-    paint(T, 48, 0, 1, 3, 1, lambda k, x, y, w, h: (230, 220, 180))
-    toad = (90, 100, 60)
-    paint(T, 0, 26, 10, 6, 12, lambda k, x, y, w, h: (200, 60, 40) if (x * 5 + y * 3) % 13 == 0 else noise(toad, x, y))
-    paint(T, 44, 26, 4, 1, 1, lambda k, x, y, w, h: (220, 150, 40))
-    paint(T, 0, 44, 8, 5, 6, lambda k, x, y, w, h: (240, 200, 40) if (k == "north" and y == 1 and x in (1, 6)) else ((60, 20, 20) if (k == "north" and y == 3) else noise(toad, x, y)))
-    paint(T, 28, 44, 4, 4, 6, lambda k, x, y, w, h: (40, 40, 30) if (x + y) % 3 == 0 else (120, 110, 60))
+    TOAD, BELLY, WART = (96, 104, 60), (206, 196, 140), (70, 78, 40)
+    PLATE, PLATE_D, LEG = (150, 50, 30), (70, 24, 16), (220, 150, 40)
+    SNAKE, SNAKE_D = (150, 122, 62), (74, 56, 28)
+    def toad(k, x, y, w, h, s=0):
+        if k == "bottom": return soft(BELLY, x, y, 5)
+        c = shade(TOAD, BELLY, k, y, h, 9904 + s, x, 6)
+        if spots(x, y, 4, 0.9, 9905 + s, 0.7): return ptone(WART, 6) if vnoise(x, y, 1.0, s) > 0.5 else WART   # 사마귀
+        return c
+    paint(T, 0, 26, 10, 6, 12, toad)
+    paint(T, 48, 0, 9, 1, 3, lambda k, x, y, w, h: PLATE_D if (k in ("north", "south") or (k == "top" and y == 0)) else soft(PLATE, x, y, 8, 2.0, 9906))   # 지네 등딱지
+    def head(k, x, y, w, h):
+        if k == "north" and y == 3 and 1 <= x <= 6: return (60, 20, 20)            # 넓은 두꺼비 입
+        return toad(k, x, y, w, h, 1)
+    paint(T, 0, 44, 8, 5, 6, head)
+    paint(T, 48, 4, 2, 2, 2, lambda k, x, y, w, h: ((20, 16, 10) if y == 1 and k == "north" else (232, 196, 60)) if k in ("north", "top", "west", "east") else WART)   # 금빛 눈, 가로 눈동자
+    paint(T, 56, 4, 1, 1, 4, lambda k, x, y, w, h: (30, 16, 14) if (k in ("west", "east") and x == 0) or k == "north" else (180, 40, 30))   # 지네 독 집게
+    paint(T, 48, 10, 1, 1, 7, lambda k, x, y, w, h: LEG)                                                # 더듬이
+    paint(T, 66, 4, 4, 1, 1, lambda k, x, y, w, h: ptone(LEG, -30) if (k in ("west",) or x == 0) else LEG)   # 지네 다리
+    paint(T, 72, 0, 3, 3, 6, lambda k, x, y, w, h: toad(k, x, y, w, h, 2))                          # 두꺼비 허벅지
+    paint(T, 90, 0, 3, 1, 4, lambda k, x, y, w, h: soft(BELLY, x, y, 4) if k == "bottom" else toad(k, x, y, w, h, 3))
+    def snake(k, x, y, w, h, s):
+        if k == "bottom": return ptone(BELLY, -14) if y % 2 == 0 else BELLY                  # 배비늘판
+        c = shade(SNAKE, BELLY, k, y, h, 9907 + s, x, 5)
+        along = x if k in ("west", "east") else y
+        ph = (along + (vnoise(x, y, 2.5, s) - 0.5) * 1.6) % 6
+        if (k == "top" and 1 <= ph < 4) or (k in ("west", "east") and 1.5 <= ph < 3.5 and y < h * 0.4): return soft(SNAKE_D, x, y, 4)   # 등 얼룩
+        return c
+    for idx, (w, h, u) in enumerate(((5, 4, 44), (4, 3, 66), (3, 3, 86), (2, 2, 104))):
+        paint(T, u, 26, w, h, 6, lambda k, x, y, fw, fh, idx=idx: snake(k, x, y, fw, fh, idx))
     save(T, "gu")
 
 

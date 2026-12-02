@@ -68,7 +68,7 @@ public final class KeliteRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<CurupiraEntity>> CURUPIRA = mob("curupira", CurupiraEntity::new, MobCategory.CREATURE, 0.6f, 1.6f, 1.4f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<AswangEntity>> ASWANG = mob("aswang", AswangEntity::new, MobCategory.MONSTER, 0.6f, 1.9f, 1.65f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<BunyipEntity>> BUNYIP = mob("bunyip", BunyipEntity::new, MobCategory.MONSTER, 1.4f, 1.6f, 1.3f, false);
-    public static final DeferredHolder<EntityType<?>, EntityType<GuEntity>> GU = mob("gu", GuEntity::new, MobCategory.MONSTER, 1.0f, 1.0f, 0.7f, false);
+    public static final DeferredHolder<EntityType<?>, EntityType<GuEntity>> GU = mob("gu", GuEntity::new, MobCategory.MONSTER, 2.0f, 2.0f, 1.4f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<SkyWolfEntity>> SKOLL = mob("skoll", SkyWolfEntity::new, MobCategory.MONSTER, 1.0f, 1.3f, 1.1f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<SkyWolfEntity>> HATI = mob("hati", SkyWolfEntity::new, MobCategory.MONSTER, 1.0f, 1.3f, 1.1f, true);
 
