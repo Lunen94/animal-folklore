@@ -109,28 +109,51 @@ SHIP_NAMES = {"ship_sailboat": "돛단배", "ship_galleon": "범선", "ship_turt
 
 
 def _ship_png(key):
+    """배를 몹과 같은 카메라(옆으로 62° 돌리고 10° 내려다봄)로 블록마다 그린다. 물선 = 땅."""
+    import math as _m
     d = _nbt.load(os.path.join(ROOT, "src/main/resources/data/animalfolklore/ships", key + ".nbt"))
     pal = [p["Name"] for p in d["Palette"]]
-    pos, st, draft = d["Pos"][2], d["State"][2], int(d["Draft"])
-    cells = {}
-    for p, si in zip(pos, st):
+    draft = int(d["Draft"])
+    blocks = {}
+    for p, si in zip(d["Pos"][2], d["State"][2]):
         v = p & 0xFFFFFFFF
-        x, y, z = ((v >> 20) & 1023) - 512, ((v >> 10) & 1023) - 512, (v & 1023) - 512
         n = pal[si]
-        if n.endswith(":air"): continue
-        if (z, y) not in cells or x > cells[(z, y)][0]: cells[(z, y)] = (x, n)
-    zs = [k[0] for k in cells]; ys = [k[1] for k in cells]
-    z0, z1, y0, y1 = min(zs), max(zs), min(ys), max(ys)
-    W, H = (z1 - z0 + 1) * PPB, (y1 - y0 + 1) * PPB
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-    for (z, y), (x, n) in cells.items():
+        if not n.endswith(":air"):
+            blocks[(((v >> 20) & 1023) - 512, ((v >> 10) & 1023) - 512, (v & 1023) - 512)] = n
+    zs = [b[2] for b in blocks]
+    zc = (min(zs) + max(zs) + 1) / 2.0
+    yaw, pitch = _m.radians(-62), _m.radians(10)
+    cy, sy, cp, sp = _m.cos(yaw), _m.sin(yaw), _m.cos(pitch), _m.sin(pitch)
+    def cam(x, y, z):
+        x1, z1 = x * cy + z * sy, -x * sy + z * cy          # 세로축 회전
+        return x1, y * cp - z1 * sp, y * sp + z1 * cp       # 화면 x, 화면 y(위+), 깊이(클수록 앞)
+    L = (-0.45, 0.75, 0.5); ll = _m.sqrt(sum(c * c for c in L)); L = tuple(c / ll for c in L)
+    FACES = [((1, 0, 0), [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]), ((-1, 0, 0), [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)]),
+             ((0, 1, 0), [(0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0)]), ((0, -1, 0), [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)]),
+             ((0, 0, 1), [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]), ((0, 0, -1), [(0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)])]
+    polys = []
+    for (x, y, z), n in blocks.items():
         c = _YP.col(n)
         if c == (255, 0, 255): c = (130, 110, 90)
-        px, py = (z1 - z) * PPB, (y1 - y) * PPB            # 뱃머리(-z)가 오른쪽
-        dr.rectangle([px, py, px + PPB - 1, py + PPB - 1], fill=c + (255,), outline=tuple(max(0, v - 35) for v in c) + (255,))
-    ground = (draft - y0) * PPB                           # 물선(땅)은 아래에서 draft층
+        for (nx, ny, nz), corners in FACES:
+            if (x + nx, y + ny, z + nz) in blocks: continue          # 가려진 면
+            pts = [cam(x + a - 0.0, y + b - draft, z + cc - zc) for a, b, cc in corners]
+            depth = sum(p[2] for p in pts) / 4
+            k = 0.62 + 0.38 * abs(nx * L[0] + ny * L[1] + nz * L[2])
+            col = tuple(int(v * k) for v in c)
+            polys.append((depth, pts, col))
+    xs = [p[0] for _, pts, _ in polys for p in pts]; ys = [p[1] for _, pts, _ in polys for p in pts]
+    minx, maxx, miny, maxy = min(xs), max(xs), min(min(ys), 0.0), max(ys)
+    pad = 4
+    W, H = int((maxx - minx) * PPB) + pad * 2 + 1, int((maxy - miny) * PPB) + pad * 2 + 1
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    for depth, pts, col in sorted(polys, key=lambda t: t[0]):     # 뒤에서 앞으로
+        xy = [((p[0] - minx) * PPB + pad, (maxy - p[1]) * PPB + pad) for p in pts]
+        dr.polygon(xy, fill=col + (255,), outline=tuple(max(0, v - 28) for v in col) + (255,))
     im.save(os.path.join(SRC, "ship_" + key + ".png"))
-    chart["ship_" + key] = {"id": "ship_" + key, "ground": ground, "top": (y1 + 1 - draft), "w": (z1 - z0 + 1)}
+    ground = int(round((0.0 - miny) * PPB)) + pad                  # 물선(원점) 높이: 그림 아래에서
+    ys_top = max(b[1] for b in blocks) + 1 - draft
+    chart["ship_" + key] = {"id": "ship_" + key, "ground": ground, "top": ys_top, "w": max(zs) - min(zs) + 1}
 
 
 for _k in ("sailboat", "galleon", "turtle_ship", "caleuche"):
