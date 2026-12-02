@@ -258,7 +258,7 @@ def jangseung():
     paint(T, 0, 78, 18, 1, 18, lambda k, x, y, w, h: BLACK if (x + y) % 5 else BLACK_D)
     paint(T, 72, 78, 8, 7, 8, lambda k, x, y, w, h: BLACK if (x * 2 + y) % 5 else BLACK_D)
     save(T, "jangseung")
-    import jangseung_skins; jangseung_skins.post("jangseung", 9107, jangseung_skins.OLD, None, None, True, None, carved_hat=True)   # 텍스처는 jangseung_skins.py
+    import jangseung_skins; jangseung_skins.post("jangseung", 9107, jangseung_skins.OLD, None, None, True, None, "carved")   # 텍스처는 jangseung_skins.py
 
 
 # ------------------------------------------------------------------ 별주부

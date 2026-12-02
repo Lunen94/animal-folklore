@@ -36,9 +36,16 @@ def inscription(T, text):
                     T.px(1 + x, 129 + i * 15 + y, INK, 3)
 
 
-def post(name, seed, wood, hat, cheek, beard, text, carved_hat=False):
+GREEN, GREEN_D = (70, 150, 70), (36, 90, 40)
+BEARD = (26, 22, 20)
+
+
+def post(name, seed, wood, hat, cheek, beard, text, style="carved"):
+    """style: carved 일반 장승(깎아 낸 얼굴) · smile 천하대장군(웃는 할아버지) · lady 지하여장군(곤지·연지 찍은 고운 얼굴)."""
     T = Tex(128, 256, seed)
-    wd = tone(wood, -36)
+    carved_hat = style == "carved"
+    dk = tone(wood, -48)                 # 파낸 홈
+    hl = tone(wood, 16)                  # 도드라진 볼
 
     def pole(k, x, y, w, h):
         if k in ("top", "bottom"):
@@ -47,22 +54,46 @@ def post(name, seed, wood, hat, cheek, beard, text, carved_hat=False):
         return grain(wood, x, y, seed)
     paint(T, 0, 0, 10, 40, 10, pole)
 
+    def face(x, y):
+        if style == "carved":
+            if y in (3, 4) and (1 <= x <= 4 or 7 <= x <= 10): return (34, 26, 22)            # 치켜 올라간 눈썹
+            if 5 <= y <= 8 and (1 <= x <= 4 or 7 <= x <= 10): return dk                       # 깊게 판 눈자위 (눈알은 따로)
+            if 11 <= y <= 13 and 2 <= x <= 9:                                                 # 벌린 입과 이
+                if y == 12 and 3 <= x <= 8: return (236, 230, 210) if x % 2 else dk
+                return (40, 28, 24) if y == 11 else dk
+        elif style == "smile":                                                                # 눈꼬리가 처진 웃는 얼굴
+            if y == 3 and (2 <= x <= 4 or 7 <= x <= 9): return dk                             # 순한 눈썹
+            if y == 5 and x in (3, 8): return dk                                              # 반달 눈 위 테
+            if y == 6 and x in (2, 4, 7, 9): return dk
+            if y == 6 and x in (3, 8): return GREEN                                           # 녹색 눈동자
+            if 7 <= y <= 9 and x in (1, 2, 9, 10): return hl                                  # 도드라진 볼
+            if y == 11 and 2 <= x <= 9: return dk                                             # 크게 웃는 입
+            if y == 12 and 3 <= x <= 8: return (236, 230, 210) if x % 2 else (210, 200, 176)
+            if y == 13 and 3 <= x <= 8: return dk
+        elif style == "lady":                                                                 # 곤지·연지 찍은 고운 얼굴
+            if y == 2 and x in (5, 6): return (200, 40, 40)                                   # 이마 곤지
+            if y == 4 and (2 <= x <= 4 or 7 <= x <= 9): return dk                             # 가는 눈썹
+            if y == 6 and x in (2, 4, 7, 9): return dk                                        # 가늘게 뜬 눈
+            if y == 6 and x in (3, 8): return GREEN
+            if y == 9 and x in (2, 9): return cheek                                           # 볼연지
+            if 7 <= y <= 10 and x in (1, 10): return hl
+            if y == 12 and 4 <= x <= 7: return (176, 52, 48)                                  # 작은 입
+            if y >= 13 and 3 <= x <= 8: return hl                                             # 둥근 턱
+        if beard and y >= 14 and 2 <= x <= 9: return BEARD                                    # 턱수염 (새까맣게)
+        return None
+
     def head(k, x, y, w, h):
         if k == "north":
-            if y in (3, 4) and (1 <= x <= 4 or 7 <= x <= 10): return (34, 26, 22)            # 치켜 올라간 짙은 눈썹
-            if 5 <= y <= 8 and (1 <= x <= 4 or 7 <= x <= 10):                                 # 깊게 판 눈자위
-                return (186, 42, 36) if hat != None and not carved_hat else tone(wood, -46)
-            if cheek and y == 9 and x in (1, 2, 9, 10): return cheek                          # 볼연지
-            if 11 <= y <= 13 and 2 <= x <= 9:                                                 # 벌린 입과 이
-                if y == 12 and 3 <= x <= 8: return (236, 230, 210) if x % 2 else (60, 30, 26)
-                return (40, 28, 24) if y == 11 else ((150, 36, 30) if not carved_hat else tone(wood, -50))
-            if beard and y >= 14 and 2 <= x <= 9 and (x + y) % 2: return (40, 30, 26)        # 수염
+            c = face(x, y)
+            if c: return c
         if k == "top": return tone(wood, -20)
         return grain(wood, x + 3, y, seed + 1)
     paint(T, 0, 50, 12, 16, 12, head)
-    paint(T, 48, 50, 3, 3, 1, lambda k, x, y, w, h: ((20, 16, 14) if x == 1 and y == 1 else (240, 236, 222)) if (k == "north" and not carved_hat)
-          else (tone(wood, -10) if k == "north" and not (x == 1 and y == 1) else tone(wood, -50)) if carved_hat else (186, 42, 36))
-    paint(T, 56, 50, 3, 4, 2, lambda k, x, y, w, h: ((196, 70, 56) if not carved_hat else tone(wood, 10)) if k == "north" else wood)
+    if style == "carved":                                                  # 튀어나온 눈알: 녹색 눈동자
+        paint(T, 48, 50, 3, 3, 1, lambda k, x, y, w, h: (GREEN if (x, y) == (1, 1) else GREEN_D if k == "north" and (x == 1 or y == 1) else tone(wood, -10)) if k == "north" else dk)
+        paint(T, 56, 50, 3, 4, 2, lambda k, x, y, w, h: tone(wood, 10) if k == "north" else wood)
+    else:                                                                  # 눈은 얼굴에 그려서 튀어나온 눈알은 비움, 코는 길게 깎음
+        paint(T, 56, 50, 3, 4, 2, lambda k, x, y, w, h: hl if k == "north" else wood)
     if carved_hat:                                                         # 깎아 만든 관: 빗살 무늬
         paint(T, 0, 78, 18, 1, 18, lambda k, x, y, w, h: grain(wood, x, y, seed + 2))
         paint(T, 72, 78, 8, 7, 8, lambda k, x, y, w, h: tone(wood, -28) if k != "top" and ((x + y) % 3 == 0 or (x - y) % 3 == 0) else grain(wood, x, y, seed + 3))
@@ -75,7 +106,7 @@ def post(name, seed, wood, hat, cheek, beard, text, carved_hat=False):
 
 
 if __name__ == "__main__":
-    post("jangseung", 9107, OLD, None, None, True, None, carved_hat=True)                       # 바랜 나무, 깎은 관, 글씨 없음
-    post("cheonha_daejanggun", 9712, WOOD, (36, 32, 30), None, True, "天下大將軍")              # 검은 갓, 수염
-    post("jiha_yeojanggun", 9711, WOOD, (150, 40, 38), (226, 96, 96), False, "地下女將軍")     # 붉은 갓, 볼연지
+    post("jangseung", 9107, OLD, None, None, True, None, "carved")                             # 바랜 나무, 깎은 관, 글씨 없음
+    post("cheonha_daejanggun", 9712, WOOD, (36, 32, 30), None, True, "天下大將軍", "smile")     # 검은 갓, 웃는 얼굴, 수염
+    post("jiha_yeojanggun", 9711, WOOD, (150, 40, 38), (206, 70, 70), False, "地下女將軍", "lady")   # 붉은 갓, 곤지·연지
     print("ok")

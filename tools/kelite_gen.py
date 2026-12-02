@@ -377,6 +377,6 @@ def lang():
 if __name__ == "__main__":
     sapsal()
     dokkaebi(); yongma(); centaur(); wanyudo(); kui(); nure_onna()
-    import jangseung_skins; jangseung_skins.post("jiha_yeojanggun", 9711, jangseung_skins.WOOD, (150, 40, 38), (226, 96, 96), False, "地下女將軍")
-    jangseung_skins.post("cheonha_daejanggun", 9712, jangseung_skins.WOOD, (36, 32, 30), None, True, "天下大將軍")
+    import jangseung_skins; jangseung_skins.post("jiha_yeojanggun", 9711, jangseung_skins.WOOD, (150, 40, 38), (206, 70, 70), False, "地下女將軍", "lady")
+    jangseung_skins.post("cheonha_daejanggun", 9712, jangseung_skins.WOOD, (36, 32, 30), None, True, "天下大將軍", "smile")
     items(); data(); lang()
