@@ -83,7 +83,7 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
         // 머리: 길쭉한 머리뼈, 주둥이, 벌어지는 아래턱과 독니, 뒤로 휜 뿔 둘, 볏, 이마의 관과 보석
         PartDefinition head = p.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, -8.0f, -8.0f, 10.0f, 8.0f, 12.0f)
                         .texOffs(44, 32).addBox(-3.0f, -6.0f, -16.0f, 6.0f, 4.0f, 8.0f),
-                PartPose.offsetAndRotation(0.0f, -9.0f, 0.0f, -0.8f, 0.0f, 0.0f));
+                PartPose.offsetAndRotation(0.0f, -9.0f, 0.0f, -0.45f, 0.0f, 0.0f));
         PartDefinition jaw = head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(72, 32).addBox(-3.0f, 0.0f, -8.0f, 6.0f, 2.0f, 8.0f), PartPose.offset(0.0f, -2.0f, -8.0f));
         for (int s = -1; s <= 1; s += 2) {
             head.addOrReplaceChild("fang" + (s < 0 ? "r" : "l"), CubeListBuilder.create().texOffs(100, 32).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 4.0f, 1.0f),
@@ -96,7 +96,7 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
             head.addOrReplaceChild("cheek" + (s < 0 ? "r" : "l"), CubeListBuilder.create().texOffs(36, 56).addBox(-1.0f, -6.0f, -1.0f, 2.0f, 6.0f, 2.0f),
                     PartPose.offsetAndRotation(s * 5.0f, -2.0f, 1.0f, 1.0f, 0.0f, s * 0.6f));
         }
-        head.addOrReplaceChild("crest", CubeListBuilder.create().texOffs(48, 72).addBox(-0.5f, -6.0f, 0.0f, 1.0f, 6.0f, 8.0f), PartPose.offsetAndRotation(0.0f, -8.0f, -3.0f, 0.4f, 0.0f, 0.0f));
+        head.addOrReplaceChild("crest", CubeListBuilder.create().texOffs(48, 72).addBox(-0.5f, -4.0f, 0.0f, 1.0f, 4.0f, 6.0f), PartPose.offsetAndRotation(0.0f, -8.0f, -2.0f, 0.5f, 0.0f, 0.0f));
         head.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(44, 56).addBox(-5.0f, -2.0f, 0.0f, 10.0f, 3.0f, 1.0f)
                 .texOffs(66, 56).addBox(-1.0f, -3.0f, -0.5f, 2.0f, 3.0f, 1.0f), PartPose.offset(0.0f, -7.0f, -8.5f));
         return LayerDefinition.create(mesh, 128, 128);

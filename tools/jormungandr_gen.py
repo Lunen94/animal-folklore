@@ -56,7 +56,7 @@ def main():
     paint(T, 0, 56, 2, 2, 8, lambda k, x, y, fw, fh: RED_D if (k in ("up", "down") and y < 4) or (k in ("east", "west") and x < 4) else RED)
     paint(T, 20, 56, 2, 2, 6, lambda k, x, y, fw, fh: RED)
     # 가시: 뿌리 검푸름 → 끝 붉음 (y 0 이 끝)
-    paint(T, 36, 56, 2, 6, 2, lambda k, x, y, fw, fh: RED if (k in ("up",) or y < 2) else RED_D if y < 4 else NAVY_D)
+    paint(T, 36, 56, 2, 6, 2, lambda k, x, y, fw, fh: RED if (k == "up" or y < 2) else RED_D if y < 3 else NAVY_D)
     # 관과 보석
     paint(T, 44, 56, 10, 3, 1, lambda k, x, y, fw, fh: GOLD_D if y == fh - 1 else (PURPLE if k == "north" and x in (2, 7) and y == 1 else GOLD))
     paint(T, 66, 56, 2, 3, 1, lambda k, x, y, fw, fh: (200, 120, 250) if (x + y) % 3 == 0 else PURPLE)
