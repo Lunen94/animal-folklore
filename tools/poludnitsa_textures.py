@@ -79,7 +79,7 @@ def gown(k, lx, ly, W, H):
 t.box(24, 34, 11, 13, 7, DRESS, fn=gown)
 t.box(60, 16, 3, 12, 3, DRESS, fn=lambda k, lx, ly, W, H: SKIN if ly >= H - 2 else (None if (ly == H - 3 and lx % 2) else DRESS))
 t.box(72, 16, 1, 1, 10, WOOD, fn=lambda k, lx, ly, W, H: WOOD_D if (lx + ly) % 3 == 0 else WOOD)
-# 초승달 낫날 (두께 1 상자: 양 옆면에 초승달, 나머지 면은 날 끝만)
+# 초승달 낫날 (두께 1 상자: 양 옆면에만 초승달)
 F = faces(92, 16, 1, 6, 6)
 for k in ("right", "left"):
     x0, y0, w, h = F[k]
@@ -90,11 +90,7 @@ for k in ("right", "left"):
             if 3.0 <= r <= 5.6 and not (lx > 3 and ly > 3):
                 c = BLOOD if (r > 5.0 and rnd.random() < 0.5) else (STEEL if r < 4.6 else STEEL_D)
                 t.px(x0 + (lx if k == "right" else 5 - lx), y0 + ly, c, 4)
-for k in ("front", "back", "top", "bottom"):
-    x0, y0, w, h = F[k]
-    for x in range(x0, x0 + w):
-        for y in range(y0, y0 + h):
-            t.px(x, y, STEEL_D, 3)
+# 두께 쪽 네 면은 비워 둔다 (칠하면 날 둘레에 네모 테두리가 보인다)
 t.img.save(os.path.join(out, "entity", "poludnitsa.png"))
 
 icon(out, [
