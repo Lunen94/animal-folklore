@@ -237,6 +237,7 @@ public class NorseSitePiece extends StructurePiece {
         this.set(level, chunk, 0, 2, 13, NorseRegistry.NAGLFAR_HELM.get().defaultBlockState());
         this.set(level, chunk, 0, 2, 14, Blocks.SOUL_LANTERN.defaultBlockState());
         for (int i = 0; i < 3; i++) this.spawn(level, chunk, NorseRegistry.HEL_DEAD.get(), i * 2 - 2, 2, -8 + i * 6, null);
+        this.spawn(level, chunk, NorseRegistry.HRYMR.get(), 0, 2, 9, null);   // 선장 흐림 (키 곁, 악마 둘이 따라 나온다)
     }
 
     private void spawn(WorldGenLevel level, BoundingBox chunk, net.minecraft.world.entity.EntityType<? extends Mob> type, int dx, int dy, int dz,

@@ -39,6 +39,13 @@ public final class NorseRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DvergrEntity>> DVERGR = mob("dvergr", DvergrEntity::new, MobCategory.CREATURE, 0.6f, 1.2f, 1.0f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<MuspelMinionEntity>> MUSPEL_MINION = mob("muspel_minion", MuspelMinionEntity::new, MobCategory.MONSTER, 0.7f, 2.0f, 1.75f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<HelDeadEntity>> HEL_DEAD = mob("hel_dead", HelDeadEntity::new, MobCategory.MONSTER, 0.6f, 1.95f, 1.7f, true);
+    // ---- 헬의 일행: 하녀·하인(엘리트), 망자 전사(엘리트), 방패 거인 흐림·수문장 모드구드(상급 엘리트), 작은 악마(일반) ----
+    public static final DeferredHolder<EntityType<?>, EntityType<HelServantEntity>> GANGLOT = mob("ganglot", HelServantEntity::new, MobCategory.MONSTER, 0.6f, 1.8f, 1.5f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<HelServantEntity>> GANGLATI = mob("ganglati", HelServantEntity::new, MobCategory.MONSTER, 0.6f, 1.8f, 1.5f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<HelWarriorEntity>> HEL_WARRIOR = mob("hel_warrior", HelWarriorEntity::new, MobCategory.MONSTER, 0.75f, 2.3f, 2.0f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<HrymrEntity>> HRYMR = mob("hrymr", HrymrEntity::new, MobCategory.MONSTER, 1.6f, 5.6f, 4.9f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<ModgudrEntity>> MODGUDR = mob("modgudr", ModgudrEntity::new, MobCategory.MONSTER, 1.5f, 5.2f, 4.6f, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<HelDemonEntity>> HEL_DEMON = mob("hel_demon", HelDemonEntity::new, MobCategory.MONSTER, 0.6f, 1.2f, 1.0f, true);
 
     // ---- 보스 (자연 스폰 없음: 부르는 물건으로만) ----
     public static final DeferredHolder<EntityType<?>, EntityType<JormungandrEntity>> JORMUNGANDR = mob("jormungandr", JormungandrEntity::new, MobCategory.MONSTER, 2.0f, 2.0f, 1.6f, true);
@@ -141,6 +148,12 @@ public final class NorseRegistry {
     public static final DeferredItem<SpawnEggItem> DVERGR_EGG = egg("dvergr", DVERGR);
     public static final DeferredItem<SpawnEggItem> MUSPEL_EGG = egg("muspel_minion", MUSPEL_MINION);
     public static final DeferredItem<SpawnEggItem> HEL_DEAD_EGG = egg("hel_dead", HEL_DEAD);
+    public static final DeferredItem<SpawnEggItem> GANGLOT_EGG = egg("ganglot", GANGLOT);
+    public static final DeferredItem<SpawnEggItem> GANGLATI_EGG = egg("ganglati", GANGLATI);
+    public static final DeferredItem<SpawnEggItem> HEL_WARRIOR_EGG = egg("hel_warrior", HEL_WARRIOR);
+    public static final DeferredItem<SpawnEggItem> HRYMR_EGG = egg("hrymr", HRYMR);
+    public static final DeferredItem<SpawnEggItem> MODGUDR_EGG = egg("modgudr", MODGUDR);
+    public static final DeferredItem<SpawnEggItem> HEL_DEMON_EGG = egg("hel_demon", HEL_DEMON);
     public static final DeferredItem<SpawnEggItem> JORMUNGANDR_EGG = egg("jormungandr", JORMUNGANDR);
     public static final DeferredItem<SpawnEggItem> SURTR_EGG = egg("surtr", SURTR);
     public static final DeferredItem<SpawnEggItem> FENRIR_EGG = egg("fenrir", FENRIR);
@@ -160,7 +173,7 @@ public final class NorseRegistry {
     public static final DeferredItem<SpawnEggItem> SLEIPNIR_EGG = egg("sleipnir", SLEIPNIR);
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
+        return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, GANGLOT_EGG, GANGLATI_EGG, HEL_WARRIOR_EGG, HRYMR_EGG, MODGUDR_EGG, HEL_DEMON_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
                 JORMUNGANDR_BAIT, SURTR_BRAND, GLEIPNIR, HEL_CALL, GNAWED_ROOT, LOKI_BOND,
                 JORMUNGANDR_SCALE, SURTR_SHARD, FENRIR_FANG, HEL_CROWN, NIDHOGG_SCALE, LOKI_MASK, NAGLFAR_HELM_ITEM,
                 MJOLNIR, GUNGNIR, ODIN_HELM, ODIN_CLOAK, RETURN_RUNE, ODIN_THRONE_ITEM));
@@ -185,6 +198,12 @@ public final class NorseRegistry {
         event.put(DVERGR.get(), DvergrEntity.createAttributes().build());
         event.put(MUSPEL_MINION.get(), MuspelMinionEntity.createAttributes().build());
         event.put(HEL_DEAD.get(), HelDeadEntity.createAttributes().build());
+        event.put(GANGLOT.get(), HelServantEntity.createAttributes().build());
+        event.put(GANGLATI.get(), HelServantEntity.createAttributes().build());
+        event.put(HEL_WARRIOR.get(), HelWarriorEntity.createAttributes().build());
+        event.put(HRYMR.get(), HrymrEntity.createAttributes().build());
+        event.put(MODGUDR.get(), ModgudrEntity.createAttributes().build());
+        event.put(HEL_DEMON.get(), HelDemonEntity.createAttributes().build());
         event.put(JORMUNGANDR.get(), JormungandrEntity.createAttributes().build());
         event.put(SURTR.get(), SurtrEntity.createAttributes().build());
         event.put(FENRIR.get(), FenrirEntity.createAttributes().build());

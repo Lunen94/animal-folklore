@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -42,7 +42,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.leftArm = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
-        boolean wings = kind == Kind.UPIR || kind == Kind.ASWANG;
+        boolean wings = kind == Kind.UPIR || kind == Kind.ASWANG || kind == Kind.HEL_DEMON;
         this.rightWing = wings ? this.body.getChild("right_wing") : null;
         this.leftWing = wings ? this.body.getChild("left_wing") : null;
         this.beanArmor = kind == Kind.UTTURI ? this.body.getChild("bean_armor") : null;
@@ -152,6 +152,46 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(16, 32).addBox(-2, -3, -2, 4, 3, 2), PartPose.offset(0, -1, -4));
                 body.addOrReplaceChild("loincloth", CubeListBuilder.create().texOffs(28, 32).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
             }
+            case GANGLOT -> {   // 헬의 하녀: 머릿수건, 땅에 끌리는 치마
+                head.addOrReplaceChild("scarf", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 5, 9), PartPose.ZERO);
+                body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 46).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
+            }
+            case GANGLATI -> {   // 헬의 하인: 두건과 늘어진 수염
+                head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 9, 9), PartPose.ZERO);
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 7, 1), PartPose.offset(0, -2, -4.5f));
+            }
+            case HRYMR -> {   // 나글파르의 선장: 코가리개 투구, 왼팔에 둥근 방패, 오른손에 넓은 칼
+                head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
+                head.addOrReplaceChild("nasal", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, 0, -1, 1, 4, 1), PartPose.offset(0, -5, -4.5f));
+                root.getChild("left_arm").addOrReplaceChild("shield", CubeListBuilder.create().texOffs(0, 45).addBox(-6, -6, -1, 12, 12, 1), PartPose.offsetAndRotation(3.5f, 5, 0, 0, Mth.HALF_PI, 0));
+                PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(40, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(44, 32).addBox(-1, -12, -0.5f, 2, 12, 1), PartPose.offset(0, -1, 0));
+            }
+            case MODGUDR -> {   // 걀라르브루의 수문장: 헝클어진 긴 머리, 두 손에 도끼
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -2, 9, 14, 7), PartPose.ZERO);
+                for (String side : new String[]{"r", "l"}) {
+                    PartDefinition arm = root.getChild(side.equals("r") ? "right_arm" : "left_arm");
+                    PartDefinition haft = arm.addOrReplaceChild(side + "_axe", CubeListBuilder.create().texOffs(32, 32).addBox(-0.5f, -9, -0.5f, 1, 12, 1), PartPose.offsetAndRotation(side.equals("r") ? -1 : 1, 9, -1, Mth.HALF_PI, 0, 0));
+                    haft.addOrReplaceChild(side + "_axe_head", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, -1, -4, 1, 4, 4), PartPose.offset(0, -8, 0));
+                }
+                body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(32, 48).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 10, 0));
+            }
+            case HEL_DEMON -> {   // 헬을 따르는 작은 악마: 뿔, 박쥐 날개, 갈래 꼬리, 쇠스랑
+                head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(0, 32).addBox(-1, -4, -1, 2, 4, 2), PartPose.offsetAndRotation(-2.5f, -7.5f, -1, -0.3f, 0, -0.35f));
+                head.addOrReplaceChild("left_horn", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(-1, -4, -1, 2, 4, 2), PartPose.offsetAndRotation(2.5f, -7.5f, -1, -0.3f, 0, 0.35f));
+                body.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(32, 32).addBox(-12, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(-1, 1, 2, 0, 0.5f, 0));
+                body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(32, 32).mirror().addBox(0, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(1, 1, 2, 0, -0.5f, 0));
+                PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(8, 32).addBox(-0.5f, -0.5f, 0, 1, 1, 9), PartPose.offsetAndRotation(0, 10, 2, 0.6f, 0, 0));
+                tail.addOrReplaceChild("tail_tip", CubeListBuilder.create().texOffs(20, 52).addBox(-1.5f, -0.5f, 0, 3, 1, 2), PartPose.offset(0, 0, 9));
+                PartDefinition fork = rArm.addOrReplaceChild("fork", CubeListBuilder.create().texOffs(0, 42).addBox(-0.5f, -10, -0.5f, 1, 16, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                fork.addOrReplaceChild("prongs", CubeListBuilder.create().texOffs(4, 42).addBox(-2, -3, -0.5f, 5, 1, 1), PartPose.offset(0, -10, 0));
+            }
+            case HEL_WARRIOR -> {   // 헬의 망자 전사: 녹슨 투구와 칼, 해진 갑옷
+                body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));
+                head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 44).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
+                PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(40, 32).addBox(-1, -10, -0.5f, 2, 10, 1), PartPose.offset(0, -1, 0));
+            }
             case QALUPALIK -> {
                 head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
                 body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
@@ -172,7 +212,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.rightArm.xRot = -swing * 0.9f;
         this.leftArm.xRot = swing * 0.9f;
         if (this.kind == Kind.SACI) this.rightLeg.xRot = Math.abs(swing) * 0.4f;      // 외다리로 콩콩
-        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD) {                // 굽은 허리
+        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD || this.kind == Kind.GANGLOT || this.kind == Kind.GANGLATI || this.kind == Kind.HEL_WARRIOR) {                // 굽은 허리
             this.body.xRot = 0.35f;
             this.head.z = -2.5f;
             this.head.y = 1.0f;
@@ -187,6 +227,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             this.rightArm.xRot -= a * 1.6f;
             if (this.kind == Kind.SUNAKAKE) this.rightArm.zRot = -a * 0.6f;              // 모래 뿌리기
             if (this.kind == Kind.DOKKAEBI) this.rightArm.xRot = -2.6f + a * 2.2f;           // 방망이를 치켜들었다 내리친다
+            if (this.kind == Kind.MODGUDR) this.leftArm.xRot -= Mth.sin(Math.min(1.0f, s.attackTime * 1.6f) * Mth.PI) * 1.6f;   // 쌍도끼: 왼손이 뒤따라 내리친다
         }
         if (this.kind == Kind.ASWANG) {
             boolean beast = s.role >= 1;
@@ -200,6 +241,12 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         if (this.kind == Kind.MINOTAUR && s.role == 1) {   // 돌진: 머리를 낮춘다
             this.head.xRot = 0.7f;
         }
+        if (this.kind == Kind.MODGUDR && s.role == 1) {   // 광란: 두 도끼를 번갈아 휘두르며 몸을 앞으로
+            this.body.xRot = 0.25f;
+            this.rightArm.xRot = -1.8f + Mth.sin(s.ageInTicks * 0.9f) * 1.2f;
+            this.leftArm.xRot = -1.8f - Mth.sin(s.ageInTicks * 0.9f) * 1.2f;
+        }
+        if (this.kind == Kind.HRYMR) this.leftArm.xRot = -0.9f;   // 방패를 앞으로
         if (this.kind == Kind.KRAMPUS) this.tongue.xRot = -0.2f + Mth.sin(s.ageInTicks * 0.15f) * 0.15f;
         if (this.rightWing != null) {
             float flap = s.airborne ? Mth.sin(s.ageInTicks * 0.9f) * 0.9f : 0.35f + Mth.sin(s.ageInTicks * 0.08f) * 0.1f;

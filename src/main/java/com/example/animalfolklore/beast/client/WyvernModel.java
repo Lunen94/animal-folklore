@@ -152,8 +152,7 @@ public class WyvernModel extends EntityModel<BeastRenderState> {
         // 땅에서는 날개막을 손가락에 붙여 접는다 (하늘에서만 편다)
         boolean air = st == 1;
         for (ModelPart m : new ModelPart[] {this.lInner, this.lMem, this.rInner, this.rMem}) {
-            m.xScale = air ? 1.0f : 0.25f;
-            m.zScale = air ? 1.0f : 0.35f;
+            m.visible = air;   // 땅에선 막을 손가락에 말아 붙여 보이지 않게
         }
         // 머리: 바라보는 쪽으로, 물 때 아래턱이 열린다
         this.neck.xRot = -0.55f + (st == 1 ? -0.1f : 0.0f);

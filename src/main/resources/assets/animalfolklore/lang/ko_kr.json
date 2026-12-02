@@ -1530,5 +1530,19 @@
   "message.animalfolklore.den.jormungandr": "용암 바다에서 요르문간드가 몸을 일으킨다!",
   "message.animalfolklore.den.surtr": "불꽃 검을 든 수르트가 일어섰다!",
   "message.animalfolklore.den.fenrir": "사슬을 끊고 펜리르가 울부짖는다!",
-  "message.animalfolklore.den.hel": "망자의 여왕 헬이 왕좌에서 일어섰다!"
+  "message.animalfolklore.den.hel": "망자의 여왕 헬이 왕좌에서 일어섰다!",
+  "entity.animalfolklore.ganglot": "강글로트",
+  "entity.animalfolklore.ganglati": "강글라티",
+  "entity.animalfolklore.hel_warrior": "헬의 망자 전사",
+  "entity.animalfolklore.hrymr": "흐림",
+  "entity.animalfolklore.modgudr": "모드구드",
+  "entity.animalfolklore.hel_demon": "헬의 악마",
+  "message.animalfolklore.hel.servants": "헬의 하녀 강글로트와 하인 강글라티가 시중을 들러 나왔다",
+  "message.animalfolklore.hel.army": "헬이 라그나로크의 군대를 부른다 — 방패 거인 흐림과 수문장 모드구드!",
+  "item.animalfolklore.ganglot_spawn_egg": "강글로트 생성 알",
+  "item.animalfolklore.ganglati_spawn_egg": "강글라티 생성 알",
+  "item.animalfolklore.hel_warrior_spawn_egg": "헬의 망자 전사 생성 알",
+  "item.animalfolklore.hrymr_spawn_egg": "흐림 생성 알",
+  "item.animalfolklore.modgudr_spawn_egg": "모드구드 생성 알",
+  "item.animalfolklore.hel_demon_spawn_egg": "헬의 악마 생성 알"
 }

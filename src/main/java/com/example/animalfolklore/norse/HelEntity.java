@@ -38,11 +38,19 @@ import net.minecraft.world.BossEvent;
 
 /**
  * 헬 (북유럽) — 로키의 딸, 저승의 여왕. 몸의 반은 산 사람, 반은 썩은 시체다. 중간보스, 체력 540 · 방어 12 · 공격 16.
- * 헬의 부름(가름의 핏빛 목줄로 만든다)을 쓰면 불러낸다. 12초마다 헬의 망자 셋을 불러내고(곁에 여섯까지),
- * 6초마다 3~16블록 상대의 생기를 빨아들인다(8 피해 + 시듦 4초, 준 만큼 회복). 드롭: 헬의 반쪽 왕관 (로키를 부르는 재료).
+ * 헬의 부름(가름의 핏빛 목줄로 만든다)을 쓰면 불러낸다. 6초마다 3~16블록 상대의 생기를 빨아들인다(8 피해 + 시듦 4초, 준 만큼 회복).
+ * <ul>
+ *   <li><b>강글로트·강글라티</b>: 싸움이 시작되면 하녀와 하인이 곁에 나와 헬을 돌본다(회복·저항·힘).</li>
+ *   <li><b>망자의 행렬</b> (12초마다): 망자 여섯(헬의 망자 넷 + 망자 전사 둘). 열이 넘으면 먼저 불려 온 망자부터 쓰러진다.</li>
+ *   <li><b>라그나로크의 군대</b> (체력 60% 아래에서 한 번): 방패 거인 흐림과 걀라르브루의 수문장 모드구드를 부른다 (저마다 악마 둘).</li>
+ * </ul>
+ * 드롭: 헬의 반쪽 왕관 (로키를 부르는 재료).
  */
 public class HelEntity extends NorseBoss {
     private int drain = 80, call = 120;
+    private boolean servants, army;
+    private static final String SUMMON_TAG = "animalfolklore_hel_summon";
+    public static final int MAX_DEAD = 10;
 
     public HelEntity(EntityType<? extends HelEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.PURPLE);
@@ -69,12 +77,64 @@ public class HelEntity extends NorseBoss {
             this.heal(Math.max(2.0f, before - t.getHealth()));
             this.playSound(SoundEvents.SOUL_ESCAPE.value(), 2.0f, 0.5f);
         }
-        if (--this.call <= 0) {
+        if (!this.servants) {   // 하녀와 하인이 시중을 들러 나온다
+            this.servants = true;
+            this.summonMinion(level, NorseRegistry.GANGLOT.get(), t);
+            this.summonMinion(level, NorseRegistry.GANGLATI.get(), t);
+            this.announce(level, "message.animalfolklore.hel.servants");
+        }
+        if (!this.army && this.getHealth() < this.getMaxHealth() * 0.6f) {   // 라그나로크의 군대
+            this.army = true;
+            this.summonMinion(level, NorseRegistry.HRYMR.get(), t);
+            this.summonMinion(level, NorseRegistry.MODGUDR.get(), t);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4.0f, 0.8f);
+            this.announce(level, "message.animalfolklore.hel.army");
+        }
+        if (--this.call <= 0) {   // 망자의 행렬: 여섯씩, 열까지
             this.call = 240;
-            if (this.countNear(level, NorseRegistry.HEL_DEAD.get(), 24) < 6) {
-                for (int i = 0; i < 3; i++) this.summonMinion(level, NorseRegistry.HEL_DEAD.get(), t);
+            for (int i = 0; i < 6; i++) {
+                this.summonTagged(level, i < 4 ? NorseRegistry.HEL_DEAD.get() : NorseRegistry.HEL_WARRIOR.get(), t);
+            }
+            var dead = new java.util.ArrayList<>(level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(64), e -> e.isAlive() && e.getTags().contains(SUMMON_TAG)));
+            dead.sort(java.util.Comparator.comparingInt((Mob e) -> -e.tickCount));   // 오래된 것부터
+            for (int i = 0; i < dead.size() - MAX_DEAD; i++) {
+                Mob old = dead.get(i);
+                level.sendParticles(ParticleTypes.SOUL, old.getX(), old.getY() + 1.0, old.getZ(), 12, 0.3, 0.5, 0.3, 0.02);
+                old.kill(level);
             }
         }
+    }
+
+    private @Nullable Mob summonTagged(ServerLevel level, EntityType<? extends Mob> type, LivingEntity target) {
+        Mob m = type.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+        if (m == null) return null;
+        double a = this.random.nextDouble() * Math.PI * 2, r = 4.0 + this.random.nextDouble() * 6.0;
+        m.snapTo(this.getX() + Math.cos(a) * r, this.getY(), this.getZ() + Math.sin(a) * r, this.random.nextFloat() * 360, 0);
+        m.setTarget(target);
+        m.addTag(SUMMON_TAG);
+        level.addFreshEntity(m);
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, m.getX(), m.getY() + 1.0, m.getZ(), 15, 0.3, 0.6, 0.3, 0.02);
+        return m;
+    }
+
+    private void announce(ServerLevel level, String key) {
+        for (net.minecraft.server.level.ServerPlayer p : level.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class, this.getBoundingBox().inflate(64))) {
+            p.sendSystemMessage(net.minecraft.network.chat.Component.translatable(key).withStyle(ChatFormatting.DARK_PURPLE));
+        }
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putBoolean("Servants", this.servants);
+        out.putBoolean("Army", this.army);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        this.servants = in.getBooleanOr("Servants", false);
+        this.army = in.getBooleanOr("Army", false);
     }
 
     @Override

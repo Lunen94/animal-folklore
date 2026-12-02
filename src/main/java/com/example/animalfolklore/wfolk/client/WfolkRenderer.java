@@ -40,7 +40,7 @@ public class WfolkRenderer<T extends Mob> extends MobRenderer<T, WfolkRenderStat
         s.attackTime = e.getAttackAnim(partial);
         s.hunting = e.isAggressive() || e.getTarget() != null;
         s.airborne = !e.onGround();
-        s.role = e instanceof KamaitachiEntity k ? k.role() : 0;
+        s.role = e instanceof KamaitachiEntity k ? k.role() : e instanceof com.example.animalfolklore.norse.ModgudrEntity m && m.frenzied() ? 1 : 0;
         s.hiding = e instanceof KorpokkurEntity k && k.isHiding();
         s.sitting = e instanceof BrownieEntity b && b.isInSittingPose();
     }

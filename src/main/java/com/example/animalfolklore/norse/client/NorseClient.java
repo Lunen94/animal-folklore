@@ -66,6 +66,12 @@ public final class NorseClient {
         event.registerEntityRenderer(NorseRegistry.SVADILFARI.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.ancient.client.AncientModel(ctx.bakeLayer(com.example.animalfolklore.ancient.client.AncientModel.layer("svadilfari")), "svadilfari"), "svadilfari", 0.6f, 1.5f, false));
         event.registerEntityRenderer(NorseRegistry.ODIN.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.LEPRECHAUN)), Kind.LEPRECHAUN), "odin", 0.5f, 2.5f, false));
         event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 2.0f, false));
+        event.registerEntityRenderer(NorseRegistry.GANGLOT.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.GANGLOT)), Kind.GANGLOT), "ganglot", 0.5f, 1.0f, false));
+        event.registerEntityRenderer(NorseRegistry.GANGLATI.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.GANGLATI)), Kind.GANGLATI), "ganglati", 0.5f, 1.0f, false));
+        event.registerEntityRenderer(NorseRegistry.HEL_WARRIOR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_WARRIOR)), Kind.HEL_WARRIOR), "hel_warrior", 0.5f, 1.2f, false));
+        event.registerEntityRenderer(NorseRegistry.HRYMR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HRYMR)), Kind.HRYMR), "hrymr", 0.5f, 2.8f, false));
+        event.registerEntityRenderer(NorseRegistry.MODGUDR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MODGUDR)), Kind.MODGUDR), "modgudr", 0.5f, 2.6f, false));
+        event.registerEntityRenderer(NorseRegistry.HEL_DEMON.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEMON)), Kind.HEL_DEMON), "hel_demon", 0.4f, 0.6f, true));
         event.registerEntityRenderer(NorseRegistry.HEL_DEAD.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_DEAD)), Kind.HEL_DEAD), "hel_dead", 0.5f, 1.0f, false));
     }
 }

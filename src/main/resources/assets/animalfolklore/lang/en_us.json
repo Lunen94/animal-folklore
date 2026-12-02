@@ -1530,5 +1530,19 @@
   "message.animalfolklore.den.jormungandr": "Jormungandr rises from the lava sea!",
   "message.animalfolklore.den.surtr": "Surtr stands with his flaming sword!",
   "message.animalfolklore.den.fenrir": "Fenrir breaks his chains and howls!",
-  "message.animalfolklore.den.hel": "Hel, queen of the dead, rises from her throne!"
+  "message.animalfolklore.den.hel": "Hel, queen of the dead, rises from her throne!",
+  "entity.animalfolklore.ganglot": "Ganglöt",
+  "entity.animalfolklore.ganglati": "Ganglati",
+  "entity.animalfolklore.hel_warrior": "Dead Warrior of Hel",
+  "entity.animalfolklore.hrymr": "Hrymr",
+  "entity.animalfolklore.modgudr": "Móðguðr",
+  "entity.animalfolklore.hel_demon": "Demon of Hel",
+  "message.animalfolklore.hel.servants": "Hel's servants Ganglöt and Ganglati come to attend her",
+  "message.animalfolklore.hel.army": "Hel calls the army of Ragnarök: shield giant Hrymr and gatekeeper Móðguðr!",
+  "item.animalfolklore.ganglot_spawn_egg": "Ganglöt Spawn Egg",
+  "item.animalfolklore.ganglati_spawn_egg": "Ganglati Spawn Egg",
+  "item.animalfolklore.hel_warrior_spawn_egg": "Dead Warrior of Hel Spawn Egg",
+  "item.animalfolklore.hrymr_spawn_egg": "Hrymr Spawn Egg",
+  "item.animalfolklore.modgudr_spawn_egg": "Móðguðr Spawn Egg",
+  "item.animalfolklore.hel_demon_spawn_egg": "Demon of Hel Spawn Egg"
 }
