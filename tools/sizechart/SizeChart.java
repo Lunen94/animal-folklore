@@ -281,7 +281,7 @@ public final class SizeChart {
         addM("kamaitachi", "kamaitachi", 1.0f, com.example.animalfolklore.wfolk.client.KamaitachiModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.KamaitachiModel(r));
         addM("ovinnik", "ovinnik", 1.0f, com.example.animalfolklore.wfolk.client.OvinnikModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.OvinnikModel(r));
         addM("krasue", "krasue", 1.0f, com.example.animalfolklore.wfolk.client.KrasueModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.KrasueModel(r));
-        addM("jormungandr", "jormungandr", 2.6f * 3.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
+        add("jormungandr", "jormungandr", 1.2f * 3.4f, com.example.animalfolklore.norse.client.JormungandrModel.createBodyLayer(), com.example.animalfolklore.norse.client.JormungandrModel::new, PerilRenderState::new);
         addM("goinn", "goinn", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("moinn", "moinn", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));
         addM("grafvitnir", "grafvitnir", 1.4f, com.example.animalfolklore.kfolk.client.SerpentModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.SerpentModel(r));

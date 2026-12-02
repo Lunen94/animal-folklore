@@ -1544,5 +1544,8 @@
   "item.animalfolklore.hel_warrior_spawn_egg": "Dead Warrior of Hel Spawn Egg",
   "item.animalfolklore.hrymr_spawn_egg": "Hrymr Spawn Egg",
   "item.animalfolklore.modgudr_spawn_egg": "Móðguðr Spawn Egg",
-  "item.animalfolklore.hel_demon_spawn_egg": "Demon of Hel Spawn Egg"
+  "item.animalfolklore.hel_demon_spawn_egg": "Demon of Hel Spawn Egg",
+  "effect.animalfolklore.nine_steps": "Venom of Nine Steps",
+  "message.animalfolklore.jormungandr.ouroboros": "The World Serpent bites its own tail — Ouroboros!",
+  "message.animalfolklore.jormungandr.nine_steps": "The Serpent falls, but its venom spreads… nine steps"
 }

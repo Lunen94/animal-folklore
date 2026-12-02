@@ -15,6 +15,9 @@ public final class ModEffects {
 
     /** 출혈: 1초마다 겹 수만큼 피해 (방어 무시, 최대 3겹). 거는 곳은 BleedingEffect.apply. */
     public static final DeferredHolder<MobEffect, BleedingEffect> BLEEDING = EFFECTS.register("bleeding", BleedingEffect::new);
+    /** 아홉 걸음의 맹독 (요르문간드). */
+    public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.NineStepsEffect> NINE_STEPS =
+            EFFECTS.register("nine_steps", com.example.animalfolklore.effect.NineStepsEffect::new);
     /** 마비: 번개에 맞을 때마다 쌓인다. 다섯 겹이면 기절. */
     public static final DeferredHolder<MobEffect, com.example.animalfolklore.effect.ParalysisEffect> PARALYSIS =
             EFFECTS.register("paralysis", com.example.animalfolklore.effect.ParalysisEffect::new);

@@ -1544,5 +1544,8 @@
   "item.animalfolklore.hel_warrior_spawn_egg": "헬의 망자 전사 생성 알",
   "item.animalfolklore.hrymr_spawn_egg": "흐림 생성 알",
   "item.animalfolklore.modgudr_spawn_egg": "모드구드 생성 알",
-  "item.animalfolklore.hel_demon_spawn_egg": "헬의 악마 생성 알"
+  "item.animalfolklore.hel_demon_spawn_egg": "헬의 악마 생성 알",
+  "effect.animalfolklore.nine_steps": "아홉 걸음의 맹독",
+  "message.animalfolklore.jormungandr.ouroboros": "세계뱀이 제 꼬리를 문다 — 우로보로스!",
+  "message.animalfolklore.jormungandr.nine_steps": "세계뱀을 쓰러뜨렸지만, 그 독이 몸에 퍼진다… 아홉 걸음"
 }

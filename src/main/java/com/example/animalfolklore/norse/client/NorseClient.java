@@ -42,6 +42,7 @@ public final class NorseClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(com.example.animalfolklore.kelite.client.BigDogModel.layer("fenrir"), com.example.animalfolklore.kelite.client.BigDogModel::createBodyLayer);
+        event.registerLayerDefinition(JormungandrModel.LAYER, JormungandrModel::createBodyLayer);
         event.registerLayerDefinition(SLEIPNIR, () -> com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true));
     }
 
@@ -49,7 +50,7 @@ public final class NorseClient {
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(NorseRegistry.DVERGR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.DVERGR)), Kind.DVERGR), "dvergr", 0.5f, 0.62f, false));
         event.registerEntityRenderer(NorseRegistry.MUSPEL_MINION.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MUSPEL)), Kind.MUSPEL), "muspel_minion", 0.5f, 1.05f, true));
-        event.registerEntityRenderer(NorseRegistry.JORMUNGANDR.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "jormungandr", 0.6f, 2.6f));
+        event.registerEntityRenderer(NorseRegistry.JORMUNGANDR.get(), ctx -> new com.example.animalfolklore.peril.client.PerilRenderer<>(ctx, new JormungandrModel(ctx.bakeLayer(JormungandrModel.LAYER)), "jormungandr", 1.2f, 1.2f));
         event.registerEntityRenderer(NorseRegistry.GOINN.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "goinn", 0.6f, 1.4f));
         event.registerEntityRenderer(NorseRegistry.MOINN.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "moinn", 0.6f, 1.4f));
         event.registerEntityRenderer(NorseRegistry.GRAFVITNIR.get(), ctx -> new com.example.animalfolklore.kfolk.client.KfolkRenderer<>(ctx, new com.example.animalfolklore.kfolk.client.SerpentModel(ctx.bakeLayer(com.example.animalfolklore.kfolk.client.SerpentModel.LAYER)), "grafvitnir", 0.6f, 1.4f));

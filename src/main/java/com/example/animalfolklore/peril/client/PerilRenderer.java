@@ -36,7 +36,7 @@ public class PerilRenderer<T extends Mob> extends MobRenderer<T, PerilRenderStat
         s.hunting = e.getTarget() != null;
         s.flying = e instanceof QiongqiEntity q && q.isFlying();
         s.mode = e instanceof TaowuEntity w ? w.chargeState() : e instanceof TaotieEntity t ? t.state() : e instanceof HumbabaEntity hb ? hb.humbabaPose()
-                : e instanceof com.example.animalfolklore.peril.ShunEntity u ? u.mode() : 0;
+                : e instanceof com.example.animalfolklore.peril.ShunEntity u ? u.mode() : e instanceof com.example.animalfolklore.norse.JormungandrEntity j ? j.jPose() : 0;
         s.count = e instanceof HundunEntity h ? h.holes() : e instanceof HumbabaEntity b ? b.auras() : 0;
     }
 

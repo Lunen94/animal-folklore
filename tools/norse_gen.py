@@ -137,7 +137,7 @@ def bosses():
         paint(T, 0, 12, 6, 6, 6, sc)
         paint(T, 24, 12, 3, 3, 6, sc)
         save(T, name)
-    serpent("jormungandr", (40, 90, 80), (20, 50, 46), (160, 180, 140), (240, 200, 40), 9611)
+    # 요르문간드 텍스처는 tools/jormungandr_gen.py (전용 모델)
     serpent("nidhogg", (60, 50, 50), (200, 200, 190), (110, 140, 60), (120, 220, 60), 9612)
     big_dog("fenrir", (90, 90, 96), (50, 50, 56), (240, 200, 60), 9613, shaggy=True)
 
