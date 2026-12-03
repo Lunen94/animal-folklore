@@ -15,10 +15,40 @@ def utturi():
     humanoid(T, skin, eyes((30, 20, 16), 3, (190, 100, 90)), (24, 20, 18), cloth, tone(cloth, -20), cloth, skin, (120, 90, 60), (90, 70, 50), belt=(170, 40, 40))
     paint(T, 0, 32, 4, 6, 1, lambda k, x, y, w, h: (250, 250, 240) if (x + y) % 3 else (220, 220, 230))
     paint(T, 10, 32, 2, 2, 2, lambda k, x, y, w, h: (24, 20, 18))
-    def beans(k, x, y, w, h):
-        r = (x * 7 + y * 5) % 4
-        return [(150, 100, 50), (120, 80, 40), (170, 120, 60), (100, 66, 34)][r]   # 볶은 콩을 엮은 갑옷
-    paint(T, 18, 32, 9, 13, 5, beans)
+    BEAN, BEAN_L, BEAN_D, BACK = (196, 146, 66), (240, 204, 112), (112, 74, 34), (70, 44, 24)
+    RED, RED_D = (196, 40, 40), (130, 22, 26)
+
+    def scale(x, y):                                                    # 볶은 콩을 비늘처럼 엮은 갑옷: 엇갈린 줄마다 둥근 콩
+        r = y // 2
+        cx = (x + r % 2) % 2
+        cy = y % 2
+        return BEAN_L if (cx, cy) == (0, 0) else BEAN_D if (cx, cy) == (1, 1) else BEAN
+
+    def armor(k, x, y, w, h):
+        if k in ("top", "bottom"): return BACK
+        if y == 0 and k == "north" and 2 <= x <= 6: return RED              # 목에 맨 붉은 수건
+        if y == 1 and k == "north" and x in (3, 4, 5): return RED_D
+        if y in (8, 9): return RED if y == 8 else RED_D                     # 붉은 허리띠
+        if y == 10 and k == "north" and x in (3, 5): return RED              # 늘어진 띠 자락
+        if y == 11 and k == "north" and x == 4: return RED_D
+        return scale(x, y)
+    paint(T, 18, 32, 9, 13, 5, armor)
+
+    def great_wing(k, x, y, w, h):                                     # 크게 펼친 흰 날개: 아래로 깃털 끝이 갈라진다
+        if k in ("north", "south"):
+            fx = x if k == "north" else w - 1 - x                           # 0 이 몸 쪽
+            tip = 9 + (fx % 2) * 2 - (fx // 3)                             # 깃털마다 길이가 다르다
+            if y > tip: return None
+            if y <= 2: return (250, 248, 240) if (fx + y) % 2 else (230, 228, 222)
+            return (244, 242, 236) if fx % 2 else (210, 210, 216)
+        return (230, 228, 222)
+    paint(T, 0, 50, 8, 12, 1, great_wing)
+    paint(T, 18, 50, 5, 2, 5, lambda k, x, y, w, h: BACK if k == "bottom" else scale(x, y + 1))   # 콩 어깨받이
+    paint(T, 32, 0, 4, 12, 4, lambda k, x, y, w, h: None if y < 2 else (RED_D if y == 2 else (BEAN_D if y >= 9 else scale(x, y))))  # 팔: 콩 비늘 소매 + 검붉은 토시
+    paint(T, 48, 0, 4, 12, 4, lambda k, x, y, w, h: None if k == "top" else ((50, 34, 26) if y >= 9 else (236, 232, 222) if (x + y) % 5 else (214, 208, 196)))   # 흰 바지 + 검은 행전·신
+    paint(T, 46, 32, 1, 10, 2, lambda k, x, y, w, h: (236, 238, 244) if (k in ("west", "east") and x == 0) or y == 0 else (196, 200, 212))   # 환도 날
+    paint(T, 52, 32, 1, 3, 1, lambda k, x, y, w, h: (90, 30, 30) if y % 2 else (60, 20, 20))   # 붉은 손잡이
+    paint(T, 46, 44, 3, 1, 3, lambda k, x, y, w, h: (210, 170, 70))                           # 금빛 코등이
     save(T, "utturi")
 
 

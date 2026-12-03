@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -149,6 +150,18 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0, 0, 0, 4, 6, 1), PartPose.offsetAndRotation(4, 2, 1, 0, -0.4f, -0.2f));
                 head.addOrReplaceChild("topknot", CubeListBuilder.create().texOffs(10, 32).addBox(-1, -2, -1, 2, 2, 2), PartPose.offset(0, -8, 0));
                 body.addOrReplaceChild("bean_armor", CubeListBuilder.create().texOffs(18, 32).addBox(-4.5f, -0.5f, -2.5f, 9, 13, 5), PartPose.ZERO);
+                // 완전체(콩 갑옷)에서만 보이는 것들: 크게 펼친 날개, 어깨받이, 팔토시·바지 덧옷, 오른손 환도
+                body.addOrReplaceChild("great_wing_r", CubeListBuilder.create().texOffs(0, 50).addBox(-8, -10, 0, 8, 12, 1), PartPose.offsetAndRotation(-1.5f, 4, 2.6f, 0.15f, 0.5f, 0.35f));
+                body.addOrReplaceChild("great_wing_l", CubeListBuilder.create().texOffs(0, 50).mirror().addBox(0, -10, 0, 8, 12, 1), PartPose.offsetAndRotation(1.5f, 4, 2.6f, 0.15f, -0.5f, -0.35f));
+                rArm.addOrReplaceChild("pauldron", CubeListBuilder.create().texOffs(18, 50).addBox(-3.5f, -2.6f, -2.5f, 5, 2, 5), PartPose.ZERO);
+                root.getChild("left_arm").addOrReplaceChild("pauldron", CubeListBuilder.create().texOffs(18, 50).mirror().addBox(-1.5f, -2.6f, -2.5f, 5, 2, 5), PartPose.ZERO);
+                rArm.addOrReplaceChild("sleeve", CubeListBuilder.create().texOffs(32, 0).addBox(-3, -2, -2, 4, 12, 4, new CubeDeformation(0.25f)), PartPose.ZERO);
+                root.getChild("left_arm").addOrReplaceChild("sleeve", CubeListBuilder.create().texOffs(32, 0).mirror().addBox(-1, -2, -2, 4, 12, 4, new CubeDeformation(0.25f)), PartPose.ZERO);
+                root.getChild("right_leg").addOrReplaceChild("pants", CubeListBuilder.create().texOffs(48, 0).addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(0.3f)), PartPose.ZERO);
+                root.getChild("left_leg").addOrReplaceChild("pants", CubeListBuilder.create().texOffs(48, 0).mirror().addBox(-2, 0, -2, 4, 12, 4, new CubeDeformation(0.3f)), PartPose.ZERO);
+                PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(52, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 10, -1, 1.2f, 0, 0));
+                sword.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(46, 44).addBox(-1.5f, -1.5f, -1.5f, 3, 1, 3), PartPose.ZERO);
+                sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(46, 32).addBox(-0.5f, -11.5f, -1, 1, 10, 2), PartPose.ZERO);
             }
             case JEOSEUNG -> {
                 PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 32).addBox(-6, 0, -6, 12, 1, 12), PartPose.offset(0, -8.5f, 0));
@@ -284,7 +297,24 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             this.rightLeg.visible = this.leftLeg.visible = s.role != 2;
             if (s.role == 2) s.airborne = true;
         }
-        if (this.beanArmor != null) this.beanArmor.visible = s.role == 1;
+        if (this.beanArmor != null) {   // 아기장수 → 콩 갑옷을 입은 진짜 장수
+            boolean full = s.role == 1;
+            this.beanArmor.visible = full;
+            this.rightWing.visible = this.leftWing.visible = !full;
+            this.body.getChild("great_wing_r").visible = this.body.getChild("great_wing_l").visible = full;
+            for (ModelPart arm : new ModelPart[]{this.rightArm, this.leftArm}) {
+                arm.getChild("pauldron").visible = full;
+                arm.getChild("sleeve").visible = full;
+            }
+            this.rightArm.getChild("sword").visible = full;
+            this.rightLeg.getChild("pants").visible = this.leftLeg.getChild("pants").visible = full;
+            if (full) {
+                float flap = Mth.sin(s.ageInTicks * (s.airborne ? 0.5f : 0.08f)) * (s.airborne ? 0.35f : 0.06f);
+                this.body.getChild("great_wing_r").yRot = 0.5f + flap;
+                this.body.getChild("great_wing_l").yRot = -0.5f - flap;
+                if (s.hunting) this.leftArm.xRot = -0.6f;   // 싸울 땐 왼손을 앞으로 뻗어 호령
+            }
+        }
         if (this.kind == Kind.MINOTAUR && s.role == 1) {   // 돌진: 머리를 낮춘다
             this.head.xRot = 0.7f;
         }

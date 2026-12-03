@@ -80,6 +80,12 @@ public final class SizeChart {
     /** 렌더 상태를 모델의 setupAnim 인자 형으로 알아서 만든다. */
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void addM(String id, String tex, float scale, LayerDefinition layer, Function<ModelPart, ? extends EntityModel<?>> ctor) {
+        addM(id, tex, scale, layer, ctor, -1);
+    }
+
+    /** role >= 0 이면 렌더 상태의 role 필드를 그 값으로 (예: 우투리 완전체). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    static void addM(String id, String tex, float scale, LayerDefinition layer, Function<ModelPart, ? extends EntityModel<?>> ctor, int role) {
         ENTRIES.add(new Entry(id, tex, scale, () -> {
             EntityModel m = ctor.apply(layer.bakeRoot());
             try {
@@ -90,6 +96,11 @@ public final class SizeChart {
                     }
                 }
                 Object state = st.getDeclaredConstructor().newInstance();
+                if (role >= 0) {
+                    for (Class<?> c = st; c != null; c = c.getSuperclass()) {
+                        try { java.lang.reflect.Field f = c.getDeclaredField("role"); f.setAccessible(true); f.setInt(state, role); break; } catch (NoSuchFieldException ignored) { }
+                    }
+                }
                 m.setupAnim((EntityRenderState) state);
             } catch (Throwable t) {
                 System.out.println("  (setupAnim 실패, 기본 자세: " + id + " " + t + ")");
@@ -242,6 +253,7 @@ public final class SizeChart {
         addM("curupira", "curupira", 0.85f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.CURUPIRA), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.CURUPIRA));
         addM("aswang", "aswang", 1.0f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.ASWANG), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.ASWANG));
         addM("utturi", "utturi", 0.75f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UTTURI), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UTTURI));
+        addM("utturi_full", "utturi", 1.3f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UTTURI), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UTTURI), 1);
         addM("jeoseung_saja", "jeoseung_saja", 1.05f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.JEOSEUNG), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.JEOSEUNG));
         addM("minotaur", "minotaur", 1.45f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MINOTAUR), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.MINOTAUR));
         addM("baekdaek", "baekdaek", 1.1f, com.example.animalfolklore.kelite.client.QuadBeastModel.create(false), r -> new com.example.animalfolklore.kelite.client.QuadBeastModel(r, false));

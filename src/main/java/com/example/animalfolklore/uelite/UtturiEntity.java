@@ -60,6 +60,7 @@ import net.minecraft.world.item.ItemStack;
 public class UtturiEntity extends TamableAnimal implements EliteVisual {
     private static final EntityDataAccessor<Integer> DATA_BEANS = SynchedEntityData.defineId(UtturiEntity.class, EntityDataSerializers.INT);
     public static final int FULL_BEANS = 100;
+    private static final Identifier FULL_SCALE = com.example.animalfolklore.AnimalFolklore.id("utturi_full_scale");
     private static final Identifier FULL_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_full_hp");
     private static final Identifier FULL_ATK = com.example.animalfolklore.AnimalFolklore.id("utturi_full_atk");
 
@@ -159,6 +160,8 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         var hp = this.getAttribute(Attributes.MAX_HEALTH);
         var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
         if (!hp.hasModifier(FULL_HP)) hp.addPermanentModifier(new AttributeModifier(FULL_HP, 100.0, AttributeModifier.Operation.ADD_VALUE));
+        var sc = this.getAttribute(Attributes.SCALE);   // 아기(0.75) → 스티브의 1.3배
+        if (sc != null && !sc.hasModifier(FULL_SCALE)) sc.addPermanentModifier(new AttributeModifier(FULL_SCALE, 0.7333, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         if (!atk.hasModifier(FULL_ATK)) atk.addPermanentModifier(new AttributeModifier(FULL_ATK, 8.0, AttributeModifier.Operation.ADD_VALUE));
     }
 
