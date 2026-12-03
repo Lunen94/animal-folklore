@@ -54,9 +54,14 @@ public final class DevSection {
                         }
                         dump(level, at, 52, "den_" + kind);
                         if (kind <= 3) {
-                            boolean den = level.getBlockState(at.offset(0, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR, 0)).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get());
-                            boolean hollow = level.getBlockState(at.offset(0, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR + 20, 0)).isAir();
-                            boolean chain = level.getBlockState(at.offset(8, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR + 5, 0)).is(net.minecraft.world.level.block.Blocks.IRON_CHAIN);
+                            BlockPos ds = com.example.animalfolklore.midboss.DenPiece.denStone(at);
+                            boolean den = level.getBlockState(ds).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get());
+                            boolean hollow = level.getBlockState(ds.above(20)).isAir();
+                            boolean chain = level.getBlockState(ds.offset(8, 5, 0)).is(net.minecraft.world.level.block.Blocks.IRON_CHAIN);
+                            boolean stair = level.getBlockState(at.offset(-2, -1, 2)).isSolid() && level.getBlockState(at.offset(-2, 0, 2)).isAir();
+                            boolean tunnel = level.getBlockState(new BlockPos(at.getX(), com.example.animalfolklore.midboss.DenPiece.CAVE_Y + 2, at.getZ() - 6)).isAir();
+                            System.out.println("SMOKE sahyung shrine " + kind + (stair ? " stair ok" : " stair BAD") + (tunnel ? " tunnel ok" : " tunnel BAD"));
+                            dump(level, ds.above(15), 52, "den_" + kind + "_cave");
                             System.out.println("SMOKE sahyung cave " + kind + (den ? " den ok" : " den MISSING") + (hollow ? " hollow ok" : " hollow BAD") + (chain ? " chain ok" : " chain MISSING"));
                         }
                         c.getSource().sendSuccess(() -> Component.literal("afden ok " + kind + " at " + at.toShortString()), true);

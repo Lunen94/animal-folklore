@@ -24,7 +24,7 @@ public class DenPiece extends StructurePiece {
 
     public DenPiece(int kind, BlockPos center) {
         super(MidbossRegistry.DEN_PIECE.get(), 0, kind <= 3
-                ? new BoundingBox(center.getX() - RM - 2, center.getY() + CAVE_FLOOR - 4, center.getZ() - RM - 2, center.getX() + RM + 2, center.getY() + 64, center.getZ() + RM + 2)
+                ? caveBox(center)
                 : new BoundingBox(center.getX() - R - 2, center.getY() - 10, center.getZ() - R - 2, center.getX() + R + 2, center.getY() + 30, center.getZ() + R + 2));
         this.kind = kind;
         this.c = center;
@@ -160,163 +160,170 @@ public class DenPiece extends StructurePiece {
         this.set(level, chunk, 0, 0, 0, MidbossRegistry.DEN_STONE.get().defaultBlockState().setValue(Den.KIND, this.kind));
     }
 
-    // ================================================================== 사흉의 산속 동굴 (kind 0~3)
-    /** 산 반지름, 동굴 바닥(지면 기준), 동굴 벽 반지름, 굴길이 산으로 들어가는 곳(+Z), 굴길이 동굴 벽에 닿는 곳. */
-    public static final int RM = 46, CAVE_FLOOR = -40, CAVE_R = 28, MOUTH = 44, WALL_Z = 28;
+    // ================================================================== 사흉의 봉인 사당 + 지하 동굴 (kind 0~3)
+    // 땅 위엔 봉인 사당 하나. 사당 안 네모 나선 계단으로 고정 높이(바닥 Y 20)의 큰 동굴까지 내려가고, 짧은 굴길로 동굴에 들어간다.
+    // 동굴은 사당에서 북쪽(-Z)으로 CAVE_DZ 떨어진 곳 아래. 지면 높이와 상관없이 늘 같은 동굴이 생긴다.
+    public static final int CAVE_Y = 20, CAVE_DZ = -36, CAVE_R = 28, CAVE_WALL = 26, CAVE_TOP = 35;
+    /** 예전 산 동굴과의 호환용 (dev 확인 명령이 쓴다). */
+    public static final int RM = CAVE_R + 4;
 
-    /** 주인마다: 산 몸통, 겉흙, 꼭대기, 동굴 벽, 동굴 바닥 둘, 봉인 기둥, 기둥 머리. */
-    private record Cave(BlockState body, BlockState sub, BlockState top, BlockState wall, BlockState floorA, BlockState floorB, BlockState pillar, BlockState cap) {}
+    /** 주인마다: 사당 벽, 사당 바닥, 기둥, 지붕, 동굴 벽, 동굴 바닥 둘, 빛. */
+    private record Cave(BlockState wall, BlockState floor, BlockState pillar, BlockState roof, BlockState caveWall, BlockState floorA, BlockState floorB, BlockState light) {}
 
     private Cave caveStyle() {
         return switch (this.kind) {
-            case 0 -> new Cave(b(Blocks.MOSSY_COBBLESTONE), b(Blocks.MUD), b(Blocks.MOSS_BLOCK), b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MUDDY_MANGROVE_ROOTS), b(Blocks.MANGROVE_LOG), b(Blocks.SHROOMLIGHT));     // 혼돈: 늪 속 이끼 낀 산
-            case 1 -> new Cave(b(Blocks.STONE), b(Blocks.ANDESITE), b(Blocks.SNOW_BLOCK), b(Blocks.POLISHED_ANDESITE), b(Blocks.STONE_BRICKS), b(Blocks.CRACKED_STONE_BRICKS), b(Blocks.POLISHED_DIORITE), b(Blocks.LANTERN));   // 궁기: 눈 덮인 바위산
-            case 2 -> new Cave(b(Blocks.TERRACOTTA), b(Blocks.RED_SANDSTONE), b(Blocks.RED_SAND), b(Blocks.CUT_RED_SANDSTONE), b(Blocks.RED_SANDSTONE), b(Blocks.SMOOTH_RED_SANDSTONE), b(Blocks.CHISELED_RED_SANDSTONE), b(Blocks.LANTERN)); // 도올: 줄무늬 악지 산
-            default -> new Cave(b(Blocks.STONE), b(Blocks.COARSE_DIRT), b(Blocks.GRASS_BLOCK), b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.OXIDIZED_CUT_COPPER), b(Blocks.CHISELED_COPPER), b(Blocks.GOLD_BLOCK));  // 도철: 청동 굴
+            case 0 -> new Cave(b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MANGROVE_LOG), b(Blocks.DARK_OAK_PLANKS),
+                    b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MUDDY_MANGROVE_ROOTS), b(Blocks.SHROOMLIGHT));          // 혼돈: 늪의 진흙 사당
+            case 1 -> new Cave(b(Blocks.STONE_BRICKS), b(Blocks.POLISHED_ANDESITE), b(Blocks.POLISHED_DIORITE), b(Blocks.DEEPSLATE_TILES),
+                    b(Blocks.POLISHED_ANDESITE), b(Blocks.STONE_BRICKS), b(Blocks.CRACKED_STONE_BRICKS), b(Blocks.SEA_LANTERN));  // 궁기: 바위 사당
+            case 2 -> new Cave(b(Blocks.CUT_RED_SANDSTONE), b(Blocks.SMOOTH_RED_SANDSTONE), b(Blocks.CHISELED_RED_SANDSTONE), b(Blocks.RED_TERRACOTTA),
+                    b(Blocks.CUT_RED_SANDSTONE), b(Blocks.RED_SANDSTONE), b(Blocks.TERRACOTTA), b(Blocks.SHROOMLIGHT));           // 도올: 붉은 사암 사당
+            default -> new Cave(b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.CHISELED_COPPER), b(Blocks.OXIDIZED_CUT_COPPER),
+                    b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.OXIDIZED_CUT_COPPER), b(Blocks.GLOWSTONE));     // 도철: 청동 사당
         };
     }
 
-    /** 도올의 산은 악지처럼 높이마다 다른 색 테라코타 띠. */
-    private BlockState band(int dy) {
-        return switch (Math.floorMod(dy, 9)) {
-            case 0, 1 -> b(Blocks.ORANGE_TERRACOTTA);
-            case 2 -> b(Blocks.WHITE_TERRACOTTA);
-            case 3, 4 -> b(Blocks.TERRACOTTA);
-            case 5 -> b(Blocks.YELLOW_TERRACOTTA);
-            case 6, 7 -> b(Blocks.RED_TERRACOTTA);
-            default -> b(Blocks.BROWN_TERRACOTTA);
-        };
+    private static BoundingBox caveBox(BlockPos c) {
+        return new BoundingBox(c.getX() - CAVE_R - 4, CAVE_Y - 3, c.getZ() + CAVE_DZ - CAVE_R - 4, c.getX() + CAVE_R + 4, Math.max(c.getY() + 14, CAVE_Y + CAVE_TOP + 4), c.getZ() + 8);
     }
 
-    /** 산 높이: 가운데가 높은 원뿔 + 뾰족한 봉우리 셋 + 거친 겉. 들어가는 쪽(+Z) 기슭은 낮게. */
-    private int mountainHeight(int dx, int dz) {
-        double r = Math.sqrt(dx * dx + dz * dz);
-        if (r > RM) return Integer.MIN_VALUE;
-        double h = 36.0 * Math.pow(1.0 - r / RM, 1.2);
-        double[][] peaks = {{-12, -10, 20}, {13, -6, 15}, {-2, 12, 11}};
-        for (double[] pk : peaks) {
-            double d = Math.sqrt((dx - pk[0]) * (dx - pk[0]) + (dz - pk[1]) * (dz - pk[1]));
-            if (d < 13) h += pk[2] * Math.pow(1.0 - d / 13.0, 1.6);
-        }
-        h += (hash(dx >> 1, dz >> 1) % 5) - 2;
-        return (int) Math.round(h);
-    }
-
-    private boolean soft(BlockState s) {
-        return s.isAir() || !s.getFluidState().isEmpty() || s.canBeReplaced() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS);
-    }
-
-    /** 동굴 안쪽인지 (바닥 위 벽은 거의 곧게, 위는 둥근 지붕). */
+    /** 동굴 안쪽인지 (동굴 가운데·바닥 기준: 벽은 곧게, 위는 둥근 지붕). */
     private static boolean inCave(int dx, int dy, int dz) {
-        if (dy <= CAVE_FLOOR || dy > -5) return false;
+        if (dy <= 0 || dy >= CAVE_TOP) return false;
         double r = Math.sqrt(dx * dx + dz * dz);
         double wall = CAVE_R + (hash(dx / 3, dz / 3 + dy / 4) % 3) - 1;
-        if (dy <= -14) return r <= wall;
-        double k = (dy + 14) / 9.0;
-        return k < 1 && r <= wall * Math.sqrt(1 - k * k);
+        if (dy <= CAVE_WALL) return r <= wall;
+        double k = (dy - CAVE_WALL) / (double) (CAVE_TOP - CAVE_WALL);
+        return r <= wall * Math.sqrt(1 - k * k);
     }
 
-    /** 굴길 바닥 높이 (입구에서 동굴 벽까지 한 칸에 한 칸씩 내려간다). */
-    private static int tunnelFloor(int dz) {
-        return dz >= MOUTH ? 0 : -(MOUTH - dz);
-    }
+    /** 사당 아래 5x5 나선 계단 둘레 16칸 (한 바퀴에 16칸 내려간다). */
+    private static final int[][] SPIRAL = {{-2, 2}, {-1, 2}, {0, 2}, {1, 2}, {2, 2}, {2, 1}, {2, 0}, {2, -1}, {2, -2}, {1, -2}, {0, -2}, {-1, -2}, {-2, -2}, {-2, -1}, {-2, 0}, {-2, 1}};
 
-    /** 동굴 벽을 따라 내려가는 비탈길 높이 (굴길 끝 -16 에서 반 바퀴 돌아 바닥까지). 비탈 밖이면 MIN. */
-    private static int rampTop(int dx, int dz) {
-        double r = Math.sqrt(dx * dx + dz * dz);
-        if (r < CAVE_R - 5 || r > CAVE_R + 1 || dx < 0) return Integer.MIN_VALUE;
-        double phi = Math.atan2(dx, dz);                       // +Z 에서 +X 쪽으로 0 ~ π
-        return tunnelFloor(WALL_Z) - (int) Math.round((tunnelFloor(WALL_Z) - CAVE_FLOOR) * phi / Math.PI);
+    private void setAbs(WorldGenLevel level, BoundingBox chunk, int dx, int y, int dz, BlockState st) {
+        BlockPos p = new BlockPos(this.c.getX() + dx, y, this.c.getZ() + dz);
+        if (chunk.isInside(p)) level.setBlock(p, st, 2);
     }
 
     private void cave(WorldGenLevel level, BoundingBox chunk) {
         Cave st = this.caveStyle();
         BlockState air = b(Blocks.AIR);
-        for (int dx = -RM; dx <= RM; dx++) for (int dz = -RM; dz <= RM; dz++) {
-            if (!chunk.isInside(this.c.getX() + dx, chunk.minY(), this.c.getZ() + dz)) continue;   // 이 청크 몫만
+        int F = this.c.getY();
+        int cz0 = CAVE_DZ;                       // 동굴 가운데 (사당 기준 z)
+        // 1) 동굴: 둘레를 벽으로 감싸고 안을 비운다
+        for (int dx = -CAVE_R - 3; dx <= CAVE_R + 3; dx++) for (int dz = -CAVE_R - 3; dz <= CAVE_R + 3; dz++) {
+            if (!chunk.isInside(this.c.getX() + dx, chunk.minY(), this.c.getZ() + cz0 + dz)) continue;
             double r = Math.sqrt(dx * dx + dz * dz);
-            int top = this.mountainHeight(dx, dz);
-            // 1) 산: 땅 위로 쌓고 (빈 곳·물·풀·나무만 채운다), 위에 걸린 나무는 걷어 낸다
-            if (top != Integer.MIN_VALUE) {
-                for (int dy = -6; dy <= top; dy++) {
-                    if (!this.soft(this.get(level, dx, dy, dz))) continue;
-                    BlockState m = dy == top ? st.top : dy >= top - 2 ? st.sub : (this.kind == 2 ? this.band(dy) : st.body);
-                    if (this.kind == 1 && dy == top && top < 14) m = b(Blocks.STONE);                   // 궁기: 눈은 높은 곳에만
-                    if (this.kind == 3 && dy == top && top > 30) m = b(Blocks.STONE);                   // 도철: 봉우리는 맨 바위
-                    this.set(level, chunk, dx, dy, dz, m);
-                }
-                for (int dy = top + 1; dy <= top + 16; dy++) {
-                    BlockState above = this.get(level, dx, dy, dz);
-                    if (above.is(net.minecraft.tags.BlockTags.LEAVES) || above.is(net.minecraft.tags.BlockTags.LOGS)) this.set(level, chunk, dx, dy, dz, air);
+            if (r > CAVE_R + 3) continue;
+            for (int dy = -2; dy <= CAVE_TOP + 2; dy++) {
+                int y = CAVE_Y + dy;
+                if (inCave(dx, dy, dz)) {
+                    this.setAbs(level, chunk, dx, y, cz0 + dz, air);
+                } else if (inCave(dx, dy + 2, dz) || inCave(dx + 2, dy, dz) || inCave(dx - 2, dy, dz) || inCave(dx, dy, dz + 2) || inCave(dx, dy, dz - 2) || inCave(dx, dy - 2, dz)) {
+                    this.setAbs(level, chunk, dx, y, cz0 + dz, dy == 0 ? (hash(dx, dz) % 3 == 0 ? st.floorB : st.floorA) : st.caveWall);
                 }
             }
-            // 2) 동굴: 둘레를 벽돌로 감싸고 안을 비운다
-            if (r <= CAVE_R + 3) {
-                for (int dy = CAVE_FLOOR - 2; dy <= -3; dy++) {
-                    if (inCave(dx, dy, dz)) {
-                        this.set(level, chunk, dx, dy, dz, air);
-                    } else if (inCave(dx, dy + 2, dz) || inCave(dx + 2, dy, dz) || inCave(dx - 2, dy, dz) || inCave(dx, dy, dz + 2) || inCave(dx, dy, dz - 2) || inCave(dx, dy - 2, dz)) {
-                        this.set(level, chunk, dx, dy, dz, dy == CAVE_FLOOR ? (hash(dx, dz) % 3 == 0 ? st.floorB : st.floorA) : st.wall);
+            // 지붕의 빛 (드문드문)
+            if (r < CAVE_R - 4 && hash(dx * 3, dz * 7) % 37 == 0) {
+                for (int dy = CAVE_TOP; dy > 12; dy--) {
+                    if (inCave(dx, dy - 1, dz) && !inCave(dx, dy, dz)) {
+                        this.setAbs(level, chunk, dx, CAVE_Y + dy, cz0 + dz, st.light);
+                        break;
                     }
                 }
-                if (inCave(dx, CAVE_FLOOR + 1, dz)) this.set(level, chunk, dx, CAVE_FLOOR, dz, hash(dx, dz) % 3 == 0 ? st.floorB : st.floorA);
-                // 지붕의 빛 (드문드문)
-                if (r < CAVE_R - 4 && hash(dx * 3, dz * 7) % 37 == 0) {
-                    for (int dy = -5; dy > CAVE_FLOOR + 10; dy--) {
-                        if (inCave(dx, dy - 1, dz) && !inCave(dx, dy, dz)) {
-                            this.set(level, chunk, dx, dy, dz, this.kind == 3 ? b(Blocks.GLOWSTONE) : b(Blocks.SHROOMLIGHT));
-                            break;
-                        }
-                    }
-                }
-            }
-            // 3) 벽을 따라 내려가는 비탈길
-            int ramp = rampTop(dx, dz);
-            if (ramp != Integer.MIN_VALUE) {
-                for (int dy = CAVE_FLOOR + 1; dy <= ramp; dy++) this.set(level, chunk, dx, dy, dz, dy == ramp ? st.floorB : st.wall);
-                if (dx > 2 && (int) Math.round(Math.sqrt(dx * dx + dz * dz)) == CAVE_R - 5 && hash(dx, dz) % 6 == 0) this.set(level, chunk, dx, ramp + 1, dz, b(Blocks.LANTERN));
-            }
-            // 4) 굴길: 입구에서 동굴 벽까지 너비 5, 높이 5, 한 칸에 한 칸씩 내려간다
-            if (Math.abs(dx) <= 2 && dz >= WALL_Z && dz <= RM + 1) {
-                int f = tunnelFloor(dz);
-                this.set(level, chunk, dx, f, dz, st.floorA);
-                for (int dy = f + 1; dy <= f + 5; dy++) this.set(level, chunk, dx, dy, dz, air);
-                if (Math.abs(dx) == 2 && dz % 5 == 0 && dz < MOUTH) this.set(level, chunk, dx, f + 1, dz, b(Blocks.LANTERN));
-            }
-            // 5) 입구 문틀 (기둥 둘 + 들보)
-            if (dz == MOUTH + 1 && Math.abs(dx) <= 3) {
-                for (int dy = 0; dy <= 6; dy++) {
-                    if (Math.abs(dx) == 3 || dy == 6) this.set(level, chunk, dx, dy, dz, st.pillar);
-                }
-                if (dx == 0) this.set(level, chunk, dx, 7, dz, st.cap);
             }
         }
-        // 6) 봉인: 네 방위의 사슬 기둥에서 가운데로 뻗은 사슬, 대각선 위에서 늘어뜨린 사슬
-        int fl = CAVE_FLOOR;
+        // 2) 나선 계단 굴: 7x7 벽 안에 가운데 3x3 기둥, 둘레 16칸을 한 칸씩 내려간다 (사당 바닥 바로 아래에서 동굴 바닥까지)
+        int bottom = CAVE_Y;
+        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+            boolean ring = Math.abs(dx) == 3 || Math.abs(dz) == 3, core = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
+            for (int y = bottom - 1; y < F; y++) {
+                if (ring || y == bottom - 1) this.setAbs(level, chunk, dx, y, dz, st.caveWall);
+                else if (core) this.setAbs(level, chunk, dx, y, dz, st.pillar);
+                else this.setAbs(level, chunk, dx, y, dz, air);
+            }
+        }
+        int steps = F - 1 - bottom;
+        for (int i = 0; i <= steps; i++) {
+            int[] p = SPIRAL[i % 16];
+            int fy = F - 1 - i;
+            this.setAbs(level, chunk, p[0], fy, p[1], st.floor);
+            if (i % 8 == 4) this.setAbs(level, chunk, p[0] * 3 / 2, fy + 2, p[1] * 3 / 2, st.light);   // 벽에 박힌 빛
+        }
+        // 계단 밑: 바닥 방 + 동굴로 가는 굴길 (북쪽, 너비 3·높이 4)
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) continue;
+            for (int y = bottom + 1; y <= bottom + 4; y++) this.setAbs(level, chunk, dx, y, dz, air);
+            this.setAbs(level, chunk, dx, bottom, dz, st.floor);
+        }
+        for (int dz = -3; dz >= cz0 + CAVE_R - 1; dz--) {
+            for (int dx = -2; dx <= 2; dx++) {
+                boolean side = Math.abs(dx) == 2;
+                for (int y = bottom; y <= bottom + 5; y++) {
+                    if (inCave(dx, y - CAVE_Y, dz - cz0)) continue;                         // 동굴 안으로 튀어나오지 않게
+                    boolean shell = side || y == bottom + 5;
+                    this.setAbs(level, chunk, dx, y, dz, y == bottom ? (side ? st.caveWall : st.floorA) : shell ? st.caveWall : air);
+                }
+            }
+            if (dz % 4 == 0) this.setAbs(level, chunk, 0, bottom + 5, dz, st.light);
+        }
+        // 3) 봉인 사당: 11x11 기단, 네 귀 기둥, 세 면 낮은 벽(남쪽이 문), 계단식 지붕, 가운데 기둥 위 봉인석과 늘어진 사슬
+        for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) {
+            for (int dy = -1; dy >= -8; dy--) {                                           // 기단 밑이 비었으면 받친다
+                BlockState below = this.get(level, dx, dy, dz);
+                if (!below.isAir() && below.getFluidState().isEmpty() && !below.canBeReplaced()) break;
+                if (Math.abs(dx) <= 3 && Math.abs(dz) <= 3) break;                         // 계단 굴 자리
+                this.set(level, chunk, dx, dy, dz, st.wall);
+            }
+            boolean hole = Math.abs(dx) <= 2 && Math.abs(dz) <= 2 && !(Math.abs(dx) <= 1 && Math.abs(dz) <= 1);
+            this.set(level, chunk, dx, 0, dz, hole ? air : (Math.abs(dx) == 5 || Math.abs(dz) == 5 ? st.wall : st.floor));
+            for (int dy = 1; dy <= 14; dy++) this.set(level, chunk, dx, dy, dz, air);
+            boolean edge = Math.abs(dx) == 4 || Math.abs(dz) == 4;
+            boolean corner = Math.abs(dx) == 4 && Math.abs(dz) == 4;
+            if (corner) for (int dy = 1; dy <= 5; dy++) this.set(level, chunk, dx, dy, dz, st.pillar);
+            else if (edge && !(dz == 4 && Math.abs(dx) <= 1)) {                              // 남쪽 가운데 셋이 문
+                for (int dy = 1; dy <= 2; dy++) this.set(level, chunk, dx, dy, dz, st.wall);
+                if (Math.abs(dx) % 2 == 0 || Math.abs(dz) % 2 == 0) this.set(level, chunk, dx, 3, dz, b(Blocks.IRON_BARS));   // 창살
+            }
+            int ring = Math.max(Math.abs(dx), Math.abs(dz));                                 // 계단식 지붕
+            if (ring <= 5) this.set(level, chunk, dx, 6 + (5 - ring) / 2 + (ring == 5 ? 0 : 0), dz, st.roof);
+            if (ring <= 1) for (int dy = 6; dy <= 9; dy++) this.set(level, chunk, dx, dy, dz, st.roof);
+        }
+        this.set(level, chunk, 0, 10, 0, st.light);
+        this.set(level, chunk, 0, 1, 0, b(Blocks.CHISELED_STONE_BRICKS));                    // 봉인석
+        for (int dy = 2; dy <= 5; dy++) this.set(level, chunk, 0, dy, 0, b(Blocks.IRON_CHAIN));
+        for (int sx = -1; sx <= 1; sx += 2) {
+            this.set(level, chunk, sx * 2, 1, 5, b(Blocks.LANTERN));                       // 문 앞 등
+            this.set(level, chunk, sx * 4, 6, 4, st.light);
+        }
+        // 4) 동굴 한가운데의 봉인: 네 방위 사슬 기둥 + 가운데로 뻗은 사슬 + 위에서 늘어뜨린 사슬
         for (int i = 0; i < 4; i++) {
             int ax = i == 0 ? 1 : i == 1 ? -1 : 0, az = i == 2 ? 1 : i == 3 ? -1 : 0;
             int px = ax * 14, pz = az * 14;
             for (int ox = -1; ox <= 1; ox++) for (int oz = -1; oz <= 1; oz++) {
-                for (int dy = fl + 1; dy <= fl + 16; dy++) this.set(level, chunk, px + ox, dy, pz + oz, st.pillar);
+                for (int dy = 1; dy <= 16; dy++) this.setAbs(level, chunk, px + ox, CAVE_Y + dy, cz0 + pz + oz, st.pillar);
             }
-            this.set(level, chunk, px, fl + 17, pz, st.cap);
+            this.setAbs(level, chunk, px, CAVE_Y + 17, cz0 + pz, st.light);
             var axis = ax != 0 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z;
             BlockState chain = b(Blocks.IRON_CHAIN).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, axis);
             for (int d = 4; d <= 12; d++) {
-                for (int h : new int[]{fl + 5, fl + 10}) this.set(level, chunk, ax * d, h, az * d, chain);
+                for (int h : new int[]{5, 10}) this.setAbs(level, chunk, ax * d, CAVE_Y + h, cz0 + az * d, chain);
             }
         }
-        BlockState hang = b(Blocks.IRON_CHAIN);
         for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2) {
-            for (int dy = fl + 12; dy <= -6; dy++) {
+            for (int dy = 12; dy < CAVE_TOP; dy++) {
                 if (!inCave(sx * 6, dy, sz * 6)) break;
-                this.set(level, chunk, sx * 6, dy, sz * 6, hang);
+                this.setAbs(level, chunk, sx * 6, CAVE_Y + dy, cz0 + sz * 6, b(Blocks.IRON_CHAIN));
             }
         }
-        // 7) 한가운데: 단과 보금자리 돌
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-            if (dx * dx + dz * dz <= 10) this.set(level, chunk, dx, fl, dz, st.wall);
+            if (dx * dx + dz * dz <= 10) this.setAbs(level, chunk, dx, CAVE_Y, cz0 + dz, st.caveWall);
         }
-        this.set(level, chunk, 0, fl, 0, MidbossRegistry.DEN_STONE.get().defaultBlockState().setValue(Den.KIND, this.kind));
+        this.setAbs(level, chunk, 0, CAVE_Y, cz0, MidbossRegistry.DEN_STONE.get().defaultBlockState().setValue(Den.KIND, this.kind));
+    }
+
+    /** 사당 기준 보금자리 돌 자리. */
+    public static BlockPos denStone(BlockPos shrine) {
+        return new BlockPos(shrine.getX(), CAVE_Y, shrine.getZ() + CAVE_DZ);
     }
 }
