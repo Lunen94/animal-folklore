@@ -66,6 +66,52 @@ public abstract class PerilBoss extends Monster implements com.example.animalfol
     public void aiStep() {
         super.aiStep();
         if (this.giant != null) this.giant.tick();
+        if (this.sealed && this.level() instanceof ServerLevel level) {
+            this.setDeltaMovement(0.0, this.getDeltaMovement().y, 0.0);
+            if (this.getHealth() <= this.getMaxHealth() * 0.8f) this.unseal(level);
+            else if (this.tickCount % 40 == 0) level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, this.getX(), this.getY() + this.getBbHeight() * 0.5, this.getZ(), 12, this.getBbWidth() * 0.4, this.getBbHeight() * 0.3, this.getBbWidth() * 0.4, 0.2);
+        }
+    }
+
+    // ---- 봉인 (사흉의 산속 동굴): 사슬에 묶여 거의 못 움직이고 기술도 못 쓴다. 체력 80% 아래면 사슬을 끊고 풀려난다 ----
+    private static final net.minecraft.resources.Identifier SEAL_SPEED = com.example.animalfolklore.AnimalFolklore.id("seal_speed");
+    private static final net.minecraft.resources.Identifier SEAL_ATTACK = com.example.animalfolklore.AnimalFolklore.id("seal_attack");
+    private boolean sealed;
+
+    /** 봉인된 동안엔 기술을 쓰지 않는다 (각 사흉의 aiStep 이 확인). */
+    public boolean isSealed() {
+        return this.sealed;
+    }
+
+    public void seal() {
+        this.sealed = true;
+        var sp = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (sp != null && !sp.hasModifier(SEAL_SPEED)) sp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SEAL_SPEED, -1.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        var at = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (at != null && !at.hasModifier(SEAL_ATTACK)) at.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SEAL_ATTACK, -0.7, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    }
+
+    private void unseal(ServerLevel level) {
+        this.sealed = false;
+        var sp = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (sp != null) sp.removeModifier(SEAL_SPEED);
+        var at = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (at != null) at.removeModifier(SEAL_ATTACK);
+        // 보금자리 둘레의 사슬을 끊는다
+        net.minecraft.core.BlockPos c = this.lair != null ? this.lair : this.blockPosition();
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-20, -2, -20), c.offset(20, 40, 20))) {
+            if (level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.IRON_CHAIN)) level.destroyBlock(p, false);
+        }
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), net.minecraft.sounds.SoundEvents.ANVIL_DESTROY, net.minecraft.sounds.SoundSource.HOSTILE, 4.0f, 0.5f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 4.0f, 0.7f);
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(64))) {
+            p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.unsealed", this.getDisplayName()).withStyle(net.minecraft.ChatFormatting.RED));
+        }
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || this.sealed;
     }
 
     /** 체력바를 보일지 (기본: 노리는 상대가 있을 때). */
@@ -112,6 +158,7 @@ public abstract class PerilBoss extends Monster implements com.example.animalfol
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (this.lair != null) out.putLong("DenPos", this.lair.asLong());
+        out.putBoolean("Sealed", this.sealed);
     }
 
     @Override
@@ -119,6 +166,7 @@ public abstract class PerilBoss extends Monster implements com.example.animalfol
         super.readAdditionalSaveData(in);
         long l = in.getLongOr("DenPos", Long.MIN_VALUE);
         this.lair = l == Long.MIN_VALUE ? null : net.minecraft.core.BlockPos.of(l);
+        if (in.getBooleanOr("Sealed", false)) this.seal();
     }
 
     @Override

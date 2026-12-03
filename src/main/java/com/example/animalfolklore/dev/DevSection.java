@@ -37,6 +37,36 @@ public final class DevSection {
                                 })))))));
     }
 
+    /** /afden kind x y z — 보금자리 조각을 바이옴 검사 없이 그 자리에 짓고 단면도(den_<kind>)를 남긴다. */
+    public static void registerDen(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afden")
+                .then(Commands.argument("kind", IntegerArgumentType.integer(0, 9)).then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
+                    ServerLevel level = c.getSource().getLevel();
+                    int kind = IntegerArgumentType.getInteger(c, "kind");
+                    BlockPos at = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "pos");
+                    try {
+                        var piece = new com.example.animalfolklore.midboss.DenPiece(kind, at);
+                        var box = piece.getBoundingBox();
+                        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+                            level.getChunk(cx, cz);
+                            var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
+                            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
+                        }
+                        dump(level, at, 52, "den_" + kind);
+                        if (kind <= 3) {
+                            boolean den = level.getBlockState(at.offset(0, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR, 0)).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get());
+                            boolean hollow = level.getBlockState(at.offset(0, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR + 20, 0)).isAir();
+                            boolean chain = level.getBlockState(at.offset(8, com.example.animalfolklore.midboss.DenPiece.CAVE_FLOOR + 5, 0)).is(net.minecraft.world.level.block.Blocks.IRON_CHAIN);
+                            System.out.println("SMOKE sahyung cave " + kind + (den ? " den ok" : " den MISSING") + (hollow ? " hollow ok" : " hollow BAD") + (chain ? " chain ok" : " chain MISSING"));
+                        }
+                        c.getSource().sendSuccess(() -> Component.literal("afden ok " + kind + " at " + at.toShortString()), true);
+                    } catch (Exception e) {
+                        c.getSource().sendFailure(Component.literal("afden failed " + e));
+                    }
+                    return 1;
+                }))));
+    }
+
     private static int col(ServerLevel level, BlockPos p) {
         BlockState s = level.getBlockState(p);
         if (s.isAir()) return 0xF4F0EA;

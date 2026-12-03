@@ -1515,10 +1515,10 @@
   "message.animalfolklore.humbaba.glare": "훔바바의 눈이 번뜩인다 — 눈을 돌려라!",
   "message.animalfolklore.humbaba.petrified": "훔바바의 눈을 보고 몸이 굳었다",
   "block.animalfolklore.den_stone": "보금자리 돌",
-  "message.animalfolklore.den.hundun": "늪이 뒤틀리며 얼굴 없는 혼돈이 깨어났다!",
-  "message.animalfolklore.den.qiongqi": "바위 둥지에서 궁기가 날개를 편다!",
-  "message.animalfolklore.den.taowu": "악지의 협곡을 울리며 도올이 일어섰다!",
-  "message.animalfolklore.den.taotie": "청동 마당 위로 도철이 입을 벌린다!",
+  "message.animalfolklore.den.hundun": "산속 동굴 깊은 곳, 사슬에 묶인 혼돈이 꿈틀거린다…",
+  "message.animalfolklore.den.qiongqi": "산속 동굴 깊은 곳, 사슬에 묶인 궁기가 날개를 퍼덕인다…",
+  "message.animalfolklore.den.taowu": "산속 동굴 깊은 곳, 사슬에 묶인 도올이 으르렁댄다…",
+  "message.animalfolklore.den.taotie": "산속 동굴 깊은 곳, 사슬에 묶인 도철이 입을 벌린다…",
   "message.animalfolklore.den.humbaba": "삼나무 숲의 수호자 훔바바가 깨어났다!",
   "message.animalfolklore.den.garuda": "금빛 둥지에서 가루다가 날아오른다!",
   "message.animalfolklore.den.jormungandr": "용암 바다에서 요르문간드가 몸을 일으킨다!",
@@ -1547,5 +1547,6 @@
   "message.animalfolklore.ygg_altar.guarded": "수르트와 요르문간드가 아직 세계수를 지키고 있다",
   "message.animalfolklore.ygg_altar.spent": "이미 바쳤다. 두 홀의 주인을 다시 쓰러뜨려야 한다",
   "message.animalfolklore.ygg_altar.already": "니드호그가 이미 뿌리 방에 있다",
-  "message.animalfolklore.ygg_altar.opened": "봉인이 열리고, 세계수 뿌리 밑에서 니드호그가 깨어난다"
+  "message.animalfolklore.ygg_altar.opened": "봉인이 열리고, 세계수 뿌리 밑에서 니드호그가 깨어난다",
+  "message.animalfolklore.unsealed": "사슬이 끊어졌다! %s이(가) 봉인에서 풀려났다!"
 }

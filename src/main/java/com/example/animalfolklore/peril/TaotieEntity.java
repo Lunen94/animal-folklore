@@ -142,6 +142,7 @@ public class TaotieEntity extends PerilBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level) || this.isDeadOrDying()) return;   // 쓰러지는 동안엔 삼키지 않는다 (제 전리품을 삼키던 문제)
+        if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(this.state() == STUFFED ? 0.12 : 0.24);
         if (this.stateTicks > 0 && --this.stateTicks == 0) this.setState(IDLE, 0);

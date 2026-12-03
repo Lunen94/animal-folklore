@@ -104,6 +104,7 @@ public class HundunEntity extends PerilBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         int holes = this.holes();
         if (holes >= 7 && this.tickCount % 20 == 0) {
             this.hurtServer(level, this.damageSources().magic(), this.getMaxHealth() * 0.01f);

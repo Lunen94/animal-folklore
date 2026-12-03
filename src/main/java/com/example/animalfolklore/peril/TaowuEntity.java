@@ -118,6 +118,7 @@ public class TaowuEntity extends PerilBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         int state = this.chargeState();
         if (state == 2) {
             if (this.tickCount % 5 == 0) level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getEyeY() + 0.5, this.getZ(), 4, 0.4, 0.1, 0.4, 0.0);

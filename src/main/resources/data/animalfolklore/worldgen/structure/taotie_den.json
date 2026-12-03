@@ -3,6 +3,6 @@
   "kind": 3,
   "biomes": "#animalfolklore:has_structure/taotie_den",
   "step": "surface_structures",
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "none",
   "spawn_overrides": {}
 }

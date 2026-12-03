@@ -76,6 +76,7 @@ public class QiongqiEntity extends PerilBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         LivingEntity t = this.getTarget();
         if (this.flyTicks > 0) {
             this.flyTicks--;

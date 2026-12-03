@@ -52,7 +52,7 @@ public final class Den {
         int stage = state.getValue(MidbossLair.LAIR);
         switch (stage) {
             case MidbossLair.READY -> {
-                Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : RADIUS);   // 위그드라실 홀은 홀 안에 들어와야 깨어난다
+                Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : kind <= 3 ? 30 : RADIUS);   // 위그드라실 홀·사흉의 동굴은 안에 들어와야 깨어난다
                 if (p != null && summon(kind, level, pos)) {
                     level.setBlock(pos, state.setValue(MidbossLair.LAIR, MidbossLair.AWAKE), Block.UPDATE_CLIENTS);
                 }
@@ -95,6 +95,7 @@ public final class Den {
         boss.snapTo(at.x, at.y, at.z, level.getRandom().nextFloat() * 360.0f, 0.0f);
         boss.setPersistenceRequired();
         boss.setLair(den);
+        if (kind <= 3) boss.seal();   // 사흉: 산속 동굴에 사슬로 봉인된 채 나타난다
         level.addFreshEntity(boss);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 4.0f, 0.8f);
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(at, at).inflate(96))) {

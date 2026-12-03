@@ -1515,10 +1515,10 @@
   "message.animalfolklore.humbaba.glare": "Humbaba's eyes flash — look away!",
   "message.animalfolklore.humbaba.petrified": "You met Humbaba's gaze and froze",
   "block.animalfolklore.den_stone": "Den Stone",
-  "message.animalfolklore.den.hundun": "The swamp twists, and faceless Hundun awakens!",
-  "message.animalfolklore.den.qiongqi": "Qiongqi spreads its wings over the rock nest!",
-  "message.animalfolklore.den.taowu": "Taowu rises, shaking the badland canyon!",
-  "message.animalfolklore.den.taotie": "Taotie opens its maw over the bronze court!",
+  "message.animalfolklore.den.hundun": "Deep in the mountain cave, the chained Hundun stirs...",
+  "message.animalfolklore.den.qiongqi": "Deep in the mountain cave, the chained Qiongqi beats its wings...",
+  "message.animalfolklore.den.taowu": "Deep in the mountain cave, the chained Taowu growls...",
+  "message.animalfolklore.den.taotie": "Deep in the mountain cave, the chained Taotie opens its maw...",
   "message.animalfolklore.den.humbaba": "Humbaba, guardian of the Cedar Forest, awakens!",
   "message.animalfolklore.den.garuda": "Garuda takes off from the golden nest!",
   "message.animalfolklore.den.jormungandr": "Jormungandr rises from the lava sea!",
@@ -1547,5 +1547,6 @@
   "message.animalfolklore.ygg_altar.guarded": "Surtr and Jörmungandr still guard the World Tree",
   "message.animalfolklore.ygg_altar.spent": "Already offered. Defeat both hall lords again",
   "message.animalfolklore.ygg_altar.already": "Níðhöggr is already in the root chamber",
-  "message.animalfolklore.ygg_altar.opened": "The seal opens; Níðhöggr wakes beneath the roots"
+  "message.animalfolklore.ygg_altar.opened": "The seal opens; Níðhöggr wakes beneath the roots",
+  "message.animalfolklore.unsealed": "The chains snap! %s breaks free of its seal!"
 }

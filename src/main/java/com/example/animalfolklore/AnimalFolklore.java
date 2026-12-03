@@ -60,6 +60,7 @@ public class AnimalFolklore {
         ModStructures.register(modEventBus);
         com.example.animalfolklore.registry.ModSounds.register(modEventBus);
         if (Boolean.getBoolean("animalfolklore.dev")) NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.dev.DevSection::register);   // 개발용 단면도 명령
+        if (Boolean.getBoolean("animalfolklore.dev")) NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.dev.DevSection::registerDen);   // 개발용 보금자리 짓기
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onDetonate);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onBreak);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onPlace);
