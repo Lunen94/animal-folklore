@@ -3,6 +3,7 @@
 # 모델 상자의 크기·위치와 텍스처 UV를 이 파일 한 곳에서 정해, 자바 모델(AncientModel)과 텍스처가 늘 맞게 한다.
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meat_icons
 from sea_gen import A, D, NS, Tex, faces, mix, wjson, save_item, outline, egg, icon
 
 JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "java", "com", "example", "animalfolklore", "ancient", "client", "AncientShapes.java")
@@ -657,32 +658,32 @@ def shell_icon(kind):
 
 
 ITEMS = {  # id: (그림, 종류)
-    "glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), False, 11),
-    "cooked_glyptodon_meat": lambda: meat_icon((176, 72, 70), (236, 200, 190), True, 12),
-    "steller_meat": lambda: meat_icon((150, 40, 50), (244, 226, 196), False, 13),
-    "cooked_steller_meat": lambda: meat_icon((150, 40, 50), (244, 226, 196), True, 14),
+    "glyptodon_meat": lambda: meat_icons.neck_steak(False),
+    "cooked_glyptodon_meat": lambda: meat_icons.neck_steak(True),
+    "steller_meat": lambda: meat_icons.fat_slab(False),
+    "cooked_steller_meat": lambda: meat_icons.fat_slab(True),
     "glyptodon_scute": scute_icon,
     "steller_blubber": blubber_icon,
     "baekrok_velvet": velvet_icon,
-    "mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), False, 21),
-    "cooked_mammoth_meat": lambda: meat_icon((168, 52, 56), (240, 210, 190), True, 22),
+    "mammoth_meat": lambda: meat_icons.shank(False),
+    "cooked_mammoth_meat": lambda: meat_icons.shank(True),
     "aurochs_beef": lambda: marbled_icon((196, 40, 52), (246, 222, 214), False, 23),
     "cooked_aurochs_beef": lambda: marbled_icon((196, 40, 52), (246, 222, 214), True, 24),
-    "entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), False, 25),
-    "cooked_entelodon_pork": lambda: meat_icon((224, 120, 120), (250, 226, 220), True, 26),
-    "elk_venison": lambda: meat_icon((150, 36, 44), (226, 190, 180), False, 27),
-    "cooked_elk_venison": lambda: meat_icon((150, 36, 44), (226, 190, 180), True, 28),
+    "entelodon_pork": lambda: meat_icons.pork_belly(False),
+    "cooked_entelodon_pork": lambda: meat_icons.pork_belly(True),
+    "elk_venison": lambda: meat_icons.venison_loin(False),
+    "cooked_elk_venison": lambda: meat_icons.venison_loin(True),
     "mammoth_wool": lambda: wool_icon(),
     "mammoth_tusk": lambda: tusk_icon(),
     "elk_antler": lambda: palm_icon(),
-    "moa_meat": lambda: drumstick_icon((214, 120, 110), False, 31, True),
-    "cooked_moa_meat": lambda: drumstick_icon((214, 120, 110), True, 32, True),
-    "dodo_meat": lambda: drumstick_icon((226, 150, 140), False, 33),
-    "cooked_dodo_meat": lambda: drumstick_icon((226, 150, 140), True, 34),
+    "moa_meat": lambda: meat_icons.drumstick(False),
+    "cooked_moa_meat": lambda: meat_icons.drumstick(True),
+    "dodo_meat": lambda: meat_icons.whole_bird(False),
+    "cooked_dodo_meat": lambda: meat_icons.whole_bird(True),
     "dodo_egg": lambda: bird_egg_icon((240, 236, 222), (196, 190, 170), 35),
     "boiled_dodo_egg": lambda: bird_egg_icon((240, 236, 222), (196, 190, 170), 36, True),
-    "ammonite_meat": lambda: disc_like((226, 180, 160), (200, 140, 120), 37, False),
-    "cooked_ammonite_meat": lambda: disc_like((226, 180, 160), (200, 140, 120), 38, True),
+    "ammonite_meat": lambda: meat_icons.coiled_flesh(False),
+    "cooked_ammonite_meat": lambda: meat_icons.coiled_flesh(True),
     "ammonite_shell": lambda: shell_icon("ammonite"),
     "trilobite_shell": lambda: shell_icon("trilobite"),
 }
