@@ -300,7 +300,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         if (this.beanArmor != null) {   // 아기장수 → 콩 갑옷을 입은 진짜 장수
             boolean full = s.role == 1;
             this.beanArmor.visible = full;
-            this.rightWing.visible = this.leftWing.visible = !full;
+            this.body.getChild("right_wing").visible = this.body.getChild("left_wing").visible = !full;
             this.body.getChild("great_wing_r").visible = this.body.getChild("great_wing_l").visible = full;
             for (ModelPart arm : new ModelPart[]{this.rightArm, this.leftArm}) {
                 arm.getChild("pauldron").visible = full;
