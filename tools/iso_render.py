@@ -114,8 +114,11 @@ def face_sprite(tex, A, B, shade):
     return im, (mnx, mny)
 
 
-def render(fn, texroot, modroot, out, cut=None):
+def render(fn, texroot, modroot, out, cut=None, flip=False):
     (x0, y0, z0), (sx, sy, sz), pal, data = load_blocks(fn)
+    if flip:   # 동서를 뒤집어 반대쪽 절반을 보여 준다 (자르는 x 도 뒤집힌 좌표로)
+        data = [data[(y * sz + z) * sx + (sx - 1 - x)] for y in range(sy) for z in range(sz) for x in range(sx)]
+        if cut is not None: cut = x0 + (sx - 1 - (cut - x0))
     T = Tex(texroot, modroot)
     names = [p.split(":")[1].split("|")[0] for p in pal]
     solid = [n not in NOT_SOLID for n in names]
@@ -190,5 +193,6 @@ def render(fn, texroot, modroot, out, cut=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     cut = int(a[a.index("--cut") + 1]) if "--cut" in a else None
+    flip = "--flip" in a
     here = os.path.dirname(os.path.abspath(__file__))
-    print(render(a[0], a[1], os.path.join(here, "..", "src/main/resources/assets/animalfolklore/textures/block"), a[2], cut))
+    print(render(a[0], a[1], os.path.join(here, "..", "src/main/resources/assets/animalfolklore/textures/block"), a[2], cut, flip))
