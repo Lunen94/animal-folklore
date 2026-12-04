@@ -72,6 +72,68 @@ public final class DevSection {
                 }))));
     }
 
+    /**
+     * /afdenat kind x z — (x, z) 근처에서 그 사흉의 바이옴을 찾아 땅 위에 보금자리를 짓고, 블록 덩어리 둘(사당 겉모습, 동굴 절단)을
+     * sections/den_<kind>_*.blocks 로 남긴다 (tools/iso_render.py 가 마크 텍스처로 입체 그림을 그린다).
+     */
+    public static void registerDenAt(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afdenat")
+                .then(Commands.argument("kind", IntegerArgumentType.integer(0, 3)).then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    int kind = IntegerArgumentType.getInteger(c, "kind");
+                    String[] names = {"hundun", "qiongqi", "taowu", "taotie"};
+                    var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, com.example.animalfolklore.AnimalFolklore.id("has_structure/" + names[kind] + "_den"));
+                    try {
+                        BlockPos origin = new BlockPos(IntegerArgumentType.getInteger(c, "x"), 64, IntegerArgumentType.getInteger(c, "z"));
+                        var found = level.findClosestBiome3d(h -> h.is(tag), origin, 6400, 32, 64);
+                        if (found == null) { System.out.println("SMOKE sahyung biome " + kind + " NOT FOUND"); return 0; }
+                        BlockPos b = found.getFirst();
+                        level.getChunk(b.getX() >> 4, b.getZ() >> 4);
+                        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, b.getX(), b.getZ());
+                        BlockPos at = new BlockPos(b.getX(), Math.max(y, 62), b.getZ());
+                        var piece = new com.example.animalfolklore.midboss.DenPiece(kind, at);
+                        var box = piece.getBoundingBox();
+                        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+                            level.getChunk(cx, cz);
+                            var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
+                            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
+                        }
+                        System.out.println("SMOKE sahyung biome " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
+                        int F = at.getY();
+                        dumpBlocks(level, at.offset(-22, -10, -22), at.offset(22, 16, 22), "den_" + kind + "_shrine");
+                        int cz0 = at.getZ() + com.example.animalfolklore.midboss.DenPiece.CAVE_DZ;
+                        dumpBlocks(level, new BlockPos(at.getX() - 34, com.example.animalfolklore.midboss.DenPiece.CAVE_Y - 3, cz0 - 34), new BlockPos(at.getX() + 34, F + 16, at.getZ() + 10), "den_" + kind + "_cave");
+                    } catch (Exception e) {
+                        System.out.println("SMOKE sahyung biome " + kind + " failed " + e);
+                    }
+                    return 1;
+                })))));
+    }
+
+    /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
+    private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
+        new File("sections").mkdirs();
+        int sx = b.getX() - a.getX() + 1, sy = b.getY() - a.getY() + 1, sz = b.getZ() - a.getZ() + 1;
+        java.util.Map<String, Integer> pal = new java.util.LinkedHashMap<>();
+        int[] data = new int[sx * sy * sz];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int i = 0;
+        for (int y = 0; y < sy; y++) for (int z = 0; z < sz; z++) for (int x = 0; x < sx; x++) {
+            BlockState st = level.getBlockState(p.set(a.getX() + x, a.getY() + y, a.getZ() + z));
+            String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
+            if (st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)) id += "|axis=" + st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS).getSerializedName();
+            data[i++] = pal.computeIfAbsent(id, k -> pal.size());
+        }
+        try (var w = new java.io.PrintWriter(new java.io.BufferedWriter(new java.io.FileWriter("sections/" + name + ".blocks")))) {
+            w.println(a.getX() + " " + a.getY() + " " + a.getZ() + " " + sx + " " + sy + " " + sz);
+            for (String k : pal.keySet()) w.println("P " + k);
+            w.println("D");
+            StringBuilder sb = new StringBuilder();
+            for (int k = 0; k < data.length; k++) { sb.append(data[k]).append(k % 64 == 63 ? '\n' : ' '); }
+            w.print(sb);
+        }
+    }
+
     private static int col(ServerLevel level, BlockPos p) {
         BlockState s = level.getBlockState(p);
         if (s.isAir()) return 0xF4F0EA;
