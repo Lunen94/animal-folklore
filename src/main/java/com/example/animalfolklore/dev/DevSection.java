@@ -110,6 +110,32 @@ public final class DevSection {
                 })))));
     }
 
+    /** /afstruct <구조물 id> <반경> <아래 y> <위 y> — 그 구조물이 생길 바이옴을 (0,0) 근처에서 찾아 /place structure 로 짓고 둘레를 .blocks 로 남긴다. */
+    public static void registerStruct(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afstruct")
+                .then(Commands.argument("id", net.minecraft.commands.arguments.IdentifierArgument.id()).then(Commands.argument("r", IntegerArgumentType.integer(8, 96))
+                        .then(Commands.argument("y0", IntegerArgumentType.integer()).then(Commands.argument("y1", IntegerArgumentType.integer()).executes(c -> {
+                            ServerLevel level = c.getSource().getServer().overworld();
+                            var id = net.minecraft.commands.arguments.IdentifierArgument.getId(c, "id");
+                            int r = IntegerArgumentType.getInteger(c, "r"), y0 = IntegerArgumentType.getInteger(c, "y0"), y1 = IntegerArgumentType.getInteger(c, "y1");
+                            try {
+                                var reg = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                                var st = reg.getValue(id);
+                                var found = level.findClosestBiome3d(h -> st.biomes().contains(h), new BlockPos(0, 64, 0), 6400, 32, 64);
+                                if (found == null) { System.out.println("SMOKE struct " + id + " biome NOT FOUND"); return 0; }
+                                BlockPos b = found.getFirst();
+                                int x = (b.getX() & ~15) + 8, z = (b.getZ() & ~15) + 8;
+                                c.getSource().getServer().getCommands().performPrefixedCommand(c.getSource().getServer().createCommandSourceStack().withSuppressedOutput(), "place structure " + id + " " + x + " 64 " + z);
+                                System.out.println("SMOKE struct " + id + " at " + x + " " + z + " in " + found.getSecond().getRegisteredName());
+                                String name = id.getPath();
+                                dumpBlocks(level, new BlockPos(x - r, y0, z - r), new BlockPos(x + r, y1, z + r), "struct_" + name);
+                            } catch (Exception e) {
+                                System.out.println("SMOKE struct " + id + " failed " + e);
+                            }
+                            return 1;
+                        }))))));
+    }
+
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
     private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
         new File("sections").mkdirs();

@@ -168,18 +168,18 @@ public class DenPiece extends StructurePiece {
     public static final int RM = CAVE_R + 4;
 
     /** 주인마다: 사당 벽, 사당 바닥, 기둥, 지붕, 동굴 벽, 동굴 바닥 둘, 빛. */
-    private record Cave(BlockState wall, BlockState floor, BlockState pillar, BlockState roof, BlockState caveWall, BlockState floorA, BlockState floorB, BlockState light) {}
+    private record Cave(BlockState wall, BlockState floor, BlockState pillar, BlockState roof, BlockState caveWall, BlockState floorA, BlockState floorB, BlockState light, BlockState stairs) {}
 
     private Cave caveStyle() {
         return switch (this.kind) {
             case 0 -> new Cave(b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MANGROVE_LOG), b(Blocks.DARK_OAK_PLANKS),
-                    b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MUDDY_MANGROVE_ROOTS), b(Blocks.SHROOMLIGHT));          // 혼돈: 늪의 진흙 사당
+                    b(Blocks.MUD_BRICKS), b(Blocks.PACKED_MUD), b(Blocks.MUDDY_MANGROVE_ROOTS), b(Blocks.SHROOMLIGHT), b(Blocks.MUD_BRICK_STAIRS));          // 혼돈: 늪의 진흙 사당
             case 1 -> new Cave(b(Blocks.STONE_BRICKS), b(Blocks.POLISHED_ANDESITE), b(Blocks.POLISHED_DIORITE), b(Blocks.DEEPSLATE_TILES),
-                    b(Blocks.POLISHED_ANDESITE), b(Blocks.STONE_BRICKS), b(Blocks.CRACKED_STONE_BRICKS), b(Blocks.SEA_LANTERN));  // 궁기: 바위 사당
+                    b(Blocks.POLISHED_ANDESITE), b(Blocks.STONE_BRICKS), b(Blocks.CRACKED_STONE_BRICKS), b(Blocks.SEA_LANTERN), b(Blocks.STONE_BRICK_STAIRS));  // 궁기: 바위 사당
             case 2 -> new Cave(b(Blocks.CUT_RED_SANDSTONE), b(Blocks.SMOOTH_RED_SANDSTONE), b(Blocks.CHISELED_RED_SANDSTONE), b(Blocks.RED_TERRACOTTA),
-                    b(Blocks.CUT_RED_SANDSTONE), b(Blocks.RED_SANDSTONE), b(Blocks.TERRACOTTA), b(Blocks.SHROOMLIGHT));           // 도올: 붉은 사암 사당
+                    b(Blocks.CUT_RED_SANDSTONE), b(Blocks.RED_SANDSTONE), b(Blocks.TERRACOTTA), b(Blocks.SHROOMLIGHT), b(Blocks.RED_SANDSTONE_STAIRS));           // 도올: 붉은 사암 사당
             default -> new Cave(b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.CHISELED_COPPER), b(Blocks.OXIDIZED_CUT_COPPER),
-                    b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.OXIDIZED_CUT_COPPER), b(Blocks.GLOWSTONE));     // 도철: 청동 사당
+                    b(Blocks.CUT_COPPER), b(Blocks.WEATHERED_CUT_COPPER), b(Blocks.OXIDIZED_CUT_COPPER), b(Blocks.GLOWSTONE), b(Blocks.WEATHERED_CUT_COPPER_STAIRS));     // 도철: 청동 사당
         };
     }
 
@@ -198,7 +198,7 @@ public class DenPiece extends StructurePiece {
     }
 
     /** 사당 아래 5x5 나선 계단 둘레 16칸 (한 바퀴에 16칸 내려간다). */
-    private static final int[][] SPIRAL = {{-2, 2}, {-1, 2}, {0, 2}, {1, 2}, {2, 2}, {2, 1}, {2, 0}, {2, -1}, {2, -2}, {1, -2}, {0, -2}, {-1, -2}, {-2, -2}, {-2, -1}, {-2, 0}, {-2, 1}};
+    private static final int[][] SPIRAL = com.example.animalfolklore.worldgen.SpiralStair.PATH;
 
     private void setAbs(WorldGenLevel level, BoundingBox chunk, int dx, int y, int dz, BlockState st) {
         BlockPos p = new BlockPos(this.c.getX() + dx, y, this.c.getZ() + dz);
@@ -247,14 +247,18 @@ public class DenPiece extends StructurePiece {
         for (int i = 0; i <= steps; i++) {
             int[] p = SPIRAL[i % 16];
             int fy = F - 1 - i;
-            this.setAbs(level, chunk, p[0], fy, p[1], st.floor);
+            this.setAbs(level, chunk, p[0], fy - 1, p[1], st.floor);                          // 계단 밑받침
+            this.setAbs(level, chunk, p[0], fy, p[1], com.example.animalfolklore.worldgen.SpiralStair.step(st.stairs, i % 16));
             if (i % 8 == 4) this.setAbs(level, chunk, p[0] * 3 / 2, fy + 2, p[1] * 3 / 2, st.light);   // 벽에 박힌 빛
         }
         // 계단 밑: 바닥 방 + 동굴로 가는 굴길 (북쪽, 너비 3·높이 4)
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
             if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) continue;
-            for (int y = bottom + 1; y <= bottom + 4; y++) this.setAbs(level, chunk, dx, y, dz, air);
-            this.setAbs(level, chunk, dx, bottom, dz, st.floor);
+            int p = com.example.animalfolklore.worldgen.SpiralStair.index(dx, dz);
+            for (int y = bottom; y <= bottom + 4; y++) {
+                if (com.example.animalfolklore.worldgen.SpiralStair.isStep(F, p, y) || com.example.animalfolklore.worldgen.SpiralStair.isStep(F, p, y + 1)) continue;   // 마지막 계단과 받침은 남긴다
+                this.setAbs(level, chunk, dx, y, dz, y == bottom ? st.floor : air);
+            }
         }
         for (int dz = -3; dz >= cz0 + CAVE_R - 1; dz--) {
             for (int dx = -2; dx <= 2; dx++) {
@@ -275,7 +279,7 @@ public class DenPiece extends StructurePiece {
                 if (Math.abs(dx) <= 3 && Math.abs(dz) <= 3) break;                         // 계단 굴 자리
                 this.set(level, chunk, dx, dy, dz, st.wall);
             }
-            boolean hole = Math.abs(dx) <= 2 && Math.abs(dz) <= 2 && !(Math.abs(dx) <= 1 && Math.abs(dz) <= 1);
+            boolean hole = com.example.animalfolklore.worldgen.SpiralStair.isOpening(dx, dz);   // 첫 두 계단 위만 트고 나머지는 덮는다 (떨어지지 않게)
             this.set(level, chunk, dx, 0, dz, hole ? air : (Math.abs(dx) == 5 || Math.abs(dz) == 5 ? st.wall : st.floor));
             for (int dy = 1; dy <= 14; dy++) this.set(level, chunk, dx, dy, dz, air);
             boolean edge = Math.abs(dx) == 4 || Math.abs(dz) == 4;
