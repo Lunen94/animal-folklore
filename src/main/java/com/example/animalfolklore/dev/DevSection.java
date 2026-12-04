@@ -58,8 +58,8 @@ public final class DevSection {
                             boolean den = level.getBlockState(ds).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get());
                             boolean hollow = level.getBlockState(ds.above(20)).isAir();
                             boolean chain = level.getBlockState(ds.offset(8, 5, 0)).is(net.minecraft.world.level.block.Blocks.IRON_CHAIN);
-                            boolean stair = level.getBlockState(at.offset(-2, -1, 2)).isSolid() && level.getBlockState(at.offset(-2, 0, 2)).isAir();
-                            boolean tunnel = level.getBlockState(new BlockPos(at.getX(), com.example.animalfolklore.midboss.DenPiece.CAVE_Y + 2, at.getZ() - 6)).isAir();
+                            boolean stair = level.getBlockState(at.offset(0, -1, -1)).getBlock() instanceof net.minecraft.world.level.block.StairBlock && level.getBlockState(at.offset(0, 0, -1)).isAir();
+                            boolean tunnel = level.getBlockState(new BlockPos(at.getX(), com.example.animalfolklore.midboss.DenPiece.CAVE_Y + 2, at.getZ() - 15)).isAir();
                             System.out.println("SMOKE sahyung shrine " + kind + (stair ? " stair ok" : " stair BAD") + (tunnel ? " tunnel ok" : " tunnel BAD"));
                             dump(level, ds.above(15), 52, "den_" + kind + "_cave");
                             System.out.println("SMOKE sahyung cave " + kind + (den ? " den ok" : " den MISSING") + (hollow ? " hollow ok" : " hollow BAD") + (chain ? " chain ok" : " chain MISSING"));
@@ -102,7 +102,7 @@ public final class DevSection {
                         int F = at.getY();
                         dumpBlocks(level, at.offset(-22, -10, -22), at.offset(22, 16, 22), "den_" + kind + "_shrine");
                         int cz0 = at.getZ() + com.example.animalfolklore.midboss.DenPiece.CAVE_DZ;
-                        dumpBlocks(level, new BlockPos(at.getX() - 34, com.example.animalfolklore.midboss.DenPiece.CAVE_Y - 3, cz0 - 34), new BlockPos(at.getX() + 34, F + 16, at.getZ() + 10), "den_" + kind + "_cave");
+                        dumpBlocks(level, new BlockPos(at.getX() - 34, com.example.animalfolklore.midboss.DenPiece.CAVE_Y - 3, cz0 - 34), new BlockPos(at.getX() + 34, F + 16, at.getZ() + 14), "den_" + kind + "_cave");
                     } catch (Exception e) {
                         System.out.println("SMOKE sahyung biome " + kind + " failed " + e);
                     }
