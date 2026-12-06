@@ -53,6 +53,7 @@ public final class Den {
         switch (stage) {
             case MidbossLair.READY -> {
                 Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : kind <= 3 ? 30 : RADIUS);   // 위그드라실 홀·사흉의 동굴은 안에 들어와야 깨어난다
+                if (p != null && kind <= 3 && p.getY() > pos.getY() + 30) p = null;   // 사흉: 사당·계단 위쪽에선 아직 깨지 않는다
                 if (p != null && summon(kind, level, pos)) {
                     level.setBlock(pos, state.setValue(MidbossLair.LAIR, MidbossLair.AWAKE), Block.UPDATE_CLIENTS);
                 }

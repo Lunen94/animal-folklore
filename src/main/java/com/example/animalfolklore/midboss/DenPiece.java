@@ -163,7 +163,7 @@ public class DenPiece extends StructurePiece {
     // ================================================================== 사흉의 봉인 사당 + 지하 동굴 (kind 0~3)
     // 땅 위엔 봉인 사당 하나. 사당 안 네모 나선 계단으로 고정 높이(바닥 Y 20)의 큰 동굴까지 내려가고, 짧은 굴길로 동굴에 들어간다.
     // 동굴은 사당에서 북쪽(-Z)으로 CAVE_DZ 떨어진 곳 아래. 지면 높이와 상관없이 늘 같은 동굴이 생긴다.
-    public static final int CAVE_Y = 20, CAVE_DZ = -26, CAVE_R = 28, CAVE_TOP = 35;   // CAVE_TOP 은 최소 높이: 실제 지붕은 지면 6칸 아래까지
+    public static final int CAVE_Y = 20, CAVE_DZ = -20, CAVE_R = 28, CAVE_TOP = 35;   // CAVE_TOP 은 최소 높이: 실제 지붕은 지면 6칸 아래까지
     /** 예전 산 동굴과의 호환용 (dev 확인 명령이 쓴다). */
     public static final int RM = CAVE_R + 4;
 
@@ -193,7 +193,7 @@ public class DenPiece extends StructurePiece {
 
     /** 동굴 안쪽인지 (동굴 가운데·바닥 기준). top = 지붕 높이(바닥 기준): 벽은 지붕 9칸 아래까지 곧게, 그 위는 둥근 지붕. */
     private static boolean inCave(int dx, int dy, int dz, int top) {
-        if (dy <= 0 || dy >= top) return false;
+        if (dy <= 0 || dy >= top || dz > FLAT) return false;   // 남쪽은 곧은 절벽 (계단이 붙는 벽)
         double r = Math.sqrt(dx * dx + dz * dz);
         double wall = CAVE_R + (hash(dx / 3, dz / 3 + dy / 4) % 3) - 1;
         int straight = top - 9;
@@ -202,21 +202,35 @@ public class DenPiece extends StructurePiece {
         return r <= wall * Math.sqrt(1 - k * k);
     }
 
-    /** 벽 계단 반지름(걷는 칸 26~28, 난간 25~26)과 호 길이 1 마다 한 단. */
-    static final double LEDGE_R = 26.5;
+    /** 남쪽 곧은 절벽 (동굴 가운데 기준 z). 계단은 이 벽에 붙어 지그재그로 내려간다: 벽 줄(걷는 칸 FLAT-1·FLAT, 난간 FLAT-2)과
+     *  바깥 줄(걷는 칸 FLAT-4·FLAT-3, 난간 FLAT-5)을 번갈아, 한 줄은 x -RUN..RUN 을 한 칸에 한 단씩, 끝에서 층계참으로 줄을 바꾼다. */
+    static final int FLAT = 20, RUN = 16;
 
     private BlockState getAbs(WorldGenLevel level, int dx, int y, int dz) {
         return level.getBlockState(new BlockPos(this.c.getX() + dx, y, this.c.getZ() + dz));
     }
 
+    /** 지그재그 계단 한 칸 (걷는 칸 둘 + 난간, 밑은 바위 턱, 위는 머리 공간). dir: 내려가는 쪽 (+1 동, -1 서). */
+    private void ledgeCell(WorldGenLevel level, BoundingBox chunk, Cave st, int x, int y, int row, int dir, int F, int cz0) {
+        int walkA = row == 0 ? FLAT - 1 : FLAT - 4, rail = row == 0 ? FLAT - 2 : FLAT - 5;
+        var face = dir > 0 ? net.minecraft.core.Direction.WEST : net.minecraft.core.Direction.EAST;
+        for (int dzr = rail; dzr <= walkA + 1; dzr++) {
+            for (int d = 1; d <= 3; d++) this.setAbs(level, chunk, x, y - d, cz0 + dzr, st.rock);
+            if (dzr == rail) {
+                this.setAbs(level, chunk, x, y, cz0 + dzr, st.wall);
+                this.setAbs(level, chunk, x, y + 1, cz0 + dzr, st.wall);
+                if (Math.floorMod(x, 6) == 3) this.setAbs(level, chunk, x, y + 2, cz0 + dzr, b(Blocks.LANTERN));
+            } else {
+                this.setAbs(level, chunk, x, y, cz0 + dzr, st.stairs.setValue(net.minecraft.world.level.block.StairBlock.FACING, face));
+                for (int d = 1; d <= 3; d++) if (y + d < F) this.setAbs(level, chunk, x, y + d, cz0 + dzr, b(Blocks.AIR));
+            }
+        }
+    }
+
     /** 사당 바닥(dy 0)에서 머리 위가 트여야 하는 벽 계단 칸 (계단 높이가 바닥 2칸 아래 이내). */
     private boolean ledgeHole(int dx, int dz) {
         int rz = dz - CAVE_DZ;
-        double r = Math.sqrt(dx * dx + rz * rz);
-        if (r < LEDGE_R - 0.5 || r >= LEDGE_R + 1.5) return false;
-        double phi = Math.atan2(dx, rz);
-        if (phi < 0) phi += Math.PI * 2;
-        return Math.floor(phi * LEDGE_R) <= 1;
+        return (dx == 0 || dx == 1) && (rz == FLAT - 1 || rz == FLAT);                 // 첫 두 단 위
     }
 
     /** 사당 아래 5x5 나선 계단 둘레 16칸 (한 바퀴에 16칸 내려간다). */
@@ -256,30 +270,29 @@ public class DenPiece extends StructurePiece {
                 }
             }
         }
-        // 2) 벽 계단: 사당 바로 밑(동굴 남쪽 벽 꼭대기)에서 시작해 동굴 벽을 따라 동쪽으로 돌며 한 칸에 한 단씩 바닥까지.
-        //    안쪽 가장자리엔 돌 난간, 밑은 바위 턱. 지붕 속 첫 몇 단은 바위를 깎아 낸 굴.
-        for (int dx = -CAVE_R; dx <= CAVE_R; dx++) for (int dz = -CAVE_R; dz <= CAVE_R; dz++) {
-            double r = Math.sqrt(dx * dx + dz * dz);
-            if (r < LEDGE_R - 1.5 || r >= LEDGE_R + 1.5) continue;
-            boolean rail = r < LEDGE_R - 0.5;
-            double phi = Math.atan2(dx, dz);                                              // 남쪽(+Z)에서 동쪽으로
-            if (phi < 0) phi += Math.PI * 2;
-            for (int k = 0; k < 4; k++) {
-                int yy = F - 1 - (int) Math.floor((phi + k * Math.PI * 2) * LEDGE_R);
-                if (yy <= CAVE_Y) break;
-                for (int d = 1; d <= 3; d++) this.setAbs(level, chunk, dx, yy - d, cz0 + dz, st.rock);
-                if (rail) {
-                    this.setAbs(level, chunk, dx, yy, cz0 + dz, st.wall);
-                    this.setAbs(level, chunk, dx, yy + 1, cz0 + dz, st.wall);
-                    if (Math.floorMod((int) Math.floor(phi * LEDGE_R), 9) == 4) this.setAbs(level, chunk, dx, yy + 2, cz0 + dz, b(Blocks.LANTERN));
-                } else {
-                    double tx = -Math.cos(phi), tz = Math.sin(phi);                         // 오르는 쪽
-                    var face = Math.abs(tx) > Math.abs(tz) ? (tx > 0 ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST)
-                            : (tz > 0 ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.NORTH);
-                    this.setAbs(level, chunk, dx, yy, cz0 + dz, st.stairs.setValue(net.minecraft.world.level.block.StairBlock.FACING, face));
-                    for (int d = 1; d <= 3; d++) {
-                        if (yy + d < F) this.setAbs(level, chunk, dx, yy + d, cz0 + dz, air);     // 지붕 속 굴
+        // 2) 절벽 지그재그 계단: 사당 바로 밑(벽 줄, x 0)에서 시작해 동쪽으로 내려가고, 끝 층계참에서 바깥 줄로 돌아 서쪽으로, 다시 벽 줄로 …
+        {
+            int y = F - 1, x = 0, dir = 1, row = 0;                                       // row 0: 벽 줄, 1: 바깥 줄
+            for (int guard = 0; guard < 400 && y > CAVE_Y; guard++) {
+                if (Math.abs(x) <= RUN) {
+                    this.ledgeCell(level, chunk, st, x, y, row, dir, F, cz0);
+                    x += dir;
+                    y--;
+                } else {                                                                 // 층계참: 두 줄을 잇는 3칸 너비
+                    int lx = x;
+                    for (int ox = 0; ox < 3; ox++) for (int dzr = FLAT - 5; dzr <= FLAT; dzr++) {
+                        int px = lx + dir * ox;
+                        boolean edge = dzr == FLAT - 5 || ox == 2;
+                        for (int d = 1; d <= 3; d++) this.setAbs(level, chunk, px, y - d, cz0 + dzr, st.rock);
+                        this.setAbs(level, chunk, px, y, cz0 + dzr, edge ? st.wall : st.floor);
+                        if (edge) this.setAbs(level, chunk, px, y + 1, cz0 + dzr, st.wall);
+                        for (int d = edge ? 2 : 1; d <= 3; d++) if (y + d < F) this.setAbs(level, chunk, px, y + d, cz0 + dzr, air);
                     }
+                    this.setAbs(level, chunk, lx + dir * 2, y + 2, cz0 + FLAT - 5, b(Blocks.LANTERN));
+                    dir = -dir;
+                    row = 1 - row;
+                    x = dir < 0 ? RUN : -RUN;                                               // 층계참에서 돌아 반대쪽으로
+                    y--;
                 }
             }
         }
@@ -306,8 +319,8 @@ public class DenPiece extends StructurePiece {
             if (ring <= 1) for (int dy = 6; dy <= 9; dy++) this.set(level, chunk, dx, dy, dz, st.roof);
         }
         this.set(level, chunk, 0, 10, 0, st.light);
-        this.set(level, chunk, 0, 1, 0, b(Blocks.CHISELED_STONE_BRICKS));                    // 봉인석
-        for (int dy = 2; dy <= 5; dy++) this.set(level, chunk, 0, dy, 0, b(Blocks.IRON_CHAIN));
+        this.set(level, chunk, 0, 1, 2, b(Blocks.CHISELED_STONE_BRICKS));                    // 봉인석 (계단 입구 남쪽)
+        for (int dy = 2; dy <= 6; dy++) this.set(level, chunk, 0, dy, 2, b(Blocks.IRON_CHAIN));
         for (int sx = -1; sx <= 1; sx += 2) {
             this.set(level, chunk, sx * 2, 1, 5, b(Blocks.LANTERN));                       // 문 앞 등
             this.set(level, chunk, sx * 4, 6, 4, st.light);

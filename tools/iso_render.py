@@ -114,11 +114,14 @@ def face_sprite(tex, A, B, shade):
     return im, (mnx, mny)
 
 
-def render(fn, texroot, modroot, out, cut=None, flip=False):
+def render(fn, texroot, modroot, out, cut=None, flip=False, flipz=False, cutz=None):
     (x0, y0, z0), (sx, sy, sz), pal, data = load_blocks(fn)
     if flip:   # 동서를 뒤집어 반대쪽 절반을 보여 준다 (자르는 x 도 뒤집힌 좌표로)
         data = [data[(y * sz + z) * sx + (sx - 1 - x)] for y in range(sy) for z in range(sz) for x in range(sx)]
         if cut is not None: cut = x0 + (sx - 1 - (cut - x0))
+    if flipz:  # 남북을 뒤집어 남쪽 벽을 안에서 보게 한다
+        data = [data[(y * sz + (sz - 1 - z)) * sx + x] for y in range(sy) for z in range(sz) for x in range(sx)]
+        if cutz is not None: cutz = z0 + (sz - 1 - (cutz - z0))
     T = Tex(texroot, modroot)
     names = [p.split(":")[1].split("|")[0] for p in pal]
     solid = [n not in NOT_SOLID for n in names]
@@ -126,6 +129,7 @@ def render(fn, texroot, modroot, out, cut=None, flip=False):
     def at(x, y, z):
         if 0 <= x < sx and 0 <= y < sy and 0 <= z < sz:
             if cut is not None and x0 + x > cut: return None
+            if cutz is not None and z0 + z > cutz: return None
             return data[(y * sz + z) * sx + x]
         return None
 
@@ -194,5 +198,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     cut = int(a[a.index("--cut") + 1]) if "--cut" in a else None
     flip = "--flip" in a
+    flipz = "--flipz" in a
+    cutz = int(a[a.index("--cutz") + 1]) if "--cutz" in a else None
     here = os.path.dirname(os.path.abspath(__file__))
-    print(render(a[0], a[1], os.path.join(here, "..", "src/main/resources/assets/animalfolklore/textures/block"), a[2], cut, flip))
+    print(render(a[0], a[1], os.path.join(here, "..", "src/main/resources/assets/animalfolklore/textures/block"), a[2], cut, flip, flipz, cutz))
