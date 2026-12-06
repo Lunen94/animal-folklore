@@ -30,16 +30,42 @@ import org.jspecify.annotations.Nullable;
 public class ImugiPoolPiece extends StructurePiece {
     static final int RX = 14, RZ = 12, MAX_DEPTH = 10, CLEAR = 18, CLIFF = 24;
     private final BlockPos center;
+    /** 돌림: 0 이면 절벽이 북쪽, 1 동쪽, 2 남쪽, 3 서쪽 (높은 땅 쪽에 절벽을 세운다). */
+    private final int rot;
 
     public ImugiPoolPiece(BlockPos center) {
-        super(ImugiRegistry.IMUGI_POOL_PIECE.get(), 0, new BoundingBox(center.getX() - 24, center.getY() - MAX_DEPTH - 6, center.getZ() - 34,
-                center.getX() + 24, center.getY() + CLIFF + 12, center.getZ() + 24));
+        this(center, 0);
+    }
+
+    public ImugiPoolPiece(BlockPos center, int rot) {
+        super(ImugiRegistry.IMUGI_POOL_PIECE.get(), 0, new BoundingBox(center.getX() - 34, center.getY() - MAX_DEPTH - 6, center.getZ() - 34,
+                center.getX() + 34, center.getY() + CLIFF + 12, center.getZ() + 34));
         this.center = center;
+        this.rot = rot & 3;
+    }
+
+    /** 땅 좌표(dx, dz) → 소 기준 좌표 (북쪽이 절벽). */
+    private int lx(int dx, int dz) {
+        return switch (this.rot) { case 1 -> dz; case 2 -> -dx; case 3 -> -dz; default -> dx; };
+    }
+
+    private int lz(int dx, int dz) {
+        return switch (this.rot) { case 1 -> -dx; case 2 -> -dz; case 3 -> dx; default -> dz; };
+    }
+
+    /** 소 기준 좌표 → 땅 좌표. */
+    private int wx(int lx, int lz) {
+        return switch (this.rot) { case 1 -> -lz; case 2 -> -lx; case 3 -> lz; default -> lx; };
+    }
+
+    private int wz(int lx, int lz) {
+        return switch (this.rot) { case 1 -> lx; case 2 -> -lz; case 3 -> -lx; default -> lz; };
     }
 
     public ImugiPoolPiece(CompoundTag tag) {
         super(ImugiRegistry.IMUGI_POOL_PIECE.get(), tag);
         this.center = new BlockPos(tag.getIntOr("CX", 0), tag.getIntOr("CY", 0), tag.getIntOr("CZ", 0));
+        this.rot = tag.getIntOr("Rot", 0);
     }
 
     @Override
@@ -47,6 +73,7 @@ public class ImugiPoolPiece extends StructurePiece {
         tag.putInt("CX", this.center.getX());
         tag.putInt("CY", this.center.getY());
         tag.putInt("CZ", this.center.getZ());
+        tag.putInt("Rot", this.rot);
     }
 
     /** 0이면 호수 가운데, 1이면 호숫가. */
@@ -94,7 +121,7 @@ public class ImugiPoolPiece extends StructurePiece {
         int cx = this.center.getX(), fy = this.center.getY(), cz = this.center.getZ();
         for (int x = Math.max(chunkBox.minX(), box.minX()); x <= Math.min(chunkBox.maxX(), box.maxX()); x++) {
             for (int z = Math.max(chunkBox.minZ(), box.minZ()); z <= Math.min(chunkBox.maxZ(), box.maxZ()); z++) {
-                int dx = x - cx, dz = z - cz;
+                int dx = this.lx(x - cx, z - cz), dz = this.lz(x - cx, z - cz);   // 소 기준 좌표
                 double e = lake(dx, dz);
                 int h = cliff(dx, dz);
                 boolean shore = h == 0 && e >= 1 && e < 1.8;
@@ -120,7 +147,7 @@ public class ImugiPoolPiece extends StructurePiece {
         }
         // 가문비나무 (물가)
         for (int[] t : new int[][]{{-15, 7}, {16, 5}, {-9, 14}, {11, 13}, {-17, -3}, {17, -5}}) {
-            this.tree(level, chunkBox, pos, cx + t[0], fy + 1, cz + t[1], 6 + noise(t[0], t[1]) % 3);
+            this.tree(level, chunkBox, pos, cx + this.wx(t[0], t[1]), fy + 1, cz + this.wz(t[0], t[1]), 6 + noise(t[0], t[1]) % 3);
         }
     }
 

@@ -25,7 +25,15 @@ public class ImugiPoolStructure extends Structure {
         NoiseColumn col = context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(), context.randomState());
         if (!col.getBlock(top - 1).getFluidState().isEmpty()) return Optional.empty();   // 물 위에는 안 짓는다
         BlockPos center = new BlockPos(x, top, z);
-        return Optional.of(new GenerationStub(center, b -> b.addPiece(new ImugiPoolPiece(center))));
+        // 절벽은 땅이 가장 높은 쪽에 세운다 (산을 등지고 소가 생기게)
+        int[][] dirs = {{0, -24}, {24, 0}, {0, 24}, {-24, 0}};
+        int rot = 0, best = Integer.MIN_VALUE;
+        for (int i = 0; i < 4; i++) {
+            int h = context.chunkGenerator().getBaseHeight(x + dirs[i][0], z + dirs[i][1], Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+            if (h > best) { best = h; rot = i; }
+        }
+        int r = rot;
+        return Optional.of(new GenerationStub(center, b -> b.addPiece(new ImugiPoolPiece(center, r))));
     }
 
     @Override
