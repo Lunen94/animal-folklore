@@ -270,32 +270,6 @@ public class DenPiece extends StructurePiece {
                 }
             }
         }
-        // 2) 절벽 지그재그 계단: 사당 바로 밑(벽 줄, x 0)에서 시작해 동쪽으로 내려가고, 끝 층계참에서 바깥 줄로 돌아 서쪽으로, 다시 벽 줄로 …
-        {
-            int y = F - 1, x = 0, dir = 1, row = 0;                                       // row 0: 벽 줄, 1: 바깥 줄
-            for (int guard = 0; guard < 400 && y > CAVE_Y; guard++) {
-                if (Math.abs(x) <= RUN) {
-                    this.ledgeCell(level, chunk, st, x, y, row, dir, F, cz0);
-                    x += dir;
-                    y--;
-                } else {                                                                 // 층계참: 두 줄을 잇는 3칸 너비
-                    int lx = x;
-                    for (int ox = 0; ox < 3; ox++) for (int dzr = FLAT - 5; dzr <= FLAT; dzr++) {
-                        int px = lx + dir * ox;
-                        boolean edge = dzr == FLAT - 5 || ox == 2;
-                        for (int d = 1; d <= 3; d++) this.setAbs(level, chunk, px, y - d, cz0 + dzr, st.rock);
-                        this.setAbs(level, chunk, px, y, cz0 + dzr, edge ? st.wall : st.floor);
-                        if (edge) this.setAbs(level, chunk, px, y + 1, cz0 + dzr, st.wall);
-                        for (int d = edge ? 2 : 1; d <= 3; d++) if (y + d < F) this.setAbs(level, chunk, px, y + d, cz0 + dzr, air);
-                    }
-                    this.setAbs(level, chunk, lx + dir * 2, y + 2, cz0 + FLAT - 5, b(Blocks.LANTERN));
-                    dir = -dir;
-                    row = 1 - row;
-                    x = dir < 0 ? RUN : -RUN;                                               // 층계참에서 돌아 반대쪽으로
-                    y--;
-                }
-            }
-        }
         // 3) 봉인 사당: 11x11 기단, 네 귀 기둥, 세 면 낮은 벽(남쪽이 문), 계단식 지붕, 가운데 기둥 위 봉인석과 늘어진 사슬
         for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) {
             for (int dy = -1; dy >= -8; dy--) {                                           // 기단 밑이 비었으면 받친다
@@ -324,6 +298,32 @@ public class DenPiece extends StructurePiece {
         for (int sx = -1; sx <= 1; sx += 2) {
             this.set(level, chunk, sx * 2, 1, 5, b(Blocks.LANTERN));                       // 문 앞 등
             this.set(level, chunk, sx * 4, 6, 4, st.light);
+        }
+        // 2) (사당을 지은 뒤에 판다: 사당 기단이 빈 굴을 메우지 않게) 절벽 지그재그 계단: 사당 바로 밑(벽 줄, x 0)에서 시작해 동쪽으로 내려가고, 끝 층계참에서 바깥 줄로 돌아 서쪽으로, 다시 벽 줄로 …
+        {
+            int y = F - 1, x = 0, dir = 1, row = 0;                                       // row 0: 벽 줄, 1: 바깥 줄
+            for (int guard = 0; guard < 400 && y > CAVE_Y; guard++) {
+                if (Math.abs(x) <= RUN) {
+                    this.ledgeCell(level, chunk, st, x, y, row, dir, F, cz0);
+                    x += dir;
+                    y--;
+                } else {                                                                 // 층계참: 두 줄을 잇는 3칸 너비
+                    int lx = x;
+                    for (int ox = 0; ox < 3; ox++) for (int dzr = FLAT - 5; dzr <= FLAT; dzr++) {
+                        int px = lx + dir * ox;
+                        boolean edge = dzr == FLAT - 5 || ox == 2;
+                        for (int d = 1; d <= 3; d++) this.setAbs(level, chunk, px, y - d, cz0 + dzr, st.rock);
+                        this.setAbs(level, chunk, px, y, cz0 + dzr, edge ? st.wall : st.floor);
+                        if (edge) this.setAbs(level, chunk, px, y + 1, cz0 + dzr, st.wall);
+                        for (int d = edge ? 2 : 1; d <= 3; d++) if (y + d < F) this.setAbs(level, chunk, px, y + d, cz0 + dzr, air);
+                    }
+                    this.setAbs(level, chunk, lx + dir * 2, y + 2, cz0 + FLAT - 5, b(Blocks.LANTERN));
+                    dir = -dir;
+                    row = 1 - row;
+                    x = dir < 0 ? RUN : -RUN;                                               // 층계참에서 돌아 반대쪽으로
+                    y--;
+                }
+            }
         }
         // 4) 동굴 한가운데의 봉인: 네 방위 사슬 기둥 + 가운데로 뻗은 사슬 + 위에서 늘어뜨린 사슬
         for (int i = 0; i < 4; i++) {
