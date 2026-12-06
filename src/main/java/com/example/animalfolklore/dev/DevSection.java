@@ -136,6 +136,32 @@ public final class DevSection {
                         }))))));
     }
 
+    /** /afimugi x z rot — 이무기 소 조각을 그 자리 지면에 바로 짓고 .blocks 로 남긴다 (구조물 자리 찾기 없이). */
+    public static void registerImugi(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afimugi")
+                .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer()).then(Commands.argument("rot", IntegerArgumentType.integer(0, 3)).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    int x = IntegerArgumentType.getInteger(c, "x"), z = IntegerArgumentType.getInteger(c, "z"), rot = IntegerArgumentType.getInteger(c, "rot");
+                    try {
+                        level.getChunk(x >> 4, z >> 4);
+                        int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                        BlockPos at = new BlockPos(x, y, z);
+                        var piece = new com.example.animalfolklore.imugi.ImugiPoolPiece(at, rot);
+                        var box = piece.getBoundingBox();
+                        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+                            level.getChunk(cx, cz);
+                            var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
+                            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
+                        }
+                        System.out.println("SMOKE imugi pool at " + at.toShortString());
+                        dumpBlocks(level, at.offset(-30, -14, -30), at.offset(30, 26, 30), "imugi_pool");
+                    } catch (Exception e) {
+                        System.out.println("SMOKE imugi failed " + e);
+                    }
+                    return 1;
+                })))));
+    }
+
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
     private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
         new File("sections").mkdirs();
