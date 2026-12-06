@@ -230,7 +230,7 @@ public class DenPiece extends StructurePiece {
     /** 사당 바닥(dy 0)에서 머리 위가 트여야 하는 벽 계단 칸 (계단 높이가 바닥 2칸 아래 이내). */
     private boolean ledgeHole(int dx, int dz) {
         int rz = dz - CAVE_DZ;
-        return (dx == 0 || dx == 1) && (rz == FLAT - 1 || rz == FLAT);                 // 첫 두 단 위
+        return dx >= 0 && dx <= 2 && (rz == FLAT - 1 || rz == FLAT);                    // 첫 세 단 위 (셋째 단으로 내려설 때 머리가 바닥에 닿지 않게)
     }
 
     /** 사당 아래 5x5 나선 계단 둘레 16칸 (한 바퀴에 16칸 내려간다). */
