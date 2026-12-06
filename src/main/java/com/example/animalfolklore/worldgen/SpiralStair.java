@@ -30,10 +30,10 @@ public final class SpiralStair {
         return y < topY && Math.floorMod(topY - 1 - y - p, 16) == 0;
     }
 
-    /** 위층 바닥에서 계단으로 들어가는 구멍 (첫 두 칸은 머리 위가 트여야 한다). */
+    /** 위층 바닥에서 계단으로 들어가는 구멍 (첫 세 칸: 셋째 단으로 내려설 때 머리가 바닥에 닿지 않게). */
     public static boolean isOpening(int dx, int dz) {
         int p = index(dx, dz);
-        return p == 0 || p == 1;
+        return p >= 0 && p <= 2;
     }
 
     /** 칸 p 의 계단 블록: 올라가는 쪽(한 칸 앞 계단 방향)을 향한다. */
