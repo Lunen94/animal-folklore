@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * </pre>
  */
 public class ImugiPoolPiece extends StructurePiece {
-    static final int RX = 14, RZ = 12, MAX_DEPTH = 10, CLEAR = 18, CLIFF = 24;
+    static final int RX = 14, RZ = 12, MAX_DEPTH = 10, CLEAR = 18, CLIFF = 18;
     private final BlockPos center;
     /** 돌림: 0 이면 절벽이 북쪽, 1 동쪽, 2 남쪽, 3 서쪽 (높은 땅 쪽에 절벽을 세운다). */
     private final int rot;
@@ -98,19 +98,30 @@ public class ImugiPoolPiece extends StructurePiece {
         return (h >>> 16) & 0xFF;
     }
 
-    /** 절벽 높이 (0이면 절벽 아님). */
+    /**
+     * 절벽 높이 (0이면 절벽 아님). 소를 말굽처럼 감싸는 바위: 뒤(북쪽)는 폭포가 떨어지는 곧은 벽, 양옆은 소로 비스듬히 미끄러지는
+     * 너럭바위 비탈, 앞(남쪽)은 트여 물가로 들어온다. 바깥으로는 다시 땅으로 낮아진다.
+     */
     static int cliff(int dx, int dz) {
-        if (dz > front(dx) || Math.abs(dx) > 22 || dz < -33) return 0;
-        double h = Math.abs(dx) <= 3 ? CLIFF : CLIFF - (Math.abs(dx) - 3) * 1.1;
-        int back = front(dx) - dz;                       // 앞면에서 얼마나 뒤인가
-        if (back > 9) h -= (back - 9) * 1.6;               // 뒤로 갈수록 비탈
+        double e = lake(dx, dz);
+        if (e < 1.0) return 0;
+        double d = (Math.sqrt(e) - 1.0) * (RX + RZ) / 2.0;        // 호숫가에서 바깥으로 몇 칸
+        if (d > 17) return 0;
+        double th = Math.atan2(dx, -dz);                         // 0 = 뒤(북), ±π = 앞(남)
+        double open = 2.25;                                      // 이보다 앞쪽은 트임
+        if (Math.abs(th) > open) return 0;
+        double top = 4 + (CLIFF - 4) * Math.cos(Math.abs(th) / open * Math.PI / 2);   // 뒤가 가장 높고 앞끝으로 낮아짐
+        boolean back = Math.abs(th) < 0.42;
+        double h = back ? (d < 0.6 ? 0 : top) : Math.min(top, 1 + d * 1.5);            // 뒤는 곧은 벽, 옆은 비탈
+        if (d > 10) h -= (d - 10) * 2.2;                                                // 바깥 비탈
+        if (d < 0.6 && !back) return 0;                                                 // 물가 한 칸은 남긴다
         h += (noise(dx, dz) % 3) - 1;
-        return Math.max(0, (int) h);
+        return Math.max(0, (int) Math.round(h));
     }
 
     /** 폭포 물길 (가운데 폭 3, 꼭대기). */
     static boolean channel(int dx, int dz) {
-        return Math.abs(dx) <= 1 && dz <= front(0) && dz >= front(0) - 6;
+        return Math.abs(dx) <= 1 && dz <= front(0) - 1 && dz >= front(0) - 7;
     }
 
     @Override
@@ -153,22 +164,23 @@ public class ImugiPoolPiece extends StructurePiece {
 
     private @Nullable BlockState blockAt(int dx, int dy, int dz, double e, int h, boolean shore) {
         int n = noise(dx * 3 + dy, dz * 5 - dy);
+        if (Math.abs(dx) <= 1 && dz == front(0) && dy >= 0 && dy <= CLIFF - 2) {          // 폭포 물기둥: 뒷벽 바로 앞
+            return Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 8);
+        }
         if (h > 0) {   // 절벽
             if (channel(dx, dz)) {
                 if (dy == CLIFF - 2) return Blocks.WATER.defaultBlockState();     // 물길의 물 (근원)
                 if (dy > CLIFF - 2) return dy <= CLIFF + 8 ? Blocks.AIR.defaultBlockState() : null;
             }
-            if (dy > h) return dy <= CLIFF + 8 ? Blocks.AIR.defaultBlockState() : null;
-            if (dy == h) return n % 5 == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
+            if (dy > h) return dy <= h + 5 ? Blocks.AIR.defaultBlockState() : null;
+            double d = (Math.sqrt(lake(dx, dz)) - 1.0) * (RX + RZ) / 2.0;
+            boolean bare = d < 7 && Math.abs(Math.atan2(dx, -dz)) >= 0.42;                  // 소 쪽 비탈은 맨 너럭바위
+            if (dy == h) return bare ? slab(dy, n) : n % 5 == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
             if (dy < -MAX_DEPTH - 4) return null;
-            return rock(n, dz == front(dx));
+            return bare || dy > h - 3 ? slab(dy, n) : rock(n, false);
         }
         if (e < 1) {   // 호수
             int d = depth(dx, dz);
-            // 폭포 물기둥: 절벽 앞 한 칸
-            if (Math.abs(dx) <= 1 && dz == front(0) + 1 && dy >= 0 && dy <= CLIFF - 2) {
-                return Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 8);
-            }
             if (dy > CLEAR) return null;
             if (dy >= 0) {
                 if (dy == 0 && e > 0.45 && n % 23 == 0 && !(Math.abs(dx) <= 3 && dz < -6)) return Blocks.LILY_PAD.defaultBlockState();
@@ -198,6 +210,18 @@ public class ImugiPoolPiece extends StructurePiece {
             return null;
         }
         return null;
+    }
+
+    /** 너럭바위: 높이마다 결이 지는 화강암·안산암·돌 (사진 속 미끄러운 바위 결). */
+    private static BlockState slab(int dy, int n) {
+        int band = Math.floorMod(dy * 2 + (n & 1), 7);
+        if (n % 13 == 0) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        return switch (band) {
+            case 0, 1 -> Blocks.GRANITE.defaultBlockState();
+            case 2 -> Blocks.POLISHED_GRANITE.defaultBlockState();
+            case 3, 4 -> Blocks.STONE.defaultBlockState();
+            default -> Blocks.ANDESITE.defaultBlockState();
+        };
     }
 
     private static BlockState rock(int n, boolean face) {
