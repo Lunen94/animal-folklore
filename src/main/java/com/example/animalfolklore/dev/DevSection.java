@@ -245,7 +245,7 @@ public final class DevSection {
                 }
                 build(level, piece, at);
                 System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
-                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 104 : r)), "sasin_" + kind);
+                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 126 : r)), "sasin_" + kind);
             } catch (Exception e) {
                 System.out.println("SMOKE sasin " + kind + " failed " + e);
             }
