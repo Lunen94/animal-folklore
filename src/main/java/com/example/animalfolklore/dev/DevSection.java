@@ -175,6 +175,12 @@ public final class DevSection {
                         for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
                             level.setChunkForced(cx, cz, true);
                             level.getChunk(cx, cz);
+                        }
+                        // 시험 자리를 용암 바다처럼 만든다 (y 31 아래 용암, 위는 빈 곳)
+                        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+                        for (int px = box.minX(); px <= box.maxX(); px++) for (int pz = box.minZ(); pz <= box.maxZ(); pz++) for (int py = 22; py <= 80; py++)
+                            level.setBlock(m.set(px, py, pz), py <= 31 ? net.minecraft.world.level.block.Blocks.LAVA.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
                             var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
                             piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
                         }

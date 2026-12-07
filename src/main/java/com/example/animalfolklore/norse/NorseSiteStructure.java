@@ -30,7 +30,7 @@ public abstract class NorseSiteStructure extends Structure {
             int[][] pts = {{0, 0}, {-40, 0}, {40, 0}, {0, 14}, {0, -14}, {0, 50}, {-18, 50}, {18, 50}, {0, 68}};
             for (int[] p : pts) {
                 NoiseColumn cc = context.chunkGenerator().getBaseColumn(x + p[0], z + p[1], context.heightAccessor(), context.randomState());
-                if (cc.getBlock(31).getFluidState().isEmpty() || !open(cc.getBlock(33))) return Optional.empty();
+                if (cc.getBlock(31).getFluidState().isEmpty() || !open(cc.getBlock(33)) || !open(cc.getBlock(46))) return Optional.empty();   // 위로도 트여 있어야
             }
             floor = 31;
         } else {
