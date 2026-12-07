@@ -23,7 +23,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * <ul>
  *   <li>0 콜로세움: 지름 43의 둥근 투기장, 아치창이 열린 바깥벽, 계단식 관중석, 네 곳의 문. 한가운데 토르가 서 있다.</li>
  *   <li>1 신전과 왕좌: 기둥이 늘어선 흑요암·금빛 신전, 안쪽 단 위에 오딘의 왕좌. 슬레이프니르를 탄 오딘이 있다.</li>
- *   <li>2 나글파르: 용암 바다에 뜬 죽은 자의 손발톱(뼈)으로 만든 배, 고물에 나글파르의 키. 헬의 망자가 꼬인다.</li>
+ *   <li>2 나글파르 항구: 용암 바다에 떠 있는 길이 약 95의 뼈 배와, 그 남쪽 부두 광장. 광장에선 글레이프니르에 묶인 펜리르가 지키고(이기면 뼈 다리가
+ *       배로 이어진다), 갑판에선 헬이 지키고(이기면 승강구가 열린다), 배 안 선창에서 로키가 기다린다. 다리·승강구는 {@link NaglfarGateBlock} 이 연다.</li>
  * </ul>
  */
 public class NorseSitePiece extends StructurePiece {
@@ -47,7 +48,7 @@ public class NorseSitePiece extends StructurePiece {
         return switch (kind) {
             case COLOSSEUM -> new BoundingBox(c.getX() - 21, c.getY() - 5, c.getZ() - 21, c.getX() + 21, c.getY() + 17, c.getZ() + 21);
             case TEMPLE -> new BoundingBox(c.getX() - 12, c.getY() - 5, c.getZ() - 17, c.getX() + 12, c.getY() + 16, c.getZ() + 17);
-            default -> new BoundingBox(c.getX() - 7, c.getY() - 4, c.getZ() - 19, c.getX() + 7, c.getY() + 16, c.getZ() + 19);
+            default -> new BoundingBox(c.getX() - 52, c.getY() - 10, c.getZ() - 20, c.getX() + 52, c.getY() + 38, c.getZ() + 82);
         };
     }
 
@@ -207,37 +208,150 @@ public class NorseSitePiece extends StructurePiece {
         this.spawn(level, chunk, NorseRegistry.SLEIPNIR.get(), 4, 1, 6, null);   // 오딘 곁에 따로 서 있다가 2단계에 불려 온다
     }
 
+    // ================================================================== 나글파르 항구
+    /** 갑판 높이(용암 낯 기준), 선창 바닥, 용골, 승강구 x, 광장 가운데 z, 광장 반폭, 다리 시작 z. */
+    public static final int DECK = 12, HOLD = -4, KEEL = -8, HATCH_X = 21, PLAZA_Z = 50, PLAZA_R = 20, BRIDGE_Z = 29;
+    /** 보금자리 돌 자리 (배 가운데 기준). */
+    public static final BlockPos FENRIR_DEN = new BlockPos(0, 2, PLAZA_Z), HEL_DEN = new BlockPos(-12, DECK, 0), LOKI_DEN = new BlockPos(-20, HOLD, 0);
+    /** 문 블록 자리: 0 다리(광장 바닥 속), 1 승강구(선체 바닥 속). */
+    public static final BlockPos GATE_BRIDGE = new BlockPos(0, 1, 31), GATE_HATCH = new BlockPos(0, -6, 0);
+
+    /** 갑판 높이에서 배의 반폭 (+x 가 뱃머리, 뾰족; -x 가 고물, 뭉툭). 배 밖이면 -1. */
+    static double beam(int x) {
+        if (x > 46 || x < -46) return -1;
+        double t = Math.abs(x) / 46.0;
+        return x >= 0 ? 15 * Math.sqrt(1 - t * t) : 15 * Math.pow(1 - Math.pow(t, 3), 0.5);
+    }
+
+    /** 높이 dy 에서의 반폭 (아래로 갈수록 좁아진다). */
+    static double beam(int x, int dy) {
+        double w = beam(x);
+        if (w < 0) return -1;
+        if (dy >= 4) return w;
+        return w * (0.45 + 0.55 * (dy - KEEL) / (4.0 - KEEL));
+    }
+
     private void naglfar(WorldGenLevel level, BoundingBox chunk) {
-        BlockState hull = Blocks.BONE_BLOCK.defaultBlockState(), deck = Blocks.MUD_BRICKS.defaultBlockState(),
-                rail = Blocks.NETHER_BRICK_FENCE.defaultBlockState(), air = Blocks.AIR.defaultBlockState(), mast = Blocks.POLISHED_BASALT.defaultBlockState();
-        for (int dz = -18; dz <= 18; dz++) {
-            double t = dz / 18.0;
-            int half = (int) Math.round(6 * Math.sqrt(Math.max(0, 1 - t * t)));
-            for (int dx = -half; dx <= half; dx++) {
-                for (int dy = -3; dy <= 0; dy++) {
-                    int w = (int) Math.round(half * (1 + dy * 0.18));
-                    if (Math.abs(dx) <= w) this.set(level, chunk, dx, dy, dz, hull);
-                }
-                this.set(level, chunk, dx, 1, dz, Math.abs(dx) == half ? hull : deck);
-                for (int dy = 2; dy <= 14; dy++) this.set(level, chunk, dx, dy, dz, air);
-                if (Math.abs(dx) == half) {
-                    this.set(level, chunk, dx, 2, dz, rail);
-                    if (hash(dx, dz) % 4 == 0) this.set(level, chunk, dx, 3, dz, Blocks.POINTED_DRIPSTONE.defaultBlockState());   // 삐죽삐죽한 손발톱
+        BlockState hull = Blocks.BONE_BLOCK.defaultBlockState(), deck = Blocks.MUD_BRICKS.defaultBlockState(), air = Blocks.AIR.defaultBlockState(),
+                rail = Blocks.NETHER_BRICK_FENCE.defaultBlockState(), mast = Blocks.POLISHED_BASALT.defaultBlockState(),
+                floor = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), seal = Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
+        // 1) 선체: 뼈 껍데기, 아래는 채우고, 가운데는 비운 선창, 위는 갑판과 손발톱 난간
+        for (int x = -46; x <= 46; x++) {
+            double w0 = beam(x);
+            if (w0 < 0) continue;
+            for (int z = -16; z <= 16; z++) {
+                if (Math.abs(z) > w0 + 0.5) continue;
+                for (int dy = KEEL; dy <= DECK + 2; dy++) {
+                    double w = beam(x, dy);
+                    if (Math.abs(z) > w + 0.5) { if (dy > 0) this.set(level, chunk, x, dy, z, air); continue; }
+                    boolean edge = Math.abs(z) > w - 1.5;
+                    boolean hold = Math.abs(x) <= 38 && dy > HOLD && dy < DECK && Math.abs(z) <= w - 2;
+                    BlockState st;
+                    if (dy == DECK) st = edge ? hull : deck;
+                    else if (dy == DECK + 1) st = edge ? rail : air;
+                    else if (dy == DECK + 2) st = edge && hash(x, z) % 5 == 0 ? Blocks.POINTED_DRIPSTONE.defaultBlockState() : air;   // 삐죽한 손발톱
+                    else if (hold) st = air;
+                    else if (dy == HOLD && Math.abs(x) <= 38 && !edge) st = floor;
+                    else st = hull;
+                    if (hold && Math.abs(z) >= w - 3 && Math.floorMod(x, 8) == 0) st = hull;          // 선창 갈비뼈
+                    this.set(level, chunk, x, dy, z, st);
                 }
             }
         }
-        for (int dy = 2; dy <= 13; dy++) {
-            this.set(level, chunk, 0, dy, -4, mast);
-            if (dy >= 6) this.set(level, chunk, 0, dy, 5, mast);
+        // 난간 틈 (다리가 닿는 남쪽 가운데)
+        for (int x = -2; x <= 2; x++) for (int z = 13; z <= 16; z++) { this.set(level, chunk, x, DECK + 1, z, air); this.set(level, chunk, x, DECK + 2, z, air); }
+        // 2) 돛대 셋과 검은 돛 (돛대는 선창 바닥부터 솟는다)
+        for (int mx : new int[]{-34, 0, 40}) {
+            int top = mx == 0 ? DECK + 24 : DECK + 18;
+            for (int dy = HOLD + 1; dy <= top; dy++) this.set(level, chunk, mx, dy, 0, mast);
+            int half = mx == 40 ? 6 : 10;
+            for (int z = -half; z <= half; z++) for (int dy = DECK + 6; dy <= top - 2; dy++) {
+                if (Math.abs(z) == half && (dy + z) % 3 == 0) continue;                                    // 찢어진 돛 가장자리
+                this.set(level, chunk, mx + 1, dy, z, Blocks.BLACK_WOOL.defaultBlockState());
+            }
+            for (int z = -half - 1; z <= half + 1; z++) this.set(level, chunk, mx + 1, top - 1, z, mast);   // 활대
         }
-        for (int dx = -4; dx <= 4; dx++) for (int dy = 7; dy <= 12; dy++) this.set(level, chunk, dx, dy, -3, Blocks.BLACK_WOOL.defaultBlockState());
-        // 뱃머리·고물 장식과 키
-        for (int dy = 1; dy <= 4; dy++) this.set(level, chunk, 0, dy, -18, hull);
-        this.set(level, chunk, 0, 5, -18, Blocks.SKELETON_SKULL.defaultBlockState());
-        this.set(level, chunk, 0, 2, 13, NorseRegistry.NAGLFAR_HELM.get().defaultBlockState());
-        this.set(level, chunk, 0, 2, 14, Blocks.SOUL_LANTERN.defaultBlockState());
-        for (int i = 0; i < 3; i++) this.spawn(level, chunk, NorseRegistry.HEL_DEAD.get(), i * 2 - 2, 2, -8 + i * 6, null);
-        this.spawn(level, chunk, NorseRegistry.HRYMR.get(), 0, 2, 9, null);   // 선장 흐림 (키 곁, 악마 둘이 따라 나온다)
+        // 3) 뱃머리 장식과 고물의 키
+        for (int dy = DECK; dy <= DECK + 7; dy++) this.set(level, chunk, 46, dy, 0, hull);
+        this.set(level, chunk, 46, DECK + 8, 0, Blocks.WITHER_SKELETON_SKULL.defaultBlockState());
+        this.set(level, chunk, -40, DECK + 1, 0, NorseRegistry.NAGLFAR_HELM.get().defaultBlockState());
+        this.set(level, chunk, -40, DECK + 2, 0, Blocks.SOUL_LANTERN.defaultBlockState());
+        // 4) 선창: 매달린 영혼 등불, 승강구 밑에서 내려오는 계단
+        for (int x = -32; x <= 32; x += 8) for (int z : new int[]{-6, 6}) {
+            this.set(level, chunk, x, DECK - 1, z, Blocks.IRON_CHAIN.defaultBlockState());
+            this.set(level, chunk, x, DECK - 2, z, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+        }
+        BlockState stair = Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST);
+        for (int i = 0; i <= 14; i++) {
+            int x = HATCH_X + i, dy = DECK - 1 - i;
+            for (int z = -1; z <= 1; z++) {
+                this.set(level, chunk, x, dy, z, stair);
+                for (int k = dy - 1; k > HOLD; k--) this.set(level, chunk, x, k, z, floor);
+            }
+        }
+        for (int x = HATCH_X; x <= HATCH_X + 2; x++) for (int z = -1; z <= 1; z++) this.set(level, chunk, x, DECK, z, seal);   // 닫힌 승강구
+        // 5) 부두 광장: 용암에서 솟은 현무암 기둥 위 검은 돌판, 둘레에 영혼 등불, 남쪽으로 짧은 잔교
+        for (int x = -PLAZA_R; x <= PLAZA_R; x++) for (int z = PLAZA_Z - PLAZA_R; z <= PLAZA_Z + PLAZA_R; z++) {
+            boolean pier = Math.abs(x) <= 2 && z > PLAZA_Z + PLAZA_R - 1;
+            boolean edge = Math.abs(x) == PLAZA_R || z == PLAZA_Z - PLAZA_R || z == PLAZA_Z + PLAZA_R;
+            for (int dy = 0; dy <= 2; dy++) this.set(level, chunk, x, dy, z, dy == 2 ? (edge ? Blocks.POLISHED_BLACKSTONE.defaultBlockState()
+                    : hash(x, z) % 7 == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : floor) : Blocks.BLACKSTONE.defaultBlockState());
+            for (int dy = 3; dy <= 24; dy++) this.set(level, chunk, x, dy, z, air);
+            if (Math.floorMod(x, 8) == 4 && Math.floorMod(z - PLAZA_Z, 8) == 4) for (int dy = -6; dy < 0; dy++) this.set(level, chunk, x, dy, z, Blocks.BASALT.defaultBlockState());
+            if (edge && !pier && (x + z) % 6 == 0) {
+                this.set(level, chunk, x, 3, z, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
+                this.set(level, chunk, x, 4, z, Blocks.SOUL_LANTERN.defaultBlockState());
+            }
+        }
+        for (int x = -2; x <= 2; x++) for (int z = PLAZA_Z + PLAZA_R + 1; z <= PLAZA_Z + PLAZA_R + 10; z++) {
+            this.set(level, chunk, x, 2, z, Math.abs(x) == 2 ? hull : floor);
+            for (int dy = -6; dy < 2; dy++) if (Math.abs(x) == 2 && z % 4 == 0) this.set(level, chunk, x, dy, z, Blocks.BASALT.defaultBlockState());
+        }
+        // 펜리르를 묶은 글레이프니르: 네 기둥에서 가운데로 뻗은 사슬
+        for (int i = 0; i < 4; i++) {
+            int ax = i == 0 ? 1 : i == 1 ? -1 : 0, az = i == 2 ? 1 : i == 3 ? -1 : 0;
+            int px = ax * 14, pz = PLAZA_Z + az * 14;
+            for (int ox = -1; ox <= 1; ox++) for (int oz = -1; oz <= 1; oz++) for (int dy = 3; dy <= 18; dy++)
+                this.set(level, chunk, px + ox, dy, pz + oz, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            this.set(level, chunk, px, 19, pz, Blocks.SOUL_LANTERN.defaultBlockState());
+            BlockState chain = Blocks.IRON_CHAIN.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,
+                    ax != 0 ? Direction.Axis.X : Direction.Axis.Z);
+            for (int d = 4; d <= 12; d++) for (int h : new int[]{7, 12}) this.set(level, chunk, ax * d, h, PLAZA_Z + az * d, chain);
+        }
+        // 6) 보금자리 돌 셋과 문 블록 둘
+        BlockState den = com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get().defaultBlockState();
+        this.set(level, chunk, FENRIR_DEN.getX(), FENRIR_DEN.getY(), FENRIR_DEN.getZ(), den.setValue(com.example.animalfolklore.midboss.Den.KIND, 8));
+        this.set(level, chunk, HEL_DEN.getX(), HEL_DEN.getY(), HEL_DEN.getZ(), den.setValue(com.example.animalfolklore.midboss.Den.KIND, 9));
+        this.set(level, chunk, LOKI_DEN.getX(), LOKI_DEN.getY(), LOKI_DEN.getZ(), den.setValue(com.example.animalfolklore.midboss.Den.KIND, 10));
+        this.set(level, chunk, GATE_BRIDGE.getX(), GATE_BRIDGE.getY(), GATE_BRIDGE.getZ(), NorseRegistry.NAGLFAR_GATE.get().defaultBlockState().setValue(NaglfarGateBlock.GATE, 0));
+        this.set(level, chunk, GATE_HATCH.getX(), GATE_HATCH.getY(), GATE_HATCH.getZ(), NorseRegistry.NAGLFAR_GATE.get().defaultBlockState().setValue(NaglfarGateBlock.GATE, 1));
+    }
+
+    /** 다리를 놓거나 걷는다 (광장 북쪽 끝에서 갑판까지 너비 5: 계단 10단 + 평평한 4칸, 양옆 난간). c = 배 가운데. */
+    public static void bridge(net.minecraft.server.level.ServerLevel level, BlockPos c, boolean open) {
+        BlockState air = Blocks.AIR.defaultBlockState(), bone = Blocks.BONE_BLOCK.defaultBlockState(), rail = Blocks.NETHER_BRICK_FENCE.defaultBlockState();
+        BlockState step = Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
+        for (int k = 0; k <= 13; k++) {
+            int z = BRIDGE_Z - k, y = k <= 9 ? 3 + k : DECK;
+            for (int x = -3; x <= 3; x++) {
+                BlockPos p = c.offset(x, y, z);
+                if (Math.abs(x) == 3) {
+                    level.setBlock(p, open ? bone : air, 3);
+                    level.setBlock(p.above(), open ? rail : air, 3);
+                } else {
+                    level.setBlock(p, open ? (k <= 9 ? step : bone) : air, 3);
+                    if (open && k <= 9) level.setBlock(p.below(), bone, 3); else if (!open && k <= 9) level.setBlock(p.below(), air, 3);
+                }
+            }
+        }
+        if (open) level.playSound(null, c.getX(), c.getY() + 6, c.getZ() + 22, net.minecraft.sounds.SoundEvents.BONE_BLOCK_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 4.0f, 0.5f);
+    }
+
+    /** 승강구를 열거나 닫는다. */
+    public static void hatch(net.minecraft.server.level.ServerLevel level, BlockPos c, boolean open) {
+        for (int x = HATCH_X; x <= HATCH_X + 2; x++) for (int z = -1; z <= 1; z++)
+            level.setBlock(c.offset(x, DECK, z), open ? Blocks.AIR.defaultBlockState() : Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState(), 3);
+        if (open) level.playSound(null, c.getX() + HATCH_X, c.getY() + DECK, c.getZ(), net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS, 4.0f, 0.5f);
     }
 
     private void spawn(WorldGenLevel level, BoundingBox chunk, net.minecraft.world.entity.EntityType<? extends Mob> type, int dx, int dy, int dz,

@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Den {
     private Den() {}
 
-    public static final String[] KEYS = {"hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "jormungandr", "surtr", "fenrir", "hel"};
+    public static final String[] KEYS = {"hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "jormungandr", "surtr", "fenrir", "hel", "loki"};
     public static final IntegerProperty KIND = IntegerProperty.create("den", 0, KEYS.length - 1);
     private static final int CHECK = 40, REST_STEP = 1200, KEEP_AWAKE = 160, SEARCH = 192, RADIUS = 40;
 
@@ -43,7 +43,8 @@ public final class Den {
             case 6 -> NorseRegistry.JORMUNGANDR.get();
             case 7 -> NorseRegistry.SURTR.get();
             case 8 -> NorseRegistry.FENRIR.get();
-            default -> NorseRegistry.HEL.get();
+            case 9 -> NorseRegistry.HEL.get();
+            default -> NorseRegistry.LOKI.get();
         };
     }
 
@@ -54,6 +55,9 @@ public final class Den {
             case MidbossLair.READY -> {
                 Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : kind <= 3 ? 30 : RADIUS);   // 위그드라실 홀·사흉의 동굴은 안에 들어와야 깨어난다
                 if (p != null && kind <= 3 && p.getY() > pos.getY() + 30) p = null;   // 사흉: 사당·계단 위쪽에선 아직 깨지 않는다
+                if (p != null && kind == 8 && (p.getY() < pos.getY() - 2 || p.getY() > pos.getY() + 10)) p = null;   // 펜리르: 부두 광장에 올라와야
+                if (p != null && kind == 9 && (p.getY() < pos.getY() || Vec3.atCenterOf(pos).distanceTo(p.position()) > 26)) p = null;   // 헬: 갑판에 올라와야
+                if (p != null && kind == 10 && p.getY() > pos.getY() + 14) p = null;   // 로키: 선창에 내려와야
                 if (p != null && summon(kind, level, pos)) {
                     level.setBlock(pos, state.setValue(MidbossLair.LAIR, MidbossLair.AWAKE), Block.UPDATE_CLIENTS);
                 }
@@ -96,7 +100,7 @@ public final class Den {
         boss.snapTo(at.x, at.y, at.z, level.getRandom().nextFloat() * 360.0f, 0.0f);
         boss.setPersistenceRequired();
         boss.setLair(den);
-        if (kind <= 3) boss.seal();   // 사흉: 산속 동굴에 사슬로 봉인된 채 나타난다
+        if (kind <= 3 || kind == 8) boss.seal();   // 사흉·펜리르(글레이프니르)   // 사흉: 산속 동굴에 사슬로 봉인된 채 나타난다
         level.addFreshEntity(boss);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 4.0f, 0.8f);
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(at, at).inflate(96))) {

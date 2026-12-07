@@ -127,6 +127,9 @@ public final class NorseRegistry {
             com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerSimpleBlock("naglfar_helm",
                     p -> p.mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GRAY).strength(-1.0f, 3600000.0f).noLootTable()
                             .sound(net.minecraft.world.level.block.SoundType.BONE_BLOCK).lightLevel(st -> 7));
+    public static final net.neoforged.neoforge.registries.DeferredBlock<NaglfarGateBlock> NAGLFAR_GATE =
+            com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerBlock("naglfar_gate", NaglfarGateBlock::new,
+                    p -> p.mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).noLootTable());
     public static final DeferredItem<net.minecraft.world.item.BlockItem> NAGLFAR_HELM_ITEM = ModItems.ITEMS.registerSimpleBlockItem("naglfar_helm", NAGLFAR_HELM);
 
     private static DeferredItem<NorseSummonItem> summon(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> boss, NorseSummonItem.Where where) {

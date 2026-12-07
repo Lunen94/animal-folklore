@@ -58,6 +58,7 @@ public class FenrirEntity extends NorseBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.isSealed()) return;   // 글레이프니르에 묶인 동안엔 덮치기·울부짖기를 못 한다
         LivingEntity t = this.getTarget();
         if (t == null) return;
         if (--this.leap <= 0 && this.onGround() && this.inRange(t, 4 * this.reach(), 14 * this.reach())) {

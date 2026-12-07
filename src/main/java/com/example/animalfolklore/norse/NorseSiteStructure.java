@@ -26,7 +26,12 @@ public abstract class NorseSiteStructure extends Structure {
         NoiseColumn col = context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(), context.randomState());
         int floor = -1;
         if (this.kind() == NorseSitePiece.NAGLFAR) {
-            if (col.getBlock(31).getFluidState().isEmpty() || !open(col.getBlock(33))) return Optional.empty();
+            // 배와 광장 자리가 모두 넓은 용암 바다여야 한다
+            int[][] pts = {{0, 0}, {-40, 0}, {40, 0}, {0, 14}, {0, -14}, {0, 50}, {-18, 50}, {18, 50}, {0, 68}};
+            for (int[] p : pts) {
+                NoiseColumn cc = context.chunkGenerator().getBaseColumn(x + p[0], z + p[1], context.heightAccessor(), context.randomState());
+                if (cc.getBlock(31).getFluidState().isEmpty() || !open(cc.getBlock(33))) return Optional.empty();
+            }
             floor = 31;
         } else {
             for (int y = 33; y < 100 && floor < 0; y++) {

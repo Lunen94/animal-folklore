@@ -1523,8 +1523,8 @@
   "message.animalfolklore.den.garuda": "Garuda takes off from the golden nest!",
   "message.animalfolklore.den.jormungandr": "Jormungandr rises from the lava sea!",
   "message.animalfolklore.den.surtr": "Surtr stands with his flaming sword!",
-  "message.animalfolklore.den.fenrir": "Fenrir breaks his chains and howls!",
-  "message.animalfolklore.den.hel": "Hel, queen of the dead, rises from her throne!",
+  "message.animalfolklore.den.fenrir": "On the dock, Fenrir strains against Gleipnir...",
+  "message.animalfolklore.den.hel": "On the deck of the ship of the dead, Hel rises...",
   "entity.animalfolklore.ganglot": "Ganglöt",
   "entity.animalfolklore.ganglati": "Ganglati",
   "entity.animalfolklore.hel_warrior": "Dead Warrior of Hel",
@@ -1548,5 +1548,6 @@
   "message.animalfolklore.ygg_altar.spent": "Already offered. Defeat both hall lords again",
   "message.animalfolklore.ygg_altar.already": "Níðhöggr is already in the root chamber",
   "message.animalfolklore.ygg_altar.opened": "The seal opens; Níðhöggr wakes beneath the roots",
-  "message.animalfolklore.unsealed": "The chains snap! %s breaks free of its seal!"
+  "message.animalfolklore.unsealed": "The chains snap! %s breaks free of its seal!",
+  "message.animalfolklore.den.loki": "In the dark hold, Loki laughs... \"At last.\""
 }

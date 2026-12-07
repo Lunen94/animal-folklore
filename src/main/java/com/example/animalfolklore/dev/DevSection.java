@@ -162,6 +162,40 @@ public final class DevSection {
                 })))));
     }
 
+    /** /afnaglfar x z — 네더 높이 31에 나글파르 항구 조각을 바로 짓고 .blocks 로 남긴 뒤 다리·승강구를 열어 한 번 더 남긴다. */
+    public static void registerNaglfar(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afnaglfar")
+                .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+                    int x = IntegerArgumentType.getInteger(c, "x"), z = IntegerArgumentType.getInteger(c, "z");
+                    try {
+                        BlockPos at = new BlockPos(x, 31, z);
+                        var piece = new com.example.animalfolklore.norse.NorseSitePiece(com.example.animalfolklore.norse.NorseSitePiece.NAGLFAR, at);
+                        var box = piece.getBoundingBox();
+                        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+                            level.setChunkForced(cx, cz, true);
+                            level.getChunk(cx, cz);
+                            var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
+                            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
+                        }
+                        boolean dens = level.getBlockState(at.offset(com.example.animalfolklore.norse.NorseSitePiece.FENRIR_DEN)).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get())
+                                && level.getBlockState(at.offset(com.example.animalfolklore.norse.NorseSitePiece.HEL_DEN)).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get())
+                                && level.getBlockState(at.offset(com.example.animalfolklore.norse.NorseSitePiece.LOKI_DEN)).is(com.example.animalfolklore.midboss.MidbossRegistry.DEN_STONE.get());
+                        boolean gates = level.getBlockState(at.offset(com.example.animalfolklore.norse.NorseSitePiece.GATE_BRIDGE)).is(com.example.animalfolklore.norse.NorseRegistry.NAGLFAR_GATE.get())
+                                && level.getBlockState(at.offset(com.example.animalfolklore.norse.NorseSitePiece.GATE_HATCH)).is(com.example.animalfolklore.norse.NorseRegistry.NAGLFAR_GATE.get());
+                        boolean hold = level.getBlockState(at.offset(-20, 4, 0)).isAir();
+                        System.out.println("SMOKE naglfar" + (dens ? " dens ok" : " dens MISSING") + (gates ? " gates ok" : " gates MISSING") + (hold ? " hold ok" : " hold BAD"));
+                        dumpBlocks(level, at.offset(-50, -9, -18), at.offset(50, 37, 82), "naglfar_closed");
+                        com.example.animalfolklore.norse.NorseSitePiece.bridge(level, at, true);
+                        com.example.animalfolklore.norse.NorseSitePiece.hatch(level, at, true);
+                        dumpBlocks(level, at.offset(-50, -9, -18), at.offset(50, 37, 82), "naglfar_open");
+                    } catch (Exception e) {
+                        System.out.println("SMOKE naglfar failed " + e);
+                    }
+                    return 1;
+                }))));
+    }
+
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
     private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
         new File("sections").mkdirs();
