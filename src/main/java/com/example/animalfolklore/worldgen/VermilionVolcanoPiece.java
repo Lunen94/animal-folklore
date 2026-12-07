@@ -325,6 +325,9 @@ public class VermilionVolcanoPiece extends StructurePiece {
             if (Math.abs(dx - c) <= 1.2) {
                 this.put(level, chunkBox, dx, gy - 1, dz, Blocks.BLACKSTONE.defaultBlockState());
                 this.put(level, chunkBox, dx, gy, dz, lava);
+                if (inside && (dz - YARD_Z1 - 1) % TIER_LEN == TIER_LEN - 1 && tierY(dz + 1) < gy) {   // 단 끝: 벼랑 면에 파인 홈으로 쏟아지는 용암 폭포
+                    for (int dy = tierY(dz + 1); dy <= gy; dy++) this.put(level, chunkBox, dx, dy, dz, lava);
+                }
             } else if (Math.abs(dx - c) <= 2.4 && !inside) this.put(level, chunkBox, dx, gy, dz, Blocks.BLACKSTONE.defaultBlockState());
         }
         // 가운데 돌계단 길 (단 앞머리에선 둑길로 한 칸씩 내려간다)
