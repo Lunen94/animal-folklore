@@ -229,7 +229,7 @@ public final class DevSection {
                 net.minecraft.world.level.levelgen.structure.StructurePiece piece;
                 int lo, hi, r;
                 switch (kind) {
-                    case 0 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(at, 1234L); r = 78; lo = at.getY() - 8; hi = at.getY() + 84; }
+                    case 0 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(at, 1234L); r = 102; lo = at.getY() - 6; hi = at.getY() + 84; }
                     case 1 -> {
                         int sea = level.getSeaLevel();
                         int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
@@ -245,7 +245,7 @@ public final class DevSection {
                 }
                 build(level, piece, at);
                 System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
-                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 100 : r)), "sasin_" + kind);
+                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 104 : r)), "sasin_" + kind);
             } catch (Exception e) {
                 System.out.println("SMOKE sasin " + kind + " failed " + e);
             }
