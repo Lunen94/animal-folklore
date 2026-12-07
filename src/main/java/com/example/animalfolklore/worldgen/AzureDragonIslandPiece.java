@@ -153,10 +153,17 @@ public class AzureDragonIslandPiece extends StructurePiece {
         }
     }
 
+    /** 높이 dy, 각도 ang 에서 기둥 겉면 반지름 (꼭대기 가까이에선 비틀림이 잦아들어 고원 가장자리와 매끈하게 이어진다). */
+    private double srAt(int dy, double ang) {
+        int h = this.height();
+        if (dy >= h - TOP_T) return TR - (this.noise((int) Math.round(ang * 40), 0, 5) < 0.3 ? 1 : 0);
+        double fade = Math.max(0, Math.min(1, (h - TOP_T - dy) / 14.0));
+        return this.stemR(dy) * (1 + (this.twist(ang, dy) - 1) * fade);
+    }
+
     private @Nullable BlockState blockAt(int dx, int dy, int dz, double r, double ang) {
         int h = this.height();
-        double sr = this.stemR(dy) * this.twist(ang, dy);
-        if (dy >= h - TOP_T) sr = TR - (this.noise((int) Math.round(ang * 40), 0, 5) < 0.3 ? 1 : 0);
+        double sr = this.srAt(dy, ang);
         // 고원 위: 테두리 바위 뿔, 정자, 풀
         if (dy > h) {
             BlockState p = this.pavilion(dx, dy - h, dz);
@@ -168,18 +175,24 @@ public class AzureDragonIslandPiece extends StructurePiece {
             }
             if (r < TR + LEDGE_W + 2 && dy - h <= 10) return Blocks.AIR.defaultBlockState();
         }
-        // 나선 길: 기둥 바깥 턱, 바깥 난간, 위로 3칸 비움
-        double out = r - sr;
-        if (dy >= 0 && dy <= h && out >= -0.5 && out < LEDGE_W + 1.5) {
+        // 나선 길: 기둥 바깥 턱, 바깥 난간, 위로 4칸 비움 (길 바닥 높이의 기둥 겉면을 기준으로)
+        if (dy >= 0 && dy <= h + 4) {
             for (int k = 0; k <= 4; k++) {
-                if (!this.onLedge(ang, dy - k)) continue;
+                int ly = dy - k;
+                if (ly < 0 || ly > h || !this.onLedge(ang, ly)) continue;
+                double out = r - this.srAt(ly, ang);
+                if (out < -0.5 || out >= LEDGE_W + 1.5) continue;
                 if (k == 0) return out >= LEDGE_W + 0.5 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState()
                         : this.noise(dx, dz, 8) < 0.5 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
                 if (k == 1 && out >= LEDGE_W + 0.5) return Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState();   // 난간
                 if (out < LEDGE_W + 0.5) return Blocks.AIR.defaultBlockState();
             }
-            // 길 바로 아래는 받침
-            if (out < LEDGE_W + 1.5 && (this.onLedge(ang, dy + 1) || this.onLedge(ang, dy + 2))) return Blocks.STONE.defaultBlockState();
+            for (int k = 1; k <= 2; k++) {   // 길 바로 아래는 받침
+                int ly = dy + k;
+                if (ly > h || !this.onLedge(ang, ly)) continue;
+                double out = r - this.srAt(ly, ang);
+                if (out >= -0.5 && out < LEDGE_W + 1.5) return Blocks.STONE.defaultBlockState();
+            }
         }
         // 기둥·고원 바위
         if (dy >= -3 && dy <= h && r <= sr) {
