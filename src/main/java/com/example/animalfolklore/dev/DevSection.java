@@ -234,7 +234,9 @@ public final class DevSection {
                         int sea = level.getSeaLevel();
                         int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
                         at = new BlockPos(x, sea - com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.SINK, z);
-                        piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea); r = 62; lo = at.getY() - 14; hi = at.getY() + 48;
+                        for (int cxx = (x - 80) >> 4; cxx <= (x + 80) >> 4; cxx++) for (int czz = (z - 80) >> 4; czz <= (z + 80) >> 4; czz++) level.getChunk(cxx, czz);
+                        double rot = com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.bestRot(at, (bx, bz) -> level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, bx, bz));
+                        piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea, rot); r = 72; lo = at.getY() - 14; hi = at.getY() + 48;
                     }
                     case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 50; lo = at.getY() - 30; hi = at.getY() + 26; }
                     default -> {

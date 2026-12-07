@@ -33,7 +33,8 @@ public class BlackTortoiseTempleStructure extends Structure {
             return Optional.empty();
         }
         BlockPos center = new BlockPos(x, floorY, z);
-        return Optional.of(new GenerationStub(center, builder -> builder.addPiece(new BlackTortoiseTemplePiece(center, sea))));
+        double rot = BlackTortoiseTemplePiece.bestRot(center, (bx, bz) -> context.chunkGenerator().getBaseHeight(bx, bz, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()));
+        return Optional.of(new GenerationStub(center, builder -> builder.addPiece(new BlackTortoiseTemplePiece(center, sea, rot))));
     }
 
     @Override

@@ -47,19 +47,39 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
     private final double rot;                // 입구 방향
 
     public BlackTortoiseTemplePiece(BlockPos center, int sea) {
+        this(center, sea, rotOf(center));
+    }
+
+    /** rot: 입구(0번 칸 가운데)가 바라보는 각도에서 22.5도 뺀 값. {@link #bestRot} 로 바다 쪽을 고른다. */
+    public BlackTortoiseTemplePiece(BlockPos center, int sea, double rot) {
         super(ModStructures.BLACK_TORTOISE_TEMPLE_PIECE.get(), 0, new BoundingBox(
-                center.getX() - RO - WALL - 2, center.getY() - POOL_DEPTH - 6, center.getZ() - RO - WALL - 2,
-                center.getX() + RO + WALL + 2, center.getY() + HO + WALL + 2, center.getZ() + RO + WALL + 2));
+                center.getX() - RO - WALL - 16, center.getY() - POOL_DEPTH - 6, center.getZ() - RO - WALL - 16,
+                center.getX() + RO + WALL + 16, center.getY() + HO + WALL + 2, center.getZ() + RO + WALL + 16));
         this.center = center;
         this.sea = sea;
-        this.rot = rotOf(center);
+        this.rot = rot;
+    }
+
+    /** 돔 둘레 16 방향 중 바다 바닥이 가장 깊은 쪽으로 입구를 낸다 (floorAt: 월드 x, z → 바다 바닥 높이). */
+    public static double bestRot(BlockPos center, java.util.function.IntBinaryOperator floorAt) {
+        double best = 0;
+        int lowest = Integer.MAX_VALUE;
+        for (int i = 0; i < 16; i++) {
+            double a = i * Math.PI / 8;
+            int sum = 0;
+            for (int rr = RO + 6; rr <= RO + 18; rr += 6) {
+                sum += floorAt.applyAsInt(center.getX() + (int) Math.round(Math.cos(a) * rr), center.getZ() + (int) Math.round(Math.sin(a) * rr));
+            }
+            if (sum < lowest) { lowest = sum; best = a; }
+        }
+        return best - Math.PI / 8;
     }
 
     public BlackTortoiseTemplePiece(CompoundTag tag) {
         super(ModStructures.BLACK_TORTOISE_TEMPLE_PIECE.get(), tag);
         this.center = new BlockPos(tag.getIntOr("CX", 0), tag.getIntOr("CY", 0), tag.getIntOr("CZ", 0));
         this.sea = tag.getIntOr("Sea", 63);
-        this.rot = rotOf(this.center);
+        this.rot = tag.getDoubleOr("Rot", rotOf(this.center));
     }
 
     private static double rotOf(BlockPos c) {
@@ -74,6 +94,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         tag.putInt("CY", this.center.getY());
         tag.putInt("CZ", this.center.getZ());
         tag.putInt("Sea", this.sea);
+        tag.putDouble("Rot", this.rot);
     }
 
     /** 가운데 방 안쪽인가. dy = 바닥 위 높이 (1부터). */
@@ -102,7 +123,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
             for (int z = Math.max(chunkBox.minZ(), box.minZ()); z <= Math.min(chunkBox.maxZ(), box.maxZ()); z++) {
                 int dx = x - cx, dz = z - cz;
                 double r = Math.sqrt(dx * dx + dz * dz);
-                if (r > RO + WALL + 1.5) continue;
+                if (r > RO + WALL + 16) continue;
                 for (int y = box.minY(); y <= box.maxY(); y++) {
                     BlockState state = this.blockAt(dx, y - fy, dz);
                     if (state != null) {
@@ -162,7 +183,16 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
             return dy == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : Blocks.DARK_PRISMARINE.defaultBlockState();
         }
         double eo = ell(dx, dy, dz, RO, HO), eoWall = ell(dx, dy, dz, RO + WALL, HO + WALL);
-        if (eoWall >= 1.0 && dy >= 1) return null;
+        if (eoWall >= 1.0 && dy >= 0) {   // 껍데기 밖: 깨진 틈 앞을 바다까지 터 둔다 (바닥이 높으면 짧은 물길)
+            double[] d = this.along(dx, dz, this.rot + 0.5 * Math.PI / 4);
+            if (d[0] > 0 && r <= RO + WALL + 14 && Math.abs(d[1]) <= 2.5 && dy < seaDy) {
+                if (dy == 0) return null;
+                if (dy <= 8) return water;
+                return null;
+            }
+            return null;
+        }
+        if (r > RO + WALL + 1.5) return null;
         if (dy < -4) return null;
         if (dy <= -1) return Blocks.PRISMARINE_BRICKS.defaultBlockState();   // 기초
         double ang = Mth.atan2(dz, dx);
