@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  *   고리 회랑: 껍데기와 가운데 방 사이, 바닥에서 RING_H 높이까지 물로 가득. 부채꼴 칸막이 8개가 번갈아 안쪽·바깥쪽에 틈이 나 있고,
  *             입구 옆 칸막이(0번)와 7번은 막혀 있다. 6번 칸 천장 구멍으로 위층 미로에 오른다. 칸마다 물 계열 몹.
  *   위층 미로: 회랑 위, 가운데 방 돔과 껍데기 사이를 5층(층마다 물 5칸 + 바닥 1칸)으로 나눈 물 미로. 층마다 가장 먼 칸의 구멍으로 위층에 오르고,
- *             4층의 우물 칸에서 막힌 우물을 타고 내려가면 회랑 7번 칸(가운데 방 문)이다. 5층은 곁가지.
+ *             3층의 우물 칸에서 막힌 우물을 타고 내려가면 회랑 7번 칸(가운데 방 문)이다. 4·5층은 곁가지.
  *   가운데 방: 반경 R, 높이 H 의 돔. 바닥에서 W 높이까지 물이 차 있고 그 위에 잠든 섬(아스피도켈론)이 뜬다.
  *             아스피도켈론을 쓰러뜨리면 물이 빠지고, 방에 들어서면 북쪽 연못에서 현무가 솟아오른다 ({@link com.example.animalfolklore.block.BlackTortoiseAltarBlock}).
  * </pre>
@@ -75,7 +75,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         return Math.floorDiv(d + 1, 4);
     }
 
-    /** 미로를 (구조물마다 같게) 만든다: 회랑 6번 칸 천장 구멍 → 층마다 가장 먼 칸의 구멍으로 위층 → 4층의 우물 칸에서 막힌 우물을 타고 회랑 7번 칸(가운데 방 문)으로. 5층은 곁가지. */
+    /** 미로를 (구조물마다 같게) 만든다: 회랑 6번 칸 천장 구멍 → 층마다 가장 먼 칸의 구멍으로 위층 → 3층의 우물 칸에서 막힌 우물을 타고 회랑 7번 칸(가운데 방 문)으로. 4·5층은 곁가지. */
     private byte[][][] maze() {
         if (this.maze != null) return this.maze;
         int n = CELLS * 2 + 1;
@@ -92,12 +92,12 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
                 if (ok) m[l][i][j] = VALID;
             }
         }
-        // 회랑 7번 칸 위로 내려가는 막힌 우물 (1~3층은 미로에서 빼고, 4층에선 보통 칸)
-        int[] s = this.nearest(m, 0, this.rot + 7.5 * Math.PI / 4, R + WALL + 3, 3);
+        // 회랑 7번 칸 위로 내려가는 막힌 우물 (1·2층은 미로에서 빼고, 3층에선 보통 칸: 거기서 내려간다)
+        int[] s = this.nearest(m, 0, this.rot + 7.5 * Math.PI / 4, R + WALL + 4, 2);
         this.shaftI = s[0];
         this.shaftJ = s[1];
-        for (int l = 0; l < 3; l++) m[l][s[0]][s[1]] = SHAFT;
-        m[3][s[0]][s[1]] |= HOLE;
+        for (int l = 0; l < 2; l++) m[l][s[0]][s[1]] = SHAFT;
+        m[2][s[0]][s[1]] |= HOLE;
         int[] entry = this.nearest(m, 0, this.rot + 6.5 * Math.PI / 4, (R + WALL + RO) / 2.0, 0);
         m[0][entry[0]][entry[1]] |= HOLE;
         for (int l = 0; l < MAZE_LEVELS; l++) {
@@ -177,7 +177,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         if (local == MAZE_STEP - 1) {   // 위층 바닥
             if (l + 1 >= MAZE_LEVELS) return Blocks.DARK_PRISMARINE.defaultBlockState();
             int up = this.flags(l + 1, i, j), here = this.flags(l, i, j);
-            if (open && ((up & HOLE) != 0 || ((here & SHAFT) != 0 && l + 1 <= 3))) return water;
+            if (open && ((up & HOLE) != 0 || (here & SHAFT) != 0)) return water;
             if (open && ox == 1 && oz == 1 && (up & VALID) != 0 && Math.floorMod(ci * 7 + cj * 3, 5) == 0) return Blocks.SEA_LANTERN.defaultBlockState();
             return Blocks.DARK_PRISMARINE.defaultBlockState();
         }
