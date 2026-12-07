@@ -197,16 +197,23 @@ public class WhiteTigerShrinePiece extends StructurePiece {
                 // 3) 동굴 파기 · 공동 천장의 빛나는 돌
                 if (near) {
                     int hi = Math.max(top, 4) + 2;
+                    int below = 0;
                     for (int dy = FLOOR - 1; dy <= hi; dy++) {
                         int c = this.cave(dx, dy, dz);
                         pos.set(x, cy + dy, z);
                         if (c != 0) {
+                            if (below == 0) {   // 동굴 바닥이 자연 동굴·물에 뚫려 있으면 메워 길이 끊기지 않게
+                                BlockPos under = pos.below();
+                                BlockState u = level.getBlockState(under);
+                                if (u.isAir() || u.liquid() || u.canBeReplaced()) level.setBlock(under, Blocks.COBBLESTONE.defaultBlockState(), 2);
+                            }
                             level.setBlock(pos, air, 2);
                         } else if (dy == FLOOR && dx * dx + dz * dz < (CR + 4) * (CR + 4)) {
                             level.setBlock(pos, this.caveFloor(dx, dz), 2);
                         } else if (dy > FLOOR + 10 && this.cave(dx, dy - 1, dz) == 2 && this.noise(dx * 3 + dy, dz, 22) < 0.05) {
                             level.setBlock(pos, Blocks.GLOWSTONE.defaultBlockState(), 2);   // 공동 천장의 빛나는 돌
                         }
+                        below = c;
                     }
                 }
                 // 4) 공동: 돌길, 석등, 산신각
