@@ -24,7 +24,9 @@ import org.jspecify.annotations.Nullable;
  * <pre>
  *   바깥 껍데기: 안쪽 반경 RO, 높이 HO. 위쪽 반은 수면 위로 드러난다. 둘레 어딘가 물속에 깨진 틈 하나가 유일한 입구.
  *   고리 회랑: 껍데기와 가운데 방 사이, 바닥에서 RING_H 높이까지 물로 가득. 부채꼴 칸막이 8개가 번갈아 안쪽·바깥쪽에 틈이 나 있고,
- *             입구 옆 칸막이(0번)는 막혀 있어 한 바퀴 거의 다 돌아야 가운데 방 문(7번 칸)에 닿는다. 칸마다 물 계열 몹.
+ *             입구 옆 칸막이(0번)와 7번은 막혀 있다. 6번 칸 천장 구멍으로 위층 미로에 오른다. 칸마다 물 계열 몹.
+ *   위층 미로: 회랑 위, 가운데 방 돔과 껍데기 사이를 5층(층마다 물 5칸 + 바닥 1칸)으로 나눈 물 미로. 층마다 가장 먼 칸의 구멍으로 위층에 오르고,
+ *             4층의 우물 칸에서 막힌 우물을 타고 내려가면 회랑 7번 칸(가운데 방 문)이다. 5층은 곁가지.
  *   가운데 방: 반경 R, 높이 H 의 돔. 바닥에서 W 높이까지 물이 차 있고 그 위에 잠든 섬(아스피도켈론)이 뜬다.
  *             아스피도켈론을 쓰러뜨리면 물이 빠지고, 방에 들어서면 북쪽 연못에서 현무가 솟아오른다 ({@link com.example.animalfolklore.block.BlackTortoiseAltarBlock}).
  * </pre>
@@ -58,6 +60,142 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         this.center = center;
         this.sea = sea;
         this.rot = rot;
+    }
+
+    // ------------------------------------------------------------------ 위층 물 미로
+
+    /** 고리 회랑 위, 가운데 방 돔과 바깥 껍데기 사이의 미로 층: 층마다 5칸 높이 물 + 1칸 바닥, 4칸 격자(3칸 길 + 1칸 벽). */
+    static final int MAZE_Y0 = RING_H + 3, MAZE_STEP = 6, MAZE_LEVELS = 5, MAZE_TOP = MAZE_Y0 + MAZE_STEP * MAZE_LEVELS - 1, CELLS = 15;
+    private static final int VALID = 1, EAST = 2, SOUTH = 4, HOLE = 8, SHAFT = 16;
+    private byte @Nullable [][][] maze;
+    private int shaftI, shaftJ;
+    private final java.util.List<int[]> mazeMobs = new java.util.ArrayList<>();
+
+    private static int cellOf(int d) {
+        return Math.floorDiv(d + 1, 4);
+    }
+
+    /** 미로를 (구조물마다 같게) 만든다: 회랑 6번 칸 천장 구멍 → 층마다 가장 먼 칸의 구멍으로 위층 → 4층의 우물 칸에서 막힌 우물을 타고 회랑 7번 칸(가운데 방 문)으로. 5층은 곁가지. */
+    private byte[][][] maze() {
+        if (this.maze != null) return this.maze;
+        int n = CELLS * 2 + 1;
+        byte[][][] m = new byte[MAZE_LEVELS][n][n];
+        java.util.Random rng = new java.util.Random(this.center.asLong() ^ 0x7E57B1ACL);
+        for (int l = 0; l < MAZE_LEVELS; l++) {
+            int a = MAZE_Y0 + l * MAZE_STEP, b = a + MAZE_STEP - 2;
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+                int x0 = (i - CELLS) * 4 - 1, z0 = (j - CELLS) * 4 - 1;
+                boolean ok = true;
+                for (int cx = x0; cx <= x0 + 3 && ok; cx += 3) for (int cz = z0; cz <= z0 + 3 && ok; cz += 3) for (int dy : new int[]{a, b}) {
+                    if (ell(cx, dy, cz, RO, HO) >= 1.0 || ell(cx, dy, cz, R + WALL, H + WALL) < 1.0) { ok = false; break; }
+                }
+                if (ok) m[l][i][j] = VALID;
+            }
+        }
+        // 회랑 7번 칸 위로 내려가는 막힌 우물 (1~3층은 미로에서 빼고, 4층에선 보통 칸)
+        int[] s = this.nearest(m, 0, this.rot + 7.5 * Math.PI / 4, R + WALL + 3, 3);
+        this.shaftI = s[0];
+        this.shaftJ = s[1];
+        for (int l = 0; l < 3; l++) m[l][s[0]][s[1]] = SHAFT;
+        m[3][s[0]][s[1]] |= HOLE;
+        int[] entry = this.nearest(m, 0, this.rot + 6.5 * Math.PI / 4, (R + WALL + RO) / 2.0, 0);
+        m[0][entry[0]][entry[1]] |= HOLE;
+        for (int l = 0; l < MAZE_LEVELS; l++) {
+            int[][] dist = this.carve(m[l], entry, rng);
+            int[] far = null;
+            int best = -1;
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+                if (dist[i][j] > best && l + 1 < MAZE_LEVELS && (m[l + 1][i][j] & VALID) != 0) { best = dist[i][j]; far = new int[]{i, j}; }
+            }
+            for (int k = 0; k < 2; k++) {   // 층마다 물 계열 몹 둘
+                int i = rng.nextInt(n), j = rng.nextInt(n);
+                if (dist[i][j] >= 0) this.mazeMobs.add(new int[]{l, i, j});
+            }
+            if (far == null) break;
+            m[l + 1][far[0]][far[1]] |= HOLE;
+            entry = far;
+        }
+        this.maze = m;
+        return m;
+    }
+
+    /** 각도 a, 반경 rr 에 가장 가까운 칸 (levels 개 층 모두에서 미로 칸이어야). */
+    private int[] nearest(byte[][][] m, int from, double a, double rr, int levels) {
+        int n = CELLS * 2 + 1, bi = CELLS, bj = CELLS;
+        double px = Math.cos(a) * rr, pz = Math.sin(a) * rr, best = Double.MAX_VALUE;
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            boolean ok = true;
+            for (int l = from; l <= from + levels; l++) ok &= (m[l][i][j] & VALID) != 0;
+            double d = Math.hypot((i - CELLS) * 4 - px, (j - CELLS) * 4 - pz);
+            if (ok && d < best) { best = d; bi = i; bj = j; }
+        }
+        return new int[]{bi, bj};
+    }
+
+    /** 한 층 미로 파기 (깊이 우선). 반환: 들어온 칸에서의 거리 (-1 = 닿지 않음). */
+    private int[][] carve(byte[][] g, int[] start, java.util.Random rng) {
+        int n = g.length;
+        int[][] dist = new int[n][n];
+        for (int[] row : dist) java.util.Arrays.fill(row, -1);
+        if ((g[start[0]][start[1]] & VALID) == 0) return dist;
+        java.util.ArrayDeque<int[]> stack = new java.util.ArrayDeque<>();
+        stack.push(start);
+        dist[start[0]][start[1]] = 0;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!stack.isEmpty()) {
+            int[] c = stack.peek();
+            java.util.List<int[]> next = new java.util.ArrayList<>();
+            for (int[] d : dirs) {
+                int i = c[0] + d[0], j = c[1] + d[1];
+                if (i >= 0 && j >= 0 && i < n && j < n && (g[i][j] & VALID) != 0 && dist[i][j] < 0) next.add(new int[]{i, j, d[0], d[1]});
+            }
+            if (next.isEmpty()) { stack.pop(); continue; }
+            int[] t = next.get(rng.nextInt(next.size()));
+            if (t[2] == 1) g[c[0]][c[1]] |= EAST;
+            else if (t[2] == -1) g[t[0]][t[1]] |= EAST;
+            else if (t[3] == 1) g[c[0]][c[1]] |= SOUTH;
+            else g[t[0]][t[1]] |= SOUTH;
+            dist[t[0]][t[1]] = dist[c[0]][c[1]] + 1;
+            stack.push(new int[]{t[0], t[1]});
+        }
+        return dist;
+    }
+
+    private int flags(int l, int i, int j) {
+        int n = CELLS * 2 + 1;
+        return i < 0 || j < 0 || i >= n || j >= n ? 0 : this.maze()[l][i][j];
+    }
+
+    /** 위층 미로 블록 (dy ≥ MAZE_Y0). */
+    private BlockState mazeBlock(int dx, int dy, int dz) {
+        BlockState water = Blocks.WATER.defaultBlockState(), wall = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        if (dy > MAZE_TOP) return Blocks.DARK_PRISMARINE.defaultBlockState();
+        int l = (dy - MAZE_Y0) / MAZE_STEP, local = (dy - MAZE_Y0) % MAZE_STEP;
+        int ci = cellOf(dx), cj = cellOf(dz), i = ci + CELLS, j = cj + CELLS;
+        int ox = dx + 1 - ci * 4, oz = dz + 1 - cj * 4;
+        boolean open = ox < 3 && oz < 3;
+        if (local == MAZE_STEP - 1) {   // 위층 바닥
+            if (l + 1 >= MAZE_LEVELS) return Blocks.DARK_PRISMARINE.defaultBlockState();
+            int up = this.flags(l + 1, i, j), here = this.flags(l, i, j);
+            if (open && ((up & HOLE) != 0 || ((here & SHAFT) != 0 && l + 1 <= 3))) return water;
+            if (open && ox == 1 && oz == 1 && (up & VALID) != 0 && Math.floorMod(ci * 7 + cj * 3, 5) == 0) return Blocks.SEA_LANTERN.defaultBlockState();
+            return Blocks.DARK_PRISMARINE.defaultBlockState();
+        }
+        int f = this.flags(l, i, j);
+        if ((f & SHAFT) != 0) return open ? water : wall;
+        if ((f & VALID) == 0) return wall;
+        if (open) return water;
+        if (ox == 3 && oz < 3) return (f & EAST) != 0 ? water : wall;
+        if (oz == 3 && ox < 3) return (f & SOUTH) != 0 ? water : wall;
+        return wall;
+    }
+
+    /** 회랑 천장(dy RING_H+1, +2)에 1층으로 오르는 구멍·우물 자리면 true. */
+    private boolean ceilingHole(int dx, int dz) {
+        int ci = cellOf(dx), cj = cellOf(dz);
+        if (dx + 1 - ci * 4 >= 3 || dz + 1 - cj * 4 >= 3) return false;
+        int f = this.flags(0, ci + CELLS, cj + CELLS);
+        return (f & (HOLE | SHAFT)) != 0;
     }
 
     /** 돔 둘레 16 방향 중 바다 바닥이 가장 깊은 쪽으로 입구를 낸다 (floorAt: 월드 x, z → 바다 바닥 높이). */
@@ -144,6 +282,11 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
                 double rr = mid + (j == 0 ? -3 : 4);
                 this.spawn(level, chunkBox, kinds[k - 1], (int) Math.round(Math.cos(a) * rr), 3, (int) Math.round(Math.sin(a) * rr));
             }
+        }
+        String[] mazeKinds = {"nure_onna", "water_ghost", "qalupalik", "bunyip", "water_ghost"};
+        this.maze();
+        for (int[] mm : this.mazeMobs) {
+            this.spawn(level, chunkBox, mazeKinds[mm[0]], (mm[1] - CELLS) * 4, MAZE_Y0 + mm[0] * MAZE_STEP + 1, (mm[2] - CELLS) * 4);
         }
     }
 
@@ -249,7 +392,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
             for (int k = 0; k < 8; k++) {   // 칸막이
                 double[] d = this.along(dx, dz, this.rot + k * Math.PI / 4);
                 if (d[0] > 0 && d[1] >= -1 && d[1] < 1) {
-                    if (k != 0 && dy <= 5) {
+                    if (k != 0 && k != 7 && dy <= 5) {   // 0번·7번은 막힘: 7번 칸(가운데 방 문)은 위층 미로의 우물로만 닿는다
                         boolean gapIn = k % 2 == 1;
                         if (gapIn ? r < inner + 5 : r > outer - 5) return water;
                     }
@@ -263,8 +406,11 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
             if (dy == 1 && n < 0.15) return Blocks.SEAGRASS.defaultBlockState();
             return water;
         }
-        if (dy <= RING_H + 2) return dy == RING_H + 2 ? Blocks.DARK_PRISMARINE.defaultBlockState() : Blocks.PRISMARINE_BRICKS.defaultBlockState();   // 회랑 천장
-        return water;   // 가운데 방 돔과 바깥 껍데기 사이: 꼭대기까지 물로 가득
+        if (dy <= RING_H + 2) {   // 회랑 천장 (1층 미로로 오르는 구멍과 내려오는 우물만 뚫림)
+            if (this.ceilingHole(dx, dz)) return water;
+            return dy == RING_H + 2 ? Blocks.DARK_PRISMARINE.defaultBlockState() : Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        }
+        return this.mazeBlock(dx, dy, dz);   // 가운데 방 돔과 바깥 껍데기 사이: 층층이 물 미로
     }
 
     /** 기초 아래 빈 곳(물·모래 등)을 단단한 땅에 닿을 때까지 메운다. */
