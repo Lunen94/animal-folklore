@@ -53,7 +53,7 @@ public class WhiteTigerShrinePiece extends StructurePiece {
     /** 굴 (x, 높이, z 점들): 입구 굴은 따로 (entrance). */
     static final double[][][] TUBES = {
             {{-18, 41, -3}, {-34, 34, -10}, {-38, 29, 4}, {-8, 25, 12}, {16, 16, 8}},          // 첫 방 → 왼쪽으로 내려가 → 오른쪽 방
-            {{20, 15, -6}, {-8, 10, -16}, {-40, 4, -12}, {-44, -4, 4}, {-30, -15, 8}, {-22, -25, 6}},   // 오른쪽 방 → 왼쪽 아래로 → 공동
+            {{20, 15, -6}, {-8, 10, -16}, {-40, 4, -12}, {-44, -4, 4}, {-38, -12, 16}, {-28, -20, 20}, {-18, -27, 14}},   // 오른쪽 방 → 왼쪽 아래로 → 공동
     };
     /** 막다른 곁굴: 시작 (x,높이,z) → 끝 (x,높이,z). */
     static final double[][] BRANCHES = {{-8, 41, -10, -14, 42, -30}, {30, 15, 12, 34, 14, 30}, {-24, 7, -14, -34, 6, -34}, {-44, 0, 0, -62, -2, 10}};
@@ -281,7 +281,7 @@ public class WhiteTigerShrinePiece extends StructurePiece {
                 {"troll", -36, 30, -4}, {"troll", -8, 24, 12},
                 {"nue", 28, 14, 0}, {"troll", 32, 14, 6}, {"nue", 24, 14, 8},
                 {"amarok", -8, 9, -16}, {"amarok", -42, 3, -10},
-                {"jangsanbeom", -44, -5, 4}, {"jangsanbeom", -28, -17, 8}};
+                {"jangsanbeom", -44, -5, 4}, {"jangsanbeom", -28, -21, 20}};
         for (Object[] m : mobs) this.spawn(level, chunkBox, (String) m[0], (int) m[1], (int) m[2], (int) m[3]);
     }
 
