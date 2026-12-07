@@ -27,16 +27,21 @@ import net.minecraft.world.phys.BlockHitResult;
  * 백호의 제단: 산봉우리 산신각 안. 백호의 공물을 들고 우클릭하면 서쪽 굴에서 백호가 포효하며 뛰쳐나온다.
  */
 public class WhiteTigerAltarBlock extends Block {
+    /** 새 바위산 공동의 산신각 제단인가. 옛 산신각(지금 육오 자리)의 제단은 false 로 예전처럼(공물) 동작한다. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty CAVERN = net.minecraft.world.level.block.state.properties.BooleanProperty.create("cavern");
+    /** 이번 육오의 쉼 동안 백호가 이미 나타났는가. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty RISEN = net.minecraft.world.level.block.state.properties.BooleanProperty.create("risen");
+
     public WhiteTigerAltarBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()));
+        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()).setValue(CAVERN, false).setValue(RISEN, false));
     }
 
     // ---- 중간보스 자리 (MidbossLair) ----
 
     @Override
     protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY);
+        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY, CAVERN, RISEN);
     }
 
     @Override
@@ -52,12 +57,43 @@ public class WhiteTigerAltarBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.LUWU, state, level, pos);
+        if (state.getValue(CAVERN)) this.cavern(level, pos);
+    }
+
+    /** 바위산 공동: 육오가 쓰러져 쉬는 동안 산신각 안에 서바이벌 플레이어가 들어서면 백호가 나타난다 (한 번의 쉼에 한 번). */
+    private void cavern(ServerLevel level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        if (!s.is(this)) return;
+        boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
+        if (!resting) {
+            if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
+            return;
+        }
+        if (s.getValue(RISEN)) return;
+        Player who = null;
+        for (Player p : level.players()) {
+            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
+            if (Math.abs(dx) <= 7.5 && dz >= -2 && dz <= 9 && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + 12) { who = p; break; }
+        }
+        if (who == null || !level.getEntitiesOfClass(WhiteTigerEntity.class, new AABB(pos).inflate(128.0)).isEmpty()) return;
+        WhiteTigerEntity tiger = ModEntities.WHITE_TIGER.get().create(level, EntitySpawnReason.TRIGGERED);
+        if (tiger == null) return;
+        tiger.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5 + WhiteTigerShrinePiece.TIGER_DZ, 0.0f, 0.0f);
+        tiger.setHome(pos);
+        level.addFreshEntity(tiger);
+        level.setBlock(pos, s.setValue(RISEN, true), Block.UPDATE_CLIENTS);
+        level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 2, pos.getZ() + 0.5 + WhiteTigerShrinePiece.TIGER_DZ, 80, 2, 3, 2, 0.05);
+        level.playSound(null, pos, com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_ROAR.get(), SoundSource.HOSTILE, 10.0f, 0.9f);
+        for (ServerPlayer nearby : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_risen").withStyle(ChatFormatting.DARK_AQUA));
+        }
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.WHITE_TIGER_OFFERING.get())) {
+        if (!stack.is(ModItems.WHITE_TIGER_OFFERING.get()) || state.getValue(CAVERN)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!(level instanceof ServerLevel serverLevel)) {

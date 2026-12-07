@@ -47,6 +47,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -299,7 +300,17 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     }
 
     /** 마당 한가운데 (서 있는 높이). 제단은 마당 중심에서 동쪽으로 21, 기단 위(바닥 +2). */
+    /** 새 바위산 공동의 제단에서 나왔는가. */
+    private boolean cavern() {
+        if (this.home == null) return false;
+        BlockState s = this.level().getBlockState(this.home);
+        return s.is(ModBlocks.WHITE_TIGER_ALTAR.get()) && s.getValue(com.example.animalfolklore.block.WhiteTigerAltarBlock.CAVERN);
+    }
+
     private Vec3 center() {
+        if (this.cavern()) {   // 공동 한가운데
+            return Vec3.atBottomCenterOf(this.home.offset(0, WhiteTigerShrinePiece.ARENA_DY, WhiteTigerShrinePiece.ARENA_DZ));
+        }
         if (this.level() instanceof ServerLevel level && this.hasShrine(level)) {
             return new Vec3(this.home.getX() - WhiteTigerShrinePiece.ALTAR_DX + 0.5, this.home.getY() - 1, this.home.getZ() + 0.5);
         }
@@ -307,6 +318,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     }
 
     private Vec3 caveEnd() {
+        if (this.cavern()) return Vec3.atBottomCenterOf(this.home.offset(0, 0, WhiteTigerShrinePiece.TIGER_DZ));   // 산신각 안
         Vec3 c = this.center();
         return c.add(WhiteTigerShrinePiece.CAVE_END + 5, 0.0, 0.0);
     }
@@ -314,6 +326,9 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     private boolean inArena(Entity e) {
         Vec3 c = this.center();
         double dx = e.getX() - c.x, dz = e.getZ() - c.z;
+        if (this.cavern()) {   // 공동 안
+            return dx * dx + dz * dz <= (WhiteTigerShrinePiece.CR + 2) * (WhiteTigerShrinePiece.CR + 2) && e.getY() >= c.y - 4 && e.getY() <= c.y + WhiteTigerShrinePiece.CH;
+        }
         boolean plaza = dx * dx + dz * dz <= (R + 3) * (R + 3);
         boolean cave = dx < -R + 4 && dx > WhiteTigerShrinePiece.CAVE_END - 2 && Math.abs(dz) < 8;
         return (plaza || cave) && e.getY() >= c.y - 6 && e.getY() <= c.y + WhiteTigerShrinePiece.CLEAR + 4;
@@ -471,7 +486,8 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRAVEL.defaultBlockState()),
                     this.getX(), this.getY() + 0.2, this.getZ(), 10, 2.0, 0.1, 2.0, 0.1);
         }
-        if (this.getX() > c.x - R + 8 || this.stateTicks > 200) {
+        boolean out = this.cavern() ? this.getZ() > c.z - R + 12 : this.getX() > c.x - R + 8;   // 공동: 산신각 밖으로 나오면
+        if (out || this.stateTicks > 200) {
             this.roar(level, true);
             this.setState(PROWL);
             this.attackCooldown = 20;

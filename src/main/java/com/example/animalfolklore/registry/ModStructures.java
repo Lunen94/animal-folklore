@@ -53,6 +53,13 @@ public final class ModStructures {
             PIECE_TYPES.register("black_tortoise_temple", () -> (StructurePieceType.ContextlessType) BlackTortoiseTemplePiece::new);
 
     /** 백호의 산신각 (높은 산봉우리). */
+    /** 육오의 산신각 마당 (사방신 신전 밖 육오 전용 자리). */
+    public static final DeferredHolder<StructureType<?>, StructureType<com.example.animalfolklore.worldgen.LuwuNestStructure>> LUWU_NEST =
+            STRUCTURE_TYPES.register("luwu_nest", () -> () -> com.example.animalfolklore.worldgen.LuwuNestStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> LUWU_NEST_PIECE =
+            PIECE_TYPES.register("luwu_nest", () -> (StructurePieceType.ContextlessType) com.example.animalfolklore.worldgen.LuwuNestPiece::new);
+
     public static final DeferredHolder<StructureType<?>, StructureType<WhiteTigerShrineStructure>> WHITE_TIGER_SHRINE =
             STRUCTURE_TYPES.register("white_tiger_shrine", () -> () -> WhiteTigerShrineStructure.CODEC);
 

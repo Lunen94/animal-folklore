@@ -239,7 +239,7 @@ public final class DevSection {
                         piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea, rot); r = 72; lo = at.getY() - 14; hi = at.getY() + 48;
                     }
                     case 4 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.BifangNestPiece(at, 99L); r = 58; lo = at.getY() - 4; hi = at.getY() + 40; }
-                    case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 50; lo = at.getY() - 30; hi = at.getY() + 26; }
+                    case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 92; lo = at.getY() - 46; hi = at.getY() + 112; }
                     default -> {
                         int ground = level.getHeight(hm, x, z + com.example.animalfolklore.worldgen.AzureDragonIslandPiece.COLUMN_DZ);
                         at = new BlockPos(x, Math.min(ground + 120, level.getMaxY() - 30), z);

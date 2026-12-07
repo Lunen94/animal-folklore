@@ -158,7 +158,10 @@ public final class MidbossLair {
                     ? near(level, Vec3.atCenterOf(a.offset(0, com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DY, com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DZ)), 26, 10, 24)   // 새 화산: 분화구 문 앞 마당
                     : near(level, Vec3.atCenterOf(a), 96, 48, 80);
             // 산신각 돌 마당 (제단 서쪽 21칸이 마당 중심, 반경 28)과 동쪽 돌계단
-            case LUWU -> near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
+            case LUWU -> cavern(level, a)
+                    ? near(level, Vec3.atCenterOf(a.offset(0, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.ARENA_DY, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.ARENA_DZ)),
+                        com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.CR - 4, 4, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.CH)   // 바위산 공동에 들어서면
+                    : near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
             // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
             case RAIJU -> near(level, Vec3.atCenterOf(a), 64, 160, 40);
             // 정자 남쪽 30칸의 잠든 섬 (제단 남쪽 65칸): 섬 둘레 40칸에 들어오면 (날아와도) 깨어난다
@@ -166,6 +169,11 @@ public final class MidbossLair {
                     ? near(level, Vec3.atBottomCenterOf(a), com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.R - 2, 4, com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.H)   // 물 돔 가운데 방에 들어서면
                     : near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
         };
+    }
+
+    private static boolean cavern(ServerLevel level, BlockPos a) {
+        BlockState s = level.getBlockState(a);
+        return s.hasProperty(com.example.animalfolklore.block.WhiteTigerAltarBlock.CAVERN) && s.getValue(com.example.animalfolklore.block.WhiteTigerAltarBlock.CAVERN);
     }
 
     private static boolean dome(ServerLevel level, BlockPos a) {
@@ -208,7 +216,10 @@ public final class MidbossLair {
                             com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DZ)), 0.0f, "bifang")   // 문 마당 한가운데, 산등성이(남쪽)를 바라본다
                     : spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a.above()), 180.0f, "bifang");
             // 마당 한가운데에서 조금 동쪽, 동쪽 문을 바라본다
-            case LUWU -> spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), -90.0f, "luwu");
+            case LUWU -> cavern(level, a)
+                    ? spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(0, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.ARENA_DY,
+                            com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.LUWU_DZ)), 0.0f, "luwu")   // 산신각 앞 돌길, 남쪽(동굴 쪽)을 바라본다
+                    : spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), -90.0f, "luwu");
             // 물기둥에서 정자로 가는 돌길 가운데, 물기둥(남쪽)을 바라본다
             case RAIJU -> {
                 Vec3 at = Vec3.atBottomCenterOf(a.offset(0, 0, 10));
