@@ -1,0 +1,7 @@
+{
+  "type": "animalfolklore:bifang_nest",
+  "biomes": "#animalfolklore:has_structure/bifang_nest",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

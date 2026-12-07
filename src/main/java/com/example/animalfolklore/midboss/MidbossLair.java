@@ -145,7 +145,13 @@ public final class MidbossLair {
         return null;
     }
 
+    /** 사방신 신전 밖 중간보스 전용 자리(둥지 돌)인가. */
+    private static boolean standalone(ServerLevel level, BlockPos a) {
+        return level.getBlockState(a).getBlock() instanceof com.example.animalfolklore.block.MidbossNestBlock;
+    }
+
     private static @Nullable Player trigger(Kind kind, ServerLevel level, BlockPos a) {
+        if (standalone(level, a)) return near(level, Vec3.atCenterOf(a), 40, 16, 48);   // 둥지 둘레 40칸
         return switch (kind) {
             // 화산 둥지 (반경 56)가 보이는 곳까지 오면 제단 위에 앉아 있다
             case BIFANG -> nest(level, a)
@@ -185,6 +191,16 @@ public final class MidbossLair {
     }
 
     private static boolean summon(Kind kind, ServerLevel level, BlockPos a, Player who) {
+        if (standalone(level, a)) {   // 둥지 돌 위에 나타나 다가온 플레이어를 바라본다
+            Vec3 at = Vec3.atBottomCenterOf(a.above());
+            float yaw = (float) (Math.atan2(-(who.getX() - at.x), who.getZ() - at.z) * 180.0 / Math.PI);
+            return switch (kind) {
+                case BIFANG -> spawnMob(level, MidbossRegistry.BIFANG.get(), a, at, yaw, "bifang");
+                case LUWU -> spawnMob(level, MidbossRegistry.LUWU.get(), a, at, yaw, "luwu");
+                case RAIJU -> spawnMob(level, ModEntities.RAIJU.get(), a, at, yaw, "raiju");
+                case ASPIDOCHELONE -> false;   // 아스피도켈론은 따뜻한 바다의 잠든 섬이 따로 있다
+            };
+        }
         return switch (kind) {
             // 제단 위 (북쪽 다리를 바라본다)
             case BIFANG -> nest(level, a)

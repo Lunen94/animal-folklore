@@ -214,10 +214,10 @@ public final class DevSection {
 
     /** /afsasin kind — 사방신 신전(0 주작 화산, 1 현무 해저 신전, 2 백호 산신각, 3 청룡 하늘섬)을 제 바이옴에 바로 짓고 .blocks 로 남긴다. */
     public static void registerSasin(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("afsasin").then(Commands.argument("kind", IntegerArgumentType.integer(0, 3)).executes(c -> {
+        event.getDispatcher().register(Commands.literal("afsasin").then(Commands.argument("kind", IntegerArgumentType.integer(0, 4)).executes(c -> {
             ServerLevel level = c.getSource().getServer().overworld();
             int kind = IntegerArgumentType.getInteger(c, "kind");
-            String[] ids = {"vermilion_volcano", "black_tortoise_temple", "white_tiger_shrine", "azure_dragon_island"};
+            String[] ids = {"vermilion_volcano", "black_tortoise_temple", "white_tiger_shrine", "azure_dragon_island", "bifang_nest"};
             try {
                 var st = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValue(com.example.animalfolklore.AnimalFolklore.id(ids[kind]));
                 var found = level.findClosestBiome3d(h -> st.biomes().contains(h), new BlockPos(kind * 1600 - 2400, 64, 2400), 3200, 32, 64);
@@ -238,6 +238,7 @@ public final class DevSection {
                         double rot = com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.bestRot(at, (bx, bz) -> level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, bx, bz));
                         piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea, rot); r = 72; lo = at.getY() - 14; hi = at.getY() + 48;
                     }
+                    case 4 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.BifangNestPiece(at, 99L); r = 58; lo = at.getY() - 4; hi = at.getY() + 40; }
                     case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 50; lo = at.getY() - 30; hi = at.getY() + 26; }
                     default -> {
                         int ground = level.getHeight(hm, x, z + com.example.animalfolklore.worldgen.AzureDragonIslandPiece.COLUMN_DZ);

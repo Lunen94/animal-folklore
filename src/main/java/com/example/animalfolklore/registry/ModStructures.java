@@ -38,6 +38,13 @@ public final class ModStructures {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> VERMILION_VOLCANO_PIECE =
             PIECE_TYPES.register("vermilion_volcano", () -> (StructurePieceType.ContextlessType) VermilionVolcanoPiece::new);
 
+    /** 필방의 화산 둥지 (사방신 신전 밖 필방 전용 자리). */
+    public static final DeferredHolder<StructureType<?>, StructureType<com.example.animalfolklore.worldgen.BifangNestStructure>> BIFANG_NEST =
+            STRUCTURE_TYPES.register("bifang_nest", () -> () -> com.example.animalfolklore.worldgen.BifangNestStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> BIFANG_NEST_PIECE =
+            PIECE_TYPES.register("bifang_nest", () -> (StructurePieceType.ContextlessType) com.example.animalfolklore.worldgen.BifangNestPiece::new);
+
     /** 현무의 해저 신전 (깊은 바다). */
     public static final DeferredHolder<StructureType<?>, StructureType<BlackTortoiseTempleStructure>> BLACK_TORTOISE_TEMPLE =
             STRUCTURE_TYPES.register("black_tortoise_temple", () -> () -> BlackTortoiseTempleStructure.CODEC);

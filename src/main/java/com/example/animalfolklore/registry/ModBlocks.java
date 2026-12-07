@@ -54,6 +54,11 @@ public final class ModBlocks {
 
     // ---- 주작의 제단: 화산 둥지 한가운데. 주작의 공물을 바치면 주작이 날아온다. 흑요석만큼 단단하다. ----
 
+    /** 중간보스 둥지 돌 (사방신 신전 밖 중간보스 전용 자리). 아이템 없음. */
+    public static final DeferredBlock<com.example.animalfolklore.block.MidbossNestBlock> MIDBOSS_NEST =
+            BLOCKS.registerBlock("midboss_nest", com.example.animalfolklore.block.MidbossNestBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).lightLevel(state -> 10).sound(SoundType.POLISHED_DEEPSLATE));
+
     public static final DeferredBlock<com.example.animalfolklore.block.VermilionAltarBlock> VERMILION_ALTAR =
             BLOCKS.registerBlock("vermilion_altar", com.example.animalfolklore.block.VermilionAltarBlock::new,
                     p -> p.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)

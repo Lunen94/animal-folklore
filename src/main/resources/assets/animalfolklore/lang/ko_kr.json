@@ -192,6 +192,7 @@
   "jei.animalfolklore.info.elixir_of_life.1": "마시면 최대 체력이 영구히 +1칸. 영약으로는 6칸까지 (→ 28칸). 사방신의 진기 4종을 더하면 40칸까지.",
   "entity.animalfolklore.vermilion_bird": "주작",
   "item.animalfolklore.vermilion_bird_spawn_egg": "주작 생성 알",
+  "block.animalfolklore.midboss_nest": "중간보스의 둥지 돌",
   "block.animalfolklore.vermilion_altar": "주작의 제단",
   "item.animalfolklore.vermilion_offering": "주작의 공물",
   "item.animalfolklore.vermilion_spirit": "주작의 진기",
