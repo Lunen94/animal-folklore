@@ -94,7 +94,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
         // 남쪽 골짜기: 마당과 길 양옆은 가파른 벼랑으로, 바닥은 길 높이까지 깎는다
         if (dz >= YARD_Z0 - 1) {
             double cut = dz <= YARD_Z1 ? FLOOR + Math.max(0, Math.abs(dx) - YARD_HALF) * 6.0
-                    : pathY(dz) + Math.max(0, Math.abs(dx) - 3.5) * 2.4 + (this.smooth(dx, dz, 17) - 0.5) * 3;
+                    : pathY(dz) + Math.max(0, Math.abs(dx) - 4) * 1.15 + (this.smooth(dx, dz, 17) - 0.5) * 3;   // 넓게 벌어진 V 골짜기
             h = Math.min(h, cut);
         }
         return (int) Math.round(h);
@@ -104,7 +104,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
     static int pathY(int dz) {
         if (dz <= YARD_Z1) return FLOOR;
         if (dz >= PATH_END) return 0;
-        return (int) Math.floor(FLOOR * (PATH_END - dz) / (double) (PATH_END - YARD_Z1));
+        return (int) Math.floor(FLOOR * Math.pow((PATH_END - dz) / (double) (PATH_END - YARD_Z1), 1.4));   // 아래로 갈수록 완만하게 (산 비탈보다 솟지 않게)
     }
 
     /** 높이별 산 재료. */
