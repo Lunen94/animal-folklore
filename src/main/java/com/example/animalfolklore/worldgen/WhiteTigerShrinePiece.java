@@ -24,9 +24,10 @@ import org.jspecify.annotations.Nullable;
  * 백호의 바위산 (청크마다 자기 범위만 그린다).
  * <pre>
  *   바위산: 밑 반경 R_M, 높이 약 H_PEAK. 아래는 가문비나무 숲과 이끼 낀 돌, 위로 갈수록 맨 바위, 꼭대기는 눈.
- *   동굴: 남쪽 산자락의 굴 입구에서 산 밑을 한 바퀴 휘감으며 내려가는 자연 동굴. 길목마다 넓은 방(ROOMS)과 막다른 곁굴(BRANCHES).
- *         안으로 갈수록 강한 몹: 코볼트 → 늑대인간 → 트롤 → 누에 → 아마루크 → 장산범.
- *   공동: 산 밑 FLOOR 깊이의 거대한 공동 (반경 CR, 높이 CH). 북쪽에 산신각, 그 앞 돌길에 육오가 지킨다.
+ *   산길: 남쪽 산자락에서 동쪽 비탈을 휘감아 높은 곳의 굴 입구까지 오른다.
+ *   동굴: 입구 굴 → 꼭대기 밑 첫 방 → 왼쪽으로 내려가 오른쪽 둘째 방 → 다시 왼쪽 아래로 → 맨 아래 공동. 산 속을 지그재그로 내려가며 막다른 곁굴(BRANCHES).
+ *         아래로 갈수록 강한 몹: 코볼트 → 늑대인간 → 트롤 → 누에 → 아마루크 → 장산범.
+ *   공동: 산 속에서 땅 밑까지 이어진 거대한 공동 (바닥 FLOOR, 반경 CR, 높이 CH). 북쪽에 산신각, 그 앞 돌길에 육오가 지킨다.
  *         육오를 쓰러뜨린 뒤 산신각 안에 들어서면 백호가 나타나 공동에서 싸운다 ({@link com.example.animalfolklore.block.WhiteTigerAltarBlock}).
  * </pre>
  */
@@ -36,24 +37,29 @@ public class WhiteTigerShrinePiece extends StructurePiece {
     /** 옛 산신각(지금은 육오 자리)의 제단·굴 자리: 예전에 불린 백호가 쓴다. */
     public static final int ALTAR_DX = 21, CAVE_END = -46;
 
-    public static final int R_M = 88, H_PEAK = 96;
-    /** 공동 바닥 깊이, 반경, 높이, 산신각 가운데 z. */
-    public static final int FLOOR = -40, CR = 38, CH = 28, SZ = -18;
+    public static final int R_M = 88, H_PEAK = 112;
+    /** 공동 바닥 깊이, 반경, 높이, 산신각 가운데 z. 공동은 산 밑 땅속까지 파고든다. */
+    public static final int FLOOR = -28, CR = 32, CH = 36, SZ = -14;
     /** 제단 자리 (산 중심 기준). */
     public static final int ALT_DY = FLOOR + 3, ALT_DZ = SZ - 4;
     /** 제단 기준: 공동 한가운데(서 있는 높이), 육오가 서는 곳, 백호가 나타나는 곳 (z 차이). */
     public static final int ARENA_DY = FLOOR + 1 - ALT_DY, ARENA_DZ = -ALT_DZ, LUWU_DZ = SZ + 16 - ALT_DZ, TIGER_DZ = SZ - ALT_DZ;
 
-    /** 동굴 길 (x, 높이, z): 굴 입구에서 공동 남쪽 끝까지. */
-    static final double[][] PATH = {
-            {0, 2, 94}, {0, 1, 76}, {18, -5, 62}, {44, -11, 46}, {56, -17, 12}, {46, -23, -30},
-            {16, -27, -56}, {-28, -31, -52}, {-54, -35, -14}, {-46, -38, 26}, {-20, -39, 44}, {0, -39, 36}};
-    /** 넓은 방이 있는 길 점, 반경. */
-    static final int[] ROOMS = {2, 4, 6, 8};
-    static final double ROOM_R = 9;
-    /** 막다른 곁굴: 길 점 번호, 끝 (x, 높이, z). */
-    static final double[][] BRANCHES = {{3, 50, -6, 60}, {5, 66, -21, -38}, {7, -36, -28, -70}, {9, -72, -36, 22}};
+    /** 산 속 방: 가운데 (x, 높이, z), 반지름 (x, 위, z), 바닥 높이. 위층 방에서 지그재그로 내려가 맨 아래 공동에 닿는다. */
+    static final double[][] ROOMS = {
+            {-8, 50, 0, 16, 12, 14, 40},     // 1: 입구 굴 안쪽 첫 방 (산 꼭대기 밑)
+            {28, 22, 4, 14, 10, 12, 14},     // 2: 오른쪽 중간 방
+    };
+    /** 굴 (x, 높이, z 점들): 입구 굴은 따로 (entrance). */
+    static final double[][][] TUBES = {
+            {{-18, 41, -3}, {-34, 34, -10}, {-38, 29, 4}, {-8, 25, 12}, {16, 16, 8}},          // 첫 방 → 왼쪽으로 내려가 → 오른쪽 방
+            {{20, 15, -6}, {-8, 10, -16}, {-40, 4, -12}, {-44, -4, 4}, {-30, -15, 8}, {-22, -25, 6}},   // 오른쪽 방 → 왼쪽 아래로 → 공동
+    };
+    /** 막다른 곁굴: 시작 (x,높이,z) → 끝 (x,높이,z). */
+    static final double[][] BRANCHES = {{-8, 41, -10, -14, 42, -30}, {30, 15, 12, 34, 14, 30}, {-24, 7, -14, -34, 6, -34}, {-44, 0, 0, -62, -2, 10}};
     static final double TUNNEL_R = 3.4;
+    /** 입구 굴 높이와 산길. */
+    static final int ENTRY_Y = 42;
 
     private final BlockPos center;   // 산 한가운데 땅 높이
     private final long seed;
@@ -99,14 +105,49 @@ public class WhiteTigerShrinePiece extends StructurePiece {
 
     // ------------------------------------------------------------------ 모양
 
-    /** 바위산 높이 (땅 기준). 산 밖이면 MIN. */
+    private int entranceX = Integer.MIN_VALUE;
+
+    /** 입구 굴이 산 동쪽 비탈로 나오는 x: 산 높이가 입구 굴 천장보다 낮아지는 곳. */
+    private int entranceX() {
+        if (this.entranceX == Integer.MIN_VALUE) {
+            int x = 10;
+            while (x < R_M - 4 && this.rawMountain(x, 0) >= ENTRY_Y + 5) x++;
+            this.entranceX = x;
+        }
+        return this.entranceX;
+    }
+
+    /** 산길: 남쪽 산자락에서 동쪽 비탈을 휘감아 입구까지 오르는 길 점 (x, 높이, z). */
+    private double[][] trail() {
+        int ex = this.entranceX();
+        int n = 12;
+        double[][] t = new double[n + 1][];
+        for (int i = 0; i <= n; i++) {
+            double f = i / (double) n, ang = Math.toRadians(100 * (1 - f)), r = (R_M - 4) * (1 - f) + (ex + 2) * f;
+            t[i] = new double[]{Math.cos(ang) * r, 1 + (ENTRY_Y - 2) * f, Math.sin(ang) * r};
+        }
+        return t;
+    }
+
+    /** 바위산 높이 (땅 기준, 산길 반영). 산 밖이면 MIN. */
     private int mountain(int dx, int dz) {
+        int h = this.rawMountain(dx, dz);
+        if (h == Integer.MIN_VALUE) return h;
+        double[][] t = this.trail();
+        for (int i = 0; i + 1 < t.length; i++) {
+            double[] q = seg(dx, dz, t[i], t[i + 1]);
+            if (q[0] <= 2.0) return (int) Math.floor(q[1]);   // 산길: 비탈을 깎거나 메워 그 높이로
+        }
+        return h;
+    }
+
+    private int rawMountain(int dx, int dz) {
         double r = Math.sqrt(dx * dx + dz * dz);
         if (r > R_M) return Integer.MIN_VALUE;
         double k = (R_M - r) / R_M;
         double ang = Math.atan2(dz, dx);
         double ridge = 0.78 + 0.16 * Math.sin(ang * 3 + this.noise(1, 2, 3) * 6) + 0.1 * Math.sin(ang * 7 + this.noise(2, 1, 3) * 6);
-        double h = H_PEAK * Math.pow(k, 1.45) * ridge;
+        double h = H_PEAK * Math.pow(k, 1.2) * ridge;
         // 곁봉우리 둘
         for (int i = 0; i < 2; i++) {
             double pa = this.noise(i, 9, 4) * Math.PI * 2, pr = 26 + this.noise(i, 8, 4) * 14;
@@ -125,26 +166,28 @@ public class WhiteTigerShrinePiece extends StructurePiece {
         return new double[]{Math.hypot(px - qx, pz - qz), a[1] + (b[1] - a[1]) * t};
     }
 
-    /** 동굴(빈 곳)인가: 공동, 길, 방, 곁굴. 반환: 0 = 아님, 1 = 길·방, 2 = 공동. */
+    /** 동굴(빈 곳)인가: 공동, 굴, 방, 곁굴. 반환: 0 = 아님, 1 = 굴·방, 2 = 공동. */
     private int cave(int dx, int dy, int dz) {
         // 공동
         if (dy > FLOOR && dy <= FLOOR + CH) {
-            double ang = Math.atan2(dz, dx), cr = CR + (this.smooth((int) (ang * 12), 0, 7, 2) - 0.5) * 8;
+            double ang = Math.atan2(dz, dx), cr = CR + (this.smooth((int) (ang * 12), 0, 7, 2) - 0.5) * 6;
             double ey = (dy - FLOOR) / (double) CH;
             if ((dx * dx + dz * dz) / (cr * cr) + ey * ey < 1.0) return 2;
         }
         double wob = (this.smooth(dx, dz + dy * 3, 8, 4) - 0.5) * 2.2;
-        for (int i = 0; i + 1 < PATH.length; i++) {
-            if (this.tube(dx, dy, dz, PATH[i], PATH[i + 1], TUNNEL_R + wob)) return 1;
+        // 입구 굴: 동쪽 비탈에서 첫 방으로
+        if (this.tube(dx, dy, dz, new double[]{this.entranceX() + 4, ENTRY_Y, 0}, new double[]{0, ENTRY_Y, 0}, TUNNEL_R + wob)) return 1;
+        for (double[][] t : TUBES) {
+            for (int i = 0; i + 1 < t.length; i++) if (this.tube(dx, dy, dz, t[i], t[i + 1], TUNNEL_R + wob)) return 1;
         }
-        for (int i : ROOMS) {
-            double[] p = PATH[i];
-            double hd = Math.hypot(dx - p[0], dz - p[2]), rr = ROOM_R + wob * 1.5;
-            if (dy >= p[1] - 1 && (hd / rr) * (hd / rr) + ((dy - (p[1] - 1)) / 7.0) * ((dy - (p[1] - 1)) / 7.0) < 1.0) return 1;
+        for (double[] r : ROOMS) {
+            if (dy < r[6]) continue;
+            double ex = (dx - r[0]) / (r[3] + wob), ey = (dy - r[1]) / r[4], ez = (dz - r[2]) / (r[5] + wob);
+            if (ex * ex + ey * ey + ez * ez < 1.0) return 1;
         }
         for (double[] b : BRANCHES) {
-            double[] end = {b[1], b[2], b[3]};
-            if (this.tube(dx, dy, dz, PATH[(int) b[0]], end, TUNNEL_R - 0.6 + wob)) return 1;
+            double[] st = {b[0], b[1], b[2]}, end = {b[3], b[4], b[5]};
+            if (this.tube(dx, dy, dz, st, end, TUNNEL_R - 0.6 + wob)) return 1;
             double hd = Math.hypot(dx - end[0], dz - end[2]);
             if (dy >= end[1] - 1 && (hd / 5.5) * (hd / 5.5) + ((dy - (end[1] - 1)) / 5.0) * ((dy - (end[1] - 1)) / 5.0) < 1.0) return 1;
         }
@@ -164,8 +207,10 @@ public class WhiteTigerShrinePiece extends StructurePiece {
     /** 이 칸 둘레에 동굴이 있을 수 있는가 (빨리 거르기). */
     private boolean nearCave(int dx, int dz) {
         if (dx * dx + dz * dz < (CR + 6) * (CR + 6)) return true;
-        for (int i = 0; i + 1 < PATH.length; i++) if (seg(dx, dz, PATH[i], PATH[i + 1])[0] < ROOM_R + 3) return true;
-        for (double[] b : BRANCHES) if (seg(dx, dz, PATH[(int) b[0]], new double[]{b[1], b[2], b[3]})[0] < 8) return true;
+        if (Math.abs(dz) < 8 && dx > -4 && dx < this.entranceX() + 8) return true;
+        for (double[][] t : TUBES) for (int i = 0; i + 1 < t.length; i++) if (seg(dx, dz, t[i], t[i + 1])[0] < 7) return true;
+        for (double[] r : ROOMS) if (Math.hypot((dx - r[0]) / (r[3] + 2), (dz - r[2]) / (r[5] + 2)) < 1.0) return true;
+        for (double[] b : BRANCHES) if (seg(dx, dz, new double[]{b[0], b[1], b[2]}, new double[]{b[3], b[4], b[5]})[0] < 8) return true;
         return false;
     }
 
@@ -226,20 +271,18 @@ public class WhiteTigerShrinePiece extends StructurePiece {
                 }
             }
         }
-        // 5) 방의 등불과 몹 (안으로 갈수록 강하게)
-        for (int i : ROOMS) {
-            double[] p = PATH[i];
-            this.put(level, chunkBox, (int) p[0], (int) Math.floor(p[1]) - 1, (int) p[2], Blocks.LANTERN.defaultBlockState());
-        }
-        this.put(level, chunkBox, 2, 1, 80, Blocks.LANTERN.defaultBlockState());
-        String[][] mobs = {{}, {"kobold", "kobold"}, {"kobold", "kobold", "werewolf"}, {"werewolf"}, {"werewolf", "troll"}, {"troll"},
-                {"troll", "nue"}, {"nue"}, {"nue", "amarok"}, {"amarok", "jangsanbeom"}, {"jangsanbeom"}, {}};
-        for (int i = 0; i < PATH.length; i++) {
-            double[] p = PATH[i];
-            for (int j = 0; j < mobs[i].length; j++) {
-                this.spawn(level, chunkBox, mobs[i][j], (int) p[0] + (j - 1) * 2, (int) Math.floor(p[1]) - 1, (int) p[2] + (j % 2) * 2);
-            }
-        }
+        // 5) 방의 등불과 몹 (아래로 갈수록 강하게): 입구 굴 코볼트 → 첫 방 → 굴 → 둘째 방 → 아래 굴 → 공동 앞
+        for (double[] r : ROOMS) this.put(level, chunkBox, (int) r[0], (int) r[6], (int) r[2], Blocks.LANTERN.defaultBlockState());
+        this.put(level, chunkBox, this.entranceX() - 2, ENTRY_Y - 1, 2, Blocks.LANTERN.defaultBlockState());
+        int ex = this.entranceX();
+        Object[][] mobs = {
+                {"kobold", ex - 6, ENTRY_Y - 1, 0}, {"kobold", ex - 10, ENTRY_Y - 1, 1},
+                {"kobold", -8, 40, 4}, {"werewolf", -12, 40, -4}, {"werewolf", -2, 40, -2},
+                {"troll", -36, 30, -4}, {"troll", -8, 24, 12},
+                {"nue", 28, 14, 0}, {"troll", 32, 14, 6}, {"nue", 24, 14, 8},
+                {"amarok", -8, 9, -16}, {"amarok", -42, 3, -10},
+                {"jangsanbeom", -44, -5, 4}, {"jangsanbeom", -28, -17, 8}};
+        for (Object[] m : mobs) this.spawn(level, chunkBox, (String) m[0], (int) m[1], (int) m[2], (int) m[3]);
     }
 
     private void put(WorldGenLevel level, BoundingBox chunk, int dx, int dy, int dz, BlockState st) {
@@ -285,8 +328,12 @@ public class WhiteTigerShrinePiece extends StructurePiece {
         for (int ox = -1; ox <= 1; ox++) for (int oz = -1; oz <= 1; oz++) {
             int tx = (gx + ox) * 9 + 2 + (int) (this.noise(gx + ox, gz + oz, 31) * 5), tz = (gz + oz) * 9 + 2 + (int) (this.noise(gx + ox, gz + oz, 32) * 5);
             int base = this.mountain(tx, tz);
-            if (base < 2 || base > 24 || Math.hypot(tx, tz) > R_M - 5 || Math.abs(tx) < 8 && tz > 60) continue;   // 굴 입구 앞은 비운다
+            if (base < 2 || base > 24 || Math.hypot(tx, tz) > R_M - 5) continue;
             if (this.noise(tx, tz, 12) >= 0.75) continue;   // 흙 위에만
+            boolean onTrail = false;   // 산길 위엔 나무를 두지 않는다
+            double[][] tr = this.trail();
+            for (int i = 0; i + 1 < tr.length && !onTrail; i++) onTrail = seg(tx, tz, tr[i], tr[i + 1])[0] < 4.5;
+            if (onTrail) continue;
             int th = 7 + (int) (this.noise(tx, tz, 33) * 5);
             int ddx = dx - tx, ddz = dz - tz;
             for (int y = 1; y <= th + 1; y++) {
