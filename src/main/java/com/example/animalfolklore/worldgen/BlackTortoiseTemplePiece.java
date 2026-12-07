@@ -264,7 +264,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
             return water;
         }
         if (dy <= RING_H + 2) return dy == RING_H + 2 ? Blocks.DARK_PRISMARINE.defaultBlockState() : Blocks.PRISMARINE_BRICKS.defaultBlockState();   // 회랑 천장
-        return dy < seaDy ? water : Blocks.AIR.defaultBlockState();   // 닫힌 위쪽 빈 곳
+        return water;   // 가운데 방 돔과 바깥 껍데기 사이: 꼭대기까지 물로 가득
     }
 
     /** 기초 아래 빈 곳(물·모래 등)을 단단한 땅에 닿을 때까지 메운다. */
