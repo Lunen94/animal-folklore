@@ -4,8 +4,14 @@
   "step": "surface_structures",
   "spawn_overrides": {
     "monster": {
-      "bounding_box": "full",
+      "bounding_box": "piece",
       "spawns": [
+        {
+          "type": "animalfolklore:dokkaebi_fire",
+          "weight": 8,
+          "minCount": 1,
+          "maxCount": 2
+        },
         {
           "type": "animalfolklore:fire_rat",
           "weight": 10,
@@ -13,8 +19,14 @@
           "maxCount": 1
         },
         {
+          "type": "animalfolklore:wanyudo",
+          "weight": 5,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
           "type": "animalfolklore:salamander",
-          "weight": 6,
+          "weight": 4,
           "minCount": 1,
           "maxCount": 1
         }

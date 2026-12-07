@@ -220,7 +220,7 @@ public final class DevSection {
             String[] ids = {"vermilion_volcano", "black_tortoise_temple", "white_tiger_shrine", "azure_dragon_island"};
             try {
                 var st = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValue(com.example.animalfolklore.AnimalFolklore.id(ids[kind]));
-                var found = level.findClosestBiome3d(h -> st.biomes().contains(h), new BlockPos(kind * 1600 - 2400, 64, 2400), 6400, 32, 64);
+                var found = level.findClosestBiome3d(h -> st.biomes().contains(h), new BlockPos(kind * 1600 - 2400, 64, 2400), 3200, 32, 64);
                 if (found == null) { System.out.println("SMOKE sasin " + kind + " biome NOT FOUND"); return 0; }
                 int x = found.getFirst().getX(), z = found.getFirst().getZ();
                 level.getChunk(x >> 4, z >> 4);
@@ -229,7 +229,7 @@ public final class DevSection {
                 net.minecraft.world.level.levelgen.structure.StructurePiece piece;
                 int lo, hi, r;
                 switch (kind) {
-                    case 0 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(at, 1234L); r = 58; lo = at.getY() - 24; hi = at.getY() + 40; }
+                    case 0 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(at, 1234L); r = 78; lo = at.getY() - 8; hi = at.getY() + 84; }
                     case 1 -> {
                         int sea = level.getSeaLevel();
                         int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
@@ -245,7 +245,7 @@ public final class DevSection {
                 }
                 build(level, piece, at);
                 System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
-                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + r), "sasin_" + kind);
+                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 126 : r)), "sasin_" + kind);
             } catch (Exception e) {
                 System.out.println("SMOKE sasin " + kind + " failed " + e);
             }

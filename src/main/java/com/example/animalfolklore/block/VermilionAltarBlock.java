@@ -27,20 +27,24 @@ import net.minecraft.world.phys.BlockHitResult;
  * 주작의 공물을 들고 우클릭하면 남쪽 하늘에서 주작이 날아온다 (이미 날고 있으면 안 된다).
  */
 public class VermilionAltarBlock extends Block {
+    /** 새 화산(산등성이·분화구 문)의 둥지 제단인가. 옛 화산의 제단은 false 로 예전처럼 동작한다. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty NEST = net.minecraft.world.level.block.state.properties.BooleanProperty.create("nest");
+    /** 이번 필방의 쉼 동안 주작이 이미 솟아올랐는가. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty RISEN = net.minecraft.world.level.block.state.properties.BooleanProperty.create("risen");
     /** 주작이 나타나는 곳: 제단에서 남쪽(+Z)으로 120블록, 위로 45블록. */
     private static final int ARRIVE_SOUTH = 120;
     private static final int ARRIVE_UP = 45;
 
     public VermilionAltarBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()));
+        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()).setValue(NEST, false).setValue(RISEN, false));
     }
 
     // ---- 중간보스 자리 (MidbossLair) ----
 
     @Override
     protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY);
+        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY, NEST, RISEN);
     }
 
     @Override
@@ -56,6 +60,38 @@ public class VermilionAltarBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.BIFANG, state, level, pos);
+        if (state.getValue(NEST)) this.nest(level, pos);
+    }
+
+    /** 새 화산: 필방이 쓰러져 쉬는 동안 분화구에 서바이벌 플레이어가 들어서면 주작이 용암 호수에서 솟아오른다 (한 번의 쉼에 한 번). */
+    private void nest(ServerLevel level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        if (!s.is(this)) return;
+        boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
+        if (!resting) {
+            if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
+            return;
+        }
+        if (s.getValue(RISEN)) return;
+        Player who = null;
+        for (Player p : level.players()) {
+            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
+            if (dx * dx + dz * dz <= 30 * 30 && p.getY() >= pos.getY() - 5 && p.getY() <= pos.getY() + 30) { who = p; break; }
+        }
+        if (who == null || !level.getEntitiesOfClass(VermilionBirdEntity.class, new AABB(pos).inflate(256.0)).isEmpty()) return;
+        VermilionBirdEntity bird = ModEntities.VERMILION_BIRD.get().create(level, EntitySpawnReason.TRIGGERED);
+        if (bird == null) return;
+        bird.snapTo(pos.getX() + 0.5, pos.getY() + 4, pos.getZ() - 10.5, 180.0f, 0.0f);
+        bird.setHome(pos);
+        level.addFreshEntity(bird);
+        level.setBlock(pos, s.setValue(RISEN, true), Block.UPDATE_CLIENTS);
+        level.sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() - 3, pos.getZ() - 10.5, 120, 4, 1, 4, 0.0);
+        level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 2, pos.getZ() - 10.5, 200, 3, 4, 3, 0.1);
+        level.playSound(null, pos, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 8.0f, 0.6f);
+        for (ServerPlayer nearby : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(160.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.vermilion_risen").withStyle(ChatFormatting.RED));
+        }
     }
 
     @Override

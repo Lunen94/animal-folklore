@@ -1549,5 +1549,6 @@
   "message.animalfolklore.ygg_altar.already": "니드호그가 이미 뿌리 방에 있다",
   "message.animalfolklore.ygg_altar.opened": "봉인이 열리고, 세계수 뿌리 밑에서 니드호그가 깨어난다",
   "message.animalfolklore.unsealed": "사슬이 끊어졌다! %s이(가) 봉인에서 풀려났다!",
-  "message.animalfolklore.den.loki": "선창 어둠 속에서 로키가 웃는다… \"드디어 왔구나.\""
+  "message.animalfolklore.den.loki": "선창 어둠 속에서 로키가 웃는다… \"드디어 왔구나.\"",
+  "message.animalfolklore.vermilion_risen": "분화구의 용암이 끓어오른다… 주작이 솟아오른다!"
 }

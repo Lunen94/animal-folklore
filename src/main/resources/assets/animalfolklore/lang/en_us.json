@@ -1549,5 +1549,6 @@
   "message.animalfolklore.ygg_altar.already": "Níðhöggr is already in the root chamber",
   "message.animalfolklore.ygg_altar.opened": "The seal opens; Níðhöggr wakes beneath the roots",
   "message.animalfolklore.unsealed": "The chains snap! %s breaks free of its seal!",
-  "message.animalfolklore.den.loki": "In the dark hold, Loki laughs... \"At last.\""
+  "message.animalfolklore.den.loki": "In the dark hold, Loki laughs... \"At last.\"",
+  "message.animalfolklore.vermilion_risen": "The crater's lava boils over... the Vermilion Bird rises!"
 }

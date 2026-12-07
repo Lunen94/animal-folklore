@@ -148,7 +148,9 @@ public final class MidbossLair {
     private static @Nullable Player trigger(Kind kind, ServerLevel level, BlockPos a) {
         return switch (kind) {
             // 화산 둥지 (반경 56)가 보이는 곳까지 오면 제단 위에 앉아 있다
-            case BIFANG -> near(level, Vec3.atCenterOf(a), 96, 48, 80);
+            case BIFANG -> nest(level, a)
+                    ? near(level, Vec3.atCenterOf(a.offset(0, com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DY, com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DZ)), 26, 10, 24)   // 새 화산: 분화구 문 앞 마당
+                    : near(level, Vec3.atCenterOf(a), 96, 48, 80);
             // 산신각 돌 마당 (제단 서쪽 21칸이 마당 중심, 반경 28)과 동쪽 돌계단
             case LUWU -> near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
             // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
@@ -156,6 +158,11 @@ public final class MidbossLair {
             // 정자 남쪽 30칸의 잠든 섬 (제단 남쪽 65칸): 섬 둘레 40칸에 들어오면 (날아와도) 깨어난다
             case ASPIDOCHELONE -> near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
         };
+    }
+
+    private static boolean nest(ServerLevel level, BlockPos a) {
+        BlockState s = level.getBlockState(a);
+        return s.hasProperty(com.example.animalfolklore.block.VermilionAltarBlock.NEST) && s.getValue(com.example.animalfolklore.block.VermilionAltarBlock.NEST);
     }
 
     static @Nullable Entity find(Kind kind, ServerLevel level, BlockPos lair) {
@@ -173,7 +180,10 @@ public final class MidbossLair {
     private static boolean summon(Kind kind, ServerLevel level, BlockPos a, Player who) {
         return switch (kind) {
             // 제단 위 (북쪽 다리를 바라본다)
-            case BIFANG -> spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a.above()), 180.0f, "bifang");
+            case BIFANG -> nest(level, a)
+                    ? spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a.offset(0, com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DY,
+                            com.example.animalfolklore.worldgen.VermilionVolcanoPiece.BIFANG_DZ)), 0.0f, "bifang")   // 문 마당 한가운데, 산등성이(남쪽)를 바라본다
+                    : spawnMob(level, MidbossRegistry.BIFANG.get(), a, Vec3.atBottomCenterOf(a.above()), 180.0f, "bifang");
             // 마당 한가운데에서 조금 동쪽, 동쪽 문을 바라본다
             case LUWU -> spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), -90.0f, "luwu");
             // 물기둥에서 정자로 가는 돌길 가운데, 물기둥(남쪽)을 바라본다
