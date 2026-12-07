@@ -21,16 +21,18 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * <pre>
  *   산: 밑 반경 74, 테두리 높이 약 58에 들쭉날쭉한 봉우리 (아래는 붉은 테라코타, 위로 갈수록 현무암·흑암, 테두리엔 마그마).
  *   분화구: 반경 32의 곧은 안벽, 높이 30의 둥근 턱(바닥), 가운데 반경 18의 용암 호수(높이 27), 한가운데 반경 7의 둥지 섬과 남쪽 다리.
- *   문: 남쪽 바깥 비탈(높이 30)에 너비 7·높이 9의 굴문이 분화구 턱으로 뚫려 있고, 문 양옆에 용암 줄기, 앞에 19x14 돌 마당(필방).
- *   산등성이: 문 마당 남쪽에서 땅까지 내려오는 능선 위 돌길 (너비 5, 두 칸에 한 칸씩 내려감). 길목마다 불 계열 몹.
+ *   남쪽 골짜기: 산 남쪽이 깎여 열려 있다. 분화구 턱에서 이어진 문 마당(19칸 폭, 필방)과 돌 문, 양옆 벼랑의 용암 줄기,
+ *             거기서 땅까지 완만히 내려가는 골짜기 돌길(너비 5). 길목마다 불 계열 몹.
  *   주작: 필방을 쓰러뜨린 뒤 분화구에 들어서면 용암 호수에서 솟아오른다 ({@link com.example.animalfolklore.block.VermilionAltarBlock}).
  * </pre>
  */
 public class VermilionVolcanoPiece extends StructurePiece {
     static final int R_OUT = 74, R_CRATER = 32, R_LAKE = 18, R_ISLAND = 7;
     static final int H_RIM = 58, FLOOR = 30, LAVA = 27;
-    /** 문 마당 (남쪽, 높이 FLOOR): z 범위와 반폭, 굴문 반폭·높이, 산등성이 끝(땅에 닿는 z). */
-    static final int GATE_FACE = 49, YARD_Z0 = 49, YARD_Z1 = 62, YARD_HALF = 9, DOOR_HALF = 3, DOOR_H = 9, RIDGE_END = 122;
+    /** 남쪽 골짜기: 분화구 턱에서 이어지는 문 마당(높이 FLOOR, z YARD_Z0~YARD_Z1, 반폭 YARD_HALF)과, 거기서 땅(z PATH_END)까지 내려가는 골짜기 길.
+     *  산은 남쪽으로 길게 늘어져(SOUTH_STRETCH) 골짜기가 완만하다. 마당 북쪽 끝엔 돌 문(기둥 둘 + 들보)과 양옆 벼랑에 용암 줄기. */
+    static final int YARD_Z0 = R_CRATER, YARD_Z1 = 46, YARD_HALF = 9, DOOR_HALF = 4, DOOR_H = 10, PATH_END = 96;
+    static final double SOUTH_STRETCH = 1.32;
     /** 제단(둥지 한가운데) 기준 필방 자리. */
     public static final int ALTAR_DY = FLOOR + 2, BIFANG_DZ = (YARD_Z0 + YARD_Z1) / 2, BIFANG_DY = FLOOR + 1 - ALTAR_DY;
     private static final int DEPTH = 10;
@@ -41,7 +43,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
     public VermilionVolcanoPiece(BlockPos center, long seed) {
         super(ModStructures.VERMILION_VOLCANO_PIECE.get(), 0, new BoundingBox(
                 center.getX() - R_OUT - 2, center.getY() - DEPTH, center.getZ() - R_OUT - 2,
-                center.getX() + R_OUT + 2, center.getY() + H_RIM + 26, center.getZ() + RIDGE_END + 2));
+                center.getX() + R_OUT + 2, center.getY() + H_RIM + 26, center.getZ() + PATH_END + 4));
         this.center = center;
         this.seed = seed;
     }
@@ -78,7 +80,8 @@ public class VermilionVolcanoPiece extends StructurePiece {
 
     /** 바깥 산의 높이 (땅 기준). 산 밖이면 MIN. */
     private int mountain(int dx, int dz) {
-        double r = Math.sqrt(dx * dx + dz * dz);
+        double ez = dz > R_CRATER ? R_CRATER + (dz - R_CRATER) / SOUTH_STRETCH : dz;   // 남쪽으로 길게 늘인 산
+        double r = Math.sqrt(dx * dx + ez * ez);
         if (r > R_OUT) return Integer.MIN_VALUE;
         double k = Math.max(0, (R_OUT - r) / (double) (R_OUT - R_CRATER));
         double h = H_RIM * Math.pow(Math.min(1, k), 1.25);
@@ -88,7 +91,20 @@ public class VermilionVolcanoPiece extends StructurePiece {
             h += 22 * peak * (R_CRATER + 12 - r) / 12.0;
         }
         h += (this.smooth(dx, dz, 3) - 0.5) * 6;
+        // 남쪽 골짜기: 마당과 길 양옆은 가파른 벼랑으로, 바닥은 길 높이까지 깎는다
+        if (dz >= YARD_Z0 - 1) {
+            double cut = dz <= YARD_Z1 ? FLOOR + Math.max(0, Math.abs(dx) - YARD_HALF) * 6.0
+                    : pathY(dz) + Math.max(0, Math.abs(dx) - 3.5) * 2.4 + (this.smooth(dx, dz, 17) - 0.5) * 3;
+            h = Math.min(h, cut);
+        }
         return (int) Math.round(h);
+    }
+
+    /** 골짜기 길 높이 (땅 기준): 마당 끝(FLOOR)에서 PATH_END(0)까지 고르게 내려간다. */
+    static int pathY(int dz) {
+        if (dz <= YARD_Z1) return FLOOR;
+        if (dz >= PATH_END) return 0;
+        return (int) Math.floor(FLOOR * (PATH_END - dz) / (double) (PATH_END - YARD_Z1));
     }
 
     /** 높이별 산 재료. */
@@ -98,12 +114,6 @@ public class VermilionVolcanoPiece extends StructurePiece {
         if (dy < 22) return n < 0.3 ? Blocks.RED_TERRACOTTA.defaultBlockState() : n < 0.75 ? Blocks.BASALT.defaultBlockState() : Blocks.TUFF.defaultBlockState();
         if (surface && dy > H_RIM - 4 && n > 0.62) return Blocks.MAGMA_BLOCK.defaultBlockState();
         return n < 0.45 ? Blocks.BLACKSTONE.defaultBlockState() : n < 0.8 ? Blocks.BASALT.defaultBlockState() : Blocks.TUFF.defaultBlockState();
-    }
-
-    /** 산등성이 길 높이 (땅 기준). 능선 밖이면 MIN. */
-    private static int ridgePath(int dz) {
-        if (dz < YARD_Z1 || dz > RIDGE_END) return Integer.MIN_VALUE;
-        return FLOOR - (dz - YARD_Z1) / 2;
     }
 
     private void put(WorldGenLevel level, BoundingBox chunk, int dx, int dy, int dz, BlockState st) {
@@ -134,7 +144,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
                             RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         BlockState air = Blocks.AIR.defaultBlockState(), lava = Blocks.LAVA.defaultBlockState();
         BlockState path = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), pathEdge = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
-        for (int dx = -R_OUT - 2; dx <= R_OUT + 2; dx++) for (int dz = -R_OUT - 2; dz <= RIDGE_END + 2; dz++) {
+        for (int dx = -R_OUT - 2; dx <= R_OUT + 2; dx++) for (int dz = -R_OUT - 2; dz <= PATH_END + 4; dz++) {
             int x = this.center.getX() + dx, z = this.center.getZ() + dz;
             if (x < chunkBox.minX() || x > chunkBox.maxX() || z < chunkBox.minZ() || z > chunkBox.maxZ()) continue;
             double r = Math.sqrt(dx * dx + dz * dz);
@@ -159,59 +169,44 @@ public class VermilionVolcanoPiece extends StructurePiece {
                     this.fillDown(level, chunkBox, dx, -4, dz, Blocks.TERRACOTTA.defaultBlockState());
                 }
             }
-            // 2) 굴문: 분화구 턱에서 남쪽 바깥 비탈까지 (너비 7, 높이 9, 위는 둥근 아치)
-            if (Math.abs(dx) <= DOOR_HALF + 1 && dz >= R_CRATER - 1 && dz <= GATE_FACE + 1) {
-                for (int dy = FLOOR; dy <= FLOOR + DOOR_H + 1; dy++) {
-                    boolean inside = Math.abs(dx) <= DOOR_HALF && (dy <= FLOOR + DOOR_H - 2 || Math.abs(dx) <= DOOR_HALF - (dy - (FLOOR + DOOR_H - 2)));
-                    if (dy == FLOOR) this.put(level, chunkBox, dx, dy, dz, Math.abs(dx) <= DOOR_HALF ? path : pathEdge);
-                    else if (inside) this.put(level, chunkBox, dx, dy, dz, air);
-                    else this.put(level, chunkBox, dx, dy, dz, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
-                }
-                if (dz % 6 == 0 && Math.abs(dx) == DOOR_HALF) this.put(level, chunkBox, dx, FLOOR + 1, dz, Blocks.SOUL_CAMPFIRE.defaultBlockState());
-            }
-            // 3) 문 마당 (필방 자리)
-            if (Math.abs(dx) <= YARD_HALF && dz >= YARD_Z0 && dz <= YARD_Z1) {
-                boolean edge = Math.abs(dx) == YARD_HALF || dz == YARD_Z1;
-                for (int dy = FLOOR - 3; dy <= FLOOR; dy++) this.put(level, chunkBox, dx, dy, dz, dy == FLOOR ? (edge ? pathEdge : path) : Blocks.BLACKSTONE.defaultBlockState());
-                for (int dy = FLOOR + 1; dy <= FLOOR + 16; dy++) {
-                    if (dz < GATE_FACE + 1 && !(Math.abs(dx) <= DOOR_HALF)) continue;   // 문 둘레 바위는 남긴다
-                    this.put(level, chunkBox, dx, dy, dz, air);
-                }
-                if (edge && !(dz == YARD_Z1 && Math.abs(dx) <= 2)) {
-                    this.put(level, chunkBox, dx, FLOOR + 1, dz, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-                    if ((dx + dz) % 4 == 0) this.put(level, chunkBox, dx, FLOOR + 2, dz, Blocks.LANTERN.defaultBlockState());
-                }
-                this.fillDown(level, chunkBox, dx, FLOOR - 4, dz, Blocks.BASALT.defaultBlockState());
-            }
-            // 4) 산등성이: 능선 몸통과 꼭대기 돌길
-            int py = ridgePath(dz);
-            if (py != Integer.MIN_VALUE && py > -2) {
-                double half = 3.5 + (py + 2) * 0.55 + (this.smooth(dx, dz, 13) - 0.5) * 3;
-                if (Math.abs(dx) <= half) {
-                    int ridgeTop = Math.abs(dx) <= 2 ? py : py - (int) Math.round((Math.abs(dx) - 2) / 0.9);
-                    for (int dy = -3; dy <= ridgeTop; dy++) {
-                        if (dy < 0 && !soft(this.get(level, dx, dy, dz))) continue;
-                        BlockState m = Math.abs(dx) <= 2 && dy == ridgeTop ? (Math.abs(dx) == 2 ? pathEdge : path) : this.rock(dx, dy, dz, dy == ridgeTop);
-                        this.put(level, chunkBox, dx, dy, dz, m);
-                    }
-                    for (int dy = ridgeTop + 1; dy <= ridgeTop + 6; dy++) this.put(level, chunkBox, dx, dy, dz, air);
-                    if (Math.abs(dx) <= 1 && (dz - YARD_Z1) % 2 == 1) {   // 내려가는 칸엔 계단 (오르는 쪽 = 북쪽)
+            // 2) 문 마당과 골짜기 길 바닥 (분화구 턱에서 남쪽으로)
+            if (dz >= YARD_Z0 - 1 && dz <= PATH_END + 2 && top != Integer.MIN_VALUE || dz > R_OUT && dz <= PATH_END + 2 && Math.abs(dx) <= 3) {
+                int py = pathY(dz);
+                boolean yard = dz <= YARD_Z1 && Math.abs(dx) <= YARD_HALF;
+                boolean lane = dz > YARD_Z1 && Math.abs(dx) <= 2;
+                if (yard || lane) {
+                    boolean edge = yard ? Math.abs(dx) == YARD_HALF : Math.abs(dx) == 2;
+                    for (int dy = py - 3; dy <= py; dy++) this.put(level, chunkBox, dx, dy, dz, dy == py ? (edge ? pathEdge : path) : Blocks.BLACKSTONE.defaultBlockState());
+                    for (int dy = py + 1; dy <= py + 12; dy++) this.put(level, chunkBox, dx, dy, dz, air);
+                    if (lane && Math.abs(dx) <= 1 && pathY(dz - 1) > py) {   // 한 칸 내려가는 자리엔 계단 (오르는 쪽 = 북쪽)
                         this.put(level, chunkBox, dx, py + 1, dz, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState()
                                 .setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.NORTH));
                     }
-                    if (Math.abs(dx) == 2 && dz % 9 == 0) this.put(level, chunkBox, dx, py + 1, dz, Blocks.CAMPFIRE.defaultBlockState());
-                    this.fillDown(level, chunkBox, dx, -4, dz, Blocks.TERRACOTTA.defaultBlockState());
+                    if (lane && Math.abs(dx) == 2 && dz % 8 == 0) this.put(level, chunkBox, dx, py + 1, dz, Blocks.CAMPFIRE.defaultBlockState());
+                    if (yard && edge && (dz % 4 == 0)) this.put(level, chunkBox, dx, py + 1, dz, Blocks.LANTERN.defaultBlockState());
+                    this.fillDown(level, chunkBox, dx, py - 4, dz, Blocks.BASALT.defaultBlockState());
                 }
             }
-            // 5) 문 양옆 용암 줄기 (붉은 유리 뒤에 갇힌 용암)
-            if ((dx == DOOR_HALF + 3 || dx == -(DOOR_HALF + 3)) && dz >= GATE_FACE - 2 && dz <= GATE_FACE) {
-                for (int dy = FLOOR + 1; dy <= FLOOR + 18; dy++) {
-                    this.put(level, chunkBox, dx, dy, dz, dz == GATE_FACE ? Blocks.RED_STAINED_GLASS.defaultBlockState() : lava);
+            // 3) 마당 남쪽 끝의 돌 문 (기둥 둘 + 들보) 과 양옆 벼랑의 용암 줄기 (붉은 유리 뒤에 갇힌 용암)
+            if (dz == YARD_Z1 - 1 && Math.abs(dx) <= DOOR_HALF + 1) {
+                for (int dy = FLOOR + 1; dy <= FLOOR + DOOR_H; dy++) {
+                    if (Math.abs(dx) >= DOOR_HALF) this.put(level, chunkBox, dx, dy, dz, Blocks.RED_NETHER_BRICKS.defaultBlockState());
                 }
-                for (int ox = -1; ox <= 1; ox += 2) for (int dy = FLOOR + 1; dy <= FLOOR + 18; dy++) {
-                    if (dz < GATE_FACE) this.put(level, chunkBox, dx + ox, dy, dz, Blocks.BLACKSTONE.defaultBlockState());
+                this.put(level, chunkBox, dx, FLOOR + DOOR_H + 1, dz, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                if (Math.abs(dx) <= DOOR_HALF + 1) this.put(level, chunkBox, dx, FLOOR + DOOR_H + 2, dz, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB.defaultBlockState());
+            }
+            if ((dx == YARD_HALF + 1 || dx == -(YARD_HALF + 1)) && dz >= YARD_Z1 - 8 && dz <= YARD_Z1 - 5) {
+                for (int dy = FLOOR + 1; dy <= FLOOR + 16; dy++) this.put(level, chunkBox, dx, dy, dz, Blocks.RED_STAINED_GLASS.defaultBlockState());
+                int ox = dx > 0 ? 1 : -1;
+                for (int dy = FLOOR + 1; dy <= FLOOR + 16; dy++) {
+                    this.put(level, chunkBox, dx + ox, dy, dz, lava);
+                    this.put(level, chunkBox, dx + 2 * ox, dy, dz, Blocks.BLACKSTONE.defaultBlockState());
                 }
-                if (dz < GATE_FACE) this.put(level, chunkBox, dx, FLOOR + 19, dz, Blocks.BLACKSTONE.defaultBlockState());
+                this.put(level, chunkBox, dx + ox, FLOOR + 17, dz, Blocks.BLACKSTONE.defaultBlockState());
+                if (dz == YARD_Z1 - 8 || dz == YARD_Z1 - 5) {
+                    int cz = dz == YARD_Z1 - 8 ? -1 : 1;
+                    for (int dy = FLOOR + 1; dy <= FLOOR + 16; dy++) this.put(level, chunkBox, dx + ox, dy, dz + cz, Blocks.BLACKSTONE.defaultBlockState());
+                }
             }
             // 6) 둥지 섬과 다리
             if (r <= R_ISLAND) {
@@ -241,13 +236,13 @@ public class VermilionVolcanoPiece extends StructurePiece {
             this.put(level, chunkBox, dx, FLOOR + 1, dz, Blocks.CAMPFIRE.defaultBlockState());
         }
         // 7) 길목 불 계열 몹 (안쪽으로 갈수록 강하게): 도깨비불 → 화서 → 와뉴도 → 살라만더
-        int[][] mobs = {{0, 2, 116}, {1, 2, 108}, {0, 3, 104}, {1, 4, 96}, {-1, 5, 92}, {0, 6, 86}, {1, 9, 76}, {-1, 11, 70},
-                {6, FLOOR + 1, 58}, {-6, FLOOR + 1, 58}, {20, FLOOR + 1, 14}, {-20, FLOOR + 1, 14}, {16, FLOOR + 1, -20}, {-16, FLOOR + 1, -20}};
+        int[][] mobs = {{0, 0, 92}, {1, 0, 86}, {0, 0, 82}, {1, 0, 76}, {-1, 0, 72}, {0, 0, 66}, {1, 0, 58}, {-1, 0, 52},
+                {6, FLOOR + 1, 36}, {-6, FLOOR + 1, 36}, {20, FLOOR + 1, 14}, {-20, FLOOR + 1, 14}, {16, FLOOR + 1, -20}, {-16, FLOOR + 1, -20}};
         String[] kinds = {"dokkaebi_fire", "dokkaebi_fire", "fire_rat", "fire_rat", "fire_rat", "wanyudo", "wanyudo", "wanyudo",
                 "salamander", "salamander", "wanyudo", "wanyudo", "salamander", "salamander"};
         for (int i = 0; i < mobs.length; i++) {
             int dz = mobs[i][2];
-            int dy = dz >= YARD_Z1 ? ridgePath(dz) + 1 : mobs[i][1];
+            int dy = dz > YARD_Z1 ? pathY(dz) + 1 : mobs[i][1];
             this.spawn(level, chunkBox, kinds[i], mobs[i][0], dy, dz);
         }
     }
