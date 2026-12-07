@@ -352,10 +352,12 @@ public class WhiteTigerShrinePiece extends StructurePiece {
 
     /** 땅 아래 빈 곳(물·흙 등)을 단단한 땅에 닿을 때까지 메운다. */
     private void fillDown(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int fromY) {
-        for (int y = fromY; y > fromY - 30 && y > level.getMinY(); y--) {
+        for (int y = fromY; y > fromY - 60 && y > level.getMinY(); y--) {
             pos.set(x, y, z);
             BlockState current = level.getBlockState(pos);
-            if (!current.isAir() && !current.liquid() && !current.canBeReplaced()) break;
+            boolean soft = current.isAir() || current.liquid() || current.canBeReplaced()
+                    || current.is(net.minecraft.tags.BlockTags.LEAVES) || current.is(net.minecraft.tags.BlockTags.LOGS) || current.is(net.minecraft.tags.BlockTags.FLOWERS);
+            if (!soft) break;   // 나무·풀은 땅이 아니다 (산이 숲 위에 떠 있지 않게)
             level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
         }
     }
