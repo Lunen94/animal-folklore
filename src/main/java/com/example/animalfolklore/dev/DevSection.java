@@ -233,8 +233,8 @@ public final class DevSection {
                     case 1 -> {
                         int sea = level.getSeaLevel();
                         int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
-                        at = new BlockPos(x, Math.min(floor, sea - com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.H - 8), z);
-                        piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea); r = 40; lo = at.getY() - 16; hi = sea + 10;
+                        at = new BlockPos(x, sea - com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.SINK, z);
+                        piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea); r = 62; lo = at.getY() - 14; hi = at.getY() + 48;
                     }
                     case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 50; lo = at.getY() - 30; hi = at.getY() + 26; }
                     default -> {

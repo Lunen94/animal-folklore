@@ -156,8 +156,15 @@ public final class MidbossLair {
             // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
             case RAIJU -> near(level, Vec3.atCenterOf(a), 64, 160, 40);
             // 정자 남쪽 30칸의 잠든 섬 (제단 남쪽 65칸): 섬 둘레 40칸에 들어오면 (날아와도) 깨어난다
-            case ASPIDOCHELONE -> near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
+            case ASPIDOCHELONE -> dome(level, a)
+                    ? near(level, Vec3.atBottomCenterOf(a), com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.R - 2, 4, com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.H)   // 물 돔 가운데 방에 들어서면
+                    : near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
         };
+    }
+
+    private static boolean dome(ServerLevel level, BlockPos a) {
+        BlockState s = level.getBlockState(a);
+        return s.hasProperty(com.example.animalfolklore.block.BlackTortoiseAltarBlock.DOME) && s.getValue(com.example.animalfolklore.block.BlackTortoiseAltarBlock.DOME);
     }
 
     private static boolean nest(ServerLevel level, BlockPos a) {
@@ -238,7 +245,8 @@ public final class MidbossLair {
     /** 제단 남쪽 65칸 둘레의 잠든 섬 심장. 없고 place 이면 섬 템플릿을 띄운다 (청크가 안 불러졌으면 null). */
     private static @Nullable BlockPos islandHeart(ServerLevel level, BlockPos a, boolean place) {
         int sea = level.getSeaLevel() - 1;
-        BlockPos spot = new BlockPos(a.getX(), sea, a.getZ() + 65);
+        BlockPos spot = dome(level, a) ? a.above(com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.W - 1)   // 물 돔: 가운데 방 물 위 한가운데
+                : new BlockPos(a.getX(), sea, a.getZ() + 65);
         if (!level.isLoaded(spot.offset(-24, 0, -24)) || !level.isLoaded(spot.offset(24, 0, 24))) return null;
         for (BlockPos p : BlockPos.betweenClosed(spot.offset(-24, -1, -24), spot.offset(24, 1, 24))) {
             if (level.getBlockState(p).is(AspidoRegistry.SLEEPING_HEART.get())) return p.immutable();
