@@ -1,7 +1,9 @@
 {
   "values": [
-    "minecraft:river",
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills"
   ]
 }

@@ -27,16 +27,21 @@ import net.minecraft.world.phys.BlockHitResult;
  * 청룡의 제단: 하늘섬 정자 안. 청룡의 공물을 들고 우클릭하면 동쪽 하늘에 구름이 몰려들었다가 걷히며 청룡이 나타난다.
  */
 public class AzureDragonAltarBlock extends Block {
+    /** 새 회오리 산 고원의 제단인가. 옛 하늘섬(지금 라이주 자리)의 제단은 false 로 예전처럼(공물) 동작한다. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty SKY = net.minecraft.world.level.block.state.properties.BooleanProperty.create("sky");
+    /** 이번 라이주의 쉼 동안 청룡이 이미 나타났는가. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty RISEN = net.minecraft.world.level.block.state.properties.BooleanProperty.create("risen");
+
     public AzureDragonAltarBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()));
+        this.registerDefaultState(com.example.animalfolklore.midboss.MidbossLair.defaults(this.stateDefinition.any()).setValue(SKY, false).setValue(RISEN, false));
     }
 
     // ---- 중간보스 자리 (MidbossLair) ----
 
     @Override
     protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY);
+        builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY, SKY, RISEN);
     }
 
     @Override
@@ -52,12 +57,43 @@ public class AzureDragonAltarBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.RAIJU, state, level, pos);
+        if (state.getValue(SKY)) this.sky(level, pos);
+    }
+
+    /** 회오리 산 고원: 라이주가 쓰러져 쉬는 동안 정자(반경 12)에 서바이벌 플레이어가 다가오면 동쪽 하늘 구름 속에서 청룡이 나타난다 (한 번의 쉼에 한 번). */
+    private void sky(ServerLevel level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        if (!s.is(this)) return;
+        boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
+        if (!resting) {
+            if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
+            return;
+        }
+        if (s.getValue(RISEN)) return;
+        Player who = null;
+        for (Player p : level.players()) {
+            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
+            if (dx * dx + dz * dz <= 12 * 12 && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + 12) { who = p; break; }
+        }
+        if (who == null || !level.getEntitiesOfClass(AzureDragonEntity.class, new AABB(pos).inflate(160.0)).isEmpty()) return;
+        AzureDragonEntity dragon = ModEntities.AZURE_DRAGON.get().create(level, EntitySpawnReason.TRIGGERED);
+        if (dragon == null) return;
+        dragon.snapTo(pos.getX() + 0.5 + 70.0, pos.getY() + 18.0, pos.getZ() + 0.5, 90.0f, 0.0f);
+        dragon.setHome(pos);
+        level.addFreshEntity(dragon);
+        level.setBlock(pos, s.setValue(RISEN, true), Block.UPDATE_CLIENTS);
+        level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 70.5, pos.getY() + 18, pos.getZ() + 0.5, 200, 8, 4, 8, 0.05);
+        level.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 8.0f, 0.6f);
+        for (ServerPlayer nearby : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(128.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.azure_dragon_risen").withStyle(ChatFormatting.AQUA));
+        }
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.AZURE_DRAGON_OFFERING.get())) {
+        if (!stack.is(ModItems.AZURE_DRAGON_OFFERING.get()) || state.getValue(SKY)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!(level instanceof ServerLevel serverLevel)) {

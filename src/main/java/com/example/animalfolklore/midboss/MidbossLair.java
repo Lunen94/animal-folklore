@@ -163,12 +163,19 @@ public final class MidbossLair {
                         com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.CR - 4, 4, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.CH)   // 바위산 공동에 들어서면
                     : near(level, Vec3.atCenterOf(a.offset(-21, -1, 0)), 72, 48, 40);
             // 하늘섬 (반경 26)과 그 아래 땅의 승천 연못
-            case RAIJU -> near(level, Vec3.atCenterOf(a), 64, 160, 40);
+            case RAIJU -> sky(level, a)
+                    ? near(level, Vec3.atCenterOf(a.east(com.example.animalfolklore.worldgen.AzureDragonIslandPiece.TR)), 16, 14, 20)   // 나선 길 끝 꼭대기 입구
+                    : near(level, Vec3.atCenterOf(a), 64, 160, 40);
             // 정자 남쪽 30칸의 잠든 섬 (제단 남쪽 65칸): 섬 둘레 40칸에 들어오면 (날아와도) 깨어난다
             case ASPIDOCHELONE -> dome(level, a)
                     ? near(level, Vec3.atBottomCenterOf(a), com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.R - 2, 4, com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.H)   // 물 돔 가운데 방에 들어서면
                     : near(level, new Vec3(a.getX() + 0.5, level.getSeaLevel(), a.getZ() + 65.5), 40, 16, 96);
         };
+    }
+
+    private static boolean sky(ServerLevel level, BlockPos a) {
+        BlockState s = level.getBlockState(a);
+        return s.hasProperty(com.example.animalfolklore.block.AzureDragonAltarBlock.SKY) && s.getValue(com.example.animalfolklore.block.AzureDragonAltarBlock.SKY);
     }
 
     private static boolean cavern(ServerLevel level, BlockPos a) {
@@ -222,14 +229,15 @@ public final class MidbossLair {
                     : spawnMob(level, MidbossRegistry.LUWU.get(), a, Vec3.atBottomCenterOf(a.offset(-17, -1, 0)), -90.0f, "luwu");
             // 물기둥에서 정자로 가는 돌길 가운데, 물기둥(남쪽)을 바라본다
             case RAIJU -> {
-                Vec3 at = Vec3.atBottomCenterOf(a.offset(0, 0, 10));
+                Vec3 at = sky(level, a) ? Vec3.atBottomCenterOf(a.east(com.example.animalfolklore.worldgen.AzureDragonIslandPiece.RAIJU_DX))   // 꼭대기 입구 안쪽
+                        : Vec3.atBottomCenterOf(a.offset(0, 0, 10));
                 LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
                 if (bolt != null) {
                     bolt.snapTo(at.x, at.y, at.z);
                     bolt.setVisualOnly(true);
                     level.addFreshEntity(bolt);
                 }
-                yield spawnMob(level, ModEntities.RAIJU.get(), a, at, 0.0f, "raiju");
+                yield spawnMob(level, ModEntities.RAIJU.get(), a, at, sky(level, a) ? -90.0f : 0.0f, "raiju");   // 회오리 산: 입구(동쪽)를 바라본다
             }
             case ASPIDOCHELONE -> wakeTurtle(level, a, who);
         };

@@ -243,7 +243,7 @@ public final class DevSection {
                     default -> {
                         int ground = level.getHeight(hm, x, z + com.example.animalfolklore.worldgen.AzureDragonIslandPiece.COLUMN_DZ);
                         at = new BlockPos(x, Math.min(ground + 120, level.getMaxY() - 30), z);
-                        piece = new com.example.animalfolklore.worldgen.AzureDragonIslandPiece(at, ground); r = 40; lo = ground - 6; hi = at.getY() + 14;
+                        piece = new com.example.animalfolklore.worldgen.AzureDragonIslandPiece(at, ground); r = 58; lo = ground - 6; hi = at.getY() + 14;
                     }
                 }
                 build(level, piece, at);

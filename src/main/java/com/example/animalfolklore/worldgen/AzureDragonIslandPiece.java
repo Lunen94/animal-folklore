@@ -9,7 +9,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BubbleColumnBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -19,28 +18,35 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import org.jspecify.annotations.Nullable;
 
 /**
- * 청룡의 하늘섬 (청크마다 자기 범위만 그린다).
+ * 청룡의 회오리 산 (청크마다 자기 범위만 그린다). 땅에서 가늘게 솟아 꼬이며 넓어지는, 거꾸로 선 회오리 모양의 바위산.
  * <pre>
- *   하늘섬: 땅 위 약 120블록, 윗면 반경 약 26의 풀밭. 아래는 거꾸로 선 바위 뿔. 둘레에 구름(흰 양털 덩이)이 떠 있다.
- *   정자: 섬 한가운데, 기와지붕 아래 청룡의 제단.
- *   승천 물길: 섬 남쪽(+Z 14) 아래, 땅의 승천 연못(반경 6)에서 섬 윗면까지 솟은 1칸 물기둥(영혼 모래 거품 기둥).
- *             연못 가운데로 뛰어들면 하늘섬까지 올라간다. 둘레는 이끼 낀 돌벽돌, 군데군데 푸른 유리 창.
+ *   기둥: 땅에서 반지름 STEM_R 로 솟아 위로 갈수록 넓어져 꼭대기 고원(반지름 TR)이 된다. 비틀린 바위 골이 나선으로 감긴다.
+ *   나선 길: 기둥 바깥을 감아 오르는 바위 턱(폭 3, 바깥 난간). 길목마다 하늘 계열 몹: 카마이타치 → 포포바와 → 기 → 하피 → 와이번 → 로크.
+ *            길은 늘 동쪽(+X)에서 고원 위로 올라선다 (꼭대기 입구).
+ *   고원: 풀밭과 들쭉날쭉한 바위 테두리, 한가운데 정자와 청룡의 제단. 꼭대기 입구에 라이주가 지킨다.
+ *         라이주를 쓰러뜨린 뒤 정자에 다가가면 동쪽 하늘 구름 속에서 청룡이 나타난다 ({@link com.example.animalfolklore.block.AzureDragonAltarBlock}).
+ *   구름: 기둥 둘레에 나선으로 흩어진 흰 구름 덩이.
  * </pre>
  */
 public class AzureDragonIslandPiece extends StructurePiece {
-    public static final int R = 26;          // 섬 윗면 반경
-    public static final int DEPTH = 24;      // 섬 아래 바위 뿔 깊이
-    public static final int COLUMN_DZ = 14;  // 물기둥 위치 (섬 중심 기준 남쪽)
-    static final int POND_R = 6;
-    static final int CLOUD_R = 40;
+    /** 고원 반지름, 고원 두께, 땅의 기둥 반지름, 길 폭. */
+    public static final int TR = 40, TOP_T = 8, STEM_R = 6, LEDGE_W = 3;
+    /** 땅 연못 자리 (옛 구조물과 같은 이름: 구조물 자리 찾기가 쓴다). 회오리 산은 기둥 밑이 곧 땅이다. */
+    public static final int COLUMN_DZ = 0;
+    /** 제단 기준 라이주 자리 (꼭대기 입구 안쪽). */
+    public static final int RAIJU_DX = TR - 7;
+    static final int CLOUD_R = TR + 16;
+    /** 길이 한 칸 오르는 데 걷는 거리. */
+    static final double RUN = 3.2;
 
-    private final BlockPos top;              // 섬 윗면 한가운데 (풀 높이)
-    private final int ground;                // 승천 연못 수면 높이
+    private final BlockPos top;              // 고원 윗면 한가운데 (풀 높이)
+    private final int ground;                // 기둥 밑 땅 높이
+    private double @Nullable [] ledge;       // 높이별 길 각도 (땅 위 dy → 라디안, 끝 = 동쪽 0)
 
     public AzureDragonIslandPiece(BlockPos top, int ground) {
         super(ModStructures.AZURE_DRAGON_ISLAND_PIECE.get(), 0, new BoundingBox(
-                top.getX() - CLOUD_R - 6, ground - 6, top.getZ() - CLOUD_R - 6,
-                top.getX() + CLOUD_R + 6, top.getY() + 12, top.getZ() + CLOUD_R + 6));
+                top.getX() - CLOUD_R - 2, ground - 6, top.getZ() - CLOUD_R - 2,
+                top.getX() + CLOUD_R + 2, top.getY() + 14, top.getZ() + CLOUD_R + 2));
         this.top = top;
         this.ground = ground;
     }
@@ -59,178 +65,174 @@ public class AzureDragonIslandPiece extends StructurePiece {
         tag.putInt("Ground", this.ground);
     }
 
-    /** 섬 가장자리의 들쭉날쭉한 반경. */
-    static double edge(int dx, int dz) {
-        double a = Math.atan2(dz, dx);
-        return R + 2.5 * Math.sin(a * 3.0 + 0.7) + 1.5 * Math.sin(a * 7.0 + 2.1);
+    private int height() {
+        return this.top.getY() - this.ground;
     }
 
-    /** 섬 아래 바위 뿔의 깊이 (가운데가 가장 깊다). */
-    static int depthAt(int dx, int dz) {
-        double r = Math.sqrt(dx * dx + dz * dz) / edge(dx, dz);
-        if (r >= 1.0) {
-            return -1;
-        }
-        double wobble = 2.0 * Math.sin(dx * 0.37) * Math.cos(dz * 0.29);
-        return (int) Math.max(1.0, (1.0 - Math.pow(r, 1.4)) * DEPTH + wobble * (1.0 - r));
+    private double noise(int x, int z, int salt) {
+        long h = (this.top.asLong() * 31L) ^ (x * 341873128712L) ^ (z * 132897987541L) ^ (salt * 0x9E3779B97F4A7C15L);
+        h = (h ^ (h >>> 33)) * 0xff51afd7ed558ccdL;
+        h ^= h >>> 33;
+        return (h & 0xFFFF) / 65535.0;
     }
+
+    // ------------------------------------------------------------------ 모양 (dy = 땅 위 높이)
+
+    /** 높이 dy 에서 기둥의 기본 반지름. 고원 두께만큼은 TR. */
+    private double stemR(double dy) {
+        int h = this.height();
+        if (dy >= h - TOP_T) return TR;
+        double t = Math.max(0, dy) / (h - TOP_T);
+        return STEM_R + (TR - 3 - STEM_R) * Math.pow(t, 2.1);
+    }
+
+    /** 비틀린 바위 골: 각도와 높이에 따라 반지름이 나선으로 들쭉날쭉. */
+    private double twist(double ang, int dy) {
+        return 1.0 + 0.13 * Math.sin(3 * ang + dy * 0.11) + 0.05 * Math.sin(7 * ang - dy * 0.23);
+    }
+
+    /** 높이별 길 각도: 위에서부터 거꾸로 쌓아 끝(고원 높이)이 동쪽 0 이 되게. 길은 한 칸 오를 때 RUN 만큼 둘레를 걷는다. */
+    private double[] ledge() {
+        if (this.ledge != null) return this.ledge;
+        int h = this.height();
+        double[] a = new double[h + 1];
+        a[h] = 0;
+        for (int y = h - 1; y >= 0; y--) {
+            double r = this.stemR(y + 0.5) + LEDGE_W / 2.0 + 1;
+            a[y] = a[y + 1] - RUN / r;   // 아래로 갈수록 시계 반대로 감긴다
+        }
+        this.ledge = a;
+        return a;
+    }
+
+    /** 이 (각도, 높이) 칸이 길 바닥인가: 길이 그 각도를 지날 때의 높이(바닥)와 같으면. */
+    private boolean onLedge(double ang, int dy) {
+        double[] a = this.ledge();
+        if (dy < 0 || dy >= a.length) return false;
+        // dy 에서의 길 각도와 같은 각도(2π 차이 포함)를 지나는가
+        double want = a[dy], next = dy + 1 < a.length ? a[dy + 1] : a[dy] + 0.2;
+        double d = ang - want;
+        d -= Math.floor(d / (Math.PI * 2)) * Math.PI * 2;   // 0..2π
+        return d < (next - want) + 1e-9;
+    }
+
+    // ------------------------------------------------------------------ 그리기
 
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator,
                             RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         BoundingBox box = this.getBoundingBox();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int cx = this.top.getX(), ty = this.top.getY(), cz = this.top.getZ();
+        int cx = this.top.getX(), cz = this.top.getZ(), g = this.ground, h = this.height();
+        BlockState air = Blocks.AIR.defaultBlockState();
         for (int x = Math.max(chunkBox.minX(), box.minX()); x <= Math.min(chunkBox.maxX(), box.maxX()); x++) {
             for (int z = Math.max(chunkBox.minZ(), box.minZ()); z <= Math.min(chunkBox.maxZ(), box.maxZ()); z++) {
                 int dx = x - cx, dz = z - cz;
-                for (int y = box.minY(); y <= box.maxY(); y++) {
-                    BlockState state = this.blockAt(dx, y - ty, dz, y);
-                    if (state != null) {
-                        pos.set(x, y, z);
-                        level.setBlock(pos, state, 2);
+                double r = Math.sqrt(dx * dx + dz * dz), ang = Math.atan2(dz, dx);
+                if (r > CLOUD_R) continue;
+                for (int dy = -3; dy <= h + 12; dy++) {
+                    BlockState s = this.blockAt(dx, dy, dz, r, ang);
+                    if (s != null) level.setBlock(pos.set(x, g + dy, z), s, 2);
+                }
+                if (r <= this.stemR(0) * 1.3 + 1) {   // 밑동이 떠 있지 않게
+                    for (int y = g - 4; y > g - 30 && y > level.getMinY(); y--) {
+                        BlockState cur = level.getBlockState(pos.set(x, y, z));
+                        if (!cur.isAir() && !cur.liquid() && !cur.canBeReplaced()) break;
+                        level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
                     }
                 }
             }
+        }
+        // 길목 몹 (위로 갈수록 강하게)
+        String[] kinds = {"kamaitachi", "kamaitachi", "popobawa", "popobawa", "kui", "kui", "harpy", "harpy", "wyvern", "roc"};
+        double[] a = this.ledge();
+        for (int i = 0; i < kinds.length; i++) {
+            int dy = (int) Math.round(h * (0.08 + 0.86 * i / (kinds.length - 1.0)));
+            double rr = this.stemR(dy) + LEDGE_W / 2.0 + 1, an = a[Math.min(dy, h)];
+            this.spawn(level, chunkBox, kinds[i], (int) Math.round(Math.cos(an) * rr), dy + 1, (int) Math.round(Math.sin(an) * rr));
         }
     }
 
-    private @Nullable BlockState blockAt(int dx, int dy, int dz, int y) {
-        int cdz = dz - COLUMN_DZ;
-        // ── 승천 물길: 1칸 거품 기둥 + 둘레 벽 ──
-        if (Math.abs(dx) <= 1 && Math.abs(cdz) <= 1 && y >= this.ground - 3 && dy <= 0) {
-            boolean center = dx == 0 && cdz == 0;
-            if (center) {
-                if (y == this.ground - 3) {
-                    return Blocks.SOUL_SAND.defaultBlockState();
-                }
-                return Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(BubbleColumnBlock.DRAG_DOWN, false);
+    private @Nullable BlockState blockAt(int dx, int dy, int dz, double r, double ang) {
+        int h = this.height();
+        double sr = this.stemR(dy) * this.twist(ang, dy);
+        if (dy >= h - TOP_T) sr = TR - (this.noise((int) Math.round(ang * 40), 0, 5) < 0.3 ? 1 : 0);
+        // 고원 위: 테두리 바위 뿔, 정자, 풀
+        if (dy > h) {
+            BlockState p = this.pavilion(dx, dy - h, dz);
+            if (p != null) return p;
+            boolean entry = Math.abs(ang) < 0.32;   // 꼭대기 입구(동쪽)는 비운다
+            if (!entry && r >= TR - 4 && r < TR) {
+                int spike = (int) (this.noise((int) Math.round(ang * 30), 1, 6) * 7) + (int) ((r - (TR - 4)) * -1) + 2;
+                if (dy - h <= spike) return this.noise(dx + dy, dz, 7) < 0.6 ? Blocks.STONE.defaultBlockState() : Blocks.ANDESITE.defaultBlockState();
             }
-            if (y <= this.ground) {
-                return Blocks.WATER.defaultBlockState();        // 연못 속에선 벽 없이 열려 있다
-            }
-            boolean window = (y - this.ground) % 9 == 4 && (dx == 0 || cdz == 0);
-            return window ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState()
-                    : (y + dx + cdz) % 4 == 0 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState();
+            if (r < TR + LEDGE_W + 2 && dy - h <= 10) return Blocks.AIR.defaultBlockState();
         }
-        // ── 승천 연못 (땅) ──
-        double pr = Math.sqrt(dx * dx + cdz * cdz);
-        if (pr <= POND_R + 1.5 && y >= this.ground - 4 && y <= this.ground + 3) {
-            int py = y - this.ground;
-            if (pr <= POND_R) {
-                if (py >= -3 && py <= 0) {
-                    return Blocks.WATER.defaultBlockState();
-                }
-                if (py == -4) {
-                    return Blocks.MUD.defaultBlockState();
-                }
-                if (py >= 1) {
-                    return Blocks.AIR.defaultBlockState();
-                }
-            } else {
-                if (py == 1 && ((int) (Math.atan2(cdz, dx) * 4) & 1) == 0) {
-                    return Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState();
-                }
-                if (py <= 0) {
-                    return Blocks.MOSSY_COBBLESTONE.defaultBlockState();   // 연못 둘레 돌
-                }
+        // 나선 길: 기둥 바깥 턱, 바깥 난간, 위로 3칸 비움
+        double out = r - sr;
+        if (dy >= 0 && dy <= h && out >= -0.5 && out < LEDGE_W + 1.5) {
+            for (int k = 0; k <= 4; k++) {
+                if (!this.onLedge(ang, dy - k)) continue;
+                if (k == 0) return out >= LEDGE_W + 0.5 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState()
+                        : this.noise(dx, dz, 8) < 0.5 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
+                if (k == 1 && out >= LEDGE_W + 0.5) return Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState();   // 난간
+                if (out < LEDGE_W + 0.5) return Blocks.AIR.defaultBlockState();
             }
-            return null;
+            // 길 바로 아래는 받침
+            if (out < LEDGE_W + 1.5 && (this.onLedge(ang, dy + 1) || this.onLedge(ang, dy + 2))) return Blocks.STONE.defaultBlockState();
         }
-        if (dy < -DEPTH - 2) {
-            return null;
+        // 기둥·고원 바위
+        if (dy >= -3 && dy <= h && r <= sr) {
+            if (dy == h) return this.noise(dx, dz, 9) < 0.75 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
+            if (dy >= h - 2) return Blocks.DIRT.defaultBlockState();
+            double n = this.noise(dx * 2 + dy, dz * 2 - dy, 10);
+            if (r > sr - 1.2) {   // 겉면: 이끼 낀 바위, 비틀린 골에 풀
+                if (n < 0.12) return Blocks.MOSS_BLOCK.defaultBlockState();
+                return n < 0.6 ? Blocks.STONE.defaultBlockState() : n < 0.85 ? Blocks.ANDESITE.defaultBlockState() : Blocks.TUFF.defaultBlockState();
+            }
+            return n < 0.7 ? Blocks.STONE.defaultBlockState() : Blocks.ANDESITE.defaultBlockState();
         }
-        // ── 하늘섬 ──
-        int depth = depthAt(dx, dz);
-        if (depth >= 0) {
-            if (dy == 0) {
-                if (Math.abs(dx) <= 4 && Math.abs(dz) <= 4) {
-                    return Math.abs(dx) == 4 || Math.abs(dz) == 4 ? Blocks.POLISHED_ANDESITE.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState();
-                }
-                if (Math.abs(dx) <= 1 && dz > 4 && dz < COLUMN_DZ) {
-                    return Blocks.MOSSY_STONE_BRICKS.defaultBlockState();   // 물길에서 정자로 가는 돌길
-                }
-                return Blocks.GRASS_BLOCK.defaultBlockState();
-            }
-            if (dy < 0 && dy >= -depth) {
-                return dy >= -3 ? Blocks.DIRT.defaultBlockState()
-                        : ((dx * 3 + dy * 7 + dz) % 9 == 0 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
-            }
-            if (dy >= 1) {
-                BlockState pavilion = this.pavilion(dx, dy, dz);
-                if (pavilion != null) {
-                    return pavilion;
-                }
-                if (dy == 1 && Math.abs(dx) > 5 || dy == 1 && Math.abs(dz) > 5) {
-                    int h = Math.floorMod(dx * 73 + dz * 31, 23);
-                    if (Math.abs(dx) <= 1 && dz > 4 && dz < COLUMN_DZ) {
-                        return null;
-                    }
-                    if (h == 0) {
-                        return Blocks.BLUE_ORCHID.defaultBlockState();
-                    }
-                    if (h == 1) {
-                        return Blocks.LILY_OF_THE_VALLEY.defaultBlockState();
-                    }
-                    if (h < 6) {
-                        return Blocks.SHORT_GRASS.defaultBlockState();
-                    }
-                }
-            }
-            return null;
-        }
-        // ── 섬 둘레의 구름 ──
-        if (dy >= -6 && dy <= 6) {
-            double r = Math.sqrt(dx * dx + dz * dz);
-            if (r > R + 4 && r < CLOUD_R + 4) {
-                for (int i = 0; i < 7; i++) {
-                    double a = i * Math.PI * 2.0 / 7.0 + 0.4;
-                    double cr = CLOUD_R - 4 + (i % 3) * 3;
-                    double ccx = Math.cos(a) * cr, ccz = Math.sin(a) * cr, ccy = -3 + (i % 4) * 2;
-                    double ex = (dx - ccx) / 5.5, ey = (dy - ccy) / 1.6, ez = (dz - ccz) / 3.5;
-                    if (ex * ex + ey * ey + ez * ez < 1.0) {
-                        return Blocks.WHITE_WOOL.defaultBlockState();
-                    }
-                }
-            }
+        // 구름: 기둥 둘레에 나선으로 흩어진 흰 덩이
+        if (dy > 20 && dy < h - 2 && r > sr + LEDGE_W + 6) {
+            double band = ang * 3 - dy * 0.09;
+            double c = Math.sin(band) * 0.5 + 0.5;
+            if (c > 0.93 && this.noise(dx / 3, dz / 3 + dy / 3 * 17, 11) < 0.35 && r < sr + 22) return Blocks.WHITE_WOOL.defaultBlockState();
         }
         return null;
     }
 
-    /** 정자: 섬 한가운데 7x7 기단 위 네 기둥, 기와지붕, 가운데 제단. */
-    private @Nullable BlockState pavilion(int dx, int dy, int dz) {
-        if (Math.abs(dx) > 4 || Math.abs(dz) > 4) {
-            return null;
-        }
-        if (dy == 1 && dx == 0 && dz == 0) {
-            return ModBlocks.AZURE_DRAGON_ALTAR.get().defaultBlockState();
-        }
-        boolean pillar = Math.abs(dx) == 3 && Math.abs(dz) == 3;
-        if (dy >= 1 && dy <= 4) {
-            if (pillar) {
-                return Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState();
-            }
-            if (dy == 4 && (Math.abs(dx) == 3 || Math.abs(dz) == 3) && Math.abs(dx) <= 3 && Math.abs(dz) <= 3) {
-                return Blocks.SPRUCE_PLANKS.defaultBlockState();
-            }
-            if (dy == 3 && Math.abs(dx) == 3 && dz == 0) {
-                return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-            }
+    /** 정자: 고원 한가운데 9x9 기단 위 네 기둥, 기와지붕, 가운데 청룡의 제단. ly = 고원 윗면 위 높이. */
+    private @Nullable BlockState pavilion(int dx, int ly, int dz) {
+        int ax = Math.abs(dx), az = Math.abs(dz);
+        if (ax > 5 || az > 5) return null;
+        if (ly == 1 && dx == 0 && dz == 0) return ModBlocks.AZURE_DRAGON_ALTAR.get().defaultBlockState()
+                .setValue(com.example.animalfolklore.block.AzureDragonAltarBlock.SKY, true);
+        if (ly == 1 && (ax == 5 || az == 5)) return Blocks.POLISHED_ANDESITE.defaultBlockState();
+        boolean pillar = ax == 4 && az == 4;
+        if (ly >= 1 && ly <= 5) {
+            if (pillar) return Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState();
+            if (ly == 5 && (ax == 4 || az == 4) && ax <= 4 && az <= 4) return Blocks.SPRUCE_PLANKS.defaultBlockState();
+            if (ly == 4 && ax == 4 && dz == 0) return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
             return Blocks.AIR.defaultBlockState();
         }
-        if (dy == 5) {
-            return ModBlocks.GIWA_TILES.get().defaultBlockState();
-        }
-        if (dy == 6 && Math.abs(dx) <= 2 && Math.abs(dz) <= 2) {
-            return ModBlocks.GIWA_TILES.get().defaultBlockState();
-        }
-        if (dy == 7 && Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
-            return ModBlocks.GIWA_TILE_SLAB.get().defaultBlockState();
-        }
+        if (ly == 6) return ModBlocks.GIWA_TILES.get().defaultBlockState();
+        if (ly == 7 && ax <= 3 && az <= 3) return ModBlocks.GIWA_TILES.get().defaultBlockState();
+        if (ly == 8 && ax <= 1 && az <= 1) return ModBlocks.GIWA_TILE_SLAB.get().defaultBlockState();
         return null;
     }
 
-    /** 제단 위치에서 섬 윗면 한가운데. */
+    private void spawn(WorldGenLevel level, BoundingBox chunk, String id, int dx, int dy, int dz) {
+        BlockPos p = new BlockPos(this.top.getX() + dx, this.ground + dy, this.top.getZ() + dz);
+        if (!chunk.isInside(p)) return;
+        var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(com.example.animalfolklore.AnimalFolklore.id(id));
+        var e = type.create(level.getLevel(), net.minecraft.world.entity.EntitySpawnReason.STRUCTURE);
+        if (!(e instanceof net.minecraft.world.entity.Mob m)) return;
+        m.snapTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0, 0);
+        m.setPersistenceRequired();
+        level.addFreshEntityWithPassengers(m);
+    }
+
+    /** 제단 위치에서 고원 윗면 한가운데. */
     public static BlockPos islandTopFromAltar(BlockPos altar) {
         return altar.below();
     }

@@ -67,6 +67,13 @@ public final class ModStructures {
             PIECE_TYPES.register("white_tiger_shrine", () -> (StructurePieceType.ContextlessType) WhiteTigerShrinePiece::new);
 
     /** 청룡의 하늘섬 (강·늪 위). */
+    /** 라이주의 하늘섬 (사방신 신전 밖 라이주 전용 자리). */
+    public static final DeferredHolder<StructureType<?>, StructureType<com.example.animalfolklore.worldgen.RaijuNestStructure>> RAIJU_NEST =
+            STRUCTURE_TYPES.register("raiju_nest", () -> () -> com.example.animalfolklore.worldgen.RaijuNestStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> RAIJU_NEST_PIECE =
+            PIECE_TYPES.register("raiju_nest", () -> (StructurePieceType.ContextlessType) com.example.animalfolklore.worldgen.RaijuNestPiece::new);
+
     public static final DeferredHolder<StructureType<?>, StructureType<AzureDragonIslandStructure>> AZURE_DRAGON_ISLAND =
             STRUCTURE_TYPES.register("azure_dragon_island", () -> () -> AzureDragonIslandStructure.CODEC);
 
