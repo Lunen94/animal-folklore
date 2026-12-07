@@ -202,6 +202,57 @@ public final class DevSection {
                 }))));
     }
 
+    /** 조각을 청크마다 지어 넣는다. */
+    private static void build(ServerLevel level, net.minecraft.world.level.levelgen.structure.StructurePiece piece, BlockPos at) {
+        var box = piece.getBoundingBox();
+        for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {
+            level.getChunk(cx, cz);
+            var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, level.getMinY(), cz << 4, (cx << 4) + 15, level.getMaxY(), (cz << 4) + 15);
+            piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), at);
+        }
+    }
+
+    /** /afsasin kind — 사방신 신전(0 주작 화산, 1 현무 해저 신전, 2 백호 산신각, 3 청룡 하늘섬)을 제 바이옴에 바로 짓고 .blocks 로 남긴다. */
+    public static void registerSasin(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("afsasin").then(Commands.argument("kind", IntegerArgumentType.integer(0, 3)).executes(c -> {
+            ServerLevel level = c.getSource().getServer().overworld();
+            int kind = IntegerArgumentType.getInteger(c, "kind");
+            String[] ids = {"vermilion_volcano", "black_tortoise_temple", "white_tiger_shrine", "azure_dragon_island"};
+            try {
+                var st = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getValue(com.example.animalfolklore.AnimalFolklore.id(ids[kind]));
+                var found = level.findClosestBiome3d(h -> st.biomes().contains(h), new BlockPos(kind * 1600 - 2400, 64, 2400), 6400, 32, 64);
+                if (found == null) { System.out.println("SMOKE sasin " + kind + " biome NOT FOUND"); return 0; }
+                int x = found.getFirst().getX(), z = found.getFirst().getZ();
+                level.getChunk(x >> 4, z >> 4);
+                var hm = net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE;
+                BlockPos at;
+                net.minecraft.world.level.levelgen.structure.StructurePiece piece;
+                int lo, hi, r;
+                switch (kind) {
+                    case 0 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(at, 1234L); r = 58; lo = at.getY() - 24; hi = at.getY() + 40; }
+                    case 1 -> {
+                        int sea = level.getSeaLevel();
+                        int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
+                        at = new BlockPos(x, Math.min(floor, sea - com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.H - 8), z);
+                        piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea); r = 40; lo = at.getY() - 16; hi = sea + 10;
+                    }
+                    case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 50; lo = at.getY() - 30; hi = at.getY() + 26; }
+                    default -> {
+                        int ground = level.getHeight(hm, x, z + com.example.animalfolklore.worldgen.AzureDragonIslandPiece.COLUMN_DZ);
+                        at = new BlockPos(x, Math.min(ground + 120, level.getMaxY() - 30), z);
+                        piece = new com.example.animalfolklore.worldgen.AzureDragonIslandPiece(at, ground); r = 40; lo = ground - 6; hi = at.getY() + 14;
+                    }
+                }
+                build(level, piece, at);
+                System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
+                dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + r), "sasin_" + kind);
+            } catch (Exception e) {
+                System.out.println("SMOKE sasin " + kind + " failed " + e);
+            }
+            return 1;
+        })));
+    }
+
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
     private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
         new File("sections").mkdirs();
