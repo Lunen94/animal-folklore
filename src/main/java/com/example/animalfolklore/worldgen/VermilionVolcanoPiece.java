@@ -92,7 +92,9 @@ public class VermilionVolcanoPiece extends StructurePiece {
         // 남쪽이 터진 골짜기: 마당과 길 양옆은 곧게 선 벼랑, 바닥은 길 높이까지 깎는다 (아래로 갈수록 조금씩 넓어진다)
         if (dz >= YARD_Z0 - 1) {
             double half = dz <= YARD_Z1 ? YARD_HALF : 5 + (dz - YARD_Z1) * 0.12;
-            double cut = pathY(dz) + Math.max(0, Math.abs(dx) - half) * 4.5 + (Math.abs(dx) > half ? (this.smooth(dx, dz, 17) - 0.5) * 4 : 0);
+            double ax = Math.abs(dx);
+            if (dz > YARD_Z1 && ax >= half && ax < half + 9) h += 12 * (1 - (ax - half) / 9.0) * Math.min(1, (R_OUT - dz) / 20.0);   // 골짜기 양옆 어깨를 솟구쳐 벼랑을 높인다
+            double cut = pathY(dz) + Math.max(0, ax - half) * 14 + (Math.abs(dx) > half ? (this.smooth(dx, dz, 17) - 0.5) * 4 : 0);
             h = Math.min(h, cut);
         }
         return (int) Math.round(h);
@@ -102,7 +104,7 @@ public class VermilionVolcanoPiece extends StructurePiece {
     static int pathY(int dz) {
         if (dz <= YARD_Z1) return FLOOR;
         if (dz >= PATH_END) return 0;
-        return (int) Math.min(FLOOR, Math.floor(profile(dz) * 0.8));   // 산 비탈 아래로 파고든 골짜기 바닥
+        return (int) Math.floor(FLOOR * Math.pow((PATH_END - dz) / (double) (PATH_END - YARD_Z1), 1.7));   // 분화구 바로 아래서 빠르게 내려가 산 비탈 깊이 파고든다
     }
 
     /** 바깥 산의 기본 비탈 높이 (반경 r). */
