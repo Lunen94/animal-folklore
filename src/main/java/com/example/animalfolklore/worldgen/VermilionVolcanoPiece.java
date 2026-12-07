@@ -295,8 +295,6 @@ public class VermilionVolcanoPiece extends StructurePiece {
             for (int dy = gy - 3; dy <= gy; dy++) this.put(level, chunkBox, dx, dy, dz, dy == gy ? floor : Blocks.BLACKSTONE.defaultBlockState());
             for (int dy = gy + 1; dy <= gy + 24; dy++) this.put(level, chunkBox, dx, dy, dz, air);
             this.fillDown(level, chunkBox, dx, gy - 4, dz, Blocks.BASALT.defaultBlockState());
-            int k = (dz - YARD_Z1 - 1) % TIER_LEN;
-            if (k == 0 && ax > 2) this.put(level, chunkBox, dx, gy, dz, Blocks.POLISHED_BLACKSTONE.defaultBlockState());   // 단 끝 테두리
         } else {   // 산 밖: 들판 겉흙을 검은 화산 지대로
             int x = this.center.getX() + dx, z = this.center.getZ() + dz;
             gy = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1 - this.center.getY();
@@ -330,19 +328,10 @@ public class VermilionVolcanoPiece extends StructurePiece {
                 }
             } else if (Math.abs(dx - c) <= 2.4 && !inside) this.put(level, chunkBox, dx, gy, dz, Blocks.BLACKSTONE.defaultBlockState());
         }
-        // 가운데 돌계단 길 (단 앞머리에선 둑길로 한 칸씩 내려간다)
-        if (inside && ax <= 3) {
+        // 단 자체가 길: 단 앞머리 가운데는 한 칸씩 내려가는 바위 비탈 (깎은 돌 없이 단과 같은 바위)
+        if (inside && ax <= 3 + (this.noise(dx, dz, 48) < 0.5 ? 1 : 0)) {
             int py = pathY(dz);
-            boolean raised = py > gy;
-            for (int dy = gy; dy <= py; dy++) this.put(level, chunkBox, dx, dy, dz, dy == py ? (ax >= 2 ? pathEdge : path) : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
-            if (ax == 3) {
-                if (raised || dz % 3 == 0) this.put(level, chunkBox, dx, py + 1, dz, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
-                if (!raised && dz % 9 == 4) this.put(level, chunkBox, dx, py + 2, dz, Blocks.LANTERN.defaultBlockState());
-            } else {
-                for (int dy = py + 1; dy <= py + 4; dy++) this.put(level, chunkBox, dx, dy, dz, air);
-                if (ax <= 2 && pathY(dz - 1) > py) this.put(level, chunkBox, dx, py + 1, dz, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.NORTH));
-            }
+            for (int dy = gy + 1; dy <= py; dy++) this.put(level, chunkBox, dx, dy, dz, this.smooth(dx, dz + dy, 44) < 0.5 ? Blocks.BLACKSTONE.defaultBlockState() : Blocks.BASALT.defaultBlockState());
         }
     }
 
