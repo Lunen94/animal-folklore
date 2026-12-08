@@ -30,6 +30,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * 백택의 도감 — 이 모드의 모든 몹이 실린 책. 처음에는 모두 그림자(???)이고, 가방에 넣고 다니며 16블록 안에서 그 몹을 보면 이름이 드러난다.
  * 쓰면 채팅 창에 12줄씩 넘겨 본다 (웅크려 쓰면 첫 장으로). 그림 화면은 아직 없다 — 지금은 글로만 보인다.
+ * 못 본 몹도 사는 곳 힌트는 보인다 (bestiary.animalfolklore.hint.*, tools/bestiary_hints.py 로 만든다). 뒤쪽엔 약재·사방신·중간보스 둥지 장이 있다.
  */
 public class BestiaryItem extends Item {
     private static final String SEEN = "Seen", PAGE = "Page";
@@ -60,22 +61,39 @@ public class BestiaryItem extends Item {
         CompoundTag tag = data(stack);
         CompoundTag seen = tag.getCompoundOrEmpty(SEEN);
         List<EntityType<?>> all = entries();
-        int pages = Math.max(1, (all.size() + PER_PAGE - 1) / PER_PAGE);
+        List<Component> lines = lines(all, seen);
+        int pages = Math.max(1, (lines.size() + PER_PAGE - 1) / PER_PAGE);
         int page = player.isShiftKeyDown() ? 0 : tag.getIntOr(PAGE, 0) % pages;
         sp.sendSystemMessage(Component.translatable("message.animalfolklore.bestiary.head", seen.size(), all.size(), page + 1, pages).withStyle(ChatFormatting.GOLD));
-        for (int i = page * PER_PAGE; i < Math.min(all.size(), (page + 1) * PER_PAGE); i++) {
-            EntityType<?> t = all.get(i);
-            String id = BuiltInRegistries.ENTITY_TYPE.getKey(t).toString();
-            if (seen.contains(id)) {
-                sp.sendSystemMessage(Component.literal(" ■ ").append(t.getDescription()).withStyle(ChatFormatting.WHITE));
-            } else {
-                sp.sendSystemMessage(Component.literal(" □ ???").withStyle(ChatFormatting.DARK_GRAY));
-            }
-        }
+        for (int i = page * PER_PAGE; i < Math.min(lines.size(), (page + 1) * PER_PAGE); i++) sp.sendSystemMessage(lines.get(i));
         tag.putInt(PAGE, (page + 1) % pages);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 1.0f);
         return InteractionResult.SUCCESS;
+    }
+
+    /** 도감 줄: 몹(본 몹은 이름, 못 본 몹은 ???, 둘 다 사는 곳 힌트), 이어서 약재·사방신·중간보스 둥지 장. */
+    private static List<Component> lines(List<EntityType<?>> all, CompoundTag seen) {
+        List<Component> out = new ArrayList<>();
+        out.add(Component.literal("[").append(Component.translatable("bestiary.animalfolklore.section.0")).append("]").withStyle(ChatFormatting.YELLOW));
+        for (EntityType<?> t : all) {
+            var key = BuiltInRegistries.ENTITY_TYPE.getKey(t);
+            String hintKey = "bestiary.animalfolklore.hint." + key.getPath();
+            Component hint = Component.literal(" — ").append(Component.translatableWithFallback(hintKey, "?")).withStyle(ChatFormatting.DARK_AQUA);
+            if (seen.contains(key.toString())) {
+                out.add(Component.literal(" ■ ").append(t.getDescription()).withStyle(ChatFormatting.WHITE).append(hint));
+            } else {
+                out.add(Component.literal(" □ ???").withStyle(ChatFormatting.DARK_GRAY).append(hint));
+            }
+        }
+        int[][] sections = {{1, 1, 2}, {2, 3, 7}, {3, 8, 11}};   // 장 번호, 첫 줄, 끝 줄
+        for (int[] sec : sections) {
+            out.add(Component.literal("[").append(Component.translatable("bestiary.animalfolklore.section." + sec[0])).append("]").withStyle(ChatFormatting.YELLOW));
+            for (int i = sec[1]; i <= sec[2]; i++) {
+                out.add(Component.literal(" ◆ ").append(Component.translatable("bestiary.animalfolklore.place." + i)).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        return out;
     }
 
     /** 가방에 도감이 있으면 2초마다 16블록 안에 보이는 이 모드 몹을 적어 넣는다. */
