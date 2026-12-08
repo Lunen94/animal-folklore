@@ -24,18 +24,6 @@ public enum AltarProvider implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         Block block = accessor.getBlock();
-        Item offering;
-        if (block instanceof BlackTortoiseAltarBlock) {
-            offering = ModItems.BLACK_TORTOISE_OFFERING.get();
-        } else if (block instanceof WhiteTigerAltarBlock) {
-            offering = ModItems.WHITE_TIGER_OFFERING.get();
-        } else if (block instanceof AzureDragonAltarBlock) {
-            offering = ModItems.AZURE_DRAGON_OFFERING.get();
-        } else {
-            offering = ModItems.VERMILION_OFFERING.get();
-        }
-        tooltip.add(Component.translatable("jade.animalfolklore.altar", new net.minecraft.world.item.ItemStack(offering).getHoverName())
-                .withStyle(ChatFormatting.GRAY));
         // 중간보스 자리
         String mid = block instanceof BlackTortoiseAltarBlock ? "aspidochelone" : block instanceof WhiteTigerAltarBlock ? "luwu"
                 : block instanceof AzureDragonAltarBlock ? "raiju" : "bifang";

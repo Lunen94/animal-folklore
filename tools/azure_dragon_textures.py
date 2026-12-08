@@ -105,7 +105,7 @@ def egg(im):
         for y in range(16):
             dx = (x - 7.5) / 5.6; dy = (y - 8.5) / (7.2 if y < 8.5 else 6.3)
             if dx * dx + dy * dy <= 1: P(im, x, y, WHITE if rnd.random() < 0.2 else BLUE)
-imgs = [icon("azure_dragon_offering", offering), icon("azure_dragon_spirit", spirit), icon("azure_dragon_scale", scale_icon),
+imgs = [icon("azure_dragon_spirit", spirit), icon("azure_dragon_scale", scale_icon),
         icon("azure_dragon_spawn_egg", egg), top, side]
 sheet = Image.new("RGBA", (6 * 100 + 10, 110), (60, 60, 70, 255))
 for i, im in enumerate(imgs):

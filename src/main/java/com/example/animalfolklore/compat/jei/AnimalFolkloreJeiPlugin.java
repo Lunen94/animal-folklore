@@ -46,15 +46,12 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.WHITE_TIGER_SPAWN_EGG.get(), "white_tiger_spawn_egg", 4);
         info(registration, ModItems.AZURE_DRAGON_SPAWN_EGG.get(), "azure_dragon_spawn_egg", 4);
         info(registration, ModItems.AZURE_DRAGON_ALTAR.get(), "azure_dragon_altar", 2);
-        info(registration, ModItems.AZURE_DRAGON_OFFERING.get(), "azure_dragon_offering", 2);
         info(registration, ModItems.AZURE_DRAGON_SPIRIT.get(), "azure_dragon_spirit", 1);
         info(registration, ModItems.AZURE_DRAGON_SCALE.get(), "azure_dragon_scale", 1);
         info(registration, ModItems.WHITE_TIGER_ALTAR.get(), "white_tiger_altar", 2);
-        info(registration, ModItems.WHITE_TIGER_OFFERING.get(), "white_tiger_offering", 2);
         info(registration, ModItems.WHITE_TIGER_SPIRIT.get(), "white_tiger_spirit", 1);
         info(registration, ModItems.WHITE_TIGER_CLAW.get(), "white_tiger_claw", 1);
         info(registration, ModItems.BLACK_TORTOISE_ALTAR.get(), "black_tortoise_altar", 2);
-        info(registration, ModItems.BLACK_TORTOISE_OFFERING.get(), "black_tortoise_offering", 2);
         info(registration, ModItems.BLACK_TORTOISE_SPIRIT.get(), "black_tortoise_spirit", 1);
         info(registration, ModItems.BLACK_TORTOISE_SHELL.get(), "black_tortoise_shell", 1);
         info(registration, ModItems.SALAMANDER_SPAWN_EGG.get(), "salamander_spawn_egg", 3);
@@ -87,7 +84,6 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.STORM_FEATHER_LEGGINGS.get(), "storm_feather_armor", 3);
         // 주작
         info(registration, ModItems.VERMILION_ALTAR.get(), "vermilion_altar", 2);
-        info(registration, ModItems.VERMILION_OFFERING.get(), "vermilion_offering", 2);
         info(registration, ModItems.VERMILION_SPIRIT.get(), "vermilion_spirit", 1);
         info(registration, ModItems.VERMILION_PLUME.get(), "vermilion_plume", 1);
         info(registration, ModItems.VERMILION_BIRD_SPAWN_EGG.get(), "vermilion_bird_spawn_egg", 4);

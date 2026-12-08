@@ -94,38 +94,4 @@ public class VermilionAltarBlock extends Block {
         }
     }
 
-    @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.VERMILION_OFFERING.get())) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!serverLevel.getEntitiesOfClass(VermilionBirdEntity.class, new AABB(pos).inflate(256.0)).isEmpty()) {
-            if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.translatable("message.animalfolklore.vermilion_already").withStyle(ChatFormatting.GRAY), true);
-            }
-            return InteractionResult.FAIL;
-        }
-        VermilionBirdEntity bird = ModEntities.VERMILION_BIRD.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
-        if (bird == null) {
-            return InteractionResult.FAIL;
-        }
-        stack.consume(1, player);
-        bird.snapTo(pos.getX() + 0.5, pos.getY() + ARRIVE_UP, pos.getZ() + 0.5 + ARRIVE_SOUTH, 180.0f, 0.0f);
-        bird.setHome(pos);
-        serverLevel.addFreshEntity(bird);
-
-        // 공물이 불타오르며 남쪽 하늘이 붉어진다
-        serverLevel.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 80, 0.4, 1.5, 0.4, 0.08);
-        serverLevel.sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 20, 0.4, 0.4, 0.4, 0.0);
-        serverLevel.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 2.0f, 0.5f);
-        serverLevel.playSound(null, pos, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 8.0f, 0.6f);
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(160.0))) {
-            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.vermilion_summoned").withStyle(ChatFormatting.RED));
-        }
-        return InteractionResult.SUCCESS;
-    }
 }

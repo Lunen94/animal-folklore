@@ -90,37 +90,4 @@ public class AzureDragonAltarBlock extends Block {
         }
     }
 
-    @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.AZURE_DRAGON_OFFERING.get()) || state.getValue(SKY)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!serverLevel.getEntitiesOfClass(AzureDragonEntity.class, new AABB(pos).inflate(160.0)).isEmpty()) {
-            if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.translatable("message.animalfolklore.azure_dragon_already").withStyle(ChatFormatting.GRAY), true);
-            }
-            return InteractionResult.FAIL;
-        }
-        AzureDragonEntity dragon = ModEntities.AZURE_DRAGON.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
-        if (dragon == null) {
-            return InteractionResult.FAIL;
-        }
-        stack.consume(1, player);
-        // 동쪽 하늘에 구름이 몰려든다: 그 속에서 섬 쪽(서쪽)을 보며 나타난다
-        dragon.snapTo(pos.getX() + 0.5 + 70.0, pos.getY() + 18.0, pos.getZ() + 0.5, 90.0f, 0.0f);
-        dragon.setHome(pos);
-        serverLevel.addFreshEntity(dragon);
-
-        serverLevel.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 0.4, 1.5, 0.4, 0.05);
-        serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
-        serverLevel.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 6.0f, 0.7f);
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
-            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.azure_dragon_summoned").withStyle(ChatFormatting.AQUA));
-        }
-        return InteractionResult.SUCCESS;
-    }
 }

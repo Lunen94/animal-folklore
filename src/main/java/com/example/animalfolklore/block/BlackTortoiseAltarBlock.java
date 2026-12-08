@@ -138,38 +138,4 @@ public class BlackTortoiseAltarBlock extends Block {
         }
     }
 
-    @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.BLACK_TORTOISE_OFFERING.get()) || state.getValue(DOME)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!serverLevel.getEntitiesOfClass(BlackTortoiseEntity.class, new AABB(pos).inflate(96.0)).isEmpty()) {
-            if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.translatable("message.animalfolklore.black_tortoise_already").withStyle(ChatFormatting.GRAY), true);
-            }
-            return InteractionResult.FAIL;
-        }
-        BlackTortoiseEntity tortoise = ModEntities.BLACK_TORTOISE.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
-        if (tortoise == null) {
-            return InteractionResult.FAIL;
-        }
-        stack.consume(1, player);
-        // 북쪽 연못 깊은 곳에서 남쪽(제단 쪽)을 보며 솟아오른다
-        tortoise.snapTo(pos.getX() + 0.5, pos.getY() - 11.0, pos.getZ() + 0.5 + BlackTortoiseTemplePiece.POOL_DZ, 0.0f, 0.0f);
-        tortoise.setHome(pos);
-        serverLevel.addFreshEntity(tortoise);
-
-        serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 80, 0.4, 1.5, 0.4, 0.05);
-        serverLevel.sendParticles(ParticleTypes.NAUTILUS, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
-        serverLevel.playSound(null, pos, SoundEvents.CONDUIT_ACTIVATE, SoundSource.BLOCKS, 3.0f, 0.5f);
-        serverLevel.playSound(null, pos, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 6.0f, 0.5f);
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
-            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.black_tortoise_summoned").withStyle(ChatFormatting.DARK_AQUA));
-        }
-        return InteractionResult.SUCCESS;
-    }
 }

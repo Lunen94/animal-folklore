@@ -90,39 +90,4 @@ public class WhiteTigerAltarBlock extends Block {
         }
     }
 
-    @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                          InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.WHITE_TIGER_OFFERING.get()) || state.getValue(CAVERN)) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.SUCCESS;
-        }
-        if (!serverLevel.getEntitiesOfClass(WhiteTigerEntity.class, new AABB(pos).inflate(96.0)).isEmpty()) {
-            if (player instanceof ServerPlayer sp) {
-                sp.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_already").withStyle(ChatFormatting.GRAY), true);
-            }
-            return InteractionResult.FAIL;
-        }
-        WhiteTigerEntity tiger = ModEntities.WHITE_TIGER.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
-        if (tiger == null) {
-            return InteractionResult.FAIL;
-        }
-        stack.consume(1, player);
-        // 서쪽 굴 깊은 곳에서 동쪽(마당 쪽)을 보며 기다리다 뛰쳐나온다. 제단은 마당 중심에서 동쪽으로 21, 기단 위.
-        double cx = pos.getX() + 0.5 - WhiteTigerShrinePiece.ALTAR_DX;
-        tiger.snapTo(cx + WhiteTigerShrinePiece.CAVE_END + 5, pos.getY() - 1.0, pos.getZ() + 0.5, -90.0f, 0.0f);
-        tiger.setHome(pos);
-        serverLevel.addFreshEntity(tiger);
-
-        serverLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 0.4, 1.5, 0.4, 0.05);
-        serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
-        serverLevel.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 3.0f, 0.6f);
-        serverLevel.playSound(null, pos, com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_ROAR.get(), SoundSource.HOSTILE, 10.0f, 0.9f);
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
-            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_summoned").withStyle(ChatFormatting.DARK_AQUA));
-        }
-        return InteractionResult.SUCCESS;
-    }
 }
