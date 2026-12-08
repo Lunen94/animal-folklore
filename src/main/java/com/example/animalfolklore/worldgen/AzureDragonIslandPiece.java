@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  * 청룡의 회오리 산 (청크마다 자기 범위만 그린다). 땅에서 가늘게 솟아 꼬이며 넓어지는, 거꾸로 선 회오리 모양의 바위산.
  * <pre>
  *   기둥: 땅에서 반지름 STEM_R 로 솟아 위로 갈수록 넓어져 꼭대기 고원(반지름 TR)이 된다. 비틀린 바위 골이 나선으로 감긴다.
- *   나선 길: 기둥 바깥을 감아 오르는 바위 턱(폭 3, 바깥 난간). 길목마다 하늘 계열 몹: 카마이타치 → 포포바와 → 기 → 하피 → 와이번 → 로크.
+ *   나선 길: 기둥 바깥을 감아 오르는 바위 턱(폭 약 8, 위로 9칸 트임, 바깥 난간). 큰 몹도 지나간다. 길목마다 하늘 계열 몹: 카마이타치 → 포포바와 → 기 → 하피 → 와이번 → 로크.
  *            길은 늘 동쪽(+X)에서 고원 위로 올라선다 (꼭대기 입구).
  *   고원: 풀밭과 들쭉날쭉한 바위 테두리, 한가운데 정자와 청룡의 제단. 꼭대기 입구에 라이주가 지킨다.
  *         라이주를 쓰러뜨린 뒤 정자에 다가가면 동쪽 하늘 구름 속에서 청룡이 나타난다 ({@link com.example.animalfolklore.block.AzureDragonAltarBlock}).
@@ -30,7 +30,9 @@ import org.jspecify.annotations.Nullable;
  */
 public class AzureDragonIslandPiece extends StructurePiece {
     /** 고원 반지름, 고원 두께, 땅의 기둥 반지름, 길 폭. */
-    public static final int TR = 40, TOP_T = 8, STEM_R = 6, LEDGE_W = 3;
+    public static final int TR = 40, TOP_T = 8, STEM_R = 6, LEDGE_W = 6;
+    /** 길 위로 비우는 높이, 기둥 쪽으로 파고드는 깊이 (위로 넓어지는 기둥이 길을 덮지 않게). */
+    static final int HEADROOM = 9, NOTCH = 2;
     /** 땅 연못 자리 (옛 구조물과 같은 이름: 구조물 자리 찾기가 쓴다). 회오리 산은 기둥 밑이 곧 땅이다. */
     public static final int COLUMN_DZ = 0;
     /** 제단 기준 라이주 자리 (꼭대기 입구 안쪽). */
@@ -149,6 +151,8 @@ public class AzureDragonIslandPiece extends StructurePiece {
         for (int i = 0; i < kinds.length; i++) {
             int dy = (int) Math.round(h * (0.08 + 0.86 * i / (kinds.length - 1.0)));
             double rr = this.stemR(dy) + LEDGE_W / 2.0 + 1, an = a[Math.min(dy, h)];
+            boolean flyer = kinds[i].equals("wyvern") || kinds[i].equals("roc");   // 큰 날짐승은 길 바깥 하늘에서 맴돈다
+            if (flyer) { rr += LEDGE_W + 10; dy += 4; }
             this.spawn(level, chunkBox, kinds[i], (int) Math.round(Math.cos(an) * rr), dy + 1, (int) Math.round(Math.sin(an) * rr));
         }
     }
@@ -175,13 +179,13 @@ public class AzureDragonIslandPiece extends StructurePiece {
             }
             if (r < TR + LEDGE_W + 2 && dy - h <= 10) return Blocks.AIR.defaultBlockState();
         }
-        // 나선 길: 기둥 바깥 턱, 바깥 난간, 위로 4칸 비움 (길 바닥 높이의 기둥 겉면을 기준으로)
-        if (dy >= 0 && dy <= h + 4) {
-            for (int k = 0; k <= 4; k++) {
+        // 나선 길: 기둥 바깥 턱(폭 LEDGE_W, 기둥 쪽으로 NOTCH 만큼 파고듦), 바깥 난간, 위로 HEADROOM 칸 비움 (길 바닥 높이의 기둥 겉면 기준)
+        if (dy >= 0 && dy <= h + HEADROOM) {
+            for (int k = 0; k <= HEADROOM; k++) {
                 int ly = dy - k;
                 if (ly < 0 || ly > h || !this.onLedge(ang, ly)) continue;
                 double out = r - this.srAt(ly, ang);
-                if (out < -0.5 || out >= LEDGE_W + 1.5) continue;
+                if (out < -NOTCH - 0.5 || out >= LEDGE_W + 1.5) continue;
                 if (k == 0) return out >= LEDGE_W + 0.5 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState()
                         : this.noise(dx, dz, 8) < 0.5 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
                 if (k == 1 && out >= LEDGE_W + 0.5) return Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState();   // 난간
@@ -191,7 +195,7 @@ public class AzureDragonIslandPiece extends StructurePiece {
                 int ly = dy + k;
                 if (ly > h || !this.onLedge(ang, ly)) continue;
                 double out = r - this.srAt(ly, ang);
-                if (out >= -0.5 && out < LEDGE_W + 1.5) return Blocks.STONE.defaultBlockState();
+                if (out >= -NOTCH - 0.5 && out < LEDGE_W + 1.5) return Blocks.STONE.defaultBlockState();
             }
         }
         // 기둥·고원 바위
