@@ -200,7 +200,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     }
 
     /** 소에서 이무기가 떠오른다 (비 오는 날 여의주를 지닌 사람이 오면 숨겨진 이무기). */
-    public static void rise(ServerLevel level, BlockPos heart, BlockPos surface, Player near) {
+    public static void rise(ServerLevel level, BlockPos heart, BlockPos surface, net.minecraft.world.entity.LivingEntity near) {
         ImugiEntity imugi = ImugiRegistry.IMUGI.get().create(level, EntitySpawnReason.STRUCTURE);
         if (imugi == null) return;
         imugi.snapTo(surface.getX() + 0.5, surface.getY(), surface.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
@@ -364,6 +364,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     private boolean isFoe(LivingEntity e) {
         if (e == this || !e.isAlive() || e instanceof ImugiEntity) return false;
         if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
+        if (e instanceof com.example.animalfolklore.standin.StandInEntity) return true;   // 시험용 대타
         return e == this.foe || (e instanceof Mob m && m.getTarget() == this);
     }
 
@@ -601,6 +602,11 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
                 if (this.isFoe(p) && p.distanceToSqr(this) < d) {
                     d = p.distanceToSqr(this);
                     best = p;
+                }
+            }
+            if (best == null) {   // 시험용 대타
+                for (var s : level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, this.getBoundingBox().inflate(40), net.minecraft.world.entity.LivingEntity::isAlive)) {
+                    if (s.distanceToSqr(this) < d) { d = s.distanceToSqr(this); this.foe = s; }
                 }
             }
             if (best != null) this.foe = best;

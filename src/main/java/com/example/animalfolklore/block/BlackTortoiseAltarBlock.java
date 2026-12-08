@@ -92,6 +92,7 @@ public class BlackTortoiseAltarBlock extends Block {
         }
         if (!resting && s.getValue(RISEN)) level.setBlock(pos, s = s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
         if (resting && water == 0 && !s.getValue(RISEN) && !tortoise) this.rise(s, level, pos);
+        VermilionAltarBlock.waitTick(level, pos, this);
         return false;
     }
 

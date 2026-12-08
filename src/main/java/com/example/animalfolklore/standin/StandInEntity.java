@@ -58,6 +58,18 @@ public class StandInEntity extends PathfinderMob {
     }
 
     @Override
+    public void aiStep() {
+        super.aiStep();
+        // 둘레 적대 몹이 상대가 없거나 크리에이티브 플레이어만 보고 있으면 대타를 노리게 한다 (플레이어 대신 맞아 준다)
+        if (this.level() instanceof ServerLevel level && this.tickCount % 20 == 3) {
+            for (Mob m : level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(24.0), e -> e instanceof net.minecraft.world.entity.monster.Enemy && e.isAlive() && e != this)) {
+                LivingEntity t = m.getTarget();
+                if (t == null || !t.isAlive() || t instanceof Player p && (p.isCreative() || p.isSpectator())) m.setTarget(this);
+            }
+        }
+    }
+
+    @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
     }

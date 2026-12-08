@@ -71,7 +71,8 @@ public class ImugiPoolHeartBlock extends Block {
             case READY -> {
                 BlockPos top = surface(level, pos);
                 AABB near = new AABB(top).inflate(NEAR, 24, NEAR);
-                Player p = level.getNearestPlayer(top.getX() + 0.5, top.getY(), top.getZ() + 0.5, NEAR, e -> e instanceof Player pl && !pl.isCreative() && !pl.isSpectator());
+                net.minecraft.world.entity.LivingEntity p = level.getNearestPlayer(top.getX() + 0.5, top.getY(), top.getZ() + 0.5, NEAR, e -> e instanceof Player pl && !pl.isCreative() && !pl.isSpectator());
+                if (p == null) p = level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, near, net.minecraft.world.entity.LivingEntity::isAlive).stream().findFirst().orElse(null);   // 시험용 대타
                 if (p != null && level.getEntitiesOfClass(ImugiEntity.class, near.inflate(40)).isEmpty()) {
                     ImugiEntity.rise(level, pos, top, p);
                     level.setBlock(pos, state.setValue(STAGE, AWAKE), 2);

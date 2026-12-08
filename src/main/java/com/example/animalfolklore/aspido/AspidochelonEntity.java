@@ -187,6 +187,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     private boolean isFoe(LivingEntity e) {
         if (e == this || !e.isAlive() || e instanceof AspidochelonEntity || e instanceof Pufferfish) return false;
         if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
+        if (e instanceof com.example.animalfolklore.standin.StandInEntity) return true;   // 시험용 대타
         return e == this.getTarget() || (e instanceof Mob m && m.getTarget() == this);
     }
 

@@ -57,8 +57,8 @@ public class WhiteTigerAltarBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.LUWU, state, level, pos);
-        if (state.getValue(CAVERN)) this.cavern(level, pos);
+        if (state.getValue(CAVERN)) { this.cavern(level, pos); VermilionAltarBlock.waitTick(level, pos, this); }
+        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.LUWU, level.getBlockState(pos), level, pos);
     }
 
     /** 바위산 공동: 육오가 쓰러져 쉬는 동안 산신각 안에 서바이벌 플레이어가 들어서면 백호가 나타난다 (한 번의 쉼에 한 번). */

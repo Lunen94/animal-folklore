@@ -403,8 +403,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 this.setTarget(attacker);
                 return;
             }
-            level.getEntitiesOfClass(Player.class, new AABB(this.home).inflate(ARENA),
-                            p -> p.isAlive() && !p.isCreative() && !p.isSpectator())
+            level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(this.home).inflate(ARENA),
+                            p -> com.example.animalfolklore.standin.StandInEntity.counts(p))   // 서바이벌 플레이어 또는 시험용 대타
                     .stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(this))).ifPresent(this::setTarget);
         }
         if (this.getTarget() == null) {

@@ -57,8 +57,8 @@ public class AzureDragonAltarBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.RAIJU, state, level, pos);
-        if (state.getValue(SKY)) this.sky(level, pos);
+        if (state.getValue(SKY)) { this.sky(level, pos); VermilionAltarBlock.waitTick(level, pos, this); }
+        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.RAIJU, level.getBlockState(pos), level, pos);
     }
 
     /** 회오리 산 고원: 라이주가 쓰러져 쉬는 동안 정자(반경 12)에 서바이벌 플레이어가 다가오면 동쪽 하늘 구름 속에서 청룡이 나타난다 (한 번의 쉼에 한 번). */

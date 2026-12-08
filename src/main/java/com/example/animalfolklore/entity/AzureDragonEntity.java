@@ -471,10 +471,17 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                     && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
                 this.setTarget(attacker);
             } else {
-                this.arenaPlayers(level).stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(this))).ifPresent(this::setTarget);
+                this.arenaFoes(level).stream().min(Comparator.comparingDouble(p -> p.distanceToSqr(this))).ifPresent(this::setTarget);
             }
         }
         this.idleTicks = this.getTarget() == null ? this.idleTicks + 1 : 0;
+    }
+
+    /** 싸움터의 상대: 서바이벌 플레이어와 시험용 대타. */
+    private List<net.minecraft.world.entity.LivingEntity> arenaFoes(ServerLevel level) {
+        List<net.minecraft.world.entity.LivingEntity> out = new java.util.ArrayList<>(this.arenaPlayers(level));
+        for (var s : level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, this.getBoundingBox().inflate(96.0), e -> e.isAlive() && this.inArena(e))) out.add(s);
+        return out;
     }
 
     private List<Player> arenaPlayers(ServerLevel level) {

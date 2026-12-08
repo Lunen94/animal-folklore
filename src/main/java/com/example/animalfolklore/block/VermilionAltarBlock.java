@@ -58,10 +58,21 @@ public class VermilionAltarBlock extends Block {
         com.example.animalfolklore.midboss.MidbossLair.randomTick(state, level, pos);
     }
 
+    /** 사방신 제단 공용: 중간보스가 쉬고 사방신이 아직 안 나왔으면 2초 뒤에 다시 살핀다 (중간보스 자리의 1분짜리 쉼 틱보다 먼저 잡아 둔다). */
+    static void waitTick(ServerLevel level, BlockPos pos, Block block) {
+        BlockState s = level.getBlockState(pos);
+        if (!s.is(block) || !s.hasProperty(com.example.animalfolklore.midboss.MidbossLair.LAIR)) return;
+        if (s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) return;
+        for (var p : s.getProperties()) {
+            if (p.getName().equals("risen") && Boolean.TRUE.equals(s.getValue(p))) return;
+        }
+        level.scheduleTick(pos, block, 40);
+    }
+
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.BIFANG, state, level, pos);
-        if (state.getValue(NEST)) this.nest(level, pos);
+        if (state.getValue(NEST)) { this.nest(level, pos); waitTick(level, pos, this); }   // 쉬는 동안 2초마다 살핀다 (긴 쉼 틱보다 먼저 잡아 둔다)
+        com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.BIFANG, level.getBlockState(pos), level, pos);
     }
 
     /** 새 화산: 필방이 쓰러져 쉬는 동안 분화구에 서바이벌 플레이어가 들어서면 주작이 용암 호수에서 솟아오른다 (한 번의 쉼에 한 번). */
