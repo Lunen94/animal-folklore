@@ -151,8 +151,7 @@ public class AzureDragonIslandPiece extends StructurePiece {
         for (int i = 0; i < kinds.length; i++) {
             int dy = (int) Math.round(h * (0.08 + 0.86 * i / (kinds.length - 1.0)));
             double rr = this.stemR(dy) + LEDGE_W / 2.0 + 1, an = a[Math.min(dy, h)];
-            boolean flyer = kinds[i].equals("wyvern") || kinds[i].equals("roc");   // 큰 날짐승은 길 바깥 하늘에서 맴돈다
-            if (flyer) { rr += LEDGE_W + 10; dy += 4; }
+            // 와이번·로크도 넓어진 길 위에 앉아 있다가 사람이 오면 날아오른다 (허공에 두면 앉은 채 내려앉아 땅까지 떨어진다)
             this.spawn(level, chunkBox, kinds[i], (int) Math.round(Math.cos(an) * rr), dy + 1, (int) Math.round(Math.sin(an) * rr));
         }
     }
