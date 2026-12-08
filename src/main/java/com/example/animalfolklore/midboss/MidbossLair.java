@@ -96,7 +96,7 @@ public final class MidbossLair {
                     level.setBlock(pos, state.setValue(LAIR, AWAKE), Block.UPDATE_CLIENTS);
                 } else {
                     if (kind == Kind.ASPIDOCHELONE) islandHeart(level, pos, true);   // 잠든 섬은 멀리서도 보이게 미리 띄워 둔다
-                    Player p = trigger(kind, level, pos);
+                    net.minecraft.world.entity.LivingEntity p = trigger(kind, level, pos);
                     if (p != null && summon(kind, level, pos, p)) {
                         level.setBlock(pos, state.setValue(LAIR, AWAKE), Block.UPDATE_CLIENTS);
                     }
@@ -132,12 +132,12 @@ public final class MidbossLair {
     // ------------------------------------------------------------------ 영역
 
     private static boolean survival(Entity e) {
-        return e instanceof Player p && !p.isCreative() && !p.isSpectator() && p.isAlive();
+        return com.example.animalfolklore.standin.StandInEntity.counts(e);   // 서바이벌 플레이어 또는 시험용 대타
     }
 
     /** 영역 기준점과 반경 안의 서바이벌 플레이어. */
-    private static @Nullable Player near(ServerLevel level, Vec3 c, double r, double below, double above) {
-        for (Player p : level.players()) {
+    private static @Nullable net.minecraft.world.entity.LivingEntity near(ServerLevel level, Vec3 c, double r, double below, double above) {
+        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, c, r, Math.max(below, above))) {
             if (!survival(p)) continue;
             double dx = p.getX() - c.x, dz = p.getZ() - c.z;
             if (dx * dx + dz * dz <= r * r && p.getY() >= c.y - below && p.getY() <= c.y + above) return p;
@@ -150,7 +150,7 @@ public final class MidbossLair {
         return level.getBlockState(a).getBlock() instanceof com.example.animalfolklore.block.MidbossNestBlock;
     }
 
-    private static @Nullable Player trigger(Kind kind, ServerLevel level, BlockPos a) {
+    private static @Nullable net.minecraft.world.entity.LivingEntity trigger(Kind kind, ServerLevel level, BlockPos a) {
         if (standalone(level, a)) return near(level, Vec3.atCenterOf(a), 40, 16, 48);   // 둥지 둘레 40칸
         return switch (kind) {
             // 화산 둥지 (반경 56)가 보이는 곳까지 오면 제단 위에 앉아 있다
@@ -205,7 +205,7 @@ public final class MidbossLair {
         return found.isEmpty() ? null : found.get(0);
     }
 
-    private static boolean summon(Kind kind, ServerLevel level, BlockPos a, Player who) {
+    private static boolean summon(Kind kind, ServerLevel level, BlockPos a, net.minecraft.world.entity.LivingEntity who) {
         if (standalone(level, a)) {   // 둥지 돌 위에 나타나 다가온 플레이어를 바라본다
             Vec3 at = Vec3.atBottomCenterOf(a.above());
             float yaw = (float) (Math.atan2(-(who.getX() - at.x), who.getZ() - at.z) * 180.0 / Math.PI);
@@ -267,7 +267,7 @@ public final class MidbossLair {
     }
 
     /** 정자 남쪽의 잠든 섬을 깨운다. 섬이 없으면 하나 띄운다. */
-    private static boolean wakeTurtle(ServerLevel level, BlockPos a, Player who) {
+    private static boolean wakeTurtle(ServerLevel level, BlockPos a, net.minecraft.world.entity.LivingEntity who) {
         BlockPos heart = islandHeart(level, a, true);
         if (heart == null) return false;
         AspidochelonEntity turtle = SleepingIsland.wakeAt(level, heart);

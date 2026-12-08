@@ -1720,5 +1720,8 @@
   "bestiary.animalfolklore.place.9": "아스피도켈론 — 따뜻한 바다의 잠든 섬",
   "bestiary.animalfolklore.place.10": "육오 — 높은 봉우리의 산신각 마당",
   "bestiary.animalfolklore.place.11": "라이주 — 강·늪 위의 하늘섬",
-  "bestiary.animalfolklore.section.0": "몹"
+  "bestiary.animalfolklore.section.0": "몹",
+  "entity.animalfolklore.stand_in": "대타",
+  "item.animalfolklore.stand_in_spawn_egg": "대타 생성 알",
+  "bestiary.animalfolklore.hint.stand_in": "시험용 대타: 서바이벌 플레이어처럼 중간보스·사방신 등장 판정을 낸다"
 }

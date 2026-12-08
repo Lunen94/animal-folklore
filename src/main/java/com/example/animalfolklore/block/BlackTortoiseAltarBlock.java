@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -117,10 +118,9 @@ public class BlackTortoiseAltarBlock extends Block {
 
     /** 물이 빠진 가운데 방에 서바이벌 플레이어가 들어서면 현무가 북쪽 연못에서 솟아오른다 (한 번의 쉼에 한 번). */
     private void rise(BlockState s, ServerLevel level, BlockPos pos) {
-        Player who = null;
+        net.minecraft.world.entity.LivingEntity who = null;
         int r = BlackTortoiseTemplePiece.R;
-        for (Player p : level.players()) {
-            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
             double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
             if (dx * dx + dz * dz <= (r - 2) * (r - 2) && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + BlackTortoiseTemplePiece.H) { who = p; break; }
         }

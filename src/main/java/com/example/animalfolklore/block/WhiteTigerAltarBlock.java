@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -70,9 +71,8 @@ public class WhiteTigerAltarBlock extends Block {
             return;
         }
         if (s.getValue(RISEN)) return;
-        Player who = null;
-        for (Player p : level.players()) {
-            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+        net.minecraft.world.entity.LivingEntity who = null;
+        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
             double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
             if (Math.abs(dx) <= 7.5 && dz >= -2 && dz <= 9 && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + 12) { who = p; break; }
         }

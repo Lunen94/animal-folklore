@@ -53,7 +53,7 @@ public final class Den {
         int stage = state.getValue(MidbossLair.LAIR);
         switch (stage) {
             case MidbossLair.READY -> {
-                Player p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : kind <= 3 ? 30 : RADIUS);   // 위그드라실 홀·사흉의 동굴은 안에 들어와야 깨어난다
+                net.minecraft.world.entity.LivingEntity p = near(level, Vec3.atCenterOf(pos), kind == 6 || kind == 7 ? 22 : kind <= 3 ? 30 : RADIUS);   // 위그드라실 홀·사흉의 동굴은 안에 들어와야 깨어난다
                 if (p != null && kind <= 3 && p.getY() > pos.getY() + 30) p = null;   // 사흉: 사당·계단 위쪽에선 아직 깨지 않는다
                 if (p != null && kind == 8 && (p.getY() < pos.getY() - 2 || p.getY() > pos.getY() + 10)) p = null;   // 펜리르: 부두 광장에 올라와야
                 if (p != null && kind == 9 && (p.getY() < pos.getY() || Vec3.atCenterOf(pos).distanceTo(p.position()) > 26)) p = null;   // 헬: 갑판에 올라와야
@@ -79,9 +79,8 @@ public final class Den {
         }
     }
 
-    private static Player near(ServerLevel level, Vec3 c, int radius) {
-        for (Player p : level.players()) {
-            if (p.isCreative() || p.isSpectator() || !p.isAlive()) continue;
+    private static net.minecraft.world.entity.LivingEntity near(ServerLevel level, Vec3 c, int radius) {
+        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, c, radius, 48)) {   // 서바이벌 플레이어 또는 대타
             double dx = p.getX() - c.x, dz = p.getZ() - c.z;
             if (dx * dx + dz * dz <= radius * radius && Math.abs(p.getY() - c.y) <= 48) return p;
         }

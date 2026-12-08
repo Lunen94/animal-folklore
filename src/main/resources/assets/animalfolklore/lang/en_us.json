@@ -1720,5 +1720,8 @@
   "bestiary.animalfolklore.place.9": "Aspidochelone — sleeping islands in warm seas",
   "bestiary.animalfolklore.place.10": "Luwu — mountain shrine yards on high peaks",
   "bestiary.animalfolklore.place.11": "Raiju — sky islands above rivers and swamps",
-  "bestiary.animalfolklore.section.0": "Creatures"
+  "bestiary.animalfolklore.section.0": "Creatures",
+  "entity.animalfolklore.stand_in": "Stand-in",
+  "item.animalfolklore.stand_in_spawn_egg": "Stand-in Spawn Egg",
+  "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers"
 }
