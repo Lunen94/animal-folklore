@@ -58,6 +58,7 @@ MANUAL = {
     "qiongqi": ("바람 부는 언덕의 봉인 사당 아래", "beneath a sealed shrine on windswept hills"),
     "taowu": ("악지의 봉인 사당 아래", "beneath a sealed shrine in badlands"),
     "taotie": ("사바나·평원의 봉인 사당 아래", "beneath a sealed shrine in savannas and plains"),
+    "stand_in": ("시험용 대타: 서바이벌 플레이어처럼 중간보스·사방신 등장 판정을 낸다", "Test stand-in: counts as a survival player for boss triggers"),
     "humbaba": ("오래된 타이가·어두운 숲을 지키며 돌아다님", "roams and guards old taigas and dark forests"),
     "garuda": ("정글의 보금자리", "a den in jungles"),
     "shun": ("사흉의 증표 넷을 지니고 하늘 아래 서면", "comes down when you carry all four tokens of the Four Perils"),

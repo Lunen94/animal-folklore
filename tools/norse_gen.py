@@ -261,14 +261,7 @@ if __name__ == "__main__" and "--bosses" in sys.argv:
 # ================================================================== 토르·오딘·슬레이프니르, 신들의 물건, 왕좌, 구조물 셋
 def gods():
     from wfolk_gen import humanoid as hum
-    T = Tex(64, 64, 9701)                                                           # 토르: 붉은 수염, 날개 투구, 망치 (DVERGR 뼈대)
-    skin, red, mail = (220, 170, 130), (190, 70, 30), (150, 150, 160)
-    hum(T, skin, eyes((60, 120, 200), 3), (190, 70, 30), mail, tone(mail, -20), (180, 40, 40), skin, (90, 70, 50), (60, 40, 30), belt=(200, 170, 60))
-    paint(T, 0, 32, 8, 8, 1, lambda k, x, y, w, h: None if (k == "north" and y == 0 and x in (2, 5)) else noise(red, x, y, 3, -24))
-    paint(T, 18, 32, 9, 2, 9, lambda k, x, y, w, h: (230, 230, 240) if (k in ("west", "east") and y == 0) else noise(mail, x, y))
-    paint(T, 56, 32, 1, 10, 1, lambda k, x, y, w, h: (120, 80, 40))
-    paint(T, 0, 44, 4, 3, 3, lambda k, x, y, w, h: (170, 200, 230) if (x + y) % 3 == 0 else (110, 120, 140))
-    save(T, "thor")
+    import thor_gen                                                                 # 토르: 전용 모델·텍스처 (tools/thor_gen.py)
     import fenrir_hel_gen; fenrir_hel_gen.odin()                                    # 오딘: 전용 모델 (fenrir_hel_gen.py)
     T = Tex(128, 64, 9703)                                                          # 슬레이프니르: 잿빛 말, 흰 갈기, 룬 무늬
     coat, mane = (150, 150, 156), (236, 236, 240)

@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -249,6 +249,28 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 PartDefinition spear = rArm.addOrReplaceChild("spear", CubeListBuilder.create().texOffs(60, 0).addBox(-0.5f, -20, -0.5f, 1, 28, 1), PartPose.offsetAndRotation(-1, 9, -1, 0.55f, 0, 0));
                 spear.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(40, 0).addBox(-2, -1, -0.5f, 4, 1, 1), PartPose.offset(0, -20, 0));
                 spear.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(32, 0).addBox(-0.5f, -6, -1.5f, 1, 6, 3), PartPose.offset(0, -21, 0));
+            }
+            case THOR -> {   // 토르: 날개 투구, 층층이 흘러내린 붉은 수염, 두 자락으로 나부끼는 붉은 망토와 둥근 망토 고리, 넓은 힘의 띠(메긴기외르드)와 둥근 금 버클, 가죽 팔목 보호대, 묠니르
+                PartDefinition helm = head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.6f, -4.5f, 9, 3, 9), PartPose.ZERO);
+                for (int sd = -1; sd <= 1; sd += 2) {
+                    PartDefinition wing = helm.addOrReplaceChild(sd < 0 ? "wing_r" : "wing_l", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, -5, 0, 1, 5, 4),
+                            PartPose.offsetAndRotation(sd * 4.6f, -6.5f, -1.5f, 0.35f, 0, sd * 0.25f));
+                    wing.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(46, 32).addBox(-0.5f, -3, 0, 1, 3, 3), PartPose.offsetAndRotation(0, -4.5f, 1.5f, 0.5f, 0, 0));
+                }
+                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(0, 44).addBox(-4, 0, -1, 8, 4, 2), PartPose.offset(0, -3, -4.4f));          // 볼까지 덮은 수염
+                head.addOrReplaceChild("beard_mid", CubeListBuilder.create().texOffs(20, 44).addBox(-3, 0, -1, 6, 3, 2), PartPose.offsetAndRotation(0, 1, -4.4f, 0.12f, 0, 0));   // 턱 아래로
+                head.addOrReplaceChild("beard_tip", CubeListBuilder.create().texOffs(36, 44).addBox(-1.5f, 0, -1, 3, 2, 2), PartPose.offsetAndRotation(0, 3.8f, -4.1f, 0.2f, 0, 0));
+                head.addOrReplaceChild("moustache", CubeListBuilder.create().texOffs(46, 44).addBox(-3, 0, -0.5f, 6, 1, 1), PartPose.offset(0, -3.4f, -5.2f));
+                PartDefinition cape = body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(0, 50).addBox(-5, 0, 0, 10, 10, 1), PartPose.offsetAndRotation(0, 0.2f, 2.2f, 0.1f, 0, 0));
+                cape.addOrReplaceChild("cape_low", CubeListBuilder.create().texOffs(22, 50).addBox(-5.5f, 0, 0, 11, 10, 1), PartPose.offsetAndRotation(0, 10, 0, 0.15f, 0, 0));
+                for (int sd = -1; sd <= 1; sd += 2)
+                    body.addOrReplaceChild(sd < 0 ? "clasp_r" : "clasp_l", CubeListBuilder.create().texOffs(46, 50).addBox(-1.5f, -1.5f, -0.5f, 3, 3, 1), PartPose.offset(sd * 3.0f, 1.5f, -2.4f));
+                PartDefinition belt = body.addOrReplaceChild("belt", CubeListBuilder.create().texOffs(32, 0).addBox(-4.5f, 0, -2.5f, 9, 2, 5), PartPose.offset(0, 9, 0));
+                belt.addOrReplaceChild("buckle", CubeListBuilder.create().texOffs(46, 50).addBox(-1.5f, -1.5f, -0.5f, 3, 3, 1), PartPose.offset(0, 1, -2.7f));
+                rArm.addOrReplaceChild("bracer", CubeListBuilder.create().texOffs(32, 7).addBox(-3.5f, 5.5f, -2.5f, 5, 4, 5), PartPose.ZERO);
+                root.getChild("left_arm").addOrReplaceChild("bracer", CubeListBuilder.create().texOffs(32, 7).mirror().addBox(-1.5f, 5.5f, -2.5f, 5, 4, 5), PartPose.ZERO);
+                PartDefinition ham = rArm.addOrReplaceChild("hammer", CubeListBuilder.create().texOffs(60, 32).addBox(-0.5f, -5, -0.5f, 1, 10, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
+                ham.addOrReplaceChild("hammer_head", CubeListBuilder.create().texOffs(46, 38).addBox(-2.5f, -1.5f, -1.5f, 5, 3, 3), PartPose.offset(0, -5, 0));
             }
             case HEL_WARRIOR -> {   // 헬의 망자 전사: 녹슨 투구와 칼, 해진 갑옷
                 body.addOrReplaceChild("rags", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 6, 5), PartPose.offset(0, 9, 0));

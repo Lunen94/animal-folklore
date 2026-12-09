@@ -21,20 +21,11 @@ def plate(x0, y0, x1, y1, rim=True):
 plate(16, 20, 40, 32)
 for i, (x, y) in enumerate(((22, 21), (21, 22), (22, 23), (21, 24), (22, 25), (21, 26))):
     px[x, y] = BLUE + (255,)
-for x in range(16, 40): px[x, 27] = GOLD + (255,)    # 허리띠 (메긴기외르드)
+
 # 팔 (40,16)~(56,32): 아래팔 보호대
 plate(40, 26, 56, 32)
 # 다리 (0,16)~(16,32): 정강이받이
 plate(0, 24, 16, 32)
-# 머리 (0,0)~(32,16): 위쪽 줄은 투구, 옆면 위에 흰 날개
-for x in range(0, 32):
-    for y in range(0, 10):
-        if y < 8 or (8 <= x < 32 and y < 9):
-            if 8 <= x < 16 and y < 8: px[x, y] = (STEEL if (x + y) % 3 else LIGHT) + (255,)   # 정수리
-            elif y >= 8 and y < 10: px[x, y] = (DARK if y == 9 else STEEL) + (255,)        # 이마 띠
-for x0 in (0, 16):   # 옆면(오른쪽 0~8, 왼쪽 16~24)의 위쪽에 날개
-    for x in range(x0 + 1, x0 + 7):
-        for y in range(8, 11):
-            if (x - x0) + (y - 8) * 2 < 8: px[x, y] = (240, 240, 244, 255)
+# 머리·투구·날개는 모델의 투구 부품이 맡는다 (텍스처 머리는 그대로)
 im.save(os.path.join(T, "thor_armored.png"))
 print("ok")
