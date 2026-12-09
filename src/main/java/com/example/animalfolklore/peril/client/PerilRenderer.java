@@ -25,6 +25,11 @@ public class PerilRenderer<T extends Mob> extends MobRenderer<T, PerilRenderStat
     }
 
     @Override
+    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T e) {
+        return e.getBoundingBox().inflate(e.getBbWidth() * 4.0);   // 긴 몸(요르문간드)이 판정 상자 밖까지 뻗어도 잘리지 않게
+    }
+
+    @Override
     public PerilRenderState createRenderState() {
         return new PerilRenderState();
     }

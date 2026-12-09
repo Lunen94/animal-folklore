@@ -13,80 +13,44 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * 요르문간드 모델 (텍스처 128x128): 땅을 길게 기어가는 세계뱀. 목을 높이 쳐든 머리 뒤로 굵은 몸통이 마디마디 이어져 S자로 굽이치며
- * 꼬리로 갈수록 가늘어지고, 꼬리 끝에 붉은 갈퀴. 검푸른 비늘, 금빛 배, 마디마다 끝이 붉은 가시, 뒤로 휜 붉은 뿔과 볏, 보석 박힌 관.
+ * 요르문간드 모델 (텍스처 128x128): 땅을 길게 기어가는 세계뱀. 이무기처럼 몸 중심선을 매 프레임 이어진 곡선으로 계산하고,
+ * 마디마다 그 곡선의 점과 점 사이를 잇는다 (각도·길이를 맞추므로 마디 사이가 벌어지거나 꺾여 보이지 않는다).
+ * 목은 코브라처럼 S자로 솟아 머리를 들고, 몸통은 머리에서 꼬리로 흘러가는 물결로 좌우로 굽이치며 꼬리로 갈수록 가늘어진다.
+ * 검푸른 비늘, 금빛 배, 마디마다 끝이 붉은 가시, 뒤로 휜 붉은 뿔과 볏, 보석 박힌 관, 꼬리 끝 붉은 갈퀴.
  * 자세: 0 기어감 · 1 홍수(높이 일으킴) · 2 잠수(용암 속) · 3 우로보로스(몸을 둥글게 말아 꼬리를 묾). 좌표계: Y=24 지면, 앞 -Z.
  */
 public class JormungandrModel extends EntityModel<PerilRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("jormungandr"), "main");
-    private static final int SEG = 14, NECK = 4;
-    private static final float SEG_LEN = 10.0f;
+    private static final int NECK = 5, BODY = 17, SEGS = NECK + BODY, N = SEGS + 1;
+    private static final float SEG = 10.0f, W = 8.0f;
 
-    private final ModelPart all, head, jaw;
-    private final ModelPart[] neck = new ModelPart[NECK];
-    private final ModelPart[] seg = new ModelPart[SEG];
+    private final ModelPart head, jaw, tail;
+    private final ModelPart[] segs = new ModelPart[SEGS];
 
     public JormungandrModel(ModelPart root) {
         super(root);
-        this.all = root.getChild("all");
-        ModelPart q = this.all;
-        for (int i = 0; i < SEG; i++) {
-            q = q.getChild("seg" + i);
-            this.seg[i] = q;
-        }
-        ModelPart p = this.seg[0];
-        for (int i = 0; i < NECK; i++) {
-            p = p.getChild("neck" + i);
-            this.neck[i] = p;
-        }
-        this.head = p.getChild("head");
+        for (int i = 0; i < SEGS; i++) this.segs[i] = root.getChild("seg" + i);
+        this.head = root.getChild("head");
         this.jaw = this.head.getChild("jaw");
+        this.tail = root.getChild("tail");
     }
-
-    private static void spikes(PartDefinition seg, int n, float len, float half) {
-        for (int k = 0; k < n; k++) {
-            float z = (k + 0.5f) * len / n;
-            seg.addOrReplaceChild("spike" + k, CubeListBuilder.create().texOffs(36, 56).addBox(-1.0f, -6.0f, -1.0f, 2.0f, 6.0f, 2.0f),
-                    PartPose.offsetAndRotation(0.0f, -half, z, -0.35f, 0.0f, 0.0f));
-        }
-    }
-
-    /** 마디 굵기: 앞 다섯은 8, 가운데 다섯은 6, 꼬리 쪽 넷은 4 (텍스처 자리가 셋). */
-    private static int width(int i) { return i < 5 ? 8 : i < 10 ? 6 : 4; }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
-        PartDefinition all = mesh.getRoot().addOrReplaceChild("all", CubeListBuilder.create(), PartPose.ZERO);
-        // 몸통: 머리 밑에서 시작해 뒤(+Z)로 마디마다 이어진다. 각 마디는 앞 마디의 끝에 붙어 바닥에 깔린다.
-        PartDefinition prev = all;
-        for (int i = 0; i < SEG; i++) {
-            int w = width(i);
-            int u = w == 8 ? 0 : w == 6 ? 40 : 76;
-            float y = i == 0 ? 24.0f - w / 2.0f : (width(i - 1) - w) / 2.0f;       // 바닥에 닿게: 굵기가 줄면 그만큼 내려 앉힌다
-            PartDefinition sg = prev.addOrReplaceChild("seg" + i, CubeListBuilder.create().texOffs(u, 96).addBox(-w / 2.0f, -w / 2.0f, 0.0f, w, w, SEG_LEN),
-                    PartPose.offset(0.0f, y, i == 0 ? -6.0f : SEG_LEN - 0.6f));
-            spikes(sg, 2, SEG_LEN, w / 2.0f);
-            prev = sg;
+        PartDefinition root = mesh.getRoot();
+        for (int i = 0; i < SEGS; i++) {
+            PartDefinition sg = root.addOrReplaceChild("seg" + i, CubeListBuilder.create().texOffs(0, 96).addBox(-W / 2, -W / 2, 0.0f, W, W, SEG), PartPose.ZERO);
+            for (int k = 0; k < 2; k++) {
+                sg.addOrReplaceChild("spike" + k, CubeListBuilder.create().texOffs(36, 56).addBox(-1.0f, -6.0f, -1.0f, 2.0f, 6.0f, 2.0f),
+                        PartPose.offsetAndRotation(0.0f, -W / 2, (k + 0.5f) * SEG / 2, 0.35f, 0.0f, 0.0f));
+            }
         }
-        // 꼬리 끝: 가는 마디 + 붉은 갈퀴
-        PartDefinition tail = prev.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(24, 72).addBox(-2.0f, -2.0f, 0.0f, 4.0f, 4.0f, 8.0f),
-                PartPose.offset(0.0f, 0.0f, SEG_LEN - 0.6f));
+        PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(24, 72).addBox(-2.0f, -2.0f, 0.0f, 4.0f, 4.0f, 8.0f), PartPose.ZERO);
         tail.addOrReplaceChild("fin", CubeListBuilder.create().texOffs(0, 72).addBox(-0.5f, -6.0f, 0.0f, 1.0f, 10.0f, 10.0f), PartPose.offset(0.0f, 0.0f, 7.0f));
-        // 목: 첫 마디 앞에서 솟아 머리를 앞으로 내민다 (각 마디는 위(-Y)로 뻗는다)
-        PartDefinition p = all.getChild("seg0");
-        float[][] pose = {{0, 1, 2, -0.55f}, {0, -10, 0, 0.2f}, {0, -10, 0, 0.3f}, {0, -10, 0, 0.35f}};
-        for (int i = 0; i < NECK; i++) {
-            float w = 6.0f - i * 0.4f;
-            PartDefinition n = p.addOrReplaceChild("neck" + i, CubeListBuilder.create().texOffs(40, 0).addBox(-w / 2, -10.0f, -w / 2, w, 10.0f, w),
-                    PartPose.offsetAndRotation(pose[i][0], pose[i][1], pose[i][2], pose[i][3], 0.0f, 0.0f));
-            n.addOrReplaceChild("nspike", CubeListBuilder.create().texOffs(36, 56).addBox(-1.0f, -6.0f, -1.0f, 2.0f, 6.0f, 2.0f),
-                    PartPose.offsetAndRotation(0.0f, -5.0f, w / 2, 1.2f, 0.0f, 0.0f));
-            p = n;
-        }
         // 머리: 길쭉한 머리뼈, 주둥이, 벌어지는 아래턱과 독니, 뒤로 휜 뿔 둘, 볏, 이마의 관과 보석
-        PartDefinition head = p.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, -8.0f, -8.0f, 10.0f, 8.0f, 12.0f)
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, -8.0f, -8.0f, 10.0f, 8.0f, 12.0f)
                         .texOffs(44, 32).addBox(-3.0f, -6.0f, -16.0f, 6.0f, 4.0f, 8.0f),
-                PartPose.offsetAndRotation(0.0f, -9.0f, 0.0f, -0.45f, 0.0f, 0.0f));
+                PartPose.ZERO);
         PartDefinition jaw = head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(72, 32).addBox(-3.0f, 0.0f, -8.0f, 6.0f, 2.0f, 8.0f), PartPose.offset(0.0f, -2.0f, -8.0f));
         for (int s = -1; s <= 1; s += 2) {
             head.addOrReplaceChild("fang" + (s < 0 ? "r" : "l"), CubeListBuilder.create().texOffs(100, 32).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 4.0f, 1.0f),
@@ -105,41 +69,91 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
         return LayerDefinition.create(mesh, 128, 128);
     }
 
+    /** 마디 굵기 배율: 목 1.0 → 몸통 앞 1.0 → 꼬리 끝 0.35. */
+    private static float girth(int i) {
+        if (i <= NECK) return 0.9f + 0.1f * i / NECK;
+        return 1.0f - 0.65f * (i - NECK) / (float) BODY;
+    }
+
+    private static float[] bezier(float[] a, float[] b, float[] c, float[] d, float t) {
+        float u = 1 - t, A = u * u * u, B = 3 * u * u * t, C = 3 * u * t * t, D = t * t * t;
+        return new float[]{A * a[0] + B * b[0] + C * c[0] + D * d[0], A * a[1] + B * b[1] + C * c[1] + D * d[1], A * a[2] + B * b[2] + C * c[2] + D * d[2]};
+    }
+
+    /** 몸 중심선의 점들 (0 = 머리 밑, N-1 = 꼬리 끝). */
+    private static float[][] points(PerilRenderState s) {
+        float[][] p = new float[N][];
+        float t = s.ageInTicks, move = Math.min(1.0f, s.walkAnimationSpeed);
+        if (s.mode == 3) {   // 우로보로스: 몸 전체가 땅 위에서 거의 한 바퀴 원을 그리고, 머리가 꼬리 끝을 문다
+            float arc = (float) (Math.PI * 2 * 0.9);
+            float r = SEGS * SEG / arc;
+            for (int i = 0; i < N; i++) {
+                float a = arc * i / SEGS;
+                p[i] = new float[]{r * Mth.sin(a), 24.0f - W * girth(i) / 2, r - r * Mth.cos(a)};
+            }
+            return p;
+        }
+        // 목: 땅에 닿은 밑동에서 코브라처럼 S자로 솟아 머리를 앞으로 내민다
+        float lift = s.mode == 1 ? 16.0f : 0.0f;
+        float look = Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD * 0.6f;
+        float sway = Mth.sin(t * 0.06f);
+        float[] top = {sway * 3.0f, -18.0f - lift, -18.0f - lift * 0.3f};
+        float[] c1 = {sway * 1.5f, -4.0f - lift * 0.5f, -6.0f};
+        float[] c2 = {0.0f, 18.0f, -16.0f};
+        float[] base = {0.0f, 24.0f - W / 2, 2.0f};
+        for (int i = 0; i <= NECK; i++) {
+            float[] q = bezier(top, c1, c2, base, i / (float) NECK);
+            float k = 1.0f - i / (float) NECK;                       // 머리 쪽일수록 바라보는 쪽으로 더 돈다
+            float ca = Mth.cos(look * k), sa = Mth.sin(look * k), dz = q[2] - base[2];
+            p[i] = new float[]{q[0] * ca + dz * sa, q[1], base[2] + dz * ca - q[0] * sa};
+        }
+        // 몸통: 밑동에서 뒤로, 머리에서 꼬리로 흘러가는 물결을 따라 마디 길이를 지키며 이어 간다
+        float phase = t * (0.07f + move * 0.12f);
+        float x = 0.0f, z = base[2];
+        for (int j = 1; j <= BODY; j++) {
+            float amp = 0.32f + 0.18f * j / BODY;
+            float h = amp * (Mth.sin(phase - j * 0.55f) - Mth.sin(phase)) ;
+            x += Mth.sin(h) * SEG;
+            z += Mth.cos(h) * SEG;
+            int i = NECK + j;
+            p[i] = new float[]{x, 24.0f - W * girth(i) / 2, z};
+        }
+        if (s.mode == 2) for (float[] q : p) q[1] += 70.0f;   // 잠수: 용암 속으로
+        return p;
+    }
+
     @Override
     public void setupAnim(PerilRenderState s) {
         super.setupAnim(s);
-        float t = s.ageInTicks;
-        // 몸통: 머리에서 꼬리로 흘러가는 물결로 S자로 굽이친다 (마디마다 앞 마디 기준으로 꺾이므로 각도가 쌓인다)
-        float move = Math.min(1.0f, s.walkAnimationSpeed);
-        for (int i = 0; i < SEG; i++) {
-            this.seg[i].yRot = (i == 0 ? 0.0f : 0.28f + move * 0.08f) * Mth.sin(t * (0.07f + move * 0.12f) - i * 0.75f);
-            this.seg[i].xRot = 0.0f;
+        float[][] p = points(s);
+        for (int i = 0; i < SEGS; i++) {
+            aim(this.segs[i], p[i], p[i + 1], true);
+            float g = (girth(i) + girth(i + 1)) / 2;
+            this.segs[i].xScale = this.segs[i].yScale = g;
         }
-        // 목이 흔들리고 머리가 바라보는 쪽으로
-        float sway = Mth.sin(t * 0.06f);
-        for (int i = 0; i < NECK; i++) this.neck[i].zRot = sway * 0.05f * (i + 1);
-        this.neck[0].yRot = Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD * 0.5f;
-        this.head.yRot = Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD * 0.5f;
-        this.head.xRot += s.xRot * Mth.DEG_TO_RAD * 0.5f;
+        float[] dir = {p[0][0] - p[1][0], p[0][1] - p[1][1], p[0][2] - p[1][2]};
+        aim(this.head, p[0], new float[]{p[0][0] + dir[0], p[0][1] + dir[1], p[0][2] + dir[2]}, false);
+        this.head.yRot += Mth.PI;
+        this.head.xRot = -this.head.xRot;
+        this.head.y += 4.0f;   // 머리뼈 가운데가 목 중심선에 오게 (머리 상자는 밑동에서 위로 8)
+        if (s.mode != 3) this.head.xRot += 0.35f + s.xRot * Mth.DEG_TO_RAD * 0.4f;   // 고개를 숙여 앞을 내려다본다
         this.jaw.xRot = 0.15f + Mth.sin(s.attackTime * Mth.PI) * 0.8f + (s.hunting ? 0.25f : 0.0f);
-        switch (s.mode) {
-            case 1 -> {   // 홍수: 몸을 높이 일으키고 입을 크게 벌린다
-                this.neck[0].xRot -= 0.35f;
-                this.neck[1].xRot -= 0.25f;
-                this.head.xRot -= 0.4f;
-                this.jaw.xRot = 1.0f;
-            }
-            case 2 -> this.all.y += 70.0f;   // 잠수: 용암 속으로
-            case 3 -> {   // 우로보로스: 몸을 한 바퀴 둥글게 말고, 고개를 숙여 꼬리 끝을 문다
-                for (int i = 1; i < SEG; i++) this.seg[i].yRot = (float) (Math.PI * 2 / SEG) * 0.98f;
-                this.neck[0].xRot = 0.9f;
-                this.neck[1].xRot = 0.9f;
-                this.neck[2].xRot = 0.6f;
-                this.neck[3].xRot = 0.4f;
-                this.head.xRot = 0.6f;
-                this.jaw.xRot = 0.6f;
-            }
-            default -> {}
-        }
+        if (s.mode == 1) this.jaw.xRot = 1.0f;
+        if (s.mode == 3) this.jaw.xRot = 0.6f;
+        float[] last = p[N - 1], prev = p[N - 2];
+        aim(this.tail, last, new float[]{2 * last[0] - prev[0], 2 * last[1] - prev[1], 2 * last[2] - prev[2]}, false);
+        this.tail.xScale = this.tail.yScale = this.tail.zScale = 0.8f;
+    }
+
+    private static void aim(ModelPart part, float[] a, float[] b, boolean stretch) {
+        float dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+        float len = Mth.sqrt(dx * dx + dy * dy + dz * dz);
+        part.x = a[0];
+        part.y = a[1];
+        part.z = a[2];
+        part.xRot = (float) Math.asin(Mth.clamp(-dy / Math.max(1.0e-4f, len), -1.0f, 1.0f));
+        part.yRot = (float) Mth.atan2(dx, dz);
+        part.zRot = 0.0f;
+        if (stretch) part.zScale = len / SEG;
     }
 }
