@@ -19,12 +19,15 @@ import net.minecraft.util.Mth;
 public class KrakenModel extends EntityModel<KrakenRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("kraken"), "main");
     static final int ARMS = 8, SEGS = 4;
-    private final ModelPart mantle;
+    private final ModelPart mantle, beak;
+    /** 머리(외투막·눈·부리)는 0.8배로 줄이고, 촉수는 1.5배로 키운다. */
+    private static final float HEAD = 0.8f, ARM = 1.5f;
     private final ModelPart[][] arms = new ModelPart[ARMS][SEGS];
 
     public KrakenModel(ModelPart root) {
         super(root);
         this.mantle = root.getChild("mantle");
+        this.beak = root.getChild("beak");
         for (int i = 0; i < ARMS; i++) {
             ModelPart p = root.getChild("arm" + i);
             for (int j = 0; j < SEGS; j++) {
@@ -69,8 +72,10 @@ public class KrakenModel extends EntityModel<KrakenRenderState> {
         float t = s.ageInTicks;
         this.mantle.xRot = -0.35f + Mth.sin(t * 0.06f) * 0.05f;
         float pulse = s.cast == KrakenEntity.INK ? 1.12f : 1.0f + Mth.sin(t * 0.12f) * 0.02f;
-        this.mantle.xScale = pulse;
-        this.mantle.zScale = pulse;
+        this.mantle.xScale = pulse * HEAD;
+        this.mantle.zScale = pulse * HEAD;
+        this.mantle.yScale = HEAD;
+        this.beak.xScale = this.beak.yScale = this.beak.zScale = HEAD;
         for (int i = 0; i < ARMS; i++) {
             float ph = i * 0.9f;
             // 앞쪽 촉수(0, 1, 7)는 배를 휘감고, 내려치기 때 크게 휘두른다
@@ -89,6 +94,8 @@ public class KrakenModel extends EntityModel<KrakenRenderState> {
                 if (front && s.cast == KrakenEntity.SQUEEZE) x -= 0.25f;
                 p.xRot = x;
             }
+            ModelPart base = this.arms[i][0];
+            base.xScale = base.yScale = base.zScale = ARM;
         }
     }
 }
