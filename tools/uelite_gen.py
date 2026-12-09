@@ -193,12 +193,9 @@ def garm():
             if y >= 1 or (y == 0 and x in (2, 3, 4)): return blood(x, y, 11) if y < 7 or drip(x, y, 0, 12) else fur(dark, x, y, 13)
         if k == "bottom": return blood(x, y, 14, 0.4) if y < 4 else fur(dark, x, y, 15)
         if k in ("west", "east"):
-            if 2 <= y <= 7 and x >= 1:
-                rib = x % 2 == 1
-                c = (98, 94, 92) if rib else (30, 28, 31)
-                front = (x <= 2) if k == "west" else (x >= w - 3)
-                if front and y >= 4: return blood(x, y, 16, 0.3)
-                return soft(c, x, y, 5, 2.0, 17)
+            front = (x <= 2) if k == "west" else (x >= w - 3)
+            if front and 3 <= y <= 7: return blood(x, y, 16, 0.3)
+            if 3 <= y <= 6 and x % 3 == 1 and vnoise(x, y, 2.0, 17) > 0.35: return pt(ash, 9)   # 가죽 밑으로 살짝 비치는 갈비뼈 (줄무늬처럼 보이지 않게 드문드문)
             if y >= 8: return fur(dark, x, y, 18)
         return fur(ash, x, y, 19, k)
     paint(T, 0, 0, 7, 9, 8, chest)
