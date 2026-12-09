@@ -1749,5 +1749,7 @@
   "bestiary.animalfolklore.hint.hrymr": "around Naglfar",
   "bestiary.animalfolklore.hint.modgudr": "by the bridge to Helheim",
   "bestiary.animalfolklore.hint.hel_demon": "small demons of Helheim",
-  "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers"
+  "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers",
+  "block.animalfolklore.sail_cloth": "Sail Cloth",
+  "block.animalfolklore.red_sail_cloth": "Red Sail Cloth"
 }

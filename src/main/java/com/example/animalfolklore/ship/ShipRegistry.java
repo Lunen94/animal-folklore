@@ -21,6 +21,14 @@ public final class ShipRegistry {
     public static final DeferredBlock<ShipHelmBlock> SHIP_HELM = ModBlocks.BLOCKS.registerBlock("ship_helm", ShipHelmBlock::new,
             p -> p.mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
 
+    /** 돛천: 양털 대신 돛에 쓰는 거친 무명 천 (흰 천·붉은 천). 바람이 비치지 않는 보통 블록이다. */
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SAIL_CLOTH = ModBlocks.BLOCKS.registerSimpleBlock("sail_cloth",
+            p -> p.mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.WOOL).ignitedByLava());
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> RED_SAIL_CLOTH = ModBlocks.BLOCKS.registerSimpleBlock("red_sail_cloth",
+            p -> p.mapColor(MapColor.COLOR_RED).strength(0.8f).sound(SoundType.WOOL).ignitedByLava());
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("sail_cloth", SAIL_CLOTH);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> RED_SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("red_sail_cloth", RED_SAIL_CLOTH);
+
     /** 배 캡슐: 미리 지어 둔 배 셋. 쓰면 배가 되고, 배를 접으면 다시 캡슐이 된다. */
     public static final DeferredItem<ShipCapsuleItem> SAILBOAT_CAPSULE = ModItems.ITEMS.registerItem("sailboat_capsule",
             p -> new ShipCapsuleItem(p, "sailboat"), p -> p.stacksTo(1));
@@ -57,7 +65,7 @@ public final class ShipRegistry {
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS || event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(SAILBOAT_CAPSULE); event.accept(SHIP_CANNON_ITEM); event.accept(CANNONBALL); event.accept(GALLEON_CAPSULE); event.accept(TURTLE_SHIP_CAPSULE);
+            event.accept(SAILBOAT_CAPSULE); event.accept(SAIL_CLOTH_ITEM); event.accept(RED_SAIL_CLOTH_ITEM); event.accept(SHIP_CANNON_ITEM); event.accept(CANNONBALL); event.accept(GALLEON_CAPSULE); event.accept(TURTLE_SHIP_CAPSULE);
         }
     }
 }

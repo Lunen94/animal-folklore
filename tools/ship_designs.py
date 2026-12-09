@@ -65,7 +65,7 @@ class Ship:
             for x in range(-half(z), half(z) + 1):
                 self.put(x, depth + 1, z, rim)
 
-    def sail(self, x0, x1, y0, y1, z, color="white_wool", stripe=None, bulge=True):
+    def sail(self, x0, x1, y0, y1, z, color="animalfolklore:sail_cloth", stripe=None, bulge=True):
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
                 mid = bulge and (x0 < x < x1) and (y0 < y < y1)
@@ -170,11 +170,11 @@ def galleon():
                 s.put(x, D + 2, z, S("dark_oak_fence", north="false", south="false", east="false", west="false", waterlogged="false"))
     # 돛대 셋 + 돛 (흰 돛에 붉은 띠)
     s.mast(-1, D + 1, D + 15)
-    s.sail(-4, 4, D + 4, D + 9, 0, stripe="red_wool")
+    s.sail(-4, 4, D + 4, D + 9, 0, stripe="animalfolklore:red_sail_cloth")
     s.sail(-3, 3, D + 11, D + 14, 0)
     s.put(0, D + 16, -1, S("red_wool"))
     s.mast(-7, D + 2, D + 12)
-    s.sail(-3, 3, D + 4, D + 8, -6, stripe="red_wool")
+    s.sail(-3, 3, D + 4, D + 8, -6, stripe="animalfolklore:red_sail_cloth")
     s.sail(-2, 2, D + 10, D + 11, -6)
     s.mast(9, D + 5, D + 13)
     s.sail(-2, 2, D + 7, D + 11, 10)
@@ -351,7 +351,7 @@ def preview(ships, out):
                   "spruce_fence": (114, 84, 48), "spruce_slab": (114, 84, 48), "barrel": (134, 100, 58), "polished_blackstone": (54, 49, 57),
                   "green_terracotta": (76, 83, 42), "cyan_terracotta": (86, 91, 91), "blue_terracotta": (74, 59, 91), "black_terracotta": (37, 22, 16),
                   "yellow_wool": (248, 197, 39), "iron_bars": (150, 150, 150), "ship_helm": (200, 150, 60), "dark_oak_door": (66, 43, 20),
-                  "red_wool": (160, 39, 34), "white_terracotta": (209, 178, 161)})
+                  "red_wool": (160, 39, 34), "white_terracotta": (209, 178, 161), "sail_cloth": (232, 226, 208), "red_sail_cloth": (172, 46, 40)})
     imgs = []
     for name, s in ships:
         bl = {(x + 20, y, 20 - z if False else z + 20): (n, p, None) for (x, y, z), (n, p) in s.b.items() if n != "minecraft:air"}

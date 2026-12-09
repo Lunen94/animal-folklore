@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "animalfolklore:sail_cloth",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "animalfolklore:red_sail_cloth",
+    "count": 1
+  }
+}
