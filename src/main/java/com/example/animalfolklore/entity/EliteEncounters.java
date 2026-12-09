@@ -128,7 +128,10 @@ public final class EliteEncounters {
                     Where.SURFACE, true, false, PER_DAY, p -> true),
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.WYVERN, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
                     "stony_peaks", "jagged_peaks", "frozen_peaks", "snowy_slopes", "grove", "savanna_plateau", "old_growth_pine_taiga"),
-                    Where.SURFACE, false, false, PER_DAY, p -> true));
+                    Where.SURFACE, false, false, PER_DAY, p -> true),
+            // 훔바바: 보금자리 대신 다시 숲을 돌아다니며 지킨다 (거대 타이가·어두운 숲, 사흘에 한 번쯤)
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUMBABA, Level.OVERWORLD, biomes("old_growth_spruce_taiga", "old_growth_pine_taiga", "dark_forest"),
+                    Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true));
     // 독립 중간보스(사흉·훔바바·가루다)는 이제 저마다의 보금자리(midboss/Den)에서 기다린다.
 
     private EliteEncounters() {

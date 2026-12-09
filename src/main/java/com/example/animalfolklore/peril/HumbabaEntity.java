@@ -79,7 +79,7 @@ public class HumbabaEntity extends PerilBoss {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
-                .add(Attributes.SCALE, 3.8);   // 배만 한 거인
+                .add(Attributes.SCALE, 1.3);   // 닌겐만 한 크기 (키 약 5블록)
     }
 
     @Override

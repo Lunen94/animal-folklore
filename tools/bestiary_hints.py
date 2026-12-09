@@ -58,7 +58,7 @@ MANUAL = {
     "qiongqi": ("바람 부는 언덕의 봉인 사당 아래", "beneath a sealed shrine on windswept hills"),
     "taowu": ("악지의 봉인 사당 아래", "beneath a sealed shrine in badlands"),
     "taotie": ("사바나·평원의 봉인 사당 아래", "beneath a sealed shrine in savannas and plains"),
-    "humbaba": ("오래된 타이가·어두운 숲의 보금자리", "a den in old taigas and dark forests"),
+    "humbaba": ("오래된 타이가·어두운 숲을 지키며 돌아다님", "roams and guards old taigas and dark forests"),
     "garuda": ("정글의 보금자리", "a den in jungles"),
     "shun": ("사흉의 증표 넷을 지니고 하늘 아래 서면", "comes down when you carry all four tokens of the Four Perils"),
     "imugi": ("산골 폭포 아래 이무기의 소", "the Imugi's pool under a mountain waterfall"),
