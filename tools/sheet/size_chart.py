@@ -28,6 +28,19 @@ BODY = {"azure_dragon": (37.0, 3.9), "vermilion_bird": (26.0, 3.9), "white_tiger
         "imugi": (24.0, 2.0), "divine_dragon": (30.0, 4.0)}
 
 
+def _raiju_wolf():
+    """라이주 늑대 형태: RaijuEntity의 WOLF_SCALE × 늑대 판정(1.0 × 1.05)."""
+    import re
+    src = os.path.join(_HERE, "..", "..", "src/main/java/com/example/animalfolklore/entity/RaijuEntity.java")
+    m = re.search(r"WOLF_SCALE = ([0-9.]+)", open(src, encoding="utf-8").read())
+    k = float(m.group(1)) if m else 5.2
+    return round(1.0 * k, 2), round(1.05 * k, 2)
+
+
+# 모습이 바뀌는 몹: 바뀐 뒤 모습을 따로 한 칸 더 그린다.
+FORMS = {"raiju": ("라이주 (늑대)", _raiju_wolf)}
+
+
 def size_of(e):
     if e["id"] in BODY:
         return BODY[e["id"]]
@@ -120,6 +133,9 @@ def make(order, ents, grade_of):
     for mid in order:
         w, h = size_of(ents[mid])
         rows.append((ents[mid]["name"] + ("*" if mid in BODY else ""), w, h, grade_of(mid)))
+        if mid in FORMS:
+            fw, fh = FORMS[mid][1]()
+            rows.append((FORMS[mid][0], fw, fh, grade_of(mid)))
     out = []
     # 1) 전체에서 가장 큰 15종
     top = sorted(rows, key=lambda r: -(r[2] * max(r[1], 1)))[:15]
