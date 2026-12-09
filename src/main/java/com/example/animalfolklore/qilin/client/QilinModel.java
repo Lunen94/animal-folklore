@@ -63,10 +63,11 @@ public class QilinModel extends EntityModel<QilinRenderState> {
         PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(16, 64).addBox(-1, 0, -1, 2, 12, 2),
                 PartPose.offsetAndRotation(0, 7, 15, 0.5f, 0, 0));
         tail.addOrReplaceChild("tuft", CubeListBuilder.create().texOffs(24, 64).addBox(-2, 0, -2, 4, 6, 4), PartPose.offset(0, 11, 0));
-        root.addOrReplaceChild("front_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-4, 11, -11));
-        root.addOrReplaceChild("front_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(4, 11, -11));
-        root.addOrReplaceChild("back_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-4, 11, 11));
-        root.addOrReplaceChild("back_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(4, 11, 11));
+        // 다리 바깥면이 몸통 옆면(x = ±6)과 겹치면 깜빡이므로 0.2만큼 안으로 넣는다
+        root.addOrReplaceChild("front_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-3.8f, 11, -11));
+        root.addOrReplaceChild("front_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(3.8f, 11, -11));
+        root.addOrReplaceChild("back_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-3.8f, 11, 11));
+        root.addOrReplaceChild("back_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(3.8f, 11, 11));
         return LayerDefinition.create(mesh, 128, 128);
     }
 

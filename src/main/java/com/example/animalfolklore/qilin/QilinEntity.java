@@ -391,10 +391,10 @@ public class QilinEntity extends PathfinderMob {
     private void tickKick(ServerLevel level) {
         if (this.castAge != 9) return;
         Vec3 fwd = this.getLookAngle().multiply(1, 0, 1).normalize();
-        Vec3 at = this.position().add(fwd.scale(3.0));
+        Vec3 at = this.position().add(fwd.scale(5.4));   // 커진 몸 (렌더 3.6배) 앞발 끝
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, this.getY() + 1.5, at.z, 2, 0.6, 0.3, 0.6, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.HORSE_STEP_WOOD, SoundSource.HOSTILE, 3.0f, 0.5f);
-        for (LivingEntity hit : this.foesIn(level, new AABB(at, at).inflate(3.0, 3.0, 3.0))) {
+        for (LivingEntity hit : this.foesIn(level, new AABB(at, at).inflate(4.0, 4.0, 4.0))) {
             if (hit.hurtServer(level, this.damageSources().mobAttack(this), KICK_DAMAGE)) {
                 hit.knockback(1.4, -fwd.x, -fwd.z);
                 hit.hurtMarked = true;
@@ -465,7 +465,7 @@ public class QilinEntity extends PathfinderMob {
         this.setPos(to.x, to.y, to.z);
         if (s % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, to.x, to.y + 0.5, to.z, 6, 1.0, 0.3, 1.0, 0.05);
         if (s == warn) level.playSound(null, to.x, to.y, to.z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0f, 0.9f);
-        AABB sweep = new AABB(from, to).inflate(2.2, 0, 2.2).expandTowards(0, 4.5, 0);
+        AABB sweep = new AABB(from, to).inflate(3.8, 0, 3.8).expandTowards(0, 8.0, 0);
         for (LivingEntity hit : this.foesIn(level, sweep)) {
             if (!this.dashHit.add(hit.getId())) continue;
             if (hit.hurtServer(level, this.damageSources().mobAttack(this), DASH_DAMAGE)) {

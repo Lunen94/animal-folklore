@@ -215,7 +215,7 @@ public final class SizeChart {
         add("umibozu", "umibozu", 3.6f, UmibozuModel.createBodyLayer(), UmibozuModel::new, SeaMobRenderState::new);
         add("dragon_king", "dragon_king", 2.6f, DragonKingModel.createBodyLayer(), DragonKingModel::new, PalaceRenderState::new);
         add("catfish_minister", "catfish_minister", 0.86f, CatfishMinisterModel.createBodyLayer(), CatfishMinisterModel::new, PalaceRenderState::new);
-        add("qilin", "qilin", 2.0f, QilinModel.createBodyLayer(), QilinModel::new, QilinRenderState::new);
+        add("qilin", "qilin", 3.6f, QilinModel.createBodyLayer(), QilinModel::new, QilinRenderState::new);
         add("kraken", "kraken", 3.0f, KrakenModel.createBodyLayer(), KrakenModel::new, () -> {
             KrakenRenderState s = new KrakenRenderState();
             s.holding = true;

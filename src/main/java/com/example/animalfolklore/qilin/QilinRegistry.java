@@ -35,7 +35,7 @@ public final class QilinRegistry {
 
     public static final DeferredHolder<EntityType<?>, EntityType<QilinEntity>> QILIN =
             ModEntities.ENTITY_TYPES.registerEntityType("qilin", QilinEntity::new, MobCategory.MISC,
-                    b -> b.sized(3.0f, 4.6f).eyeHeight(4.2f).clientTrackingRange(16).fireImmune());
+                    b -> b.sized(5.4f, 8.3f).eyeHeight(7.6f).clientTrackingRange(16).fireImmune());
 
     /** 기린의 제단: 부술 수 없다 (신전에만 있다). */
     public static final DeferredBlock<QilinAltarBlock> QILIN_ALTAR = ModBlocks.BLOCKS.registerBlock("qilin_altar", QilinAltarBlock::new,
