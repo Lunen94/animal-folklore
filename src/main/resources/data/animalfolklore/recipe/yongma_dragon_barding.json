@@ -1,12 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "minecraft:diamond_horse_armor",
-    "animalfolklore:azure_dragon_scale",
-    "animalfolklore:azure_dragon_scale",
-    "animalfolklore:dragon_pearl"
+  "pattern": [
+    " KK",
+    " HN",
+    "B B"
   ],
+  "key": {
+    "K": "animalfolklore:kui_bone",
+    "H": "minecraft:diamond_horse_armor",
+    "N": "animalfolklore:iron_bristle",
+    "B": "animalfolklore:bunyip_hide"
+  },
   "result": {
     "id": "animalfolklore:yongma_dragon_barding",
     "count": 1

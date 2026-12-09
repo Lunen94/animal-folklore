@@ -104,7 +104,7 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
             return;
         }
         if (s.warp > 0) return;
-        s.warp = WARP_TICKS;
+        s.warp = s.wearsRunes() ? WARP_TICKS / 2 : WARP_TICKS;   // 룬 마갑: 귀환의 룬이 박혀 있어 절반 만에 뛴다
         s.playSound(SoundEvents.HORSE_ANGRY, 1.5f, 0.6f);
         Kfolk.tell(p, "sleipnir.warp_start", ChatFormatting.AQUA);
     }
@@ -124,7 +124,7 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
         this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 1.0, this.getZ(), 12, 0.7, 0.8, 0.7, 0.05);
         if (--this.warp > 0) return;
-        this.nextWarp = level.getGameTime() + WARP_COOLDOWN;
+        this.nextWarp = level.getGameTime() + (this.wearsRunes() ? WARP_COOLDOWN / 5 : WARP_COOLDOWN);   // 룬 마갑: 다시 뛰기까지 5분 → 1분
         ServerLevel nether = level.getServer().getLevel(Level.NETHER);
         if (nether == null || this.throne == null) return;
         boolean home = level.dimension() == Level.NETHER && this.blockPosition().closerThan(this.throne, 48.0);

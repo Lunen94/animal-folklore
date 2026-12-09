@@ -1753,11 +1753,11 @@
   "block.animalfolklore.sail_cloth": "Sail Cloth",
   "block.animalfolklore.red_sail_cloth": "Red Sail Cloth",
   "item.animalfolklore.yongma_dragon_barding": "Dragon-Scale Barding",
-  "tooltip.animalfolklore.yongma_dragon_barding.0": "Yongma-only barding woven from Azure Dragon scales",
+  "tooltip.animalfolklore.yongma_dragon_barding.0": "Yongma-only barding of Kui bone and Bunyip hide, stitched with Bulgasari needles",
   "tooltip.animalfolklore.yongma_dragon_barding.1": "Armor 14 · Toughness 3 · Knockback Resistance 20%",
   "tooltip.animalfolklore.yongma_dragon_barding.2": "Runs 30% faster on water; the rider can breathe underwater",
   "item.animalfolklore.sleipnir_rune_barding": "Rune Barding",
   "tooltip.animalfolklore.sleipnir_rune_barding.0": "Sleipnir-only barding of rune-carved black iron",
   "tooltip.animalfolklore.sleipnir_rune_barding.1": "Armor 15 · Toughness 3 · Knockback Resistance 50%",
-  "tooltip.animalfolklore.sleipnir_rune_barding.2": "Gives the rider Resistance I; Sleipnir takes no fall damage"
+  "tooltip.animalfolklore.sleipnir_rune_barding.2": "Rider gets Resistance I; no fall damage; the inlaid Return Rune halves the realm-leap wind-up and cuts its cooldown to 1 minute"
 }

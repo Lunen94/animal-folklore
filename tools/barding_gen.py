@@ -128,19 +128,24 @@ def wj(path, obj):
 
 
 ITEMS = {
-    "yongma_dragon_barding": ("dragon", ["minecraft:diamond_horse_armor", "animalfolklore:azure_dragon_scale", "animalfolklore:azure_dragon_scale", "animalfolklore:dragon_pearl"],
-        ("용린 마갑", "청룡의 비늘을 엮은 용마 전용 마갑", "방어 14 · 강인함 3 · 밀쳐내기 저항 20%", "물 위에서 30% 더 빨리 달리고, 탄 사람은 물속에서 숨을 쉰다"),
-        ("Dragon-Scale Barding", "Yongma-only barding woven from Azure Dragon scales", "Armor 14 · Toughness 3 · Knockback Resistance 20%", "Runs 30% faster on water; the rider can breathe underwater")),
+    "yongma_dragon_barding": ("dragon", {"pattern": [" KK", " HN", "B B"], "key": {"K": "animalfolklore:kui_bone", "H": "minecraft:diamond_horse_armor",
+                                                                                 "N": "animalfolklore:iron_bristle", "B": "animalfolklore:bunyip_hide"}},
+        ("용린 마갑", "기의 뼈와 부니입의 가죽을 불가사리 쇠바늘로 기운 용마 전용 마갑", "방어 14 · 강인함 3 · 밀쳐내기 저항 20%", "물 위에서 30% 더 빨리 달리고, 탄 사람은 물속에서 숨을 쉰다"),
+        ("Dragon-Scale Barding", "Yongma-only barding of Kui bone and Bunyip hide, stitched with Bulgasari needles", "Armor 14 · Toughness 3 · Knockback Resistance 20%", "Runs 30% faster on water; the rider can breathe underwater")),
     "sleipnir_rune_barding": ("rune", ["minecraft:diamond_horse_armor", "animalfolklore:return_rune", "animalfolklore:nidhogg_scale", "animalfolklore:nidhogg_scale"],
-        ("룬 마갑", "룬을 새긴 검은 쇠, 슬레이프니르 전용 마갑", "방어 15 · 강인함 3 · 밀쳐내기 저항 50%", "탄 사람에게 저항 I, 슬레이프니르는 떨어져도 다치지 않는다"),
-        ("Rune Barding", "Sleipnir-only barding of rune-carved black iron", "Armor 15 · Toughness 3 · Knockback Resistance 50%", "Gives the rider Resistance I; Sleipnir takes no fall damage")),
+        ("룬 마갑", "룬을 새긴 검은 쇠, 슬레이프니르 전용 마갑", "방어 15 · 강인함 3 · 밀쳐내기 저항 50%", "탄 사람에게 저항 I, 낙하 피해 없음, 귀환의 룬이 박혀 차원 도약이 절반 만에 끝나고 1분마다 뛸 수 있다"),
+        ("Rune Barding", "Sleipnir-only barding of rune-carved black iron", "Armor 15 · Toughness 3 · Knockback Resistance 50%", "Rider gets Resistance I; no fall damage; the inlaid Return Rune halves the realm-leap wind-up and cuts its cooldown to 1 minute")),
 }
 for iname, (mat, ings, ko, en) in ITEMS.items():
     icon(mat, iname)
     wj(os.path.join(A, "models", "item", iname + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"animalfolklore:item/{iname}"}})
     wj(os.path.join(A, "items", iname + ".json"), {"model": {"type": "minecraft:model", "model": f"animalfolklore:item/{iname}"}})
-    wj(os.path.join(D, "recipe", iname + ".json"), {"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": ings,
-                                                    "result": {"id": f"animalfolklore:{iname}", "count": 1}})
+    if isinstance(ings, dict):   # 모양 있는 조합
+        wj(os.path.join(D, "recipe", iname + ".json"), {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ings["pattern"], "key": ings["key"],
+                                                        "result": {"id": f"animalfolklore:{iname}", "count": 1}})
+    else:
+        wj(os.path.join(D, "recipe", iname + ".json"), {"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients": ings,
+                                                        "result": {"id": f"animalfolklore:{iname}", "count": 1}})
     for f, t in (("ko_kr", ko), ("en_us", en)):
         p = os.path.join(A, "lang", f + ".json")
         j = json.load(open(p), object_pairs_hook=OrderedDict)
