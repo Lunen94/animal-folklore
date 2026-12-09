@@ -86,6 +86,15 @@ public class RaijuNestPiece extends StructurePiece {
     private static final int[][] TREES = {{-11, 13, 0}, {12, -3, 0}, {-11, -9, 1}, {11, 14, 1}, {-12, 1, 0}, {12, -18, 0}, {-12, -20, 1}};
     private static final int[][] ROCKS = {{-6, 14, 1}, {7, 12, 0}, {-12, -6, 0}, {12, 3, 1}};
 
+    /** 섬 위의 작은 벚나무 (줄기 h칸). */
+    private static @Nullable BlockState isleTree(int ox, int dy, int oz, int h) {
+        if (ox == 0 && oz == 0 && dy >= 1 && dy <= h) return Blocks.CHERRY_LOG.defaultBlockState();
+        double rad = h >= 3 ? 2.3 : 1.5;
+        double d = Math.sqrt(ox * ox + oz * oz + (dy - h - 1) * (dy - h - 1) * 2.0);
+        if (d <= rad && dy >= h) return Blocks.CHERRY_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
+        return null;
+    }
+
     private @Nullable BlockState trees(int dx, int dy, int dz) {
         for (int[] t : TREES) {
             int ox = dx - t[0], oz = dz - t[1];
@@ -117,19 +126,30 @@ public class RaijuNestPiece extends StructurePiece {
         boolean yard = ax <= 13 && dz >= -27 && dz <= 22;
         if (!yard) return null;
 
-        // ---- 소용돌이 연못과 북 모양 돌단
+        // ---- 소용돌이 연못과 가운데 이끼 섬 (둥지 돌)
         if (r <= POOL_R + 0.5) {
             if (r <= DRUM_R + 0.5) {
                 if (dy < LO + 2) return null;
-                if (dy <= 1) return r >= DRUM_R - 0.5 ? Blocks.CUT_COPPER.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState();
-                if (dy == 2) {
-                    if (dx == 0 && dz == 0) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
-                    if (r >= DRUM_R - 0.5) return Blocks.CUT_COPPER.defaultBlockState();
-                    return Blocks.POLISHED_ANDESITE.defaultBlockState();
+                if (dy <= -1) return dy >= -2 ? Blocks.DIRT.defaultBlockState() : Blocks.STONE.defaultBlockState();
+                if (dy == 0) {
+                    if (r >= DRUM_R - 0.5) return ((dx * 3 + dz * 5) & 3) == 0 ? Blocks.COBBLESTONE.defaultBlockState() : Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+                    return ((dx * 7 + dz * 3) & 7) == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
                 }
-                if (dy == 3 && r >= DRUM_R - 0.5 && (ax == 0 || dz == 0) == false && ax == Math.abs(dz)) {
-                    return Blocks.LANTERN.defaultBlockState();   // 북 테 네 모서리 등불
-                }
+                if (dx == 0 && dz == 0 && dy == 1) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
+                BlockState isle = isleTree(dx - 3, dy, dz + 2, 3);   // 섬 위 벚나무
+                if (isle != null) return isle;
+                if (dy == 1 && ((dx == -3 && dz == 2) || (dx == -2 && dz == 3))) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+                if (dy == 1 && r >= DRUM_R - 0.5 && ((dx * 5 + dz * 7) & 7) == 1) return Blocks.SHORT_GRASS.defaultBlockState();
+                if (dy <= 19 && Math.abs(dz) <= DRUM_R) return AIR;
+            }
+            // 작은 섬 (서쪽)
+            int sx = dx + 7, sz = dz + 3;
+            if (sx * sx + sz * sz <= 2) {
+                if (dy <= -1 && dy >= -4) return Blocks.STONE.defaultBlockState();
+                if (dy == 0) return Blocks.MOSS_BLOCK.defaultBlockState();
+                BlockState isle = isleTree(sx, dy, sz, 2);
+                if (isle != null) return isle;
+                if (dy >= 1 && dy <= 19) return AIR;
             }
             // 남북 돌다리 (연못 위 한 칸 높이)
             boolean bridge = ax <= 2 && Math.abs(dz) > DRUM_R;
@@ -142,8 +162,8 @@ public class RaijuNestPiece extends StructurePiece {
                     if (dy == 0) return Blocks.STONE_BRICKS.defaultBlockState();
                 } else {
                     if (adz == DRUM_R + 1) {
-                        if (dy == 2) return stair(toDrum);
-                        if (dy <= 1 && dy >= 0) return Blocks.STONE_BRICKS.defaultBlockState();
+                        if (dy == 1) return stair(toDrum.getOpposite());   // 섬으로 내려서는 계단
+                        if (dy == 0) return Blocks.STONE_BRICKS.defaultBlockState();
                     } else {
                         if (dy == 1) return Blocks.STONE_BRICK_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.TOP);
                         if (dy == 0 && adz == POOL_R) return Blocks.STONE_BRICKS.defaultBlockState();
@@ -168,13 +188,18 @@ public class RaijuNestPiece extends StructurePiece {
         if (r <= POOL_R + 2.5) {
             if (dy == 0) return Blocks.POLISHED_ANDESITE.defaultBlockState();
             if (dy == -1) return Blocks.STONE_BRICKS.defaultBlockState();
+            boolean post = r <= POOL_R + 1.5 && ((ax == 10 && dz == 0) || (ax == 7 && Math.abs(dz) == 7) || (ax == 3 && Math.abs(dz) == 10));
+            if (post && dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
+            if (post && dy == 2) return Blocks.LANTERN.defaultBlockState();
             if (dy == 1 && r <= POOL_R + 1.5 && ax > 2) return Blocks.STONE_BRICK_WALL.defaultBlockState();
             if (dy < -1) return dy >= -5 ? Blocks.DIRT.defaultBlockState() : null;
             if (dy <= 19) return AIR;
             return null;
         }
 
-        // ---- 마당 땅
+        // ---- 마당 땅 (가장자리는 이끼 낀 돌 축대)
+        boolean rim = ax == 13 || dz == -27 || dz == 22;
+        if (rim && dy <= 0 && dy >= -5) return ((dx * 3 + dz * 7 + dy) & 3) == 0 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
         if (dy < 0) return dy >= -4 ? Blocks.DIRT.defaultBlockState() : null;
         if (dy == 0) {
             if (ax <= 1 && dz > POOL_R && dz < GATE_Z0) return Blocks.STONE_BRICKS.defaultBlockState();   // 남쪽 돌길
