@@ -65,11 +65,11 @@ class Ship:
             for x in range(-half(z), half(z) + 1):
                 self.put(x, depth + 1, z, rim)
 
-    def sail(self, x0, x1, y0, y1, z, color="animalfolklore:sail_cloth", stripe=None, bulge=True):
+    def sail(self, x0, x1, y0, y1, z, color="animalfolklore:sail_cloth", stripe=None, bulge=False):   # 얇은 천이라 평평하게 편다 (부풀리면 판 사이가 뜬다)
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
                 mid = bulge and (x0 < x < x1) and (y0 < y < y1)
-                st = S(stripe) if (stripe and y == (y0 + y1) // 2) else S(color)
+                st = S(stripe, axis="x") if (stripe and y == (y0 + y1) // 2) else S(color, axis="x")
                 self.put(x, y, z + (1 if mid else 0), st)   # 바람에 부풀어 뒤로 볼록
 
     def mast(self, z, y0, y1, x=0):

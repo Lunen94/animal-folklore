@@ -21,11 +21,11 @@ public final class ShipRegistry {
     public static final DeferredBlock<ShipHelmBlock> SHIP_HELM = ModBlocks.BLOCKS.registerBlock("ship_helm", ShipHelmBlock::new,
             p -> p.mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
 
-    /** 돛천: 양털 대신 돛에 쓰는 거친 무명 천 (흰 천·붉은 천). 바람이 비치지 않는 보통 블록이다. */
-    public static final DeferredBlock<net.minecraft.world.level.block.Block> SAIL_CLOTH = ModBlocks.BLOCKS.registerSimpleBlock("sail_cloth",
-            p -> p.mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.WOOL).ignitedByLava());
-    public static final DeferredBlock<net.minecraft.world.level.block.Block> RED_SAIL_CLOTH = ModBlocks.BLOCKS.registerSimpleBlock("red_sail_cloth",
-            p -> p.mapColor(MapColor.COLOR_RED).strength(0.8f).sound(SoundType.WOOL).ignitedByLava());
+    /** 돛천: 양털 대신 돛에 쓰는 현수막처럼 얇은 천 (흰 천·붉은 천). */
+    public static final DeferredBlock<SailClothBlock> SAIL_CLOTH = ModBlocks.BLOCKS.registerBlock("sail_cloth", SailClothBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.WOOL).noOcclusion().ignitedByLava());
+    public static final DeferredBlock<SailClothBlock> RED_SAIL_CLOTH = ModBlocks.BLOCKS.registerBlock("red_sail_cloth", SailClothBlock::new,
+            p -> p.mapColor(MapColor.COLOR_RED).strength(0.8f).sound(SoundType.WOOL).noOcclusion().ignitedByLava());
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("sail_cloth", SAIL_CLOTH);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> RED_SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("red_sail_cloth", RED_SAIL_CLOTH);
 

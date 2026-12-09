@@ -29,15 +29,21 @@ def tex(base, seam, name):
 tex((236, 230, 212), (206, 198, 176), "sail_cloth")
 tex((172, 46, 40), (132, 30, 28), "red_sail_cloth")
 for n in ("sail_cloth", "red_sail_cloth"):
-    wj(os.path.join(A, "blockstates", n + ".json"), {"variants": {"": {"model": f"animalfolklore:block/{n}"}}})
-    wj(os.path.join(A, "models", "block", n + ".json"), {"parent": "minecraft:block/cube_all", "textures": {"all": f"animalfolklore:block/{n}"}})
+    wj(os.path.join(A, "blockstates", n + ".json"), {"variants": {"axis=x": {"model": f"animalfolklore:block/{n}"},
+                                                                  "axis=z": {"model": f"animalfolklore:block/{n}", "y": 90}}})
+    t = f"animalfolklore:block/{n}"
+    wj(os.path.join(A, "models", "block", n + ".json"), {"parent": "minecraft:block/block", "textures": {"cloth": t, "particle": t},   # 얇은 천 한 장 (두께 2)
+        "elements": [{"from": [0, 0, 7], "to": [16, 16, 9], "faces": {
+            "north": {"uv": [0, 0, 16, 16], "texture": "#cloth"}, "south": {"uv": [16, 0, 0, 16], "texture": "#cloth"},
+            "west": {"uv": [7, 0, 9, 16], "texture": "#cloth"}, "east": {"uv": [7, 0, 9, 16], "texture": "#cloth"},
+            "up": {"uv": [0, 7, 16, 9], "texture": "#cloth"}, "down": {"uv": [0, 7, 16, 9], "texture": "#cloth"}}}]})
     wj(os.path.join(A, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": f"animalfolklore:block/{n}"}})
     wj(os.path.join(D, "loot_table", "blocks", n + ".json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"animalfolklore:{n}"}],
                                                                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-# 조합: 양털 둘 + 실 → 돛천 둘 (붉은 천은 돛천 + 빨간 염료)
+# 조합: 양털 둘 + 실 → 얇은 돛천 여섯 (현수막처럼 한 장씩) (붉은 천은 돛천 + 빨간 염료)
 wj(os.path.join(D, "recipe", "sail_cloth.json"), {"type": "minecraft:crafting_shapeless", "category": "building",
                                                   "ingredients": ["minecraft:white_wool", "minecraft:white_wool", "minecraft:string"],
-                                                  "result": {"id": "animalfolklore:sail_cloth", "count": 2}})
+                                                  "result": {"id": "animalfolklore:sail_cloth", "count": 6}})
 wj(os.path.join(D, "recipe", "red_sail_cloth.json"), {"type": "minecraft:crafting_shapeless", "category": "building",
                                                       "ingredients": ["animalfolklore:sail_cloth", "minecraft:red_dye"],
                                                       "result": {"id": "animalfolklore:red_sail_cloth", "count": 1}})

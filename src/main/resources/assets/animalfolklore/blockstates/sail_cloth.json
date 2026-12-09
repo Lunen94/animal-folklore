@@ -1,7 +1,11 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
       "model": "animalfolklore:block/sail_cloth"
+    },
+    "axis=z": {
+      "model": "animalfolklore:block/sail_cloth",
+      "y": 90
     }
   }
 }
