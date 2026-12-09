@@ -265,11 +265,20 @@ def amarok():
             "R.....R",
             "R.....R",
             "......."]
+    SIDE = ["KKKKK",
+            ".KRK.",
+            "KRGRK",
+            ".KRK.",
+            "..K..",
+            ".RRR.",
+            "....."]
     def head(k, x, y, w, h):
         if k == "north":
             c = FACE[y][x]
             if c != ".": return {"K": K, "R": R, "G": G, "I": I}[c]
-        if k in ("west", "east") and 1 <= y <= 3: return K if y != 2 else R                    # 옆으로 뻗은 눈매
+        if k in ("west", "east"):                                                             # 볼에 그린 눈 모양 문양 (좌우 대칭)
+            c = SIDE[y][x]
+            if c != ".": return {"K": K, "R": R, "G": G}[c]
         return f(back if k == "top" else fur, x, y, k, h, 5)
     paint(T, 0, 30, 7, 7, 5, head)
     def snout(k, x, y, w, h):
@@ -340,7 +349,7 @@ LANG = {
     "tooltip.animalfolklore.roasted_beans.1": ("웅크려 주면 한꺼번에 먹인다. 코코아 콩을 굽거나 단단한 완두를 모닥불에 볶는다", "Sneak to feed many at once. Smelt cocoa beans or roast hard peas on a campfire"),
     "item.animalfolklore.baekdaek_bestiary": ("백택의 도감", "Baize's Bestiary"),
     "tooltip.animalfolklore.baekdaek_bestiary.0": ("드러난 몹: %s", "Revealed: %s"),
-    "tooltip.animalfolklore.baekdaek_bestiary.1": ("가방에 넣고 다니면 본 몹이 기록된다. 쓰면 한 장씩 넘긴다(웅크리면 처음으로)", "Records mobs you see while carried. Use to turn pages (sneak for the first page)"),
+    "tooltip.animalfolklore.baekdaek_bestiary.1": ("가방에 넣고 다니면 본 몹이 기록된다. 못 본 몹도 사는 곳은 적혀 있다. 쓰면 한 장씩 넘긴다(웅크리면 처음으로)", "Records creatures you see while carried. Habitats are listed even for unseen ones. Use to turn pages (sneak to go back to the start)"),
     "item.animalfolklore.saja_register": ("사자 명부 조각", "Reaper's Register Scrap"),
     "tooltip.animalfolklore.saja_register.0": ("저승 명부에서 찢겨 나온 조각. 이름 몇 개가 지워져 있다", "A torn page of the underworld register. A few names are erased"),
     "item.animalfolklore.minotaur_horn": ("미노타우로스의 뿔", "Minotaur Horn"),
