@@ -303,15 +303,14 @@ def data():
     # 재료만 넣으면 배가 든 캡슐이 나온다 (배를 직접 짓지 않는다)
     shapeless("sailboat_capsule", ["#minecraft:planks"] * 4 + ["minecraft:white_wool"] * 3 + ["minecraft:iron_ingot", "minecraft:ender_pearl"])
     shapeless("galleon_capsule", ["#minecraft:logs"] * 3 + ["minecraft:white_wool"] * 3 + ["minecraft:red_wool", "minecraft:iron_block", "minecraft:ender_pearl"])
-    shapeless("turtle_ship_capsule", ["minecraft:dark_oak_log"] * 3 + ["minecraft:iron_block", "minecraft:iron_bars", "minecraft:green_terracotta",
-                                      "minecraft:red_terracotta", "minecraft:gold_block", "minecraft:ender_pearl"])
+    # 거북선 캡슐은 조합할 수 없다: 용왕을 쓰러뜨린 보상으로만 얻는다 (palace_gen.py 용왕 드롭)
     ko = {"item.animalfolklore.sailboat_capsule": "돛단배 캡슐",
           "item.animalfolklore.galleon_capsule": "범선 캡슐", "item.animalfolklore.turtle_ship_capsule": "거북선 캡슐",
           "tooltip.animalfolklore.ship_capsule.empty": "비어 있음",
           "tooltip.animalfolklore.ship_capsule.full": "배가 들어 있음 (블록 %s개)",
           "tooltip.animalfolklore.sailboat_capsule": "작은 돛단배 (블록 111개)",
           "tooltip.animalfolklore.galleon_capsule": "돛대 셋 범선, 고물 갑판에서 조타 (블록 856개)",
-          "tooltip.animalfolklore.turtle_ship_capsule": "쇠꼬챙이 덮개를 두른 거북선, 지붕 안에서 조타 (블록 974개)",
+          "tooltip.animalfolklore.turtle_ship_capsule": "쇠꼬챙이 덮개를 두른 거북선, 지붕 안에서 조타. 조합할 수 없고 용왕을 쓰러뜨리면 얻는다",
           "tooltip.animalfolklore.ship_capsule.how": "물가에서 쓰면 바라보는 쪽 물 위에 배가 나온다. 배를 우클릭하면 보관함, 아래 단추로 조타·회수",
           "message.animalfolklore.ship.capsule_empty": "빈 캡슐이다. 멈춰 있는 배를 우클릭해서 담자",
           "message.animalfolklore.ship.capsule_no_water": "바라보는 쪽에 물이 없다",
@@ -323,7 +322,7 @@ def data():
           "tooltip.animalfolklore.ship_capsule.full": "Holds a ship (%s blocks)",
           "tooltip.animalfolklore.sailboat_capsule": "A small sailboat (111 blocks)",
           "tooltip.animalfolklore.galleon_capsule": "A three-masted galleon, steered from the stern deck (856 blocks)",
-          "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof, steered from inside (974 blocks)",
+          "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof, steered from inside. Cannot be crafted; dropped by the Dragon King",
           "tooltip.animalfolklore.ship_capsule.how": "Use by the water to release the ship where you look. Right-click the ship for its storage; buttons below to steer or pack",
           "message.animalfolklore.ship.capsule_empty": "The capsule is empty. Right-click a stopped ship to store it",
           "message.animalfolklore.ship.capsule_no_water": "There is no water where you are looking",

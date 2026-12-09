@@ -565,7 +565,7 @@
   "item.animalfolklore.turtle_ship_capsule": "Turtle Ship Capsule",
   "tooltip.animalfolklore.sailboat_capsule": "A small sailboat (111 blocks)",
   "tooltip.animalfolklore.galleon_capsule": "A three-masted galleon, steered from the stern deck (856 blocks)",
-  "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof, steered from inside (974 blocks)",
+  "tooltip.animalfolklore.turtle_ship_capsule": "A turtle ship with an iron-spiked roof, steered from inside. Cannot be crafted; dropped by the Dragon King",
   "message.animalfolklore.ship.capsule_no_water": "There is no water where you are looking",
   "message.animalfolklore.ship.capsule_blocked": "Something is in the way of the ship",
   "tooltip.animalfolklore.ship_capsule.how": "Use by the water to release the ship where you look. Right-click the ship for its storage; buttons below to steer or pack",

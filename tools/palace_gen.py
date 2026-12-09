@@ -156,7 +156,8 @@ def data():
                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]}]},
         {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:gold_ingot",
                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]}]},
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:heart_of_the_sea"}]}]})
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:heart_of_the_sea"}]},
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:turtle_ship_capsule"}]}]})   # 거북선은 용궁 보상으로만
     wjson(os.path.join(D, "loot_table", "entities", "catfish_minister.json"), {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/catfish_minister", "pools": [
         {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:cod",
                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]}]})
