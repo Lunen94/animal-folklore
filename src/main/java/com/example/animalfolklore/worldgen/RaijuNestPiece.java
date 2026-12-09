@@ -71,7 +71,7 @@ public class RaijuNestPiece extends StructurePiece {
         return Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, d);
     }
 
-    private static final BlockState RED = Blocks.STRIPPED_MANGROVE_LOG.defaultBlockState();
+    private static final BlockState RED = Blocks.RED_CONCRETE.defaultBlockState();
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     /** 먹구름 두께 (0 이하면 없음). */
@@ -80,6 +80,27 @@ public class RaijuNestPiece extends StructurePiece {
         if (r > 22) return 0;
         double n = Math.sin(dx * 0.31 + dz * 0.17) + Math.sin(dz * 0.29 - dx * 0.13) + Math.sin((dx + dz) * 0.21 + 1.3) * 0.8;
         return (n - 0.3) * 1.6 - Math.max(0, r - 17) * 0.5;
+    }
+
+    /** 나무 자리: x, z, 종류(0 벚나무, 1 소나무). */
+    private static final int[][] TREES = {{-11, 13, 0}, {12, -3, 0}, {-11, -9, 1}, {11, 14, 1}, {-12, 1, 0}, {12, -18, 0}, {-12, -20, 1}};
+    private static final int[][] ROCKS = {{-6, 14, 1}, {7, 12, 0}, {-12, -6, 0}, {12, 3, 1}};
+
+    private @Nullable BlockState trees(int dx, int dy, int dz) {
+        for (int[] t : TREES) {
+            int ox = dx - t[0], oz = dz - t[1];
+            if (Math.abs(ox) > 3 || Math.abs(oz) > 3) continue;
+            boolean cherry = t[2] == 0;
+            int trunk = cherry ? 4 : 5;
+            if (ox == 0 && oz == 0 && dy >= 1 && dy <= trunk) return cherry ? Blocks.CHERRY_LOG.defaultBlockState() : Blocks.SPRUCE_LOG.defaultBlockState();
+            int cy = trunk + 1;
+            double d = Math.sqrt(ox * ox + oz * oz + (dy - cy) * (dy - cy) * (cherry ? 2.2 : 3.0));
+            if (d <= 3.0 && dy >= trunk - 1 && ((ox * 5 + oz * 3 + dy) & 7) != 0) {
+                return (cherry ? Blocks.CHERRY_LEAVES : Blocks.SPRUCE_LEAVES).defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true);
+            }
+        }
+        return null;
     }
 
     private @Nullable BlockState blockAt(int dx, int dy, int dz) {
@@ -91,7 +112,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (t <= 0) return null;
             int lo = 24 - (int) Math.round(t), hi = 24 + (int) Math.round(t * 0.6);
             if (dy < lo || dy > hi) return null;
-            return ((dx * 31 + dz * 17 + dy * 7) & 7) < 3 ? Blocks.GRAY_WOOL.defaultBlockState() : Blocks.BLACK_WOOL.defaultBlockState();
+            return dy == lo ? Blocks.GRAY_WOOL.defaultBlockState() : Blocks.BLACK_WOOL.defaultBlockState();
         }
         boolean yard = ax <= 13 && dz >= -27 && dz <= 22;
         if (!yard) return null;
@@ -104,7 +125,7 @@ public class RaijuNestPiece extends StructurePiece {
                 if (dy == 2) {
                     if (dx == 0 && dz == 0) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
                     if (r >= DRUM_R - 0.5) return Blocks.CUT_COPPER.defaultBlockState();
-                    return Math.floorMod(dx + dz, 2) == 0 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+                    return Blocks.POLISHED_ANDESITE.defaultBlockState();
                 }
                 if (dy == 3 && r >= DRUM_R - 0.5 && (ax == 0 || dz == 0) == false && ax == Math.abs(dz)) {
                     return Blocks.LANTERN.defaultBlockState();   // 북 테 네 모서리 등불
@@ -133,8 +154,8 @@ public class RaijuNestPiece extends StructurePiece {
             if (r > DRUM_R + 0.5 && !(bridge && dy >= 0)) {
                 if (dy == -4) {   // 바닥에 소용돌이 무늬
                     double a = Math.atan2(dz, dx);
-                    int band = Math.floorMod((int) Math.floor(a * 3 / Math.PI + r * 0.55), 3);
-                    return band == 0 ? Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState() : band == 1 ? Blocks.WHITE_CONCRETE.defaultBlockState() : Blocks.PINK_CONCRETE.defaultBlockState();
+                    int band = Math.floorMod((int) Math.floor(a * 2 / Math.PI + r * 0.5), 4);
+                    return band == 0 ? Blocks.WHITE_CONCRETE.defaultBlockState() : Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState();
                 }
                 if (dy == -5) return Blocks.STONE.defaultBlockState();
                 if (dy >= -3 && dy <= -1) return Blocks.WATER.defaultBlockState();
@@ -159,7 +180,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (ax <= 1 && dz > POOL_R && dz < GATE_Z0) return Blocks.STONE_BRICKS.defaultBlockState();   // 남쪽 돌길
             if (ax <= 1 && dz < -POOL_R && dz > SHRINE_Z1) return Blocks.STONE_BRICKS.defaultBlockState();
             if (ax <= 7 && dz >= GATE_Z0 && dz <= GATE_Z1) return Blocks.STONE_BRICKS.defaultBlockState();
-            return (dx * 7 + dz * 13) % 5 == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
+            return Blocks.GRASS_BLOCK.defaultBlockState();
         }
 
         // ---- 가미나리몬
@@ -171,6 +192,21 @@ public class RaijuNestPiece extends StructurePiece {
         if (ax <= 9 && dz >= SHRINE_Z0 - 2 && dz <= SHRINE_Z1 + 2) {
             BlockState h = this.hall(ax, dx, dy, dz);
             if (h != null) return h;
+        }
+        // 벚나무와 소나무, 바위
+        BlockState tree = this.trees(dx, dy, dz);
+        if (tree != null) return tree;
+        for (int[] b : ROCKS) {
+            if (dx == b[0] && dz == b[1] && dy == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+            if (dx == b[0] + 1 && dz == b[1] && dy == 1) return Blocks.COBBLESTONE.defaultBlockState();
+            if (dx == b[0] && dz == b[1] && dy == 2 && b[2] == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        }
+        // 문 앞 석등 (둥근 돌 등롱)
+        if (ax == 9 && dz == GATE_Z1 + 1) {
+            if (dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
+            if (dy == 2) return Blocks.STONE_BRICK_WALL.defaultBlockState();
+            if (dy == 3) return Blocks.LANTERN.defaultBlockState();
+            if (dy == 4) return Blocks.STONE_BRICK_SLAB.defaultBlockState();
         }
         // 돌길 옆 석등
         if (ax == 3 && (dz == 12 || dz == 15 || dz == -11) && dy >= 1 && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
@@ -187,6 +223,7 @@ public class RaijuNestPiece extends StructurePiece {
     private @Nullable BlockState gate(int ax, int dx, int dy, int dz) {
         boolean in = ax <= 7 && dz >= GATE_Z0 && dz <= GATE_Z1;
         // 지붕 (처마가 넓게 나온 세 단)
+        if (dy == 10 && ax == 9 && (dz == GATE_Z0 - 2 || dz == GATE_Z1 + 2)) return Blocks.GOLD_BLOCK.defaultBlockState();
         if (dy == 9 && ax <= 9 && dz >= GATE_Z0 - 2 && dz <= GATE_Z1 + 2)
             return ax == 9 || dz == GATE_Z0 - 2 || dz == GATE_Z1 + 2 ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : Blocks.DEEPSLATE_TILES.defaultBlockState();
         if (dy == 10 && ax <= 8 && dz >= GATE_Z0 - 1 && dz <= GATE_Z1 + 1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
@@ -228,6 +265,7 @@ public class RaijuNestPiece extends StructurePiece {
     private @Nullable BlockState hall(int ax, int dx, int dy, int dz) {
         int z0 = SHRINE_Z0, z1 = SHRINE_Z1;
         // 지붕
+        if (dy == 9 && ax == 9 && (dz == z0 - 2 || dz == z1 + 2)) return Blocks.GOLD_BLOCK.defaultBlockState();
         if (dy == 8 && ax <= 9 && dz >= z0 - 2 && dz <= z1 + 2)
             return ax == 9 || dz == z0 - 2 || dz == z1 + 2 ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : Blocks.DEEPSLATE_TILES.defaultBlockState();
         if (dy == 9 && ax <= 8 && dz >= z0 - 1 && dz <= z1 + 1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
@@ -237,6 +275,7 @@ public class RaijuNestPiece extends StructurePiece {
         if (dy >= 8) return null;
         // 기단 (z1+1 앞에 계단)
         if (ax <= 1 && dz == z1 + 1 && dy == 1) return stair(Direction.NORTH);
+        if (ax == 3 && dz == z1 + 1 && dy >= 1 && dy <= 3) return dy == 3 ? Blocks.LANTERN.defaultBlockState() : Blocks.STONE_BRICK_WALL.defaultBlockState();
         if (ax > 7 || dz < z0 || dz > z1) return null;
         if (dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
         if (dy == 2) return ax == 7 || dz == z0 || dz == z1 ? Blocks.POLISHED_ANDESITE.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
