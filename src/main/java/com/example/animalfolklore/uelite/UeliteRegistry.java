@@ -24,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 신규 상급 엘리트 7종 (신규 구상 3장): 우투리 · 백택 · 저승사자 · 미노타우로스 · 알르고이 코르코이 · 아마루크 · 가름(네더).
+ * 신규 상급 엘리트 7종 (신규 구상 3장): 우투리 · 백택 · 저승사자 · 미노타우로스 · 알르고이 코르코이 · 아마로크 · 가름(네더).
  * 스폰·드롭·텍스처는 tools/uelite_gen.py.
  */
 public final class UeliteRegistry {

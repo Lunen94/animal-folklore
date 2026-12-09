@@ -20,7 +20,7 @@ public final class UeliteClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(BigDogModel.layer("amarok"), BigDogModel::createBodyLayer);
+        event.registerLayerDefinition(BigDogModel.layer("amarok"), AmarokModel::createBodyLayer);   // 얼굴 문양을 그린 거대한 늑대
         event.registerLayerDefinition(BigDogModel.layer("garm"), GarmModel::createBodyLayer);   // 가름은 홀쭉한 늑대 모델
     }
 
@@ -31,7 +31,7 @@ public final class UeliteClient {
         event.registerEntityRenderer(UeliteRegistry.MINOTAUR.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MINOTAUR)), Kind.MINOTAUR), "minotaur", 0.5f, 1.45f, false));
         event.registerEntityRenderer(UeliteRegistry.BAEKDAEK.get(), ctx -> new EliteRenderer<>(ctx, new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA), false), "baekdaek", 0.8f, 1.1f, false));
         event.registerEntityRenderer(UeliteRegistry.DEATH_WORM.get(), ctx -> new KfolkRenderer<>(ctx, new SerpentModel(ctx.bakeLayer(SerpentModel.LAYER)), "olgoi_khorkhoi", 0.7f));
-        event.registerEntityRenderer(UeliteRegistry.AMAROK.get(), ctx -> new EliteRenderer<>(ctx, new BigDogModel(ctx.bakeLayer(BigDogModel.layer("amarok"))), "amarok", 0.6f, 1.7f, false));
+        event.registerEntityRenderer(UeliteRegistry.AMAROK.get(), ctx -> new EliteRenderer<>(ctx, new AmarokModel(ctx.bakeLayer(BigDogModel.layer("amarok"))), "amarok", 0.6f, 1.7f, false));
         event.registerEntityRenderer(UeliteRegistry.GARM.get(), ctx -> new EliteRenderer<>(ctx, new GarmModel(ctx.bakeLayer(BigDogModel.layer("garm"))), "garm", 0.6f, 1.7f, false));
     }
 }

@@ -37,9 +37,9 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.world.entity.TamableAnimal;
 
 /**
- * 아마루크 (이누이트) — 무리 없이 홀로 사냥에 나선 자를 노리는 거대한 늑대. 상급 엘리트 적대, 체력 230 · 방어 12 · 공격 16. 설원의 밤에 나온다.
+ * 아마로크 (이누이트) — 무리 없이 홀로 사냥에 나선 자를 노리는 거대한 늑대. 상급 엘리트 적대, 체력 230 · 방어 12 · 공격 16. 설원의 밤에 나온다.
  * 상대 곁 12블록 안에 다른 플레이어나 길들인 동물이 없으면(혼자면) 주는 피해 1.5배에 더 빨라지고, 곁에 동료가 있으면 주는 피해가 0.6배로 약해진다.
- * 드롭: 아마루크의 두터운 털.
+ * 드롭: 아마로크의 두터운 털.
  */
 public class AmarokEntity extends Monster {
     public AmarokEntity(EntityType<? extends AmarokEntity> type, Level level) {

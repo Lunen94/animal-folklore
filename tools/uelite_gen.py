@@ -1,4 +1,4 @@
-# 신규 상급 엘리트 7종 (우투리·백택·저승사자·미노타우로스·알르고이 코르코이·아마루크·가름): 텍스처 + 아이템 + 루트테이블 + 스폰 + 조합법 + 번역
+# 신규 상급 엘리트 7종 (우투리·백택·저승사자·미노타우로스·알르고이 코르코이·아마로크·가름): 텍스처 + 아이템 + 루트테이블 + 스폰 + 조합법 + 번역
 # 실행: python3 tools/uelite_gen.py  (저장소 루트에서). UV: WHumanoidModel(UTTURI·JEOSEUNG·MINOTAUR) · QuadBeastModel(용마 층) · SerpentModel · BigDogModel.
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -243,6 +243,58 @@ def garm():
     save(T, "garm")
 
 
+# ------------------------------------------------------------------ 아마로크 (AmarokModel 64x64)
+def amarok():
+    """이누이트의 거대한 늑대: 눈빛 같은 흰 잿빛 털에, 얼굴에는 가면처럼 그린 문양 (검정 테두리, 붉은빛·청록빛)."""
+    from pattern_lib import soft, vnoise, tone as pt, shade
+    T = Tex(64, 64, 10006)
+    fur, back, belly = (212, 216, 222), (170, 176, 188), (238, 240, 244)
+    K, R, G, I, W = (26, 24, 30), (176, 50, 46), (58, 146, 148), (186, 230, 248), (244, 242, 234)
+    def f(c, x, y, k, h, s):
+        col = shade(c, belly, k, y, h, s, x, 6) if k else c
+        return pt(col, (vnoise(x, y * 0.4, 1.6, s) - 0.5) * 16)                # 결 따라 흐르는 긴 털
+    body = lambda k, x, y, w, h: f(back if k == "top" else fur, x, y, k, h, 1)
+    paint(T, 0, 0, 8, 9, 8, body)
+    paint(T, 32, 0, 7, 7, 9, lambda k, x, y, w, h: f(back if k == "top" else fur, x, y, k, h, 2))
+    paint(T, 0, 17, 9, 10, 3, lambda k, x, y, w, h: f(belly if k == "north" else fur, x, y, None, h, 3))     # 갈기털
+    paint(T, 24, 17, 6, 6, 5, lambda k, x, y, w, h: f(fur, x, y, k, h, 4))
+    FACE = ["KRRRRRK",
+            "KKKRKKK",
+            "KIKGKIK",
+            "KKKGKKK",
+            "R.....R",
+            "R.....R",
+            "......."]
+    def head(k, x, y, w, h):
+        if k == "north":
+            c = FACE[y][x]
+            if c != ".": return {"K": K, "R": R, "G": G, "I": I}[c]
+        if k in ("west", "east") and 1 <= y <= 3: return K if y != 2 else R                    # 옆으로 뻗은 눈매
+        return f(back if k == "top" else fur, x, y, k, h, 5)
+    paint(T, 0, 30, 7, 7, 5, head)
+    def snout(k, x, y, w, h):
+        if k == "north":
+            if y == 0: return K if x in (1, 2) else G                                      # 코
+            if y == 1: return R
+            if y == 2: return W if x % 2 == 0 else K                                     # 드러낸 이빨 문양
+            return R                                                                     # 붉은 입술
+        if k == "top": return K if x in (0, w - 1) else (R if y >= 2 else G)
+        if k in ("west", "east"):
+            if y == 0: return K
+            if y == 2: return W if x % 2 == 0 else K
+            if y == 3: return R
+            return G if x >= w // 2 else f(fur, x, y, k, h, 6)
+        return f(belly, x, y, None, h, 6)
+    paint(T, 24, 30, 4, 4, 5, snout)
+    paint(T, 42, 30, 3, 4, 1, lambda k, x, y, w, h: (R if (k == "north" and x == 1 and y >= 1) else K if k == "north" else f(back, x, y, k, h, 7)))   # 귀 (안쪽 붉은 문양)
+    leg = lambda k, x, y, w, h: f(belly if y >= h - 3 else fur, x, y, k, h, 8)
+    paint(T, 0, 42, 3, 11, 3, leg)
+    paint(T, 12, 42, 3, 11, 3, leg)
+    paint(T, 24, 42, 4, 6, 5, lambda k, x, y, w, h: f(fur, x, y, k, h, 9))
+    paint(T, 42, 42, 4, 11, 4, lambda k, x, y, w, h: f(belly if y >= h - 3 else fur, x, y, k, h, 10))
+    save(T, "amarok")
+
+
 def data():
     def drop(item, lo, hi, loot_lo=0, loot_hi=1):
         return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item, "functions": [
@@ -281,7 +333,7 @@ LANG = {
     "entity.animalfolklore.jeoseung_saja": ("저승사자", "Jeoseung Saja"),
     "entity.animalfolklore.minotaur": ("미노타우로스", "Minotaur"),
     "entity.animalfolklore.olgoi_khorkhoi": ("알르고이 코르코이", "Olgoi-khorkhoi"),
-    "entity.animalfolklore.amarok": ("아마루크", "Amarok"),
+    "entity.animalfolklore.amarok": ("아마로크", "Amarok"),
     "entity.animalfolklore.garm": ("가름", "Garmr"),
     "item.animalfolklore.roasted_beans": ("구운 콩", "Roasted Beans"),
     "tooltip.animalfolklore.roasted_beans.0": ("우투리를 길들이고, 100개를 먹이면 콩 갑옷을 지어 완전체로 만든다", "Tames Utturi; feed 100 to build his bean armor"),
@@ -295,7 +347,7 @@ LANG = {
     "tooltip.animalfolklore.minotaur_horn.0": ("미궁의 벽을 수없이 들이받은 단단한 뿔", "A horn hardened by ramming the labyrinth walls"),
     "item.animalfolklore.olgoi_khorkhoi_hide": ("붉은 벌레 가죽", "Red Worm Hide"),
     "tooltip.animalfolklore.olgoi_khorkhoi_hide.0": ("모래와 열을 견디는 핏빛 가죽. 만지면 찌릿하다", "Blood-red hide that resists sand and heat. It tingles to the touch"),
-    "item.animalfolklore.amarok_fur": ("아마루크의 두터운 털", "Amarok's Thick Fur"),
+    "item.animalfolklore.amarok_fur": ("아마로크의 두터운 털", "Amarok's Thick Fur"),
     "tooltip.animalfolklore.amarok_fur.0": ("한겨울 바람도 뚫지 못하는 두툼한 털", "Fur too thick for the midwinter wind"),
     "item.animalfolklore.garm_collar": ("가름의 핏빛 목줄", "Garmr's Blood Collar"),
     "tooltip.animalfolklore.garm_collar.0": ("헬의 문을 지키던 개의 목줄. 늘 축축하다", "The collar of Hel's gate-hound. Always damp"),
@@ -307,11 +359,11 @@ LANG = {
     "message.animalfolklore.bestiary.head": ("— 백택의 도감 (%s / %s) %s/%s쪽 —", "— Baize's Bestiary (%s / %s) page %s/%s —"),
     "message.animalfolklore.bestiary.new": ("도감에 새로 적혔다: %s", "New bestiary entry: %s"),
     "message.animalfolklore.saja.marked": ("저승사자가 명부에서 네 이름을 찾았다…", "The reaper has found your name in the register..."),
-    "message.animalfolklore.amarok.alone": ("혼자인 너를 아마루크가 몰아붙인다!", "The amarok presses you, alone as you are!"),
+    "message.animalfolklore.amarok.alone": ("혼자인 너를 아마로크가 몰아붙인다!", "The amarok presses you, alone as you are!"),
 }
 for _n, _ko, _en in (("utturi", "우투리", "Utturi"), ("baekdaek", "백택", "Baize"), ("jeoseung_saja", "저승사자", "Jeoseung Saja"),
                      ("minotaur", "미노타우로스", "Minotaur"), ("olgoi_khorkhoi", "알르고이 코르코이", "Olgoi-khorkhoi"),
-                     ("amarok", "아마루크", "Amarok"), ("garm", "가름", "Garmr")):
+                     ("amarok", "아마로크", "Amarok"), ("garm", "가름", "Garmr")):
     LANG[f"item.animalfolklore.{_n}_spawn_egg"] = (f"{_ko} 생성 알", f"{_en} Spawn Egg")
 
 
@@ -325,6 +377,6 @@ def lang():
 
 if __name__ == "__main__":
     utturi(); jeoseung(); minotaur(); baekdaek(); death_worm()
-    big_dog("amarok", (190, 196, 206), (120, 126, 136), (240, 200, 60), 10006, shaggy=True)
+    amarok()
     garm()
     items(); data(); lang()
