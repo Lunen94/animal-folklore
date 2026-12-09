@@ -1,10 +1,24 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "animalfolklore:block/sail_cloth"
+    "axis=x,billow=0": {
+      "model": "animalfolklore:block/sail_cloth_0"
     },
-    "axis=z": {
-      "model": "animalfolklore:block/sail_cloth",
+    "axis=z,billow=0": {
+      "model": "animalfolklore:block/sail_cloth_0",
+      "y": 90
+    },
+    "axis=x,billow=1": {
+      "model": "animalfolklore:block/sail_cloth_1"
+    },
+    "axis=z,billow=1": {
+      "model": "animalfolklore:block/sail_cloth_1",
+      "y": 90
+    },
+    "axis=x,billow=2": {
+      "model": "animalfolklore:block/sail_cloth_2"
+    },
+    "axis=z,billow=2": {
+      "model": "animalfolklore:block/sail_cloth_2",
       "y": 90
     }
   }

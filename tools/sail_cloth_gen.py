@@ -12,32 +12,35 @@ def wj(path, obj):
     open(path, "w").write(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def tex(base, seam, name):
+def tex(base, name):
+    """줄 없는 무명 천: 아주 옅은 날실·씨실 결과, 가장자리로 갈수록 살짝 그늘지는 음영만."""
     im = Image.new("RGBA", (16, 16))
     for x in range(16):
         for y in range(16):
-            c = list(base)
-            weave = 3 if (x + y) % 2 == 0 else -3                    # 날실·씨실 결 (눈에 띄지 않을 만큼)
-            sag = -int(4 * abs((x - 7.5) / 7.5) ** 2)                # 가운데가 조금 밝고 가장자리가 그늘진 천
-            if y in (0, 15): c = list(seam)                          # 폭을 이어 붙인 솔기
-            elif y == 1: c = [v + 6 for v in base]                   # 솔기 옆 접힌 단
-            c = [max(0, min(255, v + weave + sag)) for v in c]
-            im.putpixel((x, y), tuple(c) + (255,))
+            weave = 2 if (x + y) % 2 == 0 else -2
+            shade = -int(5 * abs((x - 7.5) / 7.5) ** 2) - int(3 * abs((y - 7.5) / 7.5) ** 2)
+            im.putpixel((x, y), tuple(max(0, min(255, v + weave + shade)) for v in base) + (255,))
     im.save(os.path.join(A, "textures", "block", name + ".png"))
 
 
-tex((236, 230, 212), (206, 198, 176), "sail_cloth")
-tex((172, 46, 40), (132, 30, 28), "red_sail_cloth")
+tex((236, 230, 212), "sail_cloth")
+tex((172, 46, 40), "red_sail_cloth")
 for n in ("sail_cloth", "red_sail_cloth"):
-    wj(os.path.join(A, "blockstates", n + ".json"), {"variants": {"axis=x": {"model": f"animalfolklore:block/{n}"},
-                                                                  "axis=z": {"model": f"animalfolklore:block/{n}", "y": 90}}})
+    variants = {}
+    for bl in range(3):
+        variants[f"axis=x,billow={bl}"] = {"model": f"animalfolklore:block/{n}_{bl}"}
+        variants[f"axis=z,billow={bl}"] = {"model": f"animalfolklore:block/{n}_{bl}", "y": 90}
+    wj(os.path.join(A, "blockstates", n + ".json"), {"variants": variants})
     t = f"animalfolklore:block/{n}"
-    wj(os.path.join(A, "models", "block", n + ".json"), {"parent": "minecraft:block/block", "textures": {"cloth": t, "particle": t},   # 얇은 천 한 장 (두께 2)
-        "elements": [{"from": [0, 0, 7], "to": [16, 16, 9], "faces": {
-            "north": {"uv": [0, 0, 16, 16], "texture": "#cloth"}, "south": {"uv": [16, 0, 0, 16], "texture": "#cloth"},
-            "west": {"uv": [7, 0, 9, 16], "texture": "#cloth"}, "east": {"uv": [7, 0, 9, 16], "texture": "#cloth"},
-            "up": {"uv": [0, 7, 16, 9], "texture": "#cloth"}, "down": {"uv": [0, 7, 16, 9], "texture": "#cloth"}}}]})
-    wj(os.path.join(A, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": f"animalfolklore:block/{n}"}})
+    for bl in range(3):                                                      # 얇은 천 한 장 (두께 2), 북쪽 면에서 bl*2만큼 뒤로
+        z0 = bl * 2
+        wj(os.path.join(A, "models", "block", f"{n}_{bl}.json"), {"parent": "minecraft:block/block", "textures": {"cloth": t, "particle": t},
+            "elements": [{"from": [0, 0, z0], "to": [16, 16, z0 + 2], "faces": {
+                "north": {"uv": [0, 0, 16, 16], "texture": "#cloth"}, "south": {"uv": [16, 0, 0, 16], "texture": "#cloth"},
+                "west": {"uv": [7, 0, 9, 16], "texture": "#cloth"}, "east": {"uv": [7, 0, 9, 16], "texture": "#cloth"},
+                "up": {"uv": [0, 7, 16, 9], "texture": "#cloth"}, "down": {"uv": [0, 7, 16, 9], "texture": "#cloth"}}}]})
+    if os.path.exists(os.path.join(A, "models", "block", n + ".json")): os.remove(os.path.join(A, "models", "block", n + ".json"))
+    wj(os.path.join(A, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": f"animalfolklore:block/{n}_1"}})
     wj(os.path.join(D, "loot_table", "blocks", n + ".json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"animalfolklore:{n}"}],
                                                                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 # 조합: 양털 둘 + 실 → 얇은 돛천 여섯 (현수막처럼 한 장씩) (붉은 천은 돛천 + 빨간 염료)

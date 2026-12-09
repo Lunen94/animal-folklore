@@ -65,12 +65,16 @@ class Ship:
             for x in range(-half(z), half(z) + 1):
                 self.put(x, depth + 1, z, rim)
 
-    def sail(self, x0, x1, y0, y1, z, color="animalfolklore:sail_cloth", stripe=None, bulge=False):   # 얇은 천이라 평평하게 편다 (부풀리면 판 사이가 뜬다)
+    def sail(self, x0, x1, y0, y1, z, color="animalfolklore:sail_cloth", stripe=None):
+        """돛천을 돛대 쪽 면에 붙여 펴고, 가운데로 갈수록 천을 뒤로 밀어(billow 0~2) 바람에 부푼 모양을 낸다."""
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        hx, hy = max(1.0, (x1 - x0) / 2), max(1.0, (y1 - y0) / 2)
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
-                mid = bulge and (x0 < x < x1) and (y0 < y < y1)
-                st = S(stripe, axis="x") if (stripe and y == (y0 + y1) // 2) else S(color, axis="x")
-                self.put(x, y, z + (1 if mid else 0), st)   # 바람에 부풀어 뒤로 볼록
+                d = max(abs(x - cx) / hx, abs(y - cy) / hy)              # 0 가운데 → 1 가장자리
+                b = 2 if d < 0.45 else (1 if d < 0.85 else 0)
+                st = S(stripe if (stripe and y == (y0 + y1) // 2) else color, axis="x", billow=b)
+                self.put(x, y, z, st)
 
     def mast(self, z, y0, y1, x=0):
         self.fill(x, y0, z, x, y1, z, S("stripped_spruce_log", axis="y"))
