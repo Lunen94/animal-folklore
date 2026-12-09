@@ -125,7 +125,9 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 }
                 head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(8, 32).addBox(-4, 0, -0.5f, 8, 3, 1), PartPose.offset(0, -1, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
                 PartDefinition club = rArm.addOrReplaceChild("club", CubeListBuilder.create().texOffs(26, 32).addBox(-1, -8, -1, 2, 8, 2), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
-                club.addOrReplaceChild("club_head", CubeListBuilder.create().texOffs(0, 46).addBox(-2, -4, -3.5f, 4, 4, 7), PartPose.offset(0, -7, 0));   // 망치처럼 가로로 박힌 방망이 머리
+                // 민무늬 나무 방망이: 자루에서 끝으로 갈수록 굵어지는 한 자루 (망치처럼 가로 머리를 달지 않는다)
+                PartDefinition clubMid = club.addOrReplaceChild("club_mid", CubeListBuilder.create().texOffs(24, 46).addBox(-1.5f, -6, -1.5f, 3, 6, 3), PartPose.offset(0, -8, 0));
+                clubMid.addOrReplaceChild("club_end", CubeListBuilder.create().texOffs(40, 46).addBox(-2, -7, -2, 4, 7, 4), PartPose.offset(0, -6, 0));
                 root.getChild("right_leg").addOrReplaceChild("baji", CubeListBuilder.create().texOffs(36, 32).addBox(-2.5f, 0, -2.5f, 5, 9, 5), PartPose.ZERO);    // 펑퍼짐한 바지
                 root.getChild("left_leg").addOrReplaceChild("baji", CubeListBuilder.create().texOffs(36, 32).mirror().addBox(-2.5f, 0, -2.5f, 5, 9, 5), PartPose.ZERO);
             }

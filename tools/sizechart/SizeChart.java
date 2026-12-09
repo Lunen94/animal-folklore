@@ -245,7 +245,7 @@ public final class SizeChart {
         addM("hati", "hati", 1.3f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("bunyip", "bunyip", 1.5f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("amarok", "amarok", 1.7f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
-        addM("garm", "garm", 1.7f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
+        addM("garm", "garm", 1.7f, com.example.animalfolklore.uelite.client.GarmModel.createBodyLayer(), r -> new com.example.animalfolklore.uelite.client.GarmModel(r));
         addM("fenrir", "fenrir", 2.2f * 6.0f, com.example.animalfolklore.norse.client.FenrirModel.createBodyLayer(), r -> new com.example.animalfolklore.norse.client.FenrirModel(r));
         addM("pooka", "pooka", 1.0f, com.example.animalfolklore.kelite.client.PookaModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.PookaModel(r));
         addM("gu", "gu", 2.0f, com.example.animalfolklore.kelite.client.GuModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.GuModel(r));

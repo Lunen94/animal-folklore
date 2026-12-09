@@ -164,8 +164,86 @@ def items():
     for name, base, dark, spot in (("utturi", (220, 210, 190), (150, 100, 50), (250, 250, 240)), ("baekdaek", (236, 234, 226), (220, 180, 70), (60, 120, 200)),
                                    ("jeoseung_saja", (20, 20, 24), (196, 200, 206), (90, 20, 20)), ("minotaur", (80, 56, 40), (150, 110, 80), (230, 220, 190)),
                                    ("olgoi_khorkhoi", (170, 40, 40), (120, 24, 30), (220, 220, 80)), ("amarok", (190, 196, 206), (120, 126, 136), (240, 200, 60)),
-                                   ("garm", (50, 40, 40), (140, 20, 20), (240, 220, 200))):
+                                   ("garm", (40, 38, 42), (138, 14, 18), (255, 206, 72))):
         save_item(f"{name}_spawn_egg", egg(name, base, dark, spot))
+
+
+# ------------------------------------------------------------------ 가름 (GarmModel 64x64)
+def garm():
+    """굶주린 가슴을 선혈로 물들인 검은 잿빛 늑대: 갈비뼈가 비치는 홀쭉한 몸, 피 젖은 가슴·목·턱·앞다리,
+    번뜩이는 호박빛 눈, 붉은 목줄에 끊어진 쇠사슬."""
+    from pattern_lib import soft, vnoise, tone as pt
+    T = Tex(64, 64, 10007)
+    ash, dark, light = (64, 62, 64), (34, 32, 35), (108, 104, 102)
+    fresh, dried = (138, 14, 18), (82, 12, 16)
+    def fur(c, x, y, s, k=None):
+        col = soft(c, x, y, 7, 3.0, s)
+        if k == "top": col = pt(col, -10)
+        if vnoise(x, y * 0.4, 1.5, s + 1) > 0.78: col = pt(col, 18)           # 잿빛 털끝
+        return col
+    def blood(x, y, s, wet=0.55):
+        return fresh if vnoise(x, y, 2.0, s) < wet else dried
+    def drip(x, y, start, s):
+        """start 줄부터 아래로 흘러내린 핏줄기 (기둥마다 길이가 다름)."""
+        length = 2 + int(vnoise(x, 0, 1.0, s) * 5)
+        return start <= y <= start + length
+    # 가슴: 앞은 피범벅, 옆은 갈비뼈
+    def chest(k, x, y, w, h):
+        if k == "north":
+            if y >= 1 or (y == 0 and x in (2, 3, 4)): return blood(x, y, 11) if y < 7 or drip(x, y, 0, 12) else fur(dark, x, y, 13)
+        if k == "bottom": return blood(x, y, 14, 0.4) if y < 4 else fur(dark, x, y, 15)
+        if k in ("west", "east"):
+            if 2 <= y <= 7 and x >= 1:
+                rib = x % 2 == 1
+                c = (98, 94, 92) if rib else (30, 28, 31)
+                front = (x <= 2) if k == "west" else (x >= w - 3)
+                if front and y >= 4: return blood(x, y, 16, 0.3)
+                return soft(c, x, y, 5, 2.0, 17)
+            if y >= 8: return fur(dark, x, y, 18)
+        return fur(ash, x, y, 19, k)
+    paint(T, 0, 0, 7, 9, 8, chest)
+    def waist(k, x, y, w, h):
+        if k == "bottom": return fur(light, x, y, 20)
+        if k in ("west", "east") and 1 <= y <= 3 and ((x == w - 3) if k == "west" else (x == 2)): return (104, 100, 98)   # 튀어나온 엉덩뼈
+        return fur(pt(ash, -6), x, y, 21, k)
+    paint(T, 30, 0, 5, 5, 9, waist)
+    paint(T, 58, 0, 1, 3, 2, lambda k, x, y, w, h: light if y == 0 else fur(dark, x, y, 22))           # 곤두선 털 (끝이 잿빛)
+    def neck(k, x, y, w, h):
+        if k in ("bottom", "north") or (k in ("west", "east") and y >= 3): return blood(x, y, 23, 0.5)
+        return fur(ash, x, y, 24, k)
+    paint(T, 0, 17, 5, 5, 5, neck)
+    paint(T, 26, 28, 6, 6, 2, lambda k, x, y, w, h: (150, 150, 158) if (k == "north" and x % 3 == 1 and y % 3 == 1) else soft((112, 20, 22), x, y, 6, 2.0, 25))   # 붉은 목줄과 쇠징
+    paint(T, 42, 25, 1, 2, 1, lambda k, x, y, w, h: (128, 128, 136) if y == 0 else (82, 82, 90))        # 쇠사슬 고리
+    def head(k, x, y, w, h):
+        if k == "north":
+            if y == 2 and x in (0, 1, 4, 5): return (255, 206, 72) if x in (1, 4) else (200, 140, 40)   # 번뜩이는 호박빛 눈
+            if y == 1 and x in (0, 1, 4, 5): return (18, 16, 18)                                       # 찌푸린 눈두덩
+            if y >= 4: return blood(x, y, 26, 0.35)
+        return fur(ash, x, y, 27, k)
+    paint(T, 20, 17, 6, 6, 5, head)
+    def snout(k, x, y, w, h):
+        if k == "north":
+            if y == 0 and x in (1, 2): return (14, 12, 14)                                             # 코
+            return blood(x, y, 28, 0.45) if y == 2 else fur(dark, x, y, 29)
+        if k == "bottom": return blood(x, y, 30, 0.6)
+        if k in ("west", "east"): return (40, 10, 12) if y == 2 else fur(dark, x, y, 31)               # 피 묻은 입술
+        return fur(pt(ash, -8), x, y, 32, k)
+    paint(T, 42, 17, 4, 3, 5, snout)
+    def jaw(k, x, y, w, h):
+        if k == "top": return (92, 22, 26)                                                             # 입 안
+        return blood(x, y, 33, 0.6)
+    paint(T, 0, 27, 3, 2, 5, jaw)
+    paint(T, 16, 27, 1, 2, 1, lambda k, x, y, w, h: fresh if (y == h - 1 and k != "top") else (232, 222, 198))   # 송곳니 (끝에 피)
+    paint(T, 20, 28, 2, 3, 1, lambda k, x, y, w, h: (52, 30, 32) if k == "north" and y >= 1 and x == 0 else fur(dark, x, y, 34))
+    def fleg(k, x, y, w, h):
+        if y < 6 and k != "bottom": return blood(x, y, 35, 0.35) if y < 3 or drip(x, y, 3, 36) else fur(dark, x, y, 37)
+        return fur(dark, x, y, 38, k)
+    paint(T, 0, 34, 2, 11, 2, fleg)
+    paint(T, 8, 34, 2, 14, 2, lambda k, x, y, w, h: fur(dark, x, y, 39, k))
+    paint(T, 16, 34, 3, 2, 3, lambda k, x, y, w, h: (dried if (k == "top" and x % 2 == 0) else pt(dark, -8)))   # 발
+    paint(T, 36, 34, 3, 5, 4, lambda k, x, y, w, h: fur(ash, x, y, 40, k))
+    paint(T, 28, 34, 2, 10, 2, lambda k, x, y, w, h: (None if (y == h - 1 and x == 0 and k != "top") else (fur(light, x, y, 41) if y >= h - 3 else fur(dark, x, y, 42, k))))   # 가는 꼬리, 잿빛 끝
+    save(T, "garm")
 
 
 def data():
@@ -251,5 +329,5 @@ def lang():
 if __name__ == "__main__":
     utturi(); jeoseung(); minotaur(); baekdaek(); death_worm()
     big_dog("amarok", (190, 196, 206), (120, 126, 136), (240, 200, 60), 10006, shaggy=True)
-    big_dog("garm", (50, 40, 40), (140, 20, 20), (240, 220, 200), 10007)
+    garm()
     items(); data(); lang()

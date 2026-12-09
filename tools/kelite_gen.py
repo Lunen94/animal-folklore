@@ -111,7 +111,9 @@ def dokkaebi():
     paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: soft(hair, x, y, 6, 2.0, 9707))                       # 뻗친 머리털
     paint(T, 8, 32, 8, 3, 1, lambda k, x, y, w, h: soft(hair, x, y, 6, 2.0, 9708))                       # 덥수룩한 턱수염
     paint(T, 26, 32, 2, 8, 2, lambda k, x, y, w, h: soft((120, 84, 50), x, y, 6, 3.0, 9709))            # 방망이 자루
-    paint(T, 0, 46, 4, 4, 7, lambda k, x, y, w, h: soft((140, 100, 60), x, y, 8, 3.0, 9710) if k not in ("west", "east") else (110, 76, 44))   # 방망이 머리 (마구리는 나이테 빛)
+    wood = lambda k, x, y, c, s: tone(c, -10) if k == "top" else soft(c, x, y, 5, 4.0, s)                    # 민무늬 나무 (끝 마구리만 조금 짙게)
+    paint(T, 24, 46, 3, 6, 3, lambda k, x, y, w, h: wood(k, x, y, (126, 88, 52), 9710))                        # 방망이 가운데 (자루보다 조금 굵게)
+    paint(T, 40, 46, 4, 7, 4, lambda k, x, y, w, h: wood(k, x, y, (132, 92, 54), 9712))                        # 방망이 끝 (가장 굵은 곳)
     def baji(k, x, y, w, h):
         if k == "bottom": return None
         if y == h - 1: return (120, 130, 150)                                                     # 대님
