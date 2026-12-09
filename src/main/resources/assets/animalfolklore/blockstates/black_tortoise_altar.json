@@ -1,7 +1,21 @@
 {
-  "variants": {
-    "": {
-      "model": "animalfolklore:block/black_tortoise_altar"
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "dome": "false"
+          },
+          {
+            "dome": "true",
+            "lair": "2",
+            "water": "0"
+          }
+        ]
+      },
+      "apply": {
+        "model": "animalfolklore:block/black_tortoise_altar"
+      }
     }
-  }
+  ]
 }

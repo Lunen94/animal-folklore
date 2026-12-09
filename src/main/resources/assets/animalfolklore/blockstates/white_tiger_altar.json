@@ -1,7 +1,20 @@
 {
-  "variants": {
-    "": {
-      "model": "animalfolklore:block/white_tiger_altar"
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "cavern": "false"
+          },
+          {
+            "cavern": "true",
+            "lair": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "animalfolklore:block/white_tiger_altar"
+      }
     }
-  }
+  ]
 }

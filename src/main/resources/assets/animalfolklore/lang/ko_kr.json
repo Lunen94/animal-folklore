@@ -245,7 +245,7 @@
   "tooltip.animalfolklore.black_tortoise_spirit.0": "먹으면 최대 체력 +3칸 (한 번)",
   "tooltip.animalfolklore.black_tortoise_spirit.1": "북방을 지키는 물의 신수, 그 기운",
   "message.animalfolklore.black_tortoise_summoned": "깊은 물이 얼어붙는다… 북쪽 연못에서 현무가 깨어난다!",
-  "message.animalfolklore.black_tortoise_drain": "아스피도켈론이 가라앉자 돔 안의 물이 빠져나가며 바닥의 제단이 드러난다…",
+  "message.animalfolklore.black_tortoise_drain": "아스피도켈론이 가라앉자 돔 안의 물이 빠져나간다…",
   "message.animalfolklore.black_tortoise_already": "현무가 이미 깨어 있다",
   "message.animalfolklore.black_tortoise_flood": "현무가 포효하자 신전에 바닷물이 차오른다! 숨 쉴 준비를 하라!",
   "message.animalfolklore.black_tortoise_phase_two": "신전이 얼어붙을 듯한 혹한에 잠겼다 — 방한 장비 없이는 버틸 수 없다!",
@@ -1745,6 +1745,5 @@
   "entity.animalfolklore.stand_in": "대타",
   "item.animalfolklore.stand_in_spawn_egg": "대타 생성 알",
   "bestiary.animalfolklore.hint.stand_in": "시험용 대타: 서바이벌 플레이어처럼 중간보스·사방신 등장 판정을 낸다",
-  "message.animalfolklore.altar_locked": "먼저 이곳을 지키는 %s(을)를 쓰러뜨려야 공물을 받는다",
   "message.animalfolklore.altar_busy": "이미 깨어나 있다"
 }

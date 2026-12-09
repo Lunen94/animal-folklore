@@ -8,7 +8,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
-/** 라이주의 하늘섬: 강·늪의 승천 연못 물기둥 위 섬 ({@link RaijuNestPiece}). 사방신 신전과 따로, 라이주만 나온다. */
+/** 라이주의 뇌신 신사: 들판의 작은 신사와 북 모양 돌단 ({@link RaijuNestPiece}). 사방신 신전과 따로, 라이주만 나온다. */
 public class RaijuNestStructure extends Structure {
     public static final MapCodec<RaijuNestStructure> CODEC = simpleCodec(RaijuNestStructure::new);
 
@@ -20,15 +20,16 @@ public class RaijuNestStructure extends Structure {
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         int x = context.chunkPos().getMiddleBlockX();
         int z = context.chunkPos().getMiddleBlockZ();
-        int ground = context.chunkGenerator().getBaseHeight(x, z + RaijuNestPiece.COLUMN_DZ, Heightmap.Types.WORLD_SURFACE_WG,
-                context.heightAccessor(), context.randomState());
-        int maxY = context.heightAccessor().getMaxY();
-        int island = Math.min(ground + 120, maxY - 30);
-        if (island - ground < 60) {
-            return Optional.empty();
+        int top = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+        int floor = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
+        if (top != floor) return Optional.empty();   // 물 위엔 안 생김
+        // 마당 네 귀퉁이가 너무 들쭉날쭉하면 피한다
+        for (int[] o : new int[][]{{-11, -12}, {11, -12}, {-11, 18}, {11, 18}}) {
+            int h = context.chunkGenerator().getBaseHeight(x + o[0], z + o[1], Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+            if (Math.abs(h - top) > 4) return Optional.empty();
         }
-        BlockPos top = new BlockPos(x, island, z);
-        return Optional.of(new GenerationStub(top, builder -> builder.addPiece(new RaijuNestPiece(top, ground))));
+        BlockPos center = new BlockPos(x, top - 1, z);
+        return Optional.of(new GenerationStub(center, builder -> builder.addPiece(new RaijuNestPiece(center))));
     }
 
     @Override

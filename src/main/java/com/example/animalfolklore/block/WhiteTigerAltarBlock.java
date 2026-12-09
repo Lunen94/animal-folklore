@@ -40,6 +40,21 @@ public class WhiteTigerAltarBlock extends Block {
 
     // ---- 중간보스 자리 (MidbossLair) ----
 
+    /** 사방신 던전 제단은 지키는 중간보스를 쓰러뜨리기 전엔 보이지도 만져지지도 않는다. */
+    public static boolean hidden(BlockState state) {
+        return state.getValue(CAVERN) && (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+        return hidden(state) ? net.minecraft.world.phys.shapes.Shapes.empty() : net.minecraft.world.phys.shapes.Shapes.block();
+    }
+
+    @Override
+    protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+        return hidden(state) ? net.minecraft.world.level.block.RenderShape.INVISIBLE : net.minecraft.world.level.block.RenderShape.MODEL;
+    }
+
     @Override
     protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(com.example.animalfolklore.midboss.MidbossLair.LAIR, com.example.animalfolklore.midboss.MidbossLair.LAIR_DAY, CAVERN, RISEN);
@@ -93,8 +108,6 @@ public class WhiteTigerAltarBlock extends Block {
         if (state.getValue(CAVERN)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
             if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
             if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) {
-                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_locked",
-                        Component.translatable("entity.animalfolklore.luwu")).withStyle(ChatFormatting.GRAY), true);
                 return InteractionResult.FAIL;
             }
             BlockState before = state.setValue(RISEN, false);

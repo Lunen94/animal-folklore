@@ -245,7 +245,7 @@
   "tooltip.animalfolklore.black_tortoise_spirit.0": "Eat for +3 max hearts (once)",
   "tooltip.animalfolklore.black_tortoise_spirit.1": "The essence of the guardian of the north",
   "message.animalfolklore.black_tortoise_summoned": "The deep water freezes... the Black Tortoise awakens in the northern pool!",
-  "message.animalfolklore.black_tortoise_drain": "As Aspidochelone sinks, the water drains from the dome and the altar on the floor is revealed...",
+  "message.animalfolklore.black_tortoise_drain": "As Aspidochelone sinks, the water drains out of the dome...",
   "message.animalfolklore.black_tortoise_already": "The Black Tortoise is already awake",
   "message.animalfolklore.black_tortoise_flood": "The Black Tortoise roars and the sea floods the temple! Prepare to breathe underwater!",
   "message.animalfolklore.black_tortoise_phase_two": "The temple is gripped by a deadly cold - without cold-weather gear you will freeze!",
@@ -1745,6 +1745,5 @@
   "entity.animalfolklore.stand_in": "Stand-in",
   "item.animalfolklore.stand_in_spawn_egg": "Stand-in Spawn Egg",
   "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers",
-  "message.animalfolklore.altar_locked": "Defeat %s, the guardian here, before offering",
   "message.animalfolklore.altar_busy": "It is already awake"
 }
