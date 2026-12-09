@@ -140,7 +140,7 @@ public class RaijuNestPiece extends StructurePiece {
                 if (dy >= -3 && dy <= -1) return Blocks.WATER.defaultBlockState();
                 if (dy == 0) return Blocks.WATER.defaultBlockState();
             }
-            if (dy >= 0 && dy <= 8) return AIR;
+            if (dy >= 0 && dy <= 19) return AIR;
             return null;
         }
         // 연못 둘레 돌 테와 난간
@@ -149,7 +149,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (dy == -1) return Blocks.STONE_BRICKS.defaultBlockState();
             if (dy == 1 && r <= POOL_R + 1.5 && ax > 2) return Blocks.STONE_BRICK_WALL.defaultBlockState();
             if (dy < -1) return dy >= -5 ? Blocks.DIRT.defaultBlockState() : null;
-            if (dy <= 8) return AIR;
+            if (dy <= 19) return AIR;
             return null;
         }
 
@@ -179,7 +179,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (dy >= 1 && dy <= 6) return Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState();
             if (dy == 7) return Blocks.LIGHTNING_ROD.defaultBlockState();
         }
-        if (dy <= 14) return AIR;
+        if (dy <= 19) return AIR;   // 먹구름 아래까지 나무를 걷어 낸다
         return null;
     }
 
