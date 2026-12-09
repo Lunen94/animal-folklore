@@ -57,12 +57,11 @@ public class AzureDragonAltarBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        if (state.getValue(SKY)) { this.sky(level, pos); VermilionAltarBlock.waitTick(level, pos, this); }
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.RAIJU, level.getBlockState(pos), level, pos);
     }
 
     /** 회오리 산 고원: 라이주가 쓰러져 쉬는 동안 정자(반경 12)에 서바이벌 플레이어가 다가오면 동쪽 하늘 구름 속에서 청룡이 나타난다 (한 번의 쉼에 한 번). */
-    private void sky(ServerLevel level, BlockPos pos) {
+    private void sky(ServerLevel level, BlockPos pos, net.minecraft.world.entity.LivingEntity force) {
         BlockState s = level.getBlockState(pos);
         if (!s.is(this)) return;
         boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
@@ -70,12 +69,7 @@ public class AzureDragonAltarBlock extends Block {
             if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
             return;
         }
-        if (s.getValue(RISEN)) return;
-        net.minecraft.world.entity.LivingEntity who = null;
-        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
-            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
-            if (dx * dx + dz * dz <= 12 * 12 && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + 12) { who = p; break; }
-        }
+        net.minecraft.world.entity.LivingEntity who = force;
         if (who == null || !level.getEntitiesOfClass(AzureDragonEntity.class, new AABB(pos).inflate(160.0)).isEmpty()) return;
         AzureDragonEntity dragon = ModEntities.AZURE_DRAGON.get().create(level, EntitySpawnReason.TRIGGERED);
         if (dragon == null) return;
@@ -90,4 +84,54 @@ public class AzureDragonAltarBlock extends Block {
         }
     }
 
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(ModItems.AZURE_DRAGON_OFFERING.get())) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (state.getValue(SKY)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
+            if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
+            if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) {
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_locked",
+                        Component.translatable("entity.animalfolklore.raiju")).withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            BlockState before = state.setValue(RISEN, false);
+            serverLevel.setBlock(pos, before, Block.UPDATE_CLIENTS);
+            this.sky(serverLevel, pos, player);
+            if (!serverLevel.getBlockState(pos).getValue(RISEN)) {   // 이미 나와 있음
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_busy").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!serverLevel.getEntitiesOfClass(AzureDragonEntity.class, new AABB(pos).inflate(160.0)).isEmpty()) {
+            if (player instanceof ServerPlayer sp) {
+                sp.sendSystemMessage(Component.translatable("message.animalfolklore.azure_dragon_already").withStyle(ChatFormatting.GRAY), true);
+            }
+            return InteractionResult.FAIL;
+        }
+        AzureDragonEntity dragon = ModEntities.AZURE_DRAGON.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
+        if (dragon == null) {
+            return InteractionResult.FAIL;
+        }
+        stack.consume(1, player);
+        // 동쪽 하늘에 구름이 몰려든다: 그 속에서 섬 쪽(서쪽)을 보며 나타난다
+        dragon.snapTo(pos.getX() + 0.5 + 70.0, pos.getY() + 18.0, pos.getZ() + 0.5, 90.0f, 0.0f);
+        dragon.setHome(pos);
+        serverLevel.addFreshEntity(dragon);
+
+        serverLevel.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 0.4, 1.5, 0.4, 0.05);
+        serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
+        serverLevel.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 6.0f, 0.7f);
+        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.azure_dragon_summoned").withStyle(ChatFormatting.AQUA));
+        }
+        return InteractionResult.SUCCESS;
+    }
 }

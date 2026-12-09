@@ -118,7 +118,7 @@ def egg(im):
         for y in range(16):
             dx = (x - 7.5) / 5.6; dy = (y - 8.5) / (7.2 if y < 8.5 else 6.3)
             if dx * dx + dy * dy <= 1: P(im, x, y, BLACK if (x + y) % 4 == 0 else WHITE)
-imgs = [icon("white_tiger_spirit", spirit), icon("white_tiger_claw", claw),
+imgs = [icon("white_tiger_offering", offering), icon("white_tiger_spirit", spirit), icon("white_tiger_claw", claw),
         icon("white_tiger_spawn_egg", egg), top, side]
 sheet = Image.new("RGBA", (6 * 100 + 10, 110), (60, 60, 70, 255))
 for i, im in enumerate(imgs):

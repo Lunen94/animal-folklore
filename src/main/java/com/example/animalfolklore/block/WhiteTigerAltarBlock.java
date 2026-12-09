@@ -57,12 +57,11 @@ public class WhiteTigerAltarBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        if (state.getValue(CAVERN)) { this.cavern(level, pos); VermilionAltarBlock.waitTick(level, pos, this); }
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.LUWU, level.getBlockState(pos), level, pos);
     }
 
     /** 바위산 공동: 육오가 쓰러져 쉬는 동안 산신각 안에 서바이벌 플레이어가 들어서면 백호가 나타난다 (한 번의 쉼에 한 번). */
-    private void cavern(ServerLevel level, BlockPos pos) {
+    private void cavern(ServerLevel level, BlockPos pos, net.minecraft.world.entity.LivingEntity force) {
         BlockState s = level.getBlockState(pos);
         if (!s.is(this)) return;
         boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
@@ -70,12 +69,7 @@ public class WhiteTigerAltarBlock extends Block {
             if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
             return;
         }
-        if (s.getValue(RISEN)) return;
-        net.minecraft.world.entity.LivingEntity who = null;
-        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
-            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
-            if (Math.abs(dx) <= 7.5 && dz >= -2 && dz <= 9 && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + 12) { who = p; break; }
-        }
+        net.minecraft.world.entity.LivingEntity who = force;
         if (who == null || !level.getEntitiesOfClass(WhiteTigerEntity.class, new AABB(pos).inflate(128.0)).isEmpty()) return;
         WhiteTigerEntity tiger = ModEntities.WHITE_TIGER.get().create(level, EntitySpawnReason.TRIGGERED);
         if (tiger == null) return;
@@ -90,4 +84,56 @@ public class WhiteTigerAltarBlock extends Block {
         }
     }
 
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(ModItems.WHITE_TIGER_OFFERING.get())) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (state.getValue(CAVERN)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
+            if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
+            if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) {
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_locked",
+                        Component.translatable("entity.animalfolklore.luwu")).withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            BlockState before = state.setValue(RISEN, false);
+            serverLevel.setBlock(pos, before, Block.UPDATE_CLIENTS);
+            this.cavern(serverLevel, pos, player);
+            if (!serverLevel.getBlockState(pos).getValue(RISEN)) {   // 이미 나와 있음
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_busy").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!serverLevel.getEntitiesOfClass(WhiteTigerEntity.class, new AABB(pos).inflate(96.0)).isEmpty()) {
+            if (player instanceof ServerPlayer sp) {
+                sp.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_already").withStyle(ChatFormatting.GRAY), true);
+            }
+            return InteractionResult.FAIL;
+        }
+        WhiteTigerEntity tiger = ModEntities.WHITE_TIGER.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
+        if (tiger == null) {
+            return InteractionResult.FAIL;
+        }
+        stack.consume(1, player);
+        // 서쪽 굴 깊은 곳에서 동쪽(마당 쪽)을 보며 기다리다 뛰쳐나온다. 제단은 마당 중심에서 동쪽으로 21, 기단 위.
+        double cx = pos.getX() + 0.5 - WhiteTigerShrinePiece.ALTAR_DX;
+        tiger.snapTo(cx + WhiteTigerShrinePiece.CAVE_END + 5, pos.getY() - 1.0, pos.getZ() + 0.5, -90.0f, 0.0f);
+        tiger.setHome(pos);
+        serverLevel.addFreshEntity(tiger);
+
+        serverLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 60, 0.4, 1.5, 0.4, 0.05);
+        serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
+        serverLevel.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 3.0f, 0.6f);
+        serverLevel.playSound(null, pos, com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_ROAR.get(), SoundSource.HOSTILE, 10.0f, 0.9f);
+        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.white_tiger_summoned").withStyle(ChatFormatting.DARK_AQUA));
+        }
+        return InteractionResult.SUCCESS;
+    }
 }

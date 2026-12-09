@@ -120,7 +120,7 @@ def egg(im):
         for y in range(16):
             dx = (x - 7.5) / 5.6; dy = (y - 8.5) / (7.2 if y < 8.5 else 6.3); d = dx*dx + dy*dy
             if d <= 1: P(im, x, y, SEAM if rnd.random() < 0.25 else SHELL)
-imgs = [icon("black_tortoise_spirit", spirit), icon("black_tortoise_shell", shell),
+imgs = [icon("black_tortoise_offering", offering), icon("black_tortoise_spirit", spirit), icon("black_tortoise_shell", shell),
         icon("black_tortoise_spawn_egg", egg), top, side]
 sheet = Image.new("RGBA", (6 * 100 + 10, 110), (60, 60, 70, 255))
 for i, im in enumerate(imgs):

@@ -71,12 +71,11 @@ public class VermilionAltarBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        if (state.getValue(NEST)) { this.nest(level, pos); waitTick(level, pos, this); }   // 쉬는 동안 2초마다 살핀다 (긴 쉼 틱보다 먼저 잡아 둔다)
         com.example.animalfolklore.midboss.MidbossLair.tick(com.example.animalfolklore.midboss.MidbossLair.Kind.BIFANG, level.getBlockState(pos), level, pos);
     }
 
     /** 새 화산: 필방이 쓰러져 쉬는 동안 분화구에 서바이벌 플레이어가 들어서면 주작이 용암 호수에서 솟아오른다 (한 번의 쉼에 한 번). */
-    private void nest(ServerLevel level, BlockPos pos) {
+    private void nest(ServerLevel level, BlockPos pos, net.minecraft.world.entity.LivingEntity force) {
         BlockState s = level.getBlockState(pos);
         if (!s.is(this)) return;
         boolean resting = s.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) == com.example.animalfolklore.midboss.MidbossLair.RESTING;
@@ -84,12 +83,7 @@ public class VermilionAltarBlock extends Block {
             if (s.getValue(RISEN)) level.setBlock(pos, s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
             return;
         }
-        if (s.getValue(RISEN)) return;
-        net.minecraft.world.entity.LivingEntity who = null;
-        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
-            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
-            if (dx * dx + dz * dz <= 30 * 30 && p.getY() >= pos.getY() - 5 && p.getY() <= pos.getY() + 30) { who = p; break; }
-        }
+        net.minecraft.world.entity.LivingEntity who = force;
         if (who == null || !level.getEntitiesOfClass(VermilionBirdEntity.class, new AABB(pos).inflate(256.0)).isEmpty()) return;
         VermilionBirdEntity bird = ModEntities.VERMILION_BIRD.get().create(level, EntitySpawnReason.TRIGGERED);
         if (bird == null) return;
@@ -105,4 +99,55 @@ public class VermilionAltarBlock extends Block {
         }
     }
 
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(ModItems.VERMILION_OFFERING.get())) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (state.getValue(NEST)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
+            if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
+            if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) {
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_locked",
+                        Component.translatable("entity.animalfolklore.bifang")).withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            BlockState before = state.setValue(RISEN, false);
+            serverLevel.setBlock(pos, before, Block.UPDATE_CLIENTS);
+            this.nest(serverLevel, pos, player);
+            if (!serverLevel.getBlockState(pos).getValue(RISEN)) {   // 이미 나와 있음
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_busy").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!serverLevel.getEntitiesOfClass(VermilionBirdEntity.class, new AABB(pos).inflate(256.0)).isEmpty()) {
+            if (player instanceof ServerPlayer sp) {
+                sp.sendSystemMessage(Component.translatable("message.animalfolklore.vermilion_already").withStyle(ChatFormatting.GRAY), true);
+            }
+            return InteractionResult.FAIL;
+        }
+        VermilionBirdEntity bird = ModEntities.VERMILION_BIRD.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
+        if (bird == null) {
+            return InteractionResult.FAIL;
+        }
+        stack.consume(1, player);
+        bird.snapTo(pos.getX() + 0.5, pos.getY() + ARRIVE_UP, pos.getZ() + 0.5 + ARRIVE_SOUTH, 180.0f, 0.0f);
+        bird.setHome(pos);
+        serverLevel.addFreshEntity(bird);
+
+        // 공물이 불타오르며 남쪽 하늘이 붉어진다
+        serverLevel.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 80, 0.4, 1.5, 0.4, 0.08);
+        serverLevel.sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 20, 0.4, 0.4, 0.4, 0.0);
+        serverLevel.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 2.0f, 0.5f);
+        serverLevel.playSound(null, pos, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 8.0f, 0.6f);
+        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(160.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.vermilion_summoned").withStyle(ChatFormatting.RED));
+        }
+        return InteractionResult.SUCCESS;
+    }
 }

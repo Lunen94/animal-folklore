@@ -50,7 +50,7 @@ def egg(im):
         for y in range(16):
             dx = (x - 7.5) / 5.6; dy = (y - 8.5) / (7.2 if y < 8.5 else 6.3); d = dx*dx + dy*dy
             if d <= 1: im.putpixel((x, y), jit((90, 6, 10) if d > 0.72 else ((250, 160, 40) if rnd.random() < 0.25 else (200, 30, 26)), 6))
-imgs = [icon("vermilion_spirit", spirit), icon("vermilion_plume", plume), icon("vermilion_bird_spawn_egg", egg), top, side]
+imgs = [icon("vermilion_offering", offering), icon("vermilion_spirit", spirit), icon("vermilion_plume", plume), icon("vermilion_bird_spawn_egg", egg), top, side]
 sheet = Image.new("RGBA", (6 * 100 + 10, 110), (60, 60, 70, 255))
 for i, im in enumerate(imgs):
     t = im.resize((96, 96), Image.NEAREST); sheet.paste(t, (5 + i * 100, 7), t)

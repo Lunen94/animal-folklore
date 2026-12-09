@@ -91,8 +91,6 @@ public class BlackTortoiseAltarBlock extends Block {
             return true;
         }
         if (!resting && s.getValue(RISEN)) level.setBlock(pos, s = s.setValue(RISEN, false), Block.UPDATE_CLIENTS);
-        if (resting && water == 0 && !s.getValue(RISEN) && !tortoise) this.rise(s, level, pos);
-        VermilionAltarBlock.waitTick(level, pos, this);
         return false;
     }
 
@@ -118,14 +116,9 @@ public class BlackTortoiseAltarBlock extends Block {
     }
 
     /** 물이 빠진 가운데 방에 서바이벌 플레이어가 들어서면 현무가 북쪽 연못에서 솟아오른다 (한 번의 쉼에 한 번). */
-    private void rise(BlockState s, ServerLevel level, BlockPos pos) {
-        net.minecraft.world.entity.LivingEntity who = null;
-        int r = BlackTortoiseTemplePiece.R;
-        for (net.minecraft.world.entity.LivingEntity p : com.example.animalfolklore.standin.StandInEntity.watchers(level, Vec3.atCenterOf(pos), 64, 64)) {   // 서바이벌 플레이어 또는 대타
-            double dx = p.getX() - pos.getX() - 0.5, dz = p.getZ() - pos.getZ() - 0.5;
-            if (dx * dx + dz * dz <= (r - 2) * (r - 2) && p.getY() >= pos.getY() - 3 && p.getY() <= pos.getY() + BlackTortoiseTemplePiece.H) { who = p; break; }
-        }
-        if (who == null) return;
+    private void rise(BlockState s, ServerLevel level, BlockPos pos, net.minecraft.world.entity.LivingEntity force) {
+        net.minecraft.world.entity.LivingEntity who = force;
+        if (who == null || !level.getEntitiesOfClass(BlackTortoiseEntity.class, new AABB(pos).inflate(96.0)).isEmpty()) return;
         BlackTortoiseEntity tortoise = ModEntities.BLACK_TORTOISE.get().create(level, EntitySpawnReason.TRIGGERED);
         if (tortoise == null) return;
         tortoise.snapTo(pos.getX() + 0.5, pos.getY() - 11.0, pos.getZ() + 0.5 + BlackTortoiseTemplePiece.POOL_DZ, 0.0f, 0.0f);
@@ -139,4 +132,55 @@ public class BlackTortoiseAltarBlock extends Block {
         }
     }
 
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(ModItems.BLACK_TORTOISE_OFFERING.get())) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (state.getValue(DOME)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
+            if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
+            if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING || state.getValue(WATER) > 0) {
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_locked",
+                        Component.translatable("entity.animalfolklore.aspidochelone")).withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            BlockState before = state.setValue(RISEN, false);
+            serverLevel.setBlock(pos, before, Block.UPDATE_CLIENTS);
+            this.rise(before, serverLevel, pos, player);
+            if (!serverLevel.getBlockState(pos).getValue(RISEN)) {   // 이미 나와 있음
+                if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_busy").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
+            stack.consume(1, player);
+            return InteractionResult.SUCCESS;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!serverLevel.getEntitiesOfClass(BlackTortoiseEntity.class, new AABB(pos).inflate(96.0)).isEmpty()) {
+            if (player instanceof ServerPlayer sp) {
+                sp.sendSystemMessage(Component.translatable("message.animalfolklore.black_tortoise_already").withStyle(ChatFormatting.GRAY), true);
+            }
+            return InteractionResult.FAIL;
+        }
+        BlackTortoiseEntity tortoise = ModEntities.BLACK_TORTOISE.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
+        if (tortoise == null) {
+            return InteractionResult.FAIL;
+        }
+        stack.consume(1, player);
+        // 북쪽 연못 깊은 곳에서 남쪽(제단 쪽)을 보며 솟아오른다
+        tortoise.snapTo(pos.getX() + 0.5, pos.getY() - 11.0, pos.getZ() + 0.5 + BlackTortoiseTemplePiece.POOL_DZ, 0.0f, 0.0f);
+        tortoise.setHome(pos);
+        serverLevel.addFreshEntity(tortoise);
+
+        serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 80, 0.4, 1.5, 0.4, 0.05);
+        serverLevel.sendParticles(ParticleTypes.NAUTILUS, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.5);
+        serverLevel.playSound(null, pos, SoundEvents.CONDUIT_ACTIVATE, SoundSource.BLOCKS, 3.0f, 0.5f);
+        serverLevel.playSound(null, pos, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 6.0f, 0.5f);
+        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(96.0))) {
+            nearby.sendSystemMessage(Component.translatable("message.animalfolklore.black_tortoise_summoned").withStyle(ChatFormatting.DARK_AQUA));
+        }
+        return InteractionResult.SUCCESS;
+    }
 }
