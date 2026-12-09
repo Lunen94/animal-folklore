@@ -214,6 +214,7 @@ public final class DevSection {
 
     /** /afsasin kind — 사방신 신전(0 주작 화산, 1 현무 해저 신전, 2 백호 산신각, 3 청룡 하늘섬)을 제 바이옴에 바로 짓고 .blocks 로 남긴다. */
     public static void registerSasin(RegisterCommandsEvent event) {
+        registerFight(event);
         event.getDispatcher().register(Commands.literal("afsasin").then(Commands.argument("kind", IntegerArgumentType.integer(0, 6)).executes(c -> {
             ServerLevel level = c.getSource().getServer().overworld();
             int kind = IntegerArgumentType.getInteger(c, "kind");
@@ -249,6 +250,7 @@ public final class DevSection {
                     }
                 }
                 build(level, piece, at);
+                if (kind == 6) raijuNest = at;
                 System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
                 dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 126 : r)), "sasin_" + kind);
             } catch (Exception e) {
@@ -256,6 +258,52 @@ public final class DevSection {
             }
             return 1;
         })));
+    }
+
+    static BlockPos raijuNest;
+
+    /** /affight start|shot <이름> — 라이주 둥지에서 대타와 라이주를 싸우게 하고 그 순간의 블록·몹을 남긴다. */
+    private static void registerFight(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("affight")
+                .then(Commands.literal("start").executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    if (raijuNest == null) { System.out.println("SMOKE fight no nest"); return 0; }
+                    for (int cx = (raijuNest.getX() - 32) >> 4; cx <= (raijuNest.getX() + 32) >> 4; cx++)
+                        for (int cz = (raijuNest.getZ() - 32) >> 4; cz <= (raijuNest.getZ() + 32) >> 4; cz++) level.setChunkForced(cx, cz, true);
+                    level.setDayTime(6000);
+                    BlockPos nest = raijuNest.above(1);   // 둥지 돌 (섬 위 1칸)
+                    var stand = com.example.animalfolklore.standin.StandInRegistry.STAND_IN.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    var raiju = com.example.animalfolklore.registry.ModEntities.RAIJU.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    if (stand == null || raiju == null) { System.out.println("SMOKE fight spawn failed"); return 0; }
+                    stand.snapTo(nest.getX() + 0.5, nest.getY() + 1, nest.getZ() + 4.5, 180f, 0f);
+                    stand.setPersistenceRequired();
+                    raiju.snapTo(nest.getX() + 0.5, nest.getY() + 1, nest.getZ() - 2.5, 0f, 0f);
+                    raiju.setPersistenceRequired();
+                    level.addFreshEntity(stand);
+                    level.addFreshEntity(raiju);
+                    raiju.setTarget(stand);
+                    System.out.println("SMOKE fight start at " + nest.toShortString());
+                    return 1;
+                }))
+                .then(Commands.literal("shot").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    String name = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                    if (raijuNest == null) return 0;
+                    BlockPos n = raijuNest;
+                    try {
+                        dumpBlocks(level, n.offset(-24, -6, -28), n.offset(24, 18, 24), "fight_" + name);
+                        try (var w = new java.io.PrintWriter(new java.io.FileWriter("sections/fight_" + name + ".ents"))) {
+                            for (net.minecraft.world.entity.Entity e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(n).inflate(40), e -> true)) {
+                                String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+                                String hp = e instanceof net.minecraft.world.entity.LivingEntity le ? String.format("%.1f/%.1f", le.getHealth(), le.getMaxHealth()) : "-";
+                                String wolf = e instanceof com.example.animalfolklore.entity.RaijuEntity r ? (r.isWolf() ? "wolf" : "weasel") : "-";
+                                w.printf("%s %.2f %.2f %.2f %.2f %.2f %.1f %s %s%n", id, e.getX(), e.getY(), e.getZ(), e.getBbWidth(), e.getBbHeight(), e.getYRot(), hp, wolf);
+                                System.out.println("SMOKE fight " + name + " " + id + " hp " + hp + " " + wolf + " at " + e.blockPosition().toShortString());
+                            }
+                        }
+                    } catch (Exception ex) { System.out.println("SMOKE fight shot failed " + ex); }
+                    return 1;
+                }))));
     }
 
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
