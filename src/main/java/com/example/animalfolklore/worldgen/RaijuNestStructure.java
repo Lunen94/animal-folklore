@@ -24,7 +24,7 @@ public class RaijuNestStructure extends Structure {
         int floor = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
         if (top != floor) return Optional.empty();   // 물 위엔 안 생김
         // 마당 네 귀퉁이가 너무 들쭉날쭉하면 피한다
-        for (int[] o : new int[][]{{-11, -12}, {11, -12}, {-11, 18}, {11, 18}}) {
+        for (int[] o : new int[][]{{-12, -26}, {12, -26}, {-12, 21}, {12, 21}, {0, -20}, {0, 18}}) {
             int h = context.chunkGenerator().getBaseHeight(x + o[0], z + o[1], Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
             if (Math.abs(h - top) > 4) return Optional.empty();
         }

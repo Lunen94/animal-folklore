@@ -20,19 +20,21 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import org.jspecify.annotations.Nullable;
 
 /**
- * 라이주의 뇌신 신사 (사방신 신전 밖 라이주 전용 자리): 들판의 작은 신사.
- * 남쪽 붉은 문(도리이) → 돌길 → 북 모양 둥근 돌단(구리 테, 가운데 둥지 돌) → 뒤쪽 작은 신사 건물. 둘레 네 귀퉁이에 피뢰침 돌기둥.
+ * 라이주의 뇌신 신사 (사방신 신전 밖 라이주 전용 자리): 들판의 신사.
+ * 남쪽 큰 붉은 문(가미나리몬: 가운데 거대한 붉은 등롱, 좌우 칸에 뇌신·풍신 석상) → 돌길 → 둥근 난간을 두른 소용돌이 연못,
+ * 그 가운데 구리 테 북 모양 돌단(둥지 돌) → 북쪽 돌다리 → 돌 기단 위의 본전. 하늘에는 검은 먹구름이 걸려 있다.
  * 둥지 돌({@link com.example.animalfolklore.block.MidbossNestBlock}, 종류 2)이 라이주를 부른다.
  */
 public class RaijuNestPiece extends StructurePiece {
-    static final int HALF = 14, DRUM_R = 5;
+    static final int HALF = 24, DRUM_R = 5, POOL_R = 9, LO = -6, HI = 30;
+    static final int GATE_Z0 = 17, GATE_Z1 = 20, SHRINE_Z0 = -25, SHRINE_Z1 = -14;
 
     private final BlockPos center;   // 둥지 돌 아래 땅 높이
 
     public RaijuNestPiece(BlockPos center) {
         super(ModStructures.RAIJU_NEST_PIECE.get(), 0, new BoundingBox(
-                center.getX() - HALF, center.getY() - 6, center.getZ() - HALF,
-                center.getX() + HALF, center.getY() + 14, center.getZ() + HALF + 6));
+                center.getX() - HALF, center.getY() + LO, center.getZ() - HALF - 4,
+                center.getX() + HALF, center.getY() + HI, center.getZ() + HALF));
         this.center = center;
     }
 
@@ -57,7 +59,7 @@ public class RaijuNestPiece extends StructurePiece {
         for (int x = Math.max(chunkBox.minX(), box.minX()); x <= Math.min(chunkBox.maxX(), box.maxX()); x++) {
             for (int z = Math.max(chunkBox.minZ(), box.minZ()); z <= Math.min(chunkBox.maxZ(), box.maxZ()); z++) {
                 int dx = x - cx, dz = z - cz;
-                for (int dy = -6; dy <= 14; dy++) {
+                for (int dy = LO; dy <= HI; dy++) {
                     BlockState s = this.blockAt(dx, dy, dz);
                     if (s != null) level.setBlock(pos.set(x, cy + dy, z), s, 2);
                 }
@@ -65,61 +67,197 @@ public class RaijuNestPiece extends StructurePiece {
         }
     }
 
+    private static BlockState stair(Direction d) {
+        return Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, d);
+    }
+
+    private static final BlockState RED = Blocks.STRIPPED_MANGROVE_LOG.defaultBlockState();
+    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
+
+    /** 먹구름 두께 (0 이하면 없음). */
+    static double cloud(int dx, int dz) {
+        double r = Math.sqrt(dx * dx + dz * dz);
+        if (r > 22) return 0;
+        double n = Math.sin(dx * 0.31 + dz * 0.17) + Math.sin(dz * 0.29 - dx * 0.13) + Math.sin((dx + dz) * 0.21 + 1.3) * 0.8;
+        return (n - 0.3) * 1.6 - Math.max(0, r - 17) * 0.5;
+    }
+
     private @Nullable BlockState blockAt(int dx, int dy, int dz) {
         int ax = Math.abs(dx);
         double r = Math.sqrt(dx * dx + dz * dz);
-        boolean yard = ax <= 11 && dz >= -12 && dz <= 18;
+        // 하늘의 먹구름
+        if (dy >= 20) {
+            double t = cloud(dx, dz);
+            if (t <= 0) return null;
+            int lo = 24 - (int) Math.round(t), hi = 24 + (int) Math.round(t * 0.6);
+            if (dy < lo || dy > hi) return null;
+            return ((dx * 31 + dz * 17 + dy * 7) & 7) < 3 ? Blocks.GRAY_WOOL.defaultBlockState() : Blocks.BLACK_WOOL.defaultBlockState();
+        }
+        boolean yard = ax <= 13 && dz >= -27 && dz <= 22;
         if (!yard) return null;
-        // 마당: 땅을 고르고 자갈·풀, 아래는 흙으로 메움
+
+        // ---- 소용돌이 연못과 북 모양 돌단
+        if (r <= POOL_R + 0.5) {
+            if (r <= DRUM_R + 0.5) {
+                if (dy < LO + 2) return null;
+                if (dy <= 1) return r >= DRUM_R - 0.5 ? Blocks.CUT_COPPER.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState();
+                if (dy == 2) {
+                    if (dx == 0 && dz == 0) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
+                    if (r >= DRUM_R - 0.5) return Blocks.CUT_COPPER.defaultBlockState();
+                    return Math.floorMod(dx + dz, 2) == 0 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+                }
+                if (dy == 3 && r >= DRUM_R - 0.5 && (ax == 0 || dz == 0) == false && ax == Math.abs(dz)) {
+                    return Blocks.LANTERN.defaultBlockState();   // 북 테 네 모서리 등불
+                }
+            }
+            // 남북 돌다리 (연못 위 한 칸 높이)
+            boolean bridge = ax <= 2 && Math.abs(dz) > DRUM_R;
+            if (bridge) {
+                int adz = Math.abs(dz);
+                Direction toDrum = dz > 0 ? Direction.NORTH : Direction.SOUTH;
+                if (ax == 2) {
+                    if (dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
+                    if (dy == 2) return Blocks.MANGROVE_FENCE.defaultBlockState();
+                    if (dy == 0) return Blocks.STONE_BRICKS.defaultBlockState();
+                } else {
+                    if (adz == DRUM_R + 1) {
+                        if (dy == 2) return stair(toDrum);
+                        if (dy <= 1 && dy >= 0) return Blocks.STONE_BRICKS.defaultBlockState();
+                    } else {
+                        if (dy == 1) return Blocks.STONE_BRICK_SLAB.defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.TOP);
+                        if (dy == 0 && adz == POOL_R) return Blocks.STONE_BRICKS.defaultBlockState();
+                    }
+                }
+                if (dy >= 2 && dy <= 6) return AIR;
+            }
+            if (r > DRUM_R + 0.5 && !(bridge && dy >= 0)) {
+                if (dy == -4) {   // 바닥에 소용돌이 무늬
+                    double a = Math.atan2(dz, dx);
+                    int band = Math.floorMod((int) Math.floor(a * 3 / Math.PI + r * 0.55), 3);
+                    return band == 0 ? Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState() : band == 1 ? Blocks.WHITE_CONCRETE.defaultBlockState() : Blocks.PINK_CONCRETE.defaultBlockState();
+                }
+                if (dy == -5) return Blocks.STONE.defaultBlockState();
+                if (dy >= -3 && dy <= -1) return Blocks.WATER.defaultBlockState();
+                if (dy == 0) return Blocks.WATER.defaultBlockState();
+            }
+            if (dy >= 0 && dy <= 8) return AIR;
+            return null;
+        }
+        // 연못 둘레 돌 테와 난간
+        if (r <= POOL_R + 2.5) {
+            if (dy == 0) return Blocks.POLISHED_ANDESITE.defaultBlockState();
+            if (dy == -1) return Blocks.STONE_BRICKS.defaultBlockState();
+            if (dy == 1 && r <= POOL_R + 1.5 && ax > 2) return Blocks.STONE_BRICK_WALL.defaultBlockState();
+            if (dy < -1) return dy >= -5 ? Blocks.DIRT.defaultBlockState() : null;
+            if (dy <= 8) return AIR;
+            return null;
+        }
+
+        // ---- 마당 땅
         if (dy < 0) return dy >= -4 ? Blocks.DIRT.defaultBlockState() : null;
         if (dy == 0) {
-            if (r <= DRUM_R + 1) return Blocks.POLISHED_ANDESITE.defaultBlockState();
-            if (ax <= 1 && dz > DRUM_R) return Blocks.STONE_BRICKS.defaultBlockState();   // 돌길
+            if (ax <= 1 && dz > POOL_R && dz < GATE_Z0) return Blocks.STONE_BRICKS.defaultBlockState();   // 남쪽 돌길
+            if (ax <= 1 && dz < -POOL_R && dz > SHRINE_Z1) return Blocks.STONE_BRICKS.defaultBlockState();
+            if (ax <= 7 && dz >= GATE_Z0 && dz <= GATE_Z1) return Blocks.STONE_BRICKS.defaultBlockState();
             return (dx * 7 + dz * 13) % 5 == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState();
         }
-        // 북 모양 돌단: 2층, 구리 테
-        if (r <= DRUM_R + 0.5 && dy <= 2) {
-            if (dy == 2) {
-                if (dx == 0 && dz == 0) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
-                if (r >= DRUM_R - 0.5) return Blocks.CUT_COPPER.defaultBlockState();
-                return Math.floorMod(dx + dz, 2) == 0 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-            }
-            return r >= DRUM_R - 0.5 ? Blocks.CUT_COPPER.defaultBlockState() : Blocks.SMOOTH_STONE.defaultBlockState();
+
+        // ---- 가미나리몬
+        if (ax <= 9 && dz >= GATE_Z0 - 2 && dz <= GATE_Z1 + 2) {
+            BlockState g = this.gate(ax, dx, dy, dz);
+            if (g != null) return g;
         }
-        if (dz == DRUM_R + 1 && ax <= 1 && dy == 1) return Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
-        // 남쪽 붉은 문 (도리이), z = 14
-        if (dz == 14) {
-            if (ax == 3 && dy >= 1 && dy <= 6) return Blocks.STRIPPED_MANGROVE_LOG.defaultBlockState();
-            if (dy == 7 && ax <= 5) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
-            if (dy == 8 && ax <= 6) return ax == 6 ? Blocks.RED_NETHER_BRICK_SLAB.defaultBlockState() : Blocks.DARK_OAK_PLANKS.defaultBlockState();
-            if (dy == 5 && ax <= 3) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
-            if (dy == 6 && dx == 0) return Blocks.GOLD_BLOCK.defaultBlockState();
-        }
-        // 뒤쪽 작은 신사 건물: x ±5, z -11..-6
-        if (ax <= 5 && dz >= -11 && dz <= -6) {
-            if (dy == 1) return ax == 5 || dz == -11 || dz == -6 && ax > 1 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
-            boolean wall = ax == 5 || dz == -11;
-            boolean post = (ax == 5) && (dz == -11 || dz == -6);
-            if (dy >= 2 && dy <= 5) {
-                if (post || dz == -6 && ax == 5) return Blocks.STRIPPED_MANGROVE_LOG.defaultBlockState();
-                if (wall) return dy == 4 && dz == -11 && ax <= 1 ? Blocks.GOLD_BLOCK.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
-                if (dz == -10 && dx == 0 && dy == 2) return Blocks.BELL.defaultBlockState();
-                return Blocks.AIR.defaultBlockState();
-            }
-        }
-        // 지붕 (처마를 낸 두 단)
-        if (dy == 6 && ax <= 6 && dz >= -12 && dz <= -5) return ax == 6 || dz == -12 || dz == -5 ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : Blocks.DEEPSLATE_TILES.defaultBlockState();
-        if (dy == 7 && ax <= 4 && dz >= -10 && dz <= -7) return Blocks.DEEPSLATE_TILES.defaultBlockState();
-        if (dy == 8 && ax <= 4 && dz >= -9 && dz <= -8) return Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState();
-        if (dy == 5 && ax == 6 && (dz == -5 || dz == -12)) return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-        // 네 귀퉁이 피뢰침 돌기둥
-        if (ax == 9 && (dz == -3 || dz == 9)) {
-            if (dy >= 1 && dy <= 5) return Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState();
-            if (dy == 6) return Blocks.LIGHTNING_ROD.defaultBlockState();
+        // ---- 본전
+        if (ax <= 9 && dz >= SHRINE_Z0 - 2 && dz <= SHRINE_Z1 + 2) {
+            BlockState h = this.hall(ax, dx, dy, dz);
+            if (h != null) return h;
         }
         // 돌길 옆 석등
-        if (ax == 3 && (dz == 9 || dz == 11) && dy >= 1 && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
-        if (dy <= 10) return Blocks.AIR.defaultBlockState();
+        if (ax == 3 && (dz == 12 || dz == 15 || dz == -11) && dy >= 1 && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
+        // 피뢰침 돌기둥
+        if (ax == 11 && (dz == -8 || dz == 8)) {
+            if (dy >= 1 && dy <= 6) return Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState();
+            if (dy == 7) return Blocks.LIGHTNING_ROD.defaultBlockState();
+        }
+        if (dy <= 14) return AIR;
         return null;
+    }
+
+    /** 큰 붉은 문: 가운데 통로(폭 3) 위로 거대한 붉은 등롱, 좌우 칸에 철창 너머 석상. */
+    private @Nullable BlockState gate(int ax, int dx, int dy, int dz) {
+        boolean in = ax <= 7 && dz >= GATE_Z0 && dz <= GATE_Z1;
+        // 지붕 (처마가 넓게 나온 세 단)
+        if (dy == 9 && ax <= 9 && dz >= GATE_Z0 - 2 && dz <= GATE_Z1 + 2)
+            return ax == 9 || dz == GATE_Z0 - 2 || dz == GATE_Z1 + 2 ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 10 && ax <= 8 && dz >= GATE_Z0 - 1 && dz <= GATE_Z1 + 1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 11 && ax <= 6 && dz >= GATE_Z0 && dz <= GATE_Z1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 12 && ax <= 5 && dz >= GATE_Z0 + 1 && dz <= GATE_Z1 - 1) return ax == 5 ? Blocks.GOLD_BLOCK.defaultBlockState() : Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState();
+        if (!in) return null;
+        boolean edgeZ = dz == GATE_Z0 || dz == GATE_Z1;
+        // 붉은 기둥
+        if ((ax == 2 || ax == 7) && edgeZ && dy >= 1 && dy <= 8) return RED;
+        // 들보
+        if (dy == 7 && (edgeZ || ax == 7)) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
+        if (dy == 8) return dx == 0 && dz == GATE_Z1 ? Blocks.BLACKSTONE.defaultBlockState() : Blocks.RED_NETHER_BRICKS.defaultBlockState();
+        // 가운데 통로와 거대한 등롱
+        if (ax <= 1) {
+            if (dz == GATE_Z0 + 1 || dz == GATE_Z0 + 2) {
+                if (dy == 4) return Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+                if (dy == 5 || dy == 6) return dy == 5 && dx == 0 ? Blocks.BLACK_WOOL.defaultBlockState() : Blocks.RED_WOOL.defaultBlockState();
+                if (dy == 7) return Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+            }
+            return dy <= 7 ? AIR : null;
+        }
+        // 좌우 칸: 뒤 벽 + 앞 철창 + 석상 (동쪽 뇌신은 붉게, 서쪽 풍신은 푸르게)
+        if (ax >= 3 && ax <= 6) {
+            if (dy <= 6) {
+                if (dz == GATE_Z0) return Blocks.SPRUCE_PLANKS.defaultBlockState();
+                if (dz == GATE_Z1) return dy <= 5 ? Blocks.IRON_BARS.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
+                if ((ax == 4 || ax == 5) && dz == GATE_Z0 + 1) {
+                    if (dy <= 2) return dx > 0 ? Blocks.RED_CONCRETE.defaultBlockState() : Blocks.GREEN_CONCRETE.defaultBlockState();
+                    if (dy == 3 && ax == 4) return dx > 0 ? Blocks.RED_TERRACOTTA.defaultBlockState() : Blocks.GREEN_TERRACOTTA.defaultBlockState();
+                    if (dy == 3 && ax == 5) return dx > 0 ? Blocks.YELLOW_WOOL.defaultBlockState() : Blocks.WHITE_WOOL.defaultBlockState();   // 뇌신의 북 / 풍신의 바람주머니
+                }
+                return AIR;
+            }
+        }
+        return null;
+    }
+
+    /** 본전: 2단 돌 기단, 붉은 기둥, 앞이 트인 마루와 금줄, 처마 넓은 기와지붕. */
+    private @Nullable BlockState hall(int ax, int dx, int dy, int dz) {
+        int z0 = SHRINE_Z0, z1 = SHRINE_Z1;
+        // 지붕
+        if (dy == 8 && ax <= 9 && dz >= z0 - 2 && dz <= z1 + 2)
+            return ax == 9 || dz == z0 - 2 || dz == z1 + 2 ? Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState() : Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 9 && ax <= 8 && dz >= z0 - 1 && dz <= z1 + 1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 10 && ax <= 6 && dz >= z0 + 1 && dz <= z1 - 1) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 11 && ax <= 5 && dz >= z0 + 3 && dz <= z1 - 3) return Blocks.DEEPSLATE_TILES.defaultBlockState();
+        if (dy == 12 && ax <= 5 && dz >= z0 + 5 && dz <= z1 - 5) return ax == 5 ? Blocks.GOLD_BLOCK.defaultBlockState() : Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState();
+        if (dy >= 8) return null;
+        // 기단 (z1+1 앞에 계단)
+        if (ax <= 1 && dz == z1 + 1 && dy == 1) return stair(Direction.NORTH);
+        if (ax > 7 || dz < z0 || dz > z1) return null;
+        if (dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
+        if (dy == 2) return ax == 7 || dz == z0 || dz == z1 ? Blocks.POLISHED_ANDESITE.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
+        // 기단 가장자리 난간 (앞 가운데는 트임)
+        if (dy == 3 && (ax == 7 || dz == z0 || dz == z1)) return dz == z1 && ax <= 1 ? AIR : Blocks.MANGROVE_FENCE.defaultBlockState();
+        // 건물: x ±5, z z0+1..z1-2
+        int bz0 = z0 + 1, bz1 = z1 - 2;
+        if (ax <= 5 && dz >= bz0 && dz <= bz1) {
+            boolean post = ax == 5 && (dz == bz0 || dz == bz1 || dz == (bz0 + bz1) / 2);
+            if (post || ax == 1 && dz == bz1) return RED;
+            boolean wall = ax == 5 || dz == bz0;
+            if (dy == 7) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
+            if (wall) return dy == 5 && dz == bz0 && ax <= 1 ? Blocks.GOLD_BLOCK.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState();
+            if (dz == bz1) {   // 앞쪽: 가운데 트이고 금줄
+                if (ax <= 1) return dy == 6 ? Blocks.WHITE_WOOL.defaultBlockState() : AIR;
+                return dy >= 5 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.SPRUCE_TRAPDOOR.defaultBlockState();
+            }
+            if (dz == bz0 + 1 && dx == 0 && dy == 3) return Blocks.BELL.defaultBlockState();
+            return AIR;
+        }
+        if (dy == 7 && ax == 6 && (dz == bz0 - 1 || dz == bz1 + 1)) return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+        return AIR;
     }
 }
