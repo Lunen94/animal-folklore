@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -249,6 +249,25 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 PartDefinition spear = rArm.addOrReplaceChild("spear", CubeListBuilder.create().texOffs(60, 0).addBox(-0.5f, -20, -0.5f, 1, 28, 1), PartPose.offsetAndRotation(-1, 9, -1, 0.55f, 0, 0));
                 spear.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(40, 0).addBox(-2, -1, -0.5f, 4, 1, 1), PartPose.offset(0, -20, 0));
                 spear.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(32, 0).addBox(-0.5f, -6, -1.5f, 1, 6, 3), PartPose.offset(0, -21, 0));
+            }
+            case LOKI -> {   // 로키: 삐죽 솟은 붉은 머리, 뾰족한 귀, 높이 선 깃, 금빛 수 놓은 청록 장포 자락, 매듭지은 금빛 띠, 짧은 망토
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 2, 9), PartPose.ZERO);
+                float[][] spikes = {{-2.5f, -0.3f, 0.35f}, {0, -0.5f, 0}, {2.5f, -0.3f, -0.35f}, {-1.2f, -0.9f, 0.2f}, {1.4f, -0.9f, -0.2f}};
+                for (int i = 0; i < spikes.length; i++)
+                    head.addOrReplaceChild("spike" + i, CubeListBuilder.create().texOffs(36, 32).addBox(-1, -4, -1, 2, 4, 2),
+                            PartPose.offsetAndRotation(spikes[i][0], -8.0f, -1.5f + i * 0.8f, spikes[i][1], 0, spikes[i][2]));
+                for (int sd = -1; sd <= 1; sd += 2)
+                    head.addOrReplaceChild(sd < 0 ? "ear_r" : "ear_l", CubeListBuilder.create().texOffs(44, 32).addBox(-0.5f, -3, -0.5f, 1, 3, 1),
+                            PartPose.offsetAndRotation(sd * 4.3f, -3.5f, 0.5f, -0.3f, 0, sd * 1.0f));
+                body.addOrReplaceChild("collar", CubeListBuilder.create().texOffs(0, 43).addBox(-4, -3, 0, 8, 3, 1), PartPose.offsetAndRotation(0, 0.5f, 1.4f, -0.2f, 0, 0));
+                for (int sd = -1; sd <= 1; sd += 2)
+                    body.addOrReplaceChild(sd < 0 ? "collar_r" : "collar_l", CubeListBuilder.create().texOffs(18, 43).addBox(-0.5f, -3, -2, 1, 3, 4), PartPose.offsetAndRotation(sd * 4.0f, 0.5f, -0.3f, 0, 0, sd * 0.3f));
+                body.addOrReplaceChild("coat", CubeListBuilder.create().texOffs(0, 50).addBox(-4.5f, 0, -2.5f, 9, 9, 5), PartPose.offset(0, 10, 0));
+                PartDefinition sash = body.addOrReplaceChild("sash", CubeListBuilder.create().texOffs(28, 50).addBox(-4.5f, 0, -2.5f, 9, 2, 5), PartPose.offset(0, 8.5f, 0));
+                sash.addOrReplaceChild("knot", CubeListBuilder.create().texOffs(56, 50).addBox(-1, -0.5f, -0.5f, 2, 2, 1), PartPose.offset(1.5f, 1, -2.8f));
+                sash.addOrReplaceChild("tail0", CubeListBuilder.create().texOffs(56, 53).addBox(-0.5f, 0, -0.5f, 1, 5, 1), PartPose.offsetAndRotation(1, 2, -2.8f, -0.1f, 0, 0.12f));
+                sash.addOrReplaceChild("tail1", CubeListBuilder.create().texOffs(56, 53).addBox(-0.5f, 0, -0.5f, 1, 5, 1), PartPose.offsetAndRotation(2.3f, 2, -2.8f, -0.1f, 0, -0.1f));
+                body.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(40, 38).addBox(-5, 0, 0, 10, 11, 1), PartPose.offsetAndRotation(0, 0.3f, 2.2f, 0.12f, 0, 0));
             }
             case THOR -> {   // 토르: 날개 투구, 층층이 흘러내린 붉은 수염, 두 자락으로 나부끼는 붉은 망토와 둥근 망토 고리, 넓은 힘의 띠(메긴기외르드)와 둥근 금 버클, 가죽 팔목 보호대, 묠니르
                 PartDefinition helm = head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.6f, -4.5f, 9, 3, 9), PartPose.ZERO);

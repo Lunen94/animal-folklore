@@ -156,11 +156,7 @@ def bosses():
     paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (255, 220, 100) if y == 0 else cr((70, 30, 20), x, y))
     save(T, "surtr")
 
-    T = Tex(64, 64, 9615)                                                           # 로키: 녹색·금빛 옷, 뿔 달린 투구
-    skin, green = (220, 190, 160), (30, 110, 60)
-    humanoid(T, skin, eyes((120, 200, 60), 3, (150, 60, 60)), (20, 30, 20), green, tone(green, -20), green, skin, (30, 70, 40), (60, 40, 20), belt=(220, 180, 60))
-    paint(T, 0, 32, 2, 5, 2, lambda k, x, y, w, h: (230, 190, 70))
-    save(T, "loki")
+    import loki_gen                                                                 # 로키: 전용 모델·텍스처 (tools/loki_gen.py)
 
     fenrir_hel_gen.hel()                                                            # 헬: 여신 모델 (fenrir_hel_gen.py)
 

@@ -51,7 +51,7 @@ public class LokiRenderer extends EliteRenderer<LokiEntity> {
 
         @SuppressWarnings("unchecked")
         static Multi create(EntityRendererProvider.Context ctx) {
-            var human = new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(WHumanoidModel.Kind.MUSPEL)), WHumanoidModel.Kind.MUSPEL);
+            var human = new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(WHumanoidModel.Kind.LOKI)), WHumanoidModel.Kind.LOKI);
             List<EntityModel<EliteRenderState>> forms = List.of((EntityModel<EliteRenderState>) (EntityModel<?>) human,
                     new AncientModel(ctx.bakeLayer(AncientModel.layer("loki_mare")), "loki_mare"),
                     new AncientModel(ctx.bakeLayer(AncientModel.layer("loki_hawk")), "loki_hawk"),
