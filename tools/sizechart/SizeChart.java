@@ -246,7 +246,7 @@ public final class SizeChart {
         addM("bunyip", "bunyip", 1.5f, com.example.animalfolklore.kelite.client.BigDogModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.BigDogModel(r));
         addM("amarok", "amarok", 1.7f, com.example.animalfolklore.uelite.client.AmarokModel.createBodyLayer(), r -> new com.example.animalfolklore.uelite.client.AmarokModel(r));
         addM("garm", "garm", 1.7f, com.example.animalfolklore.uelite.client.GarmModel.createBodyLayer(), r -> new com.example.animalfolklore.uelite.client.GarmModel(r));
-        addM("fenrir", "fenrir", 2.2f * 6.0f, com.example.animalfolklore.norse.client.FenrirModel.createBodyLayer(), r -> new com.example.animalfolklore.norse.client.FenrirModel(r));
+        addM("fenrir", "fenrir", 2.2f * 4.2f, com.example.animalfolklore.norse.client.FenrirModel.createBodyLayer(), r -> new com.example.animalfolklore.norse.client.FenrirModel(r));
         addM("pooka", "pooka", 1.0f, com.example.animalfolklore.kelite.client.PookaModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.PookaModel(r));
         addM("gu", "gu", 2.0f, com.example.animalfolklore.kelite.client.GuModel.createBodyLayer(), r -> new com.example.animalfolklore.kelite.client.GuModel(r));
         addM("krampus", "krampus", 1.15f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KRAMPUS), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KRAMPUS));
