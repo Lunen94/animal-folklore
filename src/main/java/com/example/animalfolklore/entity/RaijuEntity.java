@@ -69,11 +69,11 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
 
     public static final int PROWL = 0, CHARGING = 1, DASH = 2, RECOVER = 3, STUNNED = 4, WAIT = 5;
     private static final int CHARGE_TICKS = 15, DASH_TICKS = 24, RECOVER_TICKS = 10, STUN_TICKS = 40;
-    /** 족제비 때 키 약 1블록, 늑대가 되면 폭 3.5·키 약 3.7블록 (말보다 조금 큰 늑대). */
+    /** 족제비 때 키 약 1블록, 늑대가 되면 폭 5.2·키 약 5.5블록. */
     public static final double WEASEL_SCALE = 1.7;
-    public static final double WOLF_SCALE = 3.5;
+    public static final double WOLF_SCALE = 5.2;
 
-    /** 몸이 커진 만큼 기술 거리를 늘리는 배수 (지금 크기로는 족제비·늑대 모두 1). */
+    /** 몸이 커진 만큼 기술 거리를 늘리는 배수 (족제비 1, 늑대 1.3). */
     private double reach() {
         return Math.max(1.0, this.getScale() / 4.0);
     }
