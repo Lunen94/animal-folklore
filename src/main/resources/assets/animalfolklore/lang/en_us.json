@@ -1745,5 +1745,9 @@
   "entity.animalfolklore.stand_in": "Stand-in",
   "item.animalfolklore.stand_in_spawn_egg": "Stand-in Spawn Egg",
   "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers",
-  "message.animalfolklore.altar_busy": "It is already awake"
+  "message.animalfolklore.altar_busy": "It is already awake",
+  "message.animalfolklore.altar_revealed.vermilion": "As Bifang falls, a crimson altar appears within the volcano. Place your offering.",
+  "message.animalfolklore.altar_revealed.white_tiger": "As Luwu falls, a white altar appears deep in the cavern. Place your offering.",
+  "message.animalfolklore.altar_revealed.azure_dragon": "As Raiju falls, an azure altar appears in the summit pavilion. Place your offering.",
+  "message.animalfolklore.altar_revealed.black_tortoise": "With the water drained away, a black altar appears. Place your offering."
 }

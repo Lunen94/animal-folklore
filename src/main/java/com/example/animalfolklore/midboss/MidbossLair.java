@@ -127,6 +127,17 @@ public final class MidbossLair {
         if (!s.hasProperty(LAIR)) return;
         level.setBlock(lair, s.setValue(LAIR, RESTING).setValue(LAIR_DAY, day(level)), Block.UPDATE_CLIENTS);
         level.scheduleTick(lair, s.getBlock(), REST_STEP);
+        String key = nest(level, lair) ? "vermilion" : cavern(level, lair) ? "white_tiger" : sky(level, lair) ? "azure_dragon" : null;
+        if (key != null) revealed(level, lair, key);   // 현무 제단은 물이 다 빠질 때 알린다
+    }
+
+    /** 숨어 있던 사방신 제단이 드러났다고 둘레 플레이어에게 알린다. */
+    public static void revealed(ServerLevel level, BlockPos altar, String key) {
+        level.playSound(null, altar, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 4.0f, 0.6f);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, altar.getX() + 0.5, altar.getY() + 1.0, altar.getZ() + 0.5, 40, 0.6, 0.8, 0.6, 0.05);
+        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(altar).inflate(96.0))) {
+            p.sendSystemMessage(Component.translatable("message.animalfolklore.altar_revealed." + key).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     // ------------------------------------------------------------------ 영역

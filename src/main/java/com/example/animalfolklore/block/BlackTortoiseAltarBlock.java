@@ -96,6 +96,7 @@ public class BlackTortoiseAltarBlock extends Block {
             }
             this.layers(level, pos, water * 2 - 1, false);
             level.setBlock(pos, s.setValue(WATER, water - 1), Block.UPDATE_CLIENTS);
+            if (water == 1) com.example.animalfolklore.midboss.MidbossLair.revealed(level, pos, "black_tortoise");   // 물이 다 빠지면 제단이 드러난다
             level.scheduleTick(pos, this, WATER_STEP_TICKS);
             return true;
         }

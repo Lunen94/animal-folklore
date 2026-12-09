@@ -1745,5 +1745,9 @@
   "entity.animalfolklore.stand_in": "대타",
   "item.animalfolklore.stand_in_spawn_egg": "대타 생성 알",
   "bestiary.animalfolklore.hint.stand_in": "시험용 대타: 서바이벌 플레이어처럼 중간보스·사방신 등장 판정을 낸다",
-  "message.animalfolklore.altar_busy": "이미 깨어나 있다"
+  "message.animalfolklore.altar_busy": "이미 깨어나 있다",
+  "message.animalfolklore.altar_revealed.vermilion": "비방이 쓰러지자 화산 속에서 붉은 제단이 모습을 드러낸다. 공물을 올려라.",
+  "message.animalfolklore.altar_revealed.white_tiger": "육오가 쓰러지자 동굴 깊은 곳에서 흰 제단이 모습을 드러낸다. 공물을 올려라.",
+  "message.animalfolklore.altar_revealed.azure_dragon": "라이주가 쓰러지자 꼭대기 정자에 푸른 제단이 모습을 드러낸다. 공물을 올려라.",
+  "message.animalfolklore.altar_revealed.black_tortoise": "물이 모두 빠지자 검은 제단이 모습을 드러낸다. 공물을 올려라."
 }
