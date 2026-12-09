@@ -176,13 +176,15 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(16, 32).addBox(-2, -3, -2, 4, 3, 2), PartPose.offset(0, -1, -4));
                 body.addOrReplaceChild("loincloth", CubeListBuilder.create().texOffs(28, 32).addBox(-4.5f, 0, -2.5f, 9, 4, 5), PartPose.offset(0, 10, 0));
             }
-            case GANGLOT -> {   // 헬의 하녀: 머릿수건, 땅에 끌리는 치마
-                head.addOrReplaceChild("scarf", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 5, 9), PartPose.ZERO);
-                body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 46).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
+            case GANGLOT -> {   // 헬의 하녀: 긴 머리 여인, 땅까지 내려오는 민무늬 흰 토가 (한쪽 어깨로 걸친 주름 자락)
+                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 2, 9), PartPose.ZERO);
+                head.addOrReplaceChild("hair_back", CubeListBuilder.create().texOffs(36, 32).addBox(-4.5f, -5, 2.5f, 9, 14, 2), PartPose.ZERO);   // 등까지 내려온 긴 머리
+                body.addOrReplaceChild("robe", CubeListBuilder.create().texOffs(0, 46).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
+                body.addOrReplaceChild("drape", CubeListBuilder.create().texOffs(28, 46).addBox(-1.5f, 0, -2.6f, 3, 13, 5), PartPose.offsetAndRotation(-3.5f, -0.5f, 0, 0, 0, -0.55f));
             }
-            case GANGLATI -> {   // 헬의 하인: 두건과 늘어진 수염
-                head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 9, 9), PartPose.ZERO);
-                head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(36, 32).addBox(-3, 0, -0.5f, 6, 7, 1), PartPose.offset(0, -2, -4.6f));   // 얼굴보다 살짝 앞 (겹치면 깜빡임)
+            case GANGLATI -> {   // 헬의 하인: 짧은 머리 사내, 무릎까지 오는 민무늬 흰 토가 (한쪽 어깨로 걸친 주름 자락)
+                body.addOrReplaceChild("robe", CubeListBuilder.create().texOffs(0, 46).addBox(-4.5f, 0, -2.5f, 9, 7, 5), PartPose.offset(0, 10, 0));
+                body.addOrReplaceChild("drape", CubeListBuilder.create().texOffs(28, 46).addBox(-1.5f, 0, -2.6f, 3, 13, 5), PartPose.offsetAndRotation(-3.5f, -0.5f, 0, 0, 0, -0.55f));
             }
             case HRYMR -> {   // 서리 거인 선봉장: 중갑, 얼음 가시 돋은 어깨갑, 털 목도리, 두 팔에 두꺼운 큰 방패 (칼 없이 방패로 들이받는다)
                 head.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -8.5f, -4.5f, 9, 4, 9), PartPose.ZERO);
@@ -274,7 +276,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.rightArm.xRot = -swing * 0.9f;
         this.leftArm.xRot = swing * 0.9f;
         if (this.kind == Kind.SACI) this.rightLeg.xRot = Math.abs(swing) * 0.4f;      // 외다리로 콩콩
-        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD || this.kind == Kind.GANGLOT || this.kind == Kind.GANGLATI || this.kind == Kind.HEL_WARRIOR) {                // 굽은 허리
+        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD || this.kind == Kind.HEL_WARRIOR) {                // 굽은 허리
             this.body.xRot = 0.35f;
             this.head.z = -2.5f;
             this.head.y = 1.0f;

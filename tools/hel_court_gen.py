@@ -12,21 +12,35 @@ def fill(T, u, v, w, h, d, c, k=4, dd=-16):
     paint(T, u, v, w, h, d, lambda kk, x, y, ww, hh: noise(c, x, y, k, dd))
 
 
+def toga(T, skin, face, hair, seed, robe_h, sandal, hair_long):
+    """민무늬 흰 토가: 몸통·치마·어깨 자락 모두 흰 천 (주름은 옅은 음영만), 팔은 어깨 아래 맨살."""
+    from pattern_lib import soft
+    white = (234, 232, 224)
+    cloth = lambda x, y, s: soft(white, x, y, 5, 4.0, seed + s)
+    humanoid(T, skin, face, hair, white, white, white, skin, skin, sandal)
+    paint(T, 16, 16, 8, 12, 4, lambda k, x, y, w, h: cloth(x, y, 1))
+    paint(T, 40, 16, 4, 12, 4, lambda k, x, y, w, h: cloth(x, y, 2) if (y < 3 and k != "bottom") else skin)        # 짧은 소매, 맨팔
+    paint(T, 0, 16, 4, 12, 4, lambda k, x, y, w, h: sandal if (y >= 11 or k == "bottom") else skin)               # 맨다리에 가죽신
+    paint(T, 0, 46, 9, robe_h, 5, lambda k, x, y, w, h: None if k == "bottom" else cloth(x, y, 3))
+    paint(T, 28, 46, 3, 13, 5, lambda k, x, y, w, h: cloth(x, y, 4) if k != "bottom" else None)
+    if hair_long:
+        paint(T, 0, 32, 9, 2, 9, lambda k, x, y, w, h: None if k == "bottom" else soft(hair, x, y, 6, 3.0, seed + 5))
+        paint(T, 36, 32, 9, 14, 2, lambda k, x, y, w, h: soft(hair, x, y, 6, 3.0, seed + 6))
+
+
 def ganglot():
+    """헬의 하녀: 긴 머리 여인, 땅까지 내려오는 민무늬 흰 토가."""
     T = Tex(64, 64, 9801)
-    skin, dress, scarf = (150, 150, 158), (70, 60, 84), (110, 100, 120)
-    humanoid(T, skin, eyes((60, 200, 220), 3, mouth=(50, 40, 50)), (60, 60, 66), dress, tone(dress, -14), dress, skin, dress, (40, 36, 40))
-    fill(T, 0, 32, 9, 5, 9, scarf)
-    paint(T, 0, 46, 9, 12, 5, lambda k, x, y, w, h: (120, 110, 130) if k == "north" and 1 <= x <= 7 and 1 <= y <= 8 else noise(dress, x, y, 3, -14))   # 앞치마
+    skin, hair = (214, 202, 190), (74, 56, 44)
+    toga(T, skin, eyes((40, 34, 32), 3, mouth=(150, 96, 92)), hair, 9801, 12, (120, 92, 62), True)
     save(T, "ganglot")
 
 
 def ganglati():
+    """헬의 하인: 짧은 머리 사내, 무릎까지 오는 민무늬 흰 토가."""
     T = Tex(64, 64, 9802)
-    skin, coat, hood = (150, 150, 158), (66, 72, 64), (54, 58, 52)
-    humanoid(T, skin, eyes((60, 200, 220), 3), None, coat, tone(coat, -14), coat, skin, (50, 46, 40), (36, 32, 30), belt=(90, 70, 40))
-    fill(T, 0, 32, 9, 9, 9, hood)
-    fill(T, 36, 32, 6, 7, 1, (170, 170, 176), 3, -24)
+    skin, hair = (206, 192, 178), (58, 46, 38)
+    toga(T, skin, eyes((40, 34, 32), 3, mouth=(130, 90, 84)), hair, 9802, 7, (120, 92, 62), False)
     save(T, "ganglati")
 
 
@@ -51,7 +65,7 @@ def hrymr():
     paint(T, 16, 16, 8, 12, 4, lambda k, x, y, w, h: (90, 70, 50) if y == 9 and k not in ("top", "bottom") else armor(k, x, y, w, h, 0))
     paint(T, 40, 16, 4, 12, 4, lambda k, x, y, w, h: skin if y >= 10 else armor(k, x, y, w, h, 1))
     paint(T, 0, 16, 4, 12, 4, lambda k, x, y, w, h: (50, 56, 64) if y >= 10 else armor(k, x, y, w, h, 2))
-    paint(T, 0, 32, 9, 4, 9, lambda k, x, y, w, h: armor(k, x, y, w, h, 3))                     # 투구
+    paint(T, 0, 32, 9, 2, 9, lambda k, x, y, w, h: armor(k, x, y, w, h, 3))                     # 투구
     paint(T, 36, 32, 1, 4, 1, lambda k, x, y, w, h: (170, 176, 184))
     paint(T, 40, 32, 6, 4, 6, lambda k, x, y, w, h: armor(k, x, y, w, h, 4))                    # 어깨갑
     paint(T, 24, 45, 2, 5, 2, lambda k, x, y, w, h: pmix(ice, (240, 252, 255), 1 - y / max(1, h - 1)))   # 얼음 가시
