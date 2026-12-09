@@ -214,10 +214,52 @@ def shun():
     YEL, YEL_D, YEL_L, RED, BLK, JADE = (226, 180, 50), (176, 130, 30), (246, 216, 110), (170, 40, 40), (34, 30, 34), (120, 200, 160)
     SKIN, SKIN_D, BEARD = (214, 170, 130), (180, 136, 100), (60, 56, 56)
 
+    from pattern_lib import soft
     def robe(x, y, k):
-        if (x * 3 + y * 5) % 31 == 0: return RED                                     # 드문드문 붉은 용 무늬
-        if (x * 7 + y * 3) % 13 == 0: return YEL_D
-        return YEL_L if (x + 2 * y) % 17 == 0 else YEL
+        return soft(YEL, x, y, 6, 3.0, 9307)                                          # 민바탕 황색 비단 (점무늬 없이 옅은 결만)
+
+    # 용 보 (둥근 흉배): 금빛 테두리 안 상아빛 바탕에 서린 검붉은 용, 붉은 여의주
+    GOLD, IVORY, DRAG, PEARL = (196, 140, 34), (242, 228, 186), (86, 46, 30), (200, 44, 40)
+    ROUNDEL = [".ooooo.",
+               "oiDDiio",
+               "oDiiDPo",
+               "oiDDDio",
+               "oDiiiDo",
+               "oiDDDio",
+               ".ooooo."]
+    def roundel(x, y, cx, cy):
+        u, v = x - cx, y - cy
+        if 0 <= u < 7 and 0 <= v < 7:
+            return {"o": GOLD, "i": IVORY, "D": DRAG, "P": PEARL}.get(ROUNDEL[v][u])
+        return None
+    SMALL = [".o.", "oDo", ".o."]
+    def small(x, y, cx, cy):
+        u, v = x - cx, y - cy
+        if 0 <= u < 3 and 0 <= v < 3:
+            return {"o": GOLD, "D": DRAG}.get(SMALL[v][u])
+        return None
+
+    def body(k, x, y, w, h):
+        if y == 10: return BLK
+        if y == 11: return RED
+        if k in ("north", "south"):
+            r = roundel(x, y, 2, 2)                                                   # 가슴·등의 용 보
+            if r: return r
+        return robe(x, y, k)
+
+    def skirt(k, x, y, w, h):
+        if y >= h - 1: return RED
+        if y == h - 2: return GOLD                                                    # 금빛 단
+        if k in ("north", "south"):
+            r = roundel(x, y, 3 if k == "north" else 2, 2)                            # 아랫자락 용 보
+            if r: return r
+        return robe(x, y, k)
+
+    def sleeve(k, x, y, w, h):
+        if k in ("west", "east"):
+            r = small(x, y, 0, 1)                                                     # 어깨의 작은 용 보
+            if r: return r
+        return robe(x, y, k)
 
     def head(k, x, y, w, h):
         if k == "north":
@@ -236,10 +278,10 @@ def shun():
     paint(T, 84, 0, 6, 4, 6, lambda k, x, y, w, h: BLK if y else YEL)
     paint(T, 108, 0, 1, 5, 1, lambda k, x, y, w, h: (RED, JADE, YEL, JADE, RED)[y % 5])                            # 구슬 줄
     paint(T, 112, 0, 4, 5, 1, lambda k, x, y, w, h: BEARD if (x + y) % 3 else (90, 86, 86))
-    paint(T, 0, 16, 10, 12, 6, lambda k, x, y, w, h: (BLK if y == 10 else (RED if y == 11 else robe(x, y, k))) if True else None)   # 허리띠
-    paint(T, 32, 16, 12, 12, 8, lambda k, x, y, w, h: RED if y >= h - 1 else ((BLK if x in (5, 6) and k == "north" else robe(x, y, k))))
-    paint(T, 72, 16, 4, 12, 4, lambda k, x, y, w, h: SKIN if y >= 11 else robe(x, y, k))
-    paint(T, 88, 16, 6, 6, 6, lambda k, x, y, w, h: RED if y >= 5 else robe(x, y + 3, k))
+    paint(T, 0, 16, 10, 12, 6, body)                                                  # 저고리 (검은 허리띠 · 붉은 띠)
+    paint(T, 32, 16, 12, 12, 8, skirt)
+    paint(T, 72, 16, 4, 12, 4, lambda k, x, y, w, h: SKIN if y >= 11 else sleeve(k, x, y, w, h))
+    paint(T, 88, 16, 6, 6, 6, lambda k, x, y, w, h: RED if y >= 5 else (GOLD if y == 4 else robe(x, y + 3, k)))   # 넓은 소맷부리
     paint(T, 88, 28, 4, 2, 5, lambda k, x, y, w, h: BLK if y else RED)
     paint(T, 0, 36, 2, 24, 2, lambda k, x, y, w, h: YEL if y % 6 == 0 else (130, 80, 40))
     paint(T, 8, 36, 4, 6, 1, lambda k, x, y, w, h: JADE if (x + y) % 3 else (90, 170, 130))
