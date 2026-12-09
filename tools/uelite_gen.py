@@ -270,8 +270,8 @@ def amarok():
             "KRGRK",
             ".KRK.",
             "..K..",
-            ".RRR.",
-            "....."]
+            "RRRRR",
+            "KKKKK"]
     def head(k, x, y, w, h):
         if k == "north":
             c = FACE[y][x]
@@ -279,6 +279,7 @@ def amarok():
         if k in ("west", "east"):                                                             # 볼에 그린 눈 모양 문양 (좌우 대칭)
             c = SIDE[y][x]
             if c != ".": return {"K": K, "R": R, "G": G}[c]
+        if k == "top" and abs(x - 3) <= 2: return (R, K, G)[abs(x - 3)]                      # 이마를 지나 귀 사이로 뻗은 문양 줄 (가운데 붉은 줄, 검정 테, 청록)
         return f(back if k == "top" else fur, x, y, k, h, 5)
     paint(T, 0, 30, 7, 7, 5, head)
     def snout(k, x, y, w, h):
@@ -287,7 +288,7 @@ def amarok():
             if y == 1: return R
             if y == 2: return W if x % 2 == 0 else K                                     # 드러낸 이빨 문양
             return R                                                                     # 붉은 입술
-        if k == "top": return K if x in (0, w - 1) else (R if y >= 2 else G)
+        if k == "top": return K if x in (0, w - 1) else (R if y % 2 == 0 else K)            # 콧등을 가로지르는 붉은·검정 줄
         if k in ("west", "east"):
             if y == 0: return K
             if y == 2: return W if x % 2 == 0 else K
