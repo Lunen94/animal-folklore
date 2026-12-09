@@ -45,6 +45,7 @@ public final class NorseClient {
         event.registerLayerDefinition(NidhoggModel.LAYER, NidhoggModel::createBodyLayer);
         event.registerLayerDefinition(JormungandrModel.LAYER, JormungandrModel::createBodyLayer);
         event.registerLayerDefinition(SLEIPNIR, () -> com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true));
+        event.registerLayerDefinition(com.example.animalfolklore.kelite.client.QuadBeastModel.SLEIPNIR_ARMOR, () -> com.example.animalfolklore.kelite.client.QuadBeastModel.create(false, true, new net.minecraft.client.model.geom.builders.CubeDeformation(0.35f)));
     }
 
     @SubscribeEvent
@@ -67,7 +68,8 @@ public final class NorseClient {
         event.registerEntityRenderer(NorseRegistry.THOR.get(), ThorRenderer::new);
         event.registerEntityRenderer(NorseRegistry.SVADILFARI.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.ancient.client.AncientModel(ctx.bakeLayer(com.example.animalfolklore.ancient.client.AncientModel.layer("svadilfari")), "svadilfari"), "svadilfari", 0.6f, 1.5f, false));
         event.registerEntityRenderer(NorseRegistry.ODIN.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.ODIN)), Kind.ODIN), "odin", 0.5f, 2.5f, false));
-        event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 2.0f, false));
+        event.registerEntityRenderer(NorseRegistry.SLEIPNIR.get(), ctx -> new com.example.animalfolklore.kelite.client.EliteRenderer<com.example.animalfolklore.norse.SleipnirEntity>(ctx, new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(SLEIPNIR), false), "sleipnir", 0.8f, 2.0f, false)
+                .withBarding(new com.example.animalfolklore.kelite.client.QuadBeastModel(ctx.bakeLayer(com.example.animalfolklore.kelite.client.QuadBeastModel.SLEIPNIR_ARMOR), false)));
         event.registerEntityRenderer(NorseRegistry.GANGLOT.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.GANGLOT)), Kind.GANGLOT), "ganglot", 0.5f, 1.0f, false));
         event.registerEntityRenderer(NorseRegistry.GANGLATI.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.GANGLATI)), Kind.GANGLATI), "ganglati", 0.5f, 1.0f, false));
         event.registerEntityRenderer(NorseRegistry.HEL_WARRIOR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.HEL_WARRIOR)), Kind.HEL_WARRIOR), "hel_warrior", 0.5f, 1.2f, false));

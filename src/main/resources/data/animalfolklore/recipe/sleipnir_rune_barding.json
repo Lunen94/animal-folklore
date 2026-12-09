@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_horse_armor",
+    "animalfolklore:return_rune",
+    "animalfolklore:nidhogg_scale",
+    "animalfolklore:nidhogg_scale"
+  ],
+  "result": {
+    "id": "animalfolklore:sleipnir_rune_barding",
+    "count": 1
+  }
+}

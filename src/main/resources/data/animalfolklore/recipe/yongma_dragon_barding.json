@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:diamond_horse_armor",
+    "animalfolklore:azure_dragon_scale",
+    "animalfolklore:azure_dragon_scale",
+    "animalfolklore:dragon_pearl"
+  ],
+  "result": {
+    "id": "animalfolklore:yongma_dragon_barding",
+    "count": 1
+  }
+}

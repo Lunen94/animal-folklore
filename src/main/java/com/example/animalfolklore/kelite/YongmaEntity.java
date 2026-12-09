@@ -49,6 +49,8 @@ public class YongmaEntity extends AbstractHorse implements EliteVisual {
         super(type, level);
     }
 
+    private static final net.minecraft.resources.Identifier WATER_RUN = com.example.animalfolklore.AnimalFolklore.id("yongma_water_run");
+
     public static AttributeSupplier.Builder createAttributes() {
         return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 70.0).add(Attributes.ARMOR, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32).add(Attributes.JUMP_STRENGTH, 0.95).add(Attributes.SAFE_FALL_DISTANCE, 10.0);
@@ -62,6 +64,19 @@ public class YongmaEntity extends AbstractHorse implements EliteVisual {
     @Override
     public void aiStep() {
         super.aiStep();
+        // 용린 마갑: 물 위에서 30% 더 빠르고, 탄 사람은 물속에서 숨을 쉰다
+        if (!this.level().isClientSide() && this.tickCount % 10 == 0) {
+            boolean scales = this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY).is(KeliteRegistry.YONGMA_DRAGON_BARDING.get());
+            var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+            boolean onWater = this.level().getFluidState(this.blockPosition().below()).is(FluidTags.WATER) || this.isInWater();
+            if (speed != null) {
+                speed.removeModifier(WATER_RUN);
+                if (scales && onWater) speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(WATER_RUN, 0.3, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            }
+            if (scales && this.getFirstPassenger() instanceof net.minecraft.world.entity.LivingEntity r) {
+                r.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 60, 0, true, false, true));
+            }
+        }
         if (!this.onGround() && this.getDeltaMovement().y < -0.25) this.setDeltaMovement(this.getDeltaMovement().multiply(1, 0.8, 1));
         if (this.level() instanceof ServerLevel level && this.isVehicle() && this.getDeltaMovement().horizontalDistanceSqr() > 0.02 && this.tickCount % 3 == 0
                 && this.level().getFluidState(this.blockPosition().below()).is(FluidTags.WATER)) {

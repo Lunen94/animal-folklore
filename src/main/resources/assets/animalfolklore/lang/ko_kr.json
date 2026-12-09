@@ -1751,5 +1751,13 @@
   "bestiary.animalfolklore.hint.hel_demon": "헬헤임의 작은 악마",
   "bestiary.animalfolklore.hint.stand_in": "시험용 대타: 서바이벌 플레이어처럼 중간보스·사방신 등장 판정을 낸다",
   "block.animalfolklore.sail_cloth": "돛천",
-  "block.animalfolklore.red_sail_cloth": "붉은 돛천"
+  "block.animalfolklore.red_sail_cloth": "붉은 돛천",
+  "item.animalfolklore.yongma_dragon_barding": "용린 마갑",
+  "tooltip.animalfolklore.yongma_dragon_barding.0": "청룡의 비늘을 엮은 용마 전용 마갑",
+  "tooltip.animalfolklore.yongma_dragon_barding.1": "방어 14 · 강인함 3 · 밀쳐내기 저항 20%",
+  "tooltip.animalfolklore.yongma_dragon_barding.2": "물 위에서 30% 더 빨리 달리고, 탄 사람은 물속에서 숨을 쉰다",
+  "item.animalfolklore.sleipnir_rune_barding": "룬 마갑",
+  "tooltip.animalfolklore.sleipnir_rune_barding.0": "룬을 새긴 검은 쇠, 슬레이프니르 전용 마갑",
+  "tooltip.animalfolklore.sleipnir_rune_barding.1": "방어 15 · 강인함 3 · 밀쳐내기 저항 50%",
+  "tooltip.animalfolklore.sleipnir_rune_barding.2": "탄 사람에게 저항 I, 슬레이프니르는 떨어져도 다치지 않는다"
 }

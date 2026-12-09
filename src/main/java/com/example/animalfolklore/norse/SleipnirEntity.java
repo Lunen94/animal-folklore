@@ -112,6 +112,10 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     @Override
     public void aiStep() {
         super.aiStep();
+        // 룬 마갑: 탄 사람에게 저항 I, 슬레이프니르는 떨어져도 다치지 않음 (아래 causeFallDamage)
+        if (this.tickCount % 20 == 0 && this.wearsRunes() && this.getFirstPassenger() instanceof net.minecraft.world.entity.LivingEntity r) {
+            r.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 60, 0, true, false, true));
+        }
         if (this.warp <= 0 || !(this.level() instanceof ServerLevel level)) return;
         if (!(this.getFirstPassenger() instanceof ServerPlayer rider) || this.getOwner() != rider) {
             this.warp = 0;
@@ -199,5 +203,15 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.HORSE_DEATH;
+    }
+
+    /** 룬 마갑을 걸쳤는가. */
+    public boolean wearsRunes() {
+        return this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY).is(com.example.animalfolklore.kelite.KeliteRegistry.SLEIPNIR_RUNE_BARDING.get());
+    }
+
+    @Override
+    public boolean causeFallDamage(double distance, float mult, net.minecraft.world.damagesource.DamageSource source) {
+        return !this.wearsRunes() && super.causeFallDamage(distance, mult, source);
     }
 }

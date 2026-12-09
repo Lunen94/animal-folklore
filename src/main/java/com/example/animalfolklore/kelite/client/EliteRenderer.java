@@ -36,11 +36,27 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
         s.hunting = e.isAggressive() || e.getTarget() != null;
         s.airborne = !e.onGround();
         s.sitting = e instanceof TamableAnimal t && t.isInSittingPose();
+        s.barding = "";
+        s.bardingColor = -1;
+        if (e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse) {
+            net.minecraft.world.item.ItemStack a = e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY);
+            if (!a.isEmpty()) {
+                s.barding = BardingLayer.material(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(a.getItem()).getPath());
+                if (s.barding.equals("leather")) s.bardingColor = net.minecraft.world.item.component.DyedItemColor.getOrDefault(a, 0xFFA06540) | 0xFF000000;
+            }
+        }
         if (e instanceof EliteVisual v) {
             s.form = v.visualForm();
             s.role = s.form;
             s.flag = v.visualFlag();
         }
+    }
+
+    /** 마갑 겹 그림을 단다 (armor = 같은 모양을 조금 부풀린 모델). */
+    @SuppressWarnings("unchecked")
+    public EliteRenderer<T> withBarding(EntityModel<EliteRenderState> armor) {
+        this.addLayer(new BardingLayer((net.minecraft.client.renderer.entity.RenderLayerParent<EliteRenderState, EntityModel<? super EliteRenderState>>) (Object) this, armor));
+        return this;
     }
 
     @Override

@@ -19,6 +19,7 @@ public final class KeliteClient {
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SapsalModel.layer("sapsal"), SapsalModel::createBodyLayer);
         event.registerLayerDefinition(QuadBeastModel.YONGMA, () -> QuadBeastModel.create(false));
+        event.registerLayerDefinition(QuadBeastModel.YONGMA_ARMOR, () -> QuadBeastModel.create(false, false, new net.minecraft.client.model.geom.builders.CubeDeformation(0.35f)));   // 마갑 겹
         event.registerLayerDefinition(QuadBeastModel.CENTAUR, () -> QuadBeastModel.create(true));
         event.registerLayerDefinition(WheelModel.LAYER, WheelModel::createBodyLayer);
         event.registerLayerDefinition(KuiModel.LAYER, KuiModel::createBodyLayer);
@@ -34,7 +35,8 @@ public final class KeliteClient {
         event.registerEntityRenderer(KeliteRegistry.DOKKAEBI.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.DOKKAEBI)), Kind.DOKKAEBI), "dokkaebi", 0.5f, 1.35f, false));
         event.registerEntityRenderer(KeliteRegistry.JIHA.get(), ctx -> new KfolkRenderer<>(ctx, new JangseungModel(ctx.bakeLayer(JangseungModel.LAYER)), "jiha_yeojanggun", 0.6f));
         event.registerEntityRenderer(KeliteRegistry.CHEONHA.get(), ctx -> new KfolkRenderer<>(ctx, new JangseungModel(ctx.bakeLayer(JangseungModel.LAYER)), "cheonha_daejanggun", 0.6f));
-        event.registerEntityRenderer(KeliteRegistry.YONGMA.get(), ctx -> new EliteRenderer<>(ctx, new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA), false), "yongma", 0.8f, 1.0f, false));
+        event.registerEntityRenderer(KeliteRegistry.YONGMA.get(), ctx -> new EliteRenderer<com.example.animalfolklore.kelite.YongmaEntity>(ctx, new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA), false), "yongma", 0.8f, 1.0f, false)
+                .withBarding(new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA_ARMOR), false)));
         event.registerEntityRenderer(KeliteRegistry.WANYUDO.get(), ctx -> new EliteRenderer<>(ctx, new WheelModel(ctx.bakeLayer(WheelModel.LAYER)), "wanyudo", 0.8f, 1.0f, true));
         event.registerEntityRenderer(KeliteRegistry.KUI.get(), ctx -> new EliteRenderer<>(ctx, new KuiModel(ctx.bakeLayer(KuiModel.LAYER)), "kui", 0.8f, 1.0f, false));
         event.registerEntityRenderer(KeliteRegistry.NURE_ONNA.get(), ctx -> new EliteRenderer<>(ctx, new NureOnnaModel(ctx.bakeLayer(NureOnnaModel.LAYER)), "nure_onna", 0.6f, 1.0f, false));
