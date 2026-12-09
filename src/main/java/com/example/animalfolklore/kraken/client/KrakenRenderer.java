@@ -28,7 +28,7 @@ public class KrakenRenderer extends MobRenderer<KrakenEntity, KrakenRenderState,
 
     @Override
     protected void scale(KrakenRenderState s, PoseStack pose) {
-        pose.scale(3.0f, 3.0f, 3.0f);
+        pose.scale(6.0f, 6.0f, 6.0f);   // 배를 감쌀 만큼 큰 몸
     }
 
     @Override

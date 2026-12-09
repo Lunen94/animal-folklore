@@ -187,9 +187,9 @@ public class KrakenEntity extends PathfinderMob {
         Vec3 o = ship.toWorld(0, 0, 0);
         Vec3 right = ship.toWorld(1, 0, 0).subtract(o);
         double half = ship.radius();
-        Vec3 anchor = o.add(right.scale(this.side * (half * 0.45 + 2.5))).add(0, -1.5, 0);
+        Vec3 anchor = o.add(right.scale(this.side * (half * 0.45 + 4.5))).add(0, -3.0, 0);   // 몸이 두 배라 조금 더 바깥·아래에 붙는다
         Vec3 to = anchor.subtract(this.position());
-        boolean attached = to.length() < 3.0;
+        boolean attached = to.length() < 4.5;
         if (to.length() > 0.2) this.setDeltaMovement(to.normalize().scale(Math.min(attached ? 0.3 : 0.45, to.length())));
         this.setYRot((float) (Mth.atan2(right.x * this.side, -right.z * this.side) * Mth.RAD_TO_DEG));
         this.yBodyRot = this.getYRot();
@@ -209,7 +209,7 @@ public class KrakenEntity extends PathfinderMob {
         List<LivingEntity> deck = level.getEntitiesOfClass(LivingEntity.class, new AABB(o, o).inflate(ship.radius() + 2, 8, ship.radius() + 2), this::isFoe);
         if (this.biteCooldown > 0) this.biteCooldown--;
         for (LivingEntity e : deck) {
-            if (this.biteCooldown == 0 && e.position().distanceTo(this.headPos()) < 5.0) {
+            if (this.biteCooldown == 0 && e.position().distanceTo(this.headPos()) < 8.0) {
                 this.cast(BITE, 10);
                 this.biteCooldown = 30;
                 if (e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) BleedingEffect.apply(e, 80, this);

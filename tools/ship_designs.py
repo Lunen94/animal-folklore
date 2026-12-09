@@ -252,10 +252,7 @@ def turtle_ship():
     s.put(1, D + 2, -12, S("gold_block"))
     # 꼬리 (고물)
     s.put(0, D + 2, 12, S(R)); s.put(0, D + 3, 12, S(R)); s.put(0, D + 4, 13, S(R))
-    # 돛대 둘 (지붕 위) + 누런 돛
-    for z, h, w in ((-4, 9, 3), (4, 7, 2)):
-        s.mast(z, D + 6, D + 6 + h)
-        s.sail(-w, w, D + 8, D + 5 + h, z + 1, color="yellow_wool", stripe="red_wool")
+    # 돛은 달지 않는다 (지붕 위는 쇠꼬챙이만)
     # 물에서 오르는 발판과 옆문 (왼쪽 뒤)
     s.put(-5, D - 1, 8, stairs("spruce", "east"))
     s.put(-4, D, 8, stairs("spruce", "east"))

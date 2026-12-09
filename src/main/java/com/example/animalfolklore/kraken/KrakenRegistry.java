@@ -24,7 +24,7 @@ public final class KrakenRegistry {
 
     public static final DeferredHolder<EntityType<?>, EntityType<KrakenEntity>> KRAKEN =
             ModEntities.ENTITY_TYPES.registerEntityType("kraken", KrakenEntity::new, MobCategory.MISC,
-                    b -> b.sized(4.0f, 4.5f).eyeHeight(3.0f).clientTrackingRange(12));
+                    b -> b.sized(8.0f, 9.0f).eyeHeight(6.0f).clientTrackingRange(12));
 
     public static final DeferredItem<Item> GIANT_SQUID = ModItems.ITEMS.registerSimpleItem("giant_squid",
             p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
