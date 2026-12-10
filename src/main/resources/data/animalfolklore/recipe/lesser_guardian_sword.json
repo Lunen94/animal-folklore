@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:lesser_four_soul",
-  "result": {
-    "id": "animalfolklore:lesser_guardian_sword"
-  }
-}

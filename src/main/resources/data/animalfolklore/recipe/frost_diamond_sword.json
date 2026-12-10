@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:frost_bone",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:lesser_soul_water",
-  "result": {
-    "id": "animalfolklore:frost_diamond_sword"
-  }
-}

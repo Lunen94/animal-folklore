@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:harpy_talon",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:lesser_soul_wood",
-  "result": {
-    "id": "animalfolklore:storm_wind_sword"
-  }
-}

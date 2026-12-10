@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:storm_wind_sword",
-  "addition": "animalfolklore:four_guardian_soul",
-  "result": {
-    "id": "animalfolklore:four_guardian_sword"
-  }
-}

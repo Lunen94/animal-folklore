@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:iron_bristle",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:lesser_soul_metal",
-  "result": {
-    "id": "animalfolklore:iron_bristle_sword"
-  }
-}

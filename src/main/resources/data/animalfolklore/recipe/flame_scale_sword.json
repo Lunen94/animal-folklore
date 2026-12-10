@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:salamander_scale",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:lesser_soul_fire",
-  "result": {
-    "id": "animalfolklore:flame_scale_sword"
-  }
-}

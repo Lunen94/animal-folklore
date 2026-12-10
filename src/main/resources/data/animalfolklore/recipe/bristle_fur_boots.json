@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_boots",
-  "addition": "animalfolklore:lesser_soul_metal",
-  "result": {
-    "id": "animalfolklore:bristle_fur_boots"
-  }
-}

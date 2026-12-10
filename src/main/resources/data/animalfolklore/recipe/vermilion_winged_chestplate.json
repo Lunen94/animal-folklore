@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "animalfolklore:phoenix_wings",
-  "base": "animalfolklore:vermilion_chestplate",
-  "addition": "animalfolklore:phoenix_feather",
-  "result": {
-    "id": "animalfolklore:vermilion_winged_chestplate"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_sword",
-  "addition": "animalfolklore:imugi_fang",
-  "result": {
-    "id": "animalfolklore:imugi_fang_sword"
-  }
-}

@@ -9,7 +9,13 @@ D = os.path.join(ROOT, "data", "animalfolklore")
 NS = "animalfolklore"
 
 
+# 사용자 결정(2026-12-10)으로 지운 조합법: 생성기를 다시 돌려도 되살아나지 않게 막는다
+_REMOVED = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "removed_recipes.json"), encoding="utf-8")))
+
+
 def wjson(path, obj):
+    if os.path.basename(os.path.dirname(path)) == "recipe" and os.path.basename(path)[:-5] in _REMOVED:
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
