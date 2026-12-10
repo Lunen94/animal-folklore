@@ -60,7 +60,8 @@ public final class KfolkRegistry {
             p -> new AgwiPouchItem(p.stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)));
     public static final DeferredItem<TooltipItem> JANGSEUNG_WOOD = material("jangseung_wood", 1);
     public static final DeferredItem<TooltipItem> GAEKGWI_GOURD = material("gaekgwi_gourd", 1);
-    public static final DeferredItem<TooltipItem> BYEOLJUBU_SHELL = material("byeoljubu_shell", 1);
+    /** 토끼 간: 토끼·잭알로프가 드물게 떨굼 (플레이어가 잡을 때). 별주부 심부름의 마지막 물건. */
+    public static final DeferredItem<TooltipItem> RABBIT_LIVER = material("rabbit_liver", 2);
     public static final DeferredItem<TooltipItem> CENTIPEDE_FANG = material("giant_centipede_fang", 1);
     public static final DeferredItem<TooltipItem> SERPENT_SLOUGH = material("giant_serpent_slough", 1);
     public static final DeferredItem<TooltipItem> TOAD_VENOM = material("giant_toad_venom", 1);
@@ -87,7 +88,7 @@ public final class KfolkRegistry {
 
     private static List<DeferredItem<? extends Item>> materials() {
         return List.of(DAENGGI, GAT, TIED_KNOT, BROOM_TASSEL, AMPAENGI_SHOE, SIEVE, AGWI_POUCH, JANGSEUNG_WOOD, GAEKGWI_GOURD,
-                BYEOLJUBU_SHELL, CENTIPEDE_FANG, SERPENT_SLOUGH, TOAD_VENOM);
+                RABBIT_LIVER, CENTIPEDE_FANG, SERPENT_SLOUGH, TOAD_VENOM);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
@@ -101,6 +102,10 @@ public final class KfolkRegistry {
         modBus.addListener(KfolkRegistry::spawnPlacements);
         modBus.addListener(KfolkRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(AgwiPouchItem::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(ByeoljubuQuest::onClone);
+        modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToClient(ByeoljubuInvitePayload.TYPE, ByeoljubuInvitePayload.CODEC)
+                .playToServer(ByeoljubuAnswerPayload.TYPE, ByeoljubuAnswerPayload.CODEC, ByeoljubuAnswerPayload::handle));
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

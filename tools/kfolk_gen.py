@@ -405,7 +405,13 @@ def items():
             return (120, 90, 50) if (x + y * 2) % 9 == 0 else ((204, 172, 112) if y > 7 else (230, 210, 160))
         return None
     save_item("gaekgwi_gourd", blob(9209, gourd))
-    save_item("byeoljubu_shell", blob(9210, lambda x, y: (SHELL_D if (x % 4 == 0 or y % 4 == 0) else SHELL) if (abs(x - 7.5) + abs(y - 7.5) < 7 and y > 2) else None))
+    def liver(x, y):   # 토끼 간: 두 엽으로 갈라진 검붉은 간 (무늬 없이 위쪽만 살짝 밝게)
+        a = ((x - 5.5) / 4.6) ** 2 + ((y - 8.0) / 4.0) ** 2 <= 1
+        b = ((x - 10.0) / 3.8) ** 2 + ((y - 9.0) / 3.4) ** 2 <= 1
+        if not (a or b): return None
+        if y <= 5: return (178, 52, 56)
+        return (150, 36, 44) if y <= 9 else (118, 26, 36)
+    save_item("rabbit_liver", blob(9210, liver))
     save_item("giant_centipede_fang", blob(9211, lambda x, y: ((226, 166, 44) if y < 10 else (60, 30, 28)) if abs(x - (4 + y * 0.6)) < 1.6 - y * 0.05 and 1 <= y <= 14 else None))
     save_item("giant_serpent_slough", blob(9212, lambda x, y: ((220, 210, 180) if (x + y) % 3 else (180, 168, 140)) if abs(y - (7.5 + 3.5 * math.sin(x * 0.6))) < 2.2 and 1 <= x <= 14 else None, (120, 110, 90)))
     def venom(x, y):
@@ -442,7 +448,24 @@ def data():
     loot("agwi", [drop(f"{NS}:agwi_pouch", 1, 1, 0, 0, chance=0.15), drop("minecraft:rotten_flesh", 0, 2)])
     loot("jangseung", [drop(f"{NS}:jangseung_wood", 1, 2), drop("minecraft:stick", 1, 3)])
     loot("gaekgwi", [drop(f"{NS}:gaekgwi_gourd", 0, 1), drop("minecraft:bowl", 0, 1, 0, 0)])
-    loot("byeoljubu", [drop(f"{NS}:byeoljubu_shell", 0, 1), drop("minecraft:kelp", 0, 2)])
+    loot("byeoljubu", [drop("minecraft:turtle_scute", 1, 2), drop("minecraft:kelp", 0, 2)])
+    # 토끼 간: 바닐라 토끼 (전역 전리품 수정자로 덧붙임) · 잭알로프 (folk4 전리품에 직접) — 플레이어가 잡을 때 5%
+    liver = {"rolls": 1, "conditions": [{"condition": "minecraft:killed_by_player"},
+                                        {"condition": "minecraft:random_chance_with_enchanted_bonus", "enchantment": "minecraft:looting",
+                                         "unenchanted_chance": 0.05, "enchanted_chance": {"type": "minecraft:linear", "base": 0.07, "per_level_above_first": 0.02}}],
+             "entries": [{"type": "minecraft:item", "name": f"{NS}:rabbit_liver"}]}
+    wjson(os.path.join(D, "loot_table", "inject", "rabbit_liver.json"), {"type": "minecraft:entity", "pools": [liver]})
+    wjson(os.path.join(D, "loot_modifiers", "rabbit_liver.json"), {"type": "neoforge:add_table",
+          "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:entities/rabbit"}], "table": f"{NS}:inject/rabbit_liver"})
+    glm = os.path.join(os.path.dirname(D), "neoforge", "loot_modifiers", "global_loot_modifiers.json")
+    g = json.load(open(glm, encoding="utf-8"))
+    if f"{NS}:rabbit_liver" not in g["entries"]: g["entries"].append(f"{NS}:rabbit_liver")
+    wjson(glm, g)
+    jp = os.path.join(D, "loot_table", "entities", "jackalope.json")
+    j = json.load(open(jp, encoding="utf-8"))
+    j["pools"] = [x for x in j["pools"] if not any(e.get("name") == f"{NS}:rabbit_liver" for e in x["entries"])] + [liver]
+    wjson(jp, j)
+    wjson(os.path.join(D, "tags", "worldgen", "structure", "yonggung.json"), {"values": [f"{NS}:yonggung"]})
     loot("giant_centipede", [drop(f"{NS}:giant_centipede_fang", 0, 1), drop("minecraft:spider_eye", 0, 1)])
     loot("giant_serpent", [drop(f"{NS}:giant_serpent_slough", 1, 1, 0, 0, chance=0.3), drop("minecraft:leather", 0, 1)])
     loot("giant_toad", [drop(f"{NS}:giant_toad_venom", 0, 1), drop("minecraft:slime_ball", 0, 2)])
@@ -516,8 +539,22 @@ LANG = {  # 키: (한국어, 영어)
     "tooltip.animalfolklore.jangseung_wood.0": ("마을 어귀를 지키던 장승에서 떨어진 단단한 나무", "Hard wood from a jangseung that guarded the village road"),
     "item.animalfolklore.gaekgwi_gourd": ("객귀의 헌 바가지", "Gaekgwi's Old Gourd Bowl"),
     "tooltip.animalfolklore.gaekgwi_gourd.0": ("밥을 담아 내던지던 금 간 바가지", "A cracked gourd bowl once tossed out with rice in it"),
-    "item.animalfolklore.byeoljubu_shell": ("별주부의 등딱지 조각", "Byeoljubu Shell Piece"),
-    "tooltip.animalfolklore.byeoljubu_shell.0": ("용궁에서 온 자라의 등딱지 조각. 짠물 냄새가 난다", "A shell piece from the Dragon Palace's turtle. Smells of the sea"),
+    "item.animalfolklore.rabbit_liver": ("토끼 간", "Rabbit Liver"),
+    "tooltip.animalfolklore.rabbit_liver.0": ("용왕의 병을 고친다는 바로 그 간", "The very liver said to cure the Dragon King"),
+    "tooltip.animalfolklore.rabbit_liver.1": ("토끼·잭알로프가 드물게 떨군다. 별주부가 애타게 찾는다", "Rarely dropped by rabbits and jackalopes. The Byeoljubu longs for it"),
+    "message.animalfolklore.byeoljubu.ask_foot": ("별주부: 뭍의 손님, 용왕님 병환에 쓸 토끼발이 필요하오. 하나만 구해다 주시겠소? (%s/%s)", "Byeoljubu: Land-walker, I need a rabbit's foot for the Dragon King's illness. Could you bring me one? (%s/%s)"),
+    "message.animalfolklore.byeoljubu.ask_foot_more": ("별주부: 토끼발이 아직 모자라오. (%s/%s)", "Byeoljubu: Still not enough rabbit's feet. (%s/%s)"),
+    "message.animalfolklore.byeoljubu.got_foot": ("별주부: 고맙소! 용궁의 영약으로 갚겠소. (%s/%s)", "Byeoljubu: Thank you! Take this palace elixir. (%s/%s)"),
+    "message.animalfolklore.byeoljubu.got_foot_last": ("별주부: 이것으로 발은 다 모였소. 영약을 받으시오. (%s/%s)", "Byeoljubu: That's all the feet. Take this elixir. (%s/%s)"),
+    "message.animalfolklore.byeoljubu.ask_liver": ("별주부: 실은… 용왕님 병에는 토끼의 간이 있어야 하오. 토끼 간을 구하거든 들고 나를 찾아 주시오.", "Byeoljubu: In truth… the King's illness needs a rabbit's liver. Bring one to me in your hand."),
+    "message.animalfolklore.byeoljubu.liver_thanks": ("별주부: 아아, 토끼 간이로구려! 지금 내게는 드릴 것이 없으니 용궁으로 모시고 싶소.", "Byeoljubu: Ah, a rabbit's liver! I have nothing to give you now, so let me take you to the Dragon Palace."),
+    "message.animalfolklore.byeoljubu.declined": ("별주부: 그렇다면 마음이 바뀌면 다시 찾아 주시오.", "Byeoljubu: Then come back if you change your mind."),
+    "message.animalfolklore.byeoljubu.no_palace": ("별주부: 이런, 가까운 바다에 용궁이 보이지 않소… 깊은 바다 가까이에서 다시 불러 주시오.", "Byeoljubu: Hm, I can't find a Dragon Palace in nearby seas… call me again closer to the deep ocean."),
+    "message.animalfolklore.byeoljubu.king_thanks": ("용왕: 먼 길을 왔구나, 뭍의 손님. 그 간 덕에 내 병이 나았노라. 참으로 고맙도다!", "Dragon King: You came a long way, land-walker. Your liver has cured me. I am truly grateful!"),
+    "message.animalfolklore.byeoljubu.king_reward": ("용왕: 이 영약 셋과 내 거북선을 받거라. 바다가 늘 너를 반기리라.", "Dragon King: Take these three elixirs and my turtle ship. The sea will always welcome you."),
+    "message.animalfolklore.byeoljubu.done": ("별주부: 덕분에 용왕님이 쾌차하셨소. 은혜는 잊지 않겠소.", "Byeoljubu: Thanks to you the King has recovered. I won't forget it."),
+    "screen.animalfolklore.byeoljubu_invite.title": ("별주부의 초대", "The Byeoljubu's Invitation"),
+    "screen.animalfolklore.byeoljubu_invite.body": ("지금은 드릴 보상이 없으니 용궁으로 모시겠소. 함께 가시겠소? (가까운 용궁으로 곧장 옮겨집니다)", "I have no reward for you now, so let me take you to the Dragon Palace. Will you come? (You will be moved straight to the nearest palace)"),
     "item.animalfolklore.giant_centipede_fang": ("거대 지네의 독니", "Giant Centipede Fang"),
     "tooltip.animalfolklore.giant_centipede_fang.0": ("끝에 독이 맺힌 갈고리 같은 독니", "A hooked fang with venom beading at the tip"),
     "item.animalfolklore.giant_serpent_slough": ("거대 구렁이의 허물", "Giant Serpent Slough"),

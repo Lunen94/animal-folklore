@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "animalfolklore:item/byeoljubu_shell"
+    "layer0": "animalfolklore:item/rabbit_liver"
   }
 }

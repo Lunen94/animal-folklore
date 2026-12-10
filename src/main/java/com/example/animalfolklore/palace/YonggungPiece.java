@@ -50,6 +50,11 @@ public class YonggungPiece extends TemplateStructurePiece {
         tag.putString("Rot", this.placeSettings.getRotation().name());
     }
 
+    /** 템플릿 안 좌표 → 월드 좌표 (회전 반영). */
+    public BlockPos worldPos(int x, int y, int z) {
+        return StructureTemplate.calculateRelativePosition(this.placeSettings, new BlockPos(x, y, z)).offset(this.templatePosition);
+    }
+
     @Override
     protected void handleDataMarker(String name, BlockPos pos, ServerLevelAccessor level, RandomSource random, BoundingBox box) {
     }

@@ -57,15 +57,6 @@
           "name": "minecraft:heart_of_the_sea"
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "animalfolklore:turtle_ship_capsule"
-        }
-      ]
     }
   ]
 }

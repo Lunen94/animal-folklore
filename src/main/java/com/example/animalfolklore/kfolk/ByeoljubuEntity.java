@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * 별주부 (한국, 별주부전) — 용왕의 병을 고치려 토끼 간을 구하러 뭍에 오른 자라. 일반급 중립, 체력 24.
  * 먼저 건드리지 않으면 물가를 느릿느릿 오간다. 맞으면 5초 동안 등딱지에 숨어(움직이지 못함) 받는 피해가 1/4이 되고,
- * 나와서는 때린 상대를 문다. 물속에서 숨을 쉰다. 드롭: 별주부의 등딱지 조각.
+ * 나와서는 때린 상대를 문다. 물속에서 숨을 쉰다. 드롭: 거북 인갑 1~2. 우클릭: 별주부 심부름 (ByeoljubuQuest).
  */
 public class ByeoljubuEntity extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> DATA_SHELL = SynchedEntityData.defineId(ByeoljubuEntity.class, EntityDataSerializers.BOOLEAN);
@@ -104,6 +104,11 @@ public class ByeoljubuEntity extends PathfinderMob {
             this.playSound(SoundEvents.TURTLE_HURT, 1.0f, 0.7f);
         }
         return super.hurtServer(level, source, amount);
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+        return ByeoljubuQuest.interact(this, player, hand);
     }
 
     @Override
