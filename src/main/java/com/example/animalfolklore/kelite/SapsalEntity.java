@@ -81,7 +81,9 @@ public class SapsalEntity extends TamableAnimal {
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, (t, l) -> t.getType().is(GHOSTS) || (t.getType().is(EntityTypeTags.UNDEAD) && t instanceof Enemy)));   // 귀신과 적대 언데드(좀비·스켈레톤 등)
+        // 귀신 + 둘레의 적대 몹 모두 (크리퍼·거미·좀비 등, 사용자 결정 2026-12-11). 중립 몹(엔더맨·좀비 피글린 등)과 보스급(최대 체력 200 넘음)은 건드리지 않는다.
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, (t, l) -> t.getType().is(GHOSTS)
+                || (t instanceof Enemy && !(t instanceof net.minecraft.world.entity.NeutralMob) && t.getMaxHealth() <= 200.0f)));
     }
 
     @Override
