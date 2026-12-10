@@ -57,7 +57,9 @@ public final class KeliteRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<DokkaebiEntity>> DOKKAEBI = mob("dokkaebi", DokkaebiEntity::new, MobCategory.MONSTER, 0.9f, 2.5f, 2.2f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<GuardianPostEntity>> JIHA = mob("jiha_yeojanggun", GuardianPostEntity::new, MobCategory.MONSTER, 0.9f, 4.0f, 3.4f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<GuardianPostEntity>> CHEONHA = mob("cheonha_daejanggun", GuardianPostEntity::new, MobCategory.MONSTER, 0.9f, 4.0f, 3.4f, false);
-    public static final DeferredHolder<EntityType<?>, EntityType<YongmaEntity>> YONGMA = mob("yongma", YongmaEntity::new, MobCategory.CREATURE, 1.4f, 1.6f, 1.5f, false);
+    /** 탄 사람 자리: 안장 위 (높이 1.18 = 안장 윗면, 뒤로 0.3 = 안장 한가운데). 기본값(키 1.6, 몸 가운데)이면 붕 떠서 앞다리 위에 앉아 보였다. */
+    public static final DeferredHolder<EntityType<?>, EntityType<YongmaEntity>> YONGMA = ModEntities.ENTITY_TYPES.registerEntityType("yongma", YongmaEntity::new, MobCategory.CREATURE,
+            b -> b.sized(1.4f, 1.6f).eyeHeight(1.5f).passengerAttachments(new net.minecraft.world.phys.Vec3(0.0, 1.18, -0.3)).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<WanyudoEntity>> WANYUDO = mob("wanyudo", WanyudoEntity::new, MobCategory.MONSTER, 1.5f, 1.8f, 1.2f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<KuiEntity>> KUI = mob("kui", KuiEntity::new, MobCategory.MONSTER, 1.4f, 1.9f, 1.6f, false);
     public static final DeferredHolder<EntityType<?>, EntityType<NureOnnaEntity>> NURE_ONNA = mob("nure_onna", NureOnnaEntity::new, MobCategory.MONSTER, 1.0f, 1.5f, 1.3f, false);

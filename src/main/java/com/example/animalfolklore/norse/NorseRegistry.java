@@ -66,7 +66,9 @@ public final class NorseRegistry {
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThorEntity>> THOR = mob("thor", ThorEntity::new, MobCategory.MONSTER, 1.8f, 5.8f, 5.2f, true);
     public static final DeferredHolder<EntityType<?>, EntityType<OdinEntity>> ODIN = mob("odin", OdinEntity::new, MobCategory.MONSTER, 1.6f, 5.8f, 5.2f, true);
-    public static final DeferredHolder<EntityType<?>, EntityType<SleipnirEntity>> SLEIPNIR = mob("sleipnir", SleipnirEntity::new, MobCategory.CREATURE, 2.6f, 3.1f, 2.8f, true);
+    /** 탄 사람 자리: 2배로 그린 안장 위 (높이 2.36, 뒤로 0.6). 용마와 같은 몸 모양. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SleipnirEntity>> SLEIPNIR = ModEntities.ENTITY_TYPES.registerEntityType("sleipnir", SleipnirEntity::new, MobCategory.CREATURE,
+            b -> b.sized(2.6f, 3.1f).eyeHeight(2.8f).passengerAttachments(new net.minecraft.world.phys.Vec3(0.0, 2.36, -0.6)).clientTrackingRange(10).fireImmune());
 
     // ---- 왕좌 (블록 + 블록 엔티티) ----
     public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
