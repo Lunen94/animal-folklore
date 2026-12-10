@@ -290,7 +290,7 @@ EXTRA_DROPS = [
 ]
 
 NOTES = {("phoenix", "animalfolklore:phoenix_ashes"): "환생 대기 중에 다시 쓰러질 때만 (평소엔 그 자리에서 환생)",
-         ("bulgasari", "animalfolklore:iron_bristle"): "하위 신수의 혼(쇠)·쇠바늘 검 견본",
+         ("bulgasari", "animalfolklore:iron_bristle"): "물의 기운 마갑 재료 (쇠바늘 검·하위 신수의 혼은 조합법 삭제)",
          ("vermilion_bird", "animalfolklore:vermilion_spirit"): "한 사람에 한 번 먹을 수 있음 (최대 체력 +3칸)"}
 
 # ------------------------------------------------------------------ 아이템 정보
@@ -696,6 +696,53 @@ for _it in D["items"]:
 urows.sort(key=lambda x: (_name_key.get(x[0], 1000), x[0], x[2]))
 sheet("재료별 제작", ["재료", "출처", "만들 수 있는 것", "만들어지는 개수", "필요 개수", "방식"], urows, [24, 10, 46, 14, 10, 30])
 
+
+# ── 최신 상태 덮어쓰기 (2026-12: 상급 이상 조합법 정리, 마갑, 사신의 낫, 음식 너프 등) ──
+_GONE = "지금은 얻을 수 없음 (상급 엘리트 이상 조합법 정리로 삭제, 다시 설계 예정)"
+_NOUSE = "상급 엘리트 이상 조합법 정리로 지금은 쓰는 곳 없음 (다시 설계 예정)"
+OVR = {
+ "turtle_ship_capsule": ("배 캡슐", "물가에서 쓰면 배가 나타남", "용왕 (쓰러뜨리면 반드시 1개, 조합 불가)", "거북선(블록 974개, 보관함 36칸, 대포 14문 + 용머리 화포, 충파 22, 지붕 쇠꼬챙이 1초마다 4). 돛대·돛 없음"),
+ "sailboat_capsule": ("배 캡슐", "물가에서 쓰면 배가 나타남", "조합 (판자 4 + 흰 양털 3 + 철 주괴 + 엔더 진주)", "작은 돛단배(블록 111개, 보관함 27칸). 돛은 돛천"),
+ "galleon_capsule": ("배 캡슐", "물가에서 쓰면 배가 나타남", "조합 (원목 3 + 흰 양털 3 + 빨간 양털 + 철 블록 + 엔더 진주)", "돛대 셋 범선(블록 856개, 보관함 54칸, 대포 6문). 돛은 돛천·붉은 돛천"),
+ "sail_cloth": ("블록 (장식)", "놓기 (얇은 천, 놓는 방향에 따라 부풂)", "조합 (양털 2 + 실 → 6)", "현수막처럼 얇은 돛 천. 배의 돛에 쓰임"),
+ "red_sail_cloth": ("블록 (장식)", "놓기", "조합 (돛천 + 빨간색 염료)", "붉은 돛 천"),
+ "kappa_dish": ("장신구", "부적 칸", "갓파 (플레이어가 잡을 때)", "물속에서 호흡 I (숨 50% 되돌림). 버섯 스튜·비트 수프·토끼 스튜를 그릇 대신 이것으로 만들 수 있음 (접시는 돌려받음)"),
+ "borovik_cap": ("음식", "먹기", "보로비크", "영양 6, 포만도 0.8, 재생 II 10초"),
+ "cooked_mammoth_meat": ("음식", "먹기", "매머드 고기를 익힘", "영양 8"),
+ "cooked_steller_meat": ("음식", "먹기", "바다소 고기를 익힘", "영양 8"),
+ "kobold_ore": ("몹 재료", "", "코볼트", "9개 → 청금석 1, 파란색 염료 재료"),
+ "blue_ember": ("몹 재료", "", "도깨비불", "4개 만들기: 영혼 횃불 (푸른 불씨 + 막대기). 불에 타지 않음. 간단한 총기모드: 소이 소총탄"),
+ "jackalope_antler": ("몹 재료", "", "잭알로프", "1개 → 뼛가루 4, 행운의 뿔 부적 재료. 간단한 총기모드: 마비 소총탄 (유일한 제작법)"),
+ "sin_orb": ("재료", "", "조합 (세이렌 비늘 + 검은 진주 + 구울의 얼룩 가죽 + 웬디고의 언 뿔 + 구미호의 여우구슬 + 썩은 살점 3 + 아귀의 가죽 주머니)", "뭔가 섬뜩한 기운이 느껴지는 구슬. 검은 구슬 안에서 흰 영혼이 절규하며 눈물을 흘린다. 사신의 낫 재료"),
+ "reaper_scythe": ("무기", "손", "조합 (피 묻은 낫 + 죄악의 구슬 + 카마이타치의 낫발톱 + 크람푸스의 사슬 고리 + 도깨비감투 + 사자 명부 조각)", "공격 10, 공격 속도 도끼와 같음(1.0), 내구도 2031. 맞은 적 시듦 II 10초. 휘두를 때마다 내 체력 반 칸 (이것으로 죽지는 않음)"),
+ "fungal_hat": ("장신구", "머리 칸 (Curios, 총기모드 머리 칸과 같은 칸)", "조합 (버섯 왕의 갓 + 젖버섯 유액 3 + 광대버섯 갓 + 꾀꼬리버섯 + 갈색 버섯 + 빨간색 버섯)", "버섯 백성(완두콩 쪽 빼고)이 공격하지 않음. 30초마다 10초 동안 재생 II · 힘 I · 신속 I"),
+ "yongma_dragon_barding": ("마갑 (용마 전용)", "용마의 방어구 칸", "조합 (기의 뼈 2 + 다이아몬드 말 갑옷 + 불가사리 쇠바늘 + 부니입의 가죽 2)", "물의 기운 마갑. 방어 14 · 강인함 3 · 밀치기 저항 20%. 물 위에서 30% 더 빠르고, 탄 사람은 물속 호흡"),
+ "sleipnir_rune_barding": ("마갑 (슬레이프니르 전용)", "슬레이프니르의 방어구 칸", "조합 (다이아몬드 말 갑옷 + 귀환의 룬 + 니드호그의 독 비늘 2)", "룬 마갑. 방어 20 · 강인함 5 · 밀치기 저항 80% · 체력 +40 · 속도 +15%. 안장 주머니 15칸, 탄 사람 저항 I, 낙하 피해 없음, 차원 도약 시간 절반·대기 1분"),
+ "midboss_nest": ("블록 (구조물)", "-", "중간보스 둥지 구조물 (부술 수 없음)", "중간보스가 다시 나타나는 자리 (쓰러지면 7일 뒤)"),
+ "den_stone": ("블록 (구조물)", "-", "엘리트 보금자리 구조물", "보금자리 몹이 다시 나타나는 자리"),
+ "yggdrasil_altar": ("블록 (구조물)", "-", "네더 위그드라실", "갉힌 세계수 뿌리를 바치는 제단"),
+ "kraken_ink": ("몹 재료 (중간보스)", "", "크라켄 (2~4)", "1개 → 먹물 주머니 / 검은색 염료"),
+ "bifang_flame_feather": ("몹 재료 (중간보스)", "", "필방", _NOUSE),
+ "luwu_tail_hair": ("몹 재료 (중간보스)", "", "육오", _NOUSE),
+ "raiju_thunder_orb": ("몹 재료 (중간보스)", "", "라이주", _NOUSE),
+ "earth_turtle_carapace": ("몹 재료 (중간보스)", "", "아스피도켈론", _NOUSE),
+ "raiju_tail": ("몹 재료", "", "라이주", _NOUSE),
+ "harpy_talon": ("몹 재료", "", "하피", _NOUSE),
+ "haetae_mane": ("몹 재료", "", "해태 (플레이어가 잡을 때)", _NOUSE + ". 불에 타지 않음"),
+ "imugi_fang": ("몹 재료 (사방신급)", "", "이무기", _NOUSE),
+ "imugi_hide": ("몹 재료 (사방신급)", "", "이무기", _NOUSE),
+ "naglfar_helm": ("블록 (구조물)", "-", "네더 나글파르 배의 키", "로키의 결박을 12블록 안에서 쓰는 기준 블록 (로키의 결박은 지금 얻을 수 없음)"),
+}
+
+for _k, _src, _tail in [("qilin_horn", "기린", ""), ("qilin_scale", "기린", ""), ("vermilion_plume", "주작", ""), ("black_tortoise_shell", "현무", ""),
+                        ("white_tiger_claw", "백호", ""), ("azure_dragon_scale", "청룡", ""), ("jangsanbeom_fur", "장산범 (플레이어가 잡을 때)", ""),
+                        ("fire_rat_fur", "화서", ". 불에 타지 않음"), ("salamander_scale", "살라만더", ". 불에 타지 않음"), ("frozen_armor_shard", "드라우그", ""),
+                        ("frost_bone", "드라우그", ""), ("soaked_sobok", "물귀신", ""), ("harpy_feather", "하피", ""), ("umibozu_ink", "우미보즈", ""),
+                        ("jormungandr_scale", "요르문간드", ". 용암에도 녹지 않음"), ("fenrir_fang", "펜리르", ""), ("hel_crown", "헬", "")]:
+    _cat = "보스 재료" if _k.startswith(("qilin", "vermilion", "black_tortoise", "white_tiger", "azure", "jormungandr", "fenrir", "hel_")) else "몹 재료"
+    OVR[_k] = (_cat, "", _src, _NOUSE + _tail)
+_REMOVED_IDS = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "removed_recipes.json"))))
+
 # 아이템
 craftable = {}
 for ing, lst in uses.items():
@@ -704,7 +751,7 @@ irows = []
 for it in D["items"]:
     if "spawn_egg" in it["id"]:
         continue
-    cat, slot, src, eff = IT.get(it["id"], _mn.IT2.get(it["id"], ("", "", "", "")))
+    cat, slot, src, eff = OVR.get(it["id"]) or IT.get(it["id"], _mn.IT2.get(it["id"], ("", "", "", "")))
     if not cat:
         _by = [ents[m]["name"] for m in ORDER if any(x["item"] == "animalfolklore:" + it["id"] for x in loot.get(m, []))]
         if _by:
@@ -715,6 +762,10 @@ for it in D["items"]:
     if craftable.get(it["name"]) and "아직 쓰는 곳 없음" in eff:   # 나중에 쓰이게 된 재료는 옛 문구를 뺀다
         eff = eff.replace(" (아직 쓰는 곳 없음)", "").replace("(아직 쓰는 곳 없음)", "").replace("아직 쓰는 곳 없음, ", "").strip()
     made = "예" if any(r["result"] == "animalfolklore:" + it["id"] for r in rec) else ""
+    if not made and (src.startswith("조합") or src.startswith("대장장이 작업대")):   # 조합법이 지워진 것
+        src = _GONE
+    if it["id"] in _REMOVED_IDS and eff and "다시 설계" not in eff:
+        eff = "[조합법 삭제됨] " + eff
     irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
 irows.sort(key=lambda r: _name_key.get(r[0], 1000))   # 몬스터 등급 순서 (몹과 이어지지 않는 건 맨 뒤, 원래 순서)
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
