@@ -108,7 +108,7 @@ public final class BeastGear {
         protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean crit) {
             Projectile proj = super.createProjectile(level, shooter, weapon, ammo, crit);
             if (proj instanceof AbstractArrow arrow) {
-                arrow.setBaseDamage(arrow.getBaseDamage() * 1.5);
+                arrow.setBaseDamage(3.0);   // 바닐라 화살 2.0 의 1.5배
                 arrow.igniteForSeconds(5.0f);
             }
             return proj;
