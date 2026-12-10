@@ -109,6 +109,13 @@ public class WarFolkEntity extends PathfinderMob implements RangedAttackMob {
     }
 
     /** 같은 편인가 (버섯끼리, 완두콩끼리). */
+    /** 합성 버섯 모자를 쓴 사람은 버섯 백성(젖버섯·광대버섯·꾀꼬리버섯·보로비크)이 공격하지 않는다. */
+    @Override
+    public void setTarget(@org.jetbrains.annotations.Nullable LivingEntity target) {
+        if (!this.isPea() && target instanceof Player p && com.example.animalfolklore.mushroom.FungalHat.wearing(p)) target = null;
+        super.setTarget(target);
+    }
+
     public boolean sameSide(Entity other) {
         return other instanceof WarFolkEntity w && w.isPea() == this.isPea();
     }

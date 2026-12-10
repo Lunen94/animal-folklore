@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:baked_potato",
+    "minecraft:cooked_rabbit",
+    "animalfolklore:kappa_dish",
+    "minecraft:carrot",
+    "minecraft:brown_mushroom"
+  ],
+  "result": {
+    "id": "minecraft:rabbit_stew",
+    "count": 1
+  }
+}

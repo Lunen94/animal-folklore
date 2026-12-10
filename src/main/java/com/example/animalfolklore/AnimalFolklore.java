@@ -36,6 +36,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.kfolk.KfolkRegistry.init(modEventBus);         // 한국 설화 일반급 11종 (신규 구상 1묶음)
         com.example.animalfolklore.wfolk.WfolkRegistry.init(modEventBus);         // 세계 설화 일반급 15종 (신규 구상 2묶음)
         com.example.animalfolklore.norse.NorseRegistry.init(modEventBus);         // 네더 북유럽 라인 (신규 구상 4장)
+        modEventBus.addListener(com.example.animalfolklore.compat.FarmingFoodBalance::onModifyComponents);   // 농작물 모드가 있으면 음식 허기 절반
         com.example.animalfolklore.kelite.KeliteRegistry.init(modEventBus);       // 신규 엘리트 (신규 구상 2장)
         com.example.animalfolklore.uelite.UeliteRegistry.init(modEventBus);       // 신규 상급 엘리트 (신규 구상 3장)
         com.example.animalfolklore.legend.LegendRegistry.init(modEventBus);       // 세계의 엘리트 요괴 6종

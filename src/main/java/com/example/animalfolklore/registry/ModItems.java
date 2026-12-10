@@ -345,6 +345,16 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> CURSED_CLAW_BLADE = ITEMS.registerItem("cursed_claw_blade",
             props -> new TooltipItem(props, "cursed_claw_blade", 3), props -> props.sword(CLAW_MATERIAL, 4.0f, -2.4f));
 
+    /** 죄악의 구슬: 일곱 일반급 몬스터의 재료를 묶은 섬뜩한 구슬. 사신의 낫 재료. */
+    public static final DeferredItem<TooltipItem> SIN_ORB = ITEMS.registerItem("sin_orb",
+            props -> new TooltipItem(props, "sin_orb", 2), props -> props.stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final TagKey<Item> REAPER_SCYTHE_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_reaper_scythe"));
+    public static final ToolMaterial REAPER_MATERIAL =
+            new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2031, 8.0f, 0.0f, 15, REAPER_SCYTHE_REPAIR);
+    /** 사신의 낫: 공격 10, 도끼 속도(1.0). 맞은 적에게 시듦 10초, 휘두를 때마다 내 체력 1 (RelicEvents). */
+    public static final DeferredItem<TooltipItem> REAPER_SCYTHE = ITEMS.registerItem("reaper_scythe",
+            props -> new TooltipItem(props, "reaper_scythe", 3), props -> props.sword(REAPER_MATERIAL, 9.0f, -3.0f).rarity(net.minecraft.world.item.Rarity.EPIC));
+
     /** 짚: 밀에서 얻는다. 초가 지붕의 재료. */
     public static final DeferredItem<Item> STRAW = ITEMS.registerSimpleItem("straw");
 
@@ -539,6 +549,8 @@ public final class ModItems {
                 output.accept(LUCKY_ANTLER_CHARM.get());
                 output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
+                output.accept(REAPER_SCYTHE.get());
+                output.accept(SIN_ORB.get());
                 output.accept(HEATPROOF_SCALE_CHESTPLATE.get());
                 output.accept(BRISTLE_FUR_BOOTS.get());
                 output.accept(FLOWING_FROST_HELMET.get());
@@ -678,6 +690,8 @@ public final class ModItems {
             event.accept(CHUPACABRA_NECKLACE);
             event.accept(REDCAP_BOOTS);
             event.accept(KAPPA_DISH);
+            event.accept(SIN_ORB);
+            event.accept(REAPER_SCYTHE);
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
             event.accept(HAETAE_NECKLACE);

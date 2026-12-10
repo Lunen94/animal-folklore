@@ -73,14 +73,18 @@ public final class MushroomRegistry {
     /** 꾀꼬리버섯: 음식. */
     public static final DeferredItem<Item> CHANTERELLE_ITEM = ModItems.ITEMS.registerSimpleItem("chanterelle",
             p -> p.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build()));
-    /** 버섯 왕의 갓: 보로비크 (엘리트). 먹으면 영양 10, 재생 10초. */
+    /** 버섯 왕의 갓: 보로비크 (엘리트). 먹으면 영양 6, 재생 10초. */
     public static final DeferredItem<TooltipItem> BOROVIK_CAP = ModItems.ITEMS.registerItem("borovik_cap", p -> new TooltipItem(p, "borovik_cap", 1),
-            p -> p.rarity(Rarity.UNCOMMON).food(new FoodProperties.Builder().nutrition(10).saturationModifier(1.0f).build(),
+            p -> p.rarity(Rarity.UNCOMMON).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8f).build(),
                     Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1))).build()));
     /** 황금 완두콩 꼬투리: 완두콩 차르 (엘리트). 먹으면 영양 6, 성급함 2분. */
     public static final DeferredItem<TooltipItem> GOLDEN_PEA_POD = ModItems.ITEMS.registerItem("golden_pea_pod", p -> new TooltipItem(p, "golden_pea_pod", 1),
             p -> p.rarity(Rarity.UNCOMMON).food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.2f).build(),
                     Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 2400, 1))).build()));
+
+    /** 합성 버섯 모자: 장신구 머리 칸. 버섯 백성이 공격하지 않고, 30초마다 10초 재생 II·힘 I·신속 I (FungalHat). */
+    public static final DeferredItem<TooltipItem> FUNGAL_HAT = ModItems.ITEMS.registerItem("fungal_hat", p -> new TooltipItem(p, "fungal_hat", 3),
+            p -> p.stacksTo(1).rarity(Rarity.RARE));
 
     private static DeferredItem<SpawnEggItem> egg(String id, java.util.function.Supplier<? extends EntityType<? extends net.minecraft.world.entity.Mob>> type) {
         return ModItems.ITEMS.registerItem(id + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(type.get())));
@@ -94,7 +98,7 @@ public final class MushroomRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(BOROVIK_EGG, MILK_CAP_EGG, FLY_AGARIC_EGG, CHANTERELLE_EGG, TSAR_GOROKH_EGG, PEA_SOLDIER_EGG,
-                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, BOILED_PEAS, PEA_HUSK, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD);
+                MILK_CAP_SAP, FLY_AGARIC_CAP, HARD_PEA, BOILED_PEAS, PEA_HUSK, CHANTERELLE_ITEM, BOROVIK_CAP, GOLDEN_PEA_POD, FUNGAL_HAT);
     }
 
     public static void init(IEventBus modBus) {
@@ -102,6 +106,7 @@ public final class MushroomRegistry {
         modBus.addListener(MushroomRegistry::spawnPlacements);
         modBus.addListener(MushroomRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(MushroomWar::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(FungalHat::onPlayerTick);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

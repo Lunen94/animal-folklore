@@ -70,9 +70,9 @@ public final class AncientRegistry {
     public static final DeferredItem<Item> GLYPTODON_MEAT = food("glyptodon_meat", 3, 0.3f);
     public static final DeferredItem<Item> COOKED_GLYPTODON_MEAT = food("cooked_glyptodon_meat", 8, 0.8f);
     public static final DeferredItem<Item> STELLER_MEAT = food("steller_meat", 3, 0.3f);
-    public static final DeferredItem<Item> COOKED_STELLER_MEAT = food("cooked_steller_meat", 9, 0.8f);
+    public static final DeferredItem<Item> COOKED_STELLER_MEAT = food("cooked_steller_meat", 8, 0.8f);
     public static final DeferredItem<Item> MAMMOTH_MEAT = food("mammoth_meat", 4, 0.3f);
-    public static final DeferredItem<Item> COOKED_MAMMOTH_MEAT = food("cooked_mammoth_meat", 10, 0.9f);
+    public static final DeferredItem<Item> COOKED_MAMMOTH_MEAT = food("cooked_mammoth_meat", 8, 0.8f);
     public static final DeferredItem<Item> AUROCHS_BEEF = food("aurochs_beef", 3, 0.3f);
     public static final DeferredItem<Item> COOKED_AUROCHS_BEEF = food("cooked_aurochs_beef", 8, 0.8f);
     public static final DeferredItem<Item> ENTELODON_PORK = food("entelodon_pork", 3, 0.3f);

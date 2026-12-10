@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:bloody_sickle",
+    "animalfolklore:sin_orb",
+    "animalfolklore:kamaitachi_claw",
+    "animalfolklore:krampus_chain",
+    "animalfolklore:dokkaebi_gamtu",
+    "animalfolklore:saja_register"
+  ],
+  "result": {
+    "id": "animalfolklore:reaper_scythe",
+    "count": 1
+  }
+}

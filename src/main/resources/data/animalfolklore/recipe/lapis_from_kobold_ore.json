@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "KKK",
+    "KKK"
+  ],
+  "key": {
+    "K": "animalfolklore:kobold_ore"
+  },
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 1
+  }
+}

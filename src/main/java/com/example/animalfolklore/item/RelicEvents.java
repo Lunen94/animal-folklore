@@ -116,6 +116,12 @@ public final class RelicEvents {
             level.sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY(0.5), victim.getZ(), 4, 0.3, 0.2, 0.3, 0.05);
         }
 
+        // 사신의 낫: 맞은 적은 시든다 (10초)
+        if (attacker.getMainHandItem().is(ModItems.REAPER_SCYTHE.get())) {
+            victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 1), attacker);
+            level.sendParticles(ParticleTypes.SCULK_SOUL, victim.getX(), victim.getY(0.7), victim.getZ(), 4, 0.25, 0.3, 0.25, 0.02);
+        }
+
         // 저주받은 손톱 칼: 밤에만 저주가 깨어난다
         if (attacker.getMainHandItem().is(ModItems.CURSED_CLAW_BLADE.get()) && isNight(level)) {
             victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 3), attacker);
@@ -143,11 +149,6 @@ public final class RelicEvents {
             if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
             }
-            // 갓파의 접시: 물속에서 숨 쉬고 빠르게 헤엄친다
-            if (player.isInWater() && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
-                player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0, true, false, true));
-            }
             // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
             if (player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
@@ -156,6 +157,16 @@ public final class RelicEvents {
             if (Accessories.isWearing(player, "charm", ModItems.LUCKY_ANTLER_CHARM.get())) {
                 player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 0, true, false, true));
             }
+        }
+        // 사신의 낫: 휘두를 때마다 (맞든 안 맞든) 내 체력 1 (반 칸). 이것으로 죽지는 않는다
+        if (player.swinging && player.swingTime == 0 && player.getMainHandItem().is(ModItems.REAPER_SCYTHE.get())
+                && !player.getAbilities().instabuild && player.getHealth() > 1.0f) {
+            player.setHealth(player.getHealth() - 1.0f);
+        }
+        // 갓파의 접시: 호흡 I과 같다 (물속에서 숨이 줄어드는 틱을 절반쯤 되돌린다)
+        if (player.isUnderWater() && player.getAirSupply() < player.getMaxAirSupply() && player.getRandom().nextBoolean()
+                && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
+            player.setAirSupply(player.getAirSupply() + 1);
         }
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean jumping = player instanceof ServerPlayer sp && sp.getLastClientInput().jump();

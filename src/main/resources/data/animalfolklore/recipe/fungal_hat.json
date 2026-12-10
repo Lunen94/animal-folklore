@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:borovik_cap",
+    "animalfolklore:milk_cap_sap",
+    "animalfolklore:milk_cap_sap",
+    "animalfolklore:milk_cap_sap",
+    "animalfolklore:fly_agaric_cap",
+    "animalfolklore:chanterelle",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom"
+  ],
+  "result": {
+    "id": "animalfolklore:fungal_hat",
+    "count": 1
+  }
+}
