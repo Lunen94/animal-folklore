@@ -30,8 +30,11 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","palace/PalaceRegistr
 # 신규 레지스트리 (mob("id", Cls::new, MobCategory.X, w, h, eye[, fire]) 형태)
 for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java","ancient/AncientRegistry.java"):
     src_r=open(JAVA+"/"+reg).read()
-    for m in re.finditer(r'= mob\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f(?:,\s*(true|false))?\)', src_r):
-        id_,cls,cat,w,h,eye,fi=m.groups()
+    found=[m.groups() for m in re.finditer(r'= mob\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f(?:,\s*(true|false))?\)', src_r)]
+    # 탄 사람 자리 등을 따로 정한 것: registerEntityType("id", Cls::new, MobCategory.X, b -> b.sized(w, h).eyeHeight(e)...);
+    for m in re.finditer(r'registerEntityType\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*b -> b\.sized\(([\d.]+)f,\s*([\d.]+)f\)\.eyeHeight\(([\d.]+)f\)([^;]*);', src_r, re.S):
+        found.append(m.groups()[:6]+("true" if "fireImmune" in m.group(7) else "false",))
+    for id_,cls,cat,w,h,eye,fi in found:
         path=glob.glob(f"{JAVA}/**/{cls}.java", recursive=True)[0]
         src=open(path).read()
         consts=dict(re.findall(r"(\w+)\s*=\s*([\d.]+)f?;", src))
