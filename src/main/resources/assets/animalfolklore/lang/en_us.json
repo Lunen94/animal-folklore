@@ -1752,12 +1752,12 @@
   "bestiary.animalfolklore.hint.stand_in": "Test stand-in: counts as a survival player for boss triggers",
   "block.animalfolklore.sail_cloth": "Sail Cloth",
   "block.animalfolklore.red_sail_cloth": "Red Sail Cloth",
-  "item.animalfolklore.yongma_dragon_barding": "Dragon-Scale Barding",
+  "item.animalfolklore.yongma_dragon_barding": "Water-Spirit Barding",
   "tooltip.animalfolklore.yongma_dragon_barding.0": "Yongma-only barding of Kui bone and Bunyip hide, stitched with Bulgasari needles",
   "tooltip.animalfolklore.yongma_dragon_barding.1": "Armor 14 · Toughness 3 · Knockback Resistance 20%",
   "tooltip.animalfolklore.yongma_dragon_barding.2": "Runs 30% faster on water; the rider can breathe underwater",
   "item.animalfolklore.sleipnir_rune_barding": "Rune Barding",
   "tooltip.animalfolklore.sleipnir_rune_barding.0": "Sleipnir-only barding of rune-carved black iron",
-  "tooltip.animalfolklore.sleipnir_rune_barding.1": "Armor 15 · Toughness 3 · Knockback Resistance 50%",
-  "tooltip.animalfolklore.sleipnir_rune_barding.2": "Rider gets Resistance I; no fall damage; the inlaid Return Rune halves the realm-leap wind-up and cuts its cooldown to 1 minute"
+  "tooltip.animalfolklore.sleipnir_rune_barding.1": "Armor 20 · Toughness 5 · Knockback Resistance 80% · Health +40 · Speed +15%",
+  "tooltip.animalfolklore.sleipnir_rune_barding.2": "15-slot saddlebags; rider gets Resistance I; no fall damage; realm leap winds up twice as fast, every minute"
 }

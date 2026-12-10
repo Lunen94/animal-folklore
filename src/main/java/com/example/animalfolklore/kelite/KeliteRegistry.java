@@ -82,7 +82,7 @@ public final class KeliteRegistry {
                     .add(Attributes.MAX_HEALTH, new AttributeModifier(AnimalFolklore.id("sapsal_armor_hp"), 20.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
                     .build()), "sapsal_armor", 2));
     /** 전용 특수 마갑: 정해진 말만 몸 칸에 걸 수 있다 (용린 마갑 = 용마, 룬 마갑 = 슬레이프니르). 효과는 각 몹 쪽에서 본다. */
-    private static DeferredItem<TooltipItem> barding(String id, net.minecraft.core.Holder<EntityType<?>> who, double armor, double tough, double extraKb) {
+    private static DeferredItem<TooltipItem> barding(String id, net.minecraft.core.Holder<EntityType<?>> who, double armor, double tough, double extraKb, double hp, double speed) {
         return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p.stacksTo(1).fireResistant()
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.BODY).setEquipSound(SoundEvents.HORSE_ARMOR)
                         .setAllowedEntities(net.minecraft.core.HolderSet.direct(who)).setDamageOnHurt(false).build())
@@ -90,10 +90,12 @@ public final class KeliteRegistry {
                         .add(Attributes.ARMOR, new AttributeModifier(AnimalFolklore.id(id), armor, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
                         .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(AnimalFolklore.id(id + "_t"), tough, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
                         .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(AnimalFolklore.id(id + "_kb"), extraKb, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
+                        .add(Attributes.MAX_HEALTH, new AttributeModifier(AnimalFolklore.id(id + "_hp"), hp, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.BODY)
+                        .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(AnimalFolklore.id(id + "_speed"), speed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.BODY)
                         .build()), id, 3));
     }
-    public static final DeferredItem<TooltipItem> YONGMA_DRAGON_BARDING = barding("yongma_dragon_barding", YONGMA, 14.0, 3.0, 0.2);
-    public static final DeferredItem<TooltipItem> SLEIPNIR_RUNE_BARDING = barding("sleipnir_rune_barding", com.example.animalfolklore.norse.NorseRegistry.SLEIPNIR, 15.0, 3.0, 0.5);
+    public static final DeferredItem<TooltipItem> YONGMA_DRAGON_BARDING = barding("yongma_dragon_barding", YONGMA, 14.0, 3.0, 0.2, 0.0, 0.0);
+    public static final DeferredItem<TooltipItem> SLEIPNIR_RUNE_BARDING = barding("sleipnir_rune_barding", com.example.animalfolklore.norse.NorseRegistry.SLEIPNIR, 20.0, 5.0, 0.8, 40.0, 0.15);   // 오딘을 이겨야 받는 말이라 넉넉하게
 
     public static final DeferredItem<Item> BUCKWHEAT_JELLY = ModItems.ITEMS.registerItem("buckwheat_jelly", p -> new Item(p.stacksTo(16)
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7f).build()).usingConvertsTo(net.minecraft.world.item.Items.BOWL)));

@@ -112,6 +112,8 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     @Override
     public void aiStep() {
         super.aiStep();
+        // 룬 마갑: 안장 주머니(15칸)가 생긴다. 마갑을 벗기면 주머니가 닫히며 안에 든 것은 땅에 떨어진다
+        if (!this.level().isClientSide() && this.inventory.getContainerSize() != this.getInventorySize()) this.resizeBag();
         // 룬 마갑: 탄 사람에게 저항 I, 슬레이프니르는 떨어져도 다치지 않음 (아래 causeFallDamage)
         if (this.tickCount % 20 == 0 && this.wearsRunes() && this.getFirstPassenger() instanceof net.minecraft.world.entity.LivingEntity r) {
             r.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 60, 0, true, false, true));
@@ -165,6 +167,11 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
         out.putInt("BackX", this.back.getX());
         out.putInt("BackY", this.back.getY());
         out.putInt("BackZ", this.back.getZ());
+        var bag = out.list("Bag", net.minecraft.world.ItemStackWithSlot.CODEC);   // 룬 마갑 안장 주머니
+        for (int i = 0; i < this.inventory.getContainerSize(); i++) {
+            net.minecraft.world.item.ItemStack it = this.inventory.getItem(i);
+            if (!it.isEmpty()) bag.add(new net.minecraft.world.ItemStackWithSlot(i, it));
+        }
     }
 
     @Override
@@ -173,6 +180,10 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
         this.throne = in.getBooleanOr("HasThrone", false) ? new BlockPos(in.getIntOr("ThroneX", 0), in.getIntOr("ThroneY", 64), in.getIntOr("ThroneZ", 0)) : null;
         this.backDim = in.getIntOr("BackDim", -1);
         this.back = new BlockPos(in.getIntOr("BackX", 0), in.getIntOr("BackY", 64), in.getIntOr("BackZ", 0));
+        this.createInventory();
+        for (net.minecraft.world.ItemStackWithSlot it : in.listOrEmpty("Bag", net.minecraft.world.ItemStackWithSlot.CODEC)) {
+            if (it.isValidInContainer(this.inventory.getContainerSize())) this.inventory.setItem(it.slot(), it.stack());
+        }
     }
 
     @Override
@@ -213,5 +224,25 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     @Override
     public boolean causeFallDamage(double distance, float mult, net.minecraft.world.damagesource.DamageSource source) {
         return !this.wearsRunes() && super.causeFallDamage(distance, mult, source);
+    }
+
+    /** 룬 마갑을 걸치면 노새처럼 5줄 주머니 (15칸). */
+    @Override
+    public int getInventoryColumns() {
+        return this.wearsRunes() ? 5 : 0;
+    }
+
+    private void resizeBag() {
+        int keep = this.getInventorySize();
+        if (this.inventory.getContainerSize() > keep && this.level() instanceof ServerLevel level) {
+            for (net.minecraft.server.level.ServerPlayer pl : level.players()) {   // 열린 말 창은 닫는다 (옛 주머니에 넣는 것을 막음)
+                if (pl.containerMenu instanceof net.minecraft.world.inventory.HorseInventoryMenu) pl.closeContainer();
+            }
+            for (int i = keep; i < this.inventory.getContainerSize(); i++) {
+                net.minecraft.world.item.ItemStack it = this.inventory.removeItemNoUpdate(i);
+                if (!it.isEmpty()) this.spawnAtLocation(level, it);
+            }
+        }
+        this.createInventory();
     }
 }
