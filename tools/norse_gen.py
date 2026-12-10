@@ -169,7 +169,6 @@ def bosses():
         outline(T, oc)
         return T.img
     save_item("gleipnir_fragment", blob(9623, lambda x, y: (230, 240, 255) if abs(y - (7.5 + 3 * math.sin(x * 0.8))) < 1.0 and 1 <= x <= 14 else None, (120, 140, 180)))
-    save_item("hel_call", blob(9624, lambda x, y: ((140, 20, 20) if abs(math.hypot(x - 7.5, y - 8) - 5) < 1.2 else ((150, 200, 220) if math.hypot(x - 7.5, y - 8) < 2.5 else None))))
     save_item("gnawed_root", blob(9625, lambda x, y: ((110, 80, 50) if (x + y) % 3 else (80, 56, 34)) if abs(x - (7.5 + 2 * math.sin(y * 0.6))) < 2 - y * 0.08 and 1 <= y <= 14 else None))
     save_item("loki_bond", blob(9626, lambda x, y: ((30, 110, 60) if (x + y) % 2 else (230, 190, 70)) if abs(math.hypot(x - 7.5, y - 7.5) - 4.5) < 1.2 or abs(x - y) == 0 else None))
     save_item("jormungandr_scale", blob(9627, lambda x, y: ((40, 90, 80) if (x + y) % 3 else (20, 50, 46)) if abs(x - 7.5) + abs(y - 7.5) < 6.5 else None))
@@ -205,7 +204,6 @@ def bosses():
     def shapeless(name, ings, result):
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ings, "result": {"id": result, "count": 1}})
     shapeless("gleipnir_fragment", [f"{NS}:skoll_fur", f"{NS}:hati_fur", f"{NS}:ovinnik_fur", "minecraft:string", "minecraft:feather", "minecraft:cod", "minecraft:stone"], f"{NS}:gleipnir_fragment")
-    shapeless("hel_call", [f"{NS}:garm_collar", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", f"{NS}:hel_bone", "minecraft:soul_torch"], f"{NS}:hel_call")
     shapeless("gnawed_root", [f"{NS}:jormungandr_scale", f"{NS}:surtr_shard", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bone_block"], f"{NS}:gnawed_root")
     shapeless("loki_bond", [f"{NS}:fenrir_fang", f"{NS}:hel_crown", "minecraft:iron_ingot", "minecraft:emerald"], f"{NS}:loki_bond")
 
@@ -217,9 +215,6 @@ def bosses():
         "item.animalfolklore.gleipnir_fragment": ("글레이프니르 조각", "Gleipnir Fragment"),
         "tooltip.animalfolklore.gleipnir_fragment.0": ("네더에서 쓰면 묶여 있던 펜리르가 풀려난다", "Use in the Nether and the bound Fenrir breaks free"),
         "tooltip.animalfolklore.gleipnir_fragment.1": ("고양이 발소리·물고기 숨결·새 침으로 엮었다는 끈", "Woven from a cat's footfall, a fish's breath and a bird's spittle"),
-        "item.animalfolklore.hel_call": ("헬의 부름", "Call of Hel"),
-        "tooltip.animalfolklore.hel_call.0": ("네더에서 쓰면 저승의 여왕 헬이 나타난다", "Use in the Nether to summon Hel, queen of the dead"),
-        "tooltip.animalfolklore.hel_call.1": ("가름의 목줄을 고리 삼아 묶었다", "Bound with Garmr's collar"),
         "item.animalfolklore.gnawed_root": ("갉힌 세계수 뿌리", "Gnawed World-root"),
         "tooltip.animalfolklore.gnawed_root.0": ("네더의 위그드라실 제단에 바치면 뿌리 방이 열린다", "Offer at Yggdrasil's altar in the Nether to open the root chamber"),
         "tooltip.animalfolklore.gnawed_root.1": ("수르트와 요르문간드를 둘 다 쓰러뜨린 뒤에만 받는다", "Accepted only after Surtr and Jörmungandr both fall"),
