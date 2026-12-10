@@ -1,0 +1,550 @@
+# 신수 갑주 5벌 (기린·청룡·현무·주작·백호): 입체 착용 모델 + 텍스처.
+# 외형 기준: mod-board art/armor/five-sacred-beast-armor-approved-2026-12-10.png (사용자 승인).
+# 상자 목록 → (1) Java 모델 정의 BeastArmorModels.java  (2) 128×128 텍스처  (3) 미리보기 그림.
+# 부위: head/helm · body/chest · body/belt · right_arm/arm · left_arm/arm · right_leg/greave · right_leg/boot · left_leg/...
+# 모든 장식은 머리·몸통·팔·다리의 자식이라, 게임에서 플레이어 모델 자세를 그대로 따라 움직인다 (BeastArmorLayer).
+import os, sys, math
+from PIL import Image, ImageDraw
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+A = os.path.join(ROOT, "src/main/resources/assets/animalfolklore")
+JAVA = os.path.join(ROOT, "src/main/java/com/example/animalfolklore/gear/client/BeastArmorModels.java")
+TEX = 128
+
+def C(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
+def sh(c, k): return tuple(max(0, min(255, int(v * k))) for v in c[:3]) + (c[3] if len(c) > 3 else 255,)
+
+PAL = {
+    "qilin": dict(base=C("e8b830"), dark=C("a8781c"), light=C("ffe27a"), white=C("fbf6e6"), white_d=C("d9cfb4"),
+                  gem=C("2fc48a"), gem_l=C("9ff2cc"), gem_d=C("17785a"), cloth=C("2c9a6a"), cloth_d=C("1d6a49"), eye=C("2fc48a")),
+    "azure_dragon": dict(base=C("2456c8"), dark=C("163a8c"), light=C("3fb8d8"), white=C("dfe4ec"), white_d=C("8a93a4"),
+                         gem=C("3fe0c8"), gem_l=C("c0fff4"), gem_d=C("1a8a80"), cloth=C("1e4aa8"), cloth_d=C("142f70"), eye=C("ffe060")),
+    "black_tortoise": dict(base=C("2e2c38"), dark=C("1a1920"), light=C("4a4856"), white=C("c8a860"), white_d=C("8a7240"),
+                           gem=C("38c0a0"), gem_l=C("9ff0dc"), gem_d=C("1d7a66"), cloth=C("26242e"), cloth_d=C("16151b"), eye=C("6ff0d0")),
+    "vermilion": dict(base=C("d0302a"), dark=C("8c1a1c"), light=C("ff8a2a"), white=C("f0c040"), white_d=C("a87820"),
+                      gem=C("ff3a2a"), gem_l=C("ffb080"), gem_d=C("9a1010"), cloth=C("ffb030"), cloth_d=C("e86a18"), eye=C("ffe060")),
+    "white_tiger": dict(base=C("ecebe6"), dark=C("c4c1b8"), light=C("ffffff"), white=C("9a9890"), white_d=C("6a6862"),
+                        gem=C("e8c030"), gem_l=C("fff0a0"), gem_d=C("8a6a10"), cloth=C("f4f3ef"), cloth_d=C("1c1c22"), eye=C("ffd040")),
+}
+INK = C("1c1c22")
+
+# ---------------------------------------------------------------- 재질 (면 위 무늬)
+def paint(s, mat, face, i, j, w, h):
+    p = PAL[s]
+    if mat == "none": return None
+    if mat in p: return p[mat]
+    if mat == "ink": return INK
+    if mat == "pink": return C("e8a0a0")
+    if mat in ("scale", "gscale"):   # 비늘: 반 칸씩 엇갈린 반달 (위 밝게 · 아래 테 어둡게), 면 위→아래 살짝 어두워짐
+        k = 1.06 - 0.16 * (j / max(1, h - 1))
+        row = j // 3; jj = j % 3; ii = (i + (2 if row % 2 else 0)) % 4
+        if jj == 2 and ii in (0, 3): return sh(mix(p["base"], p["dark"], 0.7), k)
+        if jj == 0 and ii in (1, 2): return sh(mix(p["base"], p["light"], 0.45), k)
+        return sh(p["base"], k)
+    if mat == "hex":          # 현무 등갑: 검은 칸에 금 테 (6×4 칸)
+        row = j // 4; jj = j % 4; ii = (i + (3 if row % 2 else 0)) % 6
+        if jj == 0 and 1 <= ii <= 4: return p["white_d"]
+        if ii == 0 and jj in (1, 2, 3): return p["white_d"]
+        return p["light"] if (ii, jj) == (2, 1) else p["base"]
+    if mat == "bighex":       # 큰 등갑 판: 금 테 + 가운데 육각 하나 + 둘레 반쪽 칸
+        if i == 0 or j == 0 or i == w - 1 or j == h - 1: return p["white"]
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        dx, dy = abs(i - cx), abs(j - cy)
+        ring = max(dx * 0.9 + dy * 0.5, dy)
+        if abs(ring - min(w, h) * 0.28) < 0.6: return p["white_d"]
+        return p["light"] if ring < min(w, h) * 0.12 else p["base"]
+    if mat == "feather":      # 깃털 한 장: 뿌리 짙은 빨강 → 끝 주황·노랑, 가운데 깃대
+        t = j / max(1, h - 1)
+        col = mix(p["base"], p["light"], min(1, t * 1.1))
+        if j == h - 1: col = p["cloth"]
+        if w >= 2 and i == w // 2 and j < h - 1: col = sh(col, 0.86)
+        return col
+    if mat == "feather_y":    # 노란 끝 깃털
+        t = j / max(1, h - 1)
+        col = mix(p["light"], p["cloth"], t)
+        if w >= 2 and i == w // 2 and j < h - 1: col = sh(col, 0.9)
+        return col
+    if mat == "plume":        # 몸판: 겹쳐 내려오는 깃 (4줄마다 끝이 주황, 2칸씩 엇갈림)
+        row = j // 4; jj = j % 4; ii = (i + (1 if row % 2 else 0)) % 2
+        if jj == 3: return p["light"] if ii == 0 else mix(p["base"], p["light"], 0.6)
+        if jj == 2: return mix(p["base"], p["light"], 0.35)
+        return p["base"] if ii == 0 or jj == 0 else sh(p["base"], 0.92)
+    if mat == "stripe":       # 백호: 흰 털에 굽이치는 검은 줄 (길게 이어짐)
+        v = (i * 0.55 + j + 1.6 * math.sin(i * 0.7 + j * 0.15)) % 6.0
+        if v < 1.15: return INK
+        return p["base"] if v < 4.8 else p["dark"]
+    if mat == "fur":          # 흰 털: 아래로 갈수록 살짝 그늘, 끝 털 뭉치만 조금 어둡게
+        k = 1.0 - 0.12 * (j / max(1, h - 1))
+        if j == h - 1 and i % 2 == 0: return sh(p["dark"], 1.0)
+        return sh(p["light"], k)
+    if mat == "cloud":        # 흰 구름: 아래 금 테, 가운데 소용돌이 한 줄
+        if j == h - 1: return p["base"]
+        if h >= 3 and j == h // 2 and (i % 4) in (1, 2): return p["white_d"]
+        return p["white"]
+    if mat == "gold":         # 금 띠 (바깥 줄 밝게)
+        return p["light"] if j == 0 else (p["dark"] if j == h - 1 and h > 1 else p["base"])
+    if mat == "trim":         # 테 (청룡·백호 은, 현무 금, 주작 금)
+        return p["white"] if j < h - 1 or h == 1 else p["white_d"]
+    if mat == "gemc":         # 보석: 왼쪽 위 밝게
+        if i + j == 0: return p["gem_l"]
+        return p["gem_d"] if (i == w - 1 or j == h - 1) and w > 1 else p["gem"]
+    if mat == "snake":        # 뱀 몸: 검은 비늘에 청록 배
+        if face == "down": return p["gem"]
+        return p["gem_d"] if j == h - 1 else C("23222c")
+    if mat == "snakehead":
+        if face == "north" and j == 0 and i in (0, w - 1): return p["eye"]
+        return C("23222c") if face != "down" else p["gem"]
+    if mat == "dragonhead":   # 어깨 용머리
+        if face == "north" and j == 0 and i in (0, w - 1): return p["eye"]
+        return p["light"] if j == 0 else p["base"]
+    if mat == "cloth_trim":   # 앞자락 (가장자리 금 테)
+        if i == 0 or i == w - 1 or j == h - 1: return p["base"] if s != "white_tiger" else p["white"]
+        return p["cloth"] if (j % 4) else p["cloth_d"]
+    if mat == "tabard_t":     # 백호 앞자락: 흰 바탕에 줄
+        if i == 0 or i == w - 1: return p["white"]
+        return INK if (j % 4 == 1 and 0 < i < w - 1 and (i + j) % 3) else p["cloth"]
+    if mat == "key":          # 현무: 청록 뇌문 테
+        if j == 0 or j == h - 1 or i == 0 or i == w - 1: return p["gem_d"]
+        return p["gem"] if (i + j) % 4 == 0 else p["base"]
+    return C("ff00ff")
+
+# ---------------------------------------------------------------- 상자 정의
+class Cube:
+    def __init__(self, group, x, y, z, w, h, d, mat, inf=0.0, pivot=None, rot=(0, 0, 0), front=None, faces=None, local=False):
+        # 좌표는 부위 기준 절대값, pivot 이 있으면 그 점을 중심으로 rot 만큼 돌린다 (local=True 면 이미 pivot 기준).
+        if pivot is not None and not local:
+            x, y, z = x - pivot[0], y - pivot[1], z - pivot[2]
+        self.group, self.x, self.y, self.z, self.w, self.h, self.d = group, x, y, z, w, h, d
+        self.mat, self.inf, self.pivot, self.rot, self.front, self.faces = mat, inf, pivot, rot, front, faces or {}
+
+GROUPS = {   # 이름 → (부모 부위, 보이는 칸)
+    "helm": ("head", "HEAD"), "chest": ("body", "CHEST"), "belt": ("body", "LEGS"),
+    "rarm": ("right_arm", "CHEST"), "larm": ("left_arm", "CHEST"),
+    "rgreave": ("right_leg", "LEGS"), "lgreave": ("left_leg", "LEGS"), "rboot": ("right_leg", "FEET"), "lboot": ("left_leg", "FEET"),
+}
+
+def helm_face(s, open_rows=(3, 8)):
+    """투구 앞면: 얼굴 자리 (2..5, 3..7) 를 비운다."""
+    def f(face, i, j, w, h):
+        if face == "north" and 2 <= i <= 5 and 3 <= j <= 7: return "none"
+        return None
+    return f
+
+def mirror_arm(cubes):
+    """오른팔 장식(rarm)을 왼팔(larm)로 좌우 대칭 복사 (팔 원점 기준 x → -x)."""
+    out = []
+    for c in cubes:
+        if c.group == "rarm":
+            m = Cube("larm", -(c.x + c.w), c.y, c.z, c.w, c.h, c.d, c.mat, c.inf,
+                     None if c.pivot is None else (-c.pivot[0], c.pivot[1], c.pivot[2]), (c.rot[0], -c.rot[1], -c.rot[2]), c.front, c.faces, local=True)
+            m.mirror = True
+            out.append(m)
+        if c.group in ("rgreave", "rboot"):
+            m = Cube("l" + c.group[1:], -(c.x + c.w), c.y, c.z, c.w, c.h, c.d, c.mat, c.inf,
+                     None if c.pivot is None else (-c.pivot[0], c.pivot[1], c.pivot[2]), (c.rot[0], -c.rot[1], -c.rot[2]), c.front, c.faces, local=True)
+            m.mirror = True
+            out.append(m)
+    return cubes + out
+
+def mirror_x(cubes):
+    """머리·몸통 장식 한쪽(x<0)만 적은 것을 반대쪽으로 복사."""
+    out = []
+    for c in cubes:
+        if getattr(c, "sym", False):
+            m = Cube(c.group, -(c.x + c.w), c.y, c.z, c.w, c.h, c.d, c.mat, c.inf,
+                     None if c.pivot is None else (-c.pivot[0], c.pivot[1], c.pivot[2]), (c.rot[0], -c.rot[1], -c.rot[2]), c.front, c.faces, local=True)
+            out.append(m)
+    return cubes + out
+
+def S(c):
+    c.sym = True; return c
+
+# 공통 바탕 (입은 몸에 붙는 판): 머리 8³ (+1.0), 몸 8×12×4 (+1.02), 팔 4×12×4 (+1.0), 다리 (+0.5), 장화 (+1.0)
+def base(s, skull, torso, arm, leg, boot):
+    return [
+        Cube("helm", -4, -8, -4, 8, 8, 8, skull, 1.0, front=helm_face(s)),
+        Cube("chest", -4, 0, -2, 8, 12, 4, torso, 1.02),
+        Cube("rarm", -3, -2, -2, 4, 12, 4, arm, 1.0),
+        Cube("belt", -4, 7, -2, 8, 5, 4, torso, 0.55),
+        Cube("rgreave", -2, 0, -2, 4, 9, 4, leg, 0.5),
+        Cube("rboot", -2, 7, -2, 4, 5, 4, boot, 1.0),
+    ]
+
+def qilin():
+    s = "qilin"
+    c = base(s, "gscale", "gscale", "gscale", "gscale", "white")
+    c += [
+        # 투구: 이마 띠·옥·관
+        Cube("helm", -4, -7, -5, 8, 1, 1, "gold", 0.1), Cube("helm", -1, -9, -6, 2, 2, 1, "gemc", 0.1),
+        Cube("helm", -3, -10, -5, 6, 2, 1, "gold"), Cube("helm", -1, -11, -5, 2, 1, 1, "gold"),
+        Cube("helm", -5.5, -4, -5.4, 2, 4, 1, "gold"), Cube("helm", 3.5, -4, -5.4, 2, 4, 1, "gold"),   # 뺨 막이
+        # 갈기 (뒤·옆, 흰)
+        Cube("helm", -4, -8, 4.4, 8, 9, 2, "white"), S(Cube("helm", -6, -7, -2, 1, 8, 6, "white")),
+        # 가지 뿔: 줄기 + 가지 셋 (관자놀이에서 위·바깥으로)
+        S(Cube("helm", -1, -7, -1, 2, 7, 2, "gold", 0, pivot=(-4.5, -8, -0.5), rot=(-0.2, 0, -0.45), local=True)),
+        S(Cube("helm", -0.5, -6, -0.5, 1, 4, 1, "gold", 0, pivot=(-6.7, -12.5, -1.8), rot=(0.1, 0, -1.1), local=True)),
+        S(Cube("helm", -0.5, -5, -0.5, 1, 5, 1, "gold", 0, pivot=(-7.3, -14, -2), rot=(-0.3, 0, 0.35), local=True)),
+        S(Cube("helm", -0.5, -4, -0.5, 1, 4, 1, "light", 0, pivot=(-5.6, -11, -0.6), rot=(0.8, 0, 0.2), local=True)),
+        S(Cube("helm", -0.5, -3, -0.5, 1, 3, 1, "gold", 0, pivot=(-9.4, -15.2, -2.4), rot=(0, 0, -1.2), local=True)),
+        # 옥 술 (관 양옆에서 늘어짐)
+        S(Cube("helm", -6.2, -7, -4.2, 1, 1, 1, "gold")), S(Cube("helm", -6.2, -6, -4.2, 1, 3, 1, "gem")),
+        # 가슴: 흰 깃·옥 고리·허리띠·옥색 앞자락
+        Cube("chest", -4, -0.5, -3.2, 8, 2, 1, "white"), Cube("chest", -1, 1, -3.6, 2, 2, 1, "gemc"),
+        Cube("chest", -2, 3, -3.3, 4, 1, 1, "gold"),
+        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "gold", 0.05), Cube("belt", -1.5, 7.5, -3.8, 3, 3, 1, "gemc"),
+        Cube("belt", -2, 10, -3.2, 4, 8, 1, "cloth_trim"), Cube("belt", -2, 10, 2.2, 4, 7, 1, "cloth_trim"),
+        S(Cube("belt", -4.8, 10, -3.0, 2, 4, 1, "white", 0, pivot=(-3.8, 10, -2.5), rot=(0, 0, 0.12))),
+        # 어깨: 흰 구름 어깨받이 + 금 테 + 뿔 장식
+        Cube("rarm", -5.5, -4.5, -3.6, 7, 5, 7.2, "cloud"), Cube("rarm", -5.8, 0.4, -3.8, 7.4, 1, 7.6, "gold"), Cube("rarm", -7.0, -3.5, -2.8, 2, 3, 5.6, "cloud"),
+        Cube("rarm", -3.5, -5.5, -1, 1, 2, 2, "gold", 0, pivot=(-2.5, -3.5, 0), rot=(0, 0, -0.5)),
+        Cube("rarm", -2, -5, -2, 1, 2, 1, "light", 0, pivot=(-1.5, -3.5, -1.5), rot=(0, 0, -0.3)),
+        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "cloud"),   # 구름 팔찌
+        # 다리: 무릎 구름 + 옥 띠 / 장화: 구름 코
+        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "cloud"),
+        Cube("rboot", -2.6, 10, -3.6, 5.2, 2, 1.6, "cloud"), Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "gold"),
+    ]
+    return c
+
+def azure_dragon():
+    s = "azure_dragon"
+    c = base(s, "scale", "scale", "scale", "scale", "scale")
+    c += [
+        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "trim"), Cube("helm", -1, -9.5, -5.6, 2, 2, 1, "gemc"),
+        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "trim"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "trim"),
+        Cube("helm", -0.5, -10.5, -3, 1, 2, 7, "light"),   # 볏 지느러미
+        Cube("helm", -0.5, -11.5, -1, 1, 1, 3, "gem"),
+        # 은 뿔: 뒤로 젖혀진 두 마디
+        S(Cube("helm", -0.5, -6, -0.5, 1, 6, 1, "trim", 0, pivot=(-3, -8.5, -1.5), rot=(-0.9, 0, -0.35), local=True)),
+        S(Cube("helm", -0.5, -5, -0.5, 1, 5, 1, "white_d", 0, pivot=(-4.2, -12.5, 2.2), rot=(-1.6, 0, -0.25), local=True)),
+        S(Cube("helm", -0.5, -2, -0.5, 1, 2, 1, "trim", 0, pivot=(-3.6, -11.5, 0.8), rot=(-0.2, 0, -0.9), local=True)),
+        # 옆 지느러미 (청록)
+        S(Cube("helm", -1, -4, -2, 1, 4, 5, "light", 0, pivot=(-5.2, -5, 0), rot=(0, -0.35, 0), local=True)),
+        # 가슴
+        Cube("chest", -4.5, -0.5, -3.2, 9, 2, 1, "trim"), Cube("chest", -1.5, 2, -3.6, 3, 3, 1, "gemc"),
+        Cube("chest", -2.5, 1.5, -3.3, 5, 4, 1, "trim"),
+        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "trim", 0.05), Cube("belt", -1.5, 7.5, -3.8, 3, 3, 1, "gemc"),
+        S(Cube("belt", -4.2, 10, -3.0, 4, 6, 1, "scale", 0, pivot=(-2, 10, -2.6), rot=(-0.08, 0, 0.1))),
+        Cube("belt", -4, 10, 2.1, 8, 6, 1, "scale"),
+        # 어깨: 용머리 어깨받이 (바깥을 보고 입을 벌림)
+        Cube("rarm", -5.4, -4.2, -3.6, 7, 4.6, 7.2, "scale"), Cube("rarm", -5.6, 0.4, -3.8, 7.4, 1, 7.6, "trim"),
+        Cube("rarm", -6.8, -4.4, -2.5, 3, 3, 5, "dragonhead", 0, pivot=(-4.5, -3, 0), rot=(0, 0, 0.15),
+             faces={"west": "dragonhead"}),
+        Cube("rarm", -9.4, -3.8, -1.8, 3, 1, 3.6, "light", 0, pivot=(-6.5, -3, 0), rot=(0, 0, 0.15)),   # 위턱
+        Cube("rarm", -9.0, -2.4, -1.6, 2.6, 1, 3.2, "gem", 0, pivot=(-6.5, -3, 0), rot=(0, 0, -0.1)),    # 아래턱
+        Cube("rarm", -6, -6.2, -1.8, 1, 3, 1, "trim", 0, pivot=(-5, -4.5, -1.3), rot=(0.6, 0, 0.5)),
+        Cube("rarm", -6, -6.2, 0.8, 1, 3, 1, "trim", 0, pivot=(-5, -4.5, 1.3), rot=(0.6, 0, 0.5)),
+        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "trim"), Cube("rarm", -3.7, 7, -2.7, 5.4, 2, 5.4, "scale"),
+        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "trim"), Cube("rgreave", -1, 3.5, -3.4, 2, 2, 1, "gemc"),
+        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "trim"), Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "trim"),
+    ]
+    return c
+
+def black_tortoise():
+    s = "black_tortoise"
+    c = base(s, "hex", "base", "base", "base", "base")
+    snake = []
+    # 투구 위 똬리 (네 마디 고리) + 뒤에서 솟아 앞으로 고개를 내민 뱀
+    for (x, z, w, d) in ((-4, -4, 8, 2), (-4, 2, 8, 2), (-4, -2, 2, 4), (2, -2, 2, 4)):
+        snake.append(Cube("helm", x, -10.5, z, w, 2, d, "snake"))
+    snake += [
+        Cube("helm", -1, -5, -1, 2, 5, 2, "snake", 0, pivot=(0, -10.5, 3), rot=(-0.35, 0, 0), local=True),
+        Cube("helm", -1, -2, -4, 2, 2, 4, "snake", 0, pivot=(0, -14.8, 4.6), rot=(0.15, 0, 0), local=True),
+        Cube("helm", -1.5, -2, -4, 3, 2.5, 4, "snakehead", 0, pivot=(0, -14.6, 1.0), rot=(0.3, 0, 0), local=True,
+             faces={"north": "snakehead"}),
+        Cube("helm", -0.5, -0.5, -5, 1, 1, 1, "gem", 0, pivot=(0, -14.6, 1.0), rot=(0.3, 0, 0), local=True),
+    ]
+    c += snake + [
+        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "white"), Cube("helm", -1, -9.4, -5.6, 2, 2, 1, "gemc"),
+        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "white"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "white"),
+        # 가슴 등갑판 (앞) + 등 등딱지 (뒤, 두툼)
+        Cube("chest", -4.5, 0.5, -3.4, 9, 8, 1, "bighex"),
+        Cube("chest", -5, -0.5, 2.0, 10, 11, 2.5, "bighex"),
+        Cube("chest", -4.5, -0.6, -3.2, 9, 1, 1, "white"),
+        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "white", 0.05),
+        Cube("belt", -1.8, 7.2, -3.9, 3.6, 3.6, 1, "gemc"),   # 뱀 고리 문장
+        Cube("belt", -2.5, 10, -3.2, 5, 7, 1, "key"), Cube("belt", -2.5, 10, 2.2, 5, 6, 1, "key"),
+        S(Cube("belt", -4.6, 10, -3.0, 2, 5, 1, "key", 0, pivot=(-3.6, 10, -2.5), rot=(0, 0, 0.12))),
+        # 어깨: 둥근 등갑 어깨받이
+        Cube("rarm", -6.0, -4.6, -4.0, 7.4, 5, 8, "bighex"), Cube("rarm", -6.2, 0.4, -4.2, 7.8, 1, 8.4, "white"),
+        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "key"),
+        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "key"),
+        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "white"), Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "white"),
+    ]
+    return c
+
+def vermilion():
+    s = "vermilion"
+    c = base(s, "plume", "plume", "plume", "plume", "base")
+    crest = []
+    # 볏: 이마에서 위·뒤로 부채꼴로 솟는 깃 다섯
+    for k, (ang, ln, mat) in enumerate(((-0.15, 7, "feather"), (-0.5, 8, "feather"), (-0.85, 8, "feather"), (-1.2, 7, "feather_y"), (-1.55, 6, "feather_y"))):
+        crest.append(Cube("helm", -0.5 - (k % 2) * 0.5, -ln, -1, 1 + (k % 2), ln, 2, mat, 0, pivot=(0, -8.5, -3.5 + k * 1.2), rot=(ang, 0, 0), local=True))
+    c += crest + [
+        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "white"), Cube("helm", -1, -9.4, -5.8, 2, 2, 1, "gemc"),
+        Cube("helm", -1.5, -10.4, -5.4, 3, 1, 1, "white"),
+        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "white"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "white"),
+        # 관자놀이 날개깃 (옆·뒤로)
+        S(Cube("helm", -0.5, -5, -1, 1, 5, 2, "feather", 0, pivot=(-5, -6, 0), rot=(-0.6, 0, -0.5), local=True)),
+        S(Cube("helm", -0.5, -4, -1, 1, 4, 2, "feather_y", 0, pivot=(-5, -5, 1.5), rot=(-1.0, 0, -0.6), local=True)),
+        # 가슴: 금 날개 깃 + 붉은 보석, 허리띠, 깃털 앞자락
+        Cube("chest", -5, -0.8, -3.2, 10, 2, 1, "white"), Cube("chest", -1, 1.0, -3.7, 2, 2, 1, "gemc"),
+        S(Cube("chest", -4.5, 1.0, -3.3, 3, 1, 1, "white", 0, pivot=(-1.5, 1.5, -3), rot=(0, 0, -0.3))),
+        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "white", 0.05), Cube("belt", -1, 7.6, -3.8, 2, 2.8, 1, "gemc"),
+    ]
+    for k in range(4):   # 앞자락 깃털 넷 + 뒷자락 넷 (끝이 주황·노랑)
+        x = -4 + k * 2
+        c.append(Cube("belt", x, 10, -3.2, 2, 7 + (1 if k in (1, 2) else 0), 1, "feather", 0, pivot=(x + 1, 10, -2.8), rot=(-0.06, 0, (k - 1.5) * 0.08)))
+        c.append(Cube("belt", x, 10, 2.2, 2, 7, 1, "feather", 0, pivot=(x + 1, 10, 2.6), rot=(0.06, 0, (k - 1.5) * 0.08)))
+    # 어깨: 부채처럼 겹친 깃털 셋
+    for k, (ang, mat, ln) in enumerate(((0.35, "feather", 6), (0.75, "feather", 6), (1.15, "feather_y", 5))):
+        c.append(Cube("rarm", -1, 0, -3, 2, ln, 6, mat, 0, pivot=(-3.2, -3, 0), rot=(0, 0, ang), local=True))
+    c += [
+        Cube("rarm", -4.6, -3.6, -3.2, 6, 3, 6.4, "plume"), Cube("rarm", -4.8, -0.8, -3.4, 6.4, 1, 6.8, "white"),
+        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "white"), Cube("rarm", -3.7, 7, -2.7, 5.4, 2, 5.4, "base"),
+        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "white"), Cube("rgreave", -1, 3.5, -3.4, 2, 2, 1, "gemc"),
+        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "white"), Cube("rboot", -1, 8, -3.3, 2, 2, 1, "gemc"),
+        Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "white"),
+    ]
+    return c
+
+def white_tiger():
+    s = "white_tiger"
+    c = base(s, "stripe", "stripe", "stripe", "stripe", "stripe")
+    c += [
+        # 호랑이 머리: 이마 위 주둥이·코, 노란 눈, 귀, 갈기 털
+        Cube("helm", -2.5, -10, -6.2, 5, 3, 3, "fur"), Cube("helm", -1, -9, -6.8, 2, 1, 1, "ink"),
+        Cube("helm", -2, -7.5, -6.6, 4, 1, 1, "fur"),   # 윗입술
+        Cube("helm", -4.5, -8.6, -5.3, 9, 1.5, 1, "stripe"),
+        Cube("helm", -3.6, -8.2, -5.6, 1, 1, 1, "eye"), Cube("helm", 2.6, -8.2, -5.6, 1, 1, 1, "eye"),
+        S(Cube("helm", -4.5, -11.5, -2, 3, 3, 1, "fur", 0, pivot=(-3, -9, -1.5), rot=(0, 0, -0.2))),
+        S(Cube("helm", -4.0, -11.0, -2.3, 2, 2, 1, "pink", 0, pivot=(-3, -9, -1.5), rot=(0, 0, -0.2))),
+        Cube("helm", -5.5, -7.5, 2, 11, 8, 3, "fur"),   # 뒤 갈기
+        S(Cube("helm", -6.2, -7, -3, 2, 7, 6, "fur")),
+        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "trim"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "trim"),
+        # 목 털 망토 + 허리띠 호랑이 얼굴 + 앞자락
+        Cube("chest", -5.5, -1.5, -3.6, 11, 3, 7.2, "fur"),
+        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "trim", 0.05),
+        Cube("belt", -1.8, 7.2, -4.0, 3.6, 3.6, 1, "fur"), Cube("belt", -1.2, 8, -4.3, 1, 1, 1, "eye"), Cube("belt", 0.2, 8, -4.3, 1, 1, 1, "eye"),
+        Cube("belt", -2.5, 10, -3.2, 5, 8, 1, "tabard_t"), Cube("belt", -2.5, 10, 2.2, 5, 7, 1, "tabard_t"),
+        # 어깨: 흰 털 어깨받이 + 회색 팔찌
+        Cube("rarm", -5.8, -4.6, -4.0, 7.4, 5.2, 8, "fur"),
+        Cube("rarm", -5.6, -2, -3.0, 2, 3, 6, "fur", 0, pivot=(-4.6, -1, 0), rot=(0, 0, 0.3)),
+        Cube("rarm", -3.6, 6.5, -2.6, 5.2, 3, 5.2, "trim"),
+        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "trim"),
+        Cube("rboot", -2.7, 6, -2.7, 5.4, 2, 5.4, "fur"),   # 털 장화 목
+        Cube("rboot", -2.4, 10.4, -3.6, 1, 1.6, 1, "light"), Cube("rboot", -0.5, 10.4, -3.6, 1, 1.6, 1, "light"), Cube("rboot", 1.4, 10.4, -3.6, 1, 1.6, 1, "light"),
+    ]
+    return c
+
+DESIGNS = {"qilin": qilin, "azure_dragon": azure_dragon, "black_tortoise": black_tortoise, "vermilion": vermilion, "white_tiger": white_tiger}
+
+def cubes_of(s):
+    return mirror_arm(mirror_x(DESIGNS[s]()))
+
+# ---------------------------------------------------------------- UV 배치 (상자마다 (2d+2w) × (d+h) 자리)
+def uv_size(c):
+    w, h, d = math.floor(c.w), math.floor(c.h), math.floor(c.d)
+    return max(1, w), max(1, h), max(1, d)
+
+def pack(cubes):
+    x = y = row = 0
+    out = []
+    order = sorted(range(len(cubes)), key=lambda k: -(uv_size(cubes[k])[1] + uv_size(cubes[k])[2]))
+    pos = {}
+    for k in order:
+        w, h, d = uv_size(cubes[k]); W, H = 2 * d + 2 * w, d + h
+        if x + W > TEX: x, y, row = 0, y + row, 0
+        pos[k] = (x, y); x += W; row = max(row, H)
+    if y + row > TEX: raise SystemExit("텍스처 자리 모자람")
+    return [pos[k] for k in range(len(cubes))]
+
+def faces_uv(u, v, w, h, d):
+    # 마크 상자 UV: north = 앞(-z)
+    return {"up": (u + d, v, w, d), "down": (u + d + w, v, w, d), "east": (u, v + d, d, h), "north": (u + d, v + d, w, h),
+            "west": (u + d + w, v + d, d, h), "south": (u + d + w + d, v + d, w, h)}
+
+def texture(s, cubes, uvs):
+    img = Image.new("RGBA", (TEX, TEX), (0, 0, 0, 0))
+    for c, (u, v) in zip(cubes, uvs):
+        w, h, d = uv_size(c)
+        for face, (x0, y0, fw, fh) in faces_uv(u, v, w, h, d).items():
+            mat = c.faces.get(face, c.mat)
+            k = {"up": 1.08, "down": 0.75, "north": 1.0, "south": 0.92, "east": 0.88, "west": 0.88}[face]
+            for j in range(fh):
+                for i in range(fw):
+                    ii = i
+                    if c.front:
+                        o = c.front(face, ii, j, fw, fh)
+                        if o == "none": continue
+                    col = paint(s, mat, face, ii, j, fw, fh)
+                    if col is None: continue
+                    img.putpixel((x0 + i, y0 + j), sh(col, k))
+    return img
+
+# ---------------------------------------------------------------- Java
+def java(all_sets):
+    L = []
+    L.append("package com.example.animalfolklore.gear.client;\n")
+    L.append("import net.minecraft.client.model.geom.PartPose;\nimport net.minecraft.client.model.geom.builders.*;\n")
+    L.append("/** tools/beast_armor3d.py 가 만든 신수 갑주 입체 모델 (손으로 고치지 말 것). */")
+    L.append("public final class BeastArmorModels {\n    private BeastArmorModels() {}\n")
+    L.append("    private static PartDefinition group(PartDefinition parent, String name) {\n        return parent.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.ZERO);\n    }\n")
+    for s, (cubes, uvs) in all_sets.items():
+        fn = "".join(w.capitalize() for w in s.split("_"))
+        L.append(f"    public static LayerDefinition {fn[0].lower() + fn[1:]}() {{")
+        L.append("        MeshDefinition mesh = new MeshDefinition();\n        PartDefinition root = mesh.getRoot();")
+        L.append("        PartDefinition head = root.addOrReplaceChild(\"head\", CubeListBuilder.create(), PartPose.ZERO);")
+        L.append("        head.addOrReplaceChild(\"hat\", CubeListBuilder.create(), PartPose.ZERO);")
+        L.append("        root.addOrReplaceChild(\"hat\", CubeListBuilder.create(), PartPose.ZERO);")
+        L.append("        PartDefinition body = root.addOrReplaceChild(\"body\", CubeListBuilder.create(), PartPose.ZERO);")
+        L.append("        PartDefinition rightArm = root.addOrReplaceChild(\"right_arm\", CubeListBuilder.create(), PartPose.offset(-5.0F, 2.0F, 0.0F));")
+        L.append("        PartDefinition leftArm = root.addOrReplaceChild(\"left_arm\", CubeListBuilder.create(), PartPose.offset(5.0F, 2.0F, 0.0F));")
+        L.append("        PartDefinition rightLeg = root.addOrReplaceChild(\"right_leg\", CubeListBuilder.create(), PartPose.offset(-1.9F, 12.0F, 0.0F));")
+        L.append("        PartDefinition leftLeg = root.addOrReplaceChild(\"left_leg\", CubeListBuilder.create(), PartPose.offset(1.9F, 12.0F, 0.0F));")
+        parent = {"helm": "head", "chest": "body", "belt": "body", "rarm": "rightArm", "larm": "leftArm",
+                  "rgreave": "rightLeg", "lgreave": "leftLeg", "rboot": "rightLeg", "lboot": "leftLeg"}
+        for g, p in parent.items():
+            L.append(f"        PartDefinition {g} = group({p}, \"{g}\");")
+        def f(v): return f"{v:.3f}F"
+        for k, (c, (u, v)) in enumerate(zip(cubes, uvs)):
+            mir = ""
+            cube = f"CubeListBuilder.create().texOffs({u}, {v}){mir}.addBox({f(c.x)}, {f(c.y)}, {f(c.z)}, {f(c.w)}, {f(c.h)}, {f(c.d)}, new CubeDeformation({f(c.inf)}))"
+            if c.pivot is None:
+                pose = "PartPose.ZERO"
+            else:
+                px_, py_, pz_ = c.pivot
+                pose = f"PartPose.offsetAndRotation({f(px_)}, {f(py_)}, {f(pz_)}, {f(c.rot[0])}, {f(c.rot[1])}, {f(c.rot[2])})"
+            L.append(f"        {c.group}.addOrReplaceChild(\"c{k}\", {cube}, {pose});")
+        L.append(f"        return LayerDefinition.create(mesh, {TEX}, {TEX});\n    }}\n")
+    L.append("}")
+    os.makedirs(os.path.dirname(JAVA), exist_ok=True)
+    open(JAVA, "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+# ---------------------------------------------------------------- 미리보기 (간이 3D: 상자를 그대로 투영)
+PARTS = {"head": (0, 0, 0), "body": (0, 0, 0), "right_arm": (-5, 2, 0), "left_arm": (5, 2, 0), "right_leg": (-1.9, 12, 0), "left_leg": (1.9, 12, 0)}
+SKIN = [("head", -4, -8, -4, 8, 8, 8), ("body", -4, 0, -2, 8, 12, 4), ("right_arm", -3, -2, -2, 4, 12, 4), ("left_arm", -1, -2, -2, 4, 12, 4),
+        ("right_leg", -2, 0, -2, 4, 12, 4), ("left_leg", -2, 0, -2, 4, 12, 4)]
+
+def rotm(rx, ry, rz):
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    # 마크 ModelPart: rotationZYX(z, y, x) = Rz·Ry·Rx → 점에는 x, y, z 순으로
+    def ap(p):
+        x, y, z = p
+        y, z = y * cx - z * sx, y * sx + z * cx
+        x, z = x * cy + z * sy, -x * sy + z * cy
+        x, y = x * cz - y * sz, x * sz + y * cz
+        return x, y, z
+    return ap
+
+def render(s, cubes, uvs, tex, yaw, pose):
+    quads = []
+    def addbox(xf, x, y, z, w, h, d, inf, uv=None, col=None, mirror=False, front=None):
+        x0, y0, z0, x1, y1, z1 = x - inf, y - inf, z - inf, x + w + inf, y + h + inf, z + d + inf
+        P = lambda a, b, c_: xf((a, b, c_))
+        fs = {"north": ([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)]), "south": ([(x1, y0, z1), (x0, y0, z1), (x0, y1, z1), (x1, y1, z1)]),
+              "west": ([(x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)]), "east": ([(x0, y0, z1), (x0, y0, z0), (x0, y1, z0), (x0, y1, z1)]),
+              "up": ([(x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0)]), "down": ([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)])}
+        for face, pts in fs.items():
+            pp = [P(*q) for q in pts]
+            if uv is None:
+                quads.append((pp, None, col)); continue
+            u, v, fw, fh = uv[face]
+            quads.append((pp, (u, v, fw, fh, False), None))
+    sk = C("6a5040")
+    for (part, x, y, z, w, h, d) in SKIN:
+        o = PARTS[part]; r = pose.get(part, (0, 0, 0))
+        R = rotm(*r)
+        xf = lambda p, o=o, R=R: tuple(a + b for a, b in zip(R(p), o))
+        pass   # 맨몸은 그리지 않는다 (겹침 정렬이 흐트러지므로)
+    parent = {"helm": "head", "chest": "body", "belt": "body", "rarm": "right_arm", "larm": "left_arm",
+              "rgreave": "right_leg", "lgreave": "left_leg", "rboot": "right_leg", "lboot": "left_leg"}
+    for c, (u, v) in zip(cubes, uvs):
+        part = parent[c.group]; o = PARTS[part]; R = rotm(*pose.get(part, (0, 0, 0)))
+        if c.pivot is None:
+            xf = lambda p, o=o, R=R: tuple(a + b for a, b in zip(R(p), o))
+        else:
+            Rc = rotm(*c.rot); pv = c.pivot
+            xf = lambda p, o=o, R=R, Rc=Rc, pv=pv: tuple(a + b for a, b in zip(R(tuple(a2 + b2 for a2, b2 in zip(Rc(p), pv))), o))
+        w, h, d = uv_size(c)
+        addbox(xf, c.x, c.y, c.z, c.w, c.h, c.d, c.inf, uv=faces_uv(u, v, w, h, d), mirror=getattr(c, "mirror", False))
+    # 투영 (yaw 회전, 정사영) + 텍스처 샘플: 면을 잘게 나눠 그림
+    Sc = 9; Wd, Ht = 46 * Sc, 56 * Sc
+    img = Image.new("RGBA", (Wd, Ht), (205, 200, 196, 255)); dr = ImageDraw.Draw(img)
+    cy_, sy_ = math.cos(yaw), math.sin(yaw); pit = 0.18
+    def view(p):
+        x, y, z = p
+        x, z = x * cy_ - z * sy_, x * sy_ + z * cy_
+        y, z = y * math.cos(pit) - z * math.sin(pit), y * math.sin(pit) + z * math.cos(pit)
+        return x, y, z
+    polys = []; polys3 = []
+    for pp, uvi, col in quads:
+        vv = [view(q) for q in pp]
+        # 뒷면 빼기 (화면 기준 감김)
+        ax, ay = vv[1][0] - vv[0][0], vv[1][1] - vv[0][1]; bx, by = vv[3][0] - vv[0][0], vv[3][1] - vv[0][1]
+        if ax * by - ay * bx > 0: continue
+        if uvi is None:
+            polys3.append((0, [(Wd / 2 + q[0] * Sc, 22 * Sc + q[1] * Sc, q[2]) for q in vv], col)); continue
+        u, v, fw, fh, mir = uvi
+        for j in range(fh):
+            for i in range(fw):
+                c_ = tex.getpixel((u + i, v + j))
+                if c_[3] == 0: continue
+                ii = (fw - 1 - i) if mir else i
+                def lerp(a, b, t): return tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
+                def at(fx, fy):
+                    top = lerp(vv[0], vv[1], fx); bot = lerp(vv[3], vv[2], fx); return lerp(top, bot, fy)
+                pts = [at(ii / fw, j / fh), at((ii + 1) / fw, j / fh), at((ii + 1) / fw, (j + 1) / fh), at(ii / fw, (j + 1) / fh)]
+                polys3.append((0, [(Wd / 2 + q[0] * Sc, 22 * Sc + q[1] * Sc, q[2]) for q in pts], c_))
+    import numpy as np
+    zb = np.full((Ht, Wd), 1e9); cb = np.zeros((Ht, Wd, 4), dtype=np.uint8); cb[:, :] = (205, 200, 196, 255)
+    for _, poly, col in polys:
+        # poly: 화면 좌표 4점 (깊이는 따로) → 삼각형 둘
+        pass
+    for zq, pts3, col in polys3:
+        for tri in ((0, 1, 2), (0, 2, 3)):
+            (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = (pts3[tri[0]], pts3[tri[1]], pts3[tri[2]])
+            minx, maxx = int(max(0, math.floor(min(x0, x1, x2)))), int(min(Wd - 1, math.ceil(max(x0, x1, x2))))
+            miny, maxy = int(max(0, math.floor(min(y0, y1, y2)))), int(min(Ht - 1, math.ceil(max(y0, y1, y2))))
+            den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+            if abs(den) < 1e-9 or maxx < minx or maxy < miny: continue
+            xs, ys = np.meshgrid(np.arange(minx, maxx + 1) + 0.5, np.arange(miny, maxy + 1) + 0.5)
+            a = ((y1 - y2) * (xs - x2) + (x2 - x1) * (ys - y2)) / den
+            b = ((y2 - y0) * (xs - x2) + (x0 - x2) * (ys - y2)) / den
+            c_ = 1 - a - b
+            m = (a >= -1e-6) & (b >= -1e-6) & (c_ >= -1e-6)
+            z = a * z0 + b * z1 + c_ * z2
+            sub = zb[miny:maxy + 1, minx:maxx + 1]
+            upd = m & (z < sub)
+            sub[upd] = z[upd]
+            cb[miny:maxy + 1, minx:maxx + 1][upd] = col
+    img = Image.fromarray(cb, "RGBA")
+    return img
+
+def preview(path, sets):
+    tiles = []
+    walk = {"right_arm": (-0.6, 0, 0.1), "left_arm": (0.6, 0, -0.1), "right_leg": (0.6, 0, 0), "left_leg": (-0.6, 0, 0), "head": (0, 0.2, 0)}
+    for s in sets:
+        cubes, uvs, tex = sets[s]
+        row = [render(s, cubes, uvs, tex, a, p) for a, p in ((0.5, {}), (math.pi - 0.6, {}), (-0.9, walk))]
+        t = Image.new("RGBA", (sum(r.width for r in row), row[0].height))
+        x = 0
+        for r in row: t.paste(r, (x, 0)); x += r.width
+        tiles.append(t)
+    out = Image.new("RGBA", (tiles[0].width, sum(t.height for t in tiles)))
+    y = 0
+    for t in tiles: out.paste(t, (0, y)); y += t.height
+    out.save(path)
+
+if __name__ == "__main__":
+    sets = {}
+    for s in DESIGNS:
+        cubes = cubes_of(s); uvs = pack(cubes); tex = texture(s, cubes, uvs)
+        tex.save(os.path.join(A, "textures/entity/beast_armor", f"{s}.png")) if os.path.isdir(os.path.join(A, "textures/entity/beast_armor")) else None
+        sets[s] = (cubes, uvs, tex)
+    if "--write" in sys.argv:
+        os.makedirs(os.path.join(A, "textures/entity/beast_armor"), exist_ok=True)
+        for s, (cubes, uvs, tex) in sets.items(): tex.save(os.path.join(A, "textures/entity/beast_armor", f"{s}.png"))
+        java({s: (v[0], v[1]) for s, v in sets.items()})
+    out = [a for a in sys.argv[1:] if a.endswith(".png")]
+    if out: preview(out[0], sets)

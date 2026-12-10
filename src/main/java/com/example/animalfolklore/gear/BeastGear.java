@@ -1,0 +1,142 @@
+package com.example.animalfolklore.gear;
+
+import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.item.TooltipItem;
+import com.example.animalfolklore.registry.ModItems;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 장창·현무 전투망치·주작 활·백호 대검).
+ * 일반 제작법: 그 신수의 드롭 재료 + 진기 (data/animalfolklore/recipe/*_guard_*.json, tools/beast_gear_data.py).
+ * 입은 모습은 바닐라 평면 방어구 대신 입체 모델 (gear/client/BeastArmorLayer): 장비 자산은 빈 층이라 바닐라는 아무것도 그리지 않는다.
+ * 특수 능력·세트 효과는 아직 없음 (사용자 결정 대기). 기존 진화 장비(GearRegistry)와는 따로.
+ */
+public final class BeastGear {
+    private BeastGear() {}
+
+    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger"};
+
+    private static ArmorMaterial mat(String set, boolean qilin) {
+        return GearRegistry.material("beast_" + set, qilin ? 55 : 45, qilin ? GearRegistry.QILIN_DEF : GearRegistry.GUARDIAN_DEF, qilin ? 22 : 18,
+                qilin ? GearRegistry.QILIN_TOUGH : GearRegistry.GUARDIAN_TOUGH, qilin ? GearRegistry.QILIN_KB : GearRegistry.GUARDIAN_KB, "repairs_" + set + "_guard");
+    }
+
+    private static final ArmorMaterial[] MATS = {mat("qilin", true), mat("azure_dragon", false), mat("black_tortoise", false), mat("vermilion", false), mat("white_tiger", false)};
+
+    private static DeferredItem<TooltipItem> piece(int set, ArmorType type) {
+        String name = SETS[set] + "_guard_" + type.getName();
+        ArmorMaterial m = MATS[set];
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 1), p -> {
+            EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.getSlot());
+            Identifier id = Identifier.withDefaultNamespace("armor." + type.getName());
+            var add = AttributeModifier.Operation.ADD_VALUE;
+            ItemAttributeModifiers attrs = ItemAttributeModifiers.builder()
+                    .add(Attributes.ARMOR, new AttributeModifier(id, m.defense().get(type), add), group)
+                    .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, m.toughness(), add), group)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, m.knockbackResistance(), add), group)
+                    .build();
+            return p.humanoidArmor(m, type).rarity(Rarity.EPIC).fireResistant().attributes(attrs);
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    public static final DeferredItem<TooltipItem>[][] ARMOR = new DeferredItem[5][4];
+    static {
+        ArmorType[] types = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
+        for (int s = 0; s < 5; s++) for (int t = 0; t < 4; t++) ARMOR[s][t] = piece(s, types[t]);
+    }
+
+    // ---- 무기 ----
+    private static ItemAttributeModifiers melee(double damage, double speed, double reach) {
+        var b = ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Identifier.withDefaultNamespace("base_attack_damage"), damage - 1.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(Identifier.withDefaultNamespace("base_attack_speed"), speed - 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        if (reach > 0) b.add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(AnimalFolklore.id("spear_reach"), reach, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        return b.build();
+    }
+
+    private static DeferredItem<TooltipItem> weapon(String name, net.minecraft.world.item.ToolMaterial tm, double damage, double speed, double reach) {
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 1),
+                p -> p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(damage, speed, reach)).fireResistant().rarity(Rarity.EPIC));
+    }
+
+    /** 기린 지팡이: 피해 16, 공격 속도 1.6. */
+    public static final DeferredItem<TooltipItem> QILIN_STAFF = weapon("qilin_staff", GearRegistry.QILIN_TOOL, 16.0, 1.6, 0.0);
+    /** 청룡 장창: 피해 12, 공격 속도 1.4, 닿는 거리 +1.5. */
+    public static final DeferredItem<TooltipItem> AZURE_DRAGON_SPEAR = weapon("azure_dragon_spear", GearRegistry.DIVINE_TOOL, 12.0, 1.4, 1.5);
+    /** 현무 전투망치: 피해 16, 공격 속도 0.9. */
+    public static final DeferredItem<TooltipItem> BLACK_TORTOISE_HAMMER = weapon("black_tortoise_hammer", GearRegistry.DIVINE_TOOL, 16.0, 0.9, 0.0);
+    /** 백호 대검: 피해 14, 공격 속도 1.2. */
+    public static final DeferredItem<TooltipItem> WHITE_TIGER_GREATSWORD = weapon("white_tiger_greatsword", GearRegistry.DIVINE_TOOL, 14.0, 1.2, 0.0);
+    /** 주작 활: 화살 피해 1.5배, 쏜 화살에 불이 붙는다. 내구 2000. */
+    public static final DeferredItem<VermilionBow> VERMILION_BOW = ModItems.ITEMS.registerItem("vermilion_bow",
+            VermilionBow::new, p -> p.durability(2000).fireResistant().rarity(Rarity.EPIC)
+                    .repairable(TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_vermilion_guard"))));
+
+    public static class VermilionBow extends BowItem {
+        public VermilionBow(Item.Properties p) {
+            super(p);
+        }
+
+        @Override
+        protected Projectile createProjectile(Level level, LivingEntity shooter, ItemStack weapon, ItemStack ammo, boolean crit) {
+            Projectile proj = super.createProjectile(level, shooter, weapon, ammo, crit);
+            if (proj instanceof AbstractArrow arrow) {
+                arrow.setBaseDamage(arrow.getBaseDamage() * 1.5);
+                arrow.igniteForSeconds(5.0f);
+            }
+            return proj;
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+            tooltip.accept(Component.translatable("tooltip.animalfolklore.vermilion_bow.0").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    }
+
+    public static List<DeferredItem<? extends Item>> all() {
+        var list = new java.util.ArrayList<DeferredItem<? extends Item>>();
+        for (int s = 0; s < 5; s++) for (int t = 0; t < 4; t++) list.add(ARMOR[s][t]);
+        list.addAll(List.of(QILIN_STAFF, AZURE_DRAGON_SPEAR, BLACK_TORTOISE_HAMMER, VERMILION_BOW, WHITE_TIGER_GREATSWORD));
+        return list;
+    }
+
+    /** 이 칸 아이템이 몇 번째 세트 갑주인가 (아니면 -1). slot: 0 머리 1 가슴 2 다리 3 발. */
+    public static int setOf(ItemStack stack, int slot) {
+        if (stack.isEmpty()) return -1;
+        for (int s = 0; s < 5; s++) if (stack.is(ARMOR[s][slot].get())) return s;
+        return -1;
+    }
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == CreativeModeTabs.COMBAT) for (var it : all()) e.accept(it);
+        });
+    }
+}

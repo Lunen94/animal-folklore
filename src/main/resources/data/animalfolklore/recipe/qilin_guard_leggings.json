@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M#M",
+    "M M"
+  ],
+  "key": {
+    "M": "animalfolklore:qilin_scale",
+    "#": "animalfolklore:qilin_spirit"
+  },
+  "result": {
+    "id": "animalfolklore:qilin_guard_leggings",
+    "count": 1
+  }
+}

@@ -48,7 +48,7 @@ public final class GearRegistry {
     // ---- 재질 ----
     public static final TagKey<Item> DIVINE_MATERIALS = TagKey.create(Registries.ITEM, AnimalFolklore.id("divine_materials"));
 
-    private static ArmorMaterial material(String asset, int durability, int[] defense, int enchant, float tough, float kb, String repair) {
+    static ArmorMaterial material(String asset, int durability, int[] defense, int enchant, float tough, float kb, String repair) {
         Map<ArmorType, Integer> d = new EnumMap<>(ArmorType.class);
         d.put(ArmorType.HELMET, defense[0]);
         d.put(ArmorType.CHESTPLATE, defense[1]);
@@ -59,7 +59,7 @@ public final class GearRegistry {
                 TagKey.create(Registries.ITEM, AnimalFolklore.id(repair)), asset(asset));
     }
 
-    private static ResourceKey<EquipmentAsset> asset(String name) {
+    static ResourceKey<EquipmentAsset> asset(String name) {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(name));
     }
 

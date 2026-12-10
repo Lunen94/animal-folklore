@@ -1,0 +1,344 @@
+# 신수 무기 5종 입체 아이템 모델 (기린 지팡이 · 청룡 장창 · 현무 전투망치 · 주작 활 · 백호 대검).
+# 외형 기준: 사용자 첨부 무기 그림 (2026-12-10). 손에 들면 입체, 가방(인벤토리)·바닥·액자에서는 2D 그림.
+# 무기 좌표: 세운 상태 (아래 자루 → 위 머리), 손잡이 = (8, 1.6, 8). 통째로 z축 -45° 돌려 바닐라 검 그림처럼 오른쪽 위를 향하게 한다.
+# 활: 활대가 세로(y), 볼록한 쪽이 +x, 통째로 +45° 돌려 바닐라 활 그림과 같은 방향.
+import os, sys, json, math
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+A = os.path.join(ROOT, "src/main/resources/assets/animalfolklore")
+NS = "animalfolklore"
+
+def C(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+COL = {
+    "gold": C("e8b830"), "gold_d": C("a8781c"), "gold_l": C("ffe27a"), "ivory": C("f6efdc"), "ivory_d": C("d6ccb0"),
+    "jade": C("2fc48a"), "jade_l": C("9ff2cc"), "jade_d": C("17785a"),
+    "blue": C("2456c8"), "blue_d": C("163a8c"), "cyan": C("3fb8d8"), "teal": C("3fe0c8"), "teal_l": C("c0fff4"), "silver": C("dfe4ec"), "silver_d": C("8a93a4"),
+    "cloud": C("eef0f4"), "yellow": C("ffe060"),
+    "shell": C("2e2c38"), "shell_d": C("1a1920"), "shell_l": C("4a4856"), "bronze": C("c8a860"), "bronze_d": C("8a7240"), "sea": C("38c0a0"), "sea_d": C("1d7a66"),
+    "red": C("d0302a"), "red_d": C("8c1a1c"), "orange": C("ff8a2a"), "amber": C("ffb030"), "string": C("f0e0b0"), "wood": C("7a3a1c"),
+    "white": C("f4f3ef"), "white_d": C("c4c1b8"), "ink": C("1c1c22"), "steel": C("d8dce6"), "steel_d": C("9aa0ae"), "grip": C("2a2a30"),
+}
+KEYS = list(COL)
+TEXW = 32   # 32×32 팔레트 그림: 칸마다 한 색 (모델 UV 16 단위 → 칸 하나 = 0.5)
+
+def palette():
+    img = Image.new("RGBA", (TEXW, TEXW), (0, 0, 0, 0))
+    for k, name in enumerate(KEYS):
+        x, y = (k % 16) * 2, (k // 16) * 2
+        for dx in range(2):
+            for dy in range(2): img.putpixel((x + dx, y + dy), COL[name])
+    return img
+
+def uv(name):
+    k = KEYS.index(name); x, y = (k % 16) * 2, (k // 16) * 2
+    s = 16 / TEXW
+    return [(x + 0.5) * s, (y + 0.5) * s, (x + 1.5) * s, (y + 1.5) * s]
+
+class Box:
+    def __init__(self, x, y, z, w, h, d, col, rot=0.0, pivot=None, top=None):
+        self.f = (x, y, z); self.t = (x + w, y + h, z + d); self.col = col; self.rot = rot
+        self.pivot = pivot if pivot is not None else (x + w / 2, y + h / 2, z + d / 2); self.top = top
+
+def B(cx, y0, cz, w, h, d, col, **k):
+    """가운데 (cx, cz) 기준 세운 상자."""
+    return Box(cx - w / 2, y0, cz - d / 2, w, h, d, col, **k)
+
+# ---------------------------------------------------------------- 무기 모양 (세운 좌표, 손잡이 y≈1.6)
+def qilin_staff():
+    L = []
+    L += [B(8, -6, 8, 1.6, 1.4, 1.6, "gold"), B(8, -5.6, 8, 2.2, 1.6, 2.2, "jade")]           # 물미 + 옥
+    L += [B(8, -4.2, 8, 1.4, 22, 1.4, "ivory")]                                               # 상아 자루
+    for y, c in ((0, "gold"), (3.2, "jade"), (6, "gold"), (10, "gold"), (11.2, "jade"), (12.6, "gold")):
+        L.append(B(8, y, 8, 1.8, 1.0, 1.8, c))
+    L += [B(8, 17.5, 8, 2.4, 1.2, 2.4, "gold"), B(8, 18.6, 8, 3.0, 1.0, 3.0, "gold_l")]         # 머리 받침
+    # 가지 뿔 두 줄기: 받침에서 바깥 위로 22.5° → 끝에서 곧게 위로, 중간에서 바깥 45° 가지, 끝에서 안쪽 45° 가지
+    for sd in (-1, 1):
+        bx = 8 + sd * 1.0
+        L.append(B(bx, 19.2, 8, 1.3, 6.4, 1.3, "gold", rot=-sd * 22.5, pivot=(bx, 19.2, 8)))
+        ex, ey = bx + sd * 6.0 * math.sin(math.radians(22.5)), 19.2 + 6.0 * math.cos(math.radians(22.5))
+        L.append(B(ex, ey - 0.6, 8, 1.2, 3.6, 1.2, "gold"))
+        L.append(B(ex, ey + 2.4, 8, 1.0, 2.6, 1.0, "gold_l", rot=sd * 45, pivot=(ex, ey + 2.6, 8)))
+        mx_, my_ = bx + sd * 3.0 * math.sin(math.radians(22.5)), 19.2 + 3.0 * math.cos(math.radians(22.5))
+        L.append(B(mx_, my_, 8, 1.0, 3.2, 1.0, "gold", rot=-sd * 45, pivot=(mx_, my_, 8)))
+        L.append(B(mx_ + sd * 0.4, my_ - 1.2, 8, 1.8, 1.2, 1.8, "cloud"))                       # 구름 장식
+        L.append(B(8 + sd * 2.6, 17.6, 8, 0.6, 1.6, 0.6, "gold"))                               # 술 끈
+        L.append(B(8 + sd * 2.6, 15.0, 8, 1.0, 2.8, 1.0, "jade"))                               # 옥 술
+        L.append(B(8 + sd * 1.8, 18.8, 8, 1.8, 0.6, 0.8, "gold"))                                # 술 받침
+    L += [B(8, 21.6, 8, 2.8, 2.8, 2.8, "jade"), B(8, 22.4, 6.6, 1.2, 1.2, 0.4, "jade_l")]           # 옥 보주
+    return L
+
+def dragon_spear():
+    L = []
+    L += [B(8, -7, 8, 1.2, 1.6, 1.2, "silver"), B(8, -5.6, 8, 1.8, 1.2, 1.8, "teal")]
+    L += [B(8, -4.6, 8, 1.3, 21, 1.3, "blue")]                                                # 푸른 비늘 자루
+    for y in (-1, 6.5):
+        L.append(B(8, y, 8, 1.9, 1.2, 1.9, "silver")); L.append(B(8, y + 0.2, 7.0, 0.8, 0.8, 0.6, "teal"))
+    # 자루를 감아 오르는 청룡 (몸 마디 지그재그 + 머리)
+    for k in range(6):
+        s = -1 if k % 2 == 0 else 1
+        L.append(B(8 + s * 1.2, 8 + k * 1.4, 8, 1.4, 1.6, 1.6, "cyan" if k % 2 else "teal"))
+    L += [B(8 - 1.6, 16.6, 8, 2.6, 2.0, 2.2, "teal"), B(8 - 3.2, 16.9, 8, 1.6, 1.2, 1.6, "teal_l"),   # 용머리 + 주둥이
+          B(8 - 1.2, 18.6, 8, 0.6, 1.6, 0.6, "silver", rot=22.5, pivot=(8 - 1.2, 18.6, 8)),            # 뿔
+          B(8 - 2.8, 17.5, 7.0, 0.5, 0.5, 0.4, "yellow"),
+          B(8 + 2.4, 13.0, 8, 2.0, 1.2, 1.2, "cloud"), B(8 - 2.6, 9.5, 8, 2.0, 1.2, 1.2, "cloud")]      # 구름
+    L += [B(8, 17.0, 8, 2.2, 1.0, 2.2, "silver"), B(8, 18.0, 8, 1.6, 1.0, 1.6, "silver_d")]         # 날 받침
+    L += [B(8 - 1.6, 17.6, 8, 1.0, 2.2, 0.8, "silver", rot=45, pivot=(8 - 1.2, 18.0, 8)),
+          B(8 + 1.6, 17.6, 8, 1.0, 2.2, 0.8, "silver", rot=-45, pivot=(8 + 1.2, 18.0, 8))]
+    L += [B(8, 19.0, 8, 2.2, 5.0, 0.8, "silver"), B(8, 19.4, 8, 1.0, 5.6, 1.0, "teal"),               # 창날
+          B(8, 24.0, 8, 1.4, 2.0, 0.7, "silver"), B(8, 25.8, 8, 0.6, 1.6, 0.6, "teal_l")]
+    return L
+
+def tortoise_hammer():
+    L = []
+    L += [B(8, -6.5, 8, 3.0, 2.4, 3.0, "shell"), B(8, -6.0, 8, 3.2, 1.4, 3.2, "sea_d"), B(8, -4.0, 8, 2.0, 0.8, 2.0, "bronze")]   # 자루 끝 등갑 고리
+    L += [B(8, -3.4, 8, 1.6, 15, 1.6, "shell_d")]
+    for y in (0.5, 4.5, 9.5):
+        L.append(B(8, y, 8, 2.0, 1.0, 2.0, "bronze" if y != 4.5 else "sea"))
+    # 자루를 감은 뱀
+    for k in range(5):
+        s = -1 if k % 2 == 0 else 1
+        L.append(B(8 + s * 1.1, 1.8 + k * 1.8, 8 + s * 0.3, 1.2, 1.6, 1.4, "sea" if k % 2 else "shell"))
+    # 머리: 가운데 금 고리 + 양쪽 둥근 등갑 덩이 (가로로 넓게)
+    L += [B(8, 11.0, 8, 4.0, 6.0, 4.0, "bronze"), B(8, 12.0, 7.5, 3.0, 4.0, 4.0, "shell"), B(8, 13.2, 5.4, 1.8, 1.8, 0.4, "sea")]
+    for s in (-1, 1):
+        L.append(B(8 + s * 4.8, 10.6, 8, 5.4, 6.8, 5.4, "shell"))
+        L.append(B(8 + s * 4.8, 10.2, 8, 4.2, 7.6, 4.2, "shell_l"))
+        L.append(B(8 + s * 7.6, 11.6, 8, 0.4, 4.8, 3.6, "bronze"))       # 끝면 테
+        for dy in (0, 3.4):                                               # 등갑 금 테 (가로 띠)
+            L.append(B(8 + s * 4.8, 11.4 + dy, 8, 5.6, 0.5, 5.6, "bronze"))
+        L.append(B(8 + s * 4.8, 10.6, 8, 0.5, 6.8, 5.6, "bronze"))
+    # 머리 위에서 고개를 든 뱀
+    L += [B(8, 17.0, 8, 1.4, 2.6, 1.4, "shell"), B(8, 19.4, 7.4, 1.4, 1.4, 2.6, "shell"), B(8, 19.6, 6.0, 1.6, 1.2, 1.2, "sea"), B(8, 20.2, 5.6, 0.4, 0.4, 0.4, "teal_l")]
+    return L
+
+def tiger_greatsword():
+    L = []
+    L += [B(8, -6.6, 8, 2.0, 2.4, 1.2, "white"), B(8, -7.4, 8, 1.4, 1.0, 1.0, "white_d")]      # 흰 털 술
+    L += [B(8, -4.4, 8, 1.2, 1.2, 1.2, "gold"), B(8, -3.6, 8, 1.4, 5.6, 1.4, "grip")]
+    for y in (-2.6, -0.6, 1.4): L.append(B(8, y, 8, 1.6, 0.4, 1.6, "ink"))
+    L += [B(8, 2.0, 8, 7.0, 1.6, 2.0, "steel_d"), B(8, 2.0, 8, 2.6, 2.6, 2.4, "steel")]        # 코등이
+    for s in (-1, 1):
+        L.append(B(8 + s * 3.8, 1.4, 8, 1.2, 2.8, 1.6, "steel", rot=-s * 22.5, pivot=(8 + s * 3.5, 2.8, 8)))
+        L.append(B(8 + s * 1.6, 0.2, 8, 0.6, 1.6, 0.6, "white", rot=s * 22.5, pivot=(8 + s * 1.6, 1.0, 8)))    # 송곳니
+    L += [B(8, 3.2, 6.6, 2.0, 2.0, 0.6, "white"), B(8 - 0.5, 4.4, 6.3, 0.4, 0.4, 0.3, "yellow"), B(8 + 0.5, 4.4, 6.3, 0.4, 0.4, 0.3, "yellow")]   # 호랑이 얼굴
+    L += [B(8, 4.4, 8, 4.4, 15.0, 1.0, "white"), B(8, 4.4, 8, 5.0, 15.0, 0.6, "steel_d"), B(8, 19.4, 8, 3.2, 1.6, 0.9, "white"), B(8, 21.0, 8, 1.6, 1.4, 0.8, "steel")]
+    for k, y in enumerate((6.0, 8.6, 11.2, 13.8, 16.4)):   # 칼날의 검은 줄 (양면)
+        w = 2.6 if k % 2 == 0 else 3.2
+        L.append(B(8 - 0.4 + (k % 2) * 0.8, y, 8, w, 0.8, 1.15, "ink", rot=22.5 * (1 if k % 2 else -1), pivot=(8, y + 0.4, 8)))
+    return L
+
+def bow(stage):
+    """세로 활대 (y -2..18, 손잡이 y 8), 볼록한 쪽 +x, 화살은 +x 로. stage None/0/1/2 = 당기는 정도."""
+    pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]
+    L = []
+    k_b = 0.16 + pull * 0.02           # 휘는 정도
+    def xat(y): return 8 + 2.6 - k_b * (y - 8) ** 2 / 3.0
+    # 활대: 1.6 높이 마디를 이어 붙임 (위·아래로 갈수록 -x 로 휨), 바깥(+x)에 깃털
+    ys = [y / 10 for y in range(-16, 177, 16)]
+    for y in ys:
+        x = xat(y + 0.8)
+        near = abs(y + 0.8 - 8) < 1.6
+        L.append(B(x, y, 8, 1.4, 1.7, 1.4, "gold" if near else ("red" if abs(y - 8) < 6 else "red_d")))
+        if not near and abs(y + 0.8 - 8) < 9:
+            sd = 1 if y > 8 else -1
+            L.append(B(x + 1.6, y + 0.2, 8, 2.0, 1.2, 0.5, "orange" if abs(y - 8) < 5 else "amber", rot=-22.5 * sd, pivot=(x + 0.7, y + 0.8, 8)))
+    L += [B(xat(8) + 0.9, 7.4, 8, 0.6, 1.2, 0.9, "red")]                                           # 손잡이 보석
+    L += [B(xat(13) + 1.8, 12.8, 8, 1.6, 1.6, 1.2, "orange"), B(xat(13) + 2.8, 13.2, 8, 0.9, 0.7, 0.7, "gold")]   # 새 머리
+    top, bot = 17.5, -1.5
+    tx = xat(top)
+    L += [B(tx, top, 8, 1.6, 1.0, 1.6, "gold"), B(xat(bot), bot - 0.6, 8, 1.6, 1.0, 1.6, "gold")]  # 끝 장식
+    # 활시위
+    if pull == 0:
+        L.append(Box(tx - 0.95, bot, 7.9, 0.3, top - bot + 0.5, 0.2, "string"))
+    else:
+        nx = tx - 0.8 - 9.5 * math.tan(math.radians(22.5))      # 22.5° 로 당긴 줄 → 시위 끝(nock)
+        for sd, y0 in ((1, 8), (-1, 8)):
+            ln = 9.5 / math.cos(math.radians(22.5))
+            if sd > 0:
+                L.append(Box(nx - 0.15, 8, 7.9, 0.3, ln, 0.2, "string", rot=-22.5, pivot=(nx, 8, 8)))
+            else:
+                L.append(Box(nx - 0.15, 8 - ln, 7.9, 0.3, ln, 0.2, "string", rot=22.5, pivot=(nx, 8, 8)))
+        al = 12 + pull
+        L += [Box(nx, 7.8, 7.8, al, 0.4, 0.4, "wood"), Box(nx + al, 7.5, 7.7, 1.4, 1.0, 0.6, "red"), Box(nx + al + 1.4, 7.8, 7.8, 0.6, 0.4, 0.4, "gold"),
+              Box(nx - 0.3, 7.3, 7.9, 1.8, 1.4, 0.2, "orange")]
+    return L
+
+WEAPONS = {"qilin_staff": qilin_staff, "azure_dragon_spear": dragon_spear, "black_tortoise_hammer": tortoise_hammer,
+           "white_tiger_greatsword": tiger_greatsword}
+
+# ---------------------------------------------------------------- JSON (통째 회전과 상자 회전을 하나로 합침)
+def compose(box, total_angle, origin):
+    """상자 하나: 자기 pivot 기준 box.rot 만큼 돈 뒤 origin 기준 total_angle 만큼 → z축 회전 하나 (각 = 합, 중심 = 고정점)."""
+    a1, a2 = math.radians(box.rot), math.radians(total_angle)
+    ang = box.rot + total_angle
+    if abs(box.rot) < 1e-9:
+        return ang, origin
+    def R(a, p): return (p[0] * math.cos(a) - p[1] * math.sin(a), p[0] * math.sin(a) + p[1] * math.cos(a))
+    # T(x) = R2(R1(x - P) + P - O) + O
+    P, O = box.pivot, origin
+    def T(x):
+        q = R(a1, (x[0] - P[0], x[1] - P[1])); q = (q[0] + P[0] - O[0], q[1] + P[1] - O[1]); q = R(a2, q); return (q[0] + O[0], q[1] + O[1])
+    b = T((0.0, 0.0)); at = math.radians(ang)
+    if abs(ang) < 1e-9:
+        return 0.0, ("shift", b[0], b[1])
+    m00, m01, m10, m11 = 1 - math.cos(at), math.sin(at), -math.sin(at), 1 - math.cos(at)
+    det = m00 * m11 - m01 * m10
+    qx = (b[0] * m11 - m01 * b[1]) / det; qy = (m00 * b[1] - m10 * b[0]) / det
+    return ang, (qx, qy, origin[2])
+
+ALLOWED = (-45.0, -22.5, 0.0, 22.5, 45.0)
+
+def elements(boxes, total, origin=(8, 8, 8)):
+    out = []
+    for b in boxes:
+        ang, org = compose(b, total, origin)
+        ang = round(ang * 2) / 2
+        if ang not in ALLOWED:   # 상자를 제 중심에서 90° 돌린 것(가로·세로 바꿈)으로 바꿔 허용 각도로
+            cx, cy = (b.f[0] + b.t[0]) / 2, (b.f[1] + b.t[1]) / 2
+            w, h = b.t[0] - b.f[0], b.t[1] - b.f[1]
+            d = 90 if ang < -45 else -90          # B' = pivot 기준 -d 만큼 돌린 B, 회전은 +d
+            a = math.radians(-d); P = b.pivot
+            ncx = P[0] + (cx - P[0]) * math.cos(a) - (cy - P[1]) * math.sin(a)
+            ncy = P[1] + (cx - P[0]) * math.sin(a) + (cy - P[1]) * math.cos(a)
+            b = Box(ncx - h / 2, ncy - w / 2, b.f[2], h, w, b.t[2] - b.f[2], b.col, rot=b.rot + d, pivot=b.pivot)
+            ang, org = compose(b, total, origin)
+            ang = round(ang * 2) / 2
+        if ang not in ALLOWED: raise SystemExit(f"허용되지 않는 각도 {ang}")
+        f = [round(v, 3) for v in b.f]; t = [round(v, 3) for v in b.t]
+        if isinstance(org, tuple) and org and org[0] == "shift":
+            f = [round(f[0] + org[1], 3), round(f[1] + org[2], 3), f[2]]; t = [round(t[0] + org[1], 3), round(t[1] + org[2], 3), t[2]]
+        for v in f + t:
+            if not -16 <= v <= 32: raise SystemExit(f"범위 밖 {v}")
+        e = {"from": f, "to": t, "faces": {d: {"uv": uv(b.col), "texture": "#0"} for d in ("north", "east", "south", "west", "up", "down")}}
+        if ang != 0 and org[0] != "shift": e["rotation"] = {"angle": ang, "axis": "z", "origin": [round(org[0], 3), round(org[1], 3), round(org[2], 3)]}
+        out.append(e)
+    return out
+
+HANDHELD = {
+    "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4.0, 0.5], "scale": [0.85, 0.85, 0.85]},
+    "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4.0, 0.5], "scale": [0.85, 0.85, 0.85]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+    "head": {"rotation": [0, 180, 0], "translation": [0, 13, 7], "scale": [1, 1, 1]},
+}
+BOW = {
+    "thirdperson_righthand": {"rotation": [-80, 260, -40], "translation": [-1, -2, 2.5], "scale": [0.9, 0.9, 0.9]},
+    "thirdperson_lefthand": {"rotation": [-80, -280, 40], "translation": [-1, -2, 2.5], "scale": [0.9, 0.9, 0.9]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+}
+
+def wjson(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8").write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+
+def model3d(name, boxes, total, display):
+    wjson(os.path.join(A, "models/item", name + "_3d.json"),
+          {"textures": {"0": f"{NS}:item/beast_weapon_palette", "particle": f"{NS}:item/{name.split('_3d')[0].replace('_pulling_0','').replace('_pulling_1','').replace('_pulling_2','')}"},
+           "elements": elements(boxes, total), "display": display})
+
+def icon_model(name, tex):
+    wjson(os.path.join(A, "models/item", name + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{tex}"}})
+
+def item_def(name, hand_model):
+    wjson(os.path.join(A, "items", name + ".json"), {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
+          "cases": [{"when": ["gui", "ground", "fixed"], "model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}}],
+          "fallback": hand_model}})
+
+def write():
+    palette().save(os.path.join(A, "textures/item/beast_weapon_palette.png"))
+    for name, ic in preview("ICONS").items(): ic.save(os.path.join(A, "textures/item", name + ".png"))
+    for name, fn in WEAPONS.items():
+        model3d(name, fn(), -45.0, HANDHELD)
+        icon_model(name, name)
+        item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
+    # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
+    model3d("vermilion_bow", bow(None), 45.0, BOW)
+    for k in range(3): model3d(f"vermilion_bow_pulling_{k}", bow(k), 45.0, BOW)
+    icon_model("vermilion_bow", "vermilion_bow")
+    pulled = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
+              "entries": [{"threshold": 0.65, "model": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_1_3d"}},
+                          {"threshold": 0.9, "model": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_2_3d"}}],
+              "fallback": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_0_3d"}}
+    hand = {"type": "minecraft:condition", "property": "minecraft:using_item",
+            "on_true": pulled, "on_false": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_3d"}}
+    item_def("vermilion_bow", hand)
+
+# ---------------------------------------------------------------- 미리보기 (앞에서 본 모습, 회전 적용)
+def preview(path):
+    from PIL import ImageDraw
+    import numpy as np
+    S = 14
+    tiles = []
+    def draw(boxes, total, yaw=0.5, bg=(205, 200, 196, 255)):
+        W, H = 52 * S // 2, 52 * S // 2
+        zb = np.full((H, W), 1e9); cb = np.zeros((H, W, 4), np.uint8); cb[:] = bg
+        for e in elements(boxes, total):
+            f, t = e["from"], e["to"]
+            rot = e.get("rotation")
+            col = COL[[k for k in KEYS if uv(k) == e["faces"]["north"]["uv"]][0]]
+            corners = [(x, y, z) for x in (f[0], t[0]) for y in (f[1], t[1]) for z in (f[2], t[2])]
+            def tr(p):
+                x, y, z = p
+                if rot:
+                    a = math.radians(rot["angle"]); o = rot["origin"]
+                    x, y = x - o[0], y - o[1]
+                    x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+                    x, y = x + o[0], y + o[1]
+                x, z = x - 8, z - 8
+                x, z = x * math.cos(yaw) - z * math.sin(yaw), x * math.sin(yaw) + z * math.cos(yaw)
+                return (W / 2 + x * S / 2, H * 0.62 - (y - 8) * S / 2, z)
+            P = [tr(c) for c in corners]
+            faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+            shade = [0.8, 0.8, 0.9, 1.0, 0.85, 0.95]
+            for fi, fc in enumerate(faces):
+                q = [P[i] for i in fc]
+                c = tuple(int(v * shade[fi]) for v in col[:3]) + (255,)
+                for tri in ((0, 1, 2), (0, 2, 3)):
+                    (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = q[tri[0]], q[tri[1]], q[tri[2]]
+                    den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+                    if abs(den) < 1e-9: continue
+                    minx, maxx = max(0, int(min(x0, x1, x2))), min(W - 1, int(max(x0, x1, x2)) + 1)
+                    miny, maxy = max(0, int(min(y0, y1, y2))), min(H - 1, int(max(y0, y1, y2)) + 1)
+                    if maxx < minx or maxy < miny: continue
+                    xs, ys = np.meshgrid(np.arange(minx, maxx + 1) + 0.5, np.arange(miny, maxy + 1) + 0.5)
+                    a_ = ((y1 - y2) * (xs - x2) + (x2 - x1) * (ys - y2)) / den
+                    b_ = ((y2 - y0) * (xs - x2) + (x0 - x2) * (ys - y2)) / den
+                    c_ = 1 - a_ - b_
+                    m = (a_ >= 0) & (b_ >= 0) & (c_ >= 0)
+                    z = a_ * z0 + b_ * z1 + c_ * z2
+                    sub = zb[miny:maxy + 1, minx:maxx + 1]; up = m & (z < sub)
+                    sub[up] = z[up]; cb[miny:maxy + 1, minx:maxx + 1][up] = c
+        return Image.fromarray(cb, "RGBA")
+    if path == "ICONS":
+        out = {}
+        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None))]:
+            img = draw(fn(), 45.0 if name == "vermilion_bow" else -45.0, yaw=0.0001, bg=(0, 0, 0, 0))
+            bb = img.getbbox(); img = img.crop(bb)
+            side = max(img.width, img.height); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
+            small = sq.resize((30, 30), Image.LANCZOS)
+            ic = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+            for y in range(30):
+                for x in range(30):
+                    c = small.getpixel((x, y))
+                    if c[3] > 110: ic.putpixel((x + 1, y + 1), c[:3] + (255,))
+            src = ic.copy()   # 어두운 테두리
+            for y in range(32):
+                for x in range(32):
+                    if src.getpixel((x, y))[3]: continue
+                    if any(0 <= x + dx < 32 and 0 <= y + dy < 32 and src.getpixel((x + dx, y + dy))[3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        ic.putpixel((x, y), (34, 26, 30, 255))
+            out[name] = ic
+        return out
+    for name, fn in WEAPONS.items(): tiles.append(draw(fn(), -45.0))
+    for st in (None, 0, 2): tiles.append(draw(bow(st), 45.0))
+    out = Image.new("RGBA", (sum(t.width for t in tiles), tiles[0].height))
+    x = 0
+    for t in tiles: out.paste(t, (x, 0)); x += t.width
+    out.save(path)
+
+if __name__ == "__main__":
+    if "--write" in sys.argv: write()
+    outs = [a for a in sys.argv[1:] if a.endswith(".png")]
+    if outs: preview(outs[0])

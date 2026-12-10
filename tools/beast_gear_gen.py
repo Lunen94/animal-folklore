@@ -521,17 +521,11 @@ def preview(path):
 
 # ---------------------------------------------------------------- 저장
 def save():
+    """갑주 아이템 그림만 (입은 모습은 tools/beast_armor3d.py, 무기는 tools/beast_weapon3d.py)."""
     T = os.path.join(A, "textures")
     for s in SETS:
-        name = f"{s}_guard"
-        worn(s).save(os.path.join(T, "entity/equipment/humanoid", name + ".png"))
-        worn_legs(s).save(os.path.join(T, "entity/equipment/humanoid_leggings", name + ".png"))
         for piece in ("helmet", "chestplate", "leggings", "boots"):
-            icon(s, piece).save(os.path.join(T, "item", f"{name}_{piece}.png"))
-    for name, fn in WEAPONS.items():
-        fn().save(os.path.join(T, "item", name + ".png"))
-    for k in range(3):
-        vermilion_bow(k).save(os.path.join(T, "item", f"vermilion_bow_pulling_{k}.png"))
+            icon(s, piece).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
 
 if __name__ == "__main__":
     save()

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "animalfolklore:item/azure_dragon_guard_chestplate"
+  }
+}

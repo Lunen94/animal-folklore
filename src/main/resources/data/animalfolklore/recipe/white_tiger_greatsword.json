@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "M#M",
+    " | "
+  ],
+  "key": {
+    "M": "animalfolklore:white_tiger_claw",
+    "#": "animalfolklore:white_tiger_spirit",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:white_tiger_greatsword",
+    "count": 1
+  }
+}
