@@ -84,6 +84,17 @@ STAFF_KEYS = [
     (1.00, IDLE, None),
 ]
 
+# 현무 전투망치: 몬헌 해머식 내려찍기 — 두 손으로 머리 뒤로 크게 들어 올림 → 앞으로 크게 휘둘러 바닥까지 내려찍음 → 낮게 버팀 → 돌아옴
+HAMMER_KEYS = [
+    (0.00, IDLE, None),
+    (0.30, {"ax": -2.9, "ay": 0.15, "az": 0.25, "by": 0.35, "lx": -2.6, "lz": 0.55}, (-0.15, 0.45, -0.88)),    # 머리 뒤로 들어 올림 (머리가 등 뒤)
+    (0.48, {"ax": -2.6, "ay": 0.0, "az": 0.1, "by": 0.15, "lx": -2.4, "lz": 0.5}, (0.0, 1.0, 0.1)),          # 머리 위로 치켜듦
+    (0.60, {"ax": -1.5, "ay": -0.2, "az": 0.0, "by": -0.15, "lx": -1.4, "lz": 0.55}, (0.05, 0.15, 1.0)),     # 앞으로 내려침
+    (0.72, {"ax": -0.85, "ay": -0.3, "az": 0.0, "by": -0.25, "lx": -0.85, "lz": 0.6}, (0.1, -0.75, 0.66)),   # 바닥에 찍음
+    (0.88, {"ax": -0.8, "ay": -0.25, "az": 0.0, "by": -0.2, "lx": -0.75, "lz": 0.5}, (0.1, -0.7, 0.7)),      # 버팀
+    (1.00, IDLE, None),
+]
+
 def hand_frame(k):
     by = k["by"]
     arm = ENTITY @ part(-5 * math.cos(by), 2, 5 * math.sin(by), k["ax"], k["ay"] + by, k["az"])
@@ -200,6 +211,14 @@ def scene(pose, display, item_boxes, item_total, view_yaw):
             sub[up] = z[up]; cb[mny:mxy + 1, mnx:mxx + 1][up] = c
     return Image.fromarray(cb, "RGB")
 
+HAMMER_DISPLAY = {"thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4.0, 0.5], "scale": [0.85, 0.85, 0.85]}}
+HAMMER_SWING = None
+
+def pose_hammer(t):
+    global HAMMER_SWING
+    if HAMMER_SWING is None: HAMMER_SWING = solve_wrist(HAMMER_KEYS, HAMMER_DISPLAY, STAFF_AXIS)
+    return keyframes(HAMMER_SWING, t) if t is not None else dict(IDLE, wq=np.array([0.0, 0.0, 0.0, 1.0]))
+
 # 지팡이: 늘어뜨린 손에 곧게 세워 쥠 (판 면이 앞을 봄). 손잡이(무기 좌표 y 1.6)가 손에 오게 맞춘 값.
 STAFF_DISPLAY = {"thirdperson_righthand": {"rotation": [-110, -180, -140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]}}
 
@@ -218,7 +237,9 @@ def sheet(path, display, boxes, total, posefn, times, yaws=(0.0, 0.9)):
     for i, t in enumerate(times): d.text((i * 520 + 10, 10), "idle" if t is None else f"t={t:.2f}", fill=(0, 0, 0))
     out.save(path)
 
-if __name__ == "__main__" and "--java" not in sys.argv:
+if __name__ == "__main__" and "--hammer" in sys.argv:
+    sheet(sys.argv[1], HAMMER_DISPLAY, W.tortoise_hammer(), -45.0, pose_hammer, [None, 0.15, 0.30, 0.48, 0.60, 0.72, 0.88], yaws=(1.4, 0.5))
+elif __name__ == "__main__" and "--java" not in sys.argv:
     disp = json.load(open(os.path.join(ROOT, "src/main/resources/assets/animalfolklore/models/item/qilin_staff_3d.json")))["display"]
     if "--display" in sys.argv: disp = STAFF_DISPLAY
     sheet(sys.argv[1], disp, W.qilin_staff(), -45.0, pose_staff, [None, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.82], yaws=(0.0, 0.9, -1.4))
@@ -231,11 +252,15 @@ def emit_java(path):
          "/** tools/weapon_motion.py 가 만든 무기 모션 장면 표 (손으로 고치지 말 것). 시각 t 는 휘두르기 진행(0~1). */",
          "final class WeaponMotionTables {", "    private WeaponMotionTables() {}", "",
          "    // 기린 지팡이: 옆으로 뻗어 눕혀 젖힘 → 몸 앞을 가로질러 왼쪽까지 휩쓸기 → 세우며 돌아옴 (사용자 영상 2026-12-11)"]
-    L.append(arr("STAFF_T", [t for t, _ in keys]))
-    for n in ("ax", "ay", "az", "by", "lx", "lz"):
-        L.append(arr("STAFF_" + n.upper(), [k[n] for _, k in keys]))
-    for i, n in enumerate("XYZW"):
-        L.append(arr("STAFF_W" + n, [k["wq"][i] for _, k in keys]))
+    def table(pre, keys):
+        L.append(arr(pre + "_T", [t for t, _ in keys]))
+        for n in ("ax", "ay", "az", "by", "lx", "lz"):
+            L.append(arr(pre + "_" + n.upper(), [k[n] for _, k in keys]))
+        for i, n in enumerate("XYZW"):
+            L.append(arr(pre + "_W" + n, [k["wq"][i] for _, k in keys]))
+    table("STAFF", keys)
+    L.append("    // 현무 전투망치: 몬헌 해머식 — 두 손으로 머리 뒤로 들어 올림 → 앞으로 크게 내려찍음 → 버팀")
+    table("HAMMER", solve_wrist(HAMMER_KEYS, HAMMER_DISPLAY, STAFF_AXIS))
     L.append("}")
     open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 

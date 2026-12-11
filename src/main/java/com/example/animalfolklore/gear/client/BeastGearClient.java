@@ -22,7 +22,7 @@ public final class BeastGearClient {
         for (int i = 0; i < 5; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("beast_armor_" + BeastGear.SETS[i]), "main");
     }
 
-    /** 기린 지팡이 1인칭 휘두르기 (WeaponMotion.firstPerson). */
+    /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
     @SubscribeEvent
     static void extensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
@@ -30,9 +30,9 @@ public final class BeastGearClient {
             public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.player.LocalPlayer player,
                                                    net.minecraft.world.entity.HumanoidArm arm, net.minecraft.world.item.ItemStack stack,
                                                    float partialTick, float equipProcess, float swingProcess) {
-                return WeaponMotion.firstPerson(pose, arm, equipProcess, swingProcess);
+                return WeaponMotion.firstPerson(pose, arm, stack, equipProcess, swingProcess);
             }
-        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get());
+        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get(), BeastGear.BLACK_TORTOISE_HAMMER.get());
     }
 
     @SubscribeEvent

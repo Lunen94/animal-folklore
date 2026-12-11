@@ -106,8 +106,11 @@ public final class BeastGear {
             p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (12.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (1.0 - 4.0))
                     .attributes(melee(12.0, 1.0, 0.0)).fireResistant().rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
-    /** 현무 전투망치: 피해 16, 공격 속도 0.9. */
-    public static final DeferredItem<TooltipItem> BLACK_TORTOISE_HAMMER = weapon("black_tortoise_hammer", GearRegistry.DIVINE_TOOL, 16.0, 0.9, 0.0);
+    /** 현무 전투망치: 피해 16, 공격 속도 0.9. 몬헌 해머식 내려찍기 모션 (0.85초). */
+    public static final DeferredItem<TooltipItem> BLACK_TORTOISE_HAMMER = ModItems.ITEMS.registerItem("black_tortoise_hammer", p -> new TooltipItem(p, "black_tortoise_hammer", 1),
+            p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (16.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (0.9 - 4.0))
+                    .attributes(melee(16.0, 0.9, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 17)));
     /** 백호 대검: 피해 14, 공격 속도 1.2. */
     public static final DeferredItem<TooltipItem> WHITE_TIGER_GREATSWORD = weapon("white_tiger_greatsword", GearRegistry.DIVINE_TOOL, 14.0, 1.2, 0.0);
     /** 주작 활: 화살 피해 1.5배, 쏜 화살에 불이 붙는다. 내구 2000. */

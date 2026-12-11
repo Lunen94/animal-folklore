@@ -551,13 +551,43 @@ def robe_icon(piece):
                 img.putpixel((x, y), C("0e1a40"))
     return img
 
+# 현무 중갑전사 아이콘 (사용자 그림 2026-12-11). K 검은 쇠 N 짙은 쇠 Y 청동 G 옥빛 E 옥 눈 틈
+PLATE_ICONS = {
+    "helmet": ["......KK........", ".....KGK........", "......KKK.......", "....KKKKKK......", "...YYYYYYYYY....", "...YKKKKKKKY....",
+               "...YYYYYYYYY....", "...YEEEYEEEY....", "...YYYYYYYYY....", "...YKKKYKKKY....", "...YKKKYKKKY....", "...YKKKYKKKY....",
+               "...YYYYYYYYY....", "................", "................", "................"],
+    "chestplate": ["................", ".YYYY.YYY.YYYY..", "YKKKKYKKKYKKKKY.", "YKGKKYGGGYKKGKY.", "YYYYYYGKGYYYYYY.", ".YKY.YGKGY.YKY..",
+                   ".YKY.YGKGY.YKY..", ".YKY.YGGGY.YKY..", ".YYY.YYYYY.YYY..", ".KKK.YKYKY.KKK..", ".YYY.YYYYY.YYY..", ".....YKKKY......",
+                   ".....YYYYY......", "................", "................", "................"],
+    "leggings": ["................", "..YYYYYYYYYY....", "..YKKKYYKKKY....", "..YYYY..YYYY....", "..YKKY..YKKY....", "..KKKK..KKKK....",
+                 "..YYYY..YYYY....", "..YKGY..YKGY....", "..YYYY..YYYY....", "..KKKK..KKKK....", "..KKKK..KKKK....", "..NNNN..NNNN....",
+                 "................", "................", "................", "................"],
+    "boots": ["................", "................", "................", "................", "................", "..KKKK....KKKK..",
+              "..KKKK....KKKK..", "..YYYY....YYYY..", "..KKGK....KKGK..", ".KKKKK...KKKKK..", "YYYYYY..YYYYYY..", "YYYYYY..YYYYYY..",
+              "................", "................", "................", "................"],
+}
+
+def plate_icon(piece):
+    col = {"K": C("2e2c38"), "N": C("1a1920"), "Y": C("c8a860"), "G": C("38c0a0"), "E": C("6ff0d0")}
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, r in enumerate(PLATE_ICONS[piece]):
+        for x, ch in enumerate(r):
+            if ch in col: img.putpixel((x, y), col[ch])
+    src = img.copy()
+    for y in range(16):
+        for x in range(16):
+            if src.getpixel((x, y))[3]: continue
+            if any(0 <= x + dx < 16 and 0 <= y + dy < 16 and src.getpixel((x + dx, y + dy))[3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.putpixel((x, y), C("0c0b10"))
+    return img
+
 # ---------------------------------------------------------------- 저장
 def save():
     """갑주 아이템 그림만 (입은 모습은 tools/beast_armor3d.py, 무기는 tools/beast_weapon3d.py)."""
     T = os.path.join(A, "textures")
     for s in SETS:
         for piece in ("helmet", "chestplate", "leggings", "boots"):
-            (robe_icon(piece) if s == "azure_dragon" else icon(s, piece)).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
+            (robe_icon(piece) if s == "azure_dragon" else plate_icon(piece) if s == "black_tortoise" else icon(s, piece)).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
 
 if __name__ == "__main__":
     save()

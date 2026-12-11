@@ -55,6 +55,29 @@ def paint(s, mat, face, i, j, w, h):
         if jj == 2 and ii in (0, 3): return p["gem_d"]
         if jj == 0 and ii in (1, 2): return p["gem_l"]
         return sh(p["gem"], 1.04 - 0.12 * (j / max(1, h - 1)))
+    if mat in ("plate", "plate_trim"):   # 현무 쇠판: 무늬 없이 위 밝게·아래 짙게 (plate_trim 은 청동 가장자리)
+        if mat == "plate_trim" and j == h - 1 and face not in ("up", "down"): return p["white"]
+        return sh(p["base"], 1.12 - 0.2 * (j / max(1, h - 1)))
+    if mat in ("shellplate", "shelldome"):   # 등갑판: 청동 테 + 검은 판에 옥빛 육각 벌집 줄 (승인 그림)
+        if mat == "shellplate" and (i == 0 or j == 0 or i == w - 1 or j == h - 1): return p["white"]
+        if w < 4 or h < 4: return sh(p["base"], 1.1)
+        row = j // 4; jj = j % 4; ii = (i + (3 if row % 2 else 0)) % 6
+        line = mix(p["gem_d"], p["gem"], 0.45)
+        if jj == 0 and 1 <= ii <= 4: return line
+        if ii == 0 and jj in (1, 2, 3): return line
+        return sh(p["base"], 1.15 - 0.15 * (j / max(1, h - 1)))
+    if mat == "keyplate":     # 청동 테 + 가운데 옥빛 뇌문 하나 (무늬 반복 없음)
+        if i == 0 or j == 0 or i == w - 1 or j == h - 1: return p["white"]
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        if w >= 5 and h >= 4 and max(abs(i - cx), abs(j - cy)) <= 1.5 and not (abs(i - cx) < 1 and abs(j - cy) < 1 and (i, j) != (int(cx), int(cy) + 1)):
+            return p["gem"] if max(abs(i - cx), abs(j - cy)) > 1 or (i, j) == (int(cx), int(cy) + 1) else sh(p["base"], 1.1)
+        return sh(p["base"], 1.1)
+    if mat == "ring":         # 뱀 매듭 고리: 청동 테, 가운데 비움(검게)
+        if i == 0 or j == 0 or i == w - 1 or j == h - 1: return p["white"]
+        return p["dark"]
+    if mat == "kneepad":      # 팔각 무릎 받이: 청동 테 + 검은 판
+        if i == 0 or j == 0 or i == w - 1 or j == h - 1: return p["white"]
+        return sh(p["base"], 1.1)
     if mat == "hex":          # 현무 등갑: 검은 칸에 금 테 (6×4 칸)
         row = j // 4; jj = j % 4; ii = (i + (3 if row % 2 else 0)) % 6
         if jj == 0 and 1 <= ii <= 4: return p["white_d"]
@@ -105,6 +128,8 @@ def paint(s, mat, face, i, j, w, h):
     if mat == "snake":        # 뱀 몸: 검은 비늘에 청록 배
         if face == "down": return p["gem"]
         return p["gem_d"] if j == h - 1 else C("23222c")
+    if mat == "snakecoil":    # 투구 위 똬리: 검은 비늘, 옆면 아래만 청록
+        return p["gem_d"] if (h >= 2 and j == h - 1 and face not in ("up", "down")) else C("23222c")
     if mat == "snakehead":
         if face == "north" and j == 0 and i in (0, w - 1): return p["eye"]
         return C("23222c") if face != "down" else p["gem"]
@@ -289,35 +314,66 @@ def azure_dragon():
     return c
 
 def black_tortoise():
+    """현무 중갑전사 (사용자 그림 2026-12-11): 뱀이 똬리 튼 통투구(옥빛 눈 틈), 앞뒤 둥근 등갑, 거대한 등갑 어깨받이, 뱀 매듭 허리띠, 겹친 허리 갑판, 팔각 무릎 받이, 두툼한 쇠장화."""
     s = "black_tortoise"
-    c = base(s, "hex", "base", "base", "base", "base")
-    snake = []
-    # 투구 위 똬리 (네 마디 고리) + 뒤에서 솟아 앞으로 고개를 내민 뱀
-    for (x, z, w, d) in ((-4, -4, 8, 2), (-4, 2, 8, 2), (-4, -2, 2, 4), (2, -2, 2, 4)):
-        snake.append(Cube("helm", x, -10.5, z, w, 2, d, "snake"))
-    snake += [
-        Cube("helm", -1, -5, -1, 2, 5, 2, "snake", 0, pivot=(0, -10.5, 3), rot=(-0.35, 0, 0), local=True),
-        Cube("helm", -1, -2, -4, 2, 2, 4, "snake", 0, pivot=(0, -14.8, 4.6), rot=(0.15, 0, 0), local=True),
-        Cube("helm", -1.5, -2, -4, 3, 2.5, 4, "snakehead", 0, pivot=(0, -14.6, 1.0), rot=(0.3, 0, 0), local=True,
-             faces={"north": "snakehead"}),
-        Cube("helm", -0.5, -0.5, -5, 1, 1, 1, "gem", 0, pivot=(0, -14.6, 1.0), rot=(0.3, 0, 0), local=True),
+    def closed(face, i, j, w, h):   # 통투구 앞: 눈 높이에 옥빛 틈
+        return None
+    c = [
+        # ---- 통투구
+        Cube("helm", -4, -8, -4, 8, 8, 8, "plate", 1.3),
+        Cube("helm", -5.4, -6.4, -5.5, 10.8, 1.0, 0.6, "gem"),                        # 옥빛 눈 틈 (빛남)
+        Cube("helm", -5.6, -9.8, -5.6, 11.2, 1.4, 11.2, "white"),                     # 정수리 청동 테
+        Cube("helm", -5.7, -7.4, -5.9, 11.4, 1.0, 0.8, "white"),                      # 눈 틈 위 테
+        Cube("helm", -5.7, -5.4, -5.9, 11.4, 0.8, 0.8, "white"),                      # 눈 틈 아래 테
+        Cube("helm", -0.9, -5.4, -6.1, 1.8, 6.6, 0.9, "white"),                       # 코 막이
+        S(Cube("helm", -5.8, -9.6, -5.9, 1.4, 10.8, 1.0, "white")),                   # 얼굴 옆 테
+        S(Cube("helm", -6.0, -4.6, -4.4, 1.0, 4.4, 5.0, "white")),                    # 뺨 막이
+        Cube("helm", -4.4, -11.0, -4.4, 8.8, 1.4, 8.8, "plate"),                      # 통투구 윗단
     ]
-    c += snake + [
-        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "white"), Cube("helm", -1, -9.4, -5.6, 2, 2, 1, "gemc"),
-        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "white"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "white"),
-        # 가슴 등갑판 (앞) + 등 등딱지 (뒤, 두툼)
-        Cube("chest", -4.5, 0.5, -3.4, 9, 8, 1, "bighex"),
-        Cube("chest", -5, -0.5, 2.0, 10, 11, 2.5, "bighex"),
-        Cube("chest", -4.5, -0.6, -3.2, 9, 1, 1, "white"),
-        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "white", 0.05),
-        Cube("belt", -1.8, 7.2, -3.9, 3.6, 3.6, 1, "gemc"),   # 뱀 고리 문장
-        Cube("belt", -2.5, 10, -3.2, 5, 7, 1, "key"), Cube("belt", -2.5, 10, 2.2, 5, 6, 1, "key"),
-        S(Cube("belt", -4.6, 10, -3.0, 2, 5, 1, "key", 0, pivot=(-3.6, 10, -2.5), rot=(0, 0, 0.12))),
-        # 어깨: 둥근 등갑 어깨받이
-        Cube("rarm", -6.0, -4.6, -4.0, 7.4, 5, 8, "bighex"), Cube("rarm", -6.2, 0.4, -4.2, 7.8, 1, 8.4, "white"),
-        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "key"),
-        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "key"),
-        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "white"), Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "white"),
+    # 투구 위 똬리 + 솟아 앞으로 고개를 내민 뱀
+    for (x, z, w, d) in ((-3.5, -3.5, 7, 1.8), (-3.5, 1.7, 7, 1.8), (-3.5, -1.7, 1.8, 3.4), (1.7, -1.7, 1.8, 3.4)):
+        c.append(Cube("helm", x, -12.6, z, w, 1.8, d, "snakecoil"))
+    c += [
+        Cube("helm", -1, -5, -1, 2, 5, 2, "snake", 0, pivot=(0, -12.4, 2.6), rot=(-0.35, 0, 0), local=True),
+        Cube("helm", -1, -2, -4, 2, 2, 4, "snake", 0, pivot=(0, -16.8, 4.2), rot=(0.15, 0, 0), local=True),
+        Cube("helm", -1.5, -2, -4, 3, 2.5, 4, "snakehead", 0, pivot=(0, -16.6, 0.6), rot=(0.3, 0, 0), local=True, faces={"north": "snakehead"}),
+        Cube("helm", -0.5, -0.5, -5, 1, 1, 1, "gem", 0, pivot=(0, -16.6, 0.6), rot=(0.3, 0, 0), local=True),
+    ]
+    c += [
+        # ---- 몸통: 두툼한 판 + 앞뒤 둥근 등갑 (두 겹으로 볼록)
+        Cube("chest", -4, 0, -2, 8, 12, 4, "plate", 1.45),
+        Cube("chest", -5.2, 0.4, -4.6, 10.4, 8.6, 1.4, "shellplate"),
+        Cube("chest", -3.8, 1.6, -5.4, 7.6, 6.2, 1.0, "shelldome"),
+        Cube("chest", -5.6, 0.0, 3.2, 11.2, 11.0, 1.6, "shellplate"),
+        Cube("chest", -4.2, 1.4, 4.6, 8.4, 8.2, 1.2, "shelldome"),
+        Cube("chest", -2.6, 3.2, 5.6, 5.2, 4.6, 0.8, "shelldome"),
+        Cube("chest", -5.4, -1.4, -3.8, 10.8, 1.6, 7.6, "white"),                     # 목 둘레 청동
+        S(Cube("chest", -4.9, -0.6, -4.2, 1.6, 1.6, 0.8, "gemc")),                    # 어깨 앞 옥
+        Cube("chest", -5.8, 8.6, -3.8, 11.6, 2.2, 7.6, "white"),                      # 허리띠
+        S(Cube("chest", -4.6, 8.8, -4.1, 1.4, 1.8, 0.6, "gemc")),
+        Cube("chest", -2.9, 8.2, -4.4, 2.9, 2.9, 0.9, "ring"), Cube("chest", 0.0, 8.2, -4.4, 2.9, 2.9, 0.9, "ring"),   # 뱀 매듭 버클 (∞)
+        # 앞뒤 허리 갑판 (가운데)
+        Cube("belt", -2.4, 10.6, -3.9, 4.8, 4.0, 1, "keyplate", 0, pivot=(0, 10.6, -3.4), rot=(-0.12, 0, 0)),
+        Cube("belt", -3.4, 10.6, 3.0, 6.8, 4.4, 1, "plate_trim", 0, pivot=(0, 10.6, 3.4), rot=(0.12, 0, 0)),
+        # ---- 팔: 거대한 등갑 어깨받이 두 단 + 두툼한 팔 + 뇌문 팔 보호대
+        Cube("rarm", -3, -2, -2, 4, 12, 4, "plate", 1.35),
+        Cube("rarm", -6.4, -5.6, -4.6, 8.6, 5.0, 9.2, "shellplate", 0, pivot=(-1, -3, 0), rot=(0, 0, 0.12)),
+        Cube("rarm", -5.2, -6.6, -3.6, 6.2, 1.2, 7.2, "shelldome", 0, pivot=(-1, -3, 0), rot=(0, 0, 0.12)),
+        Cube("rarm", -6.8, -0.8, -4.4, 6.6, 3.0, 8.8, "plate_trim", 0, pivot=(-1, -0.8, 0), rot=(0, 0, 0.22)),   # 아래 단
+        Cube("rarm", -4.6, 3.0, -3.0, 6.2, 1.2, 6.0, "white"),                       # 팔 청동 띠
+        Cube("rarm", -4.8, 5.4, -3.2, 6.6, 4.4, 6.4, "keyplate"),                         # 뇌문 팔 보호대
+        Cube("rarm", -4.9, 9.4, -3.3, 6.8, 1.0, 6.6, "white"),
+        # ---- 다리: 겹친 허리 갑판(다리 따라 움직임) + 팔각 무릎 받이 + 청동 띠
+        Cube("rgreave", -2, 0, -2, 4, 9, 4, "plate", 0.95),
+        Cube("rgreave", -3.4, -2.6, -3.5, 5.4, 3.4, 7.0, "plate_trim", 0, pivot=(0, -2.6, 0), rot=(0, 0, 0.18)),
+        Cube("rgreave", -3.8, 0.2, -3.8, 5.8, 3.4, 7.6, "plate_trim", 0, pivot=(0, -2.6, 0), rot=(0, 0, 0.24)),
+        Cube("rgreave", -2.6, 5.6, -4.1, 5.2, 4.6, 1.2, "kneepad"),                  # 팔각 무릎 받이
+        Cube("rgreave", -1.6, 4.8, -4.3, 3.2, 6.2, 1.0, "kneepad"),
+        # ---- 쇠장화: 두툼 + 청동 코·띠 + 옥
+        Cube("rboot", -2, 7, -2, 4, 5, 4, "plate", 1.4),
+        Cube("rboot", -3.4, 7.2, -3.6, 6.8, 1.2, 7.2, "plate"),
+        Cube("rboot", -3.5, 10.6, -4.6, 7.0, 1.8, 8.2, "white"),                      # 밑창·코
+        Cube("rboot", -1.0, 7.6, -4.0, 2.0, 2.0, 0.6, "gemc"),
     ]
     return c
 
