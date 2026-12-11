@@ -17,9 +17,10 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class BeastGearClient {
     private BeastGearClient() {}
 
-    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[5];
+    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[6];
     static {
         for (int i = 0; i < 5; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("beast_armor_" + BeastGear.SETS[i]), "main");
+        LAYERS[5] = new ModelLayerLocation(AnimalFolklore.id("evo_guardian_armor"), "main");
     }
 
     /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
@@ -52,16 +53,16 @@ public final class BeastGearClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         LayerDefinition[] defs = {BeastArmorModels.qilin(), BeastArmorModels.azureDragon(), BeastArmorModels.blackTortoise(),
-                BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger()};
-        for (int i = 0; i < 5; i++) {
+                BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger(), BeastArmorModels.evoGuardian()};
+        for (int i = 0; i < 6; i++) {
             LayerDefinition d = defs[i];
             event.registerLayerDefinition(LAYERS[i], () -> d);
         }
     }
 
     private static BeastArmorModel[] bake(EntityRenderersEvent.AddLayers event) {
-        BeastArmorModel[] m = new BeastArmorModel[5];
-        for (int i = 0; i < 5; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]));
+        BeastArmorModel[] m = new BeastArmorModel[6];
+        for (int i = 0; i < 6; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]));
         return m;
     }
 

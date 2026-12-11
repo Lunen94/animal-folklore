@@ -1,14 +1,3 @@
 {
-  "layers": {
-    "humanoid": [
-      {
-        "texture": "animalfolklore:vermilion"
-      }
-    ],
-    "humanoid_leggings": [
-      {
-        "texture": "animalfolklore:vermilion"
-      }
-    ]
-  }
+  "layers": {}
 }

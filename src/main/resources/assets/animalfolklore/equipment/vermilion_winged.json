@@ -1,10 +1,5 @@
 {
   "layers": {
-    "humanoid": [
-      {
-        "texture": "animalfolklore:vermilion"
-      }
-    ],
     "wings": [
       {
         "texture": "animalfolklore:phoenix_wings"
