@@ -1,5 +1,5 @@
 # 신수 갑주 5벌 (기린·청룡·현무·주작·백호): 입체 착용 모델 + 텍스처.
-# 외형 기준: mod-board art/armor/five-sacred-beast-armor-approved-2026-12-10.png (사용자 승인). 청룡만 2026-12-11 청룡 마법사 그림으로 교체.
+# 외형 기준: mod-board art/armor/five-sacred-beast-armor-approved-2026-12-10.png (사용자 승인). 청룡·현무·주작은 2026-12-11 새 그림(청룡 마법사·현무 중갑전사·주작 궁수)으로 교체.
 # 상자 목록 → (1) Java 모델 정의 BeastArmorModels.java  (2) 128×128 텍스처  (3) 미리보기 그림.
 # 부위: head/helm · body/chest · body/belt · right_arm/arm · left_arm/arm · right_leg/greave · right_leg/boot · left_leg/...
 # 모든 장식은 머리·몸통·팔·다리의 자식이라, 게임에서 플레이어 모델 자세를 그대로 따라 움직인다 (BeastArmorLayer).
@@ -100,6 +100,25 @@ def paint(s, mat, face, i, j, w, h):
         t = j / max(1, h - 1)
         col = mix(p["light"], p["cloth"], t)
         if w >= 2 and i == w // 2 and j < h - 1: col = sh(col, 0.9)
+        return col
+    if mat == "tunic":        # 주작 진홍 경갑: 무늬 없이 위→아래 살짝 짙어짐
+        return sh(C("8e1f2a"), 1.06 - 0.16 * (j / max(1, h - 1)))
+    if mat == "tunic_trim":
+        if i == 0 or i == w - 1 or j == h - 1: return p["white"]
+        return sh(C("8e1f2a"), 1.04 - 0.12 * (j / max(1, h - 1)))
+    if mat == "leather":      # 가죽 끈·띠
+        return sh(C("5a2c1e"), 1.05 - 0.1 * (j / max(1, h - 1)))
+    if mat == "wood":
+        return C("7a3a1c")
+    if mat == "quiver":       # 화살통: 진홍 + 금 세로 테
+        return sh(C("7a1822"), 1.05 - 0.12 * (j / max(1, h - 1)))
+    if mat == "bracer":       # 팔 보호대: 진홍 + 금 위·아래 테
+        if j == 0 or j == h - 1: return p["white"]
+        return sh(C("8e1f2a"), 1.0)
+    if mat in ("feather_up", "feather_up_y"):   # 위로 솟는 깃: 뿌리(아래) 빨강 → 끝(위) 주황·노랑
+        t = 1 - j / max(1, h - 1)
+        col = mix(p["base"], p["light"] if mat == "feather_up" else p["cloth"], min(1, t * 1.1))
+        if w >= 2 and i == w // 2 and j > 0: col = sh(col, 0.88)
         return col
     if mat == "plume":        # 몸판: 겹쳐 내려오는 깃 (4줄마다 끝이 주황, 2칸씩 엇갈림)
         row = j // 4; jj = j % 4; ii = (i + (1 if row % 2 else 0)) % 2
@@ -378,37 +397,74 @@ def black_tortoise():
     return c
 
 def vermilion():
+    """주작 궁수 (사용자 그림 2026-12-11): 깃털 볏 모자 + 금 머리띠, 진홍 경갑, 깃털 어깨, 사선 가죽 끈 + 등 화살통, 금 봉황 문장, 깃털 허리 자락, 금 테 팔 보호대·정강이."""
     s = "vermilion"
-    c = base(s, "plume", "plume", "plume", "plume", "base")
-    crest = []
-    # 볏: 이마에서 위·뒤로 부채꼴로 솟는 깃 다섯
-    for k, (ang, ln, mat) in enumerate(((-0.15, 7, "feather"), (-0.5, 8, "feather"), (-0.85, 8, "feather"), (-1.2, 7, "feather_y"), (-1.55, 6, "feather_y"))):
-        crest.append(Cube("helm", -0.5 - (k % 2) * 0.5, -ln, -1, 1 + (k % 2), ln, 2, mat, 0, pivot=(0, -8.5, -3.5 + k * 1.2), rot=(ang, 0, 0), local=True))
-    c += crest + [
-        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "white"), Cube("helm", -1, -9.4, -5.8, 2, 2, 1, "gemc"),
-        Cube("helm", -1.5, -10.4, -5.4, 3, 1, 1, "white"),
-        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "white"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "white"),
-        # 관자놀이 날개깃 (옆·뒤로)
-        S(Cube("helm", -0.5, -5, -1, 1, 5, 2, "feather", 0, pivot=(-5, -6, 0), rot=(-0.6, 0, -0.5), local=True)),
-        S(Cube("helm", -0.5, -4, -1, 1, 4, 2, "feather_y", 0, pivot=(-5, -5, 1.5), rot=(-1.0, 0, -0.6), local=True)),
-        # 가슴: 금 날개 깃 + 붉은 보석, 허리띠, 깃털 앞자락
-        Cube("chest", -5, -0.8, -3.2, 10, 2, 1, "white"), Cube("chest", -1, 1.0, -3.7, 2, 2, 1, "gemc"),
-        S(Cube("chest", -4.5, 1.0, -3.3, 3, 1, 1, "white", 0, pivot=(-1.5, 1.5, -3), rot=(0, 0, -0.3))),
-        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "white", 0.05), Cube("belt", -1, 7.6, -3.8, 2, 2.8, 1, "gemc"),
+    c = [
+        # ---- 머리: 진홍 모자(얼굴은 트임) + 금 머리띠·이마 보석 + 위·뒤로 솟는 깃털 볏
+        Cube("helm", -4, -8, -4, 8, 3, 8, "tunic", 0.75),
+        Cube("helm", -4.9, -5.8, -4.9, 9.8, 1.2, 9.8, "white"),                         # 금 머리띠
+        Cube("helm", -1.2, -7.6, -5.6, 2.4, 2.4, 0.8, "white", 0, pivot=(0, -6.4, -5.2), rot=(0, 0, 0.785)),   # 이마 마름모 금
+        Cube("helm", -0.7, -7.1, -6.0, 1.4, 1.4, 0.6, "gem", 0, pivot=(0, -6.4, -5.7), rot=(0, 0, 0.785)),    # 홍옥
+        S(Cube("helm", -3.6, -6.9, -5.4, 2.6, 0.9, 0.6, "white", 0, pivot=(-1.2, -6.2, -5.1), rot=(0, 0, -0.35))),   # 금 날개 휘장
+        S(Cube("helm", -0.5, -2.6, -0.3, 1, 2.6, 0.6, "white", 0, pivot=(-4.9, -5.5, -4.6), rot=(0, 0, -0.3), local=True)),
     ]
-    for k in range(4):   # 앞자락 깃털 넷 + 뒷자락 넷 (끝이 주황·노랑)
-        x = -4 + k * 2
-        c.append(Cube("belt", x, 10, -3.2, 2, 7 + (1 if k in (1, 2) else 0), 1, "feather", 0, pivot=(x + 1, 10, -2.8), rot=(-0.06, 0, (k - 1.5) * 0.08)))
-        c.append(Cube("belt", x, 10, 2.2, 2, 7, 1, "feather", 0, pivot=(x + 1, 10, 2.6), rot=(0.06, 0, (k - 1.5) * 0.08)))
-    # 어깨: 부채처럼 겹친 깃털 셋
-    for k, (ang, mat, ln) in enumerate(((0.35, "feather", 6), (0.75, "feather", 6), (1.15, "feather_y", 5))):
-        c.append(Cube("rarm", -1, 0, -3, 2, ln, 6, mat, 0, pivot=(-3.2, -3, 0), rot=(0, 0, ang), local=True))
+    # 깃털 볏: 정수리 앞쪽에서 위·뒤로 부채꼴 (빨강 → 끝 주황)
+    for k, (ax, az, ln, w) in enumerate(((-0.25, 0.0, 6, 1.6), (-0.55, 0.35, 6, 1.4), (-0.55, -0.35, 6, 1.4), (-0.95, 0.15, 7, 1.6),
+                                          (-0.95, -0.2, 6, 1.4), (-1.3, 0.45, 5, 1.2), (-1.3, -0.45, 5, 1.2), (-1.6, 0.0, 5, 1.4))):
+        c.append(Cube("helm", -w / 2, -ln, -0.4, w, ln, 0.8, "feather_up" if k % 3 else "feather_up_y", 0,
+                      pivot=(az * 3.0, -8.4, -2.8 + k * 0.7), rot=(ax, 0, az), local=True))
     c += [
-        Cube("rarm", -4.6, -3.6, -3.2, 6, 3, 6.4, "plume"), Cube("rarm", -4.8, -0.8, -3.4, 6.4, 1, 6.8, "white"),
-        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "white"), Cube("rarm", -3.7, 7, -2.7, 5.4, 2, 5.4, "base"),
-        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "white"), Cube("rgreave", -1, 3.5, -3.4, 2, 2, 1, "gemc"),
-        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "white"), Cube("rboot", -1, 8, -3.3, 2, 2, 1, "gemc"),
-        Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "white"),
+        # ---- 몸통: 진홍 경갑 + 금 깃 + 금 봉황 문장 + 사선 가죽 끈(앞뒤) + 금 고리
+        Cube("chest", -4, 0, -2, 8, 12, 4, "tunic", 1.02),
+        Cube("chest", -2.6, -0.9, -3.3, 5.2, 1.4, 1, "white"),                           # 금 깃
+        Cube("chest", 0.6, 2.4, -3.3, 1.2, 2.2, 0.5, "white"),                           # 봉황 문장: 몸통
+        Cube("chest", 1.6, 1.6, -3.3, 2.2, 0.9, 0.5, "white", 0, pivot=(1.6, 2.1, -3.1), rot=(0, 0, -0.5)),   # 날개
+        Cube("chest", -1.6, 1.6, -3.3, 2.2, 0.9, 0.5, "white", 0, pivot=(0.6, 2.1, -3.1), rot=(0, 0, 0.5)),
+        Cube("chest", 0.7, 4.4, -3.3, 1.0, 1.4, 0.5, "white_d", 0, pivot=(1.2, 4.4, -3.1), rot=(0, 0, 0.3)),   # 꼬리
+        Cube("chest", -0.6, -1.5, -0.4, 1.4, 17.5, 0.8, "leather", 0, pivot=(-3.8, -0.6, -3.0), rot=(0, 0, -0.62), local=True),   # 앞 사선 끈
+        Cube("chest", -0.6, -1.5, -0.4, 1.4, 17.5, 0.8, "leather", 0, pivot=(-3.8, -0.6, 3.0), rot=(0, 0, -0.62), local=True),    # 뒤 사선 끈
+        Cube("chest", -1.3, 4.0, -3.7, 1.8, 1.8, 0.6, "white", 0, pivot=(-0.4, 4.9, -3.4), rot=(0, 0, 0.2)),   # 끈 금 고리
+        # 등 화살통 (오른 어깨 위로 화살이 솟음)
+        Cube("chest", -1.6, -1, 0, 3.2, 10, 2.6, "quiver", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", -1.8, -1.6, -0.2, 3.6, 1.0, 3.0, "white", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", -1.8, 8.4, -0.2, 3.6, 0.8, 3.0, "white", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", -0.6, 3.0, 2.6, 1.6, 1.6, 0.3, "white", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),   # 통 문장
+        Cube("chest", -1.1, -5.4, 0.6, 0.5, 4.8, 0.5, "wood", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),   # 화살 셋
+        Cube("chest", 0.0, -6.0, 1.1, 0.5, 5.4, 0.5, "wood", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", 0.9, -5.2, 0.6, 0.5, 4.6, 0.5, "wood", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", -1.5, -7.4, 0.4, 1.3, 2.4, 0.9, "base", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),   # 깃 (빨강)
+        Cube("chest", -0.4, -8.0, 0.9, 1.3, 2.4, 0.9, "base", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        Cube("chest", 0.5, -7.2, 0.4, 1.3, 2.4, 0.9, "light", 0, pivot=(-1.0, 1.0, 3.4), rot=(0, 0, 0.42), local=True),
+        # 허리띠 + 금 버클 홍옥 + 앞 짧은 자락
+        Cube("chest", -4.9, 8.4, -3.0, 9.8, 1.8, 6.0, "leather"),
+        Cube("chest", -1.3, 8.0, -3.5, 2.6, 2.6, 0.7, "white", 0, pivot=(0, 9.3, -3.2), rot=(0, 0, 0.785)),
+        Cube("chest", -0.7, 8.6, -3.9, 1.4, 1.4, 0.5, "gem", 0, pivot=(0, 9.3, -3.7), rot=(0, 0, 0.785)),
+        Cube("belt", -2.0, 10, -3.2, 4.0, 5, 1, "tunic_trim"),
+        # ---- 팔: 부채꼴 깃털 어깨 + 가죽 팔띠 + 금 테 팔 보호대 (마름모 홍옥)
+        Cube("rarm", -3, -2, -2, 4, 12, 4, "tunic", 0.5),
+        Cube("rarm", -4.4, -3.0, -3.0, 5.6, 2.6, 6.0, "tunic"),
+        Cube("rarm", -3.6, 2.6, -2.7, 5.2, 1.2, 5.4, "leather"),
+        Cube("rarm", -3.9, 5.0, -2.9, 5.8, 4.8, 5.8, "bracer"),
+        Cube("rarm", -4.5, 6.4, -0.9, 0.6, 1.8, 1.8, "white", 0, pivot=(-4.2, 7.3, 0), rot=(0.785, 0, 0)),
+        Cube("rarm", -4.8, 6.8, -0.5, 0.5, 1.0, 1.0, "gem", 0, pivot=(-4.6, 7.3, 0), rot=(0.785, 0, 0)),
+    ]
+    for k, (ang, ln, mat, z) in enumerate(((0.3, 5.5, "feather", -2.4), (0.55, 6.0, "feather", -0.8), (0.8, 5.5, "feather_y", 0.8), (1.05, 4.5, "feather_y", 2.2),
+                                           (0.45, 5.0, "feather", 1.6), (0.95, 4.0, "feather", -2.0))):
+        c.append(Cube("rarm", -0.8, 0, -0.9, 1.6, ln, 1.8, mat, 0, pivot=(-3.4, -2.6, z), rot=(0, 0, ang), local=True))
+    # ---- 다리: 진홍 바지 + 다리 따라 움직이는 깃털 허리 자락 (바깥으로 벌어짐, 끝 주황)
+    c += [Cube("rgreave", -2, 0, -2, 4, 9, 4, "tunic", 0.45)]
+    for k, (x, z, ln, mat, rz, rx) in enumerate(((-2.4, -2.9, 6.5, "feather", 0.18, -0.12), (-0.6, -3.0, 7.5, "feather_y", 0.08, -0.14),
+                                               (1.0, -2.9, 6.0, "feather", 0.0, -0.12), (-3.1, -1.0, 6.5, "feather_y", 0.32, 0.0),
+                                               (-3.1, 1.0, 7.0, "feather", 0.32, 0.0), (-2.4, 2.6, 6.5, "feather_y", 0.18, 0.12),
+                                               (-0.6, 2.7, 6.0, "feather", 0.08, 0.14), (1.0, 2.6, 6.5, "feather_y", 0.0, 0.12))):
+        c.append(Cube("rgreave", -0.9, 0, -0.5, 1.8, ln, 1.0, mat, 0, pivot=(x, -2.4, z), rot=(rx, 0, rz), local=True))
+    c += [
+        # ---- 장화: 진홍 + 금 윗테·밑창 + 정강이 마름모 홍옥
+        Cube("rboot", -2, 7, -2, 4, 5, 4, "tunic", 0.85),
+        Cube("rboot", -2.9, 6.0, -2.9, 5.8, 1.0, 5.8, "white"),
+        Cube("rboot", -2.9, 11.2, -3.6, 5.8, 1.0, 6.6, "white"),
+        Cube("rboot", -1.3, 6.6, -3.4, 2.6, 2.6, 0.7, "white", 0, pivot=(0, 7.9, -3.1), rot=(0, 0, 0.785)),
+        Cube("rboot", -0.7, 7.2, -3.8, 1.4, 1.4, 0.5, "gem", 0, pivot=(0, 7.9, -3.6), rot=(0, 0, 0.785)),
     ]
     return c
 

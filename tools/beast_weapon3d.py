@@ -200,6 +200,18 @@ def bow(stage):
               Box(nx - 0.3, 7.3, 7.9, 1.8, 1.4, 0.2, "orange")]
     return L
 
+def mirror(boxes):
+    """x=8 기준 좌우 뒤집기 (손에 든 활: 당길 때 화살이 앞을 보게 -45° 로 돌려 쓴다)."""
+    out = []
+    for b in boxes:
+        nb = Box(16 - b.t[0], b.f[1], b.f[2], b.t[0] - b.f[0], b.t[1] - b.f[1], b.t[2] - b.f[2], b.col, rot=-b.rot,
+                 pivot=(16 - b.pivot[0], b.pivot[1], b.pivot[2]))
+        out.append(nb)
+    return out
+
+def hand_bow(stage):
+    return mirror(bow(stage))
+
 WEAPONS = {"qilin_staff": qilin_staff, "azure_dragon_staff": dragon_staff, "black_tortoise_hammer": tortoise_hammer,
            "white_tiger_greatsword": tiger_greatsword}
 
@@ -295,8 +307,8 @@ def write():
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
-    model3d("vermilion_bow", bow(None), 45.0, BOW)
-    for k in range(3): model3d(f"vermilion_bow_pulling_{k}", bow(k), 45.0, BOW)
+    model3d("vermilion_bow", hand_bow(None), -45.0, BOW)
+    for k in range(3): model3d(f"vermilion_bow_pulling_{k}", hand_bow(k), -45.0, BOW)
     icon_model("vermilion_bow", "vermilion_bow")
     pulled = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
               "entries": [{"threshold": 0.65, "model": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_1_3d"}},

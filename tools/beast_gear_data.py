@@ -32,7 +32,7 @@ WEAPONS = {   # 아이템: (세트, 배치, 한국어, 영어, 설명 ko, en)
 DESC = {"qilin": ("금빛 비늘에 옥과 구름, 가지 뿔을 단 기린의 갑주", "Qilin armor of golden scales, jade, clouds and branching antlers"),
         "azure_dragon": ("은 뿔과 옥빛 갈기의 두건, 옥빛 비늘을 두른 청룡 마법사의 로브", "Azure Dragon mage robes: a horned hood with jade mane and jade-scaled vestments"),
         "black_tortoise": ("뱀이 똬리 튼 통투구와 둥근 등갑을 두른 현무 중갑전사의 갑주", "Black Tortoise heavy armor: a snake-crowned great helm and domed shell plates"),
-        "vermilion": ("붉은 깃털이 겹겹이 타오르는 주작의 갑주", "Vermilion Bird armor of layered blazing feathers"),
+        "vermilion": ("깃털 볏 모자와 깃털 어깨, 등에 화살통을 멘 주작 궁수의 경갑", "Vermilion archer light armor: a feather-crested cap, feathered shoulders and a quiver on the back"),
         "white_tiger": ("흰 털에 검은 줄, 호랑이 머리 투구를 쓴 백호의 갑주", "White Tiger armor of striped white fur and a tiger-head helm")}
 
 def wjson(path, obj):
