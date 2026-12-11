@@ -1824,8 +1824,6 @@
   "tooltip.animalfolklore.white_tiger_guard_boots.0": "흰 털에 검은 줄, 호랑이 머리 투구를 쓴 백호의 갑주",
   "item.animalfolklore.qilin_staff": "기린 지팡이",
   "tooltip.animalfolklore.qilin_staff.0": "기린의 기운을 다루는 지팡이 (직접 때리지 않는다)",
-  "item.animalfolklore.azure_dragon_spear": "청룡 장창",
-  "tooltip.animalfolklore.azure_dragon_spear.0": "피해 12 · 공격 속도 1.4 · 닿는 거리 +1.5",
   "item.animalfolklore.black_tortoise_hammer": "현무 전투망치",
   "tooltip.animalfolklore.black_tortoise_hammer.0": "피해 16 · 공격 속도 0.9",
   "item.animalfolklore.vermilion_bow": "주작 활",
@@ -1842,5 +1840,9 @@
   "tooltip.animalfolklore.qilin_staff.4": "황룡의 분노: 기운이 적을 맞히면 20% 로 마비·출혈·화상·빙결 중 하나",
   "message.animalfolklore.qilin_staff.fortune": "대길!",
   "entity.animalfolklore.qilin_bolt": "기린의 기운",
-  "entity.animalfolklore.qilin_spirit": "기린의 영혼"
+  "entity.animalfolklore.qilin_spirit": "기린의 영혼",
+  "item.animalfolklore.azure_dragon_staff": "청룡 지팡이",
+  "tooltip.animalfolklore.azure_dragon_staff.0": "여의주로 번개를 부리는 지팡이 (직접 때리지 않는다)",
+  "tooltip.animalfolklore.azure_dragon_staff.1": "좌클릭: 바라보는 곳(최대 36칸)에 낙뢰를 떨어뜨린다 (둘레 2.5칸 피해 12)",
+  "tooltip.animalfolklore.azure_dragon_staff.2": "우클릭 유지: 바라보는 방향으로 청룡의 브레스 (약 14칸, 0.5초마다 피해 6, 최대 3초, 12초마다)"
 }

@@ -11,13 +11,13 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "animalfolklore:item/azure_dragon_spear"
+          "model": "animalfolklore:item/azure_dragon_staff"
         }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "animalfolklore:item/azure_dragon_spear_3d"
+      "model": "animalfolklore:item/azure_dragon_staff_3d"
     }
   }
 }

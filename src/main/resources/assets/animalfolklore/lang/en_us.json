@@ -1824,8 +1824,6 @@
   "tooltip.animalfolklore.white_tiger_guard_boots.0": "White Tiger armor of striped white fur and a tiger-head helm",
   "item.animalfolklore.qilin_staff": "Qilin Staff",
   "tooltip.animalfolklore.qilin_staff.0": "A staff that wields the Qilin's energy (it never strikes directly)",
-  "item.animalfolklore.azure_dragon_spear": "Azure Dragon Spear",
-  "tooltip.animalfolklore.azure_dragon_spear.0": "12 damage · 1.4 attack speed · +1.5 reach",
   "item.animalfolklore.black_tortoise_hammer": "Black Tortoise War Hammer",
   "tooltip.animalfolklore.black_tortoise_hammer.0": "16 damage · 0.9 attack speed",
   "item.animalfolklore.vermilion_bow": "Vermilion Bow",
@@ -1842,5 +1840,9 @@
   "tooltip.animalfolklore.qilin_staff.4": "Yellow Dragon's Wrath: 20% on hit to inflict paralysis, bleeding, burning or freezing",
   "message.animalfolklore.qilin_staff.fortune": "Great Fortune!",
   "entity.animalfolklore.qilin_bolt": "Qilin Energy",
-  "entity.animalfolklore.qilin_spirit": "Qilin Spirit"
+  "entity.animalfolklore.qilin_spirit": "Qilin Spirit",
+  "item.animalfolklore.azure_dragon_staff": "Azure Dragon Staff",
+  "tooltip.animalfolklore.azure_dragon_staff.0": "A staff whose dragon pearl commands lightning (it never strikes directly)",
+  "tooltip.animalfolklore.azure_dragon_staff.1": "Left click: call lightning where you look, up to 36 blocks (12 damage in 2.5 blocks)",
+  "tooltip.animalfolklore.azure_dragon_staff.2": "Hold right click: Azure Dragon breath ahead (about 14 blocks, 6 damage every 0.5 s, up to 3 s, every 12 s)"
 }

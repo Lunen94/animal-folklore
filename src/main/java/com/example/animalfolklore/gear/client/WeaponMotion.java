@@ -22,7 +22,7 @@ public final class WeaponMotion {
     private WeaponMotion() {}
 
     static boolean isStaff(ItemStack s) {
-        return s != null && !s.isEmpty() && s.is(BeastGear.QILIN_STAFF.get());
+        return s != null && !s.isEmpty() && (s.is(BeastGear.QILIN_STAFF.get()) || s.is(BeastGear.AZURE_DRAGON_STAFF.get()));
     }
 
     private static float ease(float t) {

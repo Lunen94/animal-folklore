@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 장창·현무 전투망치·주작 활·백호 대검).
+ * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 지팡이·현무 전투망치·주작 활·백호 대검).
  * 일반 제작법: 그 신수의 드롭 재료 + 진기 (data/animalfolklore/recipe/*_guard_*.json, tools/beast_gear_data.py).
  * 입은 모습은 바닐라 평면 방어구 대신 입체 모델 (gear/client/BeastArmorLayer): 장비 자산은 빈 층이라 바닐라는 아무것도 그리지 않는다.
  * 특수 능력·세트 효과는 아직 없음 (사용자 결정 대기). 기존 진화 장비(GearRegistry)와는 따로.
@@ -101,8 +101,11 @@ public final class BeastGear {
             com.example.animalfolklore.registry.ModEntities.ENTITY_TYPES.registerEntityType("qilin_spirit", QilinSpiritEntity::new, net.minecraft.world.entity.MobCategory.MISC,
                     b -> b.sized(1.6f, 2.4f).clientTrackingRange(10).updateInterval(1).fireImmune().noSummon());
 
-    /** 청룡 장창: 피해 12, 공격 속도 1.4, 닿는 거리 +1.5. */
-    public static final DeferredItem<TooltipItem> AZURE_DRAGON_SPEAR = weapon("azure_dragon_spear", GearRegistry.DIVINE_TOOL, 12.0, 1.4, 1.5);
+    /** 청룡 지팡이: 좌클릭 낙뢰 (피해 12, 공격 속도 1.0) · 우클릭 브레스 (AzureStaff). */
+    public static final DeferredItem<AzureStaffItem> AZURE_DRAGON_STAFF = ModItems.ITEMS.registerItem("azure_dragon_staff", AzureStaffItem::new,
+            p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (12.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (1.0 - 4.0))
+                    .attributes(melee(12.0, 1.0, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
     /** 현무 전투망치: 피해 16, 공격 속도 0.9. */
     public static final DeferredItem<TooltipItem> BLACK_TORTOISE_HAMMER = weapon("black_tortoise_hammer", GearRegistry.DIVINE_TOOL, 16.0, 0.9, 0.0);
     /** 백호 대검: 피해 14, 공격 속도 1.2. */
@@ -136,7 +139,7 @@ public final class BeastGear {
     public static List<DeferredItem<? extends Item>> all() {
         var list = new java.util.ArrayList<DeferredItem<? extends Item>>();
         for (int s = 0; s < 5; s++) for (int t = 0; t < 4; t++) list.add(ARMOR[s][t]);
-        list.addAll(List.of(QILIN_STAFF, AZURE_DRAGON_SPEAR, BLACK_TORTOISE_HAMMER, VERMILION_BOW, WHITE_TIGER_GREATSWORD));
+        list.addAll(List.of(QILIN_STAFF, AZURE_DRAGON_STAFF, BLACK_TORTOISE_HAMMER, VERMILION_BOW, WHITE_TIGER_GREATSWORD));
         return list;
     }
 
@@ -150,6 +153,7 @@ public final class BeastGear {
     public static void init(IEventBus modBus) {
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> e.put(QILIN_SPIRIT.get(), QilinSpiritEntity.createAttributes().build()));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(QilinStaff::onAttack);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AzureStaff::onAttack);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(QilinSwingPayload.TYPE, QilinSwingPayload.CODEC, QilinSwingPayload::handle));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
