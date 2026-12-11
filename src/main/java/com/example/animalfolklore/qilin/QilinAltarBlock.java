@@ -145,8 +145,9 @@ public class QilinAltarBlock extends HorizontalDirectionalBlock {
         }
         QilinEntity qilin = QilinRegistry.QILIN.get().create(level, EntitySpawnReason.TRIGGERED);
         if (qilin == null) return;
-        // 제단 받침 한 칸 위가 마당 바닥보다 한 칸 높다
-        BlockPos floor = center.below();
+        // 가운데 둥근 단 맨 윗면 (두 단으로 솟아 있다): 가운데 아래에서 위로 올라가며 찾는다
+        BlockPos floor = center.below(2);
+        for (int i = 0; i < 6 && !level.getBlockState(floor.above()).isAir(); i++) floor = floor.above();
         qilin.snapTo(floor.getX() + 0.5, floor.getY() + 12.0, floor.getZ() + 0.5, level.getRandom().nextFloat() * 360f, 0f);
         qilin.setHome(floor);
         level.addFreshEntity(qilin);
