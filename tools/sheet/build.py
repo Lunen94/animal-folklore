@@ -14,7 +14,14 @@ VAN = {"diamond_sword": "다이아몬드 검", "diamond_helmet": "다이아몬�
        "brick": "벽돌", "sweet_berries": "달콤한 열매", "glow_berries": "발광 열매", "elytra": "겉날개", "black_wool": "검은색 양털",
        "soul_lantern": "영혼 랜턴", "soul_torch": "영혼 횃불", "wheat": "밀", "paper": "종이", "yellow_dye": "노란색 염료",
        "redstone": "레드스톤 가루", "ink_sac": "먹물 주머니", "glow_ink_sac": "발광 먹물 주머니", "magma_block": "마그마 블록",
-       "blaze_rod": "블레이즈 막대", "iron_block": "철 블록", "cooked_beef": "스테이크", "bone_block": "뼈 블록"}
+       "blaze_rod": "블레이즈 막대", "iron_block": "철 블록", "cooked_beef": "스테이크", "bone_block": "뼈 블록",
+       "amethyst_shard": "자수정 조각", "armadillo_scute": "아르마딜로 인갑", "baked_potato": "구운 감자", "beetroot": "비트", "beetroot_soup": "비트 수프",
+       "black_dye": "검은색 염료", "bone": "뼈", "bone_meal": "뼛가루", "bowl": "그릇", "brown_mushroom": "갈색 버섯", "bucket": "양동이",
+       "candle": "양초", "carrot": "당근", "cocoa_beans": "코코아 콩", "cod": "생대구", "cooked_rabbit": "익힌 토끼고기",
+       "diamond_horse_armor": "다이아몬드 말 갑옷", "ender_pearl": "엔더 진주", "feather": "깃털", "flint": "부싯돌", "glass_bottle": "유리병",
+       "lapis_lazuli": "청금석", "mushroom_stew": "버섯 스튜", "rabbit_stew": "토끼 스튜", "red_dye": "빨간색 염료", "red_mushroom": "빨간색 버섯",
+       "red_wool": "빨간색 양털", "stone": "돌", "water_bucket": "물 양동이", "netherite_ingot": "네더라이트 주괴", "netherite_sword": "네더라이트 검",
+       "netherite_upgrade_smithing_template": "네더라이트 강화 대장장이 형판", "emerald": "에메랄드", "diamond": "다이아몬드"}
 
 
 def nm(s):
@@ -746,6 +753,30 @@ for _k, _src, _tail in [("qilin_horn", "기린", ""), ("qilin_scale", "기린", 
     OVR[_k] = (_cat, "", _src, _NOUSE + _tail)
 _REMOVED_IDS = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "removed_recipes.json"))))
 
+# ── 신수 장비 (2026-12-11 사용자 그림 기준 재설계: 무기·입체 갑주·전용 모션) ──
+_SETK = {"qilin": "기린", "azure_dragon": "청룡", "black_tortoise": "현무", "vermilion": "주작", "white_tiger": "백호"}
+_MATK = {k: next((it["name"] for it in D["items"] if it["id"] == v), v) for k, v in
+         {"qilin": "qilin_scale", "azure_dragon": "azure_dragon_scale", "black_tortoise": "black_tortoise_shell", "vermilion": "vermilion_plume", "white_tiger": "white_tiger_claw"}.items()}
+_LOOK = {"qilin": "금빛 비늘에 옥·구름·가지 뿔 (기린 갑주)", "azure_dragon": "청룡 마법사: 뿔·갈기 두건, 옥빛 비늘 가슴, 넓은 소매, 아래로 퍼지는 로브",
+         "black_tortoise": "현무 중갑전사: 뱀 똬리 통투구, 앞뒤 둥근 등갑, 거대 등갑 어깨, 뱀 매듭 허리띠, 쇠장화",
+         "vermilion": "주작 궁수: 깃털 볏 모자, 깃털 어깨, 등 화살통, 금 봉황 문장, 깃털 허리 자락",
+         "white_tiger": "백호 무투가: 호랑이 귀 머리띠, 흰 도복·검은 띠, 은 어깨판, 검은 바지·은 무릎판"}
+_WPN = {"qilin": ("qilin_staff", "휘두르기 (지팡이 휩쓸기)"), "azure_dragon": ("azure_dragon_staff", "휘두르기 (지팡이 휩쓸기)"),
+        "black_tortoise": ("black_tortoise_hammer", "몬헌 해머식 내려찍기 (0.85초)"), "vermilion": ("vermilion_bow", "바닐라 활 당기기"),
+        "white_tiger": ("white_tiger_claws", "짧고 빠른 주먹 (0.3초)")}
+_DEF = {"qilin": ([5, 10, 8, 5], 5, 20), "other": ([4, 9, 7, 4], 4, 15)}
+_PIECE = [("helmet", "투구", "머리"), ("chestplate", "갑옷", "몸통"), ("leggings", "각반", "다리"), ("boots", "장화", "발")]
+_tips = {it["id"]: it.get("tip", "") for it in D["items"]}
+_names = {it["id"]: it["name"] for it in D["items"]}
+BEAST_ROWS = {}
+for _s, _k in _SETK.items():
+    _d, _t, _kb = _DEF["qilin" if _s == "qilin" else "other"]
+    for _pi, (_p, _pk, _slot) in enumerate(_PIECE):
+        BEAST_ROWS[f"{_s}_guard_{_p}"] = (f"신수 장비 ({_k} 갑주)", _slot + " 칸", f"조합 ({_MATK[_s]} + {_k}의 진기)",
+                                          f"방어 {_d[_pi]} · 강도 {_t} · 밀치기 저항 {_kb}% · 입체 착용 모델 — {_LOOK[_s]}")
+    _w, _mo = _WPN[_s]
+    BEAST_ROWS[_w] = (f"신수 장비 ({_k} 무기)", "손", f"조합 ({_MATK[_s]} + {_k}의 진기)", _tips.get(_w, "") + f" · 모션: {_mo}")
+
 # 아이템
 craftable = {}
 for ing, lst in uses.items():
@@ -762,6 +793,10 @@ for it in D["items"]:
             src = src or ", ".join(_by)
     if not eff:
         eff = it.get("tip", "")
+    if craftable.get(it["name"]) and _NOUSE in eff:   # 신수 장비 재료로 다시 쓰이게 됨
+        eff = eff.replace(_NOUSE, "신수 장비 재료 (오른쪽 '만들 수 있는 것')")
+    if it["id"] in BEAST_ROWS:
+        cat, slot, src, eff = BEAST_ROWS[it["id"]]
     if craftable.get(it["name"]) and "아직 쓰는 곳 없음" in eff:   # 나중에 쓰이게 된 재료는 옛 문구를 뺀다
         eff = eff.replace(" (아직 쓰는 곳 없음)", "").replace("(아직 쓰는 곳 없음)", "").replace("아직 쓰는 곳 없음, ", "").strip()
     made = "예" if any(r["result"] == "animalfolklore:" + it["id"] for r in rec) else ""
@@ -773,6 +808,18 @@ for it in D["items"]:
 irows.sort(key=lambda r: _name_key.get(r[0], 1000))   # 몬스터 등급 순서 (몹과 이어지지 않는 건 맨 뒤, 원래 순서)
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
              [24, 36, 18, 22, 34, 9, 70, 40])
+
+# 신수 장비 한눈에
+gear_rows = []
+for _s, _k in _SETK.items():
+    _d, _t, _kb = _DEF["qilin" if _s == "qilin" else "other"]
+    _w, _mo = _WPN[_s]
+    gear_rows.append([_k, _names.get(_w, _w), _tips.get(_w, ""), _mo, _LOOK[_s], " / ".join(str(x) for x in _d) + f" (합 {sum(_d)})", _t, f"{_MATK[_s]} + {_k}의 진기"])
+gear_rows.append(["진화 (사방신)", "사신검", "피해 13, 벨 때마다 30% 불·서리·마비·출혈, 마법부여 상한 +2 (진화 조합법 다시 설계 예정)", "바닐라 검",
+                  "네더라이트 날·청룡 비늘, 현무 등갑 코등이, 백호 털가죽 손잡이, 주작 깃털 술",
+                  "현무의 투구 = 등딱지 투구 / 주작의 갑옷 = 깃털 망토 / 청룡의 각반 = 비늘 치마 / 백호의 신발 = 털가죽 덮개 (부위마다 따로)", "4", "진화 조합법 다시 설계 예정"])
+sheet("신수 장비", ["세트", "무기", "무기 능력", "모션", "갑주 외형 (입체)", "방어 (투구/갑옷/각반/장화)", "강도", "제작 재료 (조합대)"], gear_rows,
+      [12, 14, 70, 22, 60, 30, 8, 28])
 
 # 상태 효과
 sheet("상태 효과", ["이름", "ID", "분류", "효과", "겹침 규칙", "거는 것", "막는 법·비고"], EFF, [22, 26, 9, 50, 34, 30, 40])
@@ -872,7 +919,7 @@ ws = wb["Sheet"]
 ws.title = "개요"
 ws["A1"] = "설화 속 동물들 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 설화 속 동물들 (폴루드니차·피 묻은 낫 추가). 체력 2 = 하트 1칸."
+ws["A2"] = "기준: 설화 속 동물들 2026-12-11 (신수 장비·사방신 진화 장비 외형 재설계 반영). 체력 2 = 하트 1칸."
 ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
@@ -911,6 +958,7 @@ guide = [("몬스터", f"몬스터 {len(ORDER)}종: 등급·성향·능력치·�
          ("아이템", f"아이템·블록 {len(irows)}종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
          ("제작법", f"조합법 {len(rrows)}개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, 간단한 총기모드 연동 포함)"),
+         ("신수 장비", "기린·사방신 무기와 입체 갑주: 무기 능력·모션·외형·방어 수치·재료, 사방신 진화 장비 외형"),
          ("상태 효과", "출혈·마비·기절·눈가림, 사방신 효과 규칙"),
          ("바이옴별 출현", "마크 1.21.11 바이옴 64개마다 나오는 몹·구조물, 빈 바이옴 표시와 추천")]
 for i, (a, b) in enumerate(guide):
