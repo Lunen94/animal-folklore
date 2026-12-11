@@ -246,11 +246,16 @@ def item_def(name, hand_model):
           "cases": [{"when": ["gui", "ground", "fixed"], "model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}}],
           "fallback": hand_model}})
 
+# 기린 지팡이: 3인칭에서 늘어뜨린 손에 곧게 세워 쥠 (tools/weapon_motion.py 로 맞춘 값)
+STAFF_HAND = dict(HANDHELD,
+                  thirdperson_righthand={"rotation": [-110, -180, -140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]},
+                  thirdperson_lefthand={"rotation": [-110, 180, 140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]})
+
 def write():
     palette().save(os.path.join(A, "textures/item/beast_weapon_palette.png"))
     for name, ic in preview("ICONS").items(): ic.save(os.path.join(A, "textures/item", name + ".png"))
     for name, fn in WEAPONS.items():
-        model3d(name, fn(), -45.0, HANDHELD)
+        model3d(name, fn(), -45.0, STAFF_HAND if name == "qilin_staff" else HANDHELD)
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)

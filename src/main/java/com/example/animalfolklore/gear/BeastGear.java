@@ -87,7 +87,11 @@ public final class BeastGear {
     }
 
     /** 기린 지팡이: 피해 16, 공격 속도 1.6. */
-    public static final DeferredItem<TooltipItem> QILIN_STAFF = weapon("qilin_staff", GearRegistry.QILIN_TOOL, 16.0, 1.6, 0.0);
+    public static final DeferredItem<TooltipItem> QILIN_STAFF = ModItems.ITEMS.registerItem("qilin_staff", p -> new TooltipItem(p, "qilin_staff", 1),
+            p -> p.sword(GearRegistry.QILIN_TOOL, (float) (16.0 - 1.0 - GearRegistry.QILIN_TOOL.attackDamageBonus()), (float) (1.6 - 4.0))
+                    .attributes(melee(16.0, 1.6, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    // 휘두르는 모습을 0.6초(12틱)로: 전용 휩쓸기 모션이 보이도록 (공격 속도는 그대로)
+                    .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
     /** 청룡 장창: 피해 12, 공격 속도 1.4, 닿는 거리 +1.5. */
     public static final DeferredItem<TooltipItem> AZURE_DRAGON_SPEAR = weapon("azure_dragon_spear", GearRegistry.DIVINE_TOOL, 12.0, 1.4, 1.5);
     /** 현무 전투망치: 피해 16, 공격 속도 0.9. */

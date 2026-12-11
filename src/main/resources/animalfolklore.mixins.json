@@ -7,7 +7,10 @@
     "JerMobTooltipMixin",
     "EntityShipCollisionMixin"
   ],
-  "client": [],
+  "client": [
+    "HumanoidModelMixin",
+    "ItemInHandLayerMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }
