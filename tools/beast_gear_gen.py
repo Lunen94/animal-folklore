@@ -519,13 +519,45 @@ def preview(path):
         out.alpha_composite(vermilion_bow(k).resize((96, 96), Image.NEAREST), (3 * 40 * S + 280, cols[0].height + 100 + k * 100))
     out.save(path)
 
+# 청룡 마법사 로브 아이콘 (사용자 그림 2026-12-11). 글자: B 파랑 D 짙은 파랑 S 은 T 옥빛 L 옥빛 밝게 K 얼굴 그늘 G 보석 O 테두리
+ROBE_ICONS = {
+    "helmet": ["................", "..S........S....", "..S........S....", "...S..TT..S.....", "...SBBTTBBS.....", "..TBBBBGBBBBT...",
+               ".TBSSSSSSSSBBT..", ".TBSKKKKKKSBBT..", ".TBSKKKKKKSBBT..", "..BSKKKKKKSBB...", "..BSKKKKKKSBB...", "..BSSKKKKSSBB...",
+               "...BBSSSSBBB....", "....BBBBBBB.....", "................", "................"],
+    "chestplate": ["................", "..BBBSS..SSBBB..", ".BBBBBSTTSBBBBB.", ".BBBBBBSSBBBBBB.", ".BBB.BTSSTB.BBB.", ".BBB.BTLLTB.BBB.",
+                   ".BBB.BTTTTB.BBB.", "BBBS.BTLLTB.SBBB", "BBBS.SSSGSS.SBBB", "SSSS.BTTTTB.SSSS", "TT...BTLLTB...TT", ".....BTTTTB.....",
+                   ".....BSTTSB.....", ".....SSSSSS.....", "................", "................"],
+    "leggings": ["................", "...SSSSSSSSSS...", "...BBBTTTTBBB...", "...BBBTLLTBBB...", "..BBBBTTTTBBBB..", "..BBBBTLLTBBBB..",
+                 "..BBBTTTTTTBBB..", "..BBBTLLLLTBBB..", ".BBBBB....BBBBB.", ".BBSBB....BBSBB.", ".BBBBB....BBBBB.", ".BBBBBB..BBBBBB.",
+                 "SSSSSSS..SSSSSSS", "................", "................", "................"],
+    "boots": ["................", "................", "................", "................", "..BBBB....BBBB..", "..BBBB....BBBB..",
+              "..SSSS....SSSS..", "..DDDD....DDDD..", "..DDDD....DDDD..", ".DDDDD...DDDDD..", "SSSSSD..SSSSSD..", "DDDDDD..DDDDDD..",
+              "................", "................", "................", "................"],
+}
+
+def robe_icon(piece):
+    p = P["azure_dragon"]
+    col = {"B": C("2456c8"), "D": C("163a8c"), "S": C("dfe4ec"), "T": C("3fe0c8"), "L": C("c0fff4"), "K": C("101830"), "G": C("3fe0c8")}
+    rows = ROBE_ICONS[piece]
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch in col: img.putpixel((x, y), col[ch])
+    src = img.copy()   # 어두운 테두리
+    for y in range(16):
+        for x in range(16):
+            if src.getpixel((x, y))[3]: continue
+            if any(0 <= x + dx < 16 and 0 <= y + dy < 16 and src.getpixel((x + dx, y + dy))[3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.putpixel((x, y), C("0e1a40"))
+    return img
+
 # ---------------------------------------------------------------- 저장
 def save():
     """갑주 아이템 그림만 (입은 모습은 tools/beast_armor3d.py, 무기는 tools/beast_weapon3d.py)."""
     T = os.path.join(A, "textures")
     for s in SETS:
         for piece in ("helmet", "chestplate", "leggings", "boots"):
-            icon(s, piece).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
+            (robe_icon(piece) if s == "azure_dragon" else icon(s, piece)).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
 
 if __name__ == "__main__":
     save()

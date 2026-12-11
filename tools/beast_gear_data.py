@@ -30,7 +30,7 @@ WEAPONS = {   # 아이템: (세트, 배치, 한국어, 영어, 설명 ko, en)
     "white_tiger_greatsword": ("white_tiger", [" M ", "M#M", " | "], "백호 대검", "White Tiger Greatsword", "피해 14 · 공격 속도 1.2", "14 damage · 1.2 attack speed"),
 }
 DESC = {"qilin": ("금빛 비늘에 옥과 구름, 가지 뿔을 단 기린의 갑주", "Qilin armor of golden scales, jade, clouds and branching antlers"),
-        "azure_dragon": ("푸른 비늘에 은 뿔, 어깨에 용머리를 얹은 청룡의 갑주", "Azure Dragon armor of blue scales, silver horns and dragon-head pauldrons"),
+        "azure_dragon": ("은 뿔과 옥빛 갈기의 두건, 옥빛 비늘을 두른 청룡 마법사의 로브", "Azure Dragon mage robes: a horned hood with jade mane and jade-scaled vestments"),
         "black_tortoise": ("검은 등갑에 금 테, 투구에 뱀이 똬리 튼 현무의 갑주", "Black Tortoise armor of dark shell plates, gold rims and a coiled serpent"),
         "vermilion": ("붉은 깃털이 겹겹이 타오르는 주작의 갑주", "Vermilion Bird armor of layered blazing feathers"),
         "white_tiger": ("흰 털에 검은 줄, 호랑이 머리 투구를 쓴 백호의 갑주", "White Tiger armor of striped white fur and a tiger-head helm")}

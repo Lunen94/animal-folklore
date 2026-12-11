@@ -1,5 +1,5 @@
 # 신수 갑주 5벌 (기린·청룡·현무·주작·백호): 입체 착용 모델 + 텍스처.
-# 외형 기준: mod-board art/armor/five-sacred-beast-armor-approved-2026-12-10.png (사용자 승인).
+# 외형 기준: mod-board art/armor/five-sacred-beast-armor-approved-2026-12-10.png (사용자 승인). 청룡만 2026-12-11 청룡 마법사 그림으로 교체.
 # 상자 목록 → (1) Java 모델 정의 BeastArmorModels.java  (2) 128×128 텍스처  (3) 미리보기 그림.
 # 부위: head/helm · body/chest · body/belt · right_arm/arm · left_arm/arm · right_leg/greave · right_leg/boot · left_leg/...
 # 모든 장식은 머리·몸통·팔·다리의 자식이라, 게임에서 플레이어 모델 자세를 그대로 따라 움직인다 (BeastArmorLayer).
@@ -42,6 +42,19 @@ def paint(s, mat, face, i, j, w, h):
         if jj == 2 and ii in (0, 3): return sh(mix(p["base"], p["dark"], 0.7), k)
         if jj == 0 and ii in (1, 2): return sh(mix(p["base"], p["light"], 0.45), k)
         return sh(p["base"], k)
+    if mat == "robe":         # 로브 천: 무늬 없이 위→아래 살짝 짙어짐
+        return sh(p["base"], 1.04 - 0.14 * (j / max(1, h - 1)))
+    if mat == "robe_d":
+        return sh(p["dark"], 1.04 - 0.1 * (j / max(1, h - 1)))
+    if mat == "robe_trim":    # 로브 자락: 가장자리 은 테
+        if i == 0 or i == w - 1 or j == h - 1: return p["white"]
+        return sh(p["base"], 1.02 - 0.12 * (j / max(1, h - 1)))
+    if mat in ("tscale", "tscale_trim"):   # 옥빛 비늘 (승인 그림의 가슴·자락)
+        if mat == "tscale_trim" and (i == 0 or i == w - 1 or j == h - 1): return p["white"]
+        row = j // 3; jj = j % 3; ii = (i + (2 if row % 2 else 0)) % 4
+        if jj == 2 and ii in (0, 3): return p["gem_d"]
+        if jj == 0 and ii in (1, 2): return p["gem_l"]
+        return sh(p["gem"], 1.04 - 0.12 * (j / max(1, h - 1)))
     if mat == "hex":          # 현무 등갑: 검은 칸에 금 테 (6×4 칸)
         row = j // 4; jj = j % 4; ii = (i + (3 if row % 2 else 0)) % 6
         if jj == 0 and 1 <= ii <= 4: return p["white_d"]
@@ -207,36 +220,64 @@ def qilin():
     return c
 
 def azure_dragon():
+    """청룡 마법사 (사용자 그림 2026-12-11): 뿔·갈기 달린 두건, 옥빛 비늘 가슴, 넓은 소매, 발목까지 내려오는 로브."""
     s = "azure_dragon"
-    c = base(s, "scale", "scale", "scale", "scale", "scale")
-    c += [
-        Cube("helm", -4.5, -8.6, -5.2, 9, 1, 1, "trim"), Cube("helm", -1, -9.5, -5.6, 2, 2, 1, "gemc"),
-        Cube("helm", -4.5, -4, -5.2, 1, 4, 1, "trim"), Cube("helm", 3.5, -4, -5.2, 1, 4, 1, "trim"),
-        Cube("helm", -0.5, -10.5, -3, 1, 2, 7, "light"),   # 볏 지느러미
-        Cube("helm", -0.5, -11.5, -1, 1, 1, 3, "gem"),
-        # 은 뿔: 뒤로 젖혀진 두 마디
-        S(Cube("helm", -0.5, -6, -0.5, 1, 6, 1, "trim", 0, pivot=(-3, -8.5, -1.5), rot=(-0.9, 0, -0.35), local=True)),
-        S(Cube("helm", -0.5, -5, -0.5, 1, 5, 1, "white_d", 0, pivot=(-4.2, -12.5, 2.2), rot=(-1.6, 0, -0.25), local=True)),
-        S(Cube("helm", -0.5, -2, -0.5, 1, 2, 1, "trim", 0, pivot=(-3.6, -11.5, 0.8), rot=(-0.2, 0, -0.9), local=True)),
-        # 옆 지느러미 (청록)
-        S(Cube("helm", -1, -4, -2, 1, 4, 5, "light", 0, pivot=(-5.2, -5, 0), rot=(0, -0.35, 0), local=True)),
-        # 가슴
-        Cube("chest", -4.5, -0.5, -3.2, 9, 2, 1, "trim"), Cube("chest", -1.5, 2, -3.6, 3, 3, 1, "gemc"),
-        Cube("chest", -2.5, 1.5, -3.3, 5, 4, 1, "trim"),
-        Cube("belt", -4.5, 8, -3.0, 9, 2, 6, "trim", 0.05), Cube("belt", -1.5, 7.5, -3.8, 3, 3, 1, "gemc"),
-        S(Cube("belt", -4.2, 10, -3.0, 4, 6, 1, "scale", 0, pivot=(-2, 10, -2.6), rot=(-0.08, 0, 0.1))),
-        Cube("belt", -4, 10, 2.1, 8, 6, 1, "scale"),
-        # 어깨: 용머리 어깨받이 (바깥을 보고 입을 벌림)
-        Cube("rarm", -5.4, -4.2, -3.6, 7, 4.6, 7.2, "scale"), Cube("rarm", -5.6, 0.4, -3.8, 7.4, 1, 7.6, "trim"),
-        Cube("rarm", -6.8, -4.4, -2.5, 3, 3, 5, "dragonhead", 0, pivot=(-4.5, -3, 0), rot=(0, 0, 0.15),
-             faces={"west": "dragonhead"}),
-        Cube("rarm", -9.4, -3.8, -1.8, 3, 1, 3.6, "light", 0, pivot=(-6.5, -3, 0), rot=(0, 0, 0.15)),   # 위턱
-        Cube("rarm", -9.0, -2.4, -1.6, 2.6, 1, 3.2, "gem", 0, pivot=(-6.5, -3, 0), rot=(0, 0, -0.1)),    # 아래턱
-        Cube("rarm", -6, -6.2, -1.8, 1, 3, 1, "trim", 0, pivot=(-5, -4.5, -1.3), rot=(0.6, 0, 0.5)),
-        Cube("rarm", -6, -6.2, 0.8, 1, 3, 1, "trim", 0, pivot=(-5, -4.5, 1.3), rot=(0.6, 0, 0.5)),
-        Cube("rarm", -3.6, 6, -2.6, 5.2, 4, 5.2, "trim"), Cube("rarm", -3.7, 7, -2.7, 5.4, 2, 5.4, "scale"),
-        Cube("rgreave", -2.5, 3, -3.0, 5, 3, 1, "trim"), Cube("rgreave", -1, 3.5, -3.4, 2, 2, 1, "gemc"),
-        Cube("rboot", -2.4, 6.5, -2.6, 4.8, 1, 5.2, "trim"), Cube("rboot", -2.6, 10, -3.4, 5.2, 2, 1.4, "trim"),
+    def hood_face(face, i, j, w, h):   # 두건 앞: 얼굴 자리를 크게 비운다
+        if face == "north" and 1 <= i <= w - 2 and 2 <= j <= h - 1: return "none"
+        return None
+    c = [
+        # ---- 두건: 머리보다 크게, 얼굴은 트이고 둘레에 은 테
+        Cube("helm", -4, -8, -4, 8, 8, 8, "robe", 1.25, front=hood_face),
+        Cube("helm", -5.4, -9.6, -5.5, 10.8, 1.2, 1, "trim"),                       # 이마 테
+        S(Cube("helm", -5.4, -8.6, -5.5, 1.2, 8.8, 1, "trim")),                     # 얼굴 옆 테
+        Cube("helm", -1.1, -11.2, -5.9, 2.2, 2.2, 0.8, "gemc", 0, pivot=(0, -10.1, -5.5), rot=(0, 0, 0.785)),   # 이마 마름모 보석
+        Cube("helm", -4.5, -8.4, 4.6, 9, 10.5, 1.4, "robe"),                        # 뒤로 처진 두건 자락
+        S(Cube("helm", -6.2, -6.5, -2.5, 1, 4, 3, "trim", 0, pivot=(-5.7, -4.5, -1), rot=(0, 0, 0))),    # 귀 옆 구름 장식
+        S(Cube("helm", -6.4, -5.5, -1.5, 1, 2, 1.2, "robe_d")),
+        # 은 뿔: 정수리 양쪽에서 뒤로 젖혀 올라감
+        S(Cube("helm", -0.7, -6, -0.7, 1.4, 6, 1.4, "trim", 0, pivot=(-2.6, -9.2, 0.5), rot=(-0.5, 0, -0.18), local=True)),
+        S(Cube("helm", -0.5, -4, -0.5, 1, 4, 1, "white_d", 0, pivot=(-2.9, -14.2, 3.4), rot=(-1.25, 0, -0.12), local=True)),
+        S(Cube("helm", -0.5, -2.2, -0.5, 1, 2.2, 1, "trim", 0, pivot=(-2.8, -12.4, 1.7), rot=(0.3, 0, -0.7), local=True)),
+        # 정수리~뒤통수 옥빛 갈기 (톱니)
+        Cube("helm", -0.6, -11.6, -1.5, 1.2, 2.4, 2.6, "light", 0, pivot=(0, -9.4, 0), rot=(-0.3, 0, 0)),
+        Cube("helm", -0.6, -11.2, 1.6, 1.2, 2.4, 2.6, "light", 0, pivot=(0, -9.4, 2.8), rot=(-0.6, 0, 0)),
+        Cube("helm", -0.6, -8.8, 4.8, 1.2, 2.6, 2.6, "gem", 0, pivot=(0, -7.5, 5.8), rot=(-1.0, 0, 0)),
+        Cube("helm", -0.6, -5.0, 5.6, 1.2, 2.6, 2.2, "light", 0, pivot=(0, -4, 6.2), rot=(-1.3, 0, 0)),
+        # 옆 갈기: 두건 양옆 뒤쪽으로 뻗는 옥빛 비늘 깃 세 겹
+        S(Cube("helm", -1, -1, 0, 1, 2.2, 4.5, "light", 0, pivot=(-5.6, -7.6, 1.5), rot=(0.2, -0.5, 0), local=True)),
+        S(Cube("helm", -1, -1, 0, 1, 2.2, 5, "gem", 0, pivot=(-5.6, -5.4, 2), rot=(0, -0.55, 0), local=True)),
+        S(Cube("helm", -1, -1, 0, 1, 2.2, 4.5, "light", 0, pivot=(-5.6, -3.2, 2), rot=(-0.2, -0.5, 0), local=True)),
+        # ---- 몸통: 옥빛 비늘 가슴, 은 V 깃, 허리띠 + 마름모 보석
+        Cube("chest", -4, 0, -2, 8, 12, 4, "robe", 1.05),
+        Cube("chest", -3.2, 0.5, -3.2, 6.4, 7.4, 1, "tscale"),
+        S(Cube("chest", -0.6, 0, -0.5, 1.2, 8.2, 1, "trim", 0, pivot=(-3.6, -0.6, -3.3), rot=(0, 0, -0.42), local=True)),   # V 깃
+        Cube("chest", -4.4, -1.0, -3.4, 8.8, 1.2, 6.8, "trim"),                      # 목 둘레
+        Cube("chest", -5.4, 8.2, -3.3, 10.8, 1.8, 6.6, "trim"),                      # 허리띠
+        Cube("chest", -1.3, 7.6, -4.3, 2.6, 2.6, 1, "gemc", 0, pivot=(0, 8.9, -3.8), rot=(0, 0, 0.785)),
+        # 앞뒤 늘어진 자락 (허리 아래)
+        Cube("belt", -2.2, 10, -3.4, 4.4, 9, 1, "tscale_trim"),
+        Cube("belt", -3.2, 10, 2.4, 6.4, 10, 1, "robe_trim"),
+        Cube("belt", -0.5, 12.5, 3.3, 1, 3.2, 0.4, "gem", 0, pivot=(0, 14, 3.5), rot=(0, 0, 0.35)),   # 뒷자락 번개 (도드라진 한 줄)
+        Cube("belt", -0.5, 15.2, 3.3, 1, 3.2, 0.4, "gem", 0, pivot=(0, 16.8, 3.5), rot=(0, 0, -0.35)),
+        Cube("belt", -0.8, 18.6, 3.3, 1.6, 1.6, 0.5, "gemc", 0, pivot=(0, 19.4, 3.5), rot=(0, 0, 0.785)),
+        # ---- 팔: 어깨 망토 + 은 테, 팔꿈치부터 넓게 벌어지는 소매
+        Cube("rarm", -3, -2, -2, 4, 12, 4, "robe", 1.0),
+        Cube("rarm", -4.6, -3.4, -3.4, 6.2, 3.4, 6.8, "robe"),                       # 어깨 망토
+        Cube("rarm", -4.8, -0.4, -3.6, 6.6, 1.0, 7.2, "trim"),
+        Cube("rarm", -4.4, 0.6, -3.2, 2.2, 2.6, 6.4, "gem", 0, pivot=(-3.3, 0.6, 0), rot=(0, 0, 0.2)),   # 망토 아래 옥빛 깃
+        Cube("rarm", -4.4, 4, -3.6, 6.4, 6, 7.2, "robe", 0, pivot=(-1, 4, 0), rot=(0, 0, 0.12)),         # 넓은 소매
+        Cube("rarm", -4.7, 9.6, -3.9, 7.0, 1.2, 7.8, "trim", 0, pivot=(-1, 4, 0), rot=(0, 0, 0.12)),     # 소매 끝 은 테
+        Cube("rarm", -5.2, 5.4, -1.6, 0.6, 2.6, 3.2, "trim", 0, pivot=(-1, 4, 0), rot=(0, 0, 0.12)),     # 소매 바깥 구름 장식
+        Cube("rarm", -5.3, 6.2, -0.8, 0.6, 1.0, 1.6, "gem", 0, pivot=(-1, 4, 0), rot=(0, 0, 0.12)),
+        # ---- 다리: 발목까지 퍼지는 로브 자락 (다리를 따라 움직임) + 아래 은 테·구름
+        Cube("rgreave", -3.0, -1.5, -3.0, 5.2, 12.2, 6.0, "robe", 0, pivot=(0, -1.5, 0), rot=(0, 0, 0.07)),
+        Cube("rgreave", -3.3, 9.4, -3.3, 5.8, 1.4, 6.6, "trim", 0, pivot=(0, -1.5, 0), rot=(0, 0, 0.07)),
+        Cube("rgreave", -3.6, 5.8, -1.4, 0.6, 2.4, 2.8, "trim", 0, pivot=(0, -1.5, 0), rot=(0, 0, 0.07)),  # 옆 구름
+        Cube("rgreave", -1.6, 5.8, -3.6, 2.6, 2.4, 0.6, "trim", 0, pivot=(0, -1.5, 0), rot=(0, 0, 0.07)),  # 앞 구름
+        Cube("rgreave", -3.1, 1.0, -3.4, 2.0, 5.0, 1.0, "gem", 0, pivot=(0, -1.5, 0), rot=(0, 0, 0.07)),  # 앞 옥 비늘 깃
+        # ---- 신발: 푸른 신 + 은 띠·코
+        Cube("rboot", -2, 7, -2, 4, 5, 4, "robe_d", 1.0),
+        Cube("rboot", -2.5, 9.2, -2.9, 5, 1, 5.8, "trim"), Cube("rboot", -2.4, 10.6, -3.6, 4.8, 1.4, 1.2, "trim"),
     ]
     return c
 
