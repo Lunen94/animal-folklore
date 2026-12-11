@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 지팡이·현무 전투망치·주작 활·백호 대검).
+ * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 지팡이·현무 전투망치·주작 활·백호 클로).
  * 일반 제작법: 그 신수의 드롭 재료 + 진기 (data/animalfolklore/recipe/*_guard_*.json, tools/beast_gear_data.py).
  * 입은 모습은 바닐라 평면 방어구 대신 입체 모델 (gear/client/BeastArmorLayer): 장비 자산은 빈 층이라 바닐라는 아무것도 그리지 않는다.
  * 특수 능력·세트 효과는 아직 없음 (사용자 결정 대기). 기존 진화 장비(GearRegistry)와는 따로.
@@ -111,8 +111,11 @@ public final class BeastGear {
             p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (16.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (0.9 - 4.0))
                     .attributes(melee(16.0, 0.9, 0.0)).fireResistant().rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 17)));
-    /** 백호 대검: 피해 14, 공격 속도 1.2. */
-    public static final DeferredItem<TooltipItem> WHITE_TIGER_GREATSWORD = weapon("white_tiger_greatsword", GearRegistry.DIVINE_TOOL, 14.0, 1.2, 0.0);
+    /** 백호 클로: 짧고 빠른 주먹. 피해 9, 공격 속도 2.0, 휘두르기 0.3초. */
+    public static final DeferredItem<TooltipItem> WHITE_TIGER_CLAWS = ModItems.ITEMS.registerItem("white_tiger_claws", p -> new TooltipItem(p, "white_tiger_claws", 1),
+            p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (9.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (2.0 - 4.0))
+                    .attributes(melee(9.0, 2.0, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 6)));
     /** 주작 활: 화살 피해 1.5배, 쏜 화살에 불이 붙는다. 내구 2000. */
     public static final DeferredItem<VermilionBow> VERMILION_BOW = ModItems.ITEMS.registerItem("vermilion_bow",
             VermilionBow::new, p -> p.durability(2000).fireResistant().rarity(Rarity.EPIC)
@@ -142,7 +145,7 @@ public final class BeastGear {
     public static List<DeferredItem<? extends Item>> all() {
         var list = new java.util.ArrayList<DeferredItem<? extends Item>>();
         for (int s = 0; s < 5; s++) for (int t = 0; t < 4; t++) list.add(ARMOR[s][t]);
-        list.addAll(List.of(QILIN_STAFF, AZURE_DRAGON_STAFF, BLACK_TORTOISE_HAMMER, VERMILION_BOW, WHITE_TIGER_GREATSWORD));
+        list.addAll(List.of(QILIN_STAFF, AZURE_DRAGON_STAFF, BLACK_TORTOISE_HAMMER, VERMILION_BOW, WHITE_TIGER_CLAWS));
         return list;
     }
 

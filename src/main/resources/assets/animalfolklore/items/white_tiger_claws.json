@@ -11,13 +11,13 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "animalfolklore:item/white_tiger_greatsword"
+          "model": "animalfolklore:item/white_tiger_claws"
         }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "animalfolklore:item/white_tiger_greatsword_3d"
+      "model": "animalfolklore:item/white_tiger_claws_3d"
     }
   }
 }

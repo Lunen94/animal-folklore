@@ -95,10 +95,19 @@ HAMMER_KEYS = [
     (1.00, IDLE, None),
 ]
 
+# 백호 클로: 짧고 빠른 주먹 (살짝 당김 → 몸을 틀며 곧게 내지름 → 거둠). 발톱은 팔 끝 방향이라 손목은 돌리지 않는다.
+PUNCH_KEYS = [
+    (0.00, IDLE, None),
+    (0.25, {"ax": -0.95, "ay": 0.1, "az": 0.15, "by": 0.25, "lx": -0.9, "lz": 0.25}, None),      # 살짝 당김 (반대 손은 막기)
+    (0.50, {"ax": -1.62, "ay": 0.12, "az": 0.0, "by": -0.4, "lx": -1.05, "lz": 0.3}, None),     # 곧게 내지름
+    (0.75, {"ax": -1.15, "ay": 0.05, "az": 0.05, "by": -0.15, "lx": -0.9, "lz": 0.25}, None),   # 거둠
+    (1.00, IDLE, None),
+]
+
 def hand_frame(k):
     by = k["by"]
     arm = ENTITY @ part(-5 * math.cos(by), 2, 5 * math.sin(by), k["ax"], k["ay"] + by, k["az"])
-    return arm @ Rx(-math.pi / 2) @ Ry(math.pi) @ T(-1 / 16, 0.125, -0.625)
+    return arm @ Rx(-math.pi / 2) @ Ry(math.pi) @ T(1 / 16, 0.125, -0.625)
 
 def solve_wrist(keys, display, item_axis):
     """장면마다 지팡이 끝 방향이 맞는 손목 회전 (앞 장면과 가장 가까운 해)."""
@@ -163,7 +172,7 @@ def scene(pose, display, item_boxes, item_total, view_yaw):
         for f in box_faces(M @ Sc(1 / 16, 1 / 16, 1 / 16), *b):
             polys.append((f, col))
     # 손에 든 아이템
-    H = mats["right_arm"] @ Rx(-math.pi / 2) @ Ry(math.pi) @ T(-1 / 16, 0.125, -0.625) @ m_from_q(np.array(pose["wq"]))
+    H = mats["right_arm"] @ Rx(-math.pi / 2) @ Ry(math.pi) @ T(1 / 16, 0.125, -0.625) @ m_from_q(np.array(pose["wq"]))
     tr = display["thirdperson_righthand"]
     rx, ry, rz = [math.radians(v) for v in tr["rotation"]]
     s = tr["scale"]
@@ -237,7 +246,13 @@ def sheet(path, display, boxes, total, posefn, times, yaws=(0.0, 0.9)):
     for i, t in enumerate(times): d.text((i * 520 + 10, 10), "idle" if t is None else f"t={t:.2f}", fill=(0, 0, 0))
     out.save(path)
 
-if __name__ == "__main__" and "--hammer" in sys.argv:
+def pose_punch(t):
+    return keyframes(solve_wrist(PUNCH_KEYS, HAMMER_DISPLAY, STAFF_AXIS), t) if t is not None else dict(IDLE, wq=np.array([0.0, 0.0, 0.0, 1.0]))
+
+if __name__ == "__main__" and "--punch" in sys.argv:
+    cd = W.CLAW_HAND
+    sheet(sys.argv[1], cd, W.tiger_claws(), 0.0, pose_punch, [None, 0.25, 0.5, 0.75], yaws=(0.0, 1.4, 0.6))
+elif __name__ == "__main__" and "--hammer" in sys.argv:
     sheet(sys.argv[1], HAMMER_DISPLAY, W.tortoise_hammer(), -45.0, pose_hammer, [None, 0.15, 0.30, 0.48, 0.60, 0.72, 0.88], yaws=(1.4, 0.5))
 elif __name__ == "__main__" and "--java" not in sys.argv:
     disp = json.load(open(os.path.join(ROOT, "src/main/resources/assets/animalfolklore/models/item/qilin_staff_3d.json")))["display"]
@@ -261,6 +276,8 @@ def emit_java(path):
     table("STAFF", keys)
     L.append("    // 현무 전투망치: 몬헌 해머식 — 두 손으로 머리 뒤로 들어 올림 → 앞으로 크게 내려찍음 → 버팀")
     table("HAMMER", solve_wrist(HAMMER_KEYS, HAMMER_DISPLAY, STAFF_AXIS))
+    L.append("    // 백호 클로: 짧고 빠른 주먹 — 살짝 당김 → 몸을 틀며 곧게 내지름 → 거둠")
+    table("PUNCH", solve_wrist(PUNCH_KEYS, HAMMER_DISPLAY, STAFF_AXIS))
     L.append("}")
     open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 

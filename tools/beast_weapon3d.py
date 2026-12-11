@@ -1,4 +1,4 @@
-# 신수 무기 5종 입체 아이템 모델 (기린 지팡이 · 청룡 지팡이 · 현무 전투망치 · 주작 활 · 백호 대검).
+# 신수 무기 5종 입체 아이템 모델 (기린 지팡이 · 청룡 지팡이 · 현무 전투망치 · 주작 활 · 백호 클로).
 # 외형 기준: 사용자 첨부 무기 그림 (2026-12-10). 손에 들면 입체, 가방(인벤토리)·바닥·액자에서는 2D 그림.
 # 무기 좌표: 세운 상태 (아래 자루 → 위 머리), 손잡이 = (8, 1.6, 8). 통째로 z축 -45° 돌려 바닐라 검 그림처럼 오른쪽 위를 향하게 한다.
 # 활: 활대가 세로(y), 볼록한 쪽이 +x, 통째로 +45° 돌려 바닐라 활 그림과 같은 방향.
@@ -126,26 +126,33 @@ def dragon_staff():
     return L
 
 def tortoise_hammer():
+    """현무 전투망치 (사용자 그림 2026-12-11 '현무 중갑전사'): 긴 검은 자루(청동 띠·옥빛 줄), 가로로 누운 등갑 통 머리
+    (팔각 단면, 청동 끝 테 + 옥빛 육각 끝면, 가운데 청동 뇌문 띠), 머리 위에 똬리 틀고 고개 든 뱀."""
     L = []
-    L += [B(8, -6.5, 8, 3.0, 2.4, 3.0, "shell"), B(8, -6.0, 8, 3.2, 1.4, 3.2, "sea_d"), B(8, -4.0, 8, 2.0, 0.8, 2.0, "bronze")]   # 자루 끝 등갑 고리
-    L += [B(8, -3.4, 8, 1.6, 15, 1.6, "shell_d")]
-    for y in (0.5, 4.5, 9.5):
-        L.append(B(8, y, 8, 2.0, 1.0, 2.0, "bronze" if y != 4.5 else "sea"))
-    # 자루를 감은 뱀
-    for k in range(5):
-        s = -1 if k % 2 == 0 else 1
-        L.append(B(8 + s * 1.1, 1.8 + k * 1.8, 8 + s * 0.3, 1.2, 1.6, 1.4, "sea" if k % 2 else "shell"))
-    # 머리: 가운데 금 고리 + 양쪽 둥근 등갑 덩이 (가로로 넓게)
-    L += [B(8, 11.0, 8, 4.0, 6.0, 4.0, "bronze"), B(8, 12.0, 7.5, 3.0, 4.0, 4.0, "shell"), B(8, 13.2, 5.4, 1.8, 1.8, 0.4, "sea")]
-    for s in (-1, 1):
-        L.append(B(8 + s * 4.8, 10.6, 8, 5.4, 6.8, 5.4, "shell"))
-        L.append(B(8 + s * 4.8, 10.2, 8, 4.2, 7.6, 4.2, "shell_l"))
-        L.append(B(8 + s * 7.6, 11.6, 8, 0.4, 4.8, 3.6, "bronze"))       # 끝면 테
-        for dy in (0, 3.4):                                               # 등갑 금 테 (가로 띠)
-            L.append(B(8 + s * 4.8, 11.4 + dy, 8, 5.6, 0.5, 5.6, "bronze"))
-        L.append(B(8 + s * 4.8, 10.6, 8, 0.5, 6.8, 5.6, "bronze"))
-    # 머리 위에서 고개를 든 뱀
-    L += [B(8, 17.0, 8, 1.4, 2.6, 1.4, "shell"), B(8, 19.4, 7.4, 1.4, 1.4, 2.6, "shell"), B(8, 19.6, 6.0, 1.6, 1.2, 1.2, "sea"), B(8, 20.2, 5.6, 0.4, 0.4, 0.4, "teal_l")]
+    L += [B(8, -8.0, 8, 2.4, 1.4, 2.4, "bronze"), B(8, -8.6, 8, 1.6, 0.8, 1.6, "shell")]          # 자루 끝
+    L += [B(8, -6.6, 8, 1.8, 18.0, 1.8, "shell_d")]                                              # 검은 자루
+    for y in (-5.6, 1.6, 8.6):
+        L.append(B(8, y, 8, 2.3, 0.9, 2.3, "bronze"))
+    for y0, y1 in ((-4.4, 0.8), (2.8, 7.6)):                                                     # 옥빛 줄 (앞·뒤)
+        L.append(Box(7.7, y0, 6.95, 0.6, y1 - y0, 0.2, "sea")); L.append(Box(7.7, y0, 8.85, 0.6, y1 - y0, 0.2, "sea"))
+    L += [B(8, 10.0, 8, 3.0, 1.2, 3.0, "bronze")]                                                # 머리 받침
+    # 머리: 가로 등갑 통 두 개 (팔각 단면 = 두 상자 교차) + 가운데 청동 띠
+    L += [Box(6.2, 11.0, 4.6, 3.6, 7.6, 6.8, "bronze"), Box(6.2, 11.4, 4.2, 3.6, 6.8, 7.6, "bronze"),
+          Box(7.4, 13.6, 4.0, 1.2, 2.4, 0.3, "sea"), Box(7.4, 13.6, 11.7, 1.2, 2.4, 0.3, "sea")]          # 뇌문 자리
+    for x0 in (0.0, 9.8):
+        L += [Box(x0, 11.2, 4.6, 6.2, 7.2, 6.8, "shell"), Box(x0, 11.6, 4.2, 6.2, 6.4, 7.6, "shell"),
+              Box(x0 + 2.7, 11.0, 4.4, 0.8, 7.6, 7.2, "bronze")]                                    # 통 가운데 청동 테
+    for xe, sd in ((-0.5, -1), (16.0, 1)):                                                        # 끝면: 청동 테 + 옥빛 육각
+        L += [Box(xe, 11.6, 4.6, 0.5, 6.4, 6.8, "bronze"), Box(xe, 12.0, 4.2, 0.5, 5.6, 7.6, "bronze"),
+              Box(xe + (-0.15 if sd < 0 else 0.15), 12.6, 5.6, 0.5, 4.4, 4.8, "shell_l")]
+        xs = xe + (-0.3 if sd < 0 else 0.3)
+        L += [Box(xs, 13.2, 6.2, 0.5, 0.4, 3.6, "sea"), Box(xs, 16.0, 6.2, 0.5, 0.4, 3.6, "sea"),
+              Box(xs, 13.2, 6.2, 0.5, 3.2, 0.4, "sea"), Box(xs, 13.2, 9.4, 0.5, 3.2, 0.4, "sea")]
+    # 머리 위 뱀: 똬리 → 고개 들어 앞을 봄 (옥빛 눈)
+    L += [Box(5.0, 18.6, 6.2, 6.0, 1.2, 3.6, "shell"), Box(6.0, 19.6, 6.8, 4.0, 1.2, 2.4, "shell"),
+          Box(7.4, 20.6, 7.3, 1.4, 3.0, 1.4, "shell"), Box(6.4, 23.2, 7.2, 2.6, 1.4, 1.6, "shell"),
+          Box(4.8, 23.0, 7.1, 1.8, 1.6, 1.8, "shell_l"), Box(4.6, 23.9, 6.9, 0.5, 0.5, 0.3, "teal_l"),
+          Box(4.6, 23.9, 8.8, 0.5, 0.5, 0.3, "teal_l"), Box(5.4, 20.0, 6.0, 1.0, 0.4, 0.3, "sea")]
     return L
 
 def tiger_greatsword():
@@ -162,6 +169,25 @@ def tiger_greatsword():
     for k, y in enumerate((6.0, 8.6, 11.2, 13.8, 16.4)):   # 칼날의 검은 줄 (양면)
         w = 2.6 if k % 2 == 0 else 3.2
         L.append(B(8 - 0.4 + (k % 2) * 0.8, y, 8, w, 0.8, 1.15, "ink", rot=22.5 * (1 if k % 2 else -1), pivot=(8, y + 0.4, 8)))
+    return L
+
+def tiger_claws():
+    """백호 클로 (사용자 그림 2026-12-11): 주먹을 감싸는 검은 장갑 + 흰 털 손목 + 손등(바깥) 백호 얼굴 판 + 은 손마디 + 은 갈고리 발톱 셋.
+    세운 좌표: 주먹 가운데 (8, 3, 8), 발톱이 +y (팔 끝 방향), 손등(바깥) = -x."""
+    L = []
+    L += [B(8, 0.6, 8, 5.0, 5.0, 5.0, "grip"),                                        # 장갑
+          B(8, -2.4, 8, 6.6, 3.0, 6.6, "white"), B(8, -2.9, 8, 6.0, 0.6, 6.0, "white_d")]   # 흰 털 손목
+    # 손등 백호 얼굴 판 (바깥 -x): 이마는 손목 쪽, 입은 손마디 쪽
+    L += [Box(4.7, 0.9, 5.7, 0.9, 4.6, 4.6, "white"),
+          Box(4.4, 1.6, 6.3, 0.4, 0.6, 1.0, "yellow"), Box(4.4, 1.6, 8.7, 0.4, 0.6, 1.0, "yellow"),     # 금빛 눈
+          Box(4.4, 2.9, 7.5, 0.4, 0.8, 1.0, "ink"),                                                    # 코
+          Box(4.4, 4.0, 6.6, 0.4, 0.5, 2.8, "ink"),                                                    # 입
+          Box(4.5, 0.9, 5.8, 0.3, 0.5, 1.2, "ink"), Box(4.5, 0.9, 9.0, 0.3, 0.5, 1.2, "ink"),          # 이마 줄
+          Box(4.3, 0.2, 5.6, 1.0, 1.0, 1.0, "white"), Box(4.3, 0.2, 9.4, 1.0, 1.0, 1.0, "white")]       # 귀
+    L += [B(8, 5.6, 8, 5.4, 1.0, 5.4, "steel")]                                        # 은 손마디
+    for z in (6.3, 8.0, 9.7):                                                          # 갈고리 발톱: 곧게 → 손바닥 쪽(+x)으로 휨
+        L.append(Box(7.2, 6.6, z - 0.45, 0.9, 5.0, 0.9, "steel"))
+        L.append(Box(7.25, 11.4, z - 0.4, 0.8, 3.4, 0.8, "steel_d", rot=-22.5, pivot=(7.65, 11.4, z)))
     return L
 
 def bow(stage):
@@ -213,7 +239,7 @@ def hand_bow(stage):
     return mirror(bow(stage))
 
 WEAPONS = {"qilin_staff": qilin_staff, "azure_dragon_staff": dragon_staff, "black_tortoise_hammer": tortoise_hammer,
-           "white_tiger_greatsword": tiger_greatsword}
+           "white_tiger_claws": tiger_claws}
 
 # ---------------------------------------------------------------- JSON (통째 회전과 상자 회전을 하나로 합침)
 def compose(box, total_angle, origin):
@@ -294,6 +320,13 @@ def item_def(name, hand_model):
           "cases": [{"when": ["gui", "ground", "fixed"], "model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}}],
           "fallback": hand_model}})
 
+# 백호 클로: 주먹을 감싸게 (tools/weapon_motion.py 와 같은 손 계산으로 구한 값). 1인칭은 발톱이 앞, 손등이 위.
+CLAW_HAND = dict(HANDHELD,
+                 thirdperson_righthand={"rotation": [90, 0, 180], "translation": [0, -2, -3], "scale": [1, 1, 1]},
+                 thirdperson_lefthand={"rotation": [-90, 0, 0], "translation": [0, -2, -3], "scale": [1, 1, 1]},
+                 firstperson_righthand={"rotation": [-90, 180, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]},
+                 firstperson_lefthand={"rotation": [-90, 180, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]})
+
 # 기린 지팡이: 3인칭에서 늘어뜨린 손에 곧게 세워 쥠 (tools/weapon_motion.py 로 맞춘 값)
 STAFF_HAND = dict(HANDHELD,
                   thirdperson_righthand={"rotation": [-110, -180, -140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]},
@@ -303,7 +336,10 @@ def write():
     palette().save(os.path.join(A, "textures/item/beast_weapon_palette.png"))
     for name, ic in preview("ICONS").items(): ic.save(os.path.join(A, "textures/item", name + ".png"))
     for name, fn in WEAPONS.items():
-        model3d(name, fn(), -45.0, STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
+        if name == "white_tiger_claws":
+            model3d(name, fn(), 0.0, CLAW_HAND)
+        else:
+            model3d(name, fn(), -45.0, STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
@@ -367,7 +403,8 @@ def preview(path):
     if path == "ICONS":
         out = {}
         for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None))]:
-            img = draw(fn(), 45.0 if name == "vermilion_bow" else -45.0, yaw=0.0001, bg=(0, 0, 0, 0))
+            yaw = 1.3 if name == "white_tiger_claws" else 0.0001     # 클로: 손등 호랑이 얼굴이 보이게
+            img = draw(fn(), 45.0 if name == "vermilion_bow" else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
             bb = img.getbbox(); img = img.crop(bb)
             side = max(img.width, img.height); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
             small = sq.resize((30, 30), Image.LANCZOS)

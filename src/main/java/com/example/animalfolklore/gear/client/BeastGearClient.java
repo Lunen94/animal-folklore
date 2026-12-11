@@ -32,7 +32,7 @@ public final class BeastGearClient {
                                                    float partialTick, float equipProcess, float swingProcess) {
                 return WeaponMotion.firstPerson(pose, arm, stack, equipProcess, swingProcess);
             }
-        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get(), BeastGear.BLACK_TORTOISE_HAMMER.get());
+        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get(), BeastGear.BLACK_TORTOISE_HAMMER.get(), BeastGear.WHITE_TIGER_CLAWS.get());
     }
 
     @SubscribeEvent

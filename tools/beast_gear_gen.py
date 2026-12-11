@@ -611,13 +611,43 @@ def archer_icon(piece):
                 img.putpixel((x, y), C("2a0a0e"))
     return img
 
+# 백호 무투가 아이콘 (사용자 그림 2026-12-11). W 흰 도복 S 그늘 K 검정 P 분홍 Y 금 M 은 F 털
+GI_ICONS = {
+    "helmet": ["................", "...WW......WW...", "...WPW....WPW...", "..WWWWWWWWWWWW..", "..WKKWWYYWWKKW..", "..WWWKWYYWKWWW..",
+               "..KWWWWWWWWWWK..", "................", "................", "................", "................", "................",
+               "................", "................", "................", "................"],
+    "chestplate": ["................", ".MMFFFFFFFFFMM..", "MMMWKWWWWKWWMMM.", "MMWWWKWWKWWWWMM.", ".WWWWWKKWWWWWW..", ".WWW.WWKWWW.WWW.",
+                   ".KKK.WKWWWW.KKK.", ".WWW.WWWWWW.WWW.", ".....KKKKKK.....", ".....WWKKWW.....", ".....WWKKWW.....", ".....WSWWSW.....",
+                   "................", "................", "................", "................"],
+    "leggings": ["................", "...WWWWWWWWWW...", "...KKKKKKKKKK...", "...KKKK..KKKK...", "...KKKK..KKKK...", "...MMMK..KMMM...",
+                 "...MMMK..KMMM...", "...KKKK..KKKK...", "...KKKK..KKKK...", "...KKKK..KKKK...", "................", "................",
+                 "................", "................", "................", "................"],
+    "boots": ["................", "................", "................", "................", "..WWWW....WWWW..", "..WWWW....WWWW..",
+              "..SSSS....SSSS..", "..WWWW....WWWW..", ".KKKKK...KKKKK..", "WKKKKK..WKKKKK..", "................", "................",
+              "................", "................", "................", "................"],
+}
+
+def gi_icon(piece):
+    col = {"W": C("f4f3ef"), "S": C("c4c1b8"), "K": C("1c1c22"), "P": C("e8a0a0"), "Y": C("e8c030"), "M": C("b4b9c4"), "F": C("ffffff")}
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, r in enumerate(GI_ICONS[piece]):
+        for x, ch in enumerate(r):
+            if ch in col: img.putpixel((x, y), col[ch])
+    src = img.copy()
+    for y in range(16):
+        for x in range(16):
+            if src.getpixel((x, y))[3]: continue
+            if any(0 <= x + dx < 16 and 0 <= y + dy < 16 and src.getpixel((x + dx, y + dy))[3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img.putpixel((x, y), C("3a3a40"))
+    return img
+
 # ---------------------------------------------------------------- 저장
 def save():
     """갑주 아이템 그림만 (입은 모습은 tools/beast_armor3d.py, 무기는 tools/beast_weapon3d.py)."""
     T = os.path.join(A, "textures")
     for s in SETS:
         for piece in ("helmet", "chestplate", "leggings", "boots"):
-            (robe_icon(piece) if s == "azure_dragon" else plate_icon(piece) if s == "black_tortoise" else archer_icon(piece) if s == "vermilion" else icon(s, piece)).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
+            (robe_icon(piece) if s == "azure_dragon" else plate_icon(piece) if s == "black_tortoise" else archer_icon(piece) if s == "vermilion" else gi_icon(piece)).save(os.path.join(T, "item", f"{s}_guard_{piece}.png"))
 
 if __name__ == "__main__":
     save()

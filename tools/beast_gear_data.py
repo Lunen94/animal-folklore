@@ -27,13 +27,13 @@ WEAPONS = {   # 아이템: (세트, 배치, 한국어, 영어, 설명 ko, en)
     "azure_dragon_staff": ("azure_dragon", ["M#M", " M ", " | "], "청룡 지팡이", "Azure Dragon Staff", "여의주로 번개를 부리는 지팡이 (직접 때리지 않는다)", "A staff whose dragon pearl commands lightning (it never strikes directly)"),
     "black_tortoise_hammer": ("black_tortoise", ["MMM", "M#M", " | "], "현무 전투망치", "Black Tortoise War Hammer", "피해 16 · 공격 속도 0.9", "16 damage · 0.9 attack speed"),
     "vermilion_bow": ("vermilion", [" M~", "# ~", " M~"], "주작 활", "Vermilion Bow", "화살 피해 1.5배, 쏜 화살에 불이 붙는다", "Arrows deal 1.5x damage and are set on fire"),
-    "white_tiger_greatsword": ("white_tiger", [" M ", "M#M", " | "], "백호 대검", "White Tiger Greatsword", "피해 14 · 공격 속도 1.2", "14 damage · 1.2 attack speed"),
+    "white_tiger_claws": ("white_tiger", ["M M", "M#M", " M "], "백호 클로", "White Tiger Claws", "짧고 빠른 주먹 공격 · 피해 9 · 공격 속도 2.0", "Short, fast punches · 9 damage · 2.0 attack speed"),
 }
 DESC = {"qilin": ("금빛 비늘에 옥과 구름, 가지 뿔을 단 기린의 갑주", "Qilin armor of golden scales, jade, clouds and branching antlers"),
         "azure_dragon": ("은 뿔과 옥빛 갈기의 두건, 옥빛 비늘을 두른 청룡 마법사의 로브", "Azure Dragon mage robes: a horned hood with jade mane and jade-scaled vestments"),
         "black_tortoise": ("뱀이 똬리 튼 통투구와 둥근 등갑을 두른 현무 중갑전사의 갑주", "Black Tortoise heavy armor: a snake-crowned great helm and domed shell plates"),
         "vermilion": ("깃털 볏 모자와 깃털 어깨, 등에 화살통을 멘 주작 궁수의 경갑", "Vermilion archer light armor: a feather-crested cap, feathered shoulders and a quiver on the back"),
-        "white_tiger": ("흰 털에 검은 줄, 호랑이 머리 투구를 쓴 백호의 갑주", "White Tiger armor of striped white fur and a tiger-head helm")}
+        "white_tiger": ("호랑이 귀 머리띠에 흰 도복과 은 어깨판을 두른 백호 무투가의 옷", "White Tiger martial artist garb: a tiger-eared headband, white gi and silver shoulder plates")}
 
 def wjson(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
