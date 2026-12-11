@@ -77,7 +77,7 @@ public class QilinSpiritEntity extends Mob {
                 e.push(this.dir.x * 1.2, 0.45, this.dir.z * 1.2);
                 e.hurtMarked = true;
                 if (p != null) QilinStaff.onHit(p, e);
-                level.sendParticles(ParticleTypes.FLASH, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 1, 0, 0, 0, 0);
+                level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 10, 0.2, 0.3, 0.2, 0.12);
             }
         }
     }
