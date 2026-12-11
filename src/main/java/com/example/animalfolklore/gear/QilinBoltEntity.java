@@ -1,0 +1,75 @@
+package com.example.animalfolklore.gear;
+
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+
+/** 기린 지팡이 좌클릭: 금빛·옥빛 기린의 기운. 곧게 날아가(중력 없음) 약 36칸 뒤 사라진다. 그림은 입자뿐. */
+public class QilinBoltEntity extends ThrowableItemProjectile {
+    private float damage = QilinStaff.BOLT_DAMAGE;
+
+    public QilinBoltEntity(EntityType<? extends QilinBoltEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public QilinBoltEntity(Level level, LivingEntity owner, float damage) {
+        super(BeastGear.QILIN_BOLT.get(), owner, level, new net.minecraft.world.item.ItemStack(Items.GLOWSTONE_DUST));
+        this.damage = damage;
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return Items.GLOWSTONE_DUST;
+    }
+
+    @Override
+    protected double getDefaultGravity() {
+        return 0.0;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.level() instanceof ServerLevel level) {
+            if (this.tickCount > 20) {
+                this.discard();
+                return;
+            }
+            level.sendParticles(new DustParticleOptions(QilinStaff.DUST_GOLD, 1.3f), this.getX(), this.getY(), this.getZ(), 3, 0.08, 0.08, 0.08, 0.0);
+            level.sendParticles(new DustParticleOptions(QilinStaff.DUST_JADE, 1.0f), this.getX(), this.getY(), this.getZ(), 2, 0.12, 0.12, 0.12, 0.0);
+            level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 1, 0.02, 0.02, 0.02, 0.0);
+        }
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult hit) {
+        super.onHitEntity(hit);
+        if (!(this.level() instanceof ServerLevel level)) return;
+        Entity owner = this.getOwner();
+        if (hit.getEntity() == owner) return;
+        if (hit.getEntity().hurtServer(level, this.damageSources().indirectMagic(this, owner), this.damage)
+                && owner instanceof ServerPlayer p && hit.getEntity() instanceof LivingEntity target) {
+            QilinStaff.onHit(p, target);
+        }
+    }
+
+    @Override
+    protected void onHit(HitResult hit) {
+        super.onHit(hit);
+        if (this.level() instanceof ServerLevel level) {
+            level.sendParticles(new DustParticleOptions(QilinStaff.DUST_GOLD, 2.0f), this.getX(), this.getY(), this.getZ(), 16, 0.25, 0.25, 0.25, 0.0);
+            level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 8, 0.1, 0.1, 0.1, 0.08);
+            this.discard();
+        }
+    }
+}

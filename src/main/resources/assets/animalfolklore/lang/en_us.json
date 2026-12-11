@@ -1823,7 +1823,7 @@
   "item.animalfolklore.white_tiger_guard_boots": "White Tiger Guard Boots",
   "tooltip.animalfolklore.white_tiger_guard_boots.0": "White Tiger armor of striped white fur and a tiger-head helm",
   "item.animalfolklore.qilin_staff": "Qilin Staff",
-  "tooltip.animalfolklore.qilin_staff.0": "16 damage · 1.6 attack speed",
+  "tooltip.animalfolklore.qilin_staff.0": "A staff that wields the Qilin's energy (it never strikes directly)",
   "item.animalfolklore.azure_dragon_spear": "Azure Dragon Spear",
   "tooltip.animalfolklore.azure_dragon_spear.0": "12 damage · 1.4 attack speed · +1.5 reach",
   "item.animalfolklore.black_tortoise_hammer": "Black Tortoise War Hammer",
@@ -1835,5 +1835,12 @@
   "entity.animalfolklore.statue_black_tortoise": "Black Tortoise Statue",
   "entity.animalfolklore.statue_azure_dragon": "Azure Dragon Statue",
   "entity.animalfolklore.statue_white_tiger": "White Tiger Statue",
-  "entity.animalfolklore.statue_vermilion_bird": "Vermilion Bird Statue"
+  "entity.animalfolklore.statue_vermilion_bird": "Vermilion Bird Statue",
+  "tooltip.animalfolklore.qilin_staff.1": "Left click: every swing fires golden-jade Qilin energy from the jade (14 damage)",
+  "tooltip.animalfolklore.qilin_staff.2": "Hold right click 1s: slam the ground and a Qilin spirit charges forward from behind you (24 damage, every 10 s)",
+  "tooltip.animalfolklore.qilin_staff.3": "Great Fortune: 20% on hit to gain a random blessing (10 s)",
+  "tooltip.animalfolklore.qilin_staff.4": "Yellow Dragon's Wrath: 20% on hit to inflict paralysis, bleeding, burning or freezing",
+  "message.animalfolklore.qilin_staff.fortune": "Great Fortune!",
+  "entity.animalfolklore.qilin_bolt": "Qilin Energy",
+  "entity.animalfolklore.qilin_spirit": "Qilin Spirit"
 }

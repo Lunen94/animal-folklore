@@ -1823,7 +1823,7 @@
   "item.animalfolklore.white_tiger_guard_boots": "백호 갑주 장화",
   "tooltip.animalfolklore.white_tiger_guard_boots.0": "흰 털에 검은 줄, 호랑이 머리 투구를 쓴 백호의 갑주",
   "item.animalfolklore.qilin_staff": "기린 지팡이",
-  "tooltip.animalfolklore.qilin_staff.0": "피해 16 · 공격 속도 1.6",
+  "tooltip.animalfolklore.qilin_staff.0": "기린의 기운을 다루는 지팡이 (직접 때리지 않는다)",
   "item.animalfolklore.azure_dragon_spear": "청룡 장창",
   "tooltip.animalfolklore.azure_dragon_spear.0": "피해 12 · 공격 속도 1.4 · 닿는 거리 +1.5",
   "item.animalfolklore.black_tortoise_hammer": "현무 전투망치",
@@ -1835,5 +1835,12 @@
   "entity.animalfolklore.statue_black_tortoise": "현무 조각",
   "entity.animalfolklore.statue_azure_dragon": "청룡 조각",
   "entity.animalfolklore.statue_white_tiger": "백호 조각",
-  "entity.animalfolklore.statue_vermilion_bird": "주작 조각"
+  "entity.animalfolklore.statue_vermilion_bird": "주작 조각",
+  "tooltip.animalfolklore.qilin_staff.1": "좌클릭: 휘두를 때마다 옥에서 금빛·옥빛 기린의 기운이 날아간다 (피해 14)",
+  "tooltip.animalfolklore.qilin_staff.2": "우클릭 1초: 기를 모아 바닥을 내려찍으면 등 뒤에서 기린의 영혼이 달려나간다 (피해 24, 10초마다)",
+  "tooltip.animalfolklore.qilin_staff.3": "대길: 기운이 적을 맞히면 20% 로 나에게 이로운 효과 하나 (10초)",
+  "tooltip.animalfolklore.qilin_staff.4": "황룡의 분노: 기운이 적을 맞히면 20% 로 마비·출혈·화상·빙결 중 하나",
+  "message.animalfolklore.qilin_staff.fortune": "대길!",
+  "entity.animalfolklore.qilin_bolt": "기린의 기운",
+  "entity.animalfolklore.qilin_spirit": "기린의 영혼"
 }

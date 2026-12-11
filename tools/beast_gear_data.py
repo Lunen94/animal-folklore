@@ -23,7 +23,7 @@ PIECES = {"helmet": (["MMM", "M#M"], "투구", "Helmet", "head_armor"),
           "leggings": (["MMM", "M#M", "M M"], "각반", "Leggings", "leg_armor"),
           "boots": (["M#M", "M M"], "장화", "Boots", "foot_armor")}
 WEAPONS = {   # 아이템: (세트, 배치, 한국어, 영어, 설명 ko, en)
-    "qilin_staff": ("qilin", ["M#M", " M ", " | "], "기린 지팡이", "Qilin Staff", "피해 16 · 공격 속도 1.6", "16 damage · 1.6 attack speed"),
+    "qilin_staff": ("qilin", ["M#M", " M ", " | "], "기린 지팡이", "Qilin Staff", "기린의 기운을 다루는 지팡이 (직접 때리지 않는다)", "A staff that wields the Qilin's energy (it never strikes directly)"),
     "azure_dragon_spear": ("azure_dragon", ["  M", " # ", "|  "], "청룡 장창", "Azure Dragon Spear", "피해 12 · 공격 속도 1.4 · 닿는 거리 +1.5", "12 damage · 1.4 attack speed · +1.5 reach"),
     "black_tortoise_hammer": ("black_tortoise", ["MMM", "M#M", " | "], "현무 전투망치", "Black Tortoise War Hammer", "피해 16 · 공격 속도 0.9", "16 damage · 0.9 attack speed"),
     "vermilion_bow": ("vermilion", [" M~", "# ~", " M~"], "주작 활", "Vermilion Bow", "화살 피해 1.5배, 쏜 화살에 불이 붙는다", "Arrows deal 1.5x damage and are set on fire"),
@@ -68,6 +68,16 @@ def main():
               "key": key, "result": {"id": f"{NS}:{w}", "count": 1}})
         lang_ko[f"item.{NS}.{w}"] = ko; lang_en[f"item.{NS}.{w}"] = en
         lang_ko[f"tooltip.{NS}.{w}.0"] = dko; lang_en[f"tooltip.{NS}.{w}.0"] = den
+    # 기린 지팡이 능력 설명 (QilinStaff)
+    extra = [("좌클릭: 휘두를 때마다 옥에서 금빛·옥빛 기린의 기운이 날아간다 (피해 14)", "Left click: every swing fires golden-jade Qilin energy from the jade (14 damage)"),
+             ("우클릭 1초: 기를 모아 바닥을 내려찍으면 등 뒤에서 기린의 영혼이 달려나간다 (피해 24, 10초마다)", "Hold right click 1s: slam the ground and a Qilin spirit charges forward from behind you (24 damage, every 10 s)"),
+             ("대길: 기운이 적을 맞히면 20% 로 나에게 이로운 효과 하나 (10초)", "Great Fortune: 20% on hit to gain a random blessing (10 s)"),
+             ("황룡의 분노: 기운이 적을 맞히면 20% 로 마비·출혈·화상·빙결 중 하나", "Yellow Dragon's Wrath: 20% on hit to inflict paralysis, bleeding, burning or freezing")]
+    for i, (ko, en) in enumerate(extra, start=1):
+        lang_ko[f"tooltip.{NS}.qilin_staff.{i}"] = ko; lang_en[f"tooltip.{NS}.qilin_staff.{i}"] = en
+    lang_ko[f"message.{NS}.qilin_staff.fortune"] = "대길!"; lang_en[f"message.{NS}.qilin_staff.fortune"] = "Great Fortune!"
+    lang_ko[f"entity.{NS}.qilin_bolt"] = "기린의 기운"; lang_en[f"entity.{NS}.qilin_bolt"] = "Qilin Energy"
+    lang_ko[f"entity.{NS}.qilin_spirit"] = "기린의 영혼"; lang_en[f"entity.{NS}.qilin_spirit"] = "Qilin Spirit"
     melee = [f"{NS}:{w}" for w in WEAPONS if w != "vermilion_bow"]
     tag_add(os.path.join(D, "minecraft/tags/item/swords.json"), melee)
     tag_add(os.path.join(D, "minecraft/tags/item/enchantable/bow.json"), [f"{NS}:vermilion_bow"])

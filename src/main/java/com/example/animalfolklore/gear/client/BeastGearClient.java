@@ -36,6 +36,20 @@ public final class BeastGearClient {
     }
 
     @SubscribeEvent
+    static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(BeastGear.QILIN_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(BeastGear.QILIN_SPIRIT.get(), QilinSpiritRenderer::new);
+    }
+
+    /** 기린 지팡이로 허공을 휘두르면 서버에 알려 기운을 쏜다 (적을 때리면 서버의 공격 이벤트가 쏜다). */
+    @SubscribeEvent
+    static void leftClickEmpty(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickEmpty event) {
+        if (event.getItemStack().is(BeastGear.QILIN_STAFF.get()) && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(com.example.animalfolklore.gear.QilinSwingPayload.INSTANCE);
+        }
+    }
+
+    @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         LayerDefinition[] defs = {BeastArmorModels.qilin(), BeastArmorModels.azureDragon(), BeastArmorModels.blackTortoise(),
                 BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger()};
