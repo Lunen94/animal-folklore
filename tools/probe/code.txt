@@ -1,2 +1,4 @@
-net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer renderArmorPiece
-net.minecraft.client.renderer.entity.layers.WingsLayer submit
+net.minecraft.client.model.HumanoidModel setupAnim
+net.minecraft.client.model.HumanoidModel setupAttackAnimation
+net.minecraft.client.model.HumanoidModel poseRightArm
+net.minecraft.client.renderer.entity.layers.ItemInHandLayer submitArmWithItem

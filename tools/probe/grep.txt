@@ -1,5 +1,2 @@
-net/minecraft/client/renderer/entity/player/
-net/minecraft/client/model/player/
-net/neoforged/neoforge/client/event/EntityRenderersEvent
-net/minecraft/client/renderer/entity/layers/.*Armor
-net/minecraft/client/renderer/entity/layers/Wings
+net/neoforged/neoforge/client/.*ArmPose
+net/neoforged/fml/common/asm/enumextension/
