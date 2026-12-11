@@ -17,6 +17,7 @@ COL = {
     "cloud": C("eef0f4"), "yellow": C("ffe060"),
     "shell": C("2e2c38"), "shell_d": C("1a1920"), "shell_l": C("4a4856"), "bronze": C("c8a860"), "bronze_d": C("8a7240"), "sea": C("38c0a0"), "sea_d": C("1d7a66"),
     "red": C("d0302a"), "red_d": C("8c1a1c"), "orange": C("ff8a2a"), "amber": C("ffb030"), "string": C("f0e0b0"), "wood": C("7a3a1c"),
+    "neth": C("3e3644"), "neth_d": C("26202a"), "neth_l": C("5c5066"), "tshell": C("27331f"), "tgreen": C("6a9a48"), "scale_b": C("1f5fc0"), "scale_c": C("3fc8e8"),
     "white": C("f4f3ef"), "white_d": C("c4c1b8"), "ink": C("1c1c22"), "steel": C("d8dce6"), "steel_d": C("9aa0ae"), "grip": C("2a2a30"),
 }
 KEYS = list(COL)
@@ -190,6 +191,42 @@ def tiger_claws():
         L.append(Box(7.25, 11.4, z - 0.4, 0.8, 3.4, 0.8, "steel_d", rot=-22.5, pivot=(7.65, 11.4, z)))
     return L
 
+def guardian_sword():
+    """사신검 (사용자 그림 2026-12-11 '사신수 네더라이트 검'): 네더라이트 날 + 가운데 청룡 비늘, 현무 등갑 코등이 + 뼈 가시,
+    네더라이트 갈고리 날밑(녹색 줄), 백호 털가죽 손잡이, 네더라이트 자루 끝(녹색 띠), 주작 깃털 술."""
+    L = []
+    # 주작 깃털 술 (자루 끝 아래로 늘어짐)
+    L += [B(8, -7.4, 8, 1.0, 1.0, 1.0, "gold")]
+    for dx, ln, c in ((-1.0, 4.4, "red"), (0.0, 5.4, "red_d"), (1.0, 4.6, "red"), (-0.5, 3.2, "orange"), (0.6, 3.4, "orange")):
+        L.append(B(8 + dx, -7.4 - ln, 8, 1.0, ln, 0.6, c))
+    L += [B(8 + dx, -12.4, 8, 0.9, 1.4, 0.5, "amber") for dx in (-1.0, 1.0)]
+    # 자루 끝 네더라이트 + 녹색 띠
+    L += [B(8, -6.4, 8, 2.8, 2.0, 2.8, "neth"), B(8, -5.6, 8, 3.0, 0.6, 3.0, "tgreen")]
+    # 백호 털가죽 손잡이: 흰 털에 검은 줄 고리, 위에 털 깃
+    L += [B(8, -4.4, 8, 2.2, 7.4, 2.2, "white")]
+    for y in (-3.6, -1.6, 0.6):
+        L.append(B(8, y, 8, 2.35, 0.6, 2.35, "ink", rot=22.5, pivot=(8, y + 0.3, 8)))
+    L += [B(8, 2.4, 8, 3.4, 1.2, 3.4, "white"), B(8, 2.2, 8, 2.8, 0.5, 2.8, "white_d")]
+    # 현무 등갑 코등이 (볼록) + 녹색 테 + 뼈 가시
+    L += [B(8, 3.4, 8, 5.4, 3.2, 3.6, "tshell"), B(8, 3.8, 8, 4.4, 2.4, 4.4, "tshell"), B(8, 3.2, 8, 5.8, 0.6, 4.0, "tgreen"),
+          B(8, 4.6, 6.0, 3.0, 0.5, 0.3, "tgreen"), B(8, 4.6, 10.0, 3.0, 0.5, 0.3, "tgreen")]
+    for sd in (-1, 1):
+        L.append(B(8 + sd * 2.0, 6.4, 8, 0.8, 2.6, 0.8, "ivory", rot=-sd * 22.5, pivot=(8 + sd * 2.0, 6.4, 8)))
+        L.append(B(8 + sd * 1.2, 6.4, 8.8, 0.6, 1.8, 0.6, "ivory_d", rot=-sd * 22.5, pivot=(8 + sd * 1.2, 6.4, 8.8)))
+        # 네더라이트 갈고리 날밑: 옆으로 뻗고 끝이 위로 꺾임 + 녹색 줄
+        L.append(B(8 + sd * 5.0, 4.0, 8, 4.4, 1.8, 2.0, "neth"))
+        L.append(B(8 + sd * 5.0, 4.0, 7.0, 4.2, 0.5, 0.2, "tgreen"))
+        L.append(B(8 + sd * 6.8, 5.6, 8, 1.6, 2.2, 2.0, "neth_l"))
+    # 네더라이트 날 + 가운데 청룡 비늘 (양면, 파랑·청록 번갈아)
+    L += [B(8, 6.6, 8, 4.2, 15.0, 1.2, "neth"), B(8, 6.6, 8, 4.6, 15.0, 0.8, "neth_d"),
+          B(8, 21.6, 8, 3.2, 2.0, 1.1, "neth"), B(8, 23.6, 8, 1.8, 1.8, 1.0, "neth_l"), B(8, 25.4, 8, 0.8, 1.0, 0.8, "neth_l")]
+    for k in range(7):
+        y = 7.4 + k * 1.9
+        c = "scale_b" if k % 2 == 0 else "scale_c"
+        for z in (7.3, 8.5):
+            L.append(Box(7.3, y, z, 1.4, 1.7, 0.2, c))
+    return L
+
 def bow(stage):
     """세로 활대 (y -2..18, 손잡이 y 8), 볼록한 쪽 +x, 화살은 +x 로. stage None/0/1/2 = 당기는 정도."""
     pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]
@@ -342,6 +379,12 @@ def write():
             model3d(name, fn(), -45.0, STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
+    # 사신검 (진화 무기): 손에는 입체, 가방·바닥·액자에는 사용자 그림 그대로 옮긴 아이콘 (tools/art/four_guardian_sword_icon.png)
+    import shutil
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art/four_guardian_sword_icon.png"), os.path.join(A, "textures/item/four_guardian_sword.png"))
+    model3d("four_guardian_sword", guardian_sword(), -45.0, HANDHELD)
+    icon_model("four_guardian_sword", "four_guardian_sword")
+    item_def("four_guardian_sword", {"type": "minecraft:model", "model": f"{NS}:item/four_guardian_sword_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
     model3d("vermilion_bow", hand_bow(None), -45.0, BOW)
     for k in range(3): model3d(f"vermilion_bow_pulling_{k}", hand_bow(k), -45.0, BOW)
