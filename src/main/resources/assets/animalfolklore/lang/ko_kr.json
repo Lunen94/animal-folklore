@@ -1831,5 +1831,9 @@
   "item.animalfolklore.vermilion_bow": "주작 활",
   "tooltip.animalfolklore.vermilion_bow.0": "화살 피해 1.5배, 쏜 화살에 불이 붙는다",
   "item.animalfolklore.white_tiger_greatsword": "백호 대검",
-  "tooltip.animalfolklore.white_tiger_greatsword.0": "피해 14 · 공격 속도 1.2"
+  "tooltip.animalfolklore.white_tiger_greatsword.0": "피해 14 · 공격 속도 1.2",
+  "entity.animalfolklore.statue_black_tortoise": "현무 조각",
+  "entity.animalfolklore.statue_azure_dragon": "청룡 조각",
+  "entity.animalfolklore.statue_white_tiger": "백호 조각",
+  "entity.animalfolklore.statue_vermilion_bird": "주작 조각"
 }

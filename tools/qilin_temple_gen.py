@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbt
-from nbt import Int, List, TAG_INT, TAG_COMPOUND
+from nbt import Int, List, Byte, Float, Double, TAG_INT, TAG_COMPOUND, TAG_DOUBLE, TAG_FLOAT
 
 DATA_VERSION = 4671
 W = L = 141
@@ -67,6 +67,7 @@ class Temple:
     def __init__(self):
         self.rnd = random.Random(1225)
         self.blocks = {}
+        self.statues = []      # (방향, x, y, z, 바라보는 각) — 템플릿 엔티티로 넣는다
 
     def put(self, x, y, z, st):
         if 0 <= x < W and 0 <= y < H and 0 <= z < L:
@@ -262,121 +263,22 @@ class Temple:
             for i in range(-6, 7):   # 받침 앞 계단 한 단
                 x, z = (bx - ux * 6, bz + i) if ux else (bx + i, bz - uz * 6)
                 self.put(x, TOP + 1, z, stairs("smooth_quartz", FACE_OF[(ux, uz)]))
-            self.k = 2
-            # 남쪽 주작은 문으로 들어오는 사람을 맞도록 바깥을 본다, 나머지는 가운데를 본다
-            f = (ux, uz) if d == "south" else (-ux, -uz)
-            getattr(self, "statue_" + d)(bx, TOP + 4, bz, *f)
-            self.k = 1
+            # 조각: 받침 위 덩어리를 보이지 않는 단단한 블록(장벽)으로 채우고, 그 가운데에 보스 모델 조각(엔티티)을 놓는다
+            # (사용자 결정 2026-12-11: 블록을 쌓은 조각이 아니라 덩어리에 모델을 박아 넣는다)
+            fx, fz = (ux, uz) if d == "south" else (-ux, -uz)     # 남쪽 주작은 문 쪽(바깥)을 본다
+            ha, hb, hh = {"north": (2, 2, 3), "west": (2, 1, 3), "east": (1, 1, 4), "south": (1, 1, 3)}[d]
+            rx, rz = -fz, fx
+            for a in range(-ha, ha + 1):
+                for b in range(-hb, hb + 1):
+                    for h in range(hh):
+                        self.put(bx + fx * a + rx * b, TOP + 4 + h, bz + fz * a + rz * b, "barrier")
+            yaw = math.degrees(math.atan2(-fx, fz))
+            self.statues.append((d, bx, TOP + 4, bz, yaw))
             # 떠 있는 보석 (조각 위)
             gx, gz = bx + ux * 2, bz + uz * 2
-            gy = TOP + 22
+            gy = TOP + 13
             self.put(gx, gy, gz, glass); self.put(gx, gy + 1, gz, glass); self.put(gx, gy + 2, gz, S("end_rod", facing="up"))
             self.put(gx, gy - 1, gz, S("end_rod", facing="down"))
-
-    # 조각: (x, y, z) 받침 위 가운데, (fx, fz) 가운데를 보는 방향
-    k = 1
-
-    def _rel(self, x, y, z, fx, fz, a, b, h, st):
-        """a: 앞(가운데 쪽)+, b: 오른쪽+ (앞 기준), h: 위. self.k 배로 키워 놓는다."""
-        rx, rz = -fz, fx      # 앞을 볼 때 오른쪽
-        k = self.k
-        for da in range(k):
-            for db in range(k):
-                for dh in range(k):
-                    A, B_, Hh = a * k + da, b * k + db, h * k + dh
-                    self.put(x + fx * A + rx * B_, y + Hh, z + fz * A + rz * B_, st)
-
-    def statue_west(self, x, y, z, fx, fz):
-        """백호: 웅크린 흰 호랑이 (검은 줄), 가운데를 노려봄."""
-        W_, K = "white_concrete", "black_concrete"
-        for a in range(-3, 3):
-            for b in range(-1, 2):
-                for h in range(0, 3):
-                    st = K if (a in (-2, 0) and h >= 1) else W_
-                    self._rel(x, y, z, fx, fz, a, b, h, st)
-        for b in (-1, 1):   # 앞다리·뒷다리
-            self._rel(x, y, z, fx, fz, 3, b, 0, W_); self._rel(x, y, z, fx, fz, -3, b, 0, W_)
-        for a in range(3, 6):   # 머리
-            for b in range(-1, 2):
-                for h in range(1, 4):
-                    self._rel(x, y, z, fx, fz, a, b, h, W_)
-        self._rel(x, y, z, fx, fz, 5, -1, 3, "yellow_concrete"); self._rel(x, y, z, fx, fz, 5, 1, 3, "yellow_concrete")   # 눈
-        self._rel(x, y, z, fx, fz, 5, 0, 2, "pink_concrete")
-        self._rel(x, y, z, fx, fz, 4, 0, 3, K); self._rel(x, y, z, fx, fz, 3, 0, 3, K)
-        self._rel(x, y, z, fx, fz, 4, -1, 4, W_); self._rel(x, y, z, fx, fz, 4, 1, 4, W_)   # 귀
-        for i, h in enumerate((2, 3, 4, 5)):   # 꼬리 (위로 휨)
-            self._rel(x, y, z, fx, fz, -4 - (i // 2), 0, h, K if i % 2 else W_)
-
-    def statue_east(self, x, y, z, fx, fz):
-        """청룡: 흰 구름 위에 똬리 튼 푸른 용, 고개를 들어 가운데를 봄."""
-        for i in range(-3, 4):
-            for j in range(-2, 3):
-                self._rel(x, y, z, fx, fz, i, j, 0, "white_concrete" if (i + j) % 3 else "quartz_bricks")
-        for k in range(28):   # 똬리 (위로 감아 오름)
-            th = k / 28 * math.tau * 1.4
-            a, b = int(round(2.4 * math.cos(th))), int(round(2.4 * math.sin(th)))
-            h = 1 + k // 9
-            self._rel(x, y, z, fx, fz, a, b, h, "blue_concrete" if k % 3 else "light_blue_concrete")
-            self._rel(x, y, z, fx, fz, a, b, h + (1 if k % 4 == 0 else 0), "cyan_concrete" if k % 4 == 0 else "blue_concrete")
-        for h in range(4, 7):   # 목
-            self._rel(x, y, z, fx, fz, 1, 0, h, "blue_concrete")
-        for a in range(1, 4):   # 머리 + 주둥이
-            for b in (-1, 0, 1):
-                self._rel(x, y, z, fx, fz, a, b, 7, "blue_concrete" if a < 3 else "light_blue_concrete")
-        self._rel(x, y, z, fx, fz, 2, -1, 8, "yellow_concrete"); self._rel(x, y, z, fx, fz, 2, 1, 8, "yellow_concrete")
-        self._rel(x, y, z, fx, fz, 0, -1, 8, "white_concrete"); self._rel(x, y, z, fx, fz, -1, -1, 9, "white_concrete")   # 뿔
-        self._rel(x, y, z, fx, fz, 0, 1, 8, "white_concrete"); self._rel(x, y, z, fx, fz, -1, 1, 9, "white_concrete")
-        self._rel(x, y, z, fx, fz, 0, 0, 8, "cyan_concrete")   # 갈기
-
-    def statue_north(self, x, y, z, fx, fz):
-        """현무: 금 테 두른 검은 등딱지 거북 + 몸을 감고 고개를 든 푸른 뱀."""
-        for a in range(-3, 4):
-            for b in range(-3, 4):
-                r = math.hypot(a, b)
-                if r > 3.6:
-                    continue
-                top = 3 if r < 1.6 else 2 if r < 2.8 else 1
-                for h in range(0, top + 1):
-                    edge = (h == top)
-                    st = "gilded_blackstone" if (edge and (a + b) % 3 == 0) else "polished_blackstone" if edge else "blackstone"
-                    self._rel(x, y, z, fx, fz, a, b, h, st)
-        for a in range(4, 6):   # 머리
-            self._rel(x, y, z, fx, fz, a, 0, 1, "blackstone")
-        self._rel(x, y, z, fx, fz, 5, 0, 2, "polished_blackstone")
-        for (a, b) in ((2, 3), (2, -3), (-2, 3), (-2, -3)):   # 다리
-            self._rel(x, y, z, fx, fz, a, b, 0, "blackstone")
-        # 뱀: 등딱지 둘레를 감고 뒤에서 솟아 앞으로 고개
-        for k in range(22):
-            th = k / 22 * math.tau
-            self._rel(x, y, z, fx, fz, int(round(3.9 * math.cos(th))), int(round(3.9 * math.sin(th))), 1, "green_concrete" if k % 3 else "lime_concrete")
-        for h in range(2, 8):
-            self._rel(x, y, z, fx, fz, -3 + (h // 3), 0, h, "green_concrete")
-        for a in range(0, 3):
-            self._rel(x, y, z, fx, fz, a, 0, 8, "green_concrete")
-        self._rel(x, y, z, fx, fz, 2, -1, 8, "lime_concrete"); self._rel(x, y, z, fx, fz, 2, 1, 8, "lime_concrete")
-
-    def statue_south(self, x, y, z, fx, fz):
-        """주작: 날개를 활짝 편 붉은 새, 금 볏."""
-        R, O, Y_ = "red_concrete", "orange_concrete", "yellow_concrete"
-        for h in range(0, 5):   # 몸
-            for a in (-1, 0, 1):
-                self._rel(x, y, z, fx, fz, a, 0, h, R)
-        for h in range(5, 7):   # 목·머리
-            self._rel(x, y, z, fx, fz, 1, 0, h, R)
-        self._rel(x, y, z, fx, fz, 2, 0, 6, "gold_block")   # 부리
-        self._rel(x, y, z, fx, fz, 1, -1, 6, Y_); self._rel(x, y, z, fx, fz, 1, 1, 6, Y_)
-        for h in (7, 8):
-            self._rel(x, y, z, fx, fz, 0, 0, h, O)   # 볏
-        self._rel(x, y, z, fx, fz, -1, 0, 9, Y_)
-        for s in (-1, 1):   # 날개: 위로 활짝, 끝은 주황·노랑
-            for i in range(1, 8):
-                top = 2 + int(i * 0.9)
-                for h in range(top - 2, top + 1):
-                    st = R if i < 4 else O if i < 6 else Y_
-                    self._rel(x, y, z, fx, fz, 0, s * i, h, st)
-        for i in range(4):   # 꼬리 깃
-            self._rel(x, y, z, fx, fz, -1 - i, 0, max(0, 2 - i // 2), R if i < 2 else O)
-            self._rel(x, y, z, fx, fz, -1 - i, -1, 0, O); self._rel(x, y, z, fx, fz, -1 - i, 1, 0, O)
 
     # -------------------------------------------------------------- 둘레: 회랑·난간·문
     def perimeter(self):
@@ -553,8 +455,15 @@ class Temple:
                     e["Properties"] = dict(props)
                 palette.append(e)
             blist.append({"pos": List(TAG_INT, [Int(x), Int(y), Int(z)]), "state": Int(idx[key])})
+        kinds = {"north": "statue_black_tortoise", "east": "statue_azure_dragon", "west": "statue_white_tiger", "south": "statue_vermilion_bird"}
+        ents = []
+        for d, x, y, z, yaw in self.statues:
+            ents.append({"pos": List(TAG_DOUBLE, [Double(x + 0.5), Double(y), Double(z + 0.5)]),
+                         "blockPos": List(TAG_INT, [Int(x), Int(y), Int(z)]),
+                         "nbt": {"id": "animalfolklore:" + kinds[d], "Rotation": List(TAG_FLOAT, [Float(yaw), Float(0.0)]),
+                                 "NoAI": Byte(1), "PersistenceRequired": Byte(1), "Invulnerable": Byte(1), "Silent": Byte(1), "NoGravity": Byte(1)}})
         nbt.save(path, {"DataVersion": Int(DATA_VERSION), "size": List(TAG_INT, [Int(W), Int(H), Int(L)]),
-                        "palette": List(TAG_COMPOUND, palette), "blocks": List(TAG_COMPOUND, blist), "entities": List(TAG_COMPOUND, [])})
+                        "palette": List(TAG_COMPOUND, palette), "blocks": List(TAG_COMPOUND, blist), "entities": List(TAG_COMPOUND, ents)})
         return len(blist), len(palette)
 
     # -------------------------------------------------------------- 미리보기: 비스듬히 내려다본 그림 (블록 빛깔)
@@ -583,6 +492,9 @@ class Temple:
             c = self.COL.get(n) or self.COL.get(base) or self.COL.get(base + "s") or (200, 180, 140)
             if "altar" in n:
                 c = (250, 220, 120)
+            if n == "barrier":
+                dd = "north" if z < C - 20 else "south" if z > C + 20 else "west" if x < C else "east"
+                c = {"north": (40, 70, 60), "south": (210, 50, 40), "west": (240, 240, 240), "east": (50, 90, 200)}[dd]
             sx = x * S_ + 20
             sy = z * S_ * 0.62 - y * S_ * 0.85 + H * S_ * 0.85 + 20
             depth = z * 0.62 + y * 0.85

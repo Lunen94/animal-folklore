@@ -20,5 +20,9 @@ public final class QilinClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(QilinRegistry.QILIN.get(), QilinRenderer::new);
+        event.registerEntityRenderer(QilinRegistry.STATUE_BLACK_TORTOISE.get(), StatueRenderers.Tortoise::new);
+        event.registerEntityRenderer(QilinRegistry.STATUE_AZURE_DRAGON.get(), StatueRenderers.Dragon::new);
+        event.registerEntityRenderer(QilinRegistry.STATUE_WHITE_TIGER.get(), StatueRenderers.Tiger::new);
+        event.registerEntityRenderer(QilinRegistry.STATUE_VERMILION_BIRD.get(), StatueRenderers.Vermilion::new);
     }
 }

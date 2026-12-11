@@ -1831,5 +1831,9 @@
   "item.animalfolklore.vermilion_bow": "Vermilion Bow",
   "tooltip.animalfolklore.vermilion_bow.0": "Arrows deal 1.5x damage and are set on fire",
   "item.animalfolklore.white_tiger_greatsword": "White Tiger Greatsword",
-  "tooltip.animalfolklore.white_tiger_greatsword.0": "14 damage · 1.2 attack speed"
+  "tooltip.animalfolklore.white_tiger_greatsword.0": "14 damage · 1.2 attack speed",
+  "entity.animalfolklore.statue_black_tortoise": "Black Tortoise Statue",
+  "entity.animalfolklore.statue_azure_dragon": "Azure Dragon Statue",
+  "entity.animalfolklore.statue_white_tiger": "White Tiger Statue",
+  "entity.animalfolklore.statue_vermilion_bird": "Vermilion Bird Statue"
 }
