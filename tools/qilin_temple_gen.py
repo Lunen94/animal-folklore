@@ -50,9 +50,17 @@ slab = lambda m, t="bottom": S(m + "_slab", type=t, waterlogged="false")
 FACE_OF = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}
 
 
+R2 = math.sqrt(2.0)
+
+
 def se(dx, dz):
-    """둥근 네모 (초타원 n=4) 반지름."""
-    return (abs(dx) ** 4 + abs(dz) ** 4) ** 0.25
+    """정팔각형 반지름 (변까지 거리): 동서남북 변 + 대각선 변 (사용자 요청 2026-12-11, 네모 → 팔각)."""
+    return max(abs(dx), abs(dz), (abs(dx) + abs(dz)) / R2)
+
+
+def oct_k(c, s):
+    """방향 (c, s) 로 팔각형 변까지의 배율."""
+    return 1.0 / max(abs(c), abs(s), (abs(c) + abs(s)) / R2)
 
 
 class Temple:
@@ -138,28 +146,23 @@ class Temple:
                     elif w == 0:
                         st = lamp if t % 4 == 0 else line
                     self.put(x, TOP, z, st)
-        # 사분면마다 옥색 네모 테 (모서리 꺾임) + 금 구름
+        # 사분면마다 옥색 테 (바깥 모서리는 팔각 대각선을 따라 자름) + 안쪽 금 줄 + 금 구름
+        CUT = 64          # a + b 가 이보다 크면 잘린 모서리
         for sx in (-1, 1):
             for sz in (-1, 1):
                 x0, x1 = 7, 44
-                for i in range(x0, x1 + 1):
-                    for j in (x0, x1):
-                        for (a, b) in ((i, j), (j, i)):
-                            if (a in (x0, x1) and b in (x0, x1)):
-                                continue
+                for a in range(x0, x1 + 1):
+                    for b in range(x0, x1 + 1):
+                        on = a in (x0, x1) or b in (x0, x1) or a + b == CUT
+                        inner = (a in (x0 + 2, x1 - 2) and x0 + 2 <= b <= x1 - 2) or (b in (x0 + 2, x1 - 2) and x0 + 2 <= a <= x1 - 2) or a + b == CUT - 3
+                        if a + b > CUT:
+                            continue
+                        if on:
                             self.put(C + sx * a, TOP, C + sz * b, JADE)
-                    for j in (x0 + 2, x1 - 2):
-                        if x0 + 2 <= i <= x1 - 2:
-                            for (a, b) in ((i, j), (j, i)):
-                                self.put(C + sx * a, TOP, C + sz * b, GOLD)
-                # 모서리 꺾임 (뇌문 끝)
-                for (a, b) in ((x0 + 1, x0 + 1), (x1 - 1, x1 - 1), (x0 + 1, x1 - 1), (x1 - 1, x0 + 1)):
-                    self.put(C + sx * a, TOP, C + sz * b, JADE)
-                self.cloud(C + sx * 26, C + sz * 26, sx, sz)
+                        elif inner and a + b < CUT - 2:
+                            self.put(C + sx * a, TOP, C + sz * b, GOLD)
+                self.cloud(C + sx * 24, C + sz * 24, sx, sz)
         # 바깥 테두리 안쪽 금 구름 띠 (사분면 밖, 둘레 쪽) — 남쪽 문 앞은 비운다
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                self.cloud(C + sx * 26, C + sz * 48, sx, 1, small=True) if abs(26) < 40 else None
 
     def cloud(self, cx, cz, sx, sz, small=False):
         """금빛 구름 (여의 구름): 소용돌이 둘 + 꼬리."""
@@ -382,7 +385,7 @@ class Temple:
         for i in range(4000):
             a = i / 4000 * math.tau
             c, s = math.cos(a), math.sin(a)
-            k = (abs(c) ** 4 + abs(s) ** 4) ** -0.25
+            k = oct_k(c, s)
             pts.append((C + c * k * WALL_R, C + s * k * WALL_R))
         cells = []
         for (fx, fz) in pts:
