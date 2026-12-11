@@ -1836,7 +1836,7 @@
   "entity.animalfolklore.statue_azure_dragon": "Azure Dragon Statue",
   "entity.animalfolklore.statue_white_tiger": "White Tiger Statue",
   "entity.animalfolklore.statue_vermilion_bird": "Vermilion Bird Statue",
-  "tooltip.animalfolklore.qilin_staff.1": "Left click: every swing fires golden-jade Qilin energy from the jade (14 damage)",
+  "tooltip.animalfolklore.qilin_staff.1": "Left click: every swing fires golden-jade Qilin energy about 8 blocks (14 damage)",
   "tooltip.animalfolklore.qilin_staff.2": "Hold right click 1s: slam the ground and a Qilin spirit charges forward from behind you (24 damage, every 10 s)",
   "tooltip.animalfolklore.qilin_staff.3": "Great Fortune: 20% on hit to gain a random blessing (10 s)",
   "tooltip.animalfolklore.qilin_staff.4": "Yellow Dragon's Wrath: 20% on hit to inflict paralysis, bleeding, burning or freezing",

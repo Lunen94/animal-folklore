@@ -27,6 +27,10 @@ public class QilinBoltEntity extends ThrowableItemProjectile {
         this.damage = damage;
     }
 
+    /** 기운이 날아가는 최대 거리 (블록) */
+    public static final double MAX_RANGE = 8.0;
+    private net.minecraft.world.phys.Vec3 origin;
+
     @Override
     protected Item getDefaultItem() {
         return Items.GLOWSTONE_DUST;
@@ -39,9 +43,11 @@ public class QilinBoltEntity extends ThrowableItemProjectile {
 
     @Override
     public void tick() {
+        if (this.origin == null) this.origin = this.position();
         super.tick();
         if (this.level() instanceof ServerLevel level) {
-            if (this.tickCount > 20) {
+            if (this.tickCount > 20 || this.position().distanceToSqr(this.origin) > MAX_RANGE * MAX_RANGE) {
+                level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 6, 0.15, 0.15, 0.15, 0.02);
                 this.discard();
                 return;
             }
