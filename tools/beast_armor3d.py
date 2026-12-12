@@ -104,7 +104,13 @@ def paint(s, mat, face, i, j, w, h):
         return col
     if mat in ("nplate", "nhelm"):   # 네더라이트 바탕: 짙은 보랏빛 회색, 위 밝게
         if mat == "nhelm" and face == "north" and j == 4 and i in (1, 2, 5, 6): return C("e8e4ee")   # 흰 눈 틈
-        return sh(C("3a3440"), 1.12 - 0.22 * (j / max(1, h - 1)))
+        # 네더라이트 판금: 너무 검어 보이지 않게 밝은 보랏빛 회색 바탕 + 가장자리 광택 + 안쪽 오목한 판
+        g = 1.18 - 0.28 * (j / max(1, h - 1))
+        col = sh(C("5c5670"), g)
+        if i == 0 or j == 0: return sh(C("8a84a2"), g)                     # 위·왼쪽 모서리 반짝임
+        if i == w - 1 or j == h - 1: return sh(C("37334a"), 1.0)            # 아래·오른쪽 그늘
+        if w > 5 and h > 5 and (i == 1 or j == 1): return sh(C("77708f"), g)  # 안쪽 판 테두리
+        return col
     if mat == "tshell":       # 현무 등딱지: 짙은 녹색 판에 밝은 녹색 육각 줄
         row = j // 3; jj = j % 3; ii = (i + (2 if row % 2 else 0)) % 5
         if jj == 0 and 1 <= ii <= 3: return C("6a9a48")
@@ -562,6 +568,9 @@ def evo_guardian():
     c = [
         # ---- 투구: 네더라이트 통투구(흰 눈 틈) + 위에 덮은 현무 등딱지 (녹색 테 + 세 단 볼록)
         Cube("helm", -4, -8, -4, 8, 8, 8, "nhelm", 1.0),
+        Cube("helm", -4.6, -6.6, -5.0, 9.2, 0.9, 0.9, "goldclasp"),                          # 눈썹 금테
+        S(Cube("helm", -4.9, -3.6, -4.9, 1.2, 3.8, 1.2, "nplate")),                          # 볼가리개 (튀어나옴)
+        Cube("helm", -0.7, -5.2, -5.2, 1.4, 4.4, 0.9, "nplate"),                             # 콧등 가리개
         Cube("helm", -5.6, -9.6, -5.6, 11.2, 1.8, 11.2, "shellrim"),
         Cube("helm", -5.0, -11.0, -5.0, 10.0, 1.6, 10.0, "tshell"),
         Cube("helm", -4.0, -12.2, -4.0, 8.0, 1.4, 8.0, "tshell"),
@@ -571,6 +580,9 @@ def evo_guardian():
         Cube("chest", -3.4, 0.4, -3.4, 1.4, 1.4, 0.7, "goldclasp"), Cube("chest", 2.0, 0.4, -3.4, 1.4, 1.4, 0.7, "goldclasp"),
         Cube("chest", -5.4, -1.4, -3.4, 10.8, 2.2, 7.0, "feather"),                       # 목 둘레 깃 깃
         Cube("rarm", -3, -2, -2, 4, 12, 4, "nplate", 1.0),
+        Cube("chest", -3.2, 1.2, -2.8, 6.4, 4.6, 0.9, "nplate"),                           # 가슴판 (볼록)
+        Cube("chest", -3.6, 6.0, -2.7, 7.2, 1.2, 0.8, "goldclasp"),                          # 허리 금띠
+        Cube("rarm", -3.4, 7.4, -2.4, 4.8, 3.0, 4.8, "nplate", 0.2),                        # 팔뚝 보호대
     ]
     # 어깨 깃털: 바깥·아래로 겹겹이 (빨강 → 끝 주황)
     for k, (ang, ln, z, mat) in enumerate(((0.25, 6.0, -2.6, "feather"), (0.5, 7.0, -1.2, "feather"), (0.75, 6.5, 0.2, "feather_y"),
