@@ -60,7 +60,6 @@ public final class ShipRegistry {
         MENUS.register(modBus);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
                 e.registrar("1").playToServer(ShipKeyPayload.TYPE, ShipKeyPayload.CODEC, ShipKeyPayload::handle));
-        modBus.addListener(ShipRegistry::vanillaTabs);
     }
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {

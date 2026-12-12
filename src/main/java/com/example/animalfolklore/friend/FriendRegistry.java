@@ -66,7 +66,6 @@ public final class FriendRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(FriendRegistry::attributes);
         modBus.addListener(FriendRegistry::spawnPlacements);
-        modBus.addListener(FriendRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(AsenaBlessingEffect::onIncomingDamage);
     }
 

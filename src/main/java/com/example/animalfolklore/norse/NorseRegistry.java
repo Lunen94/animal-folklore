@@ -195,7 +195,6 @@ public final class NorseRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(NorseRegistry::attributes);
         modBus.addListener(NorseRegistry::spawnPlacements);
-        modBus.addListener(NorseRegistry::vanillaTabs);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
                 e.registrar("1").playToServer(SleipnirWarpPayload.TYPE, SleipnirWarpPayload.CODEC, SleipnirWarpPayload::handle));
         BLOCK_ENTITIES.register(modBus);

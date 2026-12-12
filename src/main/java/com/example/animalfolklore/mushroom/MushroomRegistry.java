@@ -104,7 +104,6 @@ public final class MushroomRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(MushroomRegistry::attributes);
         modBus.addListener(MushroomRegistry::spawnPlacements);
-        modBus.addListener(MushroomRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(MushroomWar::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(FungalHat::onPlayerTick);
     }

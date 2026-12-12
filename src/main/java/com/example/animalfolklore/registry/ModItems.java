@@ -623,7 +623,6 @@ public final class ModItems {
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);
-        modEventBus.addListener(ModItems::addToVanillaTabs);
     }
 
     private static void addToVanillaTabs(BuildCreativeModeTabContentsEvent event) {

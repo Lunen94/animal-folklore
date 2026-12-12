@@ -101,7 +101,6 @@ public final class LegendRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(LegendRegistry::attributes);
         modBus.addListener(LegendRegistry::spawnPlacements);
-        modBus.addListener(LegendRegistry::vanillaTabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

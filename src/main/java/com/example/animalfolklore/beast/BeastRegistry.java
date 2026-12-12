@@ -88,7 +88,6 @@ public final class BeastRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(BeastRegistry::attributes);
         modBus.addListener(BeastRegistry::spawnPlacements);
-        modBus.addListener(BeastRegistry::vanillaTabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

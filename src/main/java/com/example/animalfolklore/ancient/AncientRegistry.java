@@ -129,7 +129,6 @@ public final class AncientRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(AncientRegistry::attributes);
         modBus.addListener(AncientRegistry::spawnPlacements);
-        modBus.addListener(AncientRegistry::vanillaTabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

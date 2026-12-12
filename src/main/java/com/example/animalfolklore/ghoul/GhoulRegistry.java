@@ -52,7 +52,6 @@ public final class GhoulRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(GhoulRegistry::attributes);
         modBus.addListener(GhoulRegistry::spawnPlacements);
-        modBus.addListener(GhoulRegistry::vanillaTabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

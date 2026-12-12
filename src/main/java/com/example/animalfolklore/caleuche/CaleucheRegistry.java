@@ -89,12 +89,5 @@ public final class CaleucheRegistry {
             e.put(GHOST_SAILOR.get(), GhostSailorEntity.createAttributes().build());
             e.put(DEAD_CAPTAIN.get(), DeadCaptainEntity.createAttributes().build());
         });
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { e.accept(CALEUCHE_HORN); e.accept(DEAD_CAPTAIN_EGG); e.accept(GHOST_SAILOR_EGG); }
-            else if (e.getTabKey() == CreativeModeTabs.COMBAT) {
-                e.accept(DEAD_CAPTAIN_CUTLASS); e.accept(DEAD_CAPTAIN_HAT); e.accept(DEAD_CAPTAIN_COAT); e.accept(DEAD_CAPTAIN_TROUSERS); e.accept(DEAD_CAPTAIN_BOOTS);
-                e.accept(GHOST_SAILOR_CUTLASS); e.accept(GHOST_SAILOR_CAP); e.accept(GHOST_SAILOR_SHIRT); e.accept(GHOST_SAILOR_TROUSERS); e.accept(GHOST_SAILOR_BOOTS);
-            }
-        });
     }
 }

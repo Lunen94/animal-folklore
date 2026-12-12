@@ -75,7 +75,6 @@ public final class PalaceRegistry {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(PalaceRegistry::attributes);
-        modBus.addListener(PalaceRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(PalaceRegistry::onPlayerTick);
     }
 

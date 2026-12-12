@@ -143,7 +143,6 @@ public final class KeliteRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(KeliteRegistry::attributes);
         modBus.addListener(KeliteRegistry::spawnPlacements);
-        modBus.addListener(KeliteRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(DokkaebiEntity::onPlayerTick);
     }
 

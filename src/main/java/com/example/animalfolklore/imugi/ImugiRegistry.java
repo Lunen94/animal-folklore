@@ -143,13 +143,6 @@ public final class ImugiRegistry {
             e.put(IMUGI.get(), ImugiEntity.createAttributes().build());
             e.put(DIVINE_DRAGON.get(), DivineDragonEntity.createAttributes().build());
         });
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { e.accept(IMUGI_EGG); e.accept(DIVINE_DRAGON_EGG); }
-            else if (e.getTabKey() == CreativeModeTabs.COMBAT) {
-                e.accept(IMUGI_FANG_SWORD); e.accept(IMUGI_HELMET); e.accept(IMUGI_CHESTPLATE); e.accept(IMUGI_LEGGINGS); e.accept(IMUGI_BOOTS);
-            } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) { e.accept(IMUGI_FANG); e.accept(IMUGI_HIDE); }
-            else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SANCTUARY_ALTAR_ITEM);
-        });
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onHurt);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onEffect);

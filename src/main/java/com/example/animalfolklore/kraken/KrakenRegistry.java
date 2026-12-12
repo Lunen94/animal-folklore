@@ -41,10 +41,5 @@ public final class KrakenRegistry {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(KRAKEN.get(), KrakenEntity.createAttributes().build()));
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) e.accept(KRAKEN_EGG);
-            else if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) { e.accept(GIANT_SQUID); e.accept(COOKED_GIANT_SQUID); }
-            else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(KRAKEN_INK);
-        });
     }
 }

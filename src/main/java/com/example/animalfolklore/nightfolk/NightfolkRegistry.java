@@ -103,7 +103,6 @@ public final class NightfolkRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(NightfolkRegistry::attributes);
         modBus.addListener(NightfolkRegistry::spawnPlacements);
-        modBus.addListener(NightfolkRegistry::vanillaTabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

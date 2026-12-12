@@ -101,7 +101,6 @@ public final class SeaMobs {
     public static void init(IEventBus modBus) {
         modBus.addListener(SeaMobs::attributes);
         modBus.addListener(SeaMobs::spawnPlacements);
-        modBus.addListener(SeaMobs::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(PincoyaEntity::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PincoyaFarmingCompat::onFished);
     }

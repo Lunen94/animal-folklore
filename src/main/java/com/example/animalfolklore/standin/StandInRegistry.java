@@ -25,7 +25,6 @@ public final class StandInRegistry {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(StandInRegistry::attributes);
-        modBus.addListener(StandInRegistry::tabs);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

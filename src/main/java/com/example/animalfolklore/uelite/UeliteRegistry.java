@@ -74,7 +74,6 @@ public final class UeliteRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(UeliteRegistry::attributes);
         modBus.addListener(UeliteRegistry::spawnPlacements);
-        modBus.addListener(UeliteRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(BestiaryItem::onPlayerTick);
     }
 

@@ -106,7 +106,6 @@ public final class PerilRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(PerilRegistry::attributes);
         modBus.addListener(PerilRegistry::spawnPlacements);
-        modBus.addListener(PerilRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(HumbabaEntity::onLogBroken);
         NeoForge.EVENT_BUS.addListener(ShunEntity::onPlayerTick);
     }

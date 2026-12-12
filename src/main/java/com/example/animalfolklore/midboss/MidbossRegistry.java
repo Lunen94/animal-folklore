@@ -74,17 +74,6 @@ public final class MidbossRegistry {
             e.put(BIFANG.get(), BifangEntity.createAttributes().build());
             e.put(LUWU.get(), LuwuEntity.createAttributes().build());
         });
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-                e.accept(BIFANG_EGG);
-                e.accept(LUWU_EGG);
-            } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-                e.accept(BIFANG_FLAME_FEATHER);
-                e.accept(LUWU_TAIL_HAIR);
-                e.accept(RAIJU_THUNDER_ORB);
-                e.accept(EARTH_TURTLE_CARAPACE);
-            }
-        });
         NeoForge.EVENT_BUS.addListener(BulgasariEntity::onDeath);   // 불가사리: 불이 아니면 쓰러지지 않는다
     }
 }

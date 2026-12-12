@@ -59,10 +59,6 @@ public final class AspidoRegistry {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityAttributeCreationEvent e) -> e.put(ASPIDOCHELONE.get(), AspidochelonEntity.createAttributes().build()));
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) e.accept(ASPIDOCHELONE_EGG);
-            else if (e.getTabKey() == CreativeModeTabs.COMBAT) e.accept(EARTH_TURTLE_SHIELD);
-        });
         NeoForge.EVENT_BUS.addListener(SleepingIsland::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(EarthTurtleShield::onIncomingDamage);
     }

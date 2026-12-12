@@ -58,9 +58,6 @@ public final class PetRegistry {
             for (var t : TYPES.values()) e.put(t.get(), SpiritPetEntity.createAttributes().build());
         });
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(SpiritSelectPayload.TYPE, SpiritSelectPayload.CODEC, SpiritSelectPayload::handle));
-        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(SPIRIT_NORIGAE);
-        });
         NeoForge.EVENT_BUS.addListener(PetManager::onDeath);
         NeoForge.EVENT_BUS.addListener(PetManager::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(PetManager::onPlayerTick);

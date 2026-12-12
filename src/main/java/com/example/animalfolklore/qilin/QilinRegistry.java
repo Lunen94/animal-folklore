@@ -84,7 +84,6 @@ public final class QilinRegistry {
             e.put(QILIN.get(), QilinEntity.createAttributes().build());
             for (var t : List.of(STATUE_BLACK_TORTOISE, STATUE_AZURE_DRAGON, STATUE_WHITE_TIGER, STATUE_VERMILION_BIRD)) e.put(t.get(), SacredStatueEntity.createAttributes().build());
         });
-        modBus.addListener(QilinRegistry::vanillaTabs);
     }
 
     private static void vanillaTabs(BuildCreativeModeTabContentsEvent event) {

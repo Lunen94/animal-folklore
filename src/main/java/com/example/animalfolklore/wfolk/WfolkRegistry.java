@@ -97,7 +97,6 @@ public final class WfolkRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(WfolkRegistry::attributes);
         modBus.addListener(WfolkRegistry::spawnPlacements);
-        modBus.addListener(WfolkRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(LeprechaunEntity::onPickup);
         NeoForge.EVENT_BUS.addListener(AluxEntity::onCropBroken);
     }

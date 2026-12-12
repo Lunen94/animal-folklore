@@ -100,7 +100,6 @@ public final class KfolkRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(KfolkRegistry::attributes);
         modBus.addListener(KfolkRegistry::spawnPlacements);
-        modBus.addListener(KfolkRegistry::vanillaTabs);
         NeoForge.EVENT_BUS.addListener(AgwiPouchItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ByeoljubuQuest::onClone);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1")
