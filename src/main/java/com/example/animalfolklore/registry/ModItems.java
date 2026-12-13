@@ -615,6 +615,10 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.imugi.ImugiRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.midboss.MidbossRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.caleuche.CaleucheRegistry.tabItems()) output.accept(it.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SAIL_CLOTH_ITEM.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.RED_SAIL_CLOTH_ITEM.get());
+                output.accept(com.example.animalfolklore.kelite.KeliteRegistry.YONGMA_DRAGON_BARDING.get());
+                output.accept(com.example.animalfolklore.kelite.KeliteRegistry.SLEIPNIR_RUNE_BARDING.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SAILBOAT_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.GALLEON_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());

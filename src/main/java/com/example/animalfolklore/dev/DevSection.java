@@ -28,6 +28,14 @@ public final class DevSection {
             }
             com.example.animalfolklore.registry.CreativeTabSort.spawnEggs((stack, vis) ->
                     lines.add("EGG " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
+            var seen = new java.util.HashSet<>(lines);
+            for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+                var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+                if (!"animalfolklore".equals(key.getNamespace())) continue;
+                boolean in = false;
+                for (var k : com.example.animalfolklore.registry.CreativeTabSort.Kind.values()) in |= seen.contains(k.name() + " " + key);
+                if (!in && !seen.contains("EGG " + key)) lines.add("NOTAB " + key);
+            }
             java.nio.file.Files.write(java.nio.file.Path.of("tab_order.txt"), lines);
         } catch (Exception ex) {
             ex.printStackTrace();

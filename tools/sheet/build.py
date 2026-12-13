@@ -272,6 +272,20 @@ _RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트
 _bad = [m for m in ORDER if M[m][0] not in _RANK]
 assert not _bad, _bad
 ORDER.sort(key=lambda m: _RANK[M[m][0]])
+# 크리에이티브 탭 순서 (CI 가 서버에서 뽑은 tab_order.txt): 스폰 알 탭 순서 = 몬스터 시트 순서, 무기·방어구 → 주요 탭 순서 = 아이템 시트 순서
+_TAB = {"EGG": [], "GEAR": [], "MAIN": []}
+_tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tab_order.txt")
+if os.path.exists(_tp):
+    for _ln in open(_tp, encoding="utf-8").read().splitlines():
+        _k, _v = _ln.split(" ", 1)
+        _TAB.setdefault(_k, []).append(_v.split(":", 1)[1])
+if _TAB["EGG"]:
+    _egg_pos = {}
+    for _n, _e in enumerate(_TAB["EGG"]):
+        _egg_pos.setdefault(_e.replace("_spawn_egg", "").replace("_egg", ""), _n)
+    _noegg = [m for m in ORDER if m not in _egg_pos]
+    print("알 없는 몹:", _noegg)
+    ORDER.sort(key=lambda m: _egg_pos.get(m, 10**6))
 _missing = sorted(set(M) - set(ORDER))   # 설명은 있는데 순서 목록에 빠진 몹이 있으면 멈춘다 (아스피도켈론이 빠졌던 일)
 assert not _missing, _missing
 # 루트 테이블 밖의 드롭
@@ -806,6 +820,12 @@ for it in D["items"]:
         eff = "[조합법 삭제됨] " + eff
     irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
 irows.sort(key=lambda r: _name_key.get(r[0], 1000))   # 몬스터 등급 순서 (몹과 이어지지 않는 건 맨 뒤, 원래 순서)
+if _TAB["GEAR"] or _TAB["MAIN"]:   # 모드 탭에 나오는 순서 그대로 (표시 순서: 무기·방어구 탭 → 주요 탭), 탭에 없는 건 맨 뒤
+    _ipos = {}
+    for _n, _e in enumerate(_TAB["GEAR"] + _TAB["MAIN"]):
+        _ipos.setdefault("animalfolklore:" + _e, _n)
+    print("탭에 없는 아이템:", [r[1] for r in irows if r[1] not in _ipos][:40])
+    irows.sort(key=lambda r: _ipos.get(r[1], 10**6))
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
              [24, 36, 18, 22, 34, 9, 70, 40])
 
