@@ -89,5 +89,21 @@ public final class CaleucheRegistry {
             e.put(GHOST_SAILOR.get(), GhostSailorEntity.createAttributes().build());
             e.put(DEAD_CAPTAIN.get(), DeadCaptainEntity.createAttributes().build());
         });
+        // 유령선원·선장이 떨구는 장비: 남은 내구도 2 ~ 최대의 절반 (다 부서져 가는 유령선 장비)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDropsEvent e) -> {
+            if (!(e.getEntity() instanceof GhostSailorEntity me)) return;
+            for (var drop : e.getDrops()) {
+                var st = drop.getItem();
+                if (!st.isDamageableItem() || !LIST_IDS_CONTAINS(st.getItem())) continue;
+                int max = st.getMaxDamage(), hi = max / 2;
+                if (hi < 2) continue;
+                st.setDamageValue(max - (2 + me.getRandom().nextInt(hi - 1)));
+            }
+        });
+    }
+
+    private static boolean LIST_IDS_CONTAINS(Item item) {
+        for (var d : tabItems()) if (d.get() == item) return true;
+        return false;
     }
 }
