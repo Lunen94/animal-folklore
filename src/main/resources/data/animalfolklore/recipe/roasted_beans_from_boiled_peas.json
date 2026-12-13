@@ -3,7 +3,7 @@
   "category": "food",
   "cookingtime": 300,
   "experience": 0.2,
-  "ingredient": "animalfolklore:hard_pea",
+  "ingredient": "animalfolklore:boiled_peas",
   "result": {
     "id": "animalfolklore:roasted_beans",
     "count": 1

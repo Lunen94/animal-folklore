@@ -98,7 +98,7 @@ LANG = {
     "item.animalfolklore.hel_dead_spawn_egg": ("헬의 망자 생성 알", "Dead of Hel Spawn Egg"),
     "item.animalfolklore.dvergr_hammer_shard": ("드베르그의 쇠망치 조각", "Dvergr Hammer Shard"),
     "tooltip.animalfolklore.dvergr_hammer_shard.0": ("신들의 보물을 벼리던 망치에서 떨어진 쇳조각", "A shard of the hammer that forged the gods' treasures"),
-    "item.animalfolklore.muspel_ember": ("졸개의 불씨", "Muspel Ember"),
+    "item.animalfolklore.muspel_ember": ("무스펠의 불씨", "Muspel Ember"),
     "tooltip.animalfolklore.muspel_ember.0": ("무스펠헤임의 불이 아직 꺼지지 않은 불씨", "An ember with Muspelheim's fire still alive in it"),
     "item.animalfolklore.hel_bone": ("망자의 푸른 뼛조각", "Blue Bone of the Dead"),
     "tooltip.animalfolklore.hel_bone.0": ("헬의 나라의 냉기가 스며 푸르스름한 뼈", "A bone tinged blue by the cold of Hel's realm"),

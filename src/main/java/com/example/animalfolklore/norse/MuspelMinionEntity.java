@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 무스펠의 불꽃 졸개 (북유럽) — 불의 나라 무스펠헤임에서 수르트를 따르는 불의 거인 졸개. 일반급 적대, 체력 20, 불에 타지 않는다.
- * 4초마다 3~10블록 떨어진 상대에게 불붙은 몸으로 돌진한다. 맞으면 5초 동안 불이 붙는다. 드롭: 졸개의 불씨.
+ * 4초마다 3~10블록 떨어진 상대에게 불붙은 몸으로 돌진한다. 맞으면 5초 동안 불이 붙는다. 드롭: 무스펠의 불씨.
  */
 public class MuspelMinionEntity extends Monster {
     private int charge = 60;

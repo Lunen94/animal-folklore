@@ -1303,7 +1303,7 @@
   "entity.animalfolklore.garm": "Garmr",
   "item.animalfolklore.roasted_beans": "Roasted Beans",
   "tooltip.animalfolklore.roasted_beans.0": "Tames Utturi; feed 100 to build his bean armor",
-  "tooltip.animalfolklore.roasted_beans.1": "Sneak to feed many at once. Smelt cocoa beans or roast hard peas on a campfire",
+  "tooltip.animalfolklore.roasted_beans.1": "Sneak to feed many at once. Smelt cocoa beans or cook boiled peas once more",
   "item.animalfolklore.baekdaek_bestiary": "Baize's Bestiary",
   "tooltip.animalfolklore.baekdaek_bestiary.0": "Revealed: %s",
   "tooltip.animalfolklore.baekdaek_bestiary.1": "Records creatures you see while carried. Habitats are listed even for unseen ones. Use to turn pages (sneak to go back to the start)",

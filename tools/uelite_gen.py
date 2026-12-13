@@ -332,8 +332,13 @@ def data():
     spawn("garm", ["minecraft:soul_sand_valley"], 2)
     for name, data_ in (("roasted_beans_from_cocoa", {"type": "minecraft:smelting", "category": "food", "cookingtime": 200, "experience": 0.2,
                                                        "ingredient": "minecraft:cocoa_beans", "result": {"id": f"{NS}:roasted_beans", "count": 1}}),
-                        ("roasted_beans_from_pea", {"type": "minecraft:campfire_cooking", "category": "food", "cookingtime": 300, "experience": 0.2,
-                                                     "ingredient": f"{NS}:hard_pea", "result": {"id": f"{NS}:roasted_beans", "count": 1}})):
+                        # 단단한 완두 → (화로·훈연기·모닥불) 삶은 완두콩 → 한 번 더 구우면 구운 콩 (모닥불에 완두 하나로 두 결과가 겹치던 것 정리)
+                        ("roasted_beans_from_boiled_peas", {"type": "minecraft:campfire_cooking", "category": "food", "cookingtime": 300, "experience": 0.2,
+                                                             "ingredient": f"{NS}:boiled_peas", "result": {"id": f"{NS}:roasted_beans", "count": 1}}),
+                        ("roasted_beans_from_boiled_peas_smelting", {"type": "minecraft:smelting", "category": "food", "cookingtime": 200, "experience": 0.2,
+                                                                      "ingredient": f"{NS}:boiled_peas", "result": {"id": f"{NS}:roasted_beans", "count": 1}}),
+                        ("roasted_beans_from_boiled_peas_smoking", {"type": "minecraft:smoking", "category": "food", "cookingtime": 100, "experience": 0.2,
+                                                                     "ingredient": f"{NS}:boiled_peas", "result": {"id": f"{NS}:roasted_beans", "count": 1}})):
         wjson(os.path.join(D, "recipe", f"{name}.json"), data_)
 
 
@@ -347,7 +352,7 @@ LANG = {
     "entity.animalfolklore.garm": ("가름", "Garmr"),
     "item.animalfolklore.roasted_beans": ("구운 콩", "Roasted Beans"),
     "tooltip.animalfolklore.roasted_beans.0": ("우투리를 길들이고, 100개를 먹이면 콩 갑옷을 지어 완전체로 만든다", "Tames Utturi; feed 100 to build his bean armor"),
-    "tooltip.animalfolklore.roasted_beans.1": ("웅크려 주면 한꺼번에 먹인다. 코코아 콩을 굽거나 단단한 완두를 모닥불에 볶는다", "Sneak to feed many at once. Smelt cocoa beans or roast hard peas on a campfire"),
+    "tooltip.animalfolklore.roasted_beans.1": ("웅크려 주면 한꺼번에 먹인다. 코코아 콩을 굽거나 삶은 완두콩을 한 번 더 굽는다", "Sneak to feed many at once. Smelt cocoa beans or cook boiled peas once more"),
     "item.animalfolklore.baekdaek_bestiary": ("백택의 도감", "Baize's Bestiary"),
     "tooltip.animalfolklore.baekdaek_bestiary.0": ("드러난 몹: %s", "Revealed: %s"),
     "tooltip.animalfolklore.baekdaek_bestiary.1": ("가방에 넣고 다니면 본 몹이 기록된다. 못 본 몹도 사는 곳은 적혀 있다. 쓰면 한 장씩 넘긴다(웅크리면 처음으로)", "Records creatures you see while carried. Habitats are listed even for unseen ones. Use to turn pages (sneak to go back to the start)"),
