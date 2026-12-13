@@ -94,7 +94,7 @@ public final class AzureStaff {
             e.hurtServer(level, level.damageSources().indirectMagic(p, p), damage);
         }
         burst(level, at.add(0, 0.7, 0), p.getRandom());
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.22f, 1.9f);
+        level.playSound(null, at.x, at.y, at.z, com.example.animalfolklore.registry.ModSounds.AZURE_STAFF_ZAP.get(), SoundSource.PLAYERS, 0.8f, 0.92f + p.getRandom().nextFloat() * 0.16f);
     }
 
     /** 가운데 눈부신 구슬에서 사방으로 갈라지는 번개 가지 (참고 그림처럼). */

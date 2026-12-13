@@ -34,6 +34,9 @@ public final class ModSounds {
     /** 백호: 쓰러질 때 길게 잦아드는 포효. */
     public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_DEATH = register("entity.white_tiger.death");
 
+    /** 청룡 스테프: 번개가 터질 때 짧은 전기 방전 소리 (사용자가 준 녹음, 모노·음량 다듬음). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> AZURE_STAFF_ZAP = register("item.azure_dragon_staff.zap");
+
     /** 장산범: 사람을 꾀는 소리 (여자 울음 실제 녹음 + 합성 흐느낌·신음·훌쩍임. 멀리서 들리게 다듬음). */
     public static final DeferredHolder<SoundEvent, SoundEvent> JANGSANBEOM_CRY = register("entity.jangsanbeom.cry");
     /** 장산범: 등 뒤 가까이서 들리는 거친 숨소리 (실제 녹음 + 합성). */

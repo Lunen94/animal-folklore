@@ -643,5 +643,14 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "item.azure_dragon_staff.zap": {
+    "subtitle": "subtitles.animalfolklore.azure_dragon_staff.zap",
+    "sounds": [
+      {
+        "name": "animalfolklore:gear/azure_staff_zap",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }
