@@ -96,7 +96,7 @@ public final class QilinStaff {
                     target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 3), p);
                 }
             }
-            level.sendParticles(new DustParticleOptions(DUST_GOLD, 2.0f), target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 14, 0.3, 0.4, 0.3, 0.0);
+            level.sendParticles(new DustParticleOptions(DUST_GOLD, 0.8f), target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 24, 0.35, 0.45, 0.35, 0.0);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.4f, 1.8f);
         }
     }

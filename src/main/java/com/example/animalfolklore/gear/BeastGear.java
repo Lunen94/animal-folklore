@@ -99,7 +99,7 @@ public final class BeastGear {
                     b -> b.sized(0.4f, 0.4f).clientTrackingRange(8).updateInterval(1).noSummon());
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<QilinSpiritEntity>> QILIN_SPIRIT =
             com.example.animalfolklore.registry.ModEntities.ENTITY_TYPES.registerEntityType("qilin_spirit", QilinSpiritEntity::new, net.minecraft.world.entity.MobCategory.MISC,
-                    b -> b.sized(1.6f, 2.4f).clientTrackingRange(10).updateInterval(1).fireImmune().noSummon());
+                    b -> b.sized(2.8f, 4.2f).clientTrackingRange(10).updateInterval(1).fireImmune().noSummon());
 
     /** 청룡 지팡이: 좌클릭 낙뢰 (피해 12, 공격 속도 1.0) · 우클릭 브레스 (AzureStaff). */
     public static final DeferredItem<AzureStaffItem> AZURE_DRAGON_STAFF = ModItems.ITEMS.registerItem("azure_dragon_staff", AzureStaffItem::new,

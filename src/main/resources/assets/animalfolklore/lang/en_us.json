@@ -1846,5 +1846,6 @@
   "tooltip.animalfolklore.azure_dragon_staff.2": "Hold right click: Azure Dragon breath ahead (about 14 blocks, 6 damage every 0.5 s, up to 3 s, every 12 s)",
   "item.animalfolklore.white_tiger_claws": "White Tiger Claws",
   "tooltip.animalfolklore.white_tiger_claws.0": "Short, fast punches · 9 damage · 2.0 attack speed",
-  "subtitles.animalfolklore.azure_dragon_staff.zap": "Lightning crackles"
+  "subtitles.animalfolklore.azure_dragon_staff.zap": "Lightning crackles",
+  "subtitles.animalfolklore.qilin_staff.spirit": "Qilin spirit charges"
 }

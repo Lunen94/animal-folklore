@@ -45,23 +45,27 @@ public class QilinStaffItem extends TooltipItem {
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remaining) {
         int used = USE - remaining;
         if (!(level instanceof ServerLevel sl) || !(entity instanceof ServerPlayer p)) return;
-        // 모으는 동안: 지팡이 둘레로 금빛 기운이 모여든다
-        double a = used * 0.7;
-        sl.sendParticles(new DustParticleOptions(QilinStaff.DUST_GOLD, 1.2f), p.getX() + Math.cos(a) * 1.2, p.getY() + 0.3 + used * 0.06, p.getZ() + Math.sin(a) * 1.2, 2, 0.05, 0.05, 0.05, 0.0);
-        sl.sendParticles(new DustParticleOptions(QilinStaff.DUST_JADE, 1.0f), p.getX() - Math.cos(a) * 1.2, p.getY() + 0.3 + used * 0.06, p.getZ() - Math.sin(a) * 1.2, 2, 0.05, 0.05, 0.05, 0.0);
+        // 모으는 동안: 지팡이 둘레로 영롱한 금빛 기운이 나선으로 감겨 오른다 (작고 촘촘한 빛 알갱이)
+        for (int k = 0; k < 2; k++) {
+            double a = used * 0.55 + k * Math.PI;
+            double r = 1.3 - used * 0.025, y = p.getY() + 0.2 + used * 0.07;
+            sl.sendParticles(new DustParticleOptions(k == 0 ? QilinStaff.DUST_GOLD : 0xFFF6D8, 0.7f), p.getX() + Math.cos(a) * r, y, p.getZ() + Math.sin(a) * r, 2, 0.03, 0.03, 0.03, 0.0);
+        }
+        if (used % 3 == 0) sl.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 1, 0.4, 0.5, 0.4, 0.01);
         if (used == 1) sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.8f, 1.4f);
         if (used < CHARGE) return;
         // 내려찍기
         p.stopUsingItem();
         p.getCooldowns().addCooldown(stack, QilinStaff.SPIRIT_COOLDOWN);
         p.swing(InteractionHand.MAIN_HAND, true);
-        sl.sendParticles(ParticleTypes.EXPLOSION, p.getX(), p.getY() + 0.1, p.getZ(), 2, 0.4, 0.0, 0.4, 0.0);
-        for (int i = 0; i < 24; i++) {
-            double t = i / 24.0 * Math.PI * 2;
-            sl.sendParticles(new DustParticleOptions(QilinStaff.DUST_GOLD, 2.2f), p.getX() + Math.cos(t) * 2.0, p.getY() + 0.1, p.getZ() + Math.sin(t) * 2.0, 1, 0, 0, 0, 0);
+        // 풀어 놓을 때: 발밑에서 빛의 고리가 퍼져 나가고 가운데가 환하게 번쩍인다
+        for (int i = 0; i < 40; i++) {
+            double th = i / 40.0 * Math.PI * 2;
+            sl.sendParticles(ParticleTypes.END_ROD, p.getX() + Math.cos(th) * 0.6, p.getY() + 0.15, p.getZ() + Math.sin(th) * 0.6, 0, Math.cos(th), 0.02, Math.sin(th), 0.35);
+            sl.sendParticles(new DustParticleOptions(QilinStaff.DUST_GOLD, 0.8f), p.getX() + Math.cos(th) * 1.6, p.getY() + 0.1, p.getZ() + Math.sin(th) * 1.6, 1, 0, 0, 0, 0);
         }
-        sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.0f, 0.9f);
-        sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.HORSE_GALLOP, SoundSource.PLAYERS, 1.0f, 0.6f);
+        sl.sendParticles(new DustParticleOptions(0xFFF6D8, 1.0f), p.getX(), p.getY() + 1.0, p.getZ(), 30, 0.3, 0.5, 0.3, 0.0);
+        sl.playSound(null, p.getX(), p.getY(), p.getZ(), com.example.animalfolklore.registry.ModSounds.QILIN_SPIRIT_RELEASE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         QilinSpiritEntity spirit = BeastGear.QILIN_SPIRIT.get().create(sl, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
         if (spirit != null) {
             spirit.launch(p);

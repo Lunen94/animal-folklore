@@ -34,6 +34,9 @@ public final class ModSounds {
     /** 백호: 쓰러질 때 길게 잦아드는 포효. */
     public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_DEATH = register("entity.white_tiger.death");
 
+    /** 기린 지팡이 우클릭: 기린의 영혼이 내달릴 때 신비로운 울림 (사용자가 준 녹음 앞 3.6초, 끝을 잦아들게). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> QILIN_SPIRIT_RELEASE = register("item.qilin_staff.spirit");
+
     /** 청룡 스테프: 번개가 터질 때 짧은 전기 방전 소리 (사용자가 준 녹음, 모노·음량 다듬음). */
     public static final DeferredHolder<SoundEvent, SoundEvent> AZURE_STAFF_ZAP = register("item.azure_dragon_staff.zap");
 

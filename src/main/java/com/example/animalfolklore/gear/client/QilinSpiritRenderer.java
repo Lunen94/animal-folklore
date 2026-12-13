@@ -35,7 +35,7 @@ public class QilinSpiritRenderer extends MobRenderer<QilinSpiritEntity, QilinRen
 
     @Override
     protected void scale(QilinRenderState s, PoseStack pose) {
-        pose.scale(0.9f, 0.9f, 0.9f);
+        pose.scale(1.8f, 1.8f, 1.8f);   // 크게: 사람 키 두 배쯤
     }
 
     @Override

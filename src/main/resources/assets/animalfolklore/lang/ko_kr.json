@@ -1846,5 +1846,6 @@
   "tooltip.animalfolklore.azure_dragon_staff.2": "우클릭 유지: 바라보는 방향으로 청룡의 브레스 (약 14칸, 0.5초마다 피해 6, 최대 3초, 12초마다)",
   "item.animalfolklore.white_tiger_claws": "백호 클로",
   "tooltip.animalfolklore.white_tiger_claws.0": "짧고 빠른 주먹 공격 · 피해 9 · 공격 속도 2.0",
-  "subtitles.animalfolklore.azure_dragon_staff.zap": "번개가 지직거림"
+  "subtitles.animalfolklore.azure_dragon_staff.zap": "번개가 지직거림",
+  "subtitles.animalfolklore.qilin_staff.spirit": "기린의 영혼이 내달림"
 }

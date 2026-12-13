@@ -652,5 +652,14 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "item.qilin_staff.spirit": {
+    "subtitle": "subtitles.animalfolklore.qilin_staff.spirit",
+    "sounds": [
+      {
+        "name": "animalfolklore:gear/qilin_spirit_release",
+        "attenuation_distance": 40
+      }
+    ]
   }
 }
