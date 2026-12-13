@@ -272,20 +272,6 @@ _RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트
 _bad = [m for m in ORDER if M[m][0] not in _RANK]
 assert not _bad, _bad
 ORDER.sort(key=lambda m: _RANK[M[m][0]])
-# 크리에이티브 탭 순서 (CI 가 서버에서 뽑은 tab_order.txt): 스폰 알 탭 순서 = 몬스터 시트 순서, 무기·방어구 → 주요 탭 순서 = 아이템 시트 순서
-_TAB = {"EGG": [], "GEAR": [], "MAIN": []}
-_tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tab_order.txt")
-if os.path.exists(_tp):
-    for _ln in open(_tp, encoding="utf-8").read().splitlines():
-        _k, _v = _ln.split(" ", 1)
-        _TAB.setdefault(_k, []).append(_v.split(":", 1)[1])
-if _TAB["EGG"]:
-    _egg_pos = {}
-    for _n, _e in enumerate(_TAB["EGG"]):
-        _egg_pos.setdefault(_e.replace("_spawn_egg", "").replace("_egg", ""), _n)
-    _noegg = [m for m in ORDER if m not in _egg_pos]
-    print("알 없는 몹:", _noegg)
-    ORDER.sort(key=lambda m: _egg_pos.get(m, 10**6))
 _missing = sorted(set(M) - set(ORDER))   # 설명은 있는데 순서 목록에 빠진 몹이 있으면 멈춘다 (아스피도켈론이 빠졌던 일)
 assert not _missing, _missing
 # 루트 테이블 밖의 드롭
@@ -819,13 +805,67 @@ for it in D["items"]:
     if it["id"] in _REMOVED_IDS and eff and "다시 설계" not in eff:
         eff = "[조합법 삭제됨] " + eff
     irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
-irows.sort(key=lambda r: _name_key.get(r[0], 1000))   # 몬스터 등급 순서 (몹과 이어지지 않는 건 맨 뒤, 원래 순서)
-if _TAB["GEAR"] or _TAB["MAIN"]:   # 모드 탭에 나오는 순서 그대로 (표시 순서: 무기·방어구 탭 → 주요 탭), 탭에 없는 건 맨 뒤
-    _ipos = {}
-    for _n, _e in enumerate(_TAB["GEAR"] + _TAB["MAIN"]):
-        _ipos.setdefault("animalfolklore:" + _e, _n)
-    print("탭에 없는 아이템:", [r[1] for r in irows if r[1] not in _ipos][:40])
-    irows.sort(key=lambda r: _ipos.get(r[1], 10**6))
+# 몬스터 시트 순서(신급 → 일반급 → 동물)대로: 드랍 → 그 드랍으로 만드는 조합 아이템 → 다음 몬스터. 몹과 이어지지 않는 건 맨 뒤(원래 순서).
+_rec_by_res = {}
+for _r in rec:
+    _rec_by_res.setdefault(_r["result"], []).append(_r)
+_fk = {}
+def _final_key(iid, _stack=()):
+    if iid in _fk: return _fk[iid]
+    if iid in _stack: return 10**6
+    full = "animalfolklore:" + iid
+    ks = []
+    for _i, _m in enumerate(ORDER):                     # 직접 드랍
+        if any(x["item"] == full for x in loot.get(_m, [])): ks.append(_i)
+    for _m, _n, _q, _lt, _note, _ch, *_xid in EXTRA_DROPS:
+        if _xid and _xid[0] == full and _m in ORDER: ks.append(ORDER.index(_m))
+    direct = bool(ks)
+    for _r in _rec_by_res.get(full, []):               # 조합 재료의 몬스터
+        for _ik in _r["ings"]:
+            if _ik.startswith("animalfolklore:"):
+                ks.append(_final_key(_ik.split(":", 1)[1], _stack + (iid,)))
+    ks = [k for k in ks if k < 10**6]
+    return _fk.setdefault(iid, (min(ks) if ks else 10**6))
+_row_key = {}
+for _n, _r in enumerate(irows):
+    _iid = _r[1].split(":", 1)[1]
+    _k = _final_key(_iid)
+    if _k >= 10**6:                                     # 재료·드랍으로 못 찾으면 '얻는 곳' 글자에서 몬스터 이름
+        _src = _r[4]; _hit = []
+        for _nm in _mob_names:
+            if _nm in _src: _hit.append(_mob_idx[_nm]); _src = _src.replace(_nm, "")
+        if not _hit:
+            _nm_txt = _r[0]
+            for _nm in _mob_names:
+                if _nm_txt.startswith(_nm): _hit.append(_mob_idx[_nm]); break
+        _k = min(_hit) if _hit else 10**6
+    _row_key[_r[1]] = (_k, 1 if _r[5] == "예" else 0, _n)   # 같은 몬스터 안에서는 드랍 먼저, 조합 나중
+# 조합법이 지워져 재료로는 못 찾는 것: 이름이 가리키는 몬스터 자리로 (사방신 검류는 사방신 묶음 바로 뒤)
+_MANUAL = {"불타는 내열 비늘 갑옷": "주작", "날개 돋친 주작의 갑옷": "주작", "쇠바늘 흰털 신발": "백호", "흐르는 물의 냉기 투구": "현무",
+           "번개를 두른 깃털 바지": "청룡", "날개 돋친 기린의 갑옷": "기린", "갉힌 세계수 뿌리": "수르트", "나글파르의 키": "로키",
+           "귀환의 룬": "오딘", "새벽의 정수": "불사조", "불의 정수": "불사조", "불사의 환단": "불사조", "부적": "강시"}
+_SWORDS = ["냉기의 검", "번개를 두른 바람의 검", "화염 비늘 검", "쇠바늘 검", "하위 신수의 혼 (불)", "하위 신수의 혼 (쇠)", "하위 신수의 혼 (물)",
+           "하위 신수의 혼 (나무)", "하위 사방의 혼", "사방검", "사방의 혼", "사신검"]
+_four = max(_mob_idx[x] for x in ("주작", "현무", "백호", "청룡") if x in _mob_idx)
+for _r in irows:
+    if _r[0] in _MANUAL and _MANUAL[_r[0]] in _mob_idx and _row_key[_r[1]][0] >= 10**6:
+        _row_key[_r[1]] = (_mob_idx[_MANUAL[_r[0]]], 1, _row_key[_r[1]][2])
+    elif _r[0] in _SWORDS:
+        _row_key[_r[1]] = (_four + 0.5, _SWORDS.index(_r[0]), _row_key[_r[1]][2])
+# 마지막으로 못 찾은 것: '이 아이템으로 만들 수 있는 것' 칸을 거꾸로 따라가 재료의 몬스터 순서를 물려받는다
+_by_name = {r[0]: r for r in irows}
+_ch = True
+while _ch:
+    _ch = False
+    for _r in irows:
+        _ka = _row_key[_r[1]][0]
+        if _ka >= 10**6: continue
+        for _nm in [x.strip() for x in (_r[7] or "").split(",") if x.strip()]:
+            _t = _by_name.get(_nm)
+            if _t and _row_key[_t[1]][0] > _ka:
+                _o = _row_key[_t[1]]; _row_key[_t[1]] = (_ka, 1, _o[2]); _ch = True
+print("몬스터와 이어지지 않는 아이템:", [r[0] for r in irows if _row_key[r[1]][0] >= 10**6])
+irows.sort(key=lambda r: _row_key[r[1]])
 ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
              [24, 36, 18, 22, 34, 9, 70, 40])
 
