@@ -18,6 +18,22 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 public final class DevSection {
     private DevSection() {}
 
+    /** 개발용: 크리에이티브 탭 순서를 tab_order.txt 로 남긴다 (tools/sheet 가 읽어 엑셀 순서를 맞춘다). */
+    public static void dumpTabs(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        try {
+            var lines = new java.util.ArrayList<String>();
+            for (var kind : com.example.animalfolklore.registry.CreativeTabSort.Kind.values()) {
+                com.example.animalfolklore.registry.ModItems.dumpTab((stack, vis) ->
+                        lines.add(kind.name() + " " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())), kind);
+            }
+            com.example.animalfolklore.registry.CreativeTabSort.spawnEggs((stack, vis) ->
+                    lines.add("EGG " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())));
+            java.nio.file.Files.write(java.nio.file.Path.of("tab_order.txt"), lines);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("afsection")
                 .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())

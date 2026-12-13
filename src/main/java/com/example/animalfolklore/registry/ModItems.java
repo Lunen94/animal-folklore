@@ -496,6 +496,11 @@ public final class ModItems {
             .displayItems((parameters, output) -> CreativeTabSort.spawnEggs(output))
             .build());
 
+    /** 개발용: 탭에 나오는 순서 그대로 아이템 id 를 넘긴다 (엑셀 정리표 순서 맞춤). */
+    public static void dumpTab(CreativeModeTab.Output out, CreativeTabSort.Kind kind) {
+        fillAll(CreativeTabSort.only(out, kind));
+    }
+
     /** 모드의 모든 아이템 (탭마다 걸러 쓴다). */
     private static void fillAll(CreativeModeTab.Output output) {
                 output.accept(VERMILION_BIRD_SPAWN_EGG.get());

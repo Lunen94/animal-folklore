@@ -90,6 +90,7 @@ jobs:
           cp probe.txt /tmp/out/ 2>/dev/null || true
           cp sizechart.zip sizechart.log /tmp/out/ 2>/dev/null || true
           cp server.log /tmp/out/ 2>/dev/null || true
+          cp run/tab_order.txt /tmp/out/ 2>/dev/null || true
           (cd run && zip -qr ../sections.zip sections) 2>/dev/null && cp sections.zip /tmp/out/ || true
           for j in $(find ~/.gradle ~/.m2 build -name "*.jar" 2>/dev/null | grep -i "minecraft\|neoform\|client" ); do if unzip -l "$j" 2>/dev/null | grep -q "assets/minecraft/textures/block/stone.png"; then mkdir -p /tmp/tex && (cd /tmp/tex && unzip -qo "$j" "assets/minecraft/textures/block/*") && (cd /tmp/tex && zip -qr /tmp/out/blocktex.zip assets) && echo "blocktex from $j"; break; fi; done || true
           git config user.name "github-actions[bot]"
