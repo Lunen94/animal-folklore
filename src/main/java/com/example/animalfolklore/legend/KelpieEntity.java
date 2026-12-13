@@ -52,9 +52,10 @@ import org.jspecify.annotations.Nullable;
  */
 public class KelpieEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DATA_TAMED = SynchedEntityData.defineId(KelpieEntity.class, EntityDataSerializers.BOOLEAN);
+    /** 주인 UUID (빈 문자열 = 없음). 클라이언트도 "내가 조종자인지" 알아야 움직일 수 있어서 동기화한다. */
+    private static final EntityDataAccessor<String> DATA_OWNER = SynchedEntityData.defineId(KelpieEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> DATA_STICKY = SynchedEntityData.defineId(KelpieEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private @Nullable UUID owner;
     private @Nullable UUID stuckRider;
     private int lureTicks;
     private int stuckTicks;
@@ -81,6 +82,7 @@ public class KelpieEntity extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_TAMED, false);
+        builder.define(DATA_OWNER, "");
         builder.define(DATA_STICKY, false);
     }
 
@@ -112,6 +114,16 @@ public class KelpieEntity extends Monster {
         });
     }
 
+    private @Nullable UUID ownerId() {
+        String s = this.entityData.get(DATA_OWNER);
+        if (s.isEmpty()) return null;
+        try { return UUID.fromString(s); } catch (IllegalArgumentException e) { return null; }
+    }
+
+    private void setOwnerId(@Nullable UUID id) {
+        this.entityData.set(DATA_OWNER, id == null ? "" : id.toString());
+    }
+
     public boolean isTamed() {
         return this.entityData.get(DATA_TAMED);
     }
@@ -136,7 +148,7 @@ public class KelpieEntity extends Monster {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (this.isTamed()) {
-            if (player.getUUID().equals(this.owner) && !this.isVehicle() && !player.isSecondaryUseActive()) {
+            if (player.getUUID().equals(this.ownerId()) && !this.isVehicle() && !player.isSecondaryUseActive()) {
                 if (!this.level().isClientSide()) player.startRiding(this);
                 return InteractionResult.SUCCESS;
             }
@@ -146,7 +158,7 @@ public class KelpieEntity extends Monster {
             if (this.level() instanceof ServerLevel level) {
                 held.consume(1, player);
                 this.entityData.set(DATA_TAMED, true);
-                this.owner = player.getUUID();
+                this.setOwnerId(player.getUUID());
                 this.setTarget(null);
                 this.setPersistenceRequired();
                 this.setHealth(this.getMaxHealth());
@@ -169,7 +181,7 @@ public class KelpieEntity extends Monster {
 
     @Override
     public @Nullable LivingEntity getControllingPassenger() {
-        if (this.isTamed() && this.getFirstPassenger() instanceof Player p && p.getUUID().equals(this.owner)) return p;
+        if (this.isTamed() && this.getFirstPassenger() instanceof Player p && p.getUUID().equals(this.ownerId())) return p;
         return null;
     }
 
@@ -308,7 +320,7 @@ public class KelpieEntity extends Monster {
             }
             return super.hurtServer(level, source, amount);
         }
-        if (this.isTamed() && source.getEntity() != null && source.getEntity().getUUID().equals(this.owner)) return false;
+        if (this.isTamed() && source.getEntity() != null && source.getEntity().getUUID().equals(this.ownerId())) return false;
         return super.hurtServer(level, source, amount);
     }
 
@@ -323,7 +335,7 @@ public class KelpieEntity extends Monster {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("Tamed", this.isTamed());
-        if (this.owner != null) output.putString("Owner", this.owner.toString());
+        if (this.ownerId() != null) output.putString("Owner", this.ownerId().toString());
     }
 
     @Override
@@ -331,7 +343,7 @@ public class KelpieEntity extends Monster {
         super.readAdditionalSaveData(input);
         this.entityData.set(DATA_TAMED, input.getBooleanOr("Tamed", false));
         String o = input.getStringOr("Owner", "");
-        this.owner = o.isEmpty() ? null : UUID.fromString(o);
+        this.setOwnerId(o.isEmpty() ? null : UUID.fromString(o));
     }
 
     @Override
