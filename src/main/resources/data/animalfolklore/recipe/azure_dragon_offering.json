@@ -8,10 +8,10 @@
   ],
   "key": {
     "W": "minecraft:white_wool",
-    "R": "minecraft:lightning_rod",
+    "R": "animalfolklore:raiju_thunder_orb",
     "L": "minecraft:lapis_block",
     "D": "minecraft:diamond_block",
-    "B": "minecraft:bamboo"
+    "B": "animalfolklore:raiju_tail"
   },
   "result": {
     "count": 1,
