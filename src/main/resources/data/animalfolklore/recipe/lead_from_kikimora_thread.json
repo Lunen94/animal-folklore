@@ -3,8 +3,7 @@
   "category": "equipment",
   "ingredients": [
     "animalfolklore:kikimora_thread",
-    "animalfolklore:kikimora_thread",
-    "minecraft:slime_ball"
+    "animalfolklore:kikimora_thread"
   ],
   "result": {
     "count": 1,
