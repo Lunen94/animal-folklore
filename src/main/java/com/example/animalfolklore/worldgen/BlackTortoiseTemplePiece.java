@@ -64,15 +64,15 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
 
     // ------------------------------------------------------------------ 위층 물 미로
 
-    /** 고리 회랑 위, 가운데 방 돔과 바깥 껍데기 사이의 미로 층: 층마다 5칸 높이 물 + 1칸 바닥, 4칸 격자(3칸 길 + 1칸 벽). */
-    static final int MAZE_Y0 = RING_H + 3, MAZE_STEP = 6, MAZE_LEVELS = 5, MAZE_TOP = MAZE_Y0 + MAZE_STEP * MAZE_LEVELS - 1, CELLS = 15;
+    /** 고리 회랑 위, 가운데 방 돔과 껍데기 사이의 미로 층: 층마다 5칸 높이 물 + 1칸 바닥, 6칸 격자(5칸 넓은 길 + 1칸 벽). 예전 4칸 격자(3칸 길)는 너무 길어 피곤했다. */
+    static final int MAZE_Y0 = RING_H + 3, MAZE_STEP = 6, MAZE_LEVELS = 5, MAZE_TOP = MAZE_Y0 + MAZE_STEP * MAZE_LEVELS - 1, P = 6, CELLS = 10;
     private static final int VALID = 1, EAST = 2, SOUTH = 4, HOLE = 8, SHAFT = 16;
     private byte @Nullable [][][] maze;
     private int shaftI, shaftJ;
     private final java.util.List<int[]> mazeMobs = new java.util.ArrayList<>();
 
     private static int cellOf(int d) {
-        return Math.floorDiv(d + 1, 4);
+        return Math.floorDiv(d + 1, P);
     }
 
     /** 미로를 (구조물마다 같게) 만든다: 회랑 6번 칸 천장 구멍 → 층마다 가장 먼 칸의 구멍으로 위층 → 3층의 우물 칸에서 막힌 우물을 타고 회랑 7번 칸(가운데 방 문)으로. 4·5층은 곁가지. */
@@ -84,9 +84,9 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         for (int l = 0; l < MAZE_LEVELS; l++) {
             int a = MAZE_Y0 + l * MAZE_STEP, b = a + MAZE_STEP - 2;
             for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
-                int x0 = (i - CELLS) * 4 - 1, z0 = (j - CELLS) * 4 - 1;
+                int x0 = (i - CELLS) * P - 1, z0 = (j - CELLS) * P - 1;
                 boolean ok = true;
-                for (int cx = x0; cx <= x0 + 3 && ok; cx += 3) for (int cz = z0; cz <= z0 + 3 && ok; cz += 3) for (int dy : new int[]{a, b}) {
+                for (int cx = x0; cx <= x0 + P - 1 && ok; cx += P - 1) for (int cz = z0; cz <= z0 + P - 1 && ok; cz += P - 1) for (int dy : new int[]{a, b}) {
                     if (ell(cx, dy, cz, RO, HO) >= 1.0 || ell(cx, dy, cz, R + WALL, H + WALL) < 1.0) { ok = false; break; }
                 }
                 if (ok) m[l][i][j] = VALID;
@@ -102,10 +102,16 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         m[0][entry[0]][entry[1]] |= HOLE;
         for (int l = 0; l < MAZE_LEVELS; l++) {
             int[][] dist = this.carve(m[l], entry, rng);
+            this.shortcuts(m[l], rng);
+            // 위층 구멍: 가장 먼 칸 말고 최대 거리의 절반쯤 되는 칸 (미로를 다 돌지 않아도 되게)
+            int max = 0;
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) max = Math.max(max, dist[i][j]);
             int[] far = null;
-            int best = -1;
+            int best = Integer.MAX_VALUE;
             for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
-                if (dist[i][j] > best && l + 1 < MAZE_LEVELS && (m[l + 1][i][j] & VALID) != 0) { best = dist[i][j]; far = new int[]{i, j}; }
+                if (dist[i][j] < 0 || l + 1 >= MAZE_LEVELS || (m[l + 1][i][j] & VALID) == 0) continue;
+                int diff = Math.abs(dist[i][j] - max / 2);
+                if (diff < best) { best = diff; far = new int[]{i, j}; }
             }
             for (int k = 0; k < 2; k++) {   // 층마다 물 계열 몹 둘
                 int i = rng.nextInt(n), j = rng.nextInt(n);
@@ -126,10 +132,20 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
             boolean ok = true;
             for (int l = from; l <= from + levels; l++) ok &= (m[l][i][j] & VALID) != 0;
-            double d = Math.hypot((i - CELLS) * 4 - px, (j - CELLS) * 4 - pz);
+            double d = Math.hypot((i - CELLS) * P - px, (j - CELLS) * P - pz);
             if (ok && d < best) { best = d; bi = i; bj = j; }
         }
         return new int[]{bi, bj};
+    }
+
+    /** 막다른 길을 줄이는 지름길: 이웃한 두 칸 사이 벽을 4개 중 1개꼴로 더 튼다. */
+    private void shortcuts(byte[][] g, java.util.Random rng) {
+        int n = g.length;
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            if ((g[i][j] & VALID) == 0) continue;
+            if (i + 1 < n && (g[i + 1][j] & VALID) != 0 && rng.nextInt(4) == 0) g[i][j] |= EAST;
+            if (j + 1 < n && (g[i][j + 1] & VALID) != 0 && rng.nextInt(4) == 0) g[i][j] |= SOUTH;
+        }
     }
 
     /** 한 층 미로 파기 (깊이 우선). 반환: 들어온 칸에서의 거리 (-1 = 닿지 않음). */
@@ -172,28 +188,44 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         if (dy > MAZE_TOP) return Blocks.DARK_PRISMARINE.defaultBlockState();
         int l = (dy - MAZE_Y0) / MAZE_STEP, local = (dy - MAZE_Y0) % MAZE_STEP;
         int ci = cellOf(dx), cj = cellOf(dz), i = ci + CELLS, j = cj + CELLS;
-        int ox = dx + 1 - ci * 4, oz = dz + 1 - cj * 4;
-        boolean open = ox < 3 && oz < 3;
+        int ox = dx + 1 - ci * P, oz = dz + 1 - cj * P;
+        boolean open = ox < P - 1 && oz < P - 1;
         if (local == MAZE_STEP - 1) {   // 위층 바닥
             if (l + 1 >= MAZE_LEVELS) return Blocks.DARK_PRISMARINE.defaultBlockState();
             int up = this.flags(l + 1, i, j), here = this.flags(l, i, j);
             if (open && ((up & HOLE) != 0 || (here & SHAFT) != 0)) return water;
-            if (open && ox == 1 && oz == 1 && (up & VALID) != 0 && Math.floorMod(ci * 7 + cj * 3, 5) == 0) return Blocks.SEA_LANTERN.defaultBlockState();
+            if (open && (up & VALID) != 0) {
+                int mid = (P - 1) / 2;
+                if (ox == mid && oz == mid && this.breather(l + 1, ci, cj)) return Blocks.MAGMA_BLOCK.defaultBlockState();   // 숨 돌릴 거품 기둥
+                if (ox == mid && oz == mid && Math.floorMod(ci * 7 + cj * 3, 5) == 0) return Blocks.SEA_LANTERN.defaultBlockState();
+            }
             return Blocks.DARK_PRISMARINE.defaultBlockState();
         }
         int f = this.flags(l, i, j);
         if ((f & SHAFT) != 0) return open ? water : wall;
         if ((f & VALID) == 0) return wall;
         if (open) return water;
-        if (ox == 3 && oz < 3) return (f & EAST) != 0 ? water : wall;
-        if (oz == 3 && ox < 3) return (f & SOUTH) != 0 ? water : wall;
+        if (ox == P - 1 && oz < P - 1) return (f & EAST) != 0 ? water : wall;
+        if (oz == P - 1 && ox < P - 1) return (f & SOUTH) != 0 ? water : wall;
         return wall;
+    }
+
+    /** 미로 칸 바닥 가운데에 마그마(물속 숨 쉴 거품 기둥)를 둘 칸인가: 대략 세 칸에 하나. */
+    private boolean breather(int l, int ci, int cj) {
+        return this.noise(ci * 13 + l, cj * 17 - l, 21) < 0.33;
+    }
+
+    /** 회랑·가운데 방 바닥의 마그마 무더기 (7칸 격자마다 2x2, 일부 격자만). */
+    private boolean magmaPatch(int dx, int dz, double chance) {
+        int gx = Math.floorDiv(dx, 7), gz = Math.floorDiv(dz, 7);
+        int ox = Math.floorMod(dx, 7), oz = Math.floorMod(dz, 7);
+        return ox >= 3 && ox <= 4 && oz >= 3 && oz <= 4 && this.noise(gx, gz, 22) < chance;
     }
 
     /** 회랑 천장(dy RING_H+1, +2)에 1층으로 오르는 구멍·우물 자리면 true. */
     private boolean ceilingHole(int dx, int dz) {
         int ci = cellOf(dx), cj = cellOf(dz);
-        if (dx + 1 - ci * 4 >= 3 || dz + 1 - cj * 4 >= 3) return false;
+        if (dx + 1 - ci * P >= P - 1 || dz + 1 - cj * P >= P - 1) return false;
         int f = this.flags(0, ci + CELLS, cj + CELLS);
         return (f & (HOLE | SHAFT)) != 0;
     }
@@ -267,6 +299,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
                     if (state != null) {
                         pos.set(x, y, z);
                         level.setBlock(pos, state, 2);
+                        if (state.is(Blocks.MAGMA_BLOCK)) level.scheduleTick(pos.immutable(), Blocks.MAGMA_BLOCK, 20);   // 위 물에 거품 기둥이 서게
                     }
                 }
                 double pr = Math.sqrt(dx * dx + (dz - POOL_DZ) * (dz - POOL_DZ));
@@ -286,7 +319,7 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         String[] mazeKinds = {"nure_onna", "water_ghost", "qalupalik", "bunyip", "water_ghost"};
         this.maze();
         for (int[] mm : this.mazeMobs) {
-            this.spawn(level, chunkBox, mazeKinds[mm[0]], (mm[1] - CELLS) * 4, MAZE_Y0 + mm[0] * MAZE_STEP + 1, (mm[2] - CELLS) * 4);
+            this.spawn(level, chunkBox, mazeKinds[mm[0]], (mm[1] - CELLS) * P + 1, MAZE_Y0 + mm[0] * MAZE_STEP + 1, (mm[2] - CELLS) * P + 1);
         }
     }
 
@@ -340,6 +373,9 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         if (dy <= -1) return Blocks.PRISMARINE_BRICKS.defaultBlockState();   // 기초
         double ang = Mth.atan2(dz, dx);
         if (dy == 0) {   // 바닥
+            if (r > R + WALL && this.magmaPatch(dx, dz, 0.35)) return Blocks.MAGMA_BLOCK.defaultBlockState();   // 회랑 숨 돌릴 곳
+            if (r > 8 && r < R - 2 && this.magmaPatch(dx, dz, 0.2) && Math.sqrt(dx * dx + (dz - POOL_DZ) * (dz - POOL_DZ)) > POOL_R + 3)
+                return Blocks.MAGMA_BLOCK.defaultBlockState();   // 가운데 방: 아스피도켈론과 물속에서 싸우는 동안 숨 돌릴 곳
             if (r > R + WALL) return this.noise(dx, dz, 3) < 0.08 ? Blocks.SEA_LANTERN.defaultBlockState()
                     : this.noise(dx, dz, 4) < 0.5 ? Blocks.PRISMARINE.defaultBlockState() : Blocks.PRISMARINE_BRICKS.defaultBlockState();
             int ring = (int) Math.floor(r);
@@ -408,6 +444,11 @@ public class BlackTortoiseTemplePiece extends StructurePiece {
         }
         if (dy <= RING_H + 2) {   // 회랑 천장 (1층 미로로 오르는 구멍과 내려오는 우물만 뚫림)
             if (this.ceilingHole(dx, dz)) return water;
+            if (dy == RING_H + 2) {
+                int ci = cellOf(dx), cj = cellOf(dz), mid = (P - 1) / 2;
+                if (dx + 1 - ci * P == mid && dz + 1 - cj * P == mid && (this.flags(0, ci + CELLS, cj + CELLS) & VALID) != 0 && this.breather(0, ci, cj))
+                    return Blocks.MAGMA_BLOCK.defaultBlockState();
+            }
             return dy == RING_H + 2 ? Blocks.DARK_PRISMARINE.defaultBlockState() : Blocks.PRISMARINE_BRICKS.defaultBlockState();
         }
         return this.mazeBlock(dx, dy, dz);   // 가운데 방 돔과 바깥 껍데기 사이: 층층이 물 미로
