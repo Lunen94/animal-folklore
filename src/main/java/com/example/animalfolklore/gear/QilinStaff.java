@@ -31,8 +31,8 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 public final class QilinStaff {
     private QilinStaff() {}
 
-    public static final float BOLT_DAMAGE = 14.0f;
-    public static final float SPIRIT_DAMAGE = 24.0f;
+    public static final float BOLT_DAMAGE = 30.0f;
+    public static final float SPIRIT_DAMAGE = 50.0f;
     public static final int SPIRIT_COOLDOWN = 200;   // 10초
     public static final float FORTUNE_CHANCE = 0.2f, WRATH_CHANCE = 0.2f;
     public static final int DUST_GOLD = 0xFFD34A, DUST_JADE = 0x3FE0A0;

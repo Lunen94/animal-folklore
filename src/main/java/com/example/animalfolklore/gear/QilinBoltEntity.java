@@ -28,7 +28,7 @@ public class QilinBoltEntity extends ThrowableItemProjectile {
     }
 
     /** 기운이 날아가는 최대 거리 (블록) */
-    public static final double MAX_RANGE = 8.0;
+    public static final double MAX_RANGE = 16.0;
     private net.minecraft.world.phys.Vec3 origin;
 
     @Override
