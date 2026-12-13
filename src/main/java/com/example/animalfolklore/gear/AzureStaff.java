@@ -11,7 +11,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
@@ -87,22 +86,48 @@ public final class AzureStaff {
         p.getMainHandItem().hurtAndBreak(1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
     }
 
-    /** at 에 낙뢰 (보이기만 하는 번개 + 둘레 피해, 불은 안 붙는다). */
+    /** at 에서 번개가 터진다 (마크 낙뢰는 안 떨어뜨림 — 큰 천둥소리·불 없음): 둘레 피해 + 가운데서 사방으로 갈라져 뻗는 번개 터짐. */
     static void strike(ServerLevel level, ServerPlayer p, Vec3 at, float damage) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-        if (bolt != null) {
-            bolt.setVisualOnly(true);
-            bolt.setPos(at.x, at.y, at.z);
-            level.addFreshEntity(bolt);
-        }
         List<Entity> hit = level.getEntities(p, new AABB(at, at).inflate(STRIKE_RADIUS, STRIKE_RADIUS + 1.0, STRIKE_RADIUS), e -> foe(e, p));
         for (Entity e : hit) {
             if (e.position().distanceTo(at) > STRIKE_RADIUS + 0.5 + e.getBbWidth() / 2) continue;
             e.hurtServer(level, level.damageSources().indirectMagic(p, p), damage);
         }
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 0.3, at.z, 40, 1.2, 0.4, 1.2, 0.4);
-        level.sendParticles(new DustParticleOptions(DUST_CYAN, 1.8f), at.x, at.y + 0.2, at.z, 20, 1.4, 0.2, 1.4, 0.0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 1.2f, 1.0f);
+        burst(level, at.add(0, 0.7, 0), p.getRandom());
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.22f, 1.9f);
+    }
+
+    /** 가운데 눈부신 구슬에서 사방으로 갈라지는 번개 가지 (참고 그림처럼). */
+    static void burst(ServerLevel level, Vec3 c, net.minecraft.util.RandomSource rnd) {
+        level.sendParticles(ParticleTypes.END_ROD, c.x, c.y, c.z, 14, 0.12, 0.12, 0.12, 0.12);
+        level.sendParticles(new DustParticleOptions(0xFFFFFF, 2.6f), c.x, c.y, c.z, 6, 0.1, 0.1, 0.1, 0.0);
+        level.sendParticles(new DustParticleOptions(DUST_CYAN, 2.2f), c.x, c.y, c.z, 10, 0.3, 0.3, 0.3, 0.0);
+        int branches = 13;
+        for (int i = 0; i < branches; i++) {
+            double yaw = (i + rnd.nextDouble() * 0.6) / branches * Math.PI * 2;
+            double pitch = (rnd.nextDouble() - 0.35) * 0.9;            // 위로 살짝 치우침
+            Vec3 pos = c;
+            Vec3 dir = new Vec3(Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch));
+            int segs = 4 + rnd.nextInt(4);
+            for (int s = 0; s < segs; s++) {
+                dir = dir.add((rnd.nextDouble() - 0.5) * 0.9, (rnd.nextDouble() - 0.5) * 0.7, (rnd.nextDouble() - 0.5) * 0.9).normalize();
+                double len = 0.35 + rnd.nextDouble() * 0.3;
+                for (int k = 1; k <= 2; k++) {                          // 한 마디를 두 점으로 이어 그림
+                    Vec3 q = pos.add(dir.scale(len * k / 2.0));
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.02, 0.02, 0.02, 0.0);
+                }
+                pos = pos.add(dir.scale(len));
+                if (s == 2 && rnd.nextInt(2) == 0) {                    // 잔가지
+                    Vec3 fd = dir.add((rnd.nextDouble() - 0.5) * 1.6, (rnd.nextDouble() - 0.5) * 1.0, (rnd.nextDouble() - 0.5) * 1.6).normalize();
+                    for (int f = 1; f <= 3; f++) {
+                        Vec3 q = pos.add(fd.scale(0.3 * f));
+                        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.03, 0.03, 0.03, 0.0);
+                    }
+                }
+                if (s == segs - 1) level.sendParticles(new DustParticleOptions(DUST_BLUE, 1.2f), pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.0);
+            }
+        }
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 30, 1.4, 0.6, 1.4, 0.5);
     }
 
     /** 적을 직접 때리면: 근접 피해 대신 그 적에게 낙뢰. */
@@ -141,6 +166,6 @@ public final class AzureStaff {
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ(), 8, 0.3, 0.4, 0.3, 0.2);
             }
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35f, 1.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.12f, 2.0f);
     }
 }

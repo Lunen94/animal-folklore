@@ -24,7 +24,7 @@ PIECES = {"helmet": (["MMM", "M#M"], "투구", "Helmet", "head_armor"),
           "boots": (["M#M", "M M"], "장화", "Boots", "foot_armor")}
 WEAPONS = {   # 아이템: (세트, 배치, 한국어, 영어, 설명 ko, en)
     "qilin_staff": ("qilin", ["M#M", " M ", " | "], "기린 지팡이", "Qilin Staff", "기린의 기운을 다루는 지팡이 (직접 때리지 않는다)", "A staff that wields the Qilin's energy (it never strikes directly)"),
-    "azure_dragon_staff": ("azure_dragon", ["M#M", " M ", " | "], "청룡 지팡이", "Azure Dragon Staff", "여의주로 번개를 부리는 지팡이 (직접 때리지 않는다)", "A staff whose dragon pearl commands lightning (it never strikes directly)"),
+    "azure_dragon_staff": ("azure_dragon", ["M#M", " M ", " | "], "청룡 스테프", "Azure Dragon Staff", "여의주로 번개를 부리는 스테프 (직접 때리지 않는다)", "A staff whose dragon pearl commands lightning (it never strikes directly)"),
     "black_tortoise_hammer": ("black_tortoise", ["MMM", "M#M", " | "], "현무 전투망치", "Black Tortoise War Hammer", "피해 16 · 공격 속도 0.9", "16 damage · 0.9 attack speed"),
     "vermilion_bow": ("vermilion", [" M~", "# ~", " M~"], "주작 활", "Vermilion Bow", "화살 피해 1.5배, 쏜 화살에 불이 붙는다", "Arrows deal 1.5x damage and are set on fire"),
     "white_tiger_claws": ("white_tiger", ["M M", "M#M", " M "], "백호 클로", "White Tiger Claws", "짧고 빠른 주먹 공격 · 피해 9 · 공격 속도 2.0", "Short, fast punches · 9 damage · 2.0 attack speed"),
@@ -75,7 +75,7 @@ def main():
              ("황룡의 분노: 기운이 적을 맞히면 20% 로 마비·출혈·화상·빙결 중 하나", "Yellow Dragon's Wrath: 20% on hit to inflict paralysis, bleeding, burning or freezing")]
     for i, (ko, en) in enumerate(extra, start=1):
         lang_ko[f"tooltip.{NS}.qilin_staff.{i}"] = ko; lang_en[f"tooltip.{NS}.qilin_staff.{i}"] = en
-    azure = [("좌클릭: 바라보는 곳(최대 36칸)에 낙뢰를 떨어뜨린다 (둘레 2.5칸 피해 12)", "Left click: call lightning where you look, up to 36 blocks (12 damage in 2.5 blocks)"),
+    azure = [("좌클릭: 바라보는 곳(최대 36칸)에서 번개가 터진다 (둘레 2.5칸 번개 피해 12, 마크 낙뢰·불은 없음)", "Left click: lightning bursts where you look, up to 36 blocks (12 lightning damage in 2.5 blocks, no vanilla bolt or fire)"),
              ("우클릭 유지: 바라보는 방향으로 청룡의 브레스 (약 14칸, 0.5초마다 피해 6, 최대 3초, 12초마다)", "Hold right click: Azure Dragon breath ahead (about 14 blocks, 6 damage every 0.5 s, up to 3 s, every 12 s)")]
     for i, (ko, en) in enumerate(azure, start=1):
         lang_ko[f"tooltip.{NS}.azure_dragon_staff.{i}"] = ko; lang_en[f"tooltip.{NS}.azure_dragon_staff.{i}"] = en
