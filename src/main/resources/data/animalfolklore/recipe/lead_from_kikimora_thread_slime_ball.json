@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "animalfolklore:kikimora_thread",
+    "animalfolklore:kikimora_thread",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:lead"
+  }
+}
