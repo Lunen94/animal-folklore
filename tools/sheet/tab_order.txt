@@ -213,6 +213,8 @@ MAIN animalfolklore:luwu_tail_hair
 MAIN animalfolklore:raiju_thunder_orb
 MAIN animalfolklore:earth_turtle_carapace
 MAIN animalfolklore:caleuche_horn
+MAIN animalfolklore:sail_cloth
+MAIN animalfolklore:red_sail_cloth
 MAIN animalfolklore:sailboat_capsule
 MAIN animalfolklore:galleon_capsule
 MAIN animalfolklore:turtle_ship_capsule
@@ -296,6 +298,8 @@ GEAR animalfolklore:ghost_sailor_cap
 GEAR animalfolklore:ghost_sailor_shirt
 GEAR animalfolklore:ghost_sailor_trousers
 GEAR animalfolklore:ghost_sailor_boots
+GEAR animalfolklore:yongma_dragon_barding
+GEAR animalfolklore:sleipnir_rune_barding
 EGG animalfolklore:baekrok_spawn_egg
 EGG animalfolklore:bulgae_spawn_egg
 EGG animalfolklore:glyptodon_spawn_egg
