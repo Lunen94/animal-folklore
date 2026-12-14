@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
  * 인어 (일본 닝교·동아시아 인어 설화): 바다 위 작은 섬(인어 섬) 둘레에 사는 중립 생물.
  * <ul>
  *   <li>섬 둘레를 헤엄치다가, 가끔 물가 바위나 모래 위로 올라와 앉아 쉰다.</li>
- *   <li><b>물고기</b>를 건네면 받아먹고 선물을 준다: 인어의 비늘(35%, 1~2)·인어의 눈물(27%)·프리즈머린 조각(35%, 1~3), 드물게(3%) 바다의 심장. 한 마리마다 1분에 한 번.</li>
+ *   <li><b>물고기</b>를 건네면 받아먹고 선물을 준다: 인어의 비늘(35%, 1~2)·인어의 눈물(27%)·프리즈머린 조각(35%, 1~3), 드물게(3%) 바다의 심장. 한 마리마다 10초에 한 번. 받지 않을 때(배부르거나 달아나는 중)는 물고기를 가져가지 않는다.</li>
  *   <li>죽이면 물고기(대구 1~2)만 떨군다.</li>
  *   <li>때리면 물보라를 일으키며 달아나고 곁의 인어들도 함께 숨는다. 인어를 죽이면 바다의 원한(불운 10분)을 받는다.</li>
  * </ul>
@@ -127,14 +127,15 @@ public class MermaidEntity extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!isFish(stack) || this.isFleeing()) return super.mobInteract(player, hand);
+        if (!isFish(stack)) return super.mobInteract(player, hand);
+        if (this.isFleeing()) return InteractionResult.CONSUME;   // 달아나는 중: 받지 않는다 (물고기도 그대로, 손에 든 물고기를 먹지도 않게)
         if (!(this.level() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         if (this.giftCooldown > 0) {
             level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1.2, this.getZ(), 4, 0.2, 0.2, 0.2, 0.01);
-            return InteractionResult.CONSUME;   // 배부르다
+            return InteractionResult.CONSUME;   // 배부르다: 받지 않는다 (물고기는 그대로)
         }
         stack.consume(1, player);
-        this.giftCooldown = 1200;
+        this.giftCooldown = 200;   // 10초에 한 번
         this.playSound(SoundEvents.DOLPHIN_EAT, 1.0f, 1.3f);
         level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 1.4, this.getZ(), 5, 0.4, 0.3, 0.4, 0.0);
         float r = this.random.nextFloat();

@@ -149,7 +149,8 @@ public class KikimoraEntity extends PathfinderMob {
 
     @Override
     public boolean removeWhenFarAway(double distance) {
-        return this.isSwampKind();
+        // 늪 키키모라는 바닐라 규칙, 집 키키모라도 128블록 넘게 멀어지면 사라진다 (안 사라지면 계속 쌓였다)
+        return this.isSwampKind() || distance > 128 * 128;
     }
 
     @Override
