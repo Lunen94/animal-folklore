@@ -286,7 +286,7 @@ LANG = {  # 키: (한국어, 영어)
     "tooltip.animalfolklore.giant_venom_spider_fang.1": ("고독의 독낭에 넣는 독 재료", "A venom for the gu venom sac"),
     "item.animalfolklore.full_gu": ("가득 찬 고독", "Filled Gu Jar"),
     "tooltip.animalfolklore.full_gu.0": ("고독의 독낭에 독 여덟 가지를 채운 항아리", "A jar where the gu sac has eaten eight venoms"),
-    "tooltip.animalfolklore.full_gu.1": ("들고 쓰면 내 편 고독이 나와 그 자리 5칸 안을 지키며 다가오는 적을 모두 공격한다 (죽거나 사라질 때까지, 나와 내 동물은 건드리지 않음)", "Use to release a friendly gu that guards that spot (5 blocks) and attacks every enemy that comes near, until it dies or despawns (spares you and your pets)"),
+    "tooltip.animalfolklore.full_gu.1": ("들고 쓰면 내 편 고독이 나와 그 자리 반경 20칸 안을 지키며 다가오는 적을 모두 공격한다 (죽거나 사라질 때까지, 나와 내 동물은 건드리지 않음)", "Use to release a friendly gu that guards that spot (20-block radius) and attacks every enemy that comes near, until it dies or despawns (spares you and your pets)"),
     "tooltip.animalfolklore.full_gu.2": ("물기 피해 8, 독침 피해 5 (4~16블록). 30% 확률로 독 Ⅱ 4초", "Bite 8 damage, sting 5 damage (4-16 blocks). 30% chance of Poison II for 4 s"),
     "item.animalfolklore.qalupalik_nail_sword": ("칼루팔릭 손톱검", "Qalupalik Nail Sword"),
     "tooltip.animalfolklore.qalupalik_nail_sword.0": ("얼음 밑에서 아이를 낚아채던 긴 손톱을 벼린 검 (철 검급)", "A sword forged from the long nails that snatched children under the ice (iron tier)"),

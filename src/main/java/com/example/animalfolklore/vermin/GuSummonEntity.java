@@ -32,15 +32,15 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 가득 찬 고독에서 나온 내 편 고독. 불러낸 자리 반경 5칸 안을 지키며 다가오는 적(몬스터)을 모두 공격한다 (주인을 따라가지 않는다).
+ * 가득 찬 고독에서 나온 내 편 고독. 불러낸 자리 반경 20칸 안을 지키며 다가오는 적(몬스터)을 모두 공격한다 (주인을 따라가지 않는다).
  * 불러낸 사람·그 사람의 길들인 동물은 건드리지 않는다. 시간이 지나도 사라지지 않고, 죽거나 디스폰될 때(둘레 128블록 안에 플레이어가 없을 때)만 없어진다.
  * 물기(근거리) 피해 8, 4~16블록 떨어진 적에게는 2초마다 독침(원거리) 피해 5. 두 공격 모두 30% 확률로 독 Ⅱ 4초.
- * 주인이 때린 상대·주인을 때린 상대가 지키는 자리 가까이(16블록) 있으면 먼저 노린다.
+ * 주인이 때린 상대·주인을 때린 상대가 지키는 자리 가까이(28블록) 있으면 먼저 노린다.
  */
 public class GuSummonEntity extends PathfinderMob implements EliteVisual {
     public static final float BITE_DAMAGE = 8.0f, STING_DAMAGE = 5.0f, POISON_CHANCE = 0.3f;
     /** 지키는 반경 (칸)과 적을 알아채는 거리. */
-    public static final double GUARD_RADIUS = 5.0, WATCH_RADIUS = 16.0;
+    public static final double GUARD_RADIUS = 20.0, WATCH_RADIUS = 28.0;
     private @Nullable UUID owner;
     private @Nullable Vec3 home;
     private int stingCooldown = 20;
@@ -88,7 +88,7 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         this.goalSelector.addGoal(2, new StayHomeGoal());
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.25, true) {
             @Override
-            public boolean canUse() {   // 지키는 자리 밖(5칸 + 2)으로는 쫓아가 물지 않는다 (독침만)
+            public boolean canUse() {   // 지키는 자리 밖(20칸 + 2)으로는 쫓아가 물지 않는다 (독침만)
                 LivingEntity t = GuSummonEntity.this.getTarget();
                 return t != null && GuSummonEntity.this.nearHome(t, GUARD_RADIUS + 2) && super.canUse();
             }
@@ -173,7 +173,7 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         }
     }
 
-    /** 지키는 자리에서 5칸 넘게 벗어나면 돌아온다. */
+    /** 지키는 자리에서 20칸 넘게 벗어나면 돌아온다. */
     class StayHomeGoal extends Goal {
         StayHomeGoal() {
             this.setFlags(EnumSet.of(Flag.MOVE));

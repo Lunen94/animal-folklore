@@ -1863,7 +1863,7 @@
   "tooltip.animalfolklore.giant_venom_spider_fang.1": "고독의 독낭에 넣는 독 재료",
   "item.animalfolklore.full_gu": "가득 찬 고독",
   "tooltip.animalfolklore.full_gu.0": "고독의 독낭에 독 여덟 가지를 채운 항아리",
-  "tooltip.animalfolklore.full_gu.1": "들고 쓰면 내 편 고독이 나와 그 자리 5칸 안을 지키며 다가오는 적을 모두 공격한다 (죽거나 사라질 때까지, 나와 내 동물은 건드리지 않음)",
+  "tooltip.animalfolklore.full_gu.1": "들고 쓰면 내 편 고독이 나와 그 자리 반경 20칸 안을 지키며 다가오는 적을 모두 공격한다 (죽거나 사라질 때까지, 나와 내 동물은 건드리지 않음)",
   "tooltip.animalfolklore.full_gu.2": "물기 피해 8, 독침 피해 5 (4~16블록). 30% 확률로 독 Ⅱ 4초",
   "item.animalfolklore.qalupalik_nail_sword": "칼루팔릭 손톱검",
   "tooltip.animalfolklore.qalupalik_nail_sword.0": "얼음 밑에서 아이를 낚아채던 긴 손톱을 벼린 검 (철 검급)",

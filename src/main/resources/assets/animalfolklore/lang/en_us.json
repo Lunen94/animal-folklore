@@ -1863,7 +1863,7 @@
   "tooltip.animalfolklore.giant_venom_spider_fang.1": "A venom for the gu venom sac",
   "item.animalfolklore.full_gu": "Filled Gu Jar",
   "tooltip.animalfolklore.full_gu.0": "A jar where the gu sac has eaten eight venoms",
-  "tooltip.animalfolklore.full_gu.1": "Use to release a friendly gu that guards that spot (5 blocks) and attacks every enemy that comes near, until it dies or despawns (spares you and your pets)",
+  "tooltip.animalfolklore.full_gu.1": "Use to release a friendly gu that guards that spot (20-block radius) and attacks every enemy that comes near, until it dies or despawns (spares you and your pets)",
   "tooltip.animalfolklore.full_gu.2": "Bite 8 damage, sting 5 damage (4-16 blocks). 30% chance of Poison II for 4 s",
   "item.animalfolklore.qalupalik_nail_sword": "Qalupalik Nail Sword",
   "tooltip.animalfolklore.qalupalik_nail_sword.0": "A sword forged from the long nails that snatched children under the ice (iron tier)",
