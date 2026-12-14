@@ -88,10 +88,7 @@ public class PopobawaEntity extends Monster {
         if (this.tickCount % 3 == 0) {
             level.sendParticles(SULFUR, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0.3, 0.2, 0.3, 0.0);
         }
-        if (NightfolkRegistry.isDay(level) && !this.isPersistenceRequired() && level.canSeeSky(this.blockPosition())) {
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 0.4, this.getZ(), 15, 0.3, 0.3, 0.3, 0.02);
-            this.discard();
-        }
+        com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
     }
 
     @Override

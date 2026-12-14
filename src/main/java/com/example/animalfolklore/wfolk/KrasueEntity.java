@@ -165,10 +165,7 @@ public class KrasueEntity extends Monster {
         if (this.biteCooldown > 0) this.biteCooldown--;
         if (this.level() instanceof ServerLevel level) {
             if (this.tickCount % 5 == 0) level.sendParticles(ParticleTypes.GLOW, this.getX(), this.getY() + 0.2, this.getZ(), 1, 0.15, 0.2, 0.15, 0.0);
-            if (Kfolk.isDay(level) && level.canSeeSky(this.blockPosition()) && !this.isPersistenceRequired() && this.tickCount % 20 == 0) {
-                level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.5, this.getZ(), 10, 0.2, 0.2, 0.2, 0.02);
-                this.discard();
-            }
+            com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
         }
     }
 

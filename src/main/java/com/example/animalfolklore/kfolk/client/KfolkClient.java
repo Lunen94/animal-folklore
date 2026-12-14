@@ -38,6 +38,7 @@ public final class KfolkClient {
         event.registerEntityRenderer(KfolkRegistry.BYEOLJUBU.get(), ctx -> new KfolkRenderer<>(ctx, new ByeoljubuModel(ctx.bakeLayer(ByeoljubuModel.LAYER)), "byeoljubu", 0.55f));
         event.registerEntityRenderer(KfolkRegistry.CENTIPEDE.get(), ctx -> new KfolkRenderer<>(ctx, new CentipedeModel(ctx.bakeLayer(CentipedeModel.LAYER)), "giant_centipede", 0.6f));
         event.registerEntityRenderer(KfolkRegistry.SERPENT.get(), ctx -> new KfolkRenderer<>(ctx, new SerpentModel(ctx.bakeLayer(SerpentModel.LAYER)), "giant_serpent", 0.6f));
+        event.registerEntityRenderer(KfolkRegistry.SHOE_PROJECTILE.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.0f, false));
         event.registerEntityRenderer(KfolkRegistry.TOAD.get(), ctx -> new KfolkRenderer<>(ctx, new ToadModel(ctx.bakeLayer(ToadModel.LAYER)), "giant_toad", 0.7f));
     }
 }

@@ -132,11 +132,7 @@ public class JiangshiEntity extends Monster {
     public void aiStep() {
         super.aiStep();
         // 강시는 햇빛에 탄다 (좀비처럼): 낮에 하늘이 보이고 물·비·머리 가리개가 없으면
-        if (this.level() instanceof net.minecraft.server.level.ServerLevel sl && this.isAlive() && this.tickCount % 20 == 0
-                && com.example.animalfolklore.kfolk.Kfolk.isDay(sl) && sl.canSeeSky(this.blockPosition().above())
-                && !this.isInWaterOrRain() && this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) {
-            this.igniteForSeconds(8.0f);
-        }
+        if (!this.isSealed()) com.example.animalfolklore.entity.SunBurn.tick(this);
         if (!(this.level() instanceof ServerLevel level)) {
             return;
         }

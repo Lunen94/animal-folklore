@@ -100,11 +100,7 @@ public class NurikabeEntity extends Monster {
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.appearCooldown > 0) this.appearCooldown--;
 
-        // 날이 밝으면 사라진다
-        if (NightfolkRegistry.isDay(level) && !this.isPersistenceRequired() && level.canSeeSky(this.blockPosition().above(2))) {
-            this.vanish(level, true);
-            return;
-        }
+        com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
 
         LivingEntity target = this.getTarget();
         if (target == null || !target.isAlive()) return;

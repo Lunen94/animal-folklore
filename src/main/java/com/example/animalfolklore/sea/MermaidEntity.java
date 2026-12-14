@@ -40,7 +40,8 @@ import net.minecraft.world.phys.Vec3;
  * 인어 (일본 닝교·동아시아 인어 설화): 바다 위 작은 섬(인어 섬) 둘레에 사는 중립 생물.
  * <ul>
  *   <li>섬 둘레를 헤엄치다가, 가끔 물가 바위나 모래 위로 올라와 앉아 쉰다.</li>
- *   <li><b>물고기</b>를 건네면 받아먹고 선물을 준다: 인어의 눈물(진주)·프리즈머린·앵무조개 껍데기, 아주 드물게 바다의 심장. 한 마리마다 1분에 한 번.</li>
+ *   <li><b>물고기</b>를 건네면 받아먹고 선물을 준다: 인어의 비늘(35%, 1~2)·인어의 눈물(27%)·프리즈머린 조각(35%, 1~3), 드물게(3%) 바다의 심장. 한 마리마다 1분에 한 번.</li>
+ *   <li>죽이면 물고기(대구 1~2)만 떨군다.</li>
  *   <li>때리면 물보라를 일으키며 달아나고 곁의 인어들도 함께 숨는다. 인어를 죽이면 바다의 원한(불운 10분)을 받는다.</li>
  * </ul>
  */
@@ -138,11 +139,9 @@ public class MermaidEntity extends PathfinderMob {
         level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 1.4, this.getZ(), 5, 0.4, 0.3, 0.4, 0.0);
         float r = this.random.nextFloat();
         ItemStack gift;
-        if (r < 0.35f) gift = new ItemStack(SeaMobs.MERMAID_TEAR.get());
-        else if (r < 0.60f) gift = new ItemStack(Items.PRISMARINE_CRYSTALS, 1 + this.random.nextInt(3));
-        else if (r < 0.80f) gift = new ItemStack(Items.PRISMARINE_SHARD, 1 + this.random.nextInt(3));
-        else if (r < 0.92f) gift = new ItemStack(Items.NAUTILUS_SHELL);
-        else if (r < 0.98f) gift = new ItemStack(Items.TURTLE_SCUTE);
+        if (r < 0.35f) gift = new ItemStack(SeaMobs.MERMAID_SCALE.get(), 1 + this.random.nextInt(2));
+        else if (r < 0.62f) gift = new ItemStack(SeaMobs.MERMAID_TEAR.get());
+        else if (r < 0.97f) gift = new ItemStack(Items.PRISMARINE_SHARD, 1 + this.random.nextInt(3));
         else gift = new ItemStack(Items.HEART_OF_THE_SEA);
         Vec3 toward = player.position().subtract(this.position()).normalize().scale(0.25);
         ItemEntity drop = new ItemEntity(level, this.getX(), this.getY() + 1.0, this.getZ(), gift, toward.x, 0.25, toward.z);

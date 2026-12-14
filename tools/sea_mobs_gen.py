@@ -215,7 +215,7 @@ def data():
         return pool
     loot("bu_darya", [drop(f"{NS}:black_pearl", 0, 1), drop("minecraft:kelp", 0, 2)])
     loot("siren", [drop(f"{NS}:siren_scale", 0, 1), drop("minecraft:prismarine_shard", 0, 1)])
-    loot("mermaid", [drop(f"{NS}:mermaid_scale", 1, 2, player=True)])
+    loot("mermaid", [drop("minecraft:cod", 1, 2)])
     loot("umibozu", [drop(f"{NS}:umibozu_ink", 1, 2), drop("minecraft:ink_sac", 2, 5)])
     loot("pincoya", [])
 

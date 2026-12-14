@@ -265,15 +265,12 @@ public class GumihoEntity extends Monster {
         if (this.illusionCd > 0) this.illusionCd--;
         if (this.foxfireCd > 0) this.foxfireCd--;
         if (this.swapCd > 0) this.swapCd--;
+        com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
 
         if (!this.isFox()) {
             // 발치에 푸른 여우불 한 점 (알아보는 사람만 안다)
             if (this.tickCount % 8 == 0) {
                 level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY() + 0.15, this.getZ(), 1, 0.15, 0.0, 0.15, 0.0);
-            }
-            if (NightfolkRegistry.isDay(level) && !this.isPersistenceRequired() && this.getTarget() == null && level.canSeeSky(this.blockPosition())) {
-                level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.8, this.getZ(), 15, 0.3, 0.5, 0.3, 0.03);
-                this.discard();
             }
             return;
         }

@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "animalfolklore:mermaid_scale",
+          "name": "minecraft:cod",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -26,11 +26,6 @@
               }
             }
           ]
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
         }
       ]
     }

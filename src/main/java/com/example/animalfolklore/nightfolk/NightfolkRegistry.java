@@ -73,9 +73,8 @@ public final class NightfolkRegistry {
     private static DeferredItem<TooltipItem> material(String id) {
         return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p, id, 1));
     }
-    public static final DeferredItem<TooltipItem> WET_STRAW = material("gusnsae_wet_straw");
+    public static final DeferredItem<TooltipItem> WET_STRAW = ModItems.ITEMS.registerItem("gusnsae_wet_straw", p -> new TooltipItem(p, "gusnsae_wet_straw", 2));
     public static final DeferredItem<TooltipItem> PLASTER_SHARD = material("nurikabe_plaster");
-    public static final DeferredItem<TooltipItem> GHOST_HAIR = material("egg_ghost_hair");
     public static final DeferredItem<TooltipItem> POPOBAWA_WING = material("popobawa_wing");
     public static final DeferredItem<TooltipItem> WENDIGO_ANTLER = material("wendigo_antler");
     public static final DeferredItem<TooltipItem> GUMIHO_BEAD = material("gumiho_bead");
@@ -92,7 +91,7 @@ public final class NightfolkRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(GUSNSAE_EGG, NURIKABE_EGG, EGG_GHOST_EGG, POPOBAWA_EGG, WENDIGO_EGG, GUMIHO_EGG,
-                WET_STRAW, PLASTER_SHARD, GHOST_HAIR, POPOBAWA_WING, WENDIGO_ANTLER, GUMIHO_BEAD);
+                WET_STRAW, PLASTER_SHARD, POPOBAWA_WING, WENDIGO_ANTLER, GUMIHO_BEAD);
     }
 
     /** 낮인가 (해 뜬 뒤 ~ 해 지기 전). */
@@ -140,7 +139,7 @@ public final class NightfolkRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             for (var e : List.of(GUSNSAE_EGG, NURIKABE_EGG, EGG_GHOST_EGG, POPOBAWA_EGG, WENDIGO_EGG, GUMIHO_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (var e : List.of(WET_STRAW, PLASTER_SHARD, GHOST_HAIR, POPOBAWA_WING, WENDIGO_ANTLER, GUMIHO_BEAD)) event.accept(e);
+            for (var e : List.of(WET_STRAW, PLASTER_SHARD, POPOBAWA_WING, WENDIGO_ANTLER, GUMIHO_BEAD)) event.accept(e);
         }
     }
 }

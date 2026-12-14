@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "C C"
+  ],
+  "key": {
+    "P": "animalfolklore:nurikabe_plaster",
+    "C": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "animalfolklore:nurikabe_helmet",
+    "count": 1
+  }
+}

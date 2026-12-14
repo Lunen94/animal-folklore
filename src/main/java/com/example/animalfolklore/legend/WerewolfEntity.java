@@ -80,12 +80,7 @@ public class WerewolfEntity extends Monster {
         var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(moon ? 0.38 : 0.33);
 
-        // 날이 밝으면 사람으로 돌아가 사라진다
-        if (LegendRegistry.isDay(level) && !this.isPersistenceRequired() && level.canSeeSky(this.blockPosition())) {
-            level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 1.0, this.getZ(), 20, 0.4, 0.8, 0.4, 0.02);
-            this.discard();
-            return;
-        }
+        com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
         if (this.baneTicks > 0) this.baneTicks--;
         else if (this.tickCount % 20 == 0 && this.getHealth() < this.getMaxHealth()) this.heal(2.0f);
 

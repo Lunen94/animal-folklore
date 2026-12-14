@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "animalfolklore:gusnsae_wet_straw",
+  "result": {
+    "id": "animalfolklore:straw",
+    "count": 1
+  }
+}

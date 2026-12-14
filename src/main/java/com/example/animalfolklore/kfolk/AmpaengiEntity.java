@@ -104,10 +104,7 @@ public class AmpaengiEntity extends Monster {
                 if (away != null) this.getNavigation().moveTo(away.x, away.y, away.z, 1.6);
             }
         }
-        if (Kfolk.isDay(level) && !this.isPersistenceRequired() && level.canSeeSky(this.blockPosition()) && this.tickCount % 20 == 0) {
-            level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.5, this.getZ(), 10, 0.2, 0.3, 0.2, 0.02);
-            this.discard();
-        }
+        com.example.animalfolklore.entity.SunBurn.tick(this);   // 햇빛에 탄다 (바닐라 언데드 기준)
     }
 
     @Override

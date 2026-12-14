@@ -54,7 +54,10 @@ public final class KfolkRegistry {
     public static final DeferredItem<TooltipItem> GAT = material("mongdal_gat", 1);
     public static final DeferredItem<TooltipItem> TIED_KNOT = material("tied_knot", 2);
     public static final DeferredItem<TooltipItem> BROOM_TASSEL = material("broom_tassel", 2);
-    public static final DeferredItem<TooltipItem> AMPAENGI_SHOE = material("ampaengi_shoe", 1);
+    public static final DeferredItem<AmpaengiShoeItem> AMPAENGI_SHOE = ModItems.ITEMS.registerItem("ampaengi_shoe", AmpaengiShoeItem::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<AmpaengiShoeProjectile>> SHOE_PROJECTILE =
+            ModEntities.ENTITY_TYPES.registerEntityType("ampaengi_shoe", AmpaengiShoeProjectile::new, MobCategory.MISC,
+                    b -> b.sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10));
     public static final DeferredItem<SieveItem> SIEVE = ModItems.ITEMS.registerItem("sieve", p -> new SieveItem(p.stacksTo(16)));
     public static final DeferredItem<AgwiPouchItem> AGWI_POUCH = ModItems.ITEMS.registerItem("agwi_pouch",
             p -> new AgwiPouchItem(p.stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)));

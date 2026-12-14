@@ -248,7 +248,6 @@ def items():
 
     save_item("gusnsae_wet_straw", blob(7201, lambda x, y: ((STRAW if x % 2 else STRAW_D) if y < 9 else STRAW_W) if (abs(x - 7.5) < 2.5 + y * 0.25 and 1 <= y <= 14 and not (y == 14 and x % 2)) else ((70, 120, 170) if (x, y) in ((4, 15), (11, 15)) else None)))
     save_item("nurikabe_plaster", blob(7202, lambda x, y: (MOSS if y < 5 and x > 6 else (PLASTER if (x + y) % 4 else PLASTER_D)) if (3 <= x <= 13 and 2 <= y <= 13 and x + y > 7 and x - y < 9) else None))
-    save_item("egg_ghost_hair", blob(7203, lambda x, y: (HAIR if (x + y) % 3 else (44, 44, 52)) if abs(x - (7.5 + 2.5 * math.sin(y * 0.6))) < 1.6 and 1 <= y <= 14 else None, (90, 90, 100)))
     save_item("popobawa_wing", blob(7204, lambda x, y: ((40, 28, 34) if (x - y) % 4 == 0 else MEMB) if (y >= 3 and y <= 13 and x >= 2 and x <= 13 and y <= 3 + x * 0.9 and not (y == 13 and x % 3 == 0)) else None))
     def bead(x, y):                                                                    # 여우구슬: 푸른 빛이 도는 구슬
         r = math.hypot(x - 7.5, y - 8.0)
@@ -276,8 +275,8 @@ def data():
         wjson(os.path.join(D, "loot_table", "entities", f"{name}.json"), {"type": "minecraft:entity", "pools": pools, "random_sequence": f"{NS}:entities/{name}"})
     loot("gusnsae", [drop(f"{NS}:gusnsae_wet_straw", 0, 1), drop("minecraft:wheat", 0, 2)])
     loot("nurikabe", [drop(f"{NS}:nurikabe_plaster", 0, 1), drop("minecraft:clay_ball", 1, 3)])
-    loot("egg_ghost", [drop(f"{NS}:egg_ghost_hair", 0, 1), drop("minecraft:egg", 0, 1, 0, 0)])
-    loot("popobawa", [drop(f"{NS}:popobawa_wing", 0, 1), drop("minecraft:gunpowder", 0, 1)])
+    loot("egg_ghost", [drop("minecraft:egg", 0, 1, 0, 0)])
+    loot("popobawa", [drop(f"{NS}:popobawa_wing", 0, 1)])
     loot("wendigo", [drop(f"{NS}:wendigo_antler", 0, 1), drop("minecraft:bone", 0, 2)])
     loot("gumiho", [drop(f"{NS}:gumiho_bead", 0, 1), drop("minecraft:chicken", 0, 2)])
 
@@ -321,7 +320,6 @@ LANG_KO = {
     "item.animalfolklore.wendigo_spawn_egg": "웬디고 생성 알",
     "item.animalfolklore.gusnsae_wet_straw": "그슨새의 젖은 짚", "tooltip.animalfolklore.gusnsae_wet_straw.0": "그슨새가 뒤집어쓴 주젱이에서 빠진 짚. 아무리 말려도 축축하다",
     "item.animalfolklore.nurikabe_plaster": "누리카베의 회벽 조각", "tooltip.animalfolklore.nurikabe_plaster.0": "밤길을 막던 벽에서 떨어진 이끼 낀 회벽 조각",
-    "item.animalfolklore.egg_ghost_hair": "달걀귀신의 머리카락", "tooltip.animalfolklore.egg_ghost_hair.0": "길고 검은 머리카락 한 타래. 손에 감으면 서늘하다",
     "item.animalfolklore.popobawa_wing": "포포바와의 날개막", "tooltip.animalfolklore.popobawa_wing.0": "박쥐 날개막 한 장. 희미한 유황 냄새가 난다",
     "item.animalfolklore.wendigo_antler": "웬디고의 언 뿔", "tooltip.animalfolklore.wendigo_antler.0": "서리가 엉겨 붙은 뿔 조각. 쥐고 있으면 배가 고파진다",
     "message.animalfolklore.gusnsae.cover": "그슨새가 등 뒤에서 젖은 주젱이를 씌운다!",
@@ -350,7 +348,6 @@ LANG_EN = {
     "item.animalfolklore.wendigo_spawn_egg": "Wendigo Spawn Egg",
     "item.animalfolklore.gusnsae_wet_straw": "Geuseunsae's Wet Straw", "tooltip.animalfolklore.gusnsae_wet_straw.0": "Straw from the rain cape a geuseunsae wore. It never dries",
     "item.animalfolklore.nurikabe_plaster": "Nurikabe Plaster Shard", "tooltip.animalfolklore.nurikabe_plaster.0": "A mossy shard of the wall that blocked the night road",
-    "item.animalfolklore.egg_ghost_hair": "Egg Ghost's Hair", "tooltip.animalfolklore.egg_ghost_hair.0": "A long lock of black hair. Cold to the touch",
     "item.animalfolklore.popobawa_wing": "Popobawa Wing Membrane", "tooltip.animalfolklore.popobawa_wing.0": "A bat-wing membrane. It smells faintly of sulfur",
     "item.animalfolklore.wendigo_antler": "Wendigo's Frozen Antler", "tooltip.animalfolklore.wendigo_antler.0": "A frost-crusted antler. Holding it makes you hungry",
     "message.animalfolklore.gusnsae.cover": "A geuseunsae throws its wet straw cape over you from behind!",
