@@ -22,7 +22,8 @@ public class DemonWingsLayer<S extends HumanoidRenderState, M extends HumanoidMo
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {
         if (!Boolean.TRUE.equals(state.getRenderData(FolkGearClient.WINGS)) || state.isInvisible) return;
-        this.model.body.copyFrom(this.getParentModel().body);
+        this.model.body.loadPose(this.getParentModel().body.storePose());
+        this.model.setupAnim(state);
         renderColoredCutoutModel(this.model, TEX, pose, collector, light, state, -1, 1);
     }
 }
