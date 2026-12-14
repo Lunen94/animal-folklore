@@ -1,6 +1,7 @@
 # 정리 엑셀 만들기 (설명 문구는 이 파일 안의 표에서 고친다). python3 extract.py && python3 build.py
 import json
 import os
+import glob
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -308,7 +309,7 @@ IT = {
  "luwu_tail_hair": ("몹 재료 (중간보스)", "", "육오", "백호의 혼 재료 (백호의 발톱 6 + 이것 2 + 네더라이트 주괴)"),
  "raiju_thunder_orb": ("몹 재료 (중간보스)", "", "라이주", "청룡의 혼 재료 (청룡의 비늘 6 + 이것 2 + 네더라이트 주괴)"),
  "earth_turtle_carapace": ("몹 재료 (중간보스)", "", "아스피도켈론", "현무의 혼 재료 (현무의 등딱지 조각 6 + 이것 2 + 네더라이트 주괴)"),
- "hard_pea": ("몹 재료 / 음식", "먹기", "완두콩 병사, 완두콩 차르", "일반급 재료 (아직 쓰는 곳 없음). 완두콩 병사의 탄. 날로 먹으면 영양 1, 구우면 삶은 완두콩"),
+ "hard_pea": ("몹 재료 / 음식", "먹기", "완두콩 병사, 완두콩 차르", "완두콩 병사의 탄. 날로 먹으면 영양 1, 익히면 삶은 완두콩 → 한 번 더 구우면 구운 콩"),
  "boiled_peas": ("음식", "먹기", "단단한 완두콩을 화로·훈연기·모닥불에 익힘", "영양 6, 포만도 7.2. 먹으면 완두콩 껍질이 남음"),
  "pea_husk": ("재료", "제작대: 뼛가루 1", "삶은 완두콩을 먹고 남은 것", "비료(뼛가루) 재료"),
  "milk_cap_sap": ("몹 재료", "", "젖버섯", "일반급 재료 (아직 쓰는 곳 없음)"),
@@ -421,7 +422,7 @@ IT = {
  "haetae_mane": ("몹 재료", "", "해태 (플레이어가 잡을 때)", "해태의 목걸이 재료. 불에 타지 않음"),
  "haetae_necklace": ("동반자 소환", "우클릭", "조합",
     "길들여진 해태를 불러내고 되돌림. 따라다니며 싸움, 타기(초당 약 13블록, 4칸 자동 점프). 쓰러지면 5분 휴식"),
- "redcap_boots": ("장신구", "발 칸", "레드캡 (플레이어가 잡을 때)", "늘 신속 I"),
+ "redcap_boots": ("장신구", "발 칸", "레드캡 (플레이어가 잡을 때)", "늘 신속 I. 화로에 구우면 철 조각 1"),
  "kappa_dish": ("장신구", "부적 칸", "갓파 (플레이어가 잡을 때)", "물속에서 물속 호흡 + 돌고래의 가호"),
  "shadow_cloak": ("장신구", "등 칸", "조합", "밤이나 어두운 곳(밝기 7 이하)에서 몬스터가 알아채는 거리 절반"),
  "fire_rat_fur": ("몹 재료", "", "화서", "불타는 내열 비늘 방어구 재료(가장자리). 불에 타지 않음"),
@@ -650,9 +651,15 @@ sheet("제작법", ["결과물", "개수", "방식", "재료 (개수)", "배치 
 
 # 재료 → 만들 수 있는 것
 uses = {}
+# 아이템 태그 재료는 태그에 든 아이템 하나하나의 쓰임으로 친다 (고독의 독: 독침·독날개·독니·독 점액)
+_TAGS = {}
+for _tp in glob.glob(os.path.join(_ROOT_REPO, "src", "main", "resources", "data", "animalfolklore", "tags", "item", "*.json")):
+    _TAGS["#animalfolklore:" + os.path.basename(_tp)[:-5]] = [_v for _v in json.load(open(_tp, encoding="utf-8"))["values"] if isinstance(_v, str)]
+_INAME = {"animalfolklore:" + _it["id"]: _it["name"] for _it in D["items"]}
 for r in rec:
     for k, v in r["ings"].items():
-        uses.setdefault(nm(k), []).append((nm(r["rname"]), r["count"], v, TYPE.get(r["type"], r["type"])))
+        for kk in ([_INAME.get(x, x) for x in _TAGS[k]] if k in _TAGS else [k]):
+            uses.setdefault(nm(kk), []).append((nm(r["rname"]), r["count"], v, TYPE.get(r["type"], r["type"])))
 urows = []
 for ing in sorted(uses):
     seen = set()
@@ -726,7 +733,7 @@ OVR = {
  "fungal_hat": ("장신구", "머리 칸 (Curios, 총기모드 머리 칸과 같은 칸)", "조합 (버섯 왕의 갓 + 젖버섯 유액 3 + 광대버섯 갓 + 꾀꼬리버섯 + 갈색 버섯 + 빨간색 버섯)", "버섯 백성(완두콩 쪽 빼고)이 공격하지 않음. 30초마다 10초 동안 재생 II · 힘 I · 신속 I"),
  "yongma_dragon_barding": ("마갑 (용마 전용)", "용마의 방어구 칸", "조합 (기의 뼈 2 + 다이아몬드 말 갑옷 + 불가사리 쇠바늘 + 부니입의 가죽 2)", "물의 기운 마갑. 방어 14 · 강인함 3 · 밀치기 저항 20%. 물 위에서 30% 더 빠르고, 탄 사람은 물속 호흡"),
  "sleipnir_rune_barding": ("마갑 (슬레이프니르 전용)", "슬레이프니르의 방어구 칸", "조합 (다이아몬드 말 갑옷 + 귀환의 룬 + 니드호그의 독 비늘 2)", "룬 마갑. 방어 20 · 강인함 5 · 밀치기 저항 80% · 체력 +40 · 속도 +15%. 안장 주머니 15칸, 탄 사람 저항 I, 낙하 피해 없음, 차원 도약 시간 절반·대기 1분"),
- "rabbit_liver": ("퀘스트 물건", "별주부에게 들고 우클릭", "토끼·잭알로프 (플레이어가 잡을 때 5%, 약탈 단계마다 +2%)", "별주부 심부름 마지막 물건: 건네면 용궁으로 초대받아 용왕에게 영약 3 + 거북선 캡슐"),
+ "rabbit_liver": ("퀘스트 물건 / 음식", "별주부에게 들고 우클릭 / 먹기 (허기 1.5칸, 효과 없음)", "토끼·잭알로프 (플레이어가 잡을 때 5%, 약탈 단계마다 +2%)", "별주부 심부름 마지막 물건: 건네면 용궁으로 초대받아 용왕에게 영약 3 + 거북선 캡슐"),
  "yonggung_elixir": ("음식 (영구 강화)", "마시기", "메기 신하에게 토끼발 1개 / 별주부 심부름 (토끼발마다 1, 끝에 용왕이 3)", "해로운 효과 제거, 재생 II 30초·수중 호흡 10분·야간 투시 10분·돌고래의 은총 3분, 최대 체력 +1칸 (최대 6번 → 34칸)"),
  "midboss_nest": ("블록 (구조물)", "-", "중간보스 둥지 구조물 (부술 수 없음)", "중간보스가 다시 나타나는 자리 (쓰러지면 7일 뒤)"),
  "den_stone": ("블록 (구조물)", "-", "엘리트 보금자리 구조물", "보금자리 몹이 다시 나타나는 자리"),
@@ -734,9 +741,9 @@ OVR = {
  "kraken_ink": ("몹 재료 (중간보스)", "", "크라켄 (2~4)", "1개 → 먹물 주머니 / 검은색 염료"),
  "bifang_flame_feather": ("몹 재료 (중간보스)", "", "필방", _NOUSE),
  "luwu_tail_hair": ("몹 재료 (중간보스)", "", "육오", _NOUSE),
- "raiju_thunder_orb": ("몹 재료 (중간보스)", "", "라이주", _NOUSE),
+ "raiju_thunder_orb": ("몹 재료 (중간보스)", "", "라이주", "청룡의 공물 재료"),
  "earth_turtle_carapace": ("몹 재료 (중간보스)", "", "아스피도켈론", _NOUSE),
- "raiju_tail": ("몹 재료", "", "라이주", _NOUSE),
+ "raiju_tail": ("몹 재료", "", "라이주", "청룡의 공물 재료"),
  "harpy_talon": ("몹 재료", "", "하피", _NOUSE),
  "haetae_mane": ("몹 재료", "", "해태 (플레이어가 잡을 때)", _NOUSE + ". 불에 타지 않음"),
  "imugi_fang": ("몹 재료 (사방신급)", "", "이무기", _NOUSE),
@@ -781,6 +788,13 @@ for _s, _k in _SETK.items():
 craftable = {}
 for ing, lst in uses.items():
     craftable[ing] = ", ".join(sorted({x[0] for x in lst}))
+OVR.update({
+ "full_gu": ("소환 아이템", "들고 쓰기", "조합 (고독의 독낭 + 독 8개: 독침·독날개·독니·독 점액 아무거나)", "내 편 고독이 1분 동안 둘레의 적을 공격 (물기 8, 독침 5, 30% 독 II 4초)"),
+ "qalupalik_nail_sword": ("무기", "손", "조합 (칼루팔릭의 긴 손톱 2 + 굳은 피 덩어리 + 막대기)", "철 검급. 벨 때 10% 확률로 냉기 피해 10"),
+ "four_leaf_clover_ring": ("장신구", "반지 칸", "조합 (네잎클로버 2 + 실)", "늘 행운 I, 잡은 몹 약탈 +1"),
+ "giant_slough_wings": ("방어구 (상의)", "상의 칸", "조합 (거대 구렁이의 허물 5 + 거대 나방의 독날개 2 + 거대 두꺼비의 독 점액 2)", "철 갑옷급. 독 내성 +1, 떨어지는 중 점프 한 번 더 → 5초 느린 낙하 (내구도 1)"),
+ "jangseung_wood": ("블록 / 연료", "놓기 (통나무처럼 축 방향)", "장승, 천하대장군, 지하여장군", "화로 연료 (석탄과 같음)"),
+})
 irows = []
 for it in D["items"]:
     if "spawn_egg" in it["id"]:
