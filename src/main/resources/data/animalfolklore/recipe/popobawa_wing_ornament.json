@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "BSB"
+  ],
+  "key": {
+    "W": "animalfolklore:popobawa_wing",
+    "B": "minecraft:bamboo",
+    "S": "animalfolklore:siren_scale"
+  },
+  "result": {
+    "id": "animalfolklore:popobawa_wing_ornament",
+    "count": 1
+  }
+}

@@ -1895,5 +1895,9 @@
   "item.animalfolklore.mermaid_tear_bracelet": "Mermaid's Tear Bracelet",
   "tooltip.animalfolklore.mermaid_tear_bracelet.0": "Mermaid's tears strung with prismarine",
   "tooltip.animalfolklore.mermaid_tear_bracelet.1": "Bracelet slot: night vision and water breathing underwater",
-  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Without Curios, works while held in the off hand"
+  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Without Curios, works while held in the off hand",
+  "item.animalfolklore.popobawa_wing_ornament": "Popobawa Wing Ornament",
+  "tooltip.animalfolklore.popobawa_wing_ornament.0": "Popobawa wing membranes stretched on bamboo ribs into demon wings",
+  "tooltip.animalfolklore.popobawa_wing_ornament.1": "Curio slot: wings appear on your back (cosmetic only, can't fly)",
+  "tooltip.animalfolklore.popobawa_wing_ornament.2": "Needs Curios to show"
 }

@@ -46,6 +46,41 @@ def armor_textures():
     wjson(os.path.join(A, "equipment", "mermaid_scale.json"), {"layers": {"humanoid_leggings": [{"texture": f"{NS}:mermaid_scale"}]}})
 
 
+def wing_point(r, y):
+    """날개 한 장 (뿌리 r=0 → 끝 r=19, 위 y=0 → 아래 y=17): 'bone' | 'skin' | None(투명)."""
+    import math
+    pts = [(0, 17), (3, 16), (9, 15), (15, 10), (19, 3)]                   # 막 아래 가장자리 (손가락 끝)
+    top = 2 - r * 0.08
+    edge = None
+    for (r0, y0), (r1, y1) in zip(pts, pts[1:]):
+        if r0 <= r <= r1:
+            t = (r - r0) / max(1, r1 - r0)
+            edge = y0 + (y1 - y0) * t - 2.6 * math.sin(math.pi * t)            # 손가락 사이가 위로 파인 물결
+    if edge is None or y < top - 1 or y > edge: return None
+    if y <= top + 0.6: return "bone"                                           # 위쪽 팔뼈
+    wx, wy = 8.0, 2.0                                                          # 손목에서 손가락 뼈가 퍼진다
+    for fx, fy in ((3, 16), (9, 15), (15, 10), (19, 3)):
+        dx, dy = fx - wx, fy - wy
+        L = math.hypot(dx, dy)
+        tt = ((r - wx) * dx + (y - wy) * dy) / (L * L)
+        if 0 <= tt <= 1 and abs((r - wx) * dy - (y - wy) * dx) / L < 0.6: return "bone"
+    return "skin"
+
+
+def wings_texture():
+    T = Tex(64, 32, 9803)
+    BONE, SKIN = (58, 18, 16), (132, 36, 28)
+    def face(k, x, y, w, h):
+        if k not in ("north", "south"): return None
+        r = x if k == "north" else w - 1 - x
+        p = wing_point(r, y)
+        if p is None: return None
+        return BONE if p == "bone" else tone(SKIN, int(10 - y * 1.2))
+    paint(T, 0, 0, 20, 18, 0, face)
+    paint(T, 0, 20, 20, 1, 1, lambda k, x, y, w, h: BONE)
+    T.img.save(os.path.join(A, "textures", "entity", "popobawa_wings.png"))
+
+
 def items():
     def blob(seed, fn, oc=(40, 40, 46)):
         T = Tex(16, 16, seed)
@@ -75,6 +110,14 @@ def items():
             return (226, 232, 244) if y < 10 else (196, 214, 226)
         return None
     save_item("mermaid_tear_bracelet", blob(9813, bracelet, (70, 90, 110)))
+    def orn(x, y):
+        for side in (-1, 1):
+            xx = int(round((x - 7.5) * side - 0.5))
+            if 0 <= xx <= 7:
+                p = wing_point(xx * 19 / 7.0, (y - 2) * 17 / 11.0)
+                if p: return (58, 18, 16) if p == "bone" else (132, 36, 28)
+        return None
+    save_item("popobawa_wing_ornament", blob(9814, orn, (30, 10, 10)))
 
 
 def data():
@@ -82,6 +125,7 @@ def data():
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern, "key": key,
                                                           "result": {"id": result, "count": 1}})
     shaped("nurikabe_helmet", ["PPP", "C C"], {"P": f"{NS}:nurikabe_plaster", "C": "minecraft:clay_ball"}, f"{NS}:nurikabe_helmet")
+    shaped("popobawa_wing_ornament", ["W W", "BSB"], {"W": f"{NS}:popobawa_wing", "B": "minecraft:bamboo", "S": f"{NS}:siren_scale"}, f"{NS}:popobawa_wing_ornament")
     shaped("mermaid_tear_bracelet", ["TPT", "P P", "TST"], {"T": f"{NS}:mermaid_tear", "P": "minecraft:prismarine_shard", "S": f"{NS}:mermaid_scale"}, f"{NS}:mermaid_tear_bracelet")
     shaped("mermaid_scale_leggings", ["ISI", "S S", "S S"], {"I": "minecraft:iron_ingot", "S": f"{NS}:mermaid_scale"}, f"{NS}:mermaid_scale_leggings")
 
@@ -94,6 +138,7 @@ def data():
     add_tag(("minecraft", "tags", "item", "head_armor.json"), f"{NS}:nurikabe_helmet")
     add_tag(("minecraft", "tags", "item", "leg_armor.json"), f"{NS}:mermaid_scale_leggings")
     add_tag(("curios", "tags", "item", "bracelet.json"), f"{NS}:mermaid_tear_bracelet")
+    add_tag(("curios", "tags", "item", "curio.json"), f"{NS}:popobawa_wing_ornament")
 
 
 LANG = {
@@ -101,6 +146,10 @@ LANG = {
     "tooltip.animalfolklore.nurikabe_helmet.0": ("밤길을 막던 회벽으로 빚은 투구 (철 방어구급)", "A helmet shaped from the plaster of a road-blocking wall (iron tier)"),
     "tooltip.animalfolklore.nurikabe_helmet.1": ("벽처럼 무거워 이동 속도 -5%", "Heavy as a wall: movement speed -5%"),
     "tooltip.animalfolklore.nurikabe_helmet.2": ("가만히 서 있으면 방어 +1, 방어 강도 +1, 밀치기 저항 +5%", "While standing still: armor +1, toughness +1, knockback resistance +5%"),
+    "item.animalfolklore.popobawa_wing_ornament": ("포포바와 날개 장식", "Popobawa Wing Ornament"),
+    "tooltip.animalfolklore.popobawa_wing_ornament.0": ("포포바와의 날개막을 대나무 살에 펴 붙인 악마 날개", "Popobawa wing membranes stretched on bamboo ribs into demon wings"),
+    "tooltip.animalfolklore.popobawa_wing_ornament.1": ("장신구 기타 칸: 등에 날개가 돋아 보인다 (성능 없음, 날 수 없음)", "Curio slot: wings appear on your back (cosmetic only, can't fly)"),
+    "tooltip.animalfolklore.popobawa_wing_ornament.2": ("Curios가 없으면 보이지 않는다", "Needs Curios to show"),
     "item.animalfolklore.mermaid_tear_bracelet": ("인어의 눈물 팔찌", "Mermaid's Tear Bracelet"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.0": ("인어의 눈물을 프리즈머린과 함께 꿴 팔찌", "Mermaid's tears strung with prismarine"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.1": ("장신구 팔찌 칸: 물속에서 야간 투시 + 수중 호흡", "Bracelet slot: night vision and water breathing underwater"),
@@ -120,4 +169,4 @@ def lang():
 
 
 if __name__ == "__main__":
-    armor_textures(); items(); data(); lang()
+    armor_textures(); wings_texture(); items(); data(); lang()

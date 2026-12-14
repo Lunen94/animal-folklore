@@ -1895,5 +1895,9 @@
   "item.animalfolklore.mermaid_tear_bracelet": "인어의 눈물 팔찌",
   "tooltip.animalfolklore.mermaid_tear_bracelet.0": "인어의 눈물을 프리즈머린과 함께 꿴 팔찌",
   "tooltip.animalfolklore.mermaid_tear_bracelet.1": "장신구 팔찌 칸: 물속에서 야간 투시 + 수중 호흡",
-  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Curios가 없으면 왼손에 들고 있을 때 효과"
+  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Curios가 없으면 왼손에 들고 있을 때 효과",
+  "item.animalfolklore.popobawa_wing_ornament": "포포바와 날개 장식",
+  "tooltip.animalfolklore.popobawa_wing_ornament.0": "포포바와의 날개막을 대나무 살에 펴 붙인 악마 날개",
+  "tooltip.animalfolklore.popobawa_wing_ornament.1": "장신구 기타 칸: 등에 날개가 돋아 보인다 (성능 없음, 날 수 없음)",
+  "tooltip.animalfolklore.popobawa_wing_ornament.2": "Curios가 없으면 보이지 않는다"
 }

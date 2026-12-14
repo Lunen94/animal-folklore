@@ -51,8 +51,12 @@ public final class FolkGearRegistry {
     public static final DeferredItem<TooltipItem> TEAR_BRACELET = ModItems.ITEMS.registerItem("mermaid_tear_bracelet",
             p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "mermaid_tear_bracelet", 3));
 
+    /** 포포바와 날개 장식 (장신구 기타 칸): 성능 없이 등에 악마 날개가 돋아 보인다. */
+    public static final DeferredItem<TooltipItem> WING_ORNAMENT = ModItems.ITEMS.registerItem("popobawa_wing_ornament",
+            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "popobawa_wing_ornament", 3));
+
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(NURIKABE_HELMET, MERMAID_LEGGINGS, TEAR_BRACELET);
+        return List.of(NURIKABE_HELMET, MERMAID_LEGGINGS, TEAR_BRACELET, WING_ORNAMENT);
     }
 
     public static void init(IEventBus modBus) {

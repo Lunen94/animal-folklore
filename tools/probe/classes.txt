@@ -4,6 +4,11 @@ net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 net.neoforged.neoforge.client.IArmPoseTransformer
 net.minecraft.client.renderer.entity.layers.ItemInHandLayer
 net.minecraft.client.renderer.ItemInHandRenderer
-net.neoforged.neoforge.client.event.RegisterRenderStateModifiersEvent
+net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
+net.neoforged.neoforge.client.renderstate.BaseRenderState
 net.minecraft.client.renderer.entity.state.EntityRenderState
 net.minecraft.client.renderer.entity.HumanoidMobRenderer
+net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
+net.neoforged.neoforge.client.renderstate.BaseRenderState
+net.minecraft.client.renderer.entity.state.AvatarRenderState
+net.minecraft.util.context.ContextKey
