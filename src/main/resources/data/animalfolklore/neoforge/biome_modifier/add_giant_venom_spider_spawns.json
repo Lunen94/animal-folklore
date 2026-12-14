@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:lush_caves"
+  ],
+  "spawners": {
+    "type": "animalfolklore:giant_venom_spider",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

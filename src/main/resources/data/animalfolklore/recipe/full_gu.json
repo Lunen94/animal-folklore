@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:gu_venom_sac",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms",
+    "#animalfolklore:gu_venoms"
+  ],
+  "result": {
+    "id": "animalfolklore:full_gu",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:giant_wasp_stinger",
+    "animalfolklore:giant_scorpion_stinger",
+    "animalfolklore:giant_moth_wing",
+    "animalfolklore:giant_venom_spider_fang",
+    "animalfolklore:giant_centipede_fang",
+    "animalfolklore:giant_toad_venom"
+  ]
+}

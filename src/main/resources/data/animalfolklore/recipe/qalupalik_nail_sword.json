@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "animalfolklore:qalupalik_nail",
+    "animalfolklore:qalupalik_nail",
+    "animalfolklore:upir_blood",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "animalfolklore:qalupalik_nail_sword",
+    "count": 1
+  }
+}

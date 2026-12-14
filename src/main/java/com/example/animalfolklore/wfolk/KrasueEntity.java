@@ -76,10 +76,10 @@ public class KrasueEntity extends Monster {
     }
 
     /** 가까운 달콤한 열매 덤불 (없으면 null). 0.5초마다만 찾는다. */
-    private @Nullable net.minecraft.core.BlockPos fearedBush;
+    private @Nullable BlockPos fearedBush;
     private int bushScan;
 
-    private @Nullable net.minecraft.core.BlockPos findBush() {
+    private @Nullable BlockPos findBush() {
         if (--this.bushScan > 0) return this.fearedBush;
         this.bushScan = 10;
         this.fearedBush = null;

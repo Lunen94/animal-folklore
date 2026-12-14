@@ -33,7 +33,8 @@ public class AnimalFolklore {
         com.example.animalfolklore.mushroom.MushroomRegistry.init(modEventBus);   // 버섯들의 전쟁
         com.example.animalfolklore.ghoul.GhoulRegistry.init(modEventBus);         // 구울 (사막의 식시귀)
         com.example.animalfolklore.nightfolk.NightfolkRegistry.init(modEventBus); // 밤길의 요괴들 (일반급 5종)
-        com.example.animalfolklore.kfolk.KfolkRegistry.init(modEventBus);         // 한국 설화 일반급 11종 (신규 구상 1묶음)
+        com.example.animalfolklore.kfolk.KfolkRegistry.init(modEventBus);
+        com.example.animalfolklore.vermin.VerminRegistry.init(modEventBus);       // 독충 일반급 4종 + 독충 장비         // 한국 설화 일반급 11종 (신규 구상 1묶음)
         com.example.animalfolklore.wfolk.WfolkRegistry.init(modEventBus);         // 세계 설화 일반급 15종 (신규 구상 2묶음)
         com.example.animalfolklore.norse.NorseRegistry.init(modEventBus);         // 네더 북유럽 라인 (신규 구상 4장)
         modEventBus.addListener(com.example.animalfolklore.compat.FarmingFoodBalance::onModifyComponents);   // 농작물 모드가 있으면 음식 허기 절반

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "animalfolklore:four_leaf_clover",
+    "animalfolklore:four_leaf_clover",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "animalfolklore:four_leaf_clover_ring",
+    "count": 1
+  }
+}
