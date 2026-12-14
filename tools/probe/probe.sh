@@ -23,3 +23,11 @@ if [ -n "$MC" ] && [ -f tools/probe/code.txt ]; then
     javap -c -p -cp "$MC$CP" "$c" 2>/dev/null | awk -v m="$m" 'index($0, " " m "(") && /\(/ {p=1} p {print} p && /^$/ {p=0}' | head -200 >> $OUT
   done < tools/probe/code.txt
 fi
+# Curios 기본 장신구 칸 정의 (data/curios/curios/slots·entities)
+CJ=$(find ~/.gradle build -name "curios-neoforge-*.jar" 2>/dev/null | grep -v -E "api|sources" | head -1)
+echo "== curios jar: $CJ" >> $OUT
+if [ -n "$CJ" ]; then
+  for f in $(unzip -l "$CJ" | awk '{print $4}' | grep -E "^data/.*/curios/(slots|entities)/.*\.json$"); do
+    echo "== curios $f" >> $OUT; unzip -p "$CJ" "$f" | tr -d '\n' >> $OUT; echo >> $OUT
+  done
+fi
