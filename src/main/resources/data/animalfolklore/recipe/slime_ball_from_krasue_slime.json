@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:krasue_slime",
+    "animalfolklore:upir_blood"
+  ],
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 3
+  }
+}

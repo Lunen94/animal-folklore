@@ -404,7 +404,6 @@ def items():
         if dx * dx + dy * dy <= 1 and y >= 6:
             return (120, 90, 50) if (x + y * 2) % 9 == 0 else ((204, 172, 112) if y > 7 else (230, 210, 160))
         return None
-    save_item("gaekgwi_gourd", blob(9209, gourd))
     def liver(x, y):   # 토끼 간: 두 엽으로 갈라진 검붉은 간 (무늬 없이 위쪽만 살짝 밝게)
         a = ((x - 5.5) / 4.6) ** 2 + ((y - 8.0) / 4.0) ** 2 <= 1
         b = ((x - 10.0) / 3.8) ** 2 + ((y - 9.0) / 3.4) ** 2 <= 1
@@ -447,7 +446,7 @@ def data():
     loot("ampaengi", [drop(f"{NS}:ampaengi_shoe", 0, 1), drop("minecraft:leather", 0, 1, 0, 0)])
     loot("agwi", [drop(f"{NS}:agwi_pouch", 1, 1, 0, 0, chance=0.15), drop("minecraft:rotten_flesh", 0, 2)])
     loot("jangseung", [drop(f"{NS}:jangseung_wood", 1, 2), drop("minecraft:stick", 1, 3)])
-    loot("gaekgwi", [drop(f"{NS}:gaekgwi_gourd", 0, 1), drop("minecraft:bowl", 0, 1, 0, 0)])
+    loot("gaekgwi", [drop("minecraft:bowl", 0, 1, 0, 0)])
     loot("byeoljubu", [drop("minecraft:turtle_scute", 1, 2), drop("minecraft:kelp", 0, 2)])
     # 토끼 간: 바닐라 토끼 (전역 전리품 수정자로 덧붙임) · 잭알로프 (folk4 전리품에 직접) — 플레이어가 잡을 때 5%
     liver = {"rolls": 1, "conditions": [{"condition": "minecraft:killed_by_player"},
@@ -537,8 +536,6 @@ LANG = {  # 키: (한국어, 영어)
     "tooltip.animalfolklore.agwi_pouch.1": ("배가 조금이라도 고프면 안의 음식을 저절로 꺼내 먹는다", "Eats food from inside whenever you're even a little hungry"),
     "item.animalfolklore.jangseung_wood": ("장승의 오래된 목재", "Old Jangseung Wood"),
     "tooltip.animalfolklore.jangseung_wood.0": ("마을 어귀를 지키던 장승에서 떨어진 단단한 나무", "Hard wood from a jangseung that guarded the village road"),
-    "item.animalfolklore.gaekgwi_gourd": ("객귀의 헌 바가지", "Gaekgwi's Old Gourd Bowl"),
-    "tooltip.animalfolklore.gaekgwi_gourd.0": ("밥을 담아 내던지던 금 간 바가지", "A cracked gourd bowl once tossed out with rice in it"),
     "item.animalfolklore.rabbit_liver": ("토끼 간", "Rabbit Liver"),
     "tooltip.animalfolklore.rabbit_liver.0": ("용왕의 병을 고친다는 바로 그 간", "The very liver said to cure the Dragon King"),
     "tooltip.animalfolklore.rabbit_liver.1": ("토끼·잭알로프가 드물게 떨군다. 별주부가 애타게 찾는다", "Rarely dropped by rabbits and jackalopes. The Byeoljubu longs for it"),

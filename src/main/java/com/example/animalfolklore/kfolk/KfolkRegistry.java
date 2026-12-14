@@ -58,10 +58,16 @@ public final class KfolkRegistry {
     public static final DeferredItem<SieveItem> SIEVE = ModItems.ITEMS.registerItem("sieve", p -> new SieveItem(p.stacksTo(16)));
     public static final DeferredItem<AgwiPouchItem> AGWI_POUCH = ModItems.ITEMS.registerItem("agwi_pouch",
             p -> new AgwiPouchItem(p.stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)));
-    public static final DeferredItem<TooltipItem> JANGSEUNG_WOOD = material("jangseung_wood", 1);
-    public static final DeferredItem<TooltipItem> GAEKGWI_GOURD = material("gaekgwi_gourd", 1);
+    /** 장승의 오래된 목재: 통나무처럼 세워 놓을 수 있고(축 방향), 석탄만큼 탄다. */
+    public static final net.neoforged.neoforge.registries.DeferredBlock<net.minecraft.world.level.block.RotatedPillarBlock> JANGSEUNG_WOOD_BLOCK =
+            com.example.animalfolklore.registry.ModBlocks.BLOCKS.registerBlock("jangseung_wood", net.minecraft.world.level.block.RotatedPillarBlock::new,
+                    p -> p.mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.0f).sound(net.minecraft.world.level.block.SoundType.WOOD)
+                            .ignitedByLava().instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS));
+    public static final DeferredItem<com.example.animalfolklore.item.TooltipBlockItem> JANGSEUNG_WOOD = ModItems.ITEMS.registerItem("jangseung_wood",
+            p -> new com.example.animalfolklore.item.TooltipBlockItem(JANGSEUNG_WOOD_BLOCK.get(), p, "jangseung_wood", 2));
     /** 토끼 간: 토끼·잭알로프가 드물게 떨굼 (플레이어가 잡을 때). 별주부 심부름의 마지막 물건. */
-    public static final DeferredItem<TooltipItem> RABBIT_LIVER = material("rabbit_liver", 2);
+    public static final DeferredItem<TooltipItem> RABBIT_LIVER = ModItems.ITEMS.registerItem("rabbit_liver", p -> new TooltipItem(
+            p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()), "rabbit_liver", 2));   // 먹으면 허기 1.5칸 (효과 없음)
     public static final DeferredItem<TooltipItem> CENTIPEDE_FANG = material("giant_centipede_fang", 1);
     public static final DeferredItem<TooltipItem> SERPENT_SLOUGH = material("giant_serpent_slough", 1);
     public static final DeferredItem<TooltipItem> TOAD_VENOM = material("giant_toad_venom", 1);
@@ -87,7 +93,7 @@ public final class KfolkRegistry {
     }
 
     private static List<DeferredItem<? extends Item>> materials() {
-        return List.of(DAENGGI, GAT, TIED_KNOT, BROOM_TASSEL, AMPAENGI_SHOE, SIEVE, AGWI_POUCH, JANGSEUNG_WOOD, GAEKGWI_GOURD,
+        return List.of(DAENGGI, GAT, TIED_KNOT, BROOM_TASSEL, AMPAENGI_SHOE, SIEVE, AGWI_POUCH, JANGSEUNG_WOOD,
                 RABBIT_LIVER, CENTIPEDE_FANG, SERPENT_SLOUGH, TOAD_VENOM);
     }
 

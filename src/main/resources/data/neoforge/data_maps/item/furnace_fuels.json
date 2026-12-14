@@ -11,6 +11,9 @@
     },
     "animalfolklore:muspel_ember": {
       "burn_time": 1600
+    },
+    "animalfolklore:jangseung_wood": {
+      "burn_time": 1600
     }
   }
 }

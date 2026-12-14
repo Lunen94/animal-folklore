@@ -39,8 +39,9 @@ import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 
 /**
- * 크라수에 (태국) — 밤이면 머리만 몸에서 빠져나와 내장을 늘어뜨린 채 떠다니는 여자 귀신. 일반급 적대, 체력 14.
+ * 크라슈(크라수에) (태국) — 밤이면 머리만 몸에서 빠져나와 내장을 늘어뜨린 채 떠다니는 여자 귀신. 일반급 적대, 체력 14.
  * 공중을 떠다니며 은은하게 빛난다(어둠 속에서도 밝게 보임). 닿으면 독 Ⅰ 4초. 낮에는 나오지 않는다. 드롭: 인광 점액.
+ * 늘어뜨린 내장이 가시에 걸릴까 봐 달콤한 열매 덤불(가시덤불)을 무서워한다: 6블록 안에 덤불이 있으면 쫓던 것도 그만두고 달아난다.
  */
 public class KrasueEntity extends Monster {
     private int biteCooldown;
@@ -66,11 +67,66 @@ public class KrasueEntity extends Monster {
 
     @Override
     protected void registerGoals() {
+        this.goalSelector.addGoal(1, new FleeBerryBushGoal());
         this.goalSelector.addGoal(2, new SwoopGoal());
         this.goalSelector.addGoal(6, new WaterAvoidingRandomFlyingGoal(this, 0.8));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    /** 가까운 달콤한 열매 덤불 (없으면 null). 0.5초마다만 찾는다. */
+    private @Nullable net.minecraft.core.BlockPos fearedBush;
+    private int bushScan;
+
+    private @Nullable net.minecraft.core.BlockPos findBush() {
+        if (--this.bushScan > 0) return this.fearedBush;
+        this.bushScan = 10;
+        this.fearedBush = null;
+        double best = Double.MAX_VALUE;
+        net.minecraft.core.BlockPos c = this.blockPosition();
+        for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(c.offset(-6, -5, -6), c.offset(6, 3, 6))) {
+            if (!this.level().getBlockState(q).is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)) continue;
+            double d = q.distToCenterSqr(this.position());
+            if (d < best && d <= 36) { best = d; this.fearedBush = q.immutable(); }
+        }
+        return this.fearedBush;
+    }
+
+    /** 가시덤불이 무서워 달아난다 (덤불에서 9블록쯤 멀어질 때까지). */
+    class FleeBerryBushGoal extends Goal {
+        FleeBerryBushGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return KrasueEntity.this.findBush() != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            var b = KrasueEntity.this.fearedBush;
+            return b != null && b.distToCenterSqr(KrasueEntity.this.position()) < 9 * 9;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            KrasueEntity self = KrasueEntity.this;
+            var b = self.fearedBush;
+            if (b == null) return;
+            net.minecraft.world.phys.Vec3 away = self.position().subtract(net.minecraft.world.phys.Vec3.atCenterOf(b));
+            away = new net.minecraft.world.phys.Vec3(away.x, 0, away.z);
+            if (away.lengthSqr() < 1.0E-4) away = new net.minecraft.world.phys.Vec3(1, 0, 0);
+            away = away.normalize().scale(6);
+            self.getMoveControl().setWantedPosition(self.getX() + away.x, Math.max(self.getY(), b.getY() + 3.0), self.getZ() + away.z, 1.4);
+            self.getLookControl().setLookAt(self.getX() + away.x, self.getEyeY(), self.getZ() + away.z);
+        }
     }
 
     class SwoopGoal extends Goal {

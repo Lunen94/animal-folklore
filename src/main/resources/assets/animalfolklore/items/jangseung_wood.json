@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "animalfolklore:item/jangseung_wood"
+    "model": "animalfolklore:block/jangseung_wood"
   }
 }

@@ -1,17 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    " G ",
-    "SAS",
-    " W "
+  "ingredients": [
+    "animalfolklore:alux_clay",
+    "animalfolklore:alux_clay",
+    "animalfolklore:alux_clay",
+    "animalfolklore:alux_clay",
+    "animalfolklore:saci_cap",
+    "animalfolklore:mermaid_scale",
+    "animalfolklore:mermaid_scale",
+    "minecraft:amethyst_shard"
   ],
-  "key": {
-    "G": "minecraft:gold_ingot",
-    "S": "minecraft:string",
-    "A": "minecraft:amethyst_shard",
-    "W": "minecraft:red_wool"
-  },
   "result": {
     "id": "animalfolklore:spirit_norigae",
     "count": 1

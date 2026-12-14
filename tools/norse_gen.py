@@ -63,7 +63,6 @@ def items():
                 if c: T.px(x, y, c, 4)
         outline(T, oc)
         return T.img
-    save_item("dvergr_hammer_shard", blob(9601, lambda x, y: ((110, 110, 120) if (x + y) % 4 else (150, 150, 160)) if (3 <= x <= 12 and 4 <= y <= 10 and x + y < 20) else None))
     save_item("muspel_ember", blob(9602, lambda x, y: ((255, 200, 60) if math.hypot(x - 7.5, y - 9) < 2.5 else (220, 90, 30)) if math.hypot(x - 7.5, y - 9) < 5 or (abs(x - 7.5) < 2.5 - (4 - y) * 0.5 and 1 <= y < 5) else None, (80, 30, 20)))
     save_item("hel_bone", blob(9603, lambda x, y: ((150, 200, 220) if (x + y) % 5 else (90, 150, 180)) if (abs(x - y) <= 1 and 3 <= x <= 12) or math.hypot(x - 3, y - 3) < 2 or math.hypot(x - 12, y - 12) < 2 else None))
     for name, base, dark, spot in (("dvergr", (110, 60, 40), (170, 80, 40), (120, 120, 130)), ("muspel_minion", (60, 30, 24), (255, 140, 30), (255, 230, 120)),
@@ -78,7 +77,7 @@ def data():
             {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": loot_lo, "max": loot_hi}}]}]}
     def loot(name, pools):
         wjson(os.path.join(D, "loot_table", "entities", f"{name}.json"), {"type": "minecraft:entity", "pools": pools, "random_sequence": f"{NS}:entities/{name}"})
-    loot("dvergr", [drop(f"{NS}:dvergr_hammer_shard", 0, 1), drop("minecraft:iron_nugget", 1, 3)])
+    loot("dvergr", [drop("minecraft:iron_nugget", 1, 3)])
     loot("muspel_minion", [drop(f"{NS}:muspel_ember", 0, 1), drop("minecraft:magma_cream", 0, 1)])
     loot("hel_dead", [drop(f"{NS}:hel_bone", 0, 1), drop("minecraft:bone", 0, 2)])
     def spawn(mob, biomes, w, lo=1, hi=1):
@@ -96,8 +95,6 @@ LANG = {
     "item.animalfolklore.dvergr_spawn_egg": ("드베르그 생성 알", "Dvergr Spawn Egg"),
     "item.animalfolklore.muspel_minion_spawn_egg": ("무스펠의 불꽃 졸개 생성 알", "Muspel Flame Minion Spawn Egg"),
     "item.animalfolklore.hel_dead_spawn_egg": ("헬의 망자 생성 알", "Dead of Hel Spawn Egg"),
-    "item.animalfolklore.dvergr_hammer_shard": ("드베르그의 쇠망치 조각", "Dvergr Hammer Shard"),
-    "tooltip.animalfolklore.dvergr_hammer_shard.0": ("신들의 보물을 벼리던 망치에서 떨어진 쇳조각", "A shard of the hammer that forged the gods' treasures"),
     "item.animalfolklore.muspel_ember": ("무스펠의 불씨", "Muspel Ember"),
     "tooltip.animalfolklore.muspel_ember.0": ("무스펠헤임의 불이 아직 꺼지지 않은 불씨", "An ember with Muspelheim's fire still alive in it"),
     "tooltip.animalfolklore.muspel_ember.1": ("화로 연료로 쓸 수 있다 (석탄과 같음)", "Burns as furnace fuel (same as coal)"),

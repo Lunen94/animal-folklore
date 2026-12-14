@@ -285,9 +285,7 @@ def items():
                 if c: T.px(x, y, c, 4)
         outline(T, oc)
         return T.img
-    save_item("karakasa_rib", blob(9401, lambda x, y: RIB if abs(x - y) <= 0 and 1 <= x <= 14 else ((150, 110, 70) if abs(x - y) == 1 and x > 11 else None)))
     save_item("kamaitachi_claw", blob(9402, lambda x, y: (210, 214, 220) if (math.hypot(x - 2, y - 14) < 13 and math.hypot(x - 2, y - 14) > 10.5 and x > 2 and y < 13) else None))
-    save_item("sunakake_sand_pouch", blob(9403, lambda x, y: ((200, 170, 90) if y < 4 else (140, 110, 80)) if (abs(x - 7.5) < 2 and 1 <= y <= 4) or ((x - 7.5) ** 2 / 30 + (y - 10) ** 2 / 20 <= 1 and y > 4) else None))
     save_item("ovinnik_fur", blob(9404, lambda x, y: ((26, 24, 28) if (x + y) % 3 else (255, 140, 40)) if abs(x - (7.5 + 2 * math.sin(y * 0.8))) < 2.5 and 2 <= y <= 13 else None, (70, 50, 40)))
     save_item("kikimora_thread", blob(9405, lambda x, y: (190, 176, 140) if any(abs(math.hypot(x - cx, y - cy) - 3.5) < 0.7 for cx, cy in ((6, 7), (9, 9), (7, 10))) else None, (90, 80, 60)))
     save_item("upir_blood", blob(9406, lambda x, y: ((110, 10, 20) if (x + y) % 4 else (160, 30, 40)) if (x - 7.5) ** 2 + (y - 8.5) ** 2 < 26 and not (y < 6 and abs(x - 7.5) > 6 - y) else None))
@@ -300,7 +298,6 @@ def items():
     save_item("four_leaf_clover", blob(9408, clover))
     save_item("saci_cap", blob(9409, lambda x, y: (200, 30, 36) if (y >= 8 and abs(x - 7.5) < 6) or (y < 8 and abs(x - (7.5 + (8 - y) * 0.5)) < 1 + y * 0.6) else None))
     save_item("alux_clay", blob(9410, lambda x, y: ((170, 110, 80) if (x + y) % 5 else (140, 86, 60)) if (math.hypot(x - 7.5, y - 4) < 3 or (abs(x - 7.5) < 3 and 6 <= y <= 13)) else None))
-    save_item("tokoloshe_pebble", blob(9411, lambda x, y: ((80, 90, 100) if (x * 2 + y) % 5 else (120, 130, 140)) if (x - 7.5) ** 2 / 25 + (y - 8.5) ** 2 / 16 <= 1 else None))
     save_item("krasue_slime", blob(9412, lambda x, y: ((140, 240, 180) if (x + y) % 3 else (200, 255, 220)) if (x - 7.5) ** 2 + (y - 9) ** 2 < 25 or (abs(x - 7.5) < 1.5 and 2 <= y < 5) else None, (40, 90, 70)))
     save_item("qalupalik_nail", blob(9413, lambda x, y: ((60, 80, 70) if x + y < 20 else (30, 40, 36)) if abs(x - (14 - y * 0.8)) < 1.4 and 1 <= y <= 14 else None))
     for name, base, dark, spot in (("karakasa", PAPER, RIB, (250, 250, 240)), ("kamaitachi", (170, 120, 60), (230, 210, 170), (210, 214, 220)),
@@ -323,9 +320,9 @@ def data():
 
     def loot(name, pools):
         wjson(os.path.join(D, "loot_table", "entities", f"{name}.json"), {"type": "minecraft:entity", "pools": pools, "random_sequence": f"{NS}:entities/{name}"})
-    loot("karakasa", [drop(f"{NS}:karakasa_rib", 0, 1), drop("minecraft:paper", 0, 2)])
+    loot("karakasa", [drop("minecraft:bamboo", 0, 1), drop("minecraft:paper", 0, 2)])
     loot("kamaitachi", [drop(f"{NS}:kamaitachi_claw", 0, 1), drop("minecraft:rabbit_hide", 0, 1, 0, 0)])
-    loot("sunakake_baba", [drop(f"{NS}:sunakake_sand_pouch", 0, 1), drop("minecraft:sand", 0, 2)])
+    loot("sunakake_baba", [drop("minecraft:sand", 1, 3)])
     loot("ovinnik", [drop(f"{NS}:ovinnik_fur", 0, 1), drop("minecraft:wheat", 0, 2)])
     loot("kikimora", [drop(f"{NS}:kikimora_thread", 0, 1), drop("minecraft:feather", 0, 2)])
     loot("upir", [drop(f"{NS}:upir_blood", 0, 1), drop("minecraft:bone", 0, 1)])
@@ -335,7 +332,7 @@ def data():
     loot("saci", [drop(f"{NS}:saci_cap", 0, 1), drop("minecraft:brown_mushroom", 1, 2), drop("minecraft:red_mushroom", 0, 1, 0, 0)])
     loot("korpokkur", [])
     loot("alux", [drop(f"{NS}:alux_clay", 0, 1), drop("minecraft:clay_ball", 0, 2)])
-    loot("tokoloshe", [drop(f"{NS}:tokoloshe_pebble", 0, 1), drop("minecraft:gravel", 0, 1)])
+    loot("tokoloshe", [drop("minecraft:cobblestone", 1, 2), drop("minecraft:gravel", 0, 1)])
     loot("krasue", [drop(f"{NS}:krasue_slime", 0, 1), drop("minecraft:glow_ink_sac", 0, 1, 0, 0)])
     loot("qalupalik", [drop(f"{NS}:qalupalik_nail", 0, 1), drop("minecraft:cod", 0, 2)])
 
@@ -377,14 +374,10 @@ LANG = {
     "entity.animalfolklore.korpokkur": ("코로폭쿠루", "Koropokkur"),
     "entity.animalfolklore.alux": ("알룩스", "Alux"),
     "entity.animalfolklore.tokoloshe": ("토콜로셰", "Tokoloshe"),
-    "entity.animalfolklore.krasue": ("크라수에", "Krasue"),
+    "entity.animalfolklore.krasue": ("크라슈", "Krasue"),
     "entity.animalfolklore.qalupalik": ("칼루팔릭", "Qalupalik"),
-    "item.animalfolklore.karakasa_rib": ("우산살", "Umbrella Rib"),
-    "tooltip.animalfolklore.karakasa_rib.0": ("백 년 묵은 우산에서 빠진 단단한 대나무 살", "A hard bamboo rib from a hundred-year-old umbrella"),
     "item.animalfolklore.kamaitachi_claw": ("카마이타치의 낫발톱", "Kamaitachi Sickle Claw"),
     "tooltip.animalfolklore.kamaitachi_claw.0": ("바람처럼 베는 낫 모양 발톱", "A sickle-shaped claw that cuts like the wind"),
-    "item.animalfolklore.sunakake_sand_pouch": ("모래 주머니", "Sand Pouch"),
-    "tooltip.animalfolklore.sunakake_sand_pouch.0": ("스나카케바바가 뿌리던 고운 모래가 든 주머니", "A pouch of fine sand the old woman threw"),
     "item.animalfolklore.ovinnik_fur": ("그을린 검은 털", "Singed Black Fur"),
     "tooltip.animalfolklore.ovinnik_fur.0": ("오빈닉의 털. 끝이 아직 따뜻하다", "Ovinnik fur. The tips are still warm"),
     "item.animalfolklore.kikimora_thread": ("엉킨 삼실", "Tangled Hemp Thread"),
@@ -399,8 +392,6 @@ LANG = {
     "tooltip.animalfolklore.saci_cap.0": ("사시 페레레의 힘이 깃든 붉은 모자", "The red cap that holds a saci's power"),
     "item.animalfolklore.alux_clay": ("알룩스의 흙 인형 조각", "Alux Clay Shard"),
     "tooltip.animalfolklore.alux_clay.0": ("밭을 지키던 흙 인형에서 떨어진 조각", "A shard of the clay figure that guarded the field"),
-    "item.animalfolklore.tokoloshe_pebble": ("토콜로셰의 조약돌", "Tokoloshe's Pebble"),
-    "tooltip.animalfolklore.tokoloshe_pebble.0": ("삼키면 보이지 않게 된다는 물가의 조약돌", "A riverside pebble said to make you unseen"),
     "item.animalfolklore.krasue_slime": ("인광 점액", "Phosphorescent Slime"),
     "tooltip.animalfolklore.krasue_slime.0": ("어둠 속에서 푸르스름하게 빛나는 끈적한 점액", "Sticky slime that glows bluish in the dark"),
     "item.animalfolklore.qalupalik_nail": ("칼루팔릭의 긴 손톱", "Qalupalik's Long Nail"),
@@ -416,7 +407,7 @@ for _n, _ko, _en in (("karakasa", "가라카사 오바케", "Kasa-obake"), ("kam
                      ("ovinnik", "오빈닉", "Ovinnik"), ("kikimora", "키키모라", "Kikimora"), ("upir", "우피르", "Upir"), ("kobold", "코볼트", "Kobold"),
                      ("brownie", "브라우니", "Brownie"), ("leprechaun", "레프러콘", "Leprechaun"), ("saci", "사시 페레레", "Saci Pererê"),
                      ("korpokkur", "코로폭쿠루", "Koropokkur"), ("alux", "알룩스", "Alux"), ("tokoloshe", "토콜로셰", "Tokoloshe"),
-                     ("krasue", "크라수에", "Krasue"), ("qalupalik", "칼루팔릭", "Qalupalik")):
+                     ("krasue", "크라슈", "Krasue"), ("qalupalik", "칼루팔릭", "Qalupalik")):
     LANG[f"item.animalfolklore.{_n}_spawn_egg"] = (f"{_ko} 생성 알", f"{_en} Spawn Egg")
 
 

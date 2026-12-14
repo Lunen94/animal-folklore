@@ -60,9 +60,7 @@ public final class WfolkRegistry {
     private static DeferredItem<TooltipItem> material(String id) {
         return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p, id, 1));
     }
-    public static final DeferredItem<TooltipItem> UMBRELLA_RIB = material("karakasa_rib");
     public static final DeferredItem<TooltipItem> SICKLE_CLAW = material("kamaitachi_claw");
-    public static final DeferredItem<TooltipItem> SAND_POUCH = material("sunakake_sand_pouch");
     public static final DeferredItem<TooltipItem> SINGED_FUR = material("ovinnik_fur");
     public static final DeferredItem<TooltipItem> HEMP_THREAD = material("kikimora_thread");
     public static final DeferredItem<TooltipItem> CLOTTED_BLOOD = material("upir_blood");
@@ -70,8 +68,7 @@ public final class WfolkRegistry {
     public static final DeferredItem<TooltipItem> CLOVER = material("four_leaf_clover");
     public static final DeferredItem<TooltipItem> SACI_CAP = material("saci_cap");
     public static final DeferredItem<TooltipItem> CLAY_DOLL = material("alux_clay");
-    public static final DeferredItem<TooltipItem> PEBBLE = material("tokoloshe_pebble");
-    public static final DeferredItem<TooltipItem> PHOSPHOR = material("krasue_slime");
+    public static final DeferredItem<TooltipItem> PHOSPHOR = ModItems.ITEMS.registerItem("krasue_slime", p -> new TooltipItem(p, "krasue_slime", 2));
     public static final DeferredItem<TooltipItem> NAIL = material("qalupalik_nail");
 
     private static DeferredItem<SpawnEggItem> egg(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> type) {
@@ -85,7 +82,7 @@ public final class WfolkRegistry {
     }
 
     private static List<DeferredItem<? extends Item>> materials() {
-        return List.of(UMBRELLA_RIB, SICKLE_CLAW, SAND_POUCH, SINGED_FUR, HEMP_THREAD, CLOTTED_BLOOD, BLUE_ORE, CLOVER, SACI_CAP, CLAY_DOLL, PEBBLE, PHOSPHOR, NAIL);
+        return List.of(SICKLE_CLAW, SINGED_FUR, HEMP_THREAD, CLOTTED_BLOOD, BLUE_ORE, CLOVER, SACI_CAP, CLAY_DOLL, PHOSPHOR, NAIL);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {

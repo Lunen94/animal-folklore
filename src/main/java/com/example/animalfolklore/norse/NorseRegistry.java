@@ -145,9 +145,8 @@ public final class NorseRegistry {
     private static DeferredItem<TooltipItem> material(String id) {
         return ModItems.ITEMS.registerItem(id, p -> new TooltipItem(p, id, 1));
     }
-    public static final DeferredItem<TooltipItem> HAMMER_SHARD = material("dvergr_hammer_shard");
-    public static final DeferredItem<TooltipItem> MUSPEL_EMBER = material("muspel_ember");
-    public static final DeferredItem<TooltipItem> HEL_BONE = material("hel_bone");
+    public static final DeferredItem<TooltipItem> MUSPEL_EMBER = ModItems.ITEMS.registerItem("muspel_ember", p -> new TooltipItem(p, "muspel_ember", 2));
+    public static final DeferredItem<TooltipItem> HEL_BONE = ModItems.ITEMS.registerItem("hel_bone", p -> new TooltipItem(p, "hel_bone", 2));
     public static final DeferredItem<TooltipItem> JORMUNGANDR_SCALE = material("jormungandr_scale");
     public static final DeferredItem<TooltipItem> SURTR_SHARD = material("surtr_shard");
     public static final DeferredItem<TooltipItem> FENRIR_FANG = material("fenrir_fang");
@@ -186,7 +185,7 @@ public final class NorseRegistry {
     public static final DeferredItem<SpawnEggItem> SLEIPNIR_EGG = egg("sleipnir", SLEIPNIR);
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, GANGLOT_EGG, GANGLATI_EGG, HEL_WARRIOR_EGG, HRYMR_EGG, MODGUDR_EGG, HEL_DEMON_EGG, HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE,
+        return new ArrayList<>(List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, GANGLOT_EGG, GANGLATI_EGG, HEL_WARRIOR_EGG, HRYMR_EGG, MODGUDR_EGG, HEL_DEMON_EGG, MUSPEL_EMBER, HEL_BONE,
                 GLEIPNIR, GNAWED_ROOT, LOKI_BOND,
                 JORMUNGANDR_SCALE, SURTR_SHARD, FENRIR_FANG, HEL_CROWN, NIDHOGG_SCALE, LOKI_MASK, NAGLFAR_HELM_ITEM,
                 MJOLNIR, GUNGNIR, ODIN_HELM, ODIN_CLOAK, RETURN_RUNE, ODIN_THRONE_ITEM));
@@ -246,7 +245,7 @@ public final class NorseRegistry {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             for (var e : List.of(DVERGR_EGG, MUSPEL_EGG, HEL_DEAD_EGG, JORMUNGANDR_EGG, SURTR_EGG, FENRIR_EGG, HEL_EGG, NIDHOGG_EGG, SVADILFARI_EGG, GOINN_EGG, MOINN_EGG, GRAFVITNIR_EGG, GRABAKR_EGG, GRAFVOLLUDR_EGG, OFNIR_EGG, SVAFNIR_EGG, LOKI_EGG, THOR_EGG, ODIN_EGG, SLEIPNIR_EGG)) event.accept(e);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (var e : List.of(HAMMER_SHARD, MUSPEL_EMBER, HEL_BONE)) event.accept(e);
+            for (var e : List.of(MUSPEL_EMBER, HEL_BONE)) event.accept(e);
         }
     }
 }

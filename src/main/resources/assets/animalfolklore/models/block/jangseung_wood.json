@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "animalfolklore:block/jangseung_wood_top",
+    "side": "animalfolklore:block/jangseung_wood"
+  }
+}
