@@ -154,10 +154,10 @@ public final class WingShots {
 
         List<Poly> polys = new ArrayList<>();
         add(polys, player.root(), steve);
-        List<float[][]> boxes = new ArrayList<>();
+        List<float[][]> boxes = new ArrayList<>(), bodyBox = new ArrayList<>();
         if (withArmor && armor != null) {
             add(polys, armor.root(), iron);
-            collectBoxes(armor.body, boxes);
+            collectBoxes(armor.body, bodyBox);
             collectBoxes(armor.rightArm, boxes);
             collectBoxes(armor.leftArm, boxes);
         }
@@ -177,11 +177,20 @@ public final class WingShots {
                 wingPts.add(p);
             }
         }
-        int hits = 0;
-        if (!boxes.isEmpty()) {
-            // 갑옷 팔·몸통의 실제 판 (palette 가 비어있는 날개막 칸은 따지지 않음: 꼭짓점·면 중심만)
-            for (float[] p : wingPts) for (float[][] b : boxes) if (inside(b, p)) { hits++; break; }
+        int armHits = 0, bodyHits = 0;
+        float deepest = 0f;
+        for (float[] p : wingPts) {
+            for (float[][] b : boxes) if (inside(b, p)) { armHits++; break; }
+            for (float[][] b : bodyBox) {
+                if (!inside(b, p)) continue;
+                // 등판에 1.2픽셀까지 박힌 뿌리(견갑골 받침)는 일부러 그런 것 → 더 깊이 들어간 것만 센다
+                float depth = backDepth(b, p) * 16f;
+                deepest = Math.max(deepest, depth);
+                if (depth > 1.2f) bodyHits++;
+            }
         }
+        if (withArmor) log.println(String.format("%s 팔 침범 %d · 몸통 깊이 침범 %d · 가장 깊이 %.2fpx", name, armHits, bodyHits, deepest));
+        int hits = armHits + bodyHits;
         render(polys, new File(out, name + ".png"), yawDeg, pitchDeg, zoom);
         return hits;
     }
@@ -225,6 +234,12 @@ public final class WingShots {
             }
             boxes.add(new float[][]{mm, {x0, y0, z0, x1, y1, z1}});
         });
+    }
+
+    /** 상자 뒤판(+z)에서 안쪽으로 들어간 거리 (블록). */
+    static float backDepth(float[][] b, float[] p) {
+        Vector3f l = new Matrix4f().set(b[0]).transformPosition(p[0], p[1], p[2], new Vector3f());
+        return b[1][5] - l.z;
     }
 
     static boolean inside(float[][] b, float[] p) {
