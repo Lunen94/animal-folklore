@@ -35,21 +35,21 @@ public class DemonWingsModel extends EntityModel<HumanoidRenderState> {
         // 오른쪽 날개: 어깨에서 바깥(-x)·위로 뻗는 뼈 + 막 (막은 날개 판, 두께 0)
         PartDefinition r = body.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-20.0f, -10.0f, 0.0f, 20, 18, 0)
-                .texOffs(0, 20).addBox(-20.0f, -11.0f, -0.5f, 20, 1, 1), PartPose.offsetAndRotation(-1.5f, 3.0f, 2.2f, 0, 0.55f, 0));
+                .texOffs(0, 20).addBox(-20.0f, -11.0f, -0.5f, 20, 1, 1), PartPose.offsetAndRotation(-1.5f, 5.0f, 2.2f, 0, 0.55f, 0.38f));
         PartDefinition l = body.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 0).mirror().addBox(0.0f, -10.0f, 0.0f, 20, 18, 0)
-                .texOffs(0, 20).mirror().addBox(0.0f, -11.0f, -0.5f, 20, 1, 1), PartPose.offsetAndRotation(1.5f, 3.0f, 2.2f, 0, -0.55f, 0));
+                .texOffs(0, 20).mirror().addBox(0.0f, -11.0f, -0.5f, 20, 1, 1), PartPose.offsetAndRotation(1.5f, 5.0f, 2.2f, 0, -0.55f, -0.38f));
         return LayerDefinition.create(mesh, 64, 32);
     }
 
     @Override
     public void setupAnim(HumanoidRenderState s) {
         float t = s.ageInTicks;
-        float flap = Mth.sin(t * 0.08f) * 0.12f;                     // 숨 쉬듯 천천히
+        float flap = Mth.sin(t * 0.08f) * 0.2f;                     // 숨 쉬듯 천천히
         float fold = s.isCrouching ? 0.35f : 0.0f;                    // 웅크리면 조금 접는다
         this.right.yRot = 0.55f + flap + fold;
         this.left.yRot = -0.55f - flap - fold;
-        this.right.zRot = -0.08f;
-        this.left.zRot = 0.08f;
+        this.right.zRot = 0.38f;                                       // 날개 끝이 위로 솟는다
+        this.left.zRot = -0.38f;
     }
 }

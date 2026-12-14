@@ -72,7 +72,7 @@ def wings_texture():
     BONE, SKIN = (58, 18, 16), (132, 36, 28)
     def face(k, x, y, w, h):
         if k not in ("north", "south"): return None
-        r = x if k == "north" else w - 1 - x
+        r = w - 1 - x if k == "north" else x      # 바닐라 UV: north 는 u 가 +x 방향, south 는 반대 → 날개 뿌리(x=0)가 몸 쪽
         p = wing_point(r, y)
         if p is None: return None
         return BONE if p == "bone" else tone(SKIN, int(10 - y * 1.2))
