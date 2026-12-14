@@ -174,13 +174,14 @@ def build(kind):
         def B(part, x, y, z, w, h, d, mat): part.add(X(x, w), y, z, w, h, d, mat, mirror=mir)
         mt = s["mount"]
         mount = back.child(Part(f"{side}_mount", (-m * s["mount_x"], s["mount_y"], 0)))
-        B(mount, -mt / 2, -mt / 2, -1.0, mt, mt, 2, "joint")
+        # 견갑골 받침: 좌우 폭 2 (갑옷 팔 안쪽 면 |x|=3 안쪽에 머문다), 드래곤은 위아래로 길게
+        B(mount, -1.0, -mt / 2, -1.0, 2, mt, 2, "joint")
         if kind == "dragon":
-            B(mount, -1.5, -2.5, -0.5, 3, 1, 3, "scale")
+            B(mount, -1.0, -mt / 2 - 1, -0.5, 2, 1, 3, "scale")
         root = mount.child(Part(f"{side}_root", (0, 0, 0.5), anim=("root", m)))
         arm = root.child(Part(f"{side}_arm", anim=("arm", m)))
         t = s["t_arm"]
-        B(arm, -s["L1"], -t / 2, -t / 2, s["L1"], t, t, "bone")
+        B(arm, -s["L1"], -t / 2, -1.0, s["L1"], t, 2, "bone")    # 상완: 좌우 두께 2 (갑옷 팔과 안 닿게), 위아래는 종류별
         fore = arm.child(Part(f"{side}_fore", (-m * s["L1"], 0, 0), anim=("fore", m)))
         B(fore, -s["L2"], -t / 2, -t / 2, s["L2"], t, t, "bone")
         j = s["joint"]
@@ -189,7 +190,8 @@ def build(kind):
             for host, L, nm in ((arm, s["L1"], "as"), (fore, s["L2"], "fs")):
                 for k in range(int(L // 3)):
                     sc = host.child(Part(f"{side}_{nm}{k}", (-m * (2.0 + 3 * k), -t / 2, 0), (0, 0, m * 0.22)))
-                    B(sc, -2.0, -1.0, -1.5, 4, 1, 3, "scale")
+                    wz = 2 if nm == "as" else 3
+                    B(sc, -2.0, -1.0, -wz / 2, 4, 1, wz, "scale")
         wrist = fore.child(Part(f"{side}_wrist", (-m * s["L2"], 0, 0)))
         jw = j + 1 if kind == "demon" else j + 2
         B(wrist, -jw / 2, -jw / 2, -jw / 2, jw, jw, jw, "joint")
