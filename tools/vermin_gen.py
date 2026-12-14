@@ -261,7 +261,8 @@ def data():
     # 반지 칸 크기는 Curios 기본(1칸) 그대로: slots/ring.json 을 두지 않는다 (ADD 1을 두면 2칸이 된다)
     ep = os.path.join(D, "curios", "entities", "players.json")
     e = json.load(open(ep, encoding="utf-8"))
-    if "ring" not in e["slots"]: e["slots"].append("ring")
+    for s in ("ring", "bracelet", "curio"):   # 팔찌·기타 칸은 아직 쓰는 아이템 없이 열어 둔다 (사용자 요청: 장신구 12칸)
+        if s not in e["slots"]: e["slots"].append(s)
     wjson(ep, e)
 
 
