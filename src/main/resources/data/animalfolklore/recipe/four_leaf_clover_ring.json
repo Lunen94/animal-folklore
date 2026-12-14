@@ -1,11 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "animalfolklore:four_leaf_clover",
-    "animalfolklore:four_leaf_clover",
-    "minecraft:string"
+  "pattern": [
+    "CSC"
   ],
+  "key": {
+    "C": "animalfolklore:four_leaf_clover",
+    "S": "minecraft:string"
+  },
   "result": {
     "id": "animalfolklore:four_leaf_clover_ring",
     "count": 1

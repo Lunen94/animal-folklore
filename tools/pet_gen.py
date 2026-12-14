@@ -22,7 +22,7 @@ for i, x in enumerate(range(5, 11)):
 outline(T, (40, 20, 20)); save_item("spirit_norigae", T.img)
 
 wjson(os.path.join(D, "recipe", "spirit_norigae.json"), {"type": "minecraft:crafting_shaped", "category": "misc",
-      "pattern": [" G ", "SAS", " W "], "key": {"G": "minecraft:gold_ingot", "S": "minecraft:string", "A": "minecraft:amethyst_shard", "W": "minecraft:red_wool"},
+      "pattern": ["CHC", "MAM", "C C"], "key": {"C": f"{NS}:alux_clay", "H": f"{NS}:saci_cap", "M": f"{NS}:mermaid_scale", "A": "minecraft:amethyst_shard"},
       "result": {"id": f"{NS}:spirit_norigae", "count": 1}})
 p = os.path.join(RES, "data", "curios", "tags", "item", "charm.json")
 d = json.load(open(p))

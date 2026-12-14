@@ -22,7 +22,6 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -33,15 +32,17 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 가득 찬 고독에서 나온 내 편 고독. 1분 동안 불러낸 사람 곁에서 둘레의 적(몬스터)을 모두 공격한다. 불러낸 사람·그 사람의 길들인 동물은 건드리지 않는다.
+ * 가득 찬 고독에서 나온 내 편 고독. 불러낸 자리 반경 5칸 안을 지키며 다가오는 적(몬스터)을 모두 공격한다 (주인을 따라가지 않는다).
+ * 불러낸 사람·그 사람의 길들인 동물은 건드리지 않는다. 시간이 지나도 사라지지 않고, 죽거나 디스폰될 때(둘레 128블록 안에 플레이어가 없을 때)만 없어진다.
  * 물기(근거리) 피해 8, 4~16블록 떨어진 적에게는 2초마다 독침(원거리) 피해 5. 두 공격 모두 30% 확률로 독 Ⅱ 4초.
- * 주인이 때린 상대·주인을 때린 상대를 먼저 노린다. 주인에게서 24블록 넘게 떨어지면 곁으로 건너온다.
+ * 주인이 때린 상대·주인을 때린 상대가 지키는 자리 가까이(16블록) 있으면 먼저 노린다.
  */
 public class GuSummonEntity extends PathfinderMob implements EliteVisual {
     public static final float BITE_DAMAGE = 8.0f, STING_DAMAGE = 5.0f, POISON_CHANCE = 0.3f;
-    public static final int LIFE = 1200;
+    /** 지키는 반경 (칸)과 적을 알아채는 거리. */
+    public static final double GUARD_RADIUS = 5.0, WATCH_RADIUS = 16.0;
     private @Nullable UUID owner;
-    private int life = LIFE;
+    private @Nullable Vec3 home;
     private int stingCooldown = 20;
 
     public GuSummonEntity(EntityType<? extends GuSummonEntity> type, Level level) {
@@ -56,6 +57,16 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
 
     public void setOwner(Player p) {
         this.owner = p.getUUID();
+    }
+
+    /** 지키는 자리 (처음 나온 곳). */
+    public Vec3 home() {
+        if (this.home == null) this.home = this.position();
+        return this.home;
+    }
+
+    private boolean nearHome(Entity e, double r) {
+        return e.position().distanceToSqr(this.home()) < r * r;
     }
 
     public @Nullable Player ownerPlayer() {
@@ -74,13 +85,25 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new StingGoal());
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
-        this.goalSelector.addGoal(3, new FollowOwnerGoal());
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        this.goalSelector.addGoal(2, new StayHomeGoal());
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.25, true) {
+            @Override
+            public boolean canUse() {   // 지키는 자리 밖(5칸 + 2)으로는 쫓아가 물지 않는다 (독침만)
+                LivingEntity t = GuSummonEntity.this.getTarget();
+                return t != null && GuSummonEntity.this.nearHome(t, GUARD_RADIUS + 2) && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                LivingEntity t = GuSummonEntity.this.getTarget();
+                return t != null && GuSummonEntity.this.nearHome(t, GUARD_RADIUS + 2) && super.canContinueToUse();
+            }
+        });
+        this.goalSelector.addGoal(6, new HomeStrollGoal());
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new OwnerFightGoal());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
-                (t, l) -> t instanceof Enemy && !this.isFriend(t) && t.distanceToSqr(this) < 16 * 16));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false,
+                (t, l) -> t instanceof Enemy && !this.isFriend(t) && this.nearHome(t, WATCH_RADIUS)));
     }
 
     @Override
@@ -108,12 +131,8 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.stingCooldown > 0) this.stingCooldown--;
-        if (--this.life <= 0 || (this.owner != null && this.tickCount > 40 && this.ownerPlayer() == null && this.tickCount % 20 == 0 && this.life < LIFE - 200)) {
-            level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.5, this.getZ(), 20, 0.4, 0.4, 0.4, 0.02);
-            this.playSound(SoundEvents.SILVERFISH_DEATH, 1.0f, 0.5f);
-            this.discard();
-            return;
-        }
+        LivingEntity tg = this.getTarget();
+        if (tg != null && !this.nearHome(tg, WATCH_RADIUS + 2)) this.setTarget(null);   // 너무 멀리 간 적은 놓아준다
         if (this.tickCount % 10 == 0) level.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0.3, 0.1, 0.3, 0.0);
     }
 
@@ -154,36 +173,50 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         }
     }
 
-    /** 주인 곁을 지킨다: 10블록 넘게 떨어지면 따라가고, 24블록 넘으면 곁으로 건너온다. */
-    class FollowOwnerGoal extends Goal {
-        FollowOwnerGoal() {
+    /** 지키는 자리에서 5칸 넘게 벗어나면 돌아온다. */
+    class StayHomeGoal extends Goal {
+        StayHomeGoal() {
             this.setFlags(EnumSet.of(Flag.MOVE));
         }
 
         @Override
         public boolean canUse() {
-            Player p = GuSummonEntity.this.ownerPlayer();
-            return p != null && GuSummonEntity.this.getTarget() == null && GuSummonEntity.this.distanceToSqr(p) > 10 * 10;
+            return !GuSummonEntity.this.nearHome(GuSummonEntity.this, GUARD_RADIUS);
         }
 
         @Override
         public boolean canContinueToUse() {
-            Player p = GuSummonEntity.this.ownerPlayer();
-            return p != null && GuSummonEntity.this.getTarget() == null && GuSummonEntity.this.distanceToSqr(p) > 4 * 4;
+            return !GuSummonEntity.this.nearHome(GuSummonEntity.this, GUARD_RADIUS - 1.5) && !GuSummonEntity.this.getNavigation().isDone();
         }
 
         @Override
-        public void tick() {
-            GuSummonEntity self = GuSummonEntity.this;
-            Player p = self.ownerPlayer();
-            if (p == null) return;
-            if (self.distanceToSqr(p) > 24 * 24 && p.onGround()) {
-                Vec3 at = p.position().subtract(p.getLookAngle().multiply(1, 0, 1).normalize().scale(1.5));
-                self.snapTo(at.x, p.getY(), at.z, self.getYRot(), 0);
-                self.getNavigation().stop();
-                return;
-            }
-            if (self.tickCount % 10 == 0) self.getNavigation().moveTo(p, 1.2);
+        public void start() {
+            Vec3 h = GuSummonEntity.this.home();
+            GuSummonEntity.this.getNavigation().moveTo(h.x, h.y, h.z, 1.2);
+        }
+    }
+
+    /** 할 일이 없으면 지키는 자리 안에서 가끔 어슬렁거린다. */
+    class HomeStrollGoal extends Goal {
+        HomeStrollGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return GuSummonEntity.this.getTarget() == null && GuSummonEntity.this.getRandom().nextInt(120) == 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !GuSummonEntity.this.getNavigation().isDone() && GuSummonEntity.this.getTarget() == null;
+        }
+
+        @Override
+        public void start() {
+            Vec3 h = GuSummonEntity.this.home();
+            double a = GuSummonEntity.this.getRandom().nextDouble() * Math.PI * 2, r = GuSummonEntity.this.getRandom().nextDouble() * (GUARD_RADIUS - 1);
+            GuSummonEntity.this.getNavigation().moveTo(h.x + Math.cos(a) * r, h.y, h.z + Math.sin(a) * r, 0.7);
         }
     }
 
@@ -195,7 +228,7 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
             if (p == null) return false;
             LivingEntity t = p.getLastHurtByMob();
             if (t == null || !t.isAlive() || GuSummonEntity.this.isFriend(t)) t = p.getLastHurtMob();
-            if (t == null || !t.isAlive() || GuSummonEntity.this.isFriend(t) || t.distanceToSqr(GuSummonEntity.this) > 20 * 20) return false;
+            if (t == null || !t.isAlive() || GuSummonEntity.this.isFriend(t) || !GuSummonEntity.this.nearHome(t, WATCH_RADIUS)) return false;
             if (t == GuSummonEntity.this.getTarget()) return false;
             GuSummonEntity.this.setTarget(t);
             return false;
@@ -207,11 +240,20 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         return false;
     }
 
+    /** 디스폰: 둘레 128블록 안에 플레이어가 하나도 없으면 사라진다 (시간으로는 사라지지 않는다). */
+    @Override
+    public void checkDespawn() {
+        if (this.level().getNearestPlayer(this, 128.0) == null) this.discard();
+    }
+
     @Override
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (this.owner != null) out.putString("Owner", this.owner.toString());
-        out.putInt("Life", this.life);
+        Vec3 h = this.home();
+        out.putDouble("HomeX", h.x);
+        out.putDouble("HomeY", h.y);
+        out.putDouble("HomeZ", h.z);
     }
 
     @Override
@@ -223,7 +265,7 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         } catch (IllegalArgumentException e) {
             this.owner = null;
         }
-        this.life = in.getIntOr("Life", LIFE);
+        this.home = new Vec3(in.getDoubleOr("HomeX", this.getX()), in.getDoubleOr("HomeY", this.getY()), in.getDoubleOr("HomeZ", this.getZ()));
     }
 
     @Override

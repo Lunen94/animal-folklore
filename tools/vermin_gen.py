@@ -238,8 +238,11 @@ def data():
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": cat, "ingredients": ings,
                                                           "result": {"id": result, "count": count}})
     recipe("qalupalik_nail_sword", [f"{NS}:qalupalik_nail", f"{NS}:qalupalik_nail", f"{NS}:upir_blood", "minecraft:stick"], f"{NS}:qalupalik_nail_sword")
-    recipe("four_leaf_clover_ring", [f"{NS}:four_leaf_clover", f"{NS}:four_leaf_clover", "minecraft:string"], f"{NS}:four_leaf_clover_ring")
-    recipe("giant_slough_wings", [f"{NS}:giant_serpent_slough"] * 5 + [f"{NS}:giant_moth_wing"] * 2 + [f"{NS}:giant_toad_venom"] * 2, f"{NS}:giant_slough_wings")
+    def shaped(name, pattern, key, result, count=1, cat="equipment"):
+        wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shaped", "category": cat, "pattern": pattern, "key": key,
+                                                          "result": {"id": result, "count": count}})
+    shaped("four_leaf_clover_ring", ["CSC"], {"C": f"{NS}:four_leaf_clover", "S": "minecraft:string"}, f"{NS}:four_leaf_clover_ring")
+    shaped("giant_slough_wings", ["SSS", "VSV", "WSW"], {"S": f"{NS}:giant_serpent_slough", "V": f"{NS}:giant_toad_venom", "W": f"{NS}:giant_moth_wing"}, f"{NS}:giant_slough_wings")
     recipe("full_gu", [f"{NS}:gu_venom_sac"] + [f"#{NS}:gu_venoms"] * 8, f"{NS}:full_gu", cat="misc")
 
     # 고독에 넣는 독: 독침·독날개·독니·독 점액 (종류 상관없이)
@@ -283,7 +286,7 @@ LANG = {  # 키: (한국어, 영어)
     "tooltip.animalfolklore.giant_venom_spider_fang.1": ("고독의 독낭에 넣는 독 재료", "A venom for the gu venom sac"),
     "item.animalfolklore.full_gu": ("가득 찬 고독", "Filled Gu Jar"),
     "tooltip.animalfolklore.full_gu.0": ("고독의 독낭에 독 여덟 가지를 채운 항아리", "A jar where the gu sac has eaten eight venoms"),
-    "tooltip.animalfolklore.full_gu.1": ("들고 쓰면 내 편 고독이 나와 1분 동안 둘레의 적을 모두 공격한다 (나와 내 동물은 건드리지 않음)", "Use to release a friendly gu that attacks every enemy around for 1 minute (spares you and your pets)"),
+    "tooltip.animalfolklore.full_gu.1": ("들고 쓰면 내 편 고독이 나와 그 자리 5칸 안을 지키며 다가오는 적을 모두 공격한다 (죽거나 사라질 때까지, 나와 내 동물은 건드리지 않음)", "Use to release a friendly gu that guards that spot (5 blocks) and attacks every enemy that comes near, until it dies or despawns (spares you and your pets)"),
     "tooltip.animalfolklore.full_gu.2": ("물기 피해 8, 독침 피해 5 (4~16블록). 30% 확률로 독 Ⅱ 4초", "Bite 8 damage, sting 5 damage (4-16 blocks). 30% chance of Poison II for 4 s"),
     "item.animalfolklore.qalupalik_nail_sword": ("칼루팔릭 손톱검", "Qalupalik Nail Sword"),
     "tooltip.animalfolklore.qalupalik_nail_sword.0": ("얼음 밑에서 아이를 낚아채던 긴 손톱을 벼린 검 (철 검급)", "A sword forged from the long nails that snatched children under the ice (iron tier)"),

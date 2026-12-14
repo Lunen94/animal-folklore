@@ -1,17 +1,16 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "animalfolklore:giant_serpent_slough",
-    "animalfolklore:giant_serpent_slough",
-    "animalfolklore:giant_serpent_slough",
-    "animalfolklore:giant_serpent_slough",
-    "animalfolklore:giant_serpent_slough",
-    "animalfolklore:giant_moth_wing",
-    "animalfolklore:giant_moth_wing",
-    "animalfolklore:giant_toad_venom",
-    "animalfolklore:giant_toad_venom"
+  "pattern": [
+    "SSS",
+    "VSV",
+    "WSW"
   ],
+  "key": {
+    "S": "animalfolklore:giant_serpent_slough",
+    "V": "animalfolklore:giant_toad_venom",
+    "W": "animalfolklore:giant_moth_wing"
+  },
   "result": {
     "id": "animalfolklore:giant_slough_wings",
     "count": 1
