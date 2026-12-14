@@ -1891,5 +1891,9 @@
   "tooltip.animalfolklore.nurikabe_helmet.2": "가만히 서 있으면 방어 +1, 방어 강도 +1, 밀치기 저항 +5%",
   "item.animalfolklore.mermaid_scale_leggings": "인어의 비늘 바지",
   "tooltip.animalfolklore.mermaid_scale_leggings.0": "인어의 비늘을 엮은 바지 (철 방어구보다 방어 +1)",
-  "tooltip.animalfolklore.mermaid_scale_leggings.1": "물속에서 헤엄 속도 증가, 방어 +2"
+  "tooltip.animalfolklore.mermaid_scale_leggings.1": "물속에서 헤엄 속도 증가, 방어 +2",
+  "item.animalfolklore.mermaid_tear_bracelet": "인어의 눈물 팔찌",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.0": "인어의 눈물을 프리즈머린과 함께 꿴 팔찌",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.1": "장신구 팔찌 칸: 물속에서 야간 투시 + 수중 호흡",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Curios가 없으면 왼손에 들고 있을 때 효과"
 }

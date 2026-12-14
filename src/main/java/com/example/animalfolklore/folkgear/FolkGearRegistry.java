@@ -47,8 +47,12 @@ public final class FolkGearRegistry {
     public static final DeferredItem<TooltipItem> MERMAID_LEGGINGS = ModItems.ITEMS.registerItem("mermaid_scale_leggings",
             p -> new TooltipItem(p.humanoidArmor(MERMAID, ArmorType.LEGGINGS).rarity(Rarity.UNCOMMON), "mermaid_scale_leggings", 2));
 
+    /** 인어의 눈물 팔찌 (장신구 팔찌 칸): 물속에서 야간 투시 + 수중 호흡. 눈물 4 + 프리즈머린 조각 3 + 인어의 비늘 (가운데 빈칸). */
+    public static final DeferredItem<TooltipItem> TEAR_BRACELET = ModItems.ITEMS.registerItem("mermaid_tear_bracelet",
+            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "mermaid_tear_bracelet", 3));
+
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(NURIKABE_HELMET, MERMAID_LEGGINGS);
+        return List.of(NURIKABE_HELMET, MERMAID_LEGGINGS, TEAR_BRACELET);
     }
 
     public static void init(IEventBus modBus) {

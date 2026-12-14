@@ -20,6 +20,8 @@ public final class FolkGearEvents {
     private static final Identifier STILL_ARMOR = AnimalFolklore.id("nurikabe_still_armor"), STILL_TOUGH = AnimalFolklore.id("nurikabe_still_toughness"),
             STILL_KB = AnimalFolklore.id("nurikabe_still_knockback"), SWIM_SPEED = AnimalFolklore.id("mermaid_swim_speed"), SWIM_ARMOR = AnimalFolklore.id("mermaid_swim_armor");
     private static final Map<UUID, Vec3> LAST = new HashMap<>();
+    /** 팔찌로 물속 야간 투시를 받는 중인 플레이어 (물 밖으로 나오면 바로 걷어 낸다). */
+    private static final java.util.Set<UUID> TEAR_SIGHT = new java.util.HashSet<>();
 
     private FolkGearEvents() {}
 
@@ -44,9 +46,22 @@ public final class FolkGearEvents {
         boolean swim = p.isInWater() && p.getItemBySlot(EquipmentSlot.LEGS).is(FolkGearRegistry.MERMAID_LEGGINGS.get());
         set(p, Attributes.WATER_MOVEMENT_EFFICIENCY, SWIM_SPEED, 0.5, swim);
         set(p, Attributes.ARMOR, SWIM_ARMOR, 2.0, swim);
+        // 인어의 눈물 팔찌: 머리가 물에 잠기면 야간 투시 + 수중 호흡 (깜빡이지 않게 11초로 1초마다 갱신)
+        boolean under = p.isUnderWater() && com.example.animalfolklore.compat.Accessories.isWearing(p, "bracelet", FolkGearRegistry.TEAR_BRACELET.get());
+        if (under) {
+            if (p.tickCount % 20 == 0) {
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 220, 0, true, false, true));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 40, 0, true, false, true));
+                TEAR_SIGHT.add(p.getUUID());
+            }
+        } else if (TEAR_SIGHT.remove(p.getUUID())) {
+            var nv = p.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+            if (nv != null && nv.getDuration() <= 220 && nv.isAmbient()) p.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+        }
     }
 
     public static void forget(UUID player) {
         LAST.remove(player);
+        TEAR_SIGHT.remove(player);
     }
 }

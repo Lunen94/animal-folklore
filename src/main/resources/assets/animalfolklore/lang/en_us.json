@@ -1891,5 +1891,9 @@
   "tooltip.animalfolklore.nurikabe_helmet.2": "While standing still: armor +1, toughness +1, knockback resistance +5%",
   "item.animalfolklore.mermaid_scale_leggings": "Mermaid Scale Leggings",
   "tooltip.animalfolklore.mermaid_scale_leggings.0": "Leggings woven with mermaid scales (armor +1 over iron)",
-  "tooltip.animalfolklore.mermaid_scale_leggings.1": "In water: faster swimming, armor +2"
+  "tooltip.animalfolklore.mermaid_scale_leggings.1": "In water: faster swimming, armor +2",
+  "item.animalfolklore.mermaid_tear_bracelet": "Mermaid's Tear Bracelet",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.0": "Mermaid's tears strung with prismarine",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.1": "Bracelet slot: night vision and water breathing underwater",
+  "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Without Curios, works while held in the off hand"
 }
