@@ -23,7 +23,7 @@ def mix(a, b, t): return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in ran
 # ------------------------------------------------------------------ 설계값
 SPEC = {
     "demon": dict(
-        mount_x=2.0, mount_y=2.5, mount=2, t_arm=2, t_fin=1, joint=3, knuckle=2,
+        mount_x=1.7, mount_y=2.5, mount=2, t_arm=2, t_fin=1, joint=3, knuckle=2,
         L1=6, L2=7,
         fingers=[(11, 9, -12), (10, 9, -10), (9, 8, -8), (8, 7, -6)],    # (마디1, 마디2, 굽힘°)
         sag=0.20, p0=(-2.0, 7.5),
@@ -31,7 +31,7 @@ SPEC = {
                  m_deep=C("7a0e18"), m_red=C("a81e24"), m_hot=C("cc3a26"), m_org=C("e0662e"), m_rim=C("f08a3a")),
     ),
     "dragon": dict(
-        mount_x=2.0, mount_y=2.5, mount=3, t_arm=3, t_fin=2, joint=4, knuckle=2,
+        mount_x=1.7, mount_y=2.5, mount=3, t_arm=3, t_fin=2, joint=3, knuckle=2,
         L1=6, L2=7,
         fingers=[(11, 9, -10), (10, 9, -8), (9, 8, -6), (8, 7, -4)],
         sag=0.18, p0=(-2.0, 7.5),
@@ -43,7 +43,7 @@ SPEC = {
 # 자세 (오른쪽 날개 기준 각도°; 손가락은 날개 평면 안의 절대 각, 0 = 바깥, 양수 = 위)
 POSE = {
     "spread": dict(root=(0.0, 0.30, 0.0), arm=30, elbow=-10, fin=[-15, -45, -75, -105], fin_y=[0, 0, 0, 0]),
-    "fold":   dict(root=(0.0, 1.45, 0.0), arm=14, elbow=-14, fin=[-50, -68, -86, -104], fin_y=[-0.28, -0.20, -0.12, -0.04]),
+    "fold":   dict(root=(0.0, 1.5708, 0.0), arm=14, elbow=-14, arm_y=-0.12, fore_y=-0.22, fin=[-50, -68, -86, -104], fin_y=[-0.28, -0.20, -0.12, -0.04]),
 }
 
 
@@ -176,7 +176,7 @@ def build(kind):
         mount = back.child(Part(f"{side}_mount", (-m * s["mount_x"], s["mount_y"], 0)))
         B(mount, -mt / 2, -mt / 2, -1.0, mt, mt, 2, "joint")
         if kind == "dragon":
-            B(mount, -2.0, -2.5, -0.5, 4, 1, 3, "scale")
+            B(mount, -1.5, -2.5, -0.5, 3, 1, 3, "scale")
         root = mount.child(Part(f"{side}_root", (0, 0, 0.5), anim=("root", m)))
         arm = root.child(Part(f"{side}_arm", anim=("arm", m)))
         t = s["t_arm"]
@@ -184,16 +184,17 @@ def build(kind):
         fore = arm.child(Part(f"{side}_fore", (-m * s["L1"], 0, 0), anim=("fore", m)))
         B(fore, -s["L2"], -t / 2, -t / 2, s["L2"], t, t, "bone")
         j = s["joint"]
-        B(fore, -j / 2, -j / 2, -j / 2, j, j, j, "joint")
+        B(fore, -j / 2, -j / 2, -j / 2, j, j, j, "joint")   # 팔꿈치 (갑옷 팔이 닿는 깊이라 두께 ≤ 3)
         if kind == "dragon":   # 상완·전완 윗면을 덮는 비늘판 (조금씩 기울어 겹친다)
             for host, L, nm in ((arm, s["L1"], "as"), (fore, s["L2"], "fs")):
                 for k in range(int(L // 3)):
                     sc = host.child(Part(f"{side}_{nm}{k}", (-m * (2.0 + 3 * k), -t / 2, 0), (0, 0, m * 0.22)))
-                    B(sc, -2.0, -1.0, -2.0, 4, 1, 4, "scale")
+                    B(sc, -2.0, -1.0, -1.5, 4, 1, 3, "scale")
         wrist = fore.child(Part(f"{side}_wrist", (-m * s["L2"], 0, 0)))
-        B(wrist, -(j + 1) / 2, -(j + 1) / 2, -(j + 1) / 2, j + 1, j + 1, j + 1, "joint")
+        jw = j + 1 if kind == "demon" else j + 2
+        B(wrist, -jw / 2, -jw / 2, -jw / 2, jw, jw, jw, "joint")
         # 손목 갈고리: 펼친 자세에서 위로 서고 바깥(접으면 뒤)으로 휜다
-        hk = wrist.child(Part(f"{side}_hook", (0, -(j + 1) / 2 + 0.5, 0), (0, 0, m * (90 * D2R - (a + e)))))
+        hk = wrist.child(Part(f"{side}_hook", (0, -jw / 2 + 0.5, 0), (0, 0, m * (90 * D2R - (a + e)))))
         if kind == "dragon":
             B(hk, -3, -1.5, -1.5, 3, 3, 3, "claw")
             h2 = hk.child(Part(f"{side}_hook2", (-m * 3, 0, 0), (0, 0, m * -0.55))); B(h2, -3, -1, -1, 3, 2, 2, "claw")
@@ -350,8 +351,8 @@ def anim_table(body):
         Fd, Sd = POSE["fold"], POSE["spread"]
         def rot(Pd):
             if key == "root": return Pd["root"]
-            if key == "arm": return (0, 0, Pd["arm"] * D2R)
-            if key == "fore": return (0, 0, Pd["elbow"] * D2R)
+            if key == "arm": return (0, Pd.get("arm_y", 0.0), Pd["arm"] * D2R)
+            if key == "fore": return (0, Pd.get("fore_y", 0.0), Pd["elbow"] * D2R)
             i = int(key[1]); rel = (Pd["fin"][i] - Pd["arm"] - Pd["elbow"]) * D2R
             return (0, Pd["fin_y"][i], rel)
         rows.append((p, TYPE_ID[key], side, rot(Fd), rot(Sd)))

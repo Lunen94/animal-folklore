@@ -76,13 +76,13 @@ public final class WingShots {
             }
             // 갑옷 입고 걷기·달리기·웅크려 걷기 (각 40장, 20fps)
             int hits = 0;
-            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_walk_%03d", kind, i), wm, wt, 0f, i * 0.55f, 0.55f, i, false, true, 65f, 10f, 1f);
+            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_walk_%03d", kind, i), wm, wt, 0f, i * 0.55f, 0.55f, i, false, true, 65f, 10f, 0.85f);
             log.println(kind + " walk: 팔·몸통 침범 점 " + hits);
             hits = 0;
-            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_run_%03d", kind, i), wm, wt, 0f, i * 0.95f, 1.0f, i, false, true, 65f, 10f, 1f);
+            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_run_%03d", kind, i), wm, wt, 0f, i * 0.95f, 1.0f, i, false, true, 65f, 10f, 0.85f);
             log.println(kind + " run: 팔·몸통 침범 점 " + hits);
             hits = 0;
-            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_crouch_%03d", kind, i), wm, wt, 0f, i * 0.3f, 0.3f, i, true, true, 65f, 10f, 1f);
+            for (int i = 0; i < 40; i++) hits += shot(out, String.format("%s_crouch_%03d", kind, i), wm, wt, 0f, i * 0.3f, 0.3f, i, true, true, 65f, 10f, 0.85f);
             log.println(kind + " crouch: 팔·몸통 침범 점 " + hits);
         }
         log.close();
