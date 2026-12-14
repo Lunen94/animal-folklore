@@ -258,7 +258,7 @@ def data():
     add_tag(("minecraft", "tags", "item", "swords.json"), f"{NS}:qalupalik_nail_sword")
     add_tag(("minecraft", "tags", "item", "chest_armor.json"), f"{NS}:giant_slough_wings")
     add_tag(("curios", "tags", "item", "ring.json"), f"{NS}:four_leaf_clover_ring")
-    wjson(os.path.join(D, "curios", "slots", "ring.json"), {"size": 1, "operation": "ADD"})
+    # 반지 칸 크기는 Curios 기본(1칸) 그대로: slots/ring.json 을 두지 않는다 (ADD 1을 두면 2칸이 된다)
     ep = os.path.join(D, "curios", "entities", "players.json")
     e = json.load(open(ep, encoding="utf-8"))
     if "ring" not in e["slots"]: e["slots"].append("ring")
