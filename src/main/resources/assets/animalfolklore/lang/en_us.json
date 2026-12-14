@@ -1847,5 +1847,6 @@
   "item.animalfolklore.white_tiger_claws": "White Tiger Claws",
   "tooltip.animalfolklore.white_tiger_claws.0": "Short, fast punches · 9 damage · 2.0 attack speed",
   "subtitles.animalfolklore.azure_dragon_staff.zap": "Lightning crackles",
-  "subtitles.animalfolklore.qilin_staff.spirit": "Qilin spirit charges"
+  "subtitles.animalfolklore.qilin_staff.spirit": "Qilin spirit charges",
+  "tooltip.animalfolklore.muspel_ember.1": "Burns as furnace fuel (same as coal)"
 }

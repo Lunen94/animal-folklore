@@ -8,6 +8,9 @@
     },
     "animalfolklore:steller_blubber": {
       "burn_time": 2400
+    },
+    "animalfolklore:muspel_ember": {
+      "burn_time": 1600
     }
   }
 }

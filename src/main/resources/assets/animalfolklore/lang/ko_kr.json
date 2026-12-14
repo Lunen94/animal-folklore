@@ -1847,5 +1847,6 @@
   "item.animalfolklore.white_tiger_claws": "백호 클로",
   "tooltip.animalfolklore.white_tiger_claws.0": "짧고 빠른 주먹 공격 · 피해 9 · 공격 속도 2.0",
   "subtitles.animalfolklore.azure_dragon_staff.zap": "번개가 지직거림",
-  "subtitles.animalfolklore.qilin_staff.spirit": "기린의 영혼이 내달림"
+  "subtitles.animalfolklore.qilin_staff.spirit": "기린의 영혼이 내달림",
+  "tooltip.animalfolklore.muspel_ember.1": "화로 연료로 쓸 수 있다 (석탄과 같음)"
 }
