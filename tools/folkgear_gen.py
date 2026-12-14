@@ -67,20 +67,6 @@ def wing_point(r, y):
     return "skin"
 
 
-def wings_texture():
-    T = Tex(64, 32, 9803)
-    BONE, SKIN = (58, 18, 16), (132, 36, 28)
-    def face(k, x, y, w, h):
-        if k not in ("north", "south"): return None
-        r = w - 1 - x if k == "north" else x      # 바닐라 UV: north 는 u 가 +x 방향, south 는 반대 → 날개 뿌리(x=0)가 몸 쪽
-        p = wing_point(r, y)
-        if p is None: return None
-        return BONE if p == "bone" else tone(SKIN, int(10 - y * 1.2))
-    paint(T, 0, 0, 20, 18, 0, face)
-    paint(T, 0, 20, 20, 1, 1, lambda k, x, y, w, h: BONE)
-    T.img.save(os.path.join(A, "textures", "entity", "popobawa_wings.png"))
-
-
 def items():
     def blob(seed, fn, oc=(40, 40, 46)):
         T = Tex(16, 16, seed)
@@ -148,8 +134,8 @@ LANG = {
     "tooltip.animalfolklore.nurikabe_helmet.2": ("가만히 서 있으면 방어 +1, 방어 강도 +1, 밀치기 저항 +5%", "While standing still: armor +1, toughness +1, knockback resistance +5%"),
     "item.animalfolklore.popobawa_wing_ornament": ("포포바와 날개 장식", "Popobawa Wing Ornament"),
     "tooltip.animalfolklore.popobawa_wing_ornament.0": ("포포바와의 날개막을 대나무 살에 펴 붙인 악마 날개", "Popobawa wing membranes stretched on bamboo ribs into demon wings"),
-    "tooltip.animalfolklore.popobawa_wing_ornament.1": ("장신구 기타 칸: 등에 날개가 돋아 보인다 (성능 없음, 날 수 없음)", "Curio slot: wings appear on your back (cosmetic only, can't fly)"),
-    "tooltip.animalfolklore.popobawa_wing_ornament.2": ("Curios가 없으면 보이지 않는다", "Needs Curios to show"),
+    "tooltip.animalfolklore.popobawa_wing_ornament.1": ("장신구 기타 칸: 등에 악마 날개가 돋는다. 평소엔 접고, 떨어질 때 펼친다", "Curio slot: demon wings on your back, folded; they spread while falling"),
+    "tooltip.animalfolklore.popobawa_wing_ornament.2": ("외형만 바뀐다 (날 수 없고 성능 없음)", "Cosmetic only (no flight, no stats)"),
     "item.animalfolklore.mermaid_tear_bracelet": ("인어의 눈물 팔찌", "Mermaid's Tear Bracelet"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.0": ("인어의 눈물을 프리즈머린과 함께 꿴 팔찌", "Mermaid's tears strung with prismarine"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.1": ("장신구 팔찌 칸: 물속에서 야간 투시 + 수중 호흡", "Bracelet slot: night vision and water breathing underwater"),
@@ -169,4 +155,4 @@ def lang():
 
 
 if __name__ == "__main__":
-    armor_textures(); wings_texture(); items(); data(); lang()
+    armor_textures(); items(); data(); lang()

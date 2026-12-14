@@ -1898,6 +1898,6 @@
   "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Without Curios, works while held in the off hand",
   "item.animalfolklore.popobawa_wing_ornament": "Popobawa Wing Ornament",
   "tooltip.animalfolklore.popobawa_wing_ornament.0": "Popobawa wing membranes stretched on bamboo ribs into demon wings",
-  "tooltip.animalfolklore.popobawa_wing_ornament.1": "Curio slot: wings appear on your back (cosmetic only, can't fly)",
-  "tooltip.animalfolklore.popobawa_wing_ornament.2": "Needs Curios to show"
+  "tooltip.animalfolklore.popobawa_wing_ornament.1": "Curio slot: demon wings on your back, folded; they spread while falling",
+  "tooltip.animalfolklore.popobawa_wing_ornament.2": "Cosmetic only (no flight, no stats)"
 }

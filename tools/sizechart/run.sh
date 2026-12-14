@@ -20,3 +20,9 @@ mkdir -p build/sizechart sizechart_out
 javac -nowarn -encoding UTF-8 -d build/sizechart -cp "$CP$MC" tools/sizechart/SizeChart.java >> sizechart.log 2>&1 || { echo "javac failed" >> sizechart.log; exit 0; }
 java -Djava.awt.headless=true -cp "build/sizechart:$CP$MC" SizeChart src/main/resources/assets/animalfolklore/textures/entity sizechart_out >> sizechart.log 2>&1
 (cd sizechart_out && zip -q ../sizechart.zip *)
+# 등 날개 장식 오프라인 렌더 (진짜 모델 클래스, 게임 화면 아님). 결과: wingshots.zip, wingshots.log
+mkdir -p build/wingshots wingshots_out
+if javac -nowarn -encoding UTF-8 -d build/wingshots -cp "$CP$MC" tools/wingshots/WingShots.java > wingshots.log 2>&1; then
+  java -Djava.awt.headless=true -cp "build/wingshots:$CP$MC" WingShots src/main/resources/assets/animalfolklore/textures/entity wingshots_out >> wingshots.log 2>&1
+  (cd wingshots_out && zip -q ../wingshots.zip *)
+else echo "javac failed" >> wingshots.log; fi

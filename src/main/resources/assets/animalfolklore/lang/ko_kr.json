@@ -1898,6 +1898,6 @@
   "tooltip.animalfolklore.mermaid_tear_bracelet.2": "Curios가 없으면 왼손에 들고 있을 때 효과",
   "item.animalfolklore.popobawa_wing_ornament": "포포바와 날개 장식",
   "tooltip.animalfolklore.popobawa_wing_ornament.0": "포포바와의 날개막을 대나무 살에 펴 붙인 악마 날개",
-  "tooltip.animalfolklore.popobawa_wing_ornament.1": "장신구 기타 칸: 등에 날개가 돋아 보인다 (성능 없음, 날 수 없음)",
-  "tooltip.animalfolklore.popobawa_wing_ornament.2": "Curios가 없으면 보이지 않는다"
+  "tooltip.animalfolklore.popobawa_wing_ornament.1": "장신구 기타 칸: 등에 악마 날개가 돋는다. 평소엔 접고, 떨어질 때 펼친다",
+  "tooltip.animalfolklore.popobawa_wing_ornament.2": "외형만 바뀐다 (날 수 없고 성능 없음)"
 }

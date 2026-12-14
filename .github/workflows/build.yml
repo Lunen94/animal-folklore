@@ -89,6 +89,7 @@ jobs:
           cp build.log /tmp/out/ 2>/dev/null || echo "no build log" > /tmp/out/build.log
           cp probe.txt /tmp/out/ 2>/dev/null || true
           cp sizechart.zip sizechart.log /tmp/out/ 2>/dev/null || true
+          cp wingshots.zip wingshots.log /tmp/out/ 2>/dev/null || true
           cp server.log /tmp/out/ 2>/dev/null || true
           cp run/tab_order.txt /tmp/out/ 2>/dev/null || true
           (cd run && zip -qr ../sections.zip sections) 2>/dev/null && cp sections.zip /tmp/out/ || true

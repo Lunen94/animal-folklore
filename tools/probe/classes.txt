@@ -12,3 +12,5 @@ net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
 net.neoforged.neoforge.client.renderstate.BaseRenderState
 net.minecraft.client.renderer.entity.state.AvatarRenderState
 net.minecraft.util.context.ContextKey
+net.minecraft.client.renderer.entity.state.HumanoidRenderState
+net.minecraft.client.model.HumanoidModel
