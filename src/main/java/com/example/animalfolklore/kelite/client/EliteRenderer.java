@@ -36,6 +36,7 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
         s.hunting = e.isAggressive() || e.getTarget() != null;
         s.airborne = !e.onGround();
         s.sitting = e instanceof TamableAnimal t && t.isInSittingPose();
+        s.riding = e.isPassenger();
         s.barding = "";
         s.bardingColor = -1;
         if (e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse) {

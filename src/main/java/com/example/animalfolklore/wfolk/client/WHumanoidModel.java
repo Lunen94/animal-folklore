@@ -410,7 +410,16 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 this.rightLeg.z = this.leftLeg.z = -3.0f;
             }
         }
-        if (s.sitting) {
+        if (s.riding) {   // 바닐라 HumanoidModel 의 말 타기 자세: 다리를 벌려 앞으로, 팔은 고삐 쪽으로
+            this.rightArm.xRot += -0.6283f;
+            this.leftArm.xRot += -0.6283f;
+            this.rightLeg.xRot = -1.4137f;
+            this.rightLeg.yRot = 0.3142f;
+            this.rightLeg.zRot = 0.0785f;
+            this.leftLeg.xRot = -1.4137f;
+            this.leftLeg.yRot = -0.3142f;
+            this.leftLeg.zRot = -0.0785f;
+        } else if (s.sitting) {
             for (ModelPart p : new ModelPart[]{this.head, this.body, this.rightArm, this.leftArm}) p.y += 6.0f;
             this.rightLeg.xRot = this.leftLeg.xRot = -1.5f;
             this.rightLeg.y = this.leftLeg.y = 18.0f;

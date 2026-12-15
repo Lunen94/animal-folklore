@@ -57,6 +57,88 @@ public class YongmaEntity extends AbstractHorse implements EliteVisual {
     }
 
     @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(0, new CarryUtturiGoal());
+    }
+
+    /** 우투리가 탔을 때는 말이 제멋대로 움직이지 않는다 (우투리는 말을 조종하는 기수가 아니라 태워 주는 손님). */
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        if (this.getFirstPassenger() instanceof com.example.animalfolklore.uelite.UtturiEntity) return null;
+        return super.getControllingPassenger();
+    }
+
+    /**
+     * 우투리를 태운 용마: 우투리의 적에게 달려가고, 적이 없으면 주인 곁(4블록)으로 따라간다. 가까우면 멈춰 선다.
+     * 길은 10틱마다(또는 목표가 1.5블록 넘게 움직이면) 다시 찾는다 — 매 틱 새로 찾아 버벅이던 것 수정.
+     * 이 목표가 움직임을 쥐고 있어 말 자신의 어슬렁거리기·풀 뜯기 이동이 끼어들지 않는다. 주인이 40블록 넘게 멀어지면 주인 곁으로 옮겨 간다.
+     */
+    class CarryUtturiGoal extends Goal {
+        private int repath;
+        private @Nullable Vec3 lastGoal;
+
+        CarryUtturiGoal() {
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return YongmaEntity.this.getFirstPassenger() instanceof com.example.animalfolklore.uelite.UtturiEntity;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void stop() {
+            YongmaEntity.this.getNavigation().stop();
+            this.lastGoal = null;
+        }
+
+        @Override
+        public void tick() {
+            YongmaEntity h = YongmaEntity.this;
+            if (!(h.getFirstPassenger() instanceof com.example.animalfolklore.uelite.UtturiEntity u)) return;
+            LivingEntity target = u.getTarget(), owner = u.getOwner();
+            LivingEntity goal;
+            double speed, near;
+            if (target != null && target.isAlive() && target.level() == h.level() && h.distanceToSqr(target) < 32 * 32) {
+                goal = target;
+                speed = 1.4;
+                near = 1.8;
+            } else if (owner != null && owner.level() == h.level() && !owner.isSpectator()) {
+                goal = owner;
+                double d = h.distanceToSqr(owner);
+                if (d > 40 * 40 && owner.onGround()) {
+                    h.getNavigation().stop();
+                    h.teleportTo(owner.getX(), owner.getY(), owner.getZ());
+                    this.lastGoal = null;
+                    return;
+                }
+                speed = d > 12 * 12 ? 1.5 : 1.15;
+                near = 4.0;
+            } else {
+                h.getNavigation().stop();
+                return;
+            }
+            h.getLookControl().setLookAt(goal, 30.0f, 30.0f);
+            if (h.distanceToSqr(goal) <= near * near) {
+                h.getNavigation().stop();
+                this.lastGoal = null;
+                return;
+            }
+            if (--this.repath <= 0 || this.lastGoal == null || this.lastGoal.distanceToSqr(goal.position()) > 1.5 * 1.5 || h.getNavigation().isDone()) {
+                h.getNavigation().moveTo(goal, speed);
+                this.lastGoal = goal.position();
+                this.repath = 10;
+            }
+        }
+    }
+
+    @Override
     public boolean canStandOnFluid(FluidState fluid) {
         return fluid.is(FluidTags.WATER);
     }

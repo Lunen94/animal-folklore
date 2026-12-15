@@ -50,7 +50,7 @@ public final class TurtleShip {
         // 쇠꼬챙이: 지붕에 올라온 적대 몹은 1초마다 4
         if (ship.tickCount % 20 == 0) {
             AABB around = ship.getBoundingBox().inflate(ship.radius + 1, 12, ship.radius + 1);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, around, e -> e instanceof Enemy && e.isAlive())) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, around, e -> e instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(e) && e.isAlive())) {
                 Vec3 l = ship.toLocal(e.position());
                 if (l.y >= ROOF_Y - 0.1 && ShipCarry.aboard(ship, ship.position(), ship.shipYaw(), e)) {
                     e.hurtServer(level, ship.damageSources().cactus(), 4.0f);
@@ -79,7 +79,7 @@ public final class TurtleShip {
         level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 2.0f, 0.5f);
         // 유황 연기: 앞쪽 적대 몹 눈을 가린다
         AABB smoke = new AABB(mouth, mouth.add(fwd.scale(10))).inflate(3);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, smoke, e -> e instanceof Enemy)) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, smoke, e -> e instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(e))) {
             e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 100));
             e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 100, 1));
         }

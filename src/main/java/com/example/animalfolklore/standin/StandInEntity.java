@@ -54,7 +54,7 @@ public class StandInEntity extends PathfinderMob {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, (t, l) -> t instanceof Enemy && t.distanceTo(this) < 16));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, (t, l) -> t instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(t) && t.distanceTo(this) < 16));
     }
 
     @Override

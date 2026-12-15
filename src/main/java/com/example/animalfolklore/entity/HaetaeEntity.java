@@ -315,7 +315,7 @@ public class HaetaeEntity extends PathfinderMob {
         double best = Double.MAX_VALUE;
         for (Mob monster : this.level().getEntitiesOfClass(Mob.class,
                 new AABB(center).inflate(MONSTER_RADIUS, 6.0, MONSTER_RADIUS),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(IGNORES))) {
+                m -> m instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(m) && m.isAlive() && !m.getType().is(IGNORES))) {
             double d = this.distanceToSqr(monster);
             if (d < best && this.hasLineOfSight(monster)) {
                 best = d;
@@ -502,7 +502,7 @@ public class HaetaeEntity extends PathfinderMob {
         Mob nearest = null;
         double best = Double.MAX_VALUE;
         for (Mob monster : level.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(COMPANION_GUARD_RADIUS, 6.0, COMPANION_GUARD_RADIUS),
-                m -> m instanceof Enemy && m.isAlive() && !m.getType().is(IGNORES))) {
+                m -> m instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(m) && m.isAlive() && !m.getType().is(IGNORES))) {
             double d = this.distanceToSqr(monster);
             if (d < best && this.hasLineOfSight(monster)) {
                 best = d;

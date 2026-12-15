@@ -103,7 +103,7 @@ public class GuSummonEntity extends PathfinderMob implements EliteVisual {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new OwnerFightGoal());
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false,
-                (t, l) -> t instanceof Enemy && !this.isFriend(t) && this.nearHome(t, WATCH_RADIUS)));
+                (t, l) -> t instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(t) && !this.isFriend(t) && this.nearHome(t, WATCH_RADIUS)));
     }
 
     @Override

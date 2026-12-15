@@ -528,7 +528,7 @@ public class SpiritPetEntity extends PathfinderMob {
     private java.util.List<LivingEntity> enemiesNear(ServerLevel level, Vec3 at, double r, Player owner) {
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r),
                 e -> e.isAlive() && e != owner && !(e instanceof Player) && !(e instanceof SpiritPetEntity)
-                        && (e instanceof Enemy || e == this.getTarget()) && e.position().distanceTo(at) <= r);
+                        && ((e instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(e)) || e == this.getTarget()) && e.position().distanceTo(at) <= r);
     }
 
     // ------------------------------------------------------------------ 소리

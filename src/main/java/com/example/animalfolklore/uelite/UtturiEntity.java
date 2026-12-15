@@ -51,8 +51,9 @@ import net.minecraft.world.item.ItemStack;
  * 상급 엘리트 우호, 체력 220 · 방어 12. 물가 평원에서 드물게 만난다(나오는 곳은 사용자 결정 전의 임시 배치).
  * <ul>
  *   <li>구운 콩으로 길들인다(3분의 1 확률). 플레이어를 태우지 않고 곁에서 같이 싸우는 동료다(웅크려 우클릭하면 앉기/일어서기).</li>
- *   <li>주인이 길들인 용마가 12블록 안에 비어 있으면 우투리가 그 용마에 올라탄다. 용마에 탄 동안은 어떤 피해도 받지 않고,
- *       용마를 몰아 적에게 달려간다.</li>
+ *   <li>주인이 길들인 용마가 12블록 안에 비어 있으면 우투리가 그 용마에 올라탄다(말 타기 자세로 앉는다). 용마에 탄 동안은 어떤 피해도 받지 않는다.
+ *       길 찾기는 용마가 맡는다: 우투리의 적에게 달려가고, 적이 없으면 주인 곁 4블록까지 따라온다(YongmaEntity.CarryUtturiGoal).</li>
+ *   <li>길들인 뒤에는 혼자 돌아다니지 않고 주인을 바짝(5블록) 따라온다.</li>
  *   <li>길들인 뒤 구운 콩을 100개 먹이면(콩 갑옷을 다 지어 주면) 완전체가 된다 — 체력 +100 · 공격 +8, 콩 갑옷을 두른다.
  *       완전체의 보상은 아직 사용자 결정 전이다.</li>
  * </ul>
@@ -93,9 +94,24 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
-        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, true));
-        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.1, 8.0f, 2.5f));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.35, true) {
+            @Override
+            public boolean canUse() {   // 용마 위에서는 용마가 달려가고 우투리는 aiStep 에서 휘두른다
+                return !UtturiEntity.this.isPassenger() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !UtturiEntity.this.isPassenger() && super.canContinueToUse();
+            }
+        });
+        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f));
+        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) {
+            @Override
+            public boolean canUse() {   // 길들인 뒤에는 혼자 돌아다니지 않고 주인 곁에 있는다
+                return !UtturiEntity.this.isTame() && !UtturiEntity.this.isPassenger() && super.canUse();
+            }
+        });
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
@@ -170,16 +186,13 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
         LivingEntity owner = this.getOwner();
-        if (this.getVehicle() instanceof YongmaEntity horse) {
+        if (this.getVehicle() instanceof YongmaEntity) {
+            // 길 찾기·달리기는 용마(YongmaEntity.CarryUtturiGoal)가 맡는다. 우투리는 닿으면 휘두르기만.
+            this.getNavigation().stop();
             LivingEntity t = this.getTarget();
-            if (t != null && t.isAlive()) {
-                horse.getNavigation().moveTo(t, 1.6);
-                if (this.distanceToSqr(t) < 3.2 * 3.2 && this.tickCount % 20 == 0) {
-                    this.swing(InteractionHand.MAIN_HAND);
-                    this.doHurtTarget(level, t);
-                }
-            } else if (owner != null && horse.distanceToSqr(owner) > 6 * 6) {
-                horse.getNavigation().moveTo(owner, 1.3);
+            if (t != null && t.isAlive() && this.distanceToSqr(t) < 3.4 * 3.4 && this.tickCount % 15 == 0) {
+                this.swing(InteractionHand.MAIN_HAND);
+                this.doHurtTarget(level, t);
             }
             return;
         }
@@ -190,6 +203,12 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_SADDLE.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
             break;
         }
+    }
+
+    /** 말 등에 앉는 높이: 엉덩이(다리 길이 − 허벅지 두께)만큼 내려 앉힌다. 완전체는 키가 커진 만큼. */
+    @Override
+    public Vec3 getVehicleAttachmentPoint(Entity vehicle) {
+        return new Vec3(0.0, 0.47 * this.getScale(), 0.0);
     }
 
     @Override

@@ -93,7 +93,7 @@ public class SanctuaryAltarBlock extends Block {
     /** 신역에서 밀려나는가: 신급이 아닌 적대 몹. */
     public static boolean isHostile(Mob m) {
         if (!m.isAlive() || GODS.contains(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath())) return false;
-        if (m instanceof TamableAnimal t && t.isTame()) return false;
+        if (m instanceof TamableAnimal t && t.isTame() || com.example.animalfolklore.entity.Allies.tamedMonster(m)) return false;
         if (m instanceof ImugiEntity i) return !i.isFriendly() && !i.isAscending();
         if (m instanceof Enemy || m.getType().getCategory() == MobCategory.MONSTER) return true;
         if (m instanceof KrakenEntity || m instanceof AspidochelonEntity) return true;

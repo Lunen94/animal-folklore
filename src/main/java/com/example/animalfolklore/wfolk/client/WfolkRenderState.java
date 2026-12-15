@@ -12,4 +12,6 @@ public class WfolkRenderState extends LivingEntityRenderState {
     public boolean hiding;
     /** 브라우니: 앉아 있음. */
     public boolean sitting;
+    /** 탈것에 타 있음 (다리를 벌려 앞으로 뻗고 앉는다). */
+    public boolean riding;
 }
