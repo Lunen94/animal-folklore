@@ -56,7 +56,7 @@ for id_,hp,sp,ar,at in re.findall(r'\w+\("(\w+)",\s*([\d.]+),\s*([\d.]+),\s*([\d
             e["attrs"].update(MAX_HEALTH=float(hp),MOVEMENT_SPEED=float(sp),ARMOR=float(ar))
             if float(at)>0: e["attrs"]["ATTACK_DAMAGE"]=float(at)
             else: e["attrs"].pop("ATTACK_DAMAGE",None)
-            if id_=="mammoth": e["attrs"]["KNOCKBACK_RESISTANCE"]=0.8
+            if id_=="mammoth": e["attrs"]["KNOCKBACK_RESISTANCE"]=0.8; e["attrs"]["ARMOR_TOUGHNESS"]=7.0
 # 니드호그의 일곱 뱀: 능력치는 NidSerpentEntity.Kind (id, 체력, 방어, 공격, 속도, 상급)
 _ns=open(JAVA+"/norse/NidSerpentEntity.java").read()
 for id_,hp,ar,at,sp,up in re.findall(r'\w+\("(\w+)",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*(true|false)\)', _ns):
