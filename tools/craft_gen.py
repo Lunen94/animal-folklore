@@ -690,6 +690,8 @@ def tags_and_loot():
     tag("curios/tags/item/head.json", [f"{NS}:cheonsang_halo"])
     tag("minecraft/tags/block/climbable.json", [f"{NS}:anansi_silk_trunk", f"{NS}:anansi_story_crown"])
     tag("minecraft/tags/item/swords.json", [f"{NS}:troll_tusk_sword"])
+    tag(f"{NS}/tags/item/repairs_scale_shield.json", [f"{NS}:siren_scale"])
+    tag(f"{NS}/tags/item/repairs_venom_scale_shield.json", [f"{NS}:wyvern_scale"])
     pl = os.path.join(D, NS, "curios", "entities", "players.json")
     j = json.load(open(pl))
     if "body" not in j["slots"]:

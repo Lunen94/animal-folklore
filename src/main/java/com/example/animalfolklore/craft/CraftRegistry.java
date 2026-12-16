@@ -64,7 +64,7 @@ public final class CraftRegistry {
     public static final DeferredItem<TooltipItem> TROLL_TUSK_SWORD = ModItems.ITEMS.registerItem("troll_tusk_sword",
             p -> new TooltipItem(p, "troll_tusk_sword", 2), p -> p.sword(ToolMaterial.IRON, 5.0f, -3.1f).rarity(Rarity.UNCOMMON));
 
-    private static Item.Properties shield(Item.Properties p, int durability, Item repair) {
+    private static Item.Properties shield(Item.Properties p, int durability, String repairTag) {
         return p.durability(durability)
                 .component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.25f, 1.0f,
                         List.of(new BlocksAttacks.DamageReduction(90.0f, Optional.empty(), 0.0f, 1.0f)),
@@ -72,15 +72,15 @@ public final class CraftRegistry {
                         Optional.of(DamageTypeTags.BYPASSES_SHIELD), Optional.of(SoundEvents.SHIELD_BLOCK), Optional.of(SoundEvents.SHIELD_BREAK)))
                 .component(DataComponents.BREAK_SOUND, SoundEvents.SHIELD_BREAK)
                 .equippableUnswappable(EquipmentSlot.OFFHAND)
-                .repairable(repair);
+                .repairable(net.minecraft.tags.TagKey.create(Registries.ITEM, AnimalFolklore.id(repairTag)));
     }
 
     public static final DeferredItem<FolkShieldItem> SCALE_SHIELD = ModItems.ITEMS.registerItem("scale_shield",
             p -> new FolkShieldItem(p, "scale_shield", 3),
-            p -> shield(p, 500, com.example.animalfolklore.sea.SeaMobs.SIREN_SCALE.get()).rarity(Rarity.UNCOMMON));
+            p -> shield(p, 500, "repairs_scale_shield").rarity(Rarity.UNCOMMON));
     public static final DeferredItem<FolkShieldItem> VENOM_SCALE_SHIELD = ModItems.ITEMS.registerItem("venom_scale_shield",
             p -> new FolkShieldItem(p, "venom_scale_shield", 3),
-            p -> shield(p, 800, com.example.animalfolklore.beast.BeastRegistry.WYVERN_SCALE.get()).rarity(Rarity.RARE));
+            p -> shield(p, 800, "repairs_venom_scale_shield").rarity(Rarity.RARE));
 
     // ---- 아난시의 이야기 나무 ----
     public static final DeferredBlock<StorySaplingBlock> STORY_SAPLING = ModBlocks.BLOCKS.registerBlock("anansi_story_tree", StorySaplingBlock::new,
