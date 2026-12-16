@@ -116,7 +116,7 @@ public class SapsalEntity extends TamableAnimal {
             return InteractionResult.SUCCESS;
         }
         if (this.isTame() && this.isOwnedBy(player)) {
-            if (stack.is(KeliteRegistry.SAPSAL_ARMOR.get()) && this.getItemBySlot(EquipmentSlot.BODY).isEmpty()) {
+            if ((stack.is(KeliteRegistry.SAPSAL_ARMOR.get()) || stack.is(net.minecraft.world.item.Items.WOLF_ARMOR)) && this.getItemBySlot(EquipmentSlot.BODY).isEmpty()) {   // 바닐라 늑대 갑옷도 입는다
                 this.setItemSlot(EquipmentSlot.BODY, stack.split(1));
                 this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0f, 0.8f);
                 return InteractionResult.SUCCESS;

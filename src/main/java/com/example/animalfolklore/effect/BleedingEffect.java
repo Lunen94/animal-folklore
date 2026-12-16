@@ -37,6 +37,7 @@ public class BleedingEffect extends MobEffect {
      * @param source 건 엔티티 (플레이어면 그 플레이어의 피해로 친다). 없으면 null.
      */
     public static boolean apply(LivingEntity victim, int ticks, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.Entity source) {
+        if (com.example.animalfolklore.craft.CraftEvents.resistsBleeding(victim)) return false;   // 검붉은 흰 털옷: 30% 버팀
         var current = victim.getEffect(com.example.animalfolklore.registry.ModEffects.BLEEDING);
         int amplifier = current == null ? 0 : Math.min(current.getAmplifier() + 1, MAX_STACKS - 1);
         int duration = current == null ? ticks : Math.max(ticks, current.getDuration());

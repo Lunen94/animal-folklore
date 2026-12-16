@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS",
+    " P "
+  ],
+  "key": {
+    "S": "animalfolklore:anansi_story_silk",
+    "P": "#minecraft:saplings"
+  },
+  "result": {
+    "id": "animalfolklore:anansi_story_tree",
+    "count": 1
+  }
+}

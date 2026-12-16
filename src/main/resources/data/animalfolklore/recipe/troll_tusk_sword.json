@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TI ",
+    "TW ",
+    " | "
+  ],
+  "key": {
+    "T": "animalfolklore:troll_tusk",
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:iron_sword",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:troll_tusk_sword",
+    "count": 1
+  }
+}

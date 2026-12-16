@@ -76,6 +76,13 @@ public class AncientAnimal extends Animal {
         }
     }
 
+    /** 매머드: 코와 상아로 휘둘러 창만큼 멀리 닿는다 (보통 근접보다 1.5블록 더). */
+    @Override
+    public boolean isWithinMeleeAttackRange(net.minecraft.world.entity.LivingEntity target) {
+        if (this.kind() != AncientKind.MAMMOTH) return super.isWithinMeleeAttackRange(target);
+        return this.getBoundingBox().inflate(2.33, 0.0, 2.33).intersects(target.getBoundingBox());
+    }
+
     @Override
     public boolean isFood(ItemStack stack) {
         return this.kind().food.test(stack);

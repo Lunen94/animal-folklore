@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TS ",
+    "LPP",
+    " LL"
+  ],
+  "key": {
+    "T": "#minecraft:wooden_stairs",
+    "S": "#minecraft:wooden_slabs",
+    "L": "#minecraft:logs",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "animalfolklore:ship_bow",
+    "count": 1
+  }
+}

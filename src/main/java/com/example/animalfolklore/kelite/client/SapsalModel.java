@@ -35,21 +35,30 @@ public class SapsalModel extends EntityModel<EliteRenderState> {
     }
 
     public static LayerDefinition createBodyLayer() {
+        return createLayer(net.minecraft.client.model.geom.builders.CubeDeformation.NONE);
+    }
+
+    /** 갑옷 겹: 같은 모양을 조금 부풀린 것 (삽살개 갑옷·늑대 갑옷 그림, 128×128 같은 UV). */
+    public static LayerDefinition createArmorLayer() {
+        return createLayer(new net.minecraft.client.model.geom.builders.CubeDeformation(0.45f));
+    }
+
+    private static LayerDefinition createLayer(net.minecraft.client.model.geom.builders.CubeDeformation d) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -4, -8, 8, 8, 16), PartPose.offset(0, 13, 0));
-        body.addOrReplaceChild("coat", CubeListBuilder.create().texOffs(0, 24).addBox(-5, -5, -7.5f, 10, 4, 16), PartPose.ZERO);
-        body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 44).addBox(-5, 0, -7, 10, 5, 14), PartPose.ZERO);
-        body.addOrReplaceChild("ruff", CubeListBuilder.create().texOffs(0, 64).addBox(-5.5f, -5.5f, -10, 11, 10, 5), PartPose.ZERO);
-        body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(96, 10).addBox(-2, 0, -2, 4, 9, 4), PartPose.offsetAndRotation(0, -3, 8, 0.7f, 0, 0));
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(64, 0).addBox(-3.5f, -3.5f, -5, 7, 7, 5)
-                .texOffs(64, 12).addBox(-2, -1, -8, 4, 3, 3)
-                .texOffs(64, 18).addBox(-4.5f, -4.5f, -6, 9, 5, 7)
-                .texOffs(64, 30).addBox(-3, 2, -7, 6, 3, 3), PartPose.offset(0, 11, -8));
-        head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(96, 0).addBox(-1.5f, 0, -1, 3, 5, 2), PartPose.offsetAndRotation(-4.5f, -3, -2, 0, 0, 0.35f));
-        head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(96, 0).mirror().addBox(-1.5f, 0, -1, 3, 5, 2), PartPose.offsetAndRotation(4.5f, -3, -2, 0, 0, -0.35f));
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4, -4, -8, 8, 8, 16, d), PartPose.offset(0, 13, 0));
+        body.addOrReplaceChild("coat", CubeListBuilder.create().texOffs(0, 24).addBox(-5, -5, -7.5f, 10, 4, 16, d), PartPose.ZERO);
+        body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 44).addBox(-5, 0, -7, 10, 5, 14, d), PartPose.ZERO);
+        body.addOrReplaceChild("ruff", CubeListBuilder.create().texOffs(0, 64).addBox(-5.5f, -5.5f, -10, 11, 10, 5, d), PartPose.ZERO);
+        body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(96, 10).addBox(-2, 0, -2, 4, 9, 4, d), PartPose.offsetAndRotation(0, -3, 8, 0.7f, 0, 0));
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(64, 0).addBox(-3.5f, -3.5f, -5, 7, 7, 5, d)
+                .texOffs(64, 12).addBox(-2, -1, -8, 4, 3, 3, d)
+                .texOffs(64, 18).addBox(-4.5f, -4.5f, -6, 9, 5, 7, d)
+                .texOffs(64, 30).addBox(-3, 2, -7, 6, 3, 3, d), PartPose.offset(0, 11, -8));
+        head.addOrReplaceChild("right_ear", CubeListBuilder.create().texOffs(96, 0).addBox(-1.5f, 0, -1, 3, 5, 2, d), PartPose.offsetAndRotation(-4.5f, -3, -2, 0, 0, 0.35f));
+        head.addOrReplaceChild("left_ear", CubeListBuilder.create().texOffs(96, 0).mirror().addBox(-1.5f, 0, -1, 3, 5, 2, d), PartPose.offsetAndRotation(4.5f, -3, -2, 0, 0, -0.35f));
         float[][] at = {{-2.5f, -6}, {2.5f, -6}, {-2.5f, 6}, {2.5f, 6}};
-        for (int i = 0; i < 4; i++) root.addOrReplaceChild("leg" + i, CubeListBuilder.create().texOffs(64, 40).addBox(-2, 0, -2, 4, 7, 4), PartPose.offset(at[i][0], 17, at[i][1]));
+        for (int i = 0; i < 4; i++) root.addOrReplaceChild("leg" + i, CubeListBuilder.create().texOffs(64, 40).addBox(-2, 0, -2, 4, 7, 4, d), PartPose.offset(at[i][0], 17, at[i][1]));
         return LayerDefinition.create(mesh, 128, 128);
     }
 

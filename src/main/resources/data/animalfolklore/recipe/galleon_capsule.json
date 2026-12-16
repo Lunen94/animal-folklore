@@ -1,17 +1,21 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "#minecraft:logs",
-    "#minecraft:logs",
-    "#minecraft:logs",
-    "minecraft:white_wool",
-    "minecraft:white_wool",
-    "minecraft:white_wool",
-    "minecraft:red_wool",
-    "minecraft:iron_block",
-    "minecraft:ender_pearl"
+  "pattern": [
+    "CFC",
+    "RAD",
+    "BKS"
   ],
+  "key": {
+    "C": "animalfolklore:sail_cloth",
+    "F": "#minecraft:wooden_fences",
+    "R": "animalfolklore:red_sail_cloth",
+    "A": "animalfolklore:sailboat_capsule",
+    "D": "minecraft:diamond_block",
+    "B": "animalfolklore:ship_bow",
+    "K": "animalfolklore:ship_cabin",
+    "S": "animalfolklore:ship_stern"
+  },
   "result": {
     "id": "animalfolklore:galleon_capsule",
     "count": 1

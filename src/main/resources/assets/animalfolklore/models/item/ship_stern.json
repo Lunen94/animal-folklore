@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "animalfolklore:item/aswang_tongue"
+    "layer0": "animalfolklore:item/ship_stern"
   }
 }

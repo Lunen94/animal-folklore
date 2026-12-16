@@ -599,6 +599,7 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.kfolk.KfolkRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.vermin.VerminRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.folkgear.FolkGearRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.craft.CraftRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.wfolk.WfolkRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.norse.NorseRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.ancient.AncientRegistry.tabItems()) output.accept(it.get());
@@ -621,6 +622,9 @@ public final class ModItems {
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.RED_SAIL_CLOTH_ITEM.get());
                 output.accept(com.example.animalfolklore.kelite.KeliteRegistry.YONGMA_DRAGON_BARDING.get());
                 output.accept(com.example.animalfolklore.kelite.KeliteRegistry.SLEIPNIR_RUNE_BARDING.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_BOW.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_CABIN.get());
+                output.accept(com.example.animalfolklore.ship.ShipRegistry.SHIP_STERN.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.SAILBOAT_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.GALLEON_CAPSULE.get());
                 output.accept(com.example.animalfolklore.ship.ShipRegistry.TURTLE_SHIP_CAPSULE.get());

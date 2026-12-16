@@ -22,18 +22,26 @@ def tone(f, amp=1.0):
 
 
 def nue_cry(seed):
-    """누에(호랑지빠귀) 울음: 가늘고 긴 '히이—' 휘파람이 한 번 높게, 한 번 낮게, 사이에 쓸쓸한 틈."""
+    """누에 울음 '효— 효—': 숨 섞인 가는 휘파람이 낮게 미끄러져 올라 길게 끌다 처지는 소리 두 번.
+    살짝 어긋난 두 번째 목소리가 맥놀이를 만들어 기분 나쁘게 떨리고, 긴 울림이 남는다."""
     r = np.random.default_rng(seed)
     parts = []
-    for f0 in (r.uniform(2300, 2600), r.uniform(1700, 1900)):
-        d = r.uniform(0.9, 1.2); n = int(d * SR); t = np.linspace(0, 1, n)
-        f = f0 * (1 + 0.01 * np.sin(2 * np.pi * 5 * t * d)) * (1 - 0.03 * t)
-        s = tone(f) + 0.15 * tone(f * 2) + 0.04 * hp(rng.standard_normal(n), 3000)
-        parts += [s * env(n, 0.25, 0.4), np.zeros(int(r.uniform(0.5, 0.8) * SR))]
+    for k, f0 in enumerate((r.uniform(1250, 1350), r.uniform(1080, 1160))):
+        d = r.uniform(1.1, 1.35) + 0.25 * k
+        n = int(d * SR); t = np.linspace(0, 1, n)
+        glide = np.clip(t / 0.12, 0, 1)                          # '히→요': 아래에서 미끄러져 올라온다
+        sag = 1 - 0.10 * np.clip((t - 0.65) / 0.35, 0, 1) ** 1.5  # 끝에서 처진다
+        f = f0 * (0.72 + 0.28 * glide) * sag * (1 + 0.012 * np.sin(2 * np.pi * 4.3 * t * d))
+        v1 = tone(f) + 0.12 * tone(f * 2)
+        v2 = 0.55 * tone(f * 1.018)                              # 어긋난 두 번째 목소리 (맥놀이)
+        breath = lp(hp(r.standard_normal(n), 900), 4200) * (0.35 * np.exp(-t * 9) + 0.06)
+        e = env(n, 0.10, 0.45) * (0.75 + 0.25 * np.sin(np.pi * t))
+        parts += [(v1 + v2) * 0.6 * e + breath * env(n, 0.02, 0.3), np.zeros(int(r.uniform(0.55, 0.75) * SR))]
     y = np.concatenate(parts)
-    ir = rng.standard_normal(int(1.8 * SR)) * np.exp(-np.linspace(0, 5, int(1.8 * SR)))
-    wet = np.convolve(y, lp(ir, 6000))[:len(y)] / 80
-    return y * 0.7 + wet
+    ir = r.standard_normal(int(2.4 * SR)) * np.exp(-np.linspace(0, 4, int(2.4 * SR)))
+    wet = np.convolve(y, lp(ir, 5000))[:len(y)] / 70
+    y = np.concatenate([y * 0.65 + wet, np.zeros(int(0.4 * SR))])
+    return y
 
 
 def troll_roar(seed):
@@ -73,7 +81,7 @@ def ningen_call(seed):
 
 
 if __name__ == "__main__":
-    save("nue_cry1", nue_cry(1)); save("nue_cry2", nue_cry(2))
+    save("nue_cry1", nue_cry(11)); save("nue_cry2", nue_cry(12))
     save("troll_roar1", troll_roar(3)); save("troll_roar2", troll_roar(4))
     save("werewolf_howl", howl())
     save("ningen_call1", ningen_call(5)); save("ningen_call2", ningen_call(6))

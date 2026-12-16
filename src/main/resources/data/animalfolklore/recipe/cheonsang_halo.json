@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "J C",
+    "WMW",
+    " W "
+  ],
+  "key": {
+    "J": "animalfolklore:jiha_face",
+    "C": "animalfolklore:cheonha_face",
+    "W": "animalfolklore:jangseung_wood",
+    "M": "animalfolklore:loki_mask"
+  },
+  "result": {
+    "id": "animalfolklore:cheonsang_halo",
+    "count": 1
+  }
+}

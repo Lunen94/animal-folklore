@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "animalfolklore:block/story_fruit_block"
+    },
+    "hanging=true": {
+      "model": "animalfolklore:block/story_fruit_block_hanging"
+    }
+  }
+}

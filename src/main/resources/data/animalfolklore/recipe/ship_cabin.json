@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BIB",
+    "LLL"
+  ],
+  "key": {
+    "S": "#minecraft:wooden_slabs",
+    "B": "minecraft:barrel",
+    "I": "minecraft:iron_block",
+    "L": "#minecraft:logs"
+  },
+  "result": {
+    "id": "animalfolklore:ship_cabin",
+    "count": 1
+  }
+}

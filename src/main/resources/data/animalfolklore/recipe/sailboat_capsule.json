@@ -1,17 +1,19 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "#minecraft:planks",
-    "#minecraft:planks",
-    "#minecraft:planks",
-    "#minecraft:planks",
-    "minecraft:white_wool",
-    "minecraft:white_wool",
-    "minecraft:white_wool",
-    "minecraft:iron_ingot",
-    "minecraft:ender_pearl"
+  "pattern": [
+    "CF ",
+    "CFX",
+    "BKS"
   ],
+  "key": {
+    "C": "animalfolklore:sail_cloth",
+    "F": "#minecraft:wooden_fences",
+    "X": "minecraft:chest",
+    "B": "animalfolklore:ship_bow",
+    "K": "animalfolklore:ship_cabin",
+    "S": "animalfolklore:ship_stern"
+  },
   "result": {
     "id": "animalfolklore:sailboat_capsule",
     "count": 1

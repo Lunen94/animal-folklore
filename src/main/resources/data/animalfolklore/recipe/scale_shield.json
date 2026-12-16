@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "N N",
+    "SHS",
+    " S "
+  ],
+  "key": {
+    "N": "animalfolklore:nue_snake_scale",
+    "S": "animalfolklore:siren_scale",
+    "H": "minecraft:shield"
+  },
+  "result": {
+    "id": "animalfolklore:scale_shield",
+    "count": 1
+  }
+}

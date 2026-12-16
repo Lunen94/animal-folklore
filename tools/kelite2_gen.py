@@ -130,7 +130,6 @@ def items():
     save_item("pooka_mane", blob(9952, fur((24, 22, 28), (70, 60, 80)), (80, 70, 90)))
     save_item("krampus_chain", blob(9953, lambda x, y: (160, 160, 170) if abs(math.hypot(x - 7.5, y - 7.5) - 4.5) < 1.1 else None))
     save_item("curupira_mane", blob(9954, fur((210, 50, 30), (255, 140, 40))))
-    save_item("aswang_tongue", blob(9955, lambda x, y: ((160, 50, 70) if (x + y) % 3 else (230, 220, 200)) if abs(y - x) <= 1 and 1 <= x <= 14 else None))
     save_item("bunyip_hide", blob(9956, lambda x, y: ((80, 70, 50) if (x * 3 + y) % 5 else (60, 80, 60)) if 2 <= x <= 13 and 3 <= y <= 12 else None))
     save_item("gu_venom_sac", blob(9957, lambda x, y: ((120, 160, 50) if (x + y) % 4 else (200, 60, 40)) if (x - 7.5) ** 2 + (y - 9) ** 2 < 22 or (abs(x - 7.5) < 1.5 and 2 <= y <= 5) else None))
     save_item("skoll_fur", blob(9958, fur((255, 140, 30), (255, 220, 80)), (110, 50, 20)))
@@ -154,7 +153,7 @@ def data():
     loot("pooka", [drop(f"{NS}:pooka_mane", 1, 2), drop("minecraft:leather", 1, 2)])
     loot("krampus", [drop(f"{NS}:krampus_chain", 1, 2), drop("minecraft:iron_nugget", 2, 6)])
     loot("curupira", [drop(f"{NS}:curupira_mane", 1, 2), drop("minecraft:cocoa_beans", 1, 3)])
-    loot("aswang", [drop(f"{NS}:aswang_tongue", 1, 1), drop("minecraft:phantom_membrane", 0, 1)])
+    loot("aswang", [drop(f"{NS}:upir_blood", 1, 2), drop("minecraft:phantom_membrane", 0, 1)])
     loot("bunyip", [drop(f"{NS}:bunyip_hide", 1, 2), drop("minecraft:cod", 1, 3)])
     loot("gu", [drop(f"{NS}:gu_venom_sac", 1, 1), drop("minecraft:spider_eye", 1, 2), drop("minecraft:brick", 1, 3)])
     loot("skoll", [drop(f"{NS}:skoll_fur", 1, 2), drop("minecraft:blaze_powder", 0, 2)])
@@ -193,8 +192,6 @@ LANG = {
     "tooltip.animalfolklore.krampus_chain.0": ("겨울밤의 냉기가 서린 묵직한 쇠고리", "A heavy iron link cold with winter night"),
     "item.animalfolklore.curupira_mane": ("쿠루피라의 붉은 갈기", "Curupira's Red Mane"),
     "tooltip.animalfolklore.curupira_mane.0": ("불꽃처럼 붉은 숲 수호자의 머리칼", "The flame-red hair of the forest guardian"),
-    "item.animalfolklore.aswang_tongue": ("아스왕의 가시 혀", "Aswang's Barbed Tongue"),
-    "tooltip.animalfolklore.aswang_tongue.0": ("대롱처럼 속이 빈 길고 가는 혀", "A long, thin, hollow tongue like a straw"),
     "item.animalfolklore.bunyip_hide": ("부니입의 가죽", "Bunyip Hide"),
     "tooltip.animalfolklore.bunyip_hide.0": ("늪물이 스며 미끈한 두꺼운 가죽", "Thick hide, slick with swamp water"),
     "item.animalfolklore.gu_venom_sac": ("고독의 독낭", "Gu Venom Sac"),

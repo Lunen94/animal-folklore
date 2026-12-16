@@ -31,10 +31,10 @@ import java.io.InputStream;
 import java.util.function.Consumer;
 
 /**
- * 배 캡슐 (호이포이 캡슐처럼). 배는 고정 설계 셋뿐이다 (돛단배·범선·거북선, data/animalfolklore/ships/*.nbt).
+ * 들고 다니는 배 (돛단배·범선·거북선, 고정 설계 data/animalfolklore/ships/*.nbt). 아이템 ID는 옛 캡슐 이름 그대로.
  * <ul>
- *   <li>캡슐을 물가에서 쓰면 바라보는 쪽 물 위에 배가 한 번에 나타난다 (캡슐은 배가 된다).</li>
- *   <li>멈춘 배를 웅크리고 우클릭하면 "펑" 하고 다시 그 캡슐로 접혀 손에 들어온다.</li>
+ *   <li>물가에서 쓰면 바라보는 쪽 물 위에 배를 띄운다.</li>
+ *   <li>멈춘 배를 회수하면 다시 그 배 아이템으로 손에 들어온다 (보관함 짐·대포 그대로).</li>
  * </ul>
  */
 public class ShipCapsuleItem extends Item {
@@ -190,9 +190,9 @@ public class ShipCapsuleItem extends Item {
 
     private static void poof(ServerLevel level, ShipEntity ship) {
         double r = Math.min(ship.radius, 12);
-        level.sendParticles(ParticleTypes.POOF, ship.getX(), ship.getY() + 2, ship.getZ(), (int) (40 + r * 10), r * 0.6, 2.0, r * 0.6, 0.05);
-        level.sendParticles(ParticleTypes.CLOUD, ship.getX(), ship.getY() + 2, ship.getZ(), (int) (20 + r * 6), r * 0.5, 1.5, r * 0.5, 0.02);
-        level.playSound(null, ship.getX(), ship.getY(), ship.getZ(), SoundEvents.ENDER_EYE_DEATH, SoundSource.PLAYERS, 1.5f, 1.4f);
-        level.playSound(null, ship.getX(), ship.getY(), ship.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4f, 1.8f);
+        level.sendParticles(ParticleTypes.SPLASH, ship.getX(), ship.getY() + 1, ship.getZ(), (int) (60 + r * 12), r * 0.6, 0.4, r * 0.6, 0.2);
+        level.sendParticles(ParticleTypes.BUBBLE_POP, ship.getX(), ship.getY() + 0.8, ship.getZ(), (int) (20 + r * 6), r * 0.5, 0.2, r * 0.5, 0.02);
+        level.playSound(null, ship.getX(), ship.getY(), ship.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.5f, 0.7f);
+        level.playSound(null, ship.getX(), ship.getY(), ship.getZ(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1.2f, 0.6f);
     }
 }

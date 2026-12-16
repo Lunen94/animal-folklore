@@ -46,6 +46,16 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
                 if (s.barding.equals("leather")) s.bardingColor = net.minecraft.world.item.component.DyedItemColor.getOrDefault(a, 0xFFA06540) | 0xFF000000;
             }
         }
+        if (e instanceof com.example.animalfolklore.kelite.SapsalEntity) {   // 삽살개 갑옷 · 바닐라 늑대 갑옷
+            net.minecraft.world.item.ItemStack a = e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY);
+            if (a.is(net.minecraft.world.item.Items.WOLF_ARMOR)) {
+                s.barding = "sapsal_wolf";
+                var dye = a.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
+                if (dye != null) s.bardingColor = dye.rgb() | 0xFF000000;
+            } else if (!a.isEmpty()) {
+                s.barding = "sapsal_armor";
+            }
+        }
         if (e instanceof EliteVisual v) {
             s.form = v.visualForm();
             s.role = s.form;

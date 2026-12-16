@@ -29,13 +29,21 @@ public final class ShipRegistry {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("sail_cloth", SAIL_CLOTH);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> RED_SAIL_CLOTH_ITEM = ModItems.ITEMS.registerSimpleBlockItem("red_sail_cloth", RED_SAIL_CLOTH);
 
-    /** 배 캡슐: 미리 지어 둔 배 셋. 쓰면 배가 되고, 배를 접으면 다시 캡슐이 된다. */
+    /** 배 (들고 다니는 배, ID는 옛 캡슐 그대로): 미리 지어 둔 배 셋. 물가에서 쓰면 배가 뜨고, 멈춘 배를 회수하면 다시 손에 든다. */
     public static final DeferredItem<ShipCapsuleItem> SAILBOAT_CAPSULE = ModItems.ITEMS.registerItem("sailboat_capsule",
             p -> new ShipCapsuleItem(p, "sailboat"), p -> p.stacksTo(1));
     public static final DeferredItem<ShipCapsuleItem> GALLEON_CAPSULE = ModItems.ITEMS.registerItem("galleon_capsule",
             p -> new ShipCapsuleItem(p, "galleon"), p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
     public static final DeferredItem<ShipCapsuleItem> TURTLE_SHIP_CAPSULE = ModItems.ITEMS.registerItem("turtle_ship_capsule",
             p -> new ShipCapsuleItem(p, "turtle_ship"), p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE));
+
+    /** 배 부품 (조합 재료): 뱃머리 · 선실 · 배후미 — 셋을 아랫줄에 놓으면 돛단배, 돛단배를 넣으면 범선. */
+    public static final DeferredItem<com.example.animalfolklore.item.TooltipItem> SHIP_BOW = ModItems.ITEMS.registerItem("ship_bow",
+            p -> new com.example.animalfolklore.item.TooltipItem(p, "ship_bow", 1));
+    public static final DeferredItem<com.example.animalfolklore.item.TooltipItem> SHIP_CABIN = ModItems.ITEMS.registerItem("ship_cabin",
+            p -> new com.example.animalfolklore.item.TooltipItem(p, "ship_cabin", 1));
+    public static final DeferredItem<com.example.animalfolklore.item.TooltipItem> SHIP_STERN = ModItems.ITEMS.registerItem("ship_stern",
+            p -> new com.example.animalfolklore.item.TooltipItem(p, "ship_stern", 1));
 
     /** 배 대포 (블록 겸 아이템): 들고 배를 우클릭하면 배에 단다. */
     public static final DeferredBlock<ShipCannonBlock> SHIP_CANNON = ModBlocks.BLOCKS.registerBlock("ship_cannon", ShipCannonBlock::new,

@@ -18,6 +18,7 @@ public final class KeliteClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SapsalModel.layer("sapsal"), SapsalModel::createBodyLayer);
+        event.registerLayerDefinition(SapsalModel.layer("sapsal_armor"), SapsalModel::createArmorLayer);
         event.registerLayerDefinition(QuadBeastModel.YONGMA, () -> QuadBeastModel.create(false));
         event.registerLayerDefinition(QuadBeastModel.YONGMA_ARMOR, () -> QuadBeastModel.create(false, false, new net.minecraft.client.model.geom.builders.CubeDeformation(0.35f)));   // 마갑 겹
         event.registerLayerDefinition(QuadBeastModel.CENTAUR, () -> QuadBeastModel.create(true));
@@ -31,7 +32,8 @@ public final class KeliteClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(KeliteRegistry.SAPSAL.get(), ctx -> new EliteRenderer<>(ctx, new SapsalModel(ctx.bakeLayer(SapsalModel.layer("sapsal"))), "sapsal", 0.6f, 1.0f, false));
+        event.registerEntityRenderer(KeliteRegistry.SAPSAL.get(), ctx -> new EliteRenderer<>(ctx, new SapsalModel(ctx.bakeLayer(SapsalModel.layer("sapsal"))), "sapsal", 0.6f, 1.0f, false)
+                .withBarding(new SapsalModel(ctx.bakeLayer(SapsalModel.layer("sapsal_armor")))));
         event.registerEntityRenderer(KeliteRegistry.DOKKAEBI.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.DOKKAEBI)), Kind.DOKKAEBI), "dokkaebi", 0.5f, 1.35f, false));
         event.registerEntityRenderer(KeliteRegistry.JIHA.get(), ctx -> new KfolkRenderer<>(ctx, new JangseungModel(ctx.bakeLayer(JangseungModel.LAYER)), "jiha_yeojanggun", 0.6f));
         event.registerEntityRenderer(KeliteRegistry.CHEONHA.get(), ctx -> new KfolkRenderer<>(ctx, new JangseungModel(ctx.bakeLayer(JangseungModel.LAYER)), "cheonha_daejanggun", 0.6f));

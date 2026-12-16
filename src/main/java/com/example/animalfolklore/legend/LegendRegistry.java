@@ -81,7 +81,12 @@ public final class LegendRegistry {
     public static final DeferredItem<TooltipItem> KELPIE_BRIDLE = material("kelpie_bridle", 2);
     public static final DeferredItem<TooltipItem> TROLL_TUSK = material("troll_tusk", 1);
     public static final DeferredItem<TooltipItem> WEREWOLF_PELT = material("werewolf_pelt", 1);
-    public static final DeferredItem<TooltipItem> NINGEN_SKIN = material("ningen_ice_skin", 1);
+    /** 닌겐의 얼음 살점 (ID는 옛 얼음 살갗 그대로): 허기 1.5칸, 1분간 냉기 저항 I(냉기 피해 -10%) · 수중 호흡 I. */
+    public static final DeferredItem<TooltipItem> NINGEN_SKIN = ModItems.ITEMS.registerItem("ningen_ice_skin", p -> new TooltipItem(p, "ningen_ice_skin", 2),
+            p -> p.rarity(Rarity.UNCOMMON).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build(),
+                    net.minecraft.world.item.component.Consumables.defaultFood().onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(java.util.List.of(
+                            new net.minecraft.world.effect.MobEffectInstance(com.example.animalfolklore.craft.CraftRegistry.COLD_RESISTANCE, 1200, 0),
+                            new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 1200, 0)))).build()));
 
     private static DeferredItem<SpawnEggItem> egg(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> type) {
         return ModItems.ITEMS.registerItem(id + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(type.get())));
