@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:wyvern_scale"
+    "animalfolklore:wyvern_scale",
+    "animalfolklore:nue_snake_scale"
   ]
 }

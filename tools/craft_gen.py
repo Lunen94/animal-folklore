@@ -687,11 +687,11 @@ def tags_and_loot():
                 cur["values"].append(v)
         wjson(p, cur)
     tag("curios/tags/item/body.json", [f"{NS}:crimson_white_fur_coat", f"{NS}:mammoth_bone_armor"])
-    tag("curios/tags/item/head.json", [f"{NS}:cheonsang_halo"])
+    tag("curios/tags/item/curio.json", [f"{NS}:cheonsang_halo"])
     tag("minecraft/tags/block/climbable.json", [f"{NS}:anansi_silk_trunk", f"{NS}:anansi_story_crown"])
     tag("minecraft/tags/item/swords.json", [f"{NS}:troll_tusk_sword"])
-    tag(f"{NS}/tags/item/repairs_scale_shield.json", [f"{NS}:siren_scale"])
-    tag(f"{NS}/tags/item/repairs_venom_scale_shield.json", [f"{NS}:wyvern_scale"])
+    tag(f"{NS}/tags/item/repairs_scale_shield.json", [f"{NS}:siren_scale", f"{NS}:nue_snake_scale"])
+    tag(f"{NS}/tags/item/repairs_venom_scale_shield.json", [f"{NS}:wyvern_scale", f"{NS}:nue_snake_scale"])
     pl = os.path.join(D, NS, "curios", "entities", "players.json")
     j = json.load(open(pl))
     if "body" not in j["slots"]:
@@ -712,12 +712,13 @@ LANG = {
     "tooltip.animalfolklore.crimson_white_fur_coat.0": ("몸 장신구", "Body accessory"),
     "tooltip.animalfolklore.crimson_white_fur_coat.1": ("냉기 피해 -30%", "Cold damage -30%"),
     "tooltip.animalfolklore.crimson_white_fur_coat.2": ("출혈 저항 30% (출혈이 걸리려 할 때 30% 확률로 버틴다)", "30% Bleeding resistance (30% chance to shrug off bleeding)"),
+    "tooltip.animalfolklore.crimson_white_fur_coat.3": ("방어 +1 · 방어 강도 +1", "+1 Armor · +1 Armor Toughness"),
     "item.animalfolklore.mammoth_bone_armor": ("매머드 뼈 갑옷", "Mammoth Bone Armor"),
     "tooltip.animalfolklore.mammoth_bone_armor.0": ("몸 장신구", "Body accessory"),
     "tooltip.animalfolklore.mammoth_bone_armor.1": ("냉기 피해 -60%", "Cold damage -60%"),
     "tooltip.animalfolklore.mammoth_bone_armor.2": ("방어 +2 · 방어 강도 +1", "+2 Armor · +1 Armor Toughness"),
     "item.animalfolklore.cheonsang_halo": ("천상천하 유아독존", "Heaven and Earth, I Alone"),
-    "tooltip.animalfolklore.cheonsang_halo.0": ("머리 장신구 · 능력 없음", "Head accessory · no abilities"),
+    "tooltip.animalfolklore.cheonsang_halo.0": ("기타 장신구 · 능력 없음", "Curio accessory · no abilities"),
     "tooltip.animalfolklore.cheonsang_halo.1": ("머리 뒤에 해가 뜨고, 둘레에 금빛·은빛 알갱이가 맴돈다", "A sun rises behind your head while gold and silver motes circle you"),
     "item.animalfolklore.troll_tusk_sword": ("트롤의 엄니검", "Troll Tusk Sword"),
     "tooltip.animalfolklore.troll_tusk_sword.0": ("철 검보다 공격력 +2, 도끼처럼 느리게 휘두른다", "+2 damage over an iron sword, swung slowly like an axe"),
@@ -725,11 +726,11 @@ LANG = {
     "item.animalfolklore.scale_shield": ("비늘 방패", "Scale Shield"),
     "tooltip.animalfolklore.scale_shield.0": ("막으면 가시 I", "Thorns I when blocking"),
     "tooltip.animalfolklore.scale_shield.1": ("막아 낸 상대에게 약화 I 10초", "Blocked attacker: Weakness I for 10s"),
-    "tooltip.animalfolklore.scale_shield.2": ("세이렌의 비늘로 고친다", "Repair with Siren Scales"),
+    "tooltip.animalfolklore.scale_shield.2": ("세이렌의 비늘 · 누에의 뱀 꼬리 비늘로 고친다", "Repair with Siren Scales or Nue Snake-Tail Scales"),
     "item.animalfolklore.venom_scale_shield": ("거대 독 비늘 방패", "Giant Venom Scale Shield"),
     "tooltip.animalfolklore.venom_scale_shield.0": ("막으면 가시 II", "Thorns II when blocking"),
     "tooltip.animalfolklore.venom_scale_shield.1": ("막아 낸 상대에게 5초간 독 II · 약화 I · 방어 강도 감소 II", "Blocked attacker for 5s: Poison II · Weakness I · Toughness Down II"),
-    "tooltip.animalfolklore.venom_scale_shield.2": ("와이번의 독비늘로 고친다", "Repair with Wyvern Venom Scales"),
+    "tooltip.animalfolklore.venom_scale_shield.2": ("와이번의 독비늘 · 누에의 뱀 꼬리 비늘로 고친다", "Repair with Wyvern Venom Scales or Nue Snake-Tail Scales"),
     "item.animalfolklore.anansi_story_tree": ("아난시의 이야기 나무", "Anansi's Story Tree"),
     "block.animalfolklore.anansi_story_tree": ("아난시의 이야기 나무", "Anansi's Story Tree"),
     "tooltip.animalfolklore.anansi_story_tree.0": ("흙에 심으면 하늘에 닿을 듯 높이 자란다", "Plant it in soil and it grows up to touch the sky"),

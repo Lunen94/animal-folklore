@@ -1907,7 +1907,7 @@
   "tooltip.animalfolklore.mammoth_bone_armor.1": "Cold damage -60%",
   "tooltip.animalfolklore.mammoth_bone_armor.2": "+2 Armor · +1 Armor Toughness",
   "item.animalfolklore.cheonsang_halo": "Heaven and Earth, I Alone",
-  "tooltip.animalfolklore.cheonsang_halo.0": "Head accessory · no abilities",
+  "tooltip.animalfolklore.cheonsang_halo.0": "Curio accessory · no abilities",
   "tooltip.animalfolklore.cheonsang_halo.1": "A sun rises behind your head while gold and silver motes circle you",
   "item.animalfolklore.troll_tusk_sword": "Troll Tusk Sword",
   "tooltip.animalfolklore.troll_tusk_sword.0": "+2 damage over an iron sword, swung slowly like an axe",
@@ -1915,11 +1915,11 @@
   "item.animalfolklore.scale_shield": "Scale Shield",
   "tooltip.animalfolklore.scale_shield.0": "Thorns I when blocking",
   "tooltip.animalfolklore.scale_shield.1": "Blocked attacker: Weakness I for 10s",
-  "tooltip.animalfolklore.scale_shield.2": "Repair with Siren Scales",
+  "tooltip.animalfolklore.scale_shield.2": "Repair with Siren Scales or Nue Snake-Tail Scales",
   "item.animalfolklore.venom_scale_shield": "Giant Venom Scale Shield",
   "tooltip.animalfolklore.venom_scale_shield.0": "Thorns II when blocking",
   "tooltip.animalfolklore.venom_scale_shield.1": "Blocked attacker for 5s: Poison II · Weakness I · Toughness Down II",
-  "tooltip.animalfolklore.venom_scale_shield.2": "Repair with Wyvern Venom Scales",
+  "tooltip.animalfolklore.venom_scale_shield.2": "Repair with Wyvern Venom Scales or Nue Snake-Tail Scales",
   "item.animalfolklore.anansi_story_tree": "Anansi's Story Tree",
   "block.animalfolklore.anansi_story_tree": "Anansi's Story Tree",
   "tooltip.animalfolklore.anansi_story_tree.0": "Plant it in soil and it grows up to touch the sky",
@@ -1940,5 +1940,6 @@
   "tooltip.animalfolklore.ship_cabin.0": "Ship part · bottom-middle of a sailboat or galleon recipe",
   "item.animalfolklore.ship_stern": "Ship Stern",
   "tooltip.animalfolklore.ship_stern.0": "Ship part · bottom-right of a sailboat or galleon recipe",
-  "tooltip.animalfolklore.ningen_ice_skin.1": "Restores 1.5 hunger; 1 min of Cold Resistance I (-10%) and Water Breathing"
+  "tooltip.animalfolklore.ningen_ice_skin.1": "Restores 1.5 hunger; 1 min of Cold Resistance I (-10%) and Water Breathing",
+  "tooltip.animalfolklore.crimson_white_fur_coat.3": "+1 Armor · +1 Armor Toughness"
 }

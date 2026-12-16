@@ -33,7 +33,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * <ul>
  *   <li>검붉은 흰 털옷 (몸 장신구): 냉기 피해 -30%, 출혈 저항 30%.</li>
  *   <li>매머드 뼈 갑옷 (몸 장신구): 냉기 피해 -60%, 방어 +2, 방어 강도 +1.</li>
- *   <li>천상천하 유아독존 (머리 장신구): 능력 없음, 머리 뒤에 해가 뜨고 둘레에 빛 알갱이가 맴돈다.</li>
+ *   <li>천상천하 유아독존 (기타 장신구): 능력 없음, 머리 뒤에 해가 뜨고 둘레에 빛 알갱이가 맴돈다.</li>
  *   <li>트롤의 엄니검: 철 검 +2, 도끼 공격 속도, 때리면 15% 확률로 재생 I 5초.</li>
  *   <li>비늘 방패 · 거대 독 비늘 방패: 막으면 가시, 상대에게 약화(·독·방어 강도 감소).</li>
  *   <li>아난시의 이야기 나무 · 이야기 열매.</li>
@@ -53,7 +53,7 @@ public final class CraftRegistry {
 
     // ---- 장신구 ----
     public static final DeferredItem<TooltipItem> FUR_COAT = ModItems.ITEMS.registerItem("crimson_white_fur_coat",
-            p -> new TooltipItem(p, "crimson_white_fur_coat", 3), p -> p.stacksTo(1).rarity(Rarity.RARE));
+            p -> new TooltipItem(p, "crimson_white_fur_coat", 4), p -> p.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<TooltipItem> MAMMOTH_BONE_ARMOR = ModItems.ITEMS.registerItem("mammoth_bone_armor",
             p -> new TooltipItem(p, "mammoth_bone_armor", 3), p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<TooltipItem> HALO = ModItems.ITEMS.registerItem("cheonsang_halo",

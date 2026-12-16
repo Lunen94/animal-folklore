@@ -1907,7 +1907,7 @@
   "tooltip.animalfolklore.mammoth_bone_armor.1": "냉기 피해 -60%",
   "tooltip.animalfolklore.mammoth_bone_armor.2": "방어 +2 · 방어 강도 +1",
   "item.animalfolklore.cheonsang_halo": "천상천하 유아독존",
-  "tooltip.animalfolklore.cheonsang_halo.0": "머리 장신구 · 능력 없음",
+  "tooltip.animalfolklore.cheonsang_halo.0": "기타 장신구 · 능력 없음",
   "tooltip.animalfolklore.cheonsang_halo.1": "머리 뒤에 해가 뜨고, 둘레에 금빛·은빛 알갱이가 맴돈다",
   "item.animalfolklore.troll_tusk_sword": "트롤의 엄니검",
   "tooltip.animalfolklore.troll_tusk_sword.0": "철 검보다 공격력 +2, 도끼처럼 느리게 휘두른다",
@@ -1915,11 +1915,11 @@
   "item.animalfolklore.scale_shield": "비늘 방패",
   "tooltip.animalfolklore.scale_shield.0": "막으면 가시 I",
   "tooltip.animalfolklore.scale_shield.1": "막아 낸 상대에게 약화 I 10초",
-  "tooltip.animalfolklore.scale_shield.2": "세이렌의 비늘로 고친다",
+  "tooltip.animalfolklore.scale_shield.2": "세이렌의 비늘 · 누에의 뱀 꼬리 비늘로 고친다",
   "item.animalfolklore.venom_scale_shield": "거대 독 비늘 방패",
   "tooltip.animalfolklore.venom_scale_shield.0": "막으면 가시 II",
   "tooltip.animalfolklore.venom_scale_shield.1": "막아 낸 상대에게 5초간 독 II · 약화 I · 방어 강도 감소 II",
-  "tooltip.animalfolklore.venom_scale_shield.2": "와이번의 독비늘로 고친다",
+  "tooltip.animalfolklore.venom_scale_shield.2": "와이번의 독비늘 · 누에의 뱀 꼬리 비늘로 고친다",
   "item.animalfolklore.anansi_story_tree": "아난시의 이야기 나무",
   "block.animalfolklore.anansi_story_tree": "아난시의 이야기 나무",
   "tooltip.animalfolklore.anansi_story_tree.0": "흙에 심으면 하늘에 닿을 듯 높이 자란다",
@@ -1940,5 +1940,6 @@
   "tooltip.animalfolklore.ship_cabin.0": "배 부품 · 돛단배와 범선의 아랫줄 가운데",
   "item.animalfolklore.ship_stern": "배후미",
   "tooltip.animalfolklore.ship_stern.0": "배 부품 · 돛단배와 범선의 아랫줄 오른쪽",
-  "tooltip.animalfolklore.ningen_ice_skin.1": "먹으면 허기 1.5칸, 1분간 냉기 저항 I(-10%) · 수중 호흡"
+  "tooltip.animalfolklore.ningen_ice_skin.1": "먹으면 허기 1.5칸, 1분간 냉기 저항 I(-10%) · 수중 호흡",
+  "tooltip.animalfolklore.crimson_white_fur_coat.3": "방어 +1 · 방어 강도 +1"
 }

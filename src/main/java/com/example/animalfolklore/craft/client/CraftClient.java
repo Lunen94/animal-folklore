@@ -54,7 +54,7 @@ public final class CraftClient {
         int top = Accessories.isWearing(p, "body", CraftRegistry.FUR_COAT.get()) ? 1
                 : Accessories.isWearing(p, "body", CraftRegistry.MAMMOTH_BONE_ARMOR.get()) ? 2 : 0;
         s.setRenderData(CraftRenderData.TOP, top);
-        s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "head", CraftRegistry.HALO.get()));
+        s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "curio", CraftRegistry.HALO.get()));
     }
 
     /** 광배를 쓴 플레이어 둘레에 금빛·은빛 알갱이가 천천히 맴돈다. */
@@ -65,7 +65,7 @@ public final class CraftClient {
         long t = mc.level.getGameTime();
         if (t % 2 != 0) return;
         for (Player p : mc.level.players()) {
-            if (p.isInvisible() || p.distanceToSqr(mc.player) > 48 * 48 || !Accessories.isWearing(p, "head", CraftRegistry.HALO.get())) continue;
+            if (p.isInvisible() || p.distanceToSqr(mc.player) > 48 * 48 || !Accessories.isWearing(p, "curio", CraftRegistry.HALO.get())) continue;
             for (int i = 0; i < 2; i++) {
                 float a = t * 0.09f + i * Mth.PI + p.getId();
                 double r = 0.75 + 0.1 * Mth.sin(t * 0.05f + i);

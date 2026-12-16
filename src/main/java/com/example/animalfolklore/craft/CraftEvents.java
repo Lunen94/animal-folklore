@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** {@link CraftRegistry} 장비의 효과. */
 public final class CraftEvents {
-    private static final Identifier MAMMOTH_ARMOR = AnimalFolklore.id("mammoth_bone_armor"), MAMMOTH_TOUGH = AnimalFolklore.id("mammoth_bone_toughness");
+    private static final Identifier MAMMOTH_ARMOR = AnimalFolklore.id("mammoth_bone_armor"), MAMMOTH_TOUGH = AnimalFolklore.id("mammoth_bone_toughness"),
+            COAT_ARMOR = AnimalFolklore.id("fur_coat_armor"), COAT_TOUGH = AnimalFolklore.id("fur_coat_toughness");
 
     private CraftEvents() {}
 
@@ -62,6 +63,9 @@ public final class CraftEvents {
         boolean mammoth = wearsMammoth(p);
         set(p, Attributes.ARMOR, MAMMOTH_ARMOR, 2.0, mammoth);
         set(p, Attributes.ARMOR_TOUGHNESS, MAMMOTH_TOUGH, 1.0, mammoth);
+        boolean coat = wearsCoat(p);
+        set(p, Attributes.ARMOR, COAT_ARMOR, 1.0, coat);
+        set(p, Attributes.ARMOR_TOUGHNESS, COAT_TOUGH, 1.0, coat);
     }
 
     public static void onDamage(LivingDamageEvent.Pre event) {
