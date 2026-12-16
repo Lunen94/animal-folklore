@@ -28,6 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Den {
     private Den() {}
 
+    /** 5(garuda)는 2026-12-16부터 보금자리를 만들지 않는다 (이미 생긴 돌의 번호를 지키려고 자리만 남김). */
     public static final String[] KEYS = {"hundun", "qiongqi", "taowu", "taotie", "humbaba", "garuda", "jormungandr", "surtr", "fenrir", "hel", "loki"};
     public static final IntegerProperty KIND = IntegerProperty.create("den", 0, KEYS.length - 1);
     private static final int CHECK = 40, REST_STEP = 1200, KEEP_AWAKE = 160, SEARCH = 192, RADIUS = 40;

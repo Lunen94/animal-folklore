@@ -129,10 +129,13 @@ public final class EliteEncounters {
             new Encounter(com.example.animalfolklore.beast.BeastRegistry.WYVERN, Level.OVERWORLD, biomes("windswept_hills", "windswept_gravelly_hills", "windswept_forest",
                     "stony_peaks", "jagged_peaks", "frozen_peaks", "snowy_slopes", "grove", "savanna_plateau", "old_growth_pine_taiga"),
                     Where.SURFACE, false, false, PER_DAY, p -> true),
+            // 가루다 (상급 엘리트, 2026-12-16 보금자리 삭제): 정글·대나무 정글 낮 하늘에 하루 두 마리쯤
+            new Encounter(com.example.animalfolklore.peril.PerilRegistry.GARUDA, Level.OVERWORLD, biomes("jungle", "sparse_jungle", "bamboo_jungle"),
+                    Where.AIR, false, false, PER_DAY, p -> com.example.animalfolklore.beast.BeastRegistry.isDay(p.level())),
             // 훔바바: 보금자리 대신 다시 숲을 돌아다니며 지킨다 (거대 타이가·어두운 숲, 사흘에 한 번쯤)
             new Encounter(com.example.animalfolklore.peril.PerilRegistry.HUMBABA, Level.OVERWORLD, biomes("old_growth_spruce_taiga", "old_growth_pine_taiga", "dark_forest"),
                     Where.SURFACE, false, false, MIDBOSS_PER_DAY, p -> true));
-    // 독립 중간보스(사흉·훔바바·가루다)는 이제 저마다의 보금자리(midboss/Den)에서 기다린다.
+    // 독립 중간보스(사흉)는 저마다의 보금자리(midboss/Den)에서 기다린다. 가루다는 상급 엘리트로 내려와 위에서 하늘에 나온다.
 
     private EliteEncounters() {
     }

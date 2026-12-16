@@ -85,11 +85,6 @@ public final class ModItems {
 
     // ---- 주작 (사방신) ----
 
-    /** 주작의 공물: 불사조 깃털·마그마·블레이즈 막대·불의 정수. 주작의 제단에 바치면 주작이 날아온다. */
-    public static final DeferredItem<TooltipItem> VERMILION_OFFERING = ITEMS.registerItem("vermilion_offering",
-            p -> new TooltipItem(p, "vermilion_offering", 2), p -> p.stacksTo(16).fireResistant().rarity(Rarity.EPIC)
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
-
     /** 주작의 진기: 주작을 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
     public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> VERMILION_SPIRIT = ITEMS.registerItem("vermilion_spirit",
             p -> new com.example.animalfolklore.item.LifeFoodItem(p, "vermilion_spirit", com.example.animalfolklore.item.LifeBonus.Source.SPIRIT_VERMILION_BIRD),
@@ -103,11 +98,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> VERMILION_ALTAR = ITEMS.registerSimpleBlockItem("vermilion_altar", ModBlocks.VERMILION_ALTAR);
 
     // ---- 현무 (사방신) ----
-
-    /** 현무의 공물: 노틸러스 껍데기·바다의 심장·거북 등딱지 조각 등. 현무의 제단에 바치면 현무가 솟아오른다. */
-    public static final DeferredItem<TooltipItem> BLACK_TORTOISE_OFFERING = ITEMS.registerItem("black_tortoise_offering",
-            p -> new TooltipItem(p, "black_tortoise_offering", 2), p -> p.stacksTo(16).rarity(Rarity.EPIC)
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     /** 현무의 진기: 현무를 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
     public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> BLACK_TORTOISE_SPIRIT = ITEMS.registerItem("black_tortoise_spirit",
@@ -123,11 +113,6 @@ public final class ModItems {
 
     // ---- 백호 (사방신) ----
 
-    /** 백호의 공물: 산신께 올리는 고기·뼈·쇠. 백호의 제단에 바치면 백호가 서쪽 굴에서 뛰쳐나온다. */
-    public static final DeferredItem<TooltipItem> WHITE_TIGER_OFFERING = ITEMS.registerItem("white_tiger_offering",
-            p -> new TooltipItem(p, "white_tiger_offering", 2), p -> p.stacksTo(16).rarity(Rarity.EPIC)
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
-
     /** 백호의 진기: 백호를 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
     public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> WHITE_TIGER_SPIRIT = ITEMS.registerItem("white_tiger_spirit",
             p -> new com.example.animalfolklore.item.LifeFoodItem(p, "white_tiger_spirit", com.example.animalfolklore.item.LifeBonus.Source.SPIRIT_WHITE_TIGER),
@@ -141,11 +126,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WHITE_TIGER_ALTAR = ITEMS.registerSimpleBlockItem("white_tiger_altar", ModBlocks.WHITE_TIGER_ALTAR);
 
     // ---- 청룡 (사방신) ----
-
-    /** 청룡의 공물: 구름(양털)·피뢰침·청금석·대나무·다이아몬드 블록. 청룡의 제단에 바치면 동쪽 구름 속에서 청룡이 나타난다. */
-    public static final DeferredItem<TooltipItem> AZURE_DRAGON_OFFERING = ITEMS.registerItem("azure_dragon_offering",
-            p -> new TooltipItem(p, "azure_dragon_offering", 2), p -> p.stacksTo(16).rarity(Rarity.EPIC)
-                    .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     /** 청룡의 진기: 청룡을 쓰러뜨리면 얻는다. 먹으면 최대 체력 +3칸 (한 번). */
     public static final DeferredItem<com.example.animalfolklore.item.LifeFoodItem> AZURE_DRAGON_SPIRIT = ITEMS.registerItem("azure_dragon_spirit",
@@ -508,19 +488,15 @@ public final class ModItems {
                 output.accept(WHITE_TIGER_SPAWN_EGG.get());
                 output.accept(AZURE_DRAGON_SPAWN_EGG.get());
                 output.accept(VERMILION_ALTAR.get());
-                output.accept(VERMILION_OFFERING.get());
                 output.accept(VERMILION_SPIRIT.get());
                 output.accept(VERMILION_PLUME.get());
                 output.accept(BLACK_TORTOISE_ALTAR.get());
-                output.accept(BLACK_TORTOISE_OFFERING.get());
                 output.accept(BLACK_TORTOISE_SPIRIT.get());
                 output.accept(BLACK_TORTOISE_SHELL.get());
                 output.accept(WHITE_TIGER_ALTAR.get());
-                output.accept(WHITE_TIGER_OFFERING.get());
                 output.accept(WHITE_TIGER_SPIRIT.get());
                 output.accept(WHITE_TIGER_CLAW.get());
                 output.accept(AZURE_DRAGON_ALTAR.get());
-                output.accept(AZURE_DRAGON_OFFERING.get());
                 output.accept(AZURE_DRAGON_SPIRIT.get());
                 output.accept(AZURE_DRAGON_SCALE.get());
                 output.accept(HAETAE_SPAWN_EGG.get());

@@ -269,7 +269,6 @@ def items():
     save_item("dokkaebi_gamtu", blob(9803, lambda x, y: ((40, 36, 44) if (x + y) % 4 else (70, 60, 80)) if ((x - 7.5) ** 2 / 36 + (y - 9) ** 2 / 20 <= 1 and y >= 5) or (abs(x - 7.5) < 1.5 and 2 <= y < 5) else None))
     save_item("jiha_face", blob(9804, lambda x, y: ((190, 40, 36) if (y == 6 and x in (5, 10)) else ((WOOD if (x * 3 + y) % 5 else WOOD_D))) if (3 <= x <= 12 and 2 <= y <= 13) else None))
     save_item("cheonha_face", blob(9805, lambda x, y: ((20, 16, 14) if (y == 6 and x in (5, 10)) or (y == 11 and 5 <= x <= 10) else ((WOOD if (x * 3 + y) % 5 else WOOD_D))) if (3 <= x <= 12 and 2 <= y <= 13) else None))
-    save_item("wanyudo_spoke", blob(9806, lambda x, y: ((90, 60, 40) if (x + y) % 3 else (255, 140, 30)) if abs(x - y) <= 1 and 1 <= x <= 14 else None))
     save_item("kui_bone", blob(9807, lambda x, y: (220, 226, 236) if (abs(x - y) <= 1 and 3 <= x <= 12) or math.hypot(x - 3, y - 3) < 2.2 or math.hypot(x - 12, y - 12) < 2.2 else None))
     save_item("kui_hide", blob(9808, lambda x, y: ((90, 110, 120) if (x * 7 + y * 3) % 11 else (150, 200, 230)) if (2 <= x <= 13 and 3 <= y <= 12 and not (x in (2, 13) and y in (3, 12))) else None))
     def drum(x, y):
@@ -279,7 +278,6 @@ def items():
         return None
     save_item("kui_drum", blob(9809, drum))
     save_item("kui_drumstick", blob(9810, lambda x, y: ((220, 226, 236) if math.hypot(x - 11, y - 4) < 2.5 else (120, 90, 60)) if (abs(x + y - 15) <= 1 and 2 <= x <= 12) or math.hypot(x - 11, y - 4) < 2.5 else None))
-    save_item("nure_onna_hair", blob(9811, lambda x, y: ((16, 20, 22) if (x + y) % 3 else (40, 70, 80)) if abs(x - (7.5 + 3 * math.sin(y * 0.5))) < 1.8 and 1 <= y <= 14 else None, (60, 80, 90)))
     save_item("centaur_horsehair", blob(9812, lambda x, y: ((60, 40, 26) if (x + y) % 2 else (90, 64, 40)) if abs(x - (4 + y * 0.5)) < 2 and 1 <= y <= 14 else None))
     for name, base, dark, spot in (("sapsal", (150, 130, 100), (90, 76, 60), (40, 30, 26)), ("dokkaebi", (170, 60, 50), (230, 170, 50), (250, 250, 240)),
                                    ("jiha_yeojanggun", WOOD, (140, 40, 40), (190, 40, 36)), ("cheonha_daejanggun", WOOD, (40, 36, 34), (190, 40, 36)),
@@ -306,9 +304,9 @@ def data():
     loot("jiha_yeojanggun", [drop(f"{NS}:jiha_face", 1, 1), drop(f"{NS}:jangseung_wood", 2, 4)])
     loot("cheonha_daejanggun", [drop(f"{NS}:cheonha_face", 1, 1), drop(f"{NS}:jangseung_wood", 2, 4)])
     loot("yongma", [])
-    loot("wanyudo", [drop(f"{NS}:wanyudo_spoke", 1, 2), drop("minecraft:blaze_powder", 0, 2)])
+    loot("wanyudo", [drop("minecraft:acacia_stairs", 0, 1), drop("minecraft:blaze_powder", 0, 2)])
     loot("kui", [drop(f"{NS}:kui_bone", 1, 2), drop(f"{NS}:kui_hide", 1, 2)])
-    loot("nure_onna", [drop(f"{NS}:nure_onna_hair", 1, 2), drop("minecraft:prismarine_shard", 0, 2)])
+    loot("nure_onna", [drop("minecraft:mud", 1, 2), drop("minecraft:prismarine_shard", 0, 2)])
     book = {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.08}],
             "entries": [{"type": "minecraft:item", "name": "minecraft:book", "functions": [
                 {"function": "minecraft:enchant_randomly", "options": ["minecraft:power", "minecraft:punch", "minecraft:flame", "minecraft:infinity"]}]}]}
@@ -363,8 +361,6 @@ LANG = {
     "tooltip.animalfolklore.jiha_face.0": ("볼연지가 남은 여장군 장승의 얼굴 조각", "A fragment of the female guardian post's face, rouge still on it"),
     "item.animalfolklore.cheonha_face": ("천하대장군의 오래된 얼굴 조각", "Cheonha Daejanggun Face Fragment"),
     "tooltip.animalfolklore.cheonha_face.0": ("부릅뜬 눈이 남은 대장군 장승의 얼굴 조각", "A fragment of the great general's face, eyes still glaring"),
-    "item.animalfolklore.wanyudo_spoke": ("그슬린 바퀴살", "Scorched Wheel Spoke"),
-    "tooltip.animalfolklore.wanyudo_spoke.0": ("불바퀴에서 떨어진, 아직 뜨거운 바퀴살", "A spoke from the burning wheel, still hot"),
     "item.animalfolklore.kui_bone": ("기의 뼈", "Kui Bone"),
     "tooltip.animalfolklore.kui_bone.0": ("천둥소리를 품은 외다리 뇌수의 뼈", "A bone of the one-legged thunder beast"),
     "item.animalfolklore.kui_hide": ("기의 가죽", "Kui Hide"),
@@ -374,8 +370,6 @@ LANG = {
     "tooltip.animalfolklore.kui_drum.1": ("한 번 치면 1분 쉰다", "1 minute cooldown"),
     "item.animalfolklore.kui_drumstick": ("기의 북채", "Kui Drumstick"),
     "tooltip.animalfolklore.kui_drumstick.0": ("기의 뼈로 깎은 북채", "A drumstick carved from a kui bone"),
-    "item.animalfolklore.nure_onna_hair": ("누레온나의 젖은 머리칼", "Nure-onna's Wet Hair"),
-    "tooltip.animalfolklore.nure_onna_hair.0": ("아무리 말려도 물이 뚝뚝 떨어지는 머리칼", "Hair that keeps dripping no matter how you dry it"),
     "item.animalfolklore.centaur_horsehair": ("켄타우로스의 말털", "Centaur Horsehair"),
     "tooltip.animalfolklore.centaur_horsehair.0": ("활시위로 쓰면 좋을 질기고 긴 꼬리털", "Long, tough tail hair, good for a bowstring"),
     "message.animalfolklore.dokkaebi.muk": ("도깨비가 메밀묵을 받아 들고 싱글벙글한다", "The dokkaebi takes the jelly and grins"),

@@ -99,13 +99,16 @@ public class WhiteTigerAltarBlock extends Block {
         }
     }
 
+    /** 공물 없이 빈손·아무 손으로 우클릭해도 깨운다 (2026-12-16 사용자: 사방신 제물 삭제). */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return this.useItemOn(ItemStack.EMPTY, state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+    }
+
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.WHITE_TIGER_OFFERING.get())) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
-        if (state.getValue(CAVERN)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 공물을 받는다
+        if (state.getValue(CAVERN)) {   // 사방신 던전 제단: 중간보스를 쓰러뜨린 뒤(쉬는 동안)에만 우클릭을 받는다
             if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
             if (state.getValue(com.example.animalfolklore.midboss.MidbossLair.LAIR) != com.example.animalfolklore.midboss.MidbossLair.RESTING) {
                 return InteractionResult.FAIL;
@@ -117,7 +120,6 @@ public class WhiteTigerAltarBlock extends Block {
                 if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.animalfolklore.altar_busy").withStyle(ChatFormatting.GRAY), true);
                 return InteractionResult.FAIL;
             }
-            stack.consume(1, player);
             return InteractionResult.SUCCESS;
         }
         if (!(level instanceof ServerLevel serverLevel)) {
@@ -133,7 +135,6 @@ public class WhiteTigerAltarBlock extends Block {
         if (tiger == null) {
             return InteractionResult.FAIL;
         }
-        stack.consume(1, player);
         // 서쪽 굴 깊은 곳에서 동쪽(마당 쪽)을 보며 기다리다 뛰쳐나온다. 제단은 마당 중심에서 동쪽으로 21, 기단 위.
         double cx = pos.getX() + 0.5 - WhiteTigerShrinePiece.ALTAR_DX;
         tiger.snapTo(cx + WhiteTigerShrinePiece.CAVE_END + 5, pos.getY() - 1.0, pos.getZ() + 0.5, -90.0f, 0.0f);

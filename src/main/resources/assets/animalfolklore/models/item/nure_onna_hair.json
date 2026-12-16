@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "animalfolklore:item/nure_onna_hair"
-  }
-}

@@ -105,12 +105,10 @@ public final class KeliteRegistry {
             .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()), "dokkaebi_gamtu", 2));
     public static final DeferredItem<TooltipItem> JIHA_FACE = material("jiha_face", 1);
     public static final DeferredItem<TooltipItem> CHEONHA_FACE = material("cheonha_face", 1);
-    public static final DeferredItem<TooltipItem> WANYUDO_SPOKE = material("wanyudo_spoke", 1);
     public static final DeferredItem<TooltipItem> KUI_BONE = material("kui_bone", 1);
     public static final DeferredItem<TooltipItem> KUI_HIDE = material("kui_hide", 1);
     public static final DeferredItem<KuiDrumItem> KUI_DRUM = ModItems.ITEMS.registerItem("kui_drum", p -> new KuiDrumItem(p.stacksTo(1)));
     public static final DeferredItem<TooltipItem> KUI_DRUMSTICK = material("kui_drumstick", 1);
-    public static final DeferredItem<TooltipItem> NURE_HAIR = material("nure_onna_hair", 1);
     public static final DeferredItem<TooltipItem> HORSEHAIR = material("centaur_horsehair", 1);
     public static final DeferredItem<TooltipItem> SHUCK_FUR = material("black_shuck_fur", 1);
     public static final DeferredItem<TooltipItem> POOKA_MANE = material("pooka_mane", 1);
@@ -129,7 +127,7 @@ public final class KeliteRegistry {
     }
 
     private static List<DeferredItem<? extends Item>> materials() {
-        return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, WANYUDO_SPOKE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, NURE_HAIR, HORSEHAIR,
+        return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, HORSEHAIR,
                 SHUCK_FUR, POOKA_MANE, KRAMPUS_CHAIN, CURUPIRA_MANE, BUNYIP_HIDE, GU_SAC, SKOLL_FUR, HATI_FUR);
     }
 
