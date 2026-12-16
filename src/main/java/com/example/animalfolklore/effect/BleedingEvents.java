@@ -53,7 +53,7 @@ public final class BleedingEvents {
             // 신수처럼 상태 효과를 받지 않는 대상은 여기서도 걸리지 않는다 (addEffect가 다시 확인)
             if (bleeding) {
                 BleedingEffect.apply(entity, in.getDuration(), event.getEffectSource());
-            } else if (entity.canBeAffected(in)) {
+            } else if (entity.canBeAffected(in) && !com.example.animalfolklore.craft.SkyEvents.resistsParalysis(entity)) {   // 번개구슬 목걸이: 60% 버팀
                 ParalysisEffect.addStack(level, entity);
             }
         } finally {

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:sky_feather",
+  "result": {
+    "id": "animalfolklore:storm_feather_leggings"
+  }
+}

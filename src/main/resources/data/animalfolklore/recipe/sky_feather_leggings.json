@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "animalfolklore:sky_feather"
+  },
+  "result": {
+    "id": "animalfolklore:sky_feather_leggings",
+    "count": 1
+  }
+}

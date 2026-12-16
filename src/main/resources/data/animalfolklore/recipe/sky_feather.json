@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:harpy_feather",
+    "animalfolklore:roc_feather"
+  ],
+  "result": {
+    "id": "animalfolklore:sky_feather",
+    "count": 1
+  }
+}

@@ -23,6 +23,7 @@ public record QilinSwingPayload() implements CustomPacketPayload {
             if (ctx.player() instanceof ServerPlayer sp) {
                 if (QilinStaff.holds(sp)) QilinStaff.swing(sp);
                 else if (AzureStaff.holds(sp)) AzureStaff.swing(sp, null);
+                else if (com.example.animalfolklore.craft.SkyEvents.holdsWand(sp)) com.example.animalfolklore.craft.SkyEvents.swing(sp, null);
             }
         });
     }

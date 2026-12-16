@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TOT",
+    " | "
+  ],
+  "key": {
+    "T": "animalfolklore:raiju_tail",
+    "O": "animalfolklore:raiju_thunder_orb",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:thunder_orb_wand",
+    "count": 1
+  }
+}

@@ -661,5 +661,16 @@
         "attenuation_distance": 40
       }
     ]
+  },
+  "item.celestial_bow.shoot": {
+    "subtitle": "subtitles.animalfolklore.celestial_bow",
+    "sounds": [
+      {
+        "name": "animalfolklore:gear/celestial_harp1"
+      },
+      {
+        "name": "animalfolklore:gear/celestial_harp2"
+      }
+    ]
   }
 }

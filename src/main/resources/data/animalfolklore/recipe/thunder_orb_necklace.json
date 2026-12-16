@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HSH",
+    "R R",
+    "TOT"
+  ],
+  "key": {
+    "H": "animalfolklore:harpy_feather",
+    "S": "minecraft:string",
+    "R": "animalfolklore:roc_feather",
+    "T": "animalfolklore:harpy_talon",
+    "O": "animalfolklore:raiju_thunder_orb"
+  },
+  "result": {
+    "id": "animalfolklore:thunder_orb_necklace",
+    "count": 1
+  }
+}
