@@ -1439,7 +1439,7 @@
   "item.animalfolklore.mammoth_wool": "매머드 가죽",
   "item.animalfolklore.mammoth_tusk": "매머드 상아",
   "item.animalfolklore.elk_antler": "큰뿔사슴 뿔",
-  "tooltip.animalfolklore.mammoth_wool.0": "조합대에 하나 넣으면 가죽 1 + 갈색 양털 1",
+  "tooltip.animalfolklore.mammoth_wool.0": "조합대에 하나 넣으면 가죽 2",
   "tooltip.animalfolklore.mammoth_tusk.0": "조합대에 하나 넣으면 뼈 블록 2개",
   "tooltip.animalfolklore.elk_antler.0": "조합대에 하나 넣으면 뼈 4개",
   "entity.animalfolklore.moa": "모아",

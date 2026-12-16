@@ -675,7 +675,7 @@ def recipes():
     old = os.path.join(D, NS, "recipe", "white_wool_from_mammoth_wool.json")
     if os.path.exists(old):
         os.remove(old)
-    recipe("mammoth_hide", {"type": af("mammoth_hide"), "category": "misc"})
+    recipe("mammoth_hide", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [af("mammoth_wool")], "result": {"id": "minecraft:leather", "count": 2}})
 
 
 def tags_and_loot():
@@ -758,7 +758,7 @@ LANG = {
     "message.animalfolklore.ship.packed": ("배를 거두어 들었다", "You hauled the ship in"),
     "message.animalfolklore.ship.capsule_empty": ("빈 배다", "This ship is empty"),
     "item.animalfolklore.mammoth_wool": ("매머드 가죽", "Mammoth Hide"),
-    "tooltip.animalfolklore.mammoth_wool.0": ("조합대에 하나 넣으면 가죽 1 + 갈색 양털 1", "Craft one into 1 Leather + 1 Brown Wool"),
+    "tooltip.animalfolklore.mammoth_wool.0": ("조합대에 하나 넣으면 가죽 2", "Craft one into 2 Leather"),
     "item.animalfolklore.ningen_ice_skin": ("닌겐의 얼음 살점", "Ningen's Icy Flesh"),
     "tooltip.animalfolklore.ningen_ice_skin.0": ("녹지 않는 하얀 살점. 남극 바다 냄새가 난다", "Pale flesh that never thaws. It smells of the Antarctic sea"),
     "tooltip.animalfolklore.ningen_ice_skin.1": ("먹으면 허기 1.5칸, 1분간 냉기 저항 I(-10%) · 수중 호흡", "Restores 1.5 hunger; 1 min of Cold Resistance I (-10%) and Water Breathing"),

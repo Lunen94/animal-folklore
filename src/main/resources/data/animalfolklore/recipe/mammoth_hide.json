@@ -1,4 +1,11 @@
 {
-  "type": "animalfolklore:mammoth_hide",
-  "category": "misc"
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:mammoth_wool"
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 2
+  }
 }

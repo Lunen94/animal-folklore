@@ -108,11 +108,6 @@ public final class CraftRegistry {
     public static final java.util.function.Supplier<BlockEntityType<StoryCrownBlockEntity>> STORY_CROWN_BE =
             BLOCK_ENTITIES.register("anansi_story_crown", () -> new BlockEntityType<>(StoryCrownBlockEntity::new, java.util.Set.of(STORY_CROWN.get())));
 
-    public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPE_SERIALIZERS =
-            DeferredRegister.create(Registries.RECIPE_SERIALIZER, AnimalFolklore.MODID);
-    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.RecipeSerializer<MammothHideRecipe>> MAMMOTH_HIDE_RECIPE =
-            RECIPE_SERIALIZERS.register("mammoth_hide", () -> new net.minecraft.world.item.crafting.CustomRecipe.Serializer<>(MammothHideRecipe::new));
-
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
                 STORY_SAPLING_ITEM, CLOUD_LEAVES_ITEM, STORY_FRUIT);
@@ -120,7 +115,6 @@ public final class CraftRegistry {
 
     public static void init(IEventBus modBus) {
         BLOCK_ENTITIES.register(modBus);
-        RECIPE_SERIALIZERS.register(modBus);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onDamaged);

@@ -1439,7 +1439,7 @@
   "item.animalfolklore.mammoth_wool": "Mammoth Hide",
   "item.animalfolklore.mammoth_tusk": "Mammoth Tusk",
   "item.animalfolklore.elk_antler": "Irish Elk Antler",
-  "tooltip.animalfolklore.mammoth_wool.0": "Craft one into 1 Leather + 1 Brown Wool",
+  "tooltip.animalfolklore.mammoth_wool.0": "Craft one into 2 Leather",
   "tooltip.animalfolklore.mammoth_tusk.0": "Craft one into 2 Bone Blocks",
   "tooltip.animalfolklore.elk_antler.0": "Craft one into 4 Bones",
   "entity.animalfolklore.moa": "Moa",
