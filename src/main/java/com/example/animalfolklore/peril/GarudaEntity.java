@@ -34,11 +34,11 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 가루다 (인도·동남아 신화) — 사람 몸에 독수리 머리와 금빛 날개를 단 새들의 왕, 비슈누의 탈것. 태어날 때 해처럼 빛나 신들도 두려워했고,
- * 어머니를 구하려 신들에게서 <b>불사의 감로(암리타)</b>를 빼앗아 왔다. <b>뱀(나가)의 천적</b>. 독립 중간보스.
+ * 어머니를 구하려 신들에게서 <b>불사의 감로(암리타)</b>를 빼앗아 왔다. <b>뱀(나가)의 천적</b>. 상급 엘리트 (2026-12-16 중간보스에서 강등).
  * <ul>
- *   <li>정글·대나무 숲 하늘에 마인크래프트 하루 한 번쯤. 키 약 3블록, 체력 540, 방어 14(강도 8), 불에 타지 않는다.</li>
+ *   <li>정글·대나무 숲 하늘에 마인크래프트 하루 한 번쯤. 키 약 3블록, 체력 260, 방어 14(강도 6), 불에 타지 않는다. 체력바 없음.</li>
  *   <li><b>뱀 사냥꾼</b>: 곁에 뱀·용(태그 {@code animalfolklore:serpents}: 바실리스크·이무기·청룡)이 있으면 그쪽을 먼저 노리고 <b>세 배</b>로 할퀸다.</li>
- *   <li><b>금빛 내리꽂기</b> (5초마다): 상대 위를 맴돌다 내리꽂아 할퀸다 (피해 14 + 불 4초).</li>
+ *   <li><b>금빛 내리꽂기</b> (5초마다): 상대 위를 맴돌다 내리꽂아 할퀸다 (피해 16 + 불 4초).</li>
  *   <li><b>날갯바람</b> (10초마다, 10블록): 둘레를 높이 띄워 날려 보낸다 (공중 부양 1.5초).</li>
  *   <li><b>암리타</b>: 체력이 30% 아래로 떨어지면 한 번, 감로를 마셔 최대 체력 30%를 되찾고 저항 II 10초.</li>
  * </ul>
@@ -50,19 +50,25 @@ public class GarudaEntity extends PerilBoss {
     public GarudaEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossEvent.BossBarColor.YELLOW);
         this.moveControl = new FlyingMoveControl(this, 15, true);
+        this.xpReward = 50;
+    }
+
+    /** 상급 엘리트라 체력바를 띄우지 않는다. */
+    @Override
+    protected boolean showBar() {
+        return false;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 540.0)
+                .add(Attributes.MAX_HEALTH, 260.0)
                 .add(Attributes.ARMOR, 14.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FLYING_SPEED, 0.7)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.ATTACK_DAMAGE, 16.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.FOLLOW_RANGE, 48.0)
-                .add(Attributes.SCALE, 4.7);   // 배만 한 거인
+                .add(Attributes.FOLLOW_RANGE, 48.0);
     }
 
     @Override
