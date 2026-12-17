@@ -1,7 +1,19 @@
 package com.example.animalfolklore.standin;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -23,7 +35,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 대타 (시험용): 크리에이티브로 구경할 때 서바이벌 플레이어 대신 "사람이 있다"는 판정을 내 주는 허수아비 전사. 체력 800 · 공격 10.
+ * 대타 (시험용): 크리에이티브로 구경할 때 서바이벌 플레이어 대신 "사람이 있다"는 판정을 내 주는 허수아비 전사.
+ * 2026-12-17부터 "스티브"에 맞췄다: 체력 30, 다이아 투구·갑옷·바지·신발(보호 IV·내구성 III), 날카로움 V·내구성 III 다이아 검,
+ * 무한·힘 V 활. 6블록보다 멀고 24블록 안에서 눈에 보이면 활(풀 차지, 1초에 한 발), 가까우면 검으로 싸운다.
  * <ul>
  *   <li>중간보스 자리(사방신 제단·둥지 돌·사흉 보금자리)와 사방신이 나오는 곳(분화구·물 빠진 방·산신각·정자)이 이 대타도 사람으로 센다.</li>
  *   <li>제자리에 서 있다가 둘레 16블록의 적대 몹에게 덤빈다. 맞으면 맞받아친다. 사라지지 않는다.</li>
@@ -36,20 +50,120 @@ public class StandInEntity extends PathfinderMob {
         this.setPersistenceRequired();
         this.setCustomName(Component.translatable("entity.animalfolklore.stand_in"));
         this.setCustomNameVisible(true);
+        if (!level.isClientSide()) this.equipSteve();
+    }
+
+    // ------------------------------------------------------------------ 스티브 장비 (다이아 보호 IV · 날카 V 검 · 무한 힘 V 활)
+
+    private ItemStack enchanted(ItemStack stack, ResourceKey<Enchantment> key, int lvl) {
+        var reg = this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        stack.enchant(reg.getOrThrow(key), lvl);
+        return stack;
+    }
+
+    private ItemStack armor(net.minecraft.world.item.Item item) {
+        return enchanted(enchanted(new ItemStack(item), Enchantments.PROTECTION, 4), Enchantments.UNBREAKING, 3);
+    }
+
+    private ItemStack sword() {
+        return enchanted(enchanted(new ItemStack(Items.DIAMOND_SWORD), Enchantments.SHARPNESS, 5), Enchantments.UNBREAKING, 3);
+    }
+
+    private ItemStack bow() {
+        return enchanted(enchanted(new ItemStack(Items.BOW), Enchantments.POWER, 5), Enchantments.INFINITY, 1);
+    }
+
+    private void equipSteve() {
+        this.setItemSlot(EquipmentSlot.HEAD, armor(Items.DIAMOND_HELMET));
+        this.setItemSlot(EquipmentSlot.CHEST, armor(Items.DIAMOND_CHESTPLATE));
+        this.setItemSlot(EquipmentSlot.LEGS, armor(Items.DIAMOND_LEGGINGS));
+        this.setItemSlot(EquipmentSlot.FEET, armor(Items.DIAMOND_BOOTS));
+        this.setItemSlot(EquipmentSlot.MAINHAND, sword());
+        for (EquipmentSlot slot : EquipmentSlot.values()) this.setDropChance(slot, 0.0f);   // 시험용: 장비를 떨구지 않는다
+    }
+
+    private void holdBow(boolean bow) {
+        boolean has = this.getMainHandItem().is(Items.BOW);
+        if (bow && !has) this.setItemSlot(EquipmentSlot.MAINHAND, bow());
+        else if (!bow && has) this.setItemSlot(EquipmentSlot.MAINHAND, sword());
+    }
+
+    /** 먼 거리에서 활을 쏜다: 풀 차지(화살 속도 3.0) 치명타 화살, 무한이라 화살은 줄지 않고 주울 수도 없다. */
+    private static final class BowGoal extends Goal {
+        private final StandInEntity me;
+        private int cooldown = 10;
+
+        BowGoal(StandInEntity me) {
+            this.me = me;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean inRange() {
+            LivingEntity t = this.me.getTarget();
+            if (t == null || !t.isAlive()) return false;
+            double d = this.me.distanceToSqr(t);
+            return d > 6.0 * 6.0 && d < 24.0 * 24.0 && this.me.hasLineOfSight(t);
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.inRange();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.inRange();
+        }
+
+        @Override
+        public void start() {
+            this.me.holdBow(true);
+            this.me.getNavigation().stop();
+            this.cooldown = Math.max(this.cooldown, 10);
+        }
+
+        @Override
+        public void stop() {
+            this.me.holdBow(false);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity t = this.me.getTarget();
+            if (t == null) return;
+            this.me.getLookControl().setLookAt(t, 30.0f, 30.0f);
+            if (--this.cooldown > 0) return;
+            this.cooldown = 20;
+            ItemStack bow = this.me.getMainHandItem();
+            AbstractArrow arrow = ProjectileUtil.getMobArrow(this.me, new ItemStack(Items.ARROW), 1.0f, bow);
+            double dx = t.getX() - this.me.getX(), dz = t.getZ() - this.me.getZ();
+            double dy = t.getY(0.33) - arrow.getY();
+            arrow.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 3.0f, 1.0f);
+            arrow.setCritArrow(true);
+            arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+            this.me.level().addFreshEntity(arrow);
+            this.me.playSound(SoundEvents.SKELETON_SHOOT, 1.0f, 1.0f);
+        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 800.0)
-                .add(Attributes.ATTACK_DAMAGE, 10.0)
+                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.ATTACK_DAMAGE, 1.0)   // 맨손 기본 1 + 손에 든 검의 피해 (플레이어와 같다)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0.3);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.0);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new BowGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
