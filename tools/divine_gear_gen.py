@@ -295,13 +295,16 @@ def data():
     # 사방신의 혼: 보스 재료 6 + 그 사방신의 중간보스 재료 2 + 네더라이트 주괴 (midboss_gen.py와 같게)
     for soul_, mat, core in (("vermilion_soul", "vermilion_plume", "bifang_flame_feather"), ("black_tortoise_soul", "black_tortoise_shell", "earth_turtle_carapace"),
                              ("white_tiger_soul", "white_tiger_claw", "luwu_tail_hair"), ("azure_dragon_soul", "azure_dragon_scale", "raiju_thunder_orb")):
+        if soul_ == "azure_dragon_soul":   # 2026-12-17 사용자: 청룡의 비늘 · 청룡의 진기 · 청룡의 비늘
+            shaped(soul_, ["MSM"], {"M": f"{NS}:{mat}", "S": f"{NS}:azure_dragon_spirit"}, f"{NS}:{soul_}")
+            continue
         shaped(soul_, ["MMM", "CNC", "MMM"], {"M": f"{NS}:{mat}", "C": f"{NS}:{core}", "N": "minecraft:netherite_ingot"}, f"{NS}:{soul_}")
     wjson(os.path.join(R, "four_guardian_soul.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
           "ingredients": ns("vermilion_soul", "black_tortoise_soul", "white_tiger_soul", "azure_dragon_soul"), "result": {"id": f"{NS}:four_guardian_soul", "count": 1}})
     shaped("qilin_soul", [" M ", "MDM", " M "], {"M": f"{NS}:qilin_scale", "D": "minecraft:diamond_block"}, f"{NS}:qilin_soul")
     # 하위 방어구 + 신수의 혼 → 사방신 방어구
     for base, soul_, out in (("flowing_frost_helmet", "black_tortoise_soul", "black_tortoise_helmet"), ("heatproof_scale_chestplate", "vermilion_soul", "vermilion_chestplate"),
-                             ("storm_feather_leggings", "azure_dragon_soul", "azure_dragon_leggings"), ("bristle_fur_boots", "white_tiger_soul", "white_tiger_boots")):
+                             ("thunder_storm_feather_leggings", "azure_dragon_soul", "azure_dragon_leggings"), ("bristle_fur_boots", "white_tiger_soul", "white_tiger_boots")):
         smith(out, f"{NS}:{base}", f"{NS}:{soul_}", f"{NS}:{out}")
     # 하위 검 (사방검·속성 검 넷 어느 것이든) + 사방의 혼 → 사신검
     for sw in ("lesser_guardian_sword", "flame_scale_sword", "iron_bristle_sword", "frost_diamond_sword", "storm_wind_sword"):

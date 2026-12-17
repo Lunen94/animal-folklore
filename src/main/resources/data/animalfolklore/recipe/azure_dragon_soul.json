@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS"
+  ],
+  "key": {
+    "S": "animalfolklore:azure_dragon_scale",
+    "O": "animalfolklore:azure_dragon_spirit"
+  },
+  "result": {
+    "id": "animalfolklore:azure_dragon_soul",
+    "count": 1
+  }
+}

@@ -504,7 +504,7 @@ LANG = {
     "item.animalfolklore.raiju_hide_chestplate": ("라이주 가죽 웃옷", "Raiju Hide Coat"),
     "item.animalfolklore.raiju_hide_leggings": ("라이주 가죽 바지", "Raiju Hide Trousers"),
     "item.animalfolklore.raiju_hide_boots": ("라이주 가죽 장화", "Raiju Hide Boots"),
-    "tooltip.animalfolklore.storm_feather_leggings.1": ("네더라이트 바지 + 하늘 깃털 (대장장이 작업대) · 마법부여 최대 단계 +1", "Netherite leggings + Sky Feather (smithing table) · enchantment max level +1"),
+    "tooltip.animalfolklore.storm_feather_leggings.1": ("+ 뇌수의 번개 구슬 → 번개폭풍의 하늘깃털바지 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Raiju Thunder Orb → Thunderstorm Sky Feather Leggings (smithing table) · enchantment max level +1"),
 }
 for k in ("helmet", "chestplate", "leggings", "boots"):
     LANG[f"tooltip.animalfolklore.sky_feather_{k}.0"] = ("하늘 깃털 갑옷 · 하늘 깃털로 고친다", "Sky feather armor · repair with Sky Feathers")
