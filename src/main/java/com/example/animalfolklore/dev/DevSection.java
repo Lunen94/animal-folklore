@@ -309,6 +309,25 @@ public final class DevSection {
                     System.out.println("SMOKE fight start at " + nest.toShortString());
                     return 1;
                 }))
+                .then(Commands.literal("hp").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    String name = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                    if (raijuNest == null) return 0;
+                    var box = new net.minecraft.world.phys.AABB(raijuNest).inflate(60);
+                    StringBuilder sb = new StringBuilder("SMOKE fight hp " + name);
+                    for (var st : level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, box)) {
+                        sb.append(String.format(" | stand_in %.1f/%.1f abs %.1f main %s off %s head %s chest %s alive %s", st.getHealth(), st.getMaxHealth(), st.getAbsorptionAmount(),
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getMainHandItem().getItem()).getPath(),
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getOffhandItem().getItem()).getPath(),
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem()).getPath(),
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem()).getPath(), st.isAlive()));
+                    }
+                    for (var r : level.getEntitiesOfClass(com.example.animalfolklore.entity.RaijuEntity.class, box)) {
+                        sb.append(String.format(" | raiju %.1f/%.1f %s", r.getHealth(), r.getMaxHealth(), r.isWolf() ? "wolf" : "weasel"));
+                    }
+                    System.out.println(sb);
+                    return 1;
+                })))
                 .then(Commands.literal("shot").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
                     ServerLevel level = c.getSource().getServer().overworld();
                     String name = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");

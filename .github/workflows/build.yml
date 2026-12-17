@@ -55,14 +55,22 @@ jobs:
           printf "affight shot w2\nschedule function smoke:rf3 160t\n" > $SP/data/smoke/function/rf2.mcfunction
           printf "affight shot f1\nschedule function smoke:rf4 60t\n" > $SP/data/smoke/function/rf3.mcfunction
           printf "affight shot f2\nschedule function smoke:rf5 100t\n" > $SP/data/smoke/function/rf4.mcfunction
-          printf "affight shot f3\nsay SMOKE fight done\n" > $SP/data/smoke/function/rf5.mcfunction
+          printf "affight shot f3\nschedule function smoke:rf6 200t\n" > $SP/data/smoke/function/rf5.mcfunction
+          printf "affight hp t1\nschedule function smoke:rf7 300t\n" > $SP/data/smoke/function/rf6.mcfunction
+          printf "affight hp t2\nschedule function smoke:rf8 300t\n" > $SP/data/smoke/function/rf7.mcfunction
+          printf "affight hp t3\nschedule function smoke:rf9 300t\n" > $SP/data/smoke/function/rf8.mcfunction
+          printf "affight hp t4\nschedule function smoke:rf10 300t\n" > $SP/data/smoke/function/rf9.mcfunction
+          printf "affight hp t5\nschedule function smoke:rf11 300t\n" > $SP/data/smoke/function/rf10.mcfunction
+          printf "affight hp t6\nschedule function smoke:rf12 300t\n" > $SP/data/smoke/function/rf11.mcfunction
+          printf "affight hp t7\nschedule function smoke:rf13 300t\n" > $SP/data/smoke/function/rf12.mcfunction
+          printf "affight hp t8\nsay SMOKE fight done\n" > $SP/data/smoke/function/rf13.mcfunction
           nohup ./gradlew runServer --no-daemon < /dev/null > server.log 2>&1 &
           for i in $(seq 1 150); do
             sleep 4
             if grep -q "Done (" server.log; then echo "server started"; break; fi
             if grep -qE "Crash report|Failed to start|BUILD FAILED" server.log; then echo "server failed"; break; fi
           done
-          for i in $(seq 1 80); do sleep 3; if grep -q "SMOKE qilin done" server.log && grep -q "SMOKE ns done" server.log && grep -q "SMOKE fight done" server.log; then sleep 3; break; fi; done
+          for i in $(seq 1 160); do sleep 3; if grep -q "SMOKE qilin done" server.log && grep -q "SMOKE ns done" server.log && grep -q "SMOKE fight done" server.log; then sleep 3; break; fi; done
           grep -n "SMOKE" server.log || echo "no smoke output"
           pkill -f java || true
           sleep 3
