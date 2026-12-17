@@ -169,7 +169,7 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> SHADOW_CLOAK = ITEMS.registerItem("shadow_cloak",
             props -> new TooltipItem(props, "shadow_cloak", 3), props -> props.stacksTo(1));
 
-    /** 화서의 털 / 살라만더 비늘: 불에 타지 않는 재료. */
+    /** 화서의 털가죽 / 살라만더 비늘: 불에 타지 않는 재료. */
     public static final DeferredItem<Item> FIRE_RAT_FUR = ITEMS.registerSimpleItem("fire_rat_fur", props -> props.fireResistant());
     public static final DeferredItem<Item> SALAMANDER_SCALE = ITEMS.registerSimpleItem("salamander_scale", props -> props.fireResistant());
 
@@ -181,7 +181,7 @@ public final class ModItems {
 
     // ---- 보스 막이 방어구 (투구·갑옷·바지·신발) ----
 
-    /** 불타는 내열 비늘 (살라만더 비늘 + 화서의 털): 네더라이트급, 살라만더 비늘로 고친다. 부위마다 주작의 열기 -25%, 불 피해 -12.5%. */
+    /** 불타는 내열 비늘 (살라만더 비늘 + 화서의 털가죽): 네더라이트급, 살라만더 비늘로 고친다. 부위마다 주작의 열기 -25%, 불 피해 -12.5%. */
     public static final TagKey<Item> HEATPROOF_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_heatproof_scale_armor"));
     public static final ArmorMaterial HEATPROOF_MATERIAL = wardArmor("heatproof_scale", HEATPROOF_REPAIR);
     /** 쇠바늘 흰털 (불가사리 쇠바늘 + 장산범의 흰 털): 네더라이트급, 쇠바늘로 고친다. 부위마다 백호의 칼바람·출혈 -25%. */
@@ -237,12 +237,26 @@ public final class ModItems {
     /** 번개를 두른 깃털 (하피의 깃털 + 라이주의 꼬리): 네더라이트급, 하피의 깃털로 고친다.
      *  투구 마비가 쌓일 확률 절반, 갑옷·바지 번개 피해 -50%씩 (둘 다면 청룡의 번개 두르기 차단), 신발 느린 낙하·가벼운 착지. */
     public static final TagKey<Item> STORM_FEATHER_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_storm_feather_armor"));
-    public static final ArmorMaterial STORM_FEATHER_MATERIAL = wardArmor("storm_feather", STORM_FEATHER_REPAIR);
+    /** 2026-12-17 사용자: 폭풍 바지는 하늘 깃털 바지(5, 강도 1)보다, 번개폭풍 바지는 라이주 가죽 바지(6, 강도 2)보다 약하게. */
+    public static final ArmorMaterial STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 22, 4, 0.5f, 20);
+    public static final ArmorMaterial THUNDER_STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 30, 5, 1.5f, 15);
     public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = stormPiece("storm_feather_leggings", ArmorType.LEGGINGS);
-    /** 번개폭풍의 하늘깃털바지: 폭풍의 하늘깃털바지 + 뇌수의 번개 구슬 (대장장이 작업대). 같은 능력치, 번개 막기도 같다. */
+    /** 번개폭풍의 하늘깃털바지: 폭풍의 하늘깃털바지 + 뇌수의 번개 구슬 (대장장이 작업대). 번개 막기는 같다. */
     public static final DeferredItem<TooltipItem> THUNDER_STORM_FEATHER_LEGGINGS = ITEMS.registerItem("thunder_storm_feather_leggings",
             props -> new TooltipItem(props, "thunder_storm_feather_leggings", 2),
-            props -> props.humanoidArmor(STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS).rarity(Rarity.EPIC).fireResistant());
+            props -> props.humanoidArmor(THUNDER_STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS).rarity(Rarity.EPIC).fireResistant());
+
+    /** 바지 하나만 쓰는 재질: 바지 방어 legs, 나머지 칸은 비슷한 비율로. */
+    private static ArmorMaterial legsArmor(String asset, TagKey<Item> repair, int durability, int legs, float tough, int enchant) {
+        java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
+        defense.put(ArmorType.BOOTS, Math.max(1, legs / 2));
+        defense.put(ArmorType.LEGGINGS, legs);
+        defense.put(ArmorType.CHESTPLATE, legs + 1);
+        defense.put(ArmorType.HELMET, Math.max(1, legs / 2));
+        defense.put(ArmorType.BODY, legs + 3);
+        return new ArmorMaterial(durability, defense, enchant, SoundEvents.ARMOR_EQUIP_ELYTRA, tough, 0.0f, repair,
+                ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
+    }
 
     private static DeferredItem<TooltipItem> stormPiece(String name, ArmorType type) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
@@ -582,6 +596,7 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.folkgear.FolkGearRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.craft.CraftRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.craft.SkyRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.craft.GuardianLineRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.wfolk.WfolkRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.norse.NorseRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.ancient.AncientRegistry.tabItems()) output.accept(it.get());

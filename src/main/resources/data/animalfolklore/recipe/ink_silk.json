@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:umibozu_torn_robe",
+    "animalfolklore:soaked_sobok"
+  ],
+  "result": {
+    "id": "animalfolklore:ink_silk",
+    "count": 1
+  }
+}

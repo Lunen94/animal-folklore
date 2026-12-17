@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animalfolklore:heat_scale"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animalfolklore:heat_scale"
+      }
+    ]
+  }
+}

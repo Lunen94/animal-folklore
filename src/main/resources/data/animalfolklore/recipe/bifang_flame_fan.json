@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF",
+    "|B|"
+  ],
+  "key": {
+    "F": "animalfolklore:bifang_flame_feather",
+    "B": "animalfolklore:bifang_white_beak",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:bifang_flame_fan",
+    "count": 1
+  }
+}

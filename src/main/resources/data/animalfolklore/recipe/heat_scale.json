@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:salamander_scale",
+    "animalfolklore:fire_rat_fur"
+  ],
+  "result": {
+    "id": "animalfolklore:heat_scale",
+    "count": 1
+  }
+}

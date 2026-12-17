@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CI ",
+    "C| ",
+    " |T"
+  ],
+  "key": {
+    "C": "animalfolklore:luwu_claw",
+    "I": "minecraft:iron_ingot",
+    "|": "minecraft:stick",
+    "T": "animalfolklore:luwu_tail_hair"
+  },
+  "result": {
+    "id": "animalfolklore:luwu_claw_battleaxe",
+    "count": 1
+  }
+}

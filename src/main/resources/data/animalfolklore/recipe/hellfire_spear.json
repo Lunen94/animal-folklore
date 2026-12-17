@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IH ",
+    "H| ",
+    "  I"
+  ],
+  "key": {
+    "I": "animalfolklore:fire_rat_incisor",
+    "H": "animalfolklore:heat_scale",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:hellfire_spear",
+    "count": 1
+  }
+}

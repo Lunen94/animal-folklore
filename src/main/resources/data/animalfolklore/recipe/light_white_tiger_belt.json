@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ASA",
+    "J J",
+    "CLC"
+  ],
+  "key": {
+    "A": "animalfolklore:amarok_fur",
+    "S": "minecraft:string",
+    "J": "animalfolklore:jangsanbeom_fur",
+    "C": "animalfolklore:amarok_claw",
+    "L": "animalfolklore:luwu_claw"
+  },
+  "result": {
+    "id": "animalfolklore:light_white_tiger_belt",
+    "count": 1
+  }
+}

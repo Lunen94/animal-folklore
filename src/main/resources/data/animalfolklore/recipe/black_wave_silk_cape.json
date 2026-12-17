@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SHS",
+    "RWR",
+    "I I"
+  ],
+  "key": {
+    "S": "animalfolklore:soaked_sobok",
+    "H": "animalfolklore:earth_turtle_heart",
+    "R": "animalfolklore:umibozu_torn_robe",
+    "W": "minecraft:white_wool",
+    "I": "animalfolklore:umibozu_ink"
+  },
+  "result": {
+    "id": "animalfolklore:black_wave_silk_cape",
+    "count": 1
+  }
+}

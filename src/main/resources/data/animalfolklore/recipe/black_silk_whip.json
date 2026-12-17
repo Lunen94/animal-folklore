@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSS",
+    "I T",
+    "  |"
+  ],
+  "key": {
+    "S": "animalfolklore:ink_silk",
+    "I": "animalfolklore:umibozu_ink",
+    "T": "minecraft:lead",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:black_silk_whip",
+    "count": 1
+  }
+}

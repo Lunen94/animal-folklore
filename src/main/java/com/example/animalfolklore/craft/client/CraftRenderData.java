@@ -10,5 +10,12 @@ public final class CraftRenderData {
     /** 천상천하 유아독존 광배. */
     public static final ContextKey<Boolean> HALO = new ContextKey<>(AnimalFolklore.id("worn_halo"));
 
+    /** 아마로크 발톱 장갑을 주 손에 들었다 (두 손에 장갑이 보인다). */
+    public static final ContextKey<Boolean> GLOVES = new ContextKey<>(AnimalFolklore.id("worn_gloves"));
+    /** 검은 물결비단 망토 (등 장신구). */
+    public static final ContextKey<Boolean> CAPE = new ContextKey<>(AnimalFolklore.id("worn_cape"));
+    /** 가벼운 흰 범 허리띠 (허리 장신구). */
+    public static final ContextKey<Boolean> BELT = new ContextKey<>(AnimalFolklore.id("worn_belt"));
+
     private CraftRenderData() {}
 }

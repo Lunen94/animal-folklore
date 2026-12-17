@@ -64,7 +64,7 @@ public final class CraftRegistry {
     public static final DeferredItem<TooltipItem> TROLL_TUSK_SWORD = ModItems.ITEMS.registerItem("troll_tusk_sword",
             p -> new TooltipItem(p, "troll_tusk_sword", 2), p -> p.sword(ToolMaterial.IRON, 5.0f, -3.1f).rarity(Rarity.UNCOMMON));
 
-    private static Item.Properties shield(Item.Properties p, int durability, String repairTag) {
+    static Item.Properties shield(Item.Properties p, int durability, String repairTag) {
         return p.durability(durability)
                 .component(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.25f, 1.0f,
                         List.of(new BlocksAttacks.DamageReduction(90.0f, Optional.empty(), 0.0f, 1.0f)),

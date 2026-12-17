@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animalfolklore:bifang_flame"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animalfolklore:bifang_flame"
+      }
+    ]
+  }
+}

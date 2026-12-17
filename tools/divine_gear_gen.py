@@ -387,7 +387,7 @@ def lang():
         "tooltip.animalfolklore.storm_wind_sword.1": "하위 신수 무기: 마법부여 최대 단계 +1",
         "jei.animalfolklore.info.frost_diamond_sword.0": "대장장이 작업대: 서리뼈(견본) + 네더라이트 검 + 하위 신수의 혼 (물). 피해 10.",
         "jei.animalfolklore.info.frost_bone.0": "드라우그가 떨어뜨린다. 대장장이 작업대 견본 자리에 넣어 냉기의 검을 만든다.",
-        "jei.animalfolklore.info.heatproof_scale_armor.0": "대장장이 작업대: 네더라이트 흉갑 + 하위 신수의 혼 (불: 살라만더 비늘 4 + 화서의 털 4 + 다이아몬드).",
+        "jei.animalfolklore.info.heatproof_scale_armor.0": "대장장이 작업대: 네더라이트 흉갑 + 하위 신수의 혼 (불: 살라만더 비늘 4 + 화서의 털가죽 4 + 다이아몬드).",
         "jei.animalfolklore.info.heatproof_scale_armor.2": "이 갑옷 하나로 주작 2단계의 열기를 완전히 막고, 불 피해 -50%. 주작의 혼으로 주작의 갑옷이 된다.",
         "tooltip.animalfolklore.heatproof_scale_armor.0": "주작의 열기 완전 차단, 불 피해 -50%",
         "tooltip.animalfolklore.heatproof_scale_armor.1": "주작 하위 갑옷 · 주작의 혼으로 진화 · 마법부여 최대 단계 +1",

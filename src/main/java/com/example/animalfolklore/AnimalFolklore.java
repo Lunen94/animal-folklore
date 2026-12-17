@@ -36,7 +36,8 @@ public class AnimalFolklore {
         com.example.animalfolklore.kfolk.KfolkRegistry.init(modEventBus);
         com.example.animalfolklore.vermin.VerminRegistry.init(modEventBus);
         com.example.animalfolklore.craft.CraftRegistry.init(modEventBus);         // 드랍 재료 장비 (털옷·뼈 갑옷·광배·엄니검·비늘 방패·이야기 나무)
-        com.example.animalfolklore.craft.SkyRegistry.init(modEventBus);           // 하늘·번개 장비 (목걸이·하늘 깃털 갑옷·천상의 궁·라이주 갑옷·번개구슬 완드)
+        com.example.animalfolklore.craft.SkyRegistry.init(modEventBus); // 하늘·번개 장비 (목걸이·하늘 깃털 갑옷·천상의 궁·라이주 갑옷·번개구슬 완드)
+        com.example.animalfolklore.craft.GuardianLineRegistry.init(modEventBus);   // 주작·현무·백호 계열 (반지·망토·허리띠, 갑옷 6종, 창·부채·채찍·방패·장갑·도끼)
         com.example.animalfolklore.folkgear.FolkGearRegistry.init(modEventBus);   // 누리카베 투구 · 인어의 비늘 바지       // 독충 일반급 4종 + 독충 장비         // 한국 설화 일반급 11종 (신규 구상 1묶음)
         com.example.animalfolklore.wfolk.WfolkRegistry.init(modEventBus);         // 세계 설화 일반급 15종 (신규 구상 2묶음)
         com.example.animalfolklore.norse.NorseRegistry.init(modEventBus);         // 네더 북유럽 라인 (신규 구상 4장)

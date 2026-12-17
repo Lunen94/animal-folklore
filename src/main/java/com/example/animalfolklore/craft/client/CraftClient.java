@@ -31,6 +31,9 @@ public final class CraftClient {
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(WornTopModel.LAYER, WornTopModel::createLayer);
         event.registerLayerDefinition(HaloModel.LAYER, HaloModel::createLayer);
+        event.registerLayerDefinition(GloveModel.LAYER, GloveModel::createLayer);
+        event.registerLayerDefinition(CapeModel.LAYER, CapeModel::createLayer);
+        event.registerLayerDefinition(BeltModel.LAYER, BeltModel::createLayer);
     }
 
     @SubscribeEvent
@@ -39,7 +42,10 @@ public final class CraftClient {
             var player = event.getPlayerRenderer(skin);
             if (player != null) player.addLayer(new CraftWearLayer<>(player,
                     new HumanoidModel<>(event.getEntityModels().bakeLayer(WornTopModel.LAYER)),
-                    new HaloModel(event.getEntityModels().bakeLayer(HaloModel.LAYER))));
+                    new HaloModel(event.getEntityModels().bakeLayer(HaloModel.LAYER)),
+                    new HumanoidModel<>(event.getEntityModels().bakeLayer(GloveModel.LAYER)),
+                    new CapeModel(event.getEntityModels().bakeLayer(CapeModel.LAYER)),
+                    new BeltModel(event.getEntityModels().bakeLayer(BeltModel.LAYER))));
         }
     }
 
@@ -55,6 +61,9 @@ public final class CraftClient {
                 : Accessories.isWearing(p, "body", CraftRegistry.MAMMOTH_BONE_ARMOR.get()) ? 2 : 0;
         s.setRenderData(CraftRenderData.TOP, top);
         s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "curio", CraftRegistry.HALO.get()));
+        s.setRenderData(CraftRenderData.GLOVES, p.getMainHandItem().is(com.example.animalfolklore.craft.GuardianLineRegistry.AMAROK_CLAW_GLOVES.get()));
+        s.setRenderData(CraftRenderData.CAPE, Accessories.isWearing(p, "back", com.example.animalfolklore.craft.GuardianLineRegistry.BLACK_WAVE_CAPE.get()));
+        s.setRenderData(CraftRenderData.BELT, Accessories.isWearing(p, "belt", com.example.animalfolklore.craft.GuardianLineRegistry.WHITE_TIGER_BELT.get()));
     }
 
     /** 광배를 쓴 플레이어 둘레에 금빛·은빛 알갱이가 천천히 맴돈다. */

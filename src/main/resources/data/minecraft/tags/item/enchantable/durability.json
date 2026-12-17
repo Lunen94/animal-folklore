@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:vermilion_bow"
+    "animalfolklore:vermilion_bow",
+    "animalfolklore:bifang_flame_fan",
+    "animalfolklore:earth_turtle_carapace_shield"
   ]
 }

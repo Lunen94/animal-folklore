@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animalfolklore:earth_turtle"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animalfolklore:earth_turtle"
+      }
+    ]
+  }
+}

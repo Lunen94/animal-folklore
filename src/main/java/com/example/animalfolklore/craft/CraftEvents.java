@@ -40,6 +40,7 @@ public final class CraftEvents {
         float r = 0.0f;
         if (wearsCoat(e)) r += 0.30f;
         if (wearsMammoth(e)) r += 0.60f;
+        if (GuardianLineEvents.wearsCape(e)) r += 0.60f;   // 검은 물결비단 망토
         MobEffectInstance cold = e.getEffect(CraftRegistry.COLD_RESISTANCE);
         if (cold != null) r += 0.10f * (cold.getAmplifier() + 1);
         return Math.min(1.0f, r);

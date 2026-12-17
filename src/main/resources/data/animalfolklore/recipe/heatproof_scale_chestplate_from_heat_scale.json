@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_chestplate",
+  "addition": "animalfolklore:heat_scale",
+  "result": {
+    "id": "animalfolklore:heatproof_scale_chestplate"
+  }
+}

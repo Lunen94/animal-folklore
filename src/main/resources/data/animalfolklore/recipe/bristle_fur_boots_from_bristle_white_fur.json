@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_boots",
+  "addition": "animalfolklore:bristle_white_fur",
+  "result": {
+    "id": "animalfolklore:bristle_fur_boots"
+  }
+}
