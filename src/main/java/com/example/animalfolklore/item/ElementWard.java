@@ -59,12 +59,13 @@ public final class ElementWard {
 
     /** 청룡의 번개 두르기·번개: 번개를 두른 깃털 바지 → 청룡의 각반 → 기린의 각반 (2 = 완전히 막음). */
     public static int storm(LivingEntity entity) {
-        return wears(entity, EquipmentSlot.LEGS, ModItems.STORM_FEATHER_LEGGINGS.get(), GearRegistry.AZURE_DRAGON_LEGGINGS.get(), GearRegistry.QILIN_LEGGINGS.get()) ? 2 : 0;
+        return wears(entity, EquipmentSlot.LEGS, ModItems.STORM_FEATHER_LEGGINGS.get(), ModItems.THUNDER_STORM_FEATHER_LEGGINGS.get(), GearRegistry.AZURE_DRAGON_LEGGINGS.get(), GearRegistry.QILIN_LEGGINGS.get()) ? 2 : 0;
     }
 
-    /** 번개를 두른 깃털 바지: 마비가 쌓일 확률이 절반. */
+    /** 폭풍의 하늘깃털바지 (번개폭풍 포함): 마비가 쌓일 확률이 절반. */
     public static boolean resistsParalysis(LivingEntity entity) {
-        return entity.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.STORM_FEATHER_LEGGINGS.get()) && entity.getRandom().nextBoolean();
+        ItemStack legs = entity.getItemBySlot(EquipmentSlot.LEGS);
+        return (legs.is(ModItems.STORM_FEATHER_LEGGINGS.get()) || legs.is(ModItems.THUNDER_STORM_FEATHER_LEGGINGS.get())) && entity.getRandom().nextBoolean();
     }
 
     /** 불 피해를 부위마다 12.5%, 냉기 피해를 갑옷·바지마다 50% 줄인다 (주작의 열기·현무의 혹한은 보스 쪽에서 따로 계산). */

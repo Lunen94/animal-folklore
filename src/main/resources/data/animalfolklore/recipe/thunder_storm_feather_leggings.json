@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:storm_feather_leggings",
+  "addition": "animalfolklore:raiju_thunder_orb",
+  "result": {
+    "id": "animalfolklore:thunder_storm_feather_leggings"
+  }
+}

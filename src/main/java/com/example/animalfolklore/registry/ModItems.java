@@ -239,6 +239,10 @@ public final class ModItems {
     public static final TagKey<Item> STORM_FEATHER_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_storm_feather_armor"));
     public static final ArmorMaterial STORM_FEATHER_MATERIAL = wardArmor("storm_feather", STORM_FEATHER_REPAIR);
     public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = stormPiece("storm_feather_leggings", ArmorType.LEGGINGS);
+    /** 번개폭풍의 하늘깃털바지: 폭풍의 하늘깃털바지 + 뇌수의 번개 구슬 (대장장이 작업대). 같은 능력치, 번개 막기도 같다. */
+    public static final DeferredItem<TooltipItem> THUNDER_STORM_FEATHER_LEGGINGS = ITEMS.registerItem("thunder_storm_feather_leggings",
+            props -> new TooltipItem(props, "thunder_storm_feather_leggings", 2),
+            props -> props.humanoidArmor(STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS).rarity(Rarity.EPIC).fireResistant());
 
     private static DeferredItem<TooltipItem> stormPiece(String name, ArmorType type) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
@@ -542,6 +546,7 @@ public final class ModItems {
                 output.accept(DRAUGR_SPAWN_EGG.get());
                 output.accept(WATER_GHOST_SPAWN_EGG.get());
                 output.accept(STORM_FEATHER_LEGGINGS.get());
+                output.accept(THUNDER_STORM_FEATHER_LEGGINGS.get());
                 output.accept(RAIJU_TAIL.get());
                 output.accept(HARPY_FEATHER.get());
                 output.accept(HARPY_TALON.get());
@@ -670,6 +675,7 @@ public final class ModItems {
             event.accept(DRAUGR_SPAWN_EGG);
             event.accept(WATER_GHOST_SPAWN_EGG);
             event.accept(STORM_FEATHER_LEGGINGS);
+            event.accept(THUNDER_STORM_FEATHER_LEGGINGS);
             event.accept(RAIJU_TAIL);
             event.accept(HARPY_FEATHER);
             event.accept(HARPY_TALON);
