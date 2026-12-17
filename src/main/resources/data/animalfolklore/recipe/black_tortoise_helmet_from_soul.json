@@ -1,6 +1,6 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:flowing_frost_helmet",
+  "base": "animalfolklore:earth_turtle_flowing_frost_helmet",
   "addition": "animalfolklore:black_tortoise_soul",
   "result": {
     "id": "animalfolklore:black_tortoise_helmet"

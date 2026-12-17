@@ -150,7 +150,7 @@ public final class RelicEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
             }
             // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
-            if (player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get())) {
+            if (player.isInWater() && (player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get()) || player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.EARTH_FROST_HELMET.get()))) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));
             }
             // 행운의 뿔 부적: 늘 행운 I

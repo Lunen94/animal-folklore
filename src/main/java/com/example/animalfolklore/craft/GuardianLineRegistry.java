@@ -34,7 +34,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * 주작·현무·백호 계열 장비 (2026-12-17 사용자 지정, 외형은 게시판 [411] 시안).
  * <ul>
  *   <li>주작: 필방의 부리 반지 (반지) · 내열 비늘 · 내열 비늘 갑옷 4종 · 지옥불꽃 창 · 필방 불깃 갑옷 4종 · 필방의 불깃 부채.</li>
- *   <li>현무: 검은 물결비단 망토 (등) · 먹빛 물비단 · 먹빛 물비단 옷 4종 · 검은 비단 채찍 · 대지거북 등딱지 갑옷 4종 · 대지거북의 등딱지 방패.</li>
+ *   <li>현무: 검은 물결비단 망토 (등) · 먹빛 물비단 · 먹빛 물비단 옷 4종 · 검은 비단 채찍 · 대지거북 등딱지 갑옷 4종 · 대지거북의 방패 (아스피도켈론 드랍) 조합법.</li>
  *   <li>백호: 가벼운 흰 범 허리띠 (허리) · 쇠바늘 흰털 · 쇠바늘 흰털 갑옷 4종 · 아마로크 발톱 장갑 · 육오 털가죽 갑옷 4종 · 육오의 발톱 전투도끼.</li>
  * </ul>
  * 효과는 {@link GuardianLineEvents}, 그림·조합법·번역은 tools/guardian_line_gen.py.
@@ -133,10 +133,6 @@ public final class GuardianLineRegistry {
                     .attributes(ItemAttributeModifiers.builder()
                             .add(Attributes.ATTACK_SPEED, new AttributeModifier(AnimalFolklore.id("bifang_fan_speed"), -3.0, AttributeModifier.Operation.ADD_VALUE),
                                     EquipmentSlotGroup.MAINHAND).build()));
-    /** 대지거북의 등딱지 방패: 내구도 1000, 대지거북의 등딱지로 고친다. */
-    public static final DeferredItem<FolkShieldItem> CARAPACE_SHIELD = ModItems.ITEMS.registerItem("earth_turtle_carapace_shield",
-            p -> new FolkShieldItem(p, "earth_turtle_carapace_shield", 2),
-            p -> CraftRegistry.shield(p, 1000, "repairs_earth_turtle_carapace_shield").rarity(Rarity.RARE));
 
     /** 아마로크 발톱 장갑의 두 번째 벰 (무적 시간 무시). */
     public static final ResourceKey<DamageType> CLAW_SLASH = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("amarok_claw_slash"));
@@ -156,7 +152,6 @@ public final class GuardianLineRegistry {
         out.addAll(List.of(INK_SILK_ARMOR));
         out.add(BLACK_SILK_WHIP);
         out.addAll(List.of(EARTH_TURTLE_ARMOR));
-        out.add(CARAPACE_SHIELD);
         out.add(WHITE_TIGER_BELT);
         out.add(BRISTLE_WHITE_FUR);
         out.addAll(List.of(BRISTLE_WHITE_FUR_ARMOR));

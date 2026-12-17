@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:flowing_frost_helmet",
+  "addition": "animalfolklore:earth_turtle_heart",
+  "result": {
+    "id": "animalfolklore:earth_turtle_flowing_frost_helmet"
+  }
+}

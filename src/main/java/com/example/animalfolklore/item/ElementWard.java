@@ -38,13 +38,13 @@ public final class ElementWard {
 
     /** 주작의 열기: 불타는 내열 비늘 갑옷 → 주작의 갑옷 → 기린의 갑옷. 막으면 {@link #FULL}. */
     public static int fire(LivingEntity entity) {
-        return wears(entity, EquipmentSlot.CHEST, ModItems.HEATPROOF_SCALE_CHESTPLATE.get(), GearRegistry.VERMILION_CHESTPLATE.get(),
+        return wears(entity, EquipmentSlot.CHEST, ModItems.HEATPROOF_SCALE_CHESTPLATE.get(), ModItems.BLAZING_HEATPROOF_SCALE_CHESTPLATE.get(), GearRegistry.VERMILION_CHESTPLATE.get(),
                 GearRegistry.VERMILION_WINGED_CHESTPLATE.get(), GearRegistry.QILIN_CHESTPLATE.get(), GearRegistry.QILIN_WINGED_CHESTPLATE.get()) ? FULL : 0;
     }
 
     /** 백호의 칼바람·출혈: 쇠바늘 흰털 신발 → 백호의 신발 → 기린의 신발. */
     public static int metal(LivingEntity entity) {
-        return wears(entity, EquipmentSlot.FEET, ModItems.BRISTLE_FUR_BOOTS.get(), GearRegistry.WHITE_TIGER_BOOTS.get(), GearRegistry.QILIN_BOOTS.get()) ? FULL : 0;
+        return wears(entity, EquipmentSlot.FEET, ModItems.BRISTLE_FUR_BOOTS.get(), ModItems.LUWU_BRISTLE_FUR_BOOTS.get(), GearRegistry.WHITE_TIGER_BOOTS.get(), GearRegistry.QILIN_BOOTS.get()) ? FULL : 0;
     }
 
     /** 오라 피해 배율: 부위마다 25%씩 줄고 네 부위면 0. */
@@ -54,7 +54,7 @@ public final class ElementWard {
 
     /** 현무의 혹한·냉기: 흐르는 물의 냉기 투구 → 현무의 투구 → 기린의 투구 (2 = 완전히 막음). */
     public static int cold(LivingEntity entity) {
-        return wears(entity, EquipmentSlot.HEAD, ModItems.FLOWING_FROST_HELMET.get(), GearRegistry.BLACK_TORTOISE_HELMET.get(), GearRegistry.QILIN_HELMET.get()) ? 2 : 0;
+        return wears(entity, EquipmentSlot.HEAD, ModItems.FLOWING_FROST_HELMET.get(), ModItems.EARTH_FROST_HELMET.get(), GearRegistry.BLACK_TORTOISE_HELMET.get(), GearRegistry.QILIN_HELMET.get()) ? 2 : 0;
     }
 
     /** 청룡의 번개 두르기·번개: 번개를 두른 깃털 바지 → 청룡의 각반 → 기린의 각반 (2 = 완전히 막음). */

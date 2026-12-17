@@ -183,19 +183,39 @@ public final class ModItems {
 
     /** 불타는 내열 비늘 (살라만더 비늘 + 화서의 털가죽): 네더라이트급, 살라만더 비늘로 고친다. 부위마다 주작의 열기 -25%, 불 피해 -12.5%. */
     public static final TagKey<Item> HEATPROOF_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_heatproof_scale_armor"));
-    public static final ArmorMaterial HEATPROOF_MATERIAL = wardArmor("heatproof_scale", HEATPROOF_REPAIR);
+    /** 2026-12-17 사용자: 네더라이트 진화 장비는 폭풍 바지처럼 — 하위는 엘리트 재료 갑옷보다, 중간은 중간보스 재료 갑옷보다 약하게. */
+    public static final ArmorMaterial HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 22, 5, 0.5f, 20);
+    public static final ArmorMaterial BLAZING_HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 30, 7, 1.5f, 15);
     /** 쇠바늘 흰털 (불가사리 쇠바늘 + 장산범의 흰 털): 네더라이트급, 쇠바늘로 고친다. 부위마다 백호의 칼바람·출혈 -25%. */
     public static final TagKey<Item> BRISTLE_FUR_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_bristle_fur_armor"));
-    public static final ArmorMaterial BRISTLE_FUR_MATERIAL = wardArmor("bristle_fur", BRISTLE_FUR_REPAIR);
+    public static final ArmorMaterial BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 22, 1, 0.5f, 20);
+    public static final ArmorMaterial LUWU_BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 30, 2, 1.5f, 15);
 
     public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_CHESTPLATE = wardPiece("heatproof_scale_chestplate", HEATPROOF_MATERIAL, ArmorType.CHESTPLATE, true);
     public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = wardPiece("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS, false);
+    /** 중간 단계 (번개폭풍 바지와 같은 자리): 하위 + 중간보스 재료 (대장장이 작업대). */
+    public static final DeferredItem<TooltipItem> BLAZING_HEATPROOF_SCALE_CHESTPLATE = midWard("blazing_heatproof_scale_chestplate", BLAZING_HEATPROOF_MATERIAL, ArmorType.CHESTPLATE);
+    public static final DeferredItem<TooltipItem> LUWU_BRISTLE_FUR_BOOTS = midWard("luwu_bristle_fur_boots", LUWU_BRISTLE_FUR_MATERIAL, ArmorType.BOOTS);
 
     /** 흐르는 물의 냉기 (얼어붙은 갑주 조각 + 물에 젖은 소복): 네더라이트급, 얼어붙은 갑주 조각으로 고친다.
      *  투구 물속 호흡, 갑옷·바지 냉기 피해 -50%씩 (둘 다면 현무의 혹한 차단), 신발 물속 이동(물갈퀴 III). */
     public static final TagKey<Item> FLOWING_FROST_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_flowing_frost_armor"));
-    public static final ArmorMaterial FLOWING_FROST_MATERIAL = wardArmor("flowing_frost", FLOWING_FROST_REPAIR);
+    public static final ArmorMaterial FLOWING_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 22, 2, 0.5f, 20);
+    public static final ArmorMaterial EARTH_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 30, 2, 1.5f, 15);
     public static final DeferredItem<TooltipItem> FLOWING_FROST_HELMET = frostPiece("flowing_frost_helmet", ArmorType.HELMET);
+    public static final DeferredItem<TooltipItem> EARTH_FROST_HELMET = midWard("earth_turtle_flowing_frost_helmet", EARTH_FROST_MATERIAL, ArmorType.HELMET);
+
+    private static DeferredItem<TooltipItem> midWard(String name, ArmorMaterial material, ArmorType type) {
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> props.humanoidArmor(material, type).rarity(Rarity.EPIC).fireResistant());
+    }
+
+    /** 한 부위만 쓰는 재질: 모든 칸 방어 def (실제로 쓰는 칸은 하나). */
+    private static ArmorMaterial pieceArmor(String asset, TagKey<Item> repair, int durability, int def, float tough, int enchant) {
+        java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
+        for (ArmorType t : ArmorType.values()) defense.put(t, def);
+        return new ArmorMaterial(durability, defense, enchant, SoundEvents.ARMOR_EQUIP_NETHERITE, tough, 0.0f, repair,
+                ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
+    }
 
     private static DeferredItem<TooltipItem> frostPiece(String name, ArmorType type) {
         return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
@@ -553,6 +573,9 @@ public final class ModItems {
                 output.accept(HEATPROOF_SCALE_CHESTPLATE.get());
                 output.accept(BRISTLE_FUR_BOOTS.get());
                 output.accept(FLOWING_FROST_HELMET.get());
+                output.accept(BLAZING_HEATPROOF_SCALE_CHESTPLATE.get());
+                output.accept(EARTH_FROST_HELMET.get());
+                output.accept(LUWU_BRISTLE_FUR_BOOTS.get());
                 output.accept(FROZEN_ARMOR_SHARD.get());
                 output.accept(FROST_BONE.get());
                 output.accept(SOAKED_SOBOK.get());
@@ -683,6 +706,9 @@ public final class ModItems {
             event.accept(HEATPROOF_SCALE_CHESTPLATE);
             event.accept(BRISTLE_FUR_BOOTS);
             event.accept(FLOWING_FROST_HELMET);
+            event.accept(BLAZING_HEATPROOF_SCALE_CHESTPLATE);
+            event.accept(EARTH_FROST_HELMET);
+            event.accept(LUWU_BRISTLE_FUR_BOOTS);
             event.accept(FROZEN_ARMOR_SHARD);
             event.accept(FROST_BONE);
             event.accept(SOAKED_SOBOK);

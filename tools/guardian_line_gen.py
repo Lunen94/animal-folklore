@@ -15,7 +15,7 @@ TEAL, TEAL_L, TEAL_D, BRED, BORANGE, BYELLOW, BEAK = (38, 126, 140), (74, 172, 1
 NAVY_D, NAVY, SHEEN, SHEEN_L, SILVER = (22, 24, 46), (36, 40, 74), (66, 82, 156), (112, 132, 214), (204, 208, 220)
 OLIVE, OLIVE_L, OLIVE_D, SEAM, BELLY = (106, 122, 44), (140, 156, 62), (74, 86, 30), (168, 132, 80), (216, 194, 142)
 FUR_W, FUR_G, FUR_DK, NEEDLE, KNOT_R, KNOT_T = (240, 238, 234), (192, 192, 198), (60, 56, 66), (140, 146, 162), (168, 40, 40), (40, 128, 128)
-LU_O, LU_OD, LU_C, LU_B, CLAW = (214, 140, 52), (170, 100, 34), (240, 216, 162), (74, 46, 30), (238, 230, 208)
+LU_O, LU_OD, LU_C, LU_B, CLAW = (214, 164, 92), (180, 132, 70), (242, 228, 198), (58, 38, 28), (238, 230, 208)
 WOOD, WOOD_D, STEEL = (116, 74, 42), (82, 52, 30), (150, 152, 160)
 
 
@@ -201,10 +201,11 @@ def luwu_color(part, k, x, y, gx, gy):
         hem = {"arm": 7, "body": 11, "leg": 10}[part]
         if y == hem and (x + gx) % 2 == 0:
             return LU_C                                      # 크림색 털끝
-    d = vnoise(gx, gy, 63, 3.4)
-    if d > 0.70:
-        return LU_B if d > 0.88 else LU_OD                   # 짙은 털 얼룩 (줄무늬 아님)
-    return lump(LU_O, gx, gy, 61, 30, 2.4)
+    # 원본 육오처럼 호랑이 줄무늬: 물결치며 군데군데 끊기는 짙은 갈색 띠
+    wave = gy + 1.4 * math.sin(gx * 0.55 + gy * 0.2) + 0.6 * math.sin(gx * 1.3)
+    if wave % 5.0 < 1.1 and vnoise(gx, gy, 67, 2.0) > 0.28:
+        return LU_B
+    return lump(LU_O, gx, gy, 61, 26, 2.4)
 
 
 # 덮는 자리: 투구 얼굴은 비우고, 팔은 어깨부터 7줄, 신발은 아래 5줄, 바지는 허리 4줄 + 다리 11줄
@@ -338,6 +339,12 @@ def acc_bristle(T, kind):
 
 
 def acc_luwu(T, kind):
+    # 원본 육오의 호랑이 줄무늬: 양옆에서 안쪽으로 들어오다 끊기는 짙은 갈색 띠 (가운데는 비운다)
+    for y0 in range(2, 16, 3):
+        for x in range(16):
+            y = y0 + (1 if (x // 2) % 3 == 1 else 0)
+            if T.get(x, y)[3] and T.get(x, y)[:3] != LU_C and not (6 <= x <= 9) and (x + y0) % 6 != 0:
+                T.px(x, y, LU_B)
     if kind == "helmet":
         for x, y in [(3, 1), (4, 1), (4, 2), (11, 1), (12, 1), (11, 2)]:
             T.px(x, y, LU_O)
@@ -545,46 +552,23 @@ def weapon_icons():
     T.outline((40, 26, 16)); T.save("item", "luwu_claw_battleaxe.png"); handheld("luwu_claw_battleaxe")
 
 
-def carapace_shield():
-    """대지거북의 등딱지 방패: 32×32 방패 텍스처 (앞면 12×22 등딱지 판, 테두리 황토색)."""
-    T = Img(32, 32, 10201)
-    for x in range(12):
-        for y in range(22):
-            dx, dy = (x - 5.5) / 6.2, (y - 10.5) / 11.2
-            if dx * dx + dy * dy > 1.0:
-                continue
-            if dx * dx + dy * dy > 0.80:
-                T.px(x, y, SEAM, 5)
-                continue
-            c = shell_px(x * 1.4 + 2, y * 1.4 + 3, 5.2)
-            if 4 <= x <= 7 and 8 <= y <= 11:
-                c = (150, 172, 58) if (x, y) not in ((4, 8), (7, 8), (4, 11), (7, 11)) else c
-            T.px(x, y, c, 4)
-    for x in range(12, 24):
-        for y in range(22):
-            T.px(x, y, mix(BELLY, SEAM, abs(y - 11) / 14), 5)
-    for x in range(24, 26):
-        for y in range(22):
-            T.px(x, y, SEAM, 5)
-    for x in range(26, 32):
-        for y in range(0, 6):
-            T.px(x, y, (84, 58, 36), 5)
-    T.save("item", "earth_turtle_carapace_shield.png")
-    name = "earth_turtle_carapace_shield"
-    u = lambda px: px / 2.0
-    tex = f"{NS}:item/{name}"
-    elements = [
-        {"from": [-6, -11, 1], "to": [6, 11, 3], "faces": {
-            "south": {"uv": [0, 0, u(12), u(22)], "texture": "#s"}, "north": {"uv": [u(12), 0, u(24), u(22)], "texture": "#s"},
-            "east": {"uv": [u(24), 0, u(26), u(22)], "texture": "#s"}, "west": {"uv": [u(24), 0, u(26), u(22)], "texture": "#s"},
-            "up": {"uv": [u(24), 0, u(26), u(1)], "texture": "#s"}, "down": {"uv": [u(24), 0, u(26), u(1)], "texture": "#s"}}},
-        {"from": [-3, -6, 3], "to": [3, 6, 4], "faces": {f: {"uv": [u(2), u(5), u(10), u(17)], "texture": "#s"} for f in ("south", "east", "west", "up", "down")}},
-        {"from": [-1, -3, -5], "to": [1, 3, 1], "faces": {f: {"uv": [u(26), 0, u(32), u(6)], "texture": "#s"} for f in ("north", "south", "east", "west", "up", "down")}}]
-    base = {"gui_light": "front", "textures": {"s": tex, "particle": tex}, "elements": elements}
-    wjson(os.path.join(A, "models", "item", f"{name}.json"), dict(base, display=SHIELD_DISPLAY))
-    wjson(os.path.join(A, "models", "item", f"{name}_blocking.json"), dict(base, display=SHIELD_BLOCKING))
-    wjson(os.path.join(A, "items", f"{name}.json"), {"model": {"type": "minecraft:condition", "property": "minecraft:using_item",
-          "on_true": {"type": "minecraft:model", "model": f"{NS}:item/{name}_blocking"}, "on_false": {"type": "minecraft:model", "model": tex}}})
+def mid_ward_icons():
+    """중간 단계 아이콘: 하위 방어구 그림에 중간보스 재료 장식을 더한다."""
+    from PIL import Image
+    for low, mid, marks in (
+            ("heatproof_scale_chestplate", "blazing_heatproof_scale_chestplate", [(7, 4, BEAK), (8, 4, BEAK), (7, 5, BEAK), (8, 5, (210, 204, 190)),
+                                                                                  (4, 9, EMBER_L), (11, 9, EMBER_L), (5, 12, EMBER), (10, 12, EMBER)]),
+            ("flowing_frost_helmet", "earth_turtle_flowing_frost_helmet", [(7, 4, (150, 172, 58)), (8, 4, (150, 172, 58)), (7, 3, (120, 150, 50)), (8, 3, (120, 150, 50)),
+                                                                           (5, 4, SEAM), (10, 4, SEAM)]),
+            ("bristle_fur_boots", "luwu_bristle_fur_boots", [(2, 10, CLAW), (3, 11, CLAW), (13, 10, CLAW), (12, 11, CLAW), (4, 8, LU_O), (11, 8, LU_O)])):
+        src = Image.open(os.path.join(A, "textures", "item", f"{low}.png")).convert("RGBA")
+        T = Img(16, 16, 1)
+        T.img = src.copy()
+        for x, y, c in marks:
+            if T.get(x, y)[3]:
+                T.px(x, y, c)
+        T.save("item", f"{mid}.png")
+        item_model(mid)
 
 
 # ------------------------------------------------------------------ 몸에 보이는 장신구·장갑
@@ -677,7 +661,8 @@ def recipes():
     shapeless("ink_silk", [af("umibozu_torn_robe"), af("soaked_sobok")], af("ink_silk"))
     shaped("black_silk_whip", ["SSS", "I T", "  |"], {"S": af("ink_silk"), "I": af("umibozu_ink"), "T": "minecraft:lead", "|": STICK}, af("black_silk_whip"))
     smith("flowing_frost_helmet_from_ink_silk", "minecraft:netherite_helmet", af("ink_silk"), af("flowing_frost_helmet"))
-    shaped("earth_turtle_carapace_shield", ["CHC", " | "], {"C": af("earth_turtle_carapace"), "H": af("earth_turtle_heart"), "|": STICK}, af("earth_turtle_carapace_shield"))
+    # 대지거북의 방패 (아스피도켈론 드랍) 를 만들 수도 있게
+    shaped("earth_turtle_shield", ["CHC", " | "], {"C": af("earth_turtle_carapace"), "H": af("earth_turtle_heart"), "|": STICK}, af("earth_turtle_shield"))
     # 백호
     shaped("light_white_tiger_belt", ["ASA", "J J", "CLC"], {"A": af("amarok_fur"), "S": S, "J": af("jangsanbeom_fur"),
                                                            "C": af("amarok_claw"), "L": af("luwu_claw")}, af("light_white_tiger_belt"))
@@ -689,9 +674,13 @@ def recipes():
     for soul, mat, spirit in (("vermilion_soul", "vermilion_plume", "vermilion_spirit"), ("black_tortoise_soul", "black_tortoise_shell", "black_tortoise_spirit"),
                               ("white_tiger_soul", "white_tiger_claw", "white_tiger_spirit")):
         shaped(f"{soul}_from_spirit", ["MSM"], {"M": af(mat), "S": af(spirit)}, af(soul), "misc")
-    smith("vermilion_chestplate_from_soul", af("heatproof_scale_chestplate"), af("vermilion_soul"), af("vermilion_chestplate"))
-    smith("black_tortoise_helmet_from_soul", af("flowing_frost_helmet"), af("black_tortoise_soul"), af("black_tortoise_helmet"))
-    smith("white_tiger_boots_from_soul", af("bristle_fur_boots"), af("white_tiger_soul"), af("white_tiger_boots"))
+    # 중간 단계 (번개폭풍 바지처럼 중간보스 재료): 하위 + 필방의 흰 부리 / 대지거북의 심장 / 육오의 발톱
+    smith("blazing_heatproof_scale_chestplate", af("heatproof_scale_chestplate"), af("bifang_white_beak"), af("blazing_heatproof_scale_chestplate"))
+    smith("earth_turtle_flowing_frost_helmet", af("flowing_frost_helmet"), af("earth_turtle_heart"), af("earth_turtle_flowing_frost_helmet"))
+    smith("luwu_bristle_fur_boots", af("bristle_fur_boots"), af("luwu_claw"), af("luwu_bristle_fur_boots"))
+    smith("vermilion_chestplate_from_soul", af("blazing_heatproof_scale_chestplate"), af("vermilion_soul"), af("vermilion_chestplate"))
+    smith("black_tortoise_helmet_from_soul", af("earth_turtle_flowing_frost_helmet"), af("black_tortoise_soul"), af("black_tortoise_helmet"))
+    smith("white_tiger_boots_from_soul", af("luwu_bristle_fur_boots"), af("white_tiger_soul"), af("white_tiger_boots"))
 
 
 def tags():
@@ -712,13 +701,16 @@ def tags():
     wjson(p, j)
     for i, slot in enumerate(("head", "chest", "leg", "foot")):
         tag(f"minecraft/tags/item/{slot}_armor.json", [af(f"{s}_{PARTS[i]}") for s, *_ in SETS])
+    tag("minecraft/tags/item/chest_armor.json", [af("blazing_heatproof_scale_chestplate")])
+    tag("minecraft/tags/item/head_armor.json", [af("earth_turtle_flowing_frost_helmet")])
+    tag("minecraft/tags/item/foot_armor.json", [af("luwu_bristle_fur_boots")])
+    tag(f"{NS}/tags/item/tier/lesser.json", [af("blazing_heatproof_scale_chestplate"), af("earth_turtle_flowing_frost_helmet"), af("luwu_bristle_fur_boots")])
     for s, mat in (("heat_scale", "heat_scale"), ("bifang_flame", "bifang_flame_feather"), ("ink_silk", "ink_silk"),
                    ("earth_turtle", "earth_turtle_carapace"), ("bristle_white_fur", "bristle_white_fur"), ("luwu_pelt", "luwu_tail_hair")):
         tag(f"{NS}/tags/item/repairs_{s}_armor.json", [af(mat)])
     tag(f"{NS}/tags/item/repairs_bifang_flame_fan.json", [af("bifang_flame_feather")])
-    tag(f"{NS}/tags/item/repairs_earth_turtle_carapace_shield.json", [af("earth_turtle_carapace")])
     tag("minecraft/tags/item/swords.json", [af(n) for n in ("hellfire_spear", "black_silk_whip", "amarok_claw_gloves", "luwu_claw_battleaxe")])
-    tag("minecraft/tags/item/enchantable/durability.json", [af("bifang_flame_fan"), af("earth_turtle_carapace_shield")])
+    tag("minecraft/tags/item/enchantable/durability.json", [af("bifang_flame_fan")])
     tag("minecraft/tags/damage_type/bypasses_cooldown.json", [af("amarok_claw_slash"), af("bifang_fan_vortex")])
     tag("minecraft/tags/damage_type/is_fire.json", [af("bifang_fan_vortex")])
     wjson(os.path.join(D, NS, "damage_type", "amarok_claw_slash.json"), {"message_id": "animalfolklore.amarok_claw_slash", "scaling": "never", "exhaustion": 0.1})
@@ -774,9 +766,23 @@ LANG = {
     "item.animalfolklore.black_silk_whip": ("검은 비단 채찍", "Black Silk Whip"),
     "tooltip.animalfolklore.black_silk_whip.0": ("맞으면 실명 3초 · 느려짐 5초", "Blinds for 3s and slows for 5s"),
     "tooltip.animalfolklore.black_silk_whip.1": ("빠르고 가볍다 · 사거리 +1.5블록", "Fast and light · +1.5 block reach"),
-    "item.animalfolklore.earth_turtle_carapace_shield": ("대지거북의 등딱지 방패", "Earth Turtle Carapace Shield"),
-    "tooltip.animalfolklore.earth_turtle_carapace_shield.0": ("섬을 지던 등딱지 그대로 · 내구도 1000", "The shell that once carried an island · 1000 durability"),
-    "tooltip.animalfolklore.earth_turtle_carapace_shield.1": ("대지거북의 등딱지로 고친다", "Repair with Earth Turtle Carapace"),
+    "item.animalfolklore.blazing_heatproof_scale_chestplate": ("필방의 불타는 내열 비늘 갑옷", "Bifang's Blazing Heatproof Scale Chestplate"),
+    "tooltip.animalfolklore.blazing_heatproof_scale_chestplate.0": ("주작의 열기 완전 차단, 불 피해 -50%", "Fully blocks the Vermilion Bird's heat, fire damage -50%"),
+    "tooltip.animalfolklore.blazing_heatproof_scale_chestplate.1": ("+ 주작의 혼 → 주작의 갑옷 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Vermilion Soul → Vermilion Chestplate (smithing table) · enchantment max level +1"),
+    "item.animalfolklore.earth_turtle_flowing_frost_helmet": ("대지거북의 먹빛 물 비단 투구", "Earth Turtle Ink Silk Frost Helmet"),
+    "tooltip.animalfolklore.earth_turtle_flowing_frost_helmet.0": ("현무의 혹한·냉기 피해 완전 차단, 물속 호흡", "Fully blocks the Black Tortoise's frost, water breathing"),
+    "tooltip.animalfolklore.earth_turtle_flowing_frost_helmet.1": ("+ 현무의 혼 → 현무의 투구 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Black Tortoise Soul → Black Tortoise Helmet (smithing table) · enchantment max level +1"),
+    "item.animalfolklore.luwu_bristle_fur_boots": ("육오의 쇠바늘 흰털 신발", "Luwu Bristle Fur Boots"),
+    "tooltip.animalfolklore.luwu_bristle_fur_boots.0": ("백호의 칼바람·출혈 피해 완전 차단", "Fully blocks the White Tiger's gale and bleeding"),
+    "tooltip.animalfolklore.luwu_bristle_fur_boots.1": ("+ 백호의 혼 → 백호의 신발 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ White Tiger Soul → White Tiger Boots (smithing table) · enchantment max level +1"),
+    "tooltip.animalfolklore.heatproof_scale_armor.1": ("+ 필방의 흰 부리 → 필방의 불타는 내열 비늘 갑옷 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Bifang's White Beak → Bifang's Blazing Heatproof Scale Chestplate (smithing table) · enchantment max level +1"),
+    "tooltip.animalfolklore.bristle_fur_armor.1": ("+ 육오의 발톱 → 육오의 쇠바늘 흰털 신발 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Luwu Claw → Luwu Bristle Fur Boots (smithing table) · enchantment max level +1"),
+    "tooltip.animalfolklore.flowing_frost_helmet.1": ("+ 대지거북의 심장 → 대지거북의 먹빛 물 비단 투구 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Earth Turtle Heart → Earth Turtle Ink Silk Frost Helmet (smithing table) · enchantment max level +1"),
+    "tooltip.animalfolklore.vermilion_soul.0": ("필방의 불타는 내열 비늘 갑옷 + 이 혼 → 주작의 갑옷 (대장장이 작업대)", "Bifang's Blazing Heatproof Scale Chestplate + this soul → Vermilion Chestplate (smithing table)"),
+    "tooltip.animalfolklore.white_tiger_soul.0": ("육오의 쇠바늘 흰털 신발 + 이 혼 → 백호의 신발 (대장장이 작업대)", "Luwu Bristle Fur Boots + this soul → White Tiger Boots (smithing table)"),
+    "jei.animalfolklore.info.heatproof_scale_armor.1": ("하위: 방어 5·강도 0.5 (내열 비늘 흉갑보다 약함), 중간: 방어 7·강도 1.5 (필방 불깃 흉갑보다 약함). 불에 타지 않음.", "Lower: 5 armor, 0.5 toughness; middle: 7 armor, 1.5 toughness. Fireproof."),
+    "jei.animalfolklore.info.bristle_fur_armor.1": ("하위: 방어 1·강도 0.5 (쇠바늘 흰털 장화보다 약함), 중간: 방어 2·강도 1.5 (육오 털가죽 신발보다 약함).", "Lower: 1 armor, 0.5 toughness; middle: 2 armor, 1.5 toughness."),
+    "jei.animalfolklore.info.flowing_frost_armor.2": ("하위: 방어 2·강도 0.5 (먹빛 물비단 두건보다 약함), 중간: 방어 2·강도 1.5 (대지거북 등딱지 투구보다 약함).", "Lower: 2 armor, 0.5 toughness; middle: 2 armor, 1.5 toughness."),
     "item.animalfolklore.amarok_claw_gloves": ("아마로크 발톱 장갑", "Amarok Claw Gloves"),
     "tooltip.animalfolklore.amarok_claw_gloves.0": ("한 번 휘두르면 두 번 벤다 (두 번째는 공격력의 60%)", "Each swing slashes twice (second slash 60% damage)"),
     "tooltip.animalfolklore.amarok_claw_gloves.1": ("벨 때마다 출혈 3초", "Each slash bleeds for 3s"),
@@ -795,7 +801,7 @@ LANG = {
     "jei.animalfolklore.info.heatproof_scale_armor.0": ("대장장이 작업대: 네더라이트 흉갑 + 내열 비늘.", "Smithing table: netherite chestplate + Heatproof Scale."),
     "jei.animalfolklore.info.flowing_frost_armor.0": ("대장장이 작업대: 네더라이트 투구 + 먹빛 물비단.", "Smithing table: netherite helmet + Ink Silk."),
     "jei.animalfolklore.info.bristle_fur_armor.0": ("대장장이 작업대: 네더라이트 부츠 + 쇠바늘 흰털.", "Smithing table: netherite boots + Bristle White Fur."),
-    "tooltip.animalfolklore.black_tortoise_soul.0": ("먹빛 물 비단 투구 + 이 혼 → 현무의 투구 (대장장이 작업대)", "Ink Silk Frost Helmet + this soul → Black Tortoise Helmet (smithing table)"),
+    "tooltip.animalfolklore.black_tortoise_soul.0": ("대지거북의 먹빛 물 비단 투구 + 이 혼 → 현무의 투구 (대장장이 작업대)", "Earth Turtle Ink Silk Frost Helmet + this soul → Black Tortoise Helmet (smithing table)"),
 }
 for s, (ko, en, kp, ep) in NAMES.items():
     for i, k in enumerate(PARTS):
@@ -816,6 +822,6 @@ if __name__ == "__main__":
     for name, color, outline, accent, hem in SETS:
         equipment(name, color)
         armor_icons(name, color, outline, accent, hem)
-    misc_icons(); weapon_icons(); carapace_shield(); worn(); effect_icon()
+    misc_icons(); weapon_icons(); mid_ward_icons(); worn(); effect_icon()
     recipes(); tags(); lang()
     print("guardian_line_gen done")

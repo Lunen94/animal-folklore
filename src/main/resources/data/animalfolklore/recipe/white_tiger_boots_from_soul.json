@@ -1,6 +1,6 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:bristle_fur_boots",
+  "base": "animalfolklore:luwu_bristle_fur_boots",
   "addition": "animalfolklore:white_tiger_soul",
   "result": {
     "id": "animalfolklore:white_tiger_boots"

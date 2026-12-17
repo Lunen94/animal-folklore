@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:bristle_fur_boots",
+  "addition": "animalfolklore:luwu_claw",
+  "result": {
+    "id": "animalfolklore:luwu_bristle_fur_boots"
+  }
+}

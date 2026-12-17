@@ -1,6 +1,6 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": "animalfolklore:heatproof_scale_chestplate",
+  "base": "animalfolklore:blazing_heatproof_scale_chestplate",
   "addition": "animalfolklore:vermilion_soul",
   "result": {
     "id": "animalfolklore:vermilion_chestplate"
