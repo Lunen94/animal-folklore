@@ -61,6 +61,8 @@ import net.minecraft.world.item.ItemStack;
 public class UtturiEntity extends TamableAnimal implements EliteVisual {
     private static final EntityDataAccessor<Integer> DATA_BEANS = SynchedEntityData.defineId(UtturiEntity.class, EntityDataSerializers.INT);
     public static final int FULL_BEANS = 100;
+    /** 구운 콩 하나가 채우는 체력. 체력이 가득일 때 먹인 콩만 완전체 진행으로 센다. */
+    public static final float BEAN_HEAL = 15.0f;
     private static final Identifier FULL_SCALE = com.example.animalfolklore.AnimalFolklore.id("utturi_full_scale");
     private static final Identifier FULL_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_full_hp");
     private static final Identifier FULL_ATK = com.example.animalfolklore.AnimalFolklore.id("utturi_full_atk");
@@ -155,6 +157,14 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                 }
                 return InteractionResult.SUCCESS;
             }
+            if (this.isOwnedBy(player) && this.getHealth() < this.getMaxHealth()) {   // 다쳤으면 콩은 치료에 쓴다 (진화 조건은 오르지 않는다)
+                stack.consume(1, player);
+                this.heal(BEAN_HEAL);
+                level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 1.0, this.getZ(), 3, 0.3, 0.4, 0.3, 0.0);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.utturi.healed", (int) this.getHealth(), (int) this.getMaxHealth()), true);
+                return InteractionResult.SUCCESS;
+            }
             if (this.isOwnedBy(player) && !this.isFull()) {
                 int n = player.isShiftKeyDown() ? Math.min(stack.getCount(), FULL_BEANS - this.entityData.get(DATA_BEANS)) : 1;
                 stack.consume(n, player);
@@ -194,6 +204,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     @Override
     public void aiStep() {
         super.aiStep();
+        this.slowRegen();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
         LivingEntity owner = this.getOwner();
         // 울타리 매듭에 끈으로 묶으면 '집 지키기': 앉은 채로 남는다. 끈이 끊어지거나 풀려도 따라오지 않는다(빈손 우클릭으로 일으키면 다시 따라온다).
@@ -219,6 +230,14 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_SADDLE.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
             break;
         }
+    }
+
+    /** 천천히 체력 회복: 전투 중(목표가 있거나 최근 5초 안에 맞음)에는 멈춘다. 평소 2초에 1, 앉아 있거나 가만히 있으면 2초에 4. */
+    private void slowRegen() {
+        if (this.level().isClientSide() || !this.isAlive() || this.getHealth() >= this.getMaxHealth() || this.tickCount % 40 != 0) return;
+        if (this.getTarget() != null || this.tickCount - this.getLastHurtByMobTimestamp() < 100) return;
+        boolean still = this.isOrderedToSit() || this.getDeltaMovement().horizontalDistanceSqr() < 1.0e-4;
+        this.heal(still ? 4.0f : 1.0f);
     }
 
     /** 말 등에 앉는 높이: 엉덩이(다리 길이 − 허벅지 두께)만큼 내려 앉힌다. 완전체는 키가 커진 만큼. */

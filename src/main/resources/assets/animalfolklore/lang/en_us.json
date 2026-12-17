@@ -1284,6 +1284,7 @@
   "tooltip.animalfolklore.garm_collar.0": "The collar of Hel's gate-hound. Always damp",
   "message.animalfolklore.utturi.tamed": "Utturi eats the beans and stands at your side",
   "message.animalfolklore.utturi.beans": "Bean armor: %s / %s",
+  "message.animalfolklore.utturi.healed": "Utturi health: %s / %s",
   "message.animalfolklore.utturi.full": "The bean armor is complete! Utturi becomes a full general",
   "message.animalfolklore.baekdaek.gift": "The baize hands you a thick bestiary",
   "message.animalfolklore.baekdaek.again": "The baize nods; it has already given you its book",
