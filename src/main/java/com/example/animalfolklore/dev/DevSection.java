@@ -286,6 +286,32 @@ public final class DevSection {
 
     static BlockPos raijuNest;
 
+    static final java.util.Map<String, BlockPos> DUELS = new java.util.LinkedHashMap<>();
+
+    /** 1:1 시험장: 돌바닥 41x41, 둘레 돌벽 12칸, 위는 열려 있다 (하피가 날아가 버리지 않게 벽을 높게). 물귀신은 한쪽에 물웅덩이. */
+    private static void buildArena(ServerLevel level, BlockPos c, boolean pool) {
+        for (int cx = (c.getX() - 24) >> 4; cx <= (c.getX() + 24) >> 4; cx++)
+            for (int cz = (c.getZ() - 24) >> 4; cz <= (c.getZ() + 24) >> 4; cz++) level.setChunkForced(cx, cz, true);
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        var water = net.minecraft.world.level.block.Blocks.WATER.defaultBlockState();
+        for (int dx = -21; dx <= 21; dx++) for (int dz = -21; dz <= 21; dz++) {
+            boolean wall = Math.abs(dx) == 21 || Math.abs(dz) == 21;
+            level.setBlock(c.offset(dx, 0, dz), stone, 2);
+            for (int dy = 1; dy <= 12; dy++) level.setBlock(c.offset(dx, dy, dz), wall ? stone : air, 2);
+        }
+        if (pool) {
+            for (int dx = 12; dx <= 18; dx++) for (int dz = -3; dz <= 3; dz++) {
+                level.setBlock(c.offset(dx, 0, dz), air, 2);
+                level.setBlock(c.offset(dx, -1, dz), air, 2);
+                level.setBlock(c.offset(dx, -2, dz), stone, 2);
+                level.setBlock(c.offset(dx, -1, dz), water, 2);
+                level.setBlock(c.offset(dx, 0, dz), water, 2);
+            }
+        }
+    }
+
+
     /** /affight start|shot <이름> — 라이주 둥지에서 대타와 라이주를 싸우게 하고 그 순간의 블록·몹을 남긴다. */
     private static void registerFight(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("affight")
@@ -309,6 +335,44 @@ public final class DevSection {
                     System.out.println("SMOKE fight start at " + nest.toShortString());
                     return 1;
                 }))
+                .then(Commands.literal("duel").then(Commands.argument("mob", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("z", IntegerArgumentType.integer()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    String id = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "mob");
+                    BlockPos center = new BlockPos(IntegerArgumentType.getInteger(c, "x"), 200, IntegerArgumentType.getInteger(c, "z"));
+                    var type = net.minecraft.world.entity.EntityType.byString("animalfolklore:" + id).orElse(null);
+                    if (type == null) { System.out.println("SMOKE duel unknown " + id); return 0; }
+                    buildArena(level, center, id.equals("water_ghost"));
+                    level.setDayTime(6000);
+                    var stand = com.example.animalfolklore.standin.StandInRegistry.STAND_IN.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    var e = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    if (stand == null || !(e instanceof net.minecraft.world.entity.Mob mob)) { System.out.println("SMOKE duel spawn failed " + id); return 0; }
+                    stand.snapTo(center.getX() - 8.5, center.getY() + 1, center.getZ() + 0.5, -90f, 0f);
+                    stand.setPersistenceRequired();
+                    mob.snapTo(center.getX() + 3.5, center.getY() + 1, center.getZ() + 0.5, 90f, 0f);
+                    mob.setPersistenceRequired();
+                    level.addFreshEntity(stand);
+                    level.addFreshEntity(mob);
+                    mob.setTarget(stand);
+                    stand.setTarget(mob);
+                    DUELS.put(id, center);
+                    System.out.println("SMOKE duel start " + id + " at " + center.toShortString());
+                    return 1;
+                })))))
+                .then(Commands.literal("duelhp").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    ServerLevel level = c.getSource().getServer().overworld();
+                    String name = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                    for (var en : DUELS.entrySet()) {
+                        var box = new net.minecraft.world.phys.AABB(en.getValue()).inflate(24, 14, 24).move(0, 7, 0);
+                        StringBuilder sb = new StringBuilder("SMOKE duel hp " + name + " " + en.getKey());
+                        for (var st : level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, box))
+                            sb.append(String.format(" | stand_in %.1f/%.1f abs %.1f alive %s", st.getHealth(), st.getMaxHealth(), st.getAbsorptionAmount(), st.isAlive()));
+                        for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box, m -> !(m instanceof com.example.animalfolklore.standin.StandInEntity)))
+                            sb.append(String.format(" | %s %.1f/%.1f", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath(), m.getHealth(), m.getMaxHealth()));
+                        System.out.println(sb);
+                    }
+                    return 1;
+                })))
                 .then(Commands.literal("hp").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
                     ServerLevel level = c.getSource().getServer().overworld();
                     String name = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
