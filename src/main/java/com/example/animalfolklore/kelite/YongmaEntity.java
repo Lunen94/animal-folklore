@@ -112,7 +112,7 @@ public class YongmaEntity extends AbstractHorse implements EliteVisual {
             } else if (owner != null && owner.level() == h.level() && !owner.isSpectator()) {
                 goal = owner;
                 double d = h.distanceToSqr(owner);
-                if (d > 40 * 40 && owner.onGround()) {
+                if (d > 40 * 40 && owner.onGround() && !u.isLeashed() && !u.isOrderedToSit()) {
                     h.getNavigation().stop();
                     h.teleportTo(owner.getX(), owner.getY(), owner.getZ());
                     this.lastGoal = null;

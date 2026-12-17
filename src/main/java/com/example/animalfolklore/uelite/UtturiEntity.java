@@ -105,7 +105,17 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                 return !UtturiEntity.this.isPassenger() && super.canContinueToUse();
             }
         });
-        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f));
+        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f) {
+            @Override
+            public boolean canUse() {   // 끈에 묶였거나 앉아 있으면 따라오지도, 순간이동해 오지도 않는다
+                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canContinueToUse();
+            }
+        });
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) {
             @Override
             public boolean canUse() {   // 길들인 뒤에는 혼자 돌아다니지 않고 주인 곁에 있는다
@@ -186,6 +196,12 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
         LivingEntity owner = this.getOwner();
+        // 울타리 매듭에 끈으로 묶으면 '집 지키기': 앉은 채로 남는다. 끈이 끊어지거나 풀려도 따라오지 않는다(빈손 우클릭으로 일으키면 다시 따라온다).
+        if (this.getLeashHolder() instanceof net.minecraft.world.entity.decoration.LeashFenceKnotEntity && !this.isOrderedToSit()) {
+            this.setOrderedToSit(true);
+            this.setTarget(null);
+        }
+        if (this.isOrderedToSit() && this.getVehicle() instanceof YongmaEntity) this.stopRiding();   // 앉으라 했으면 용마에서도 내린다
         if (this.getVehicle() instanceof YongmaEntity) {
             // 길 찾기·달리기는 용마(YongmaEntity.CarryUtturiGoal)가 맡는다. 우투리는 닿으면 휘두르기만.
             this.getNavigation().stop();
