@@ -59,6 +59,11 @@ public class StandInEntity extends PathfinderMob {
 
     /** 황금사과를 먹는 중인지 (먹는 동안은 방패를 내린다). */
     private boolean eatingNow;
+    /** 방패는 2초(40틱)마다 57% 확률로 들어서, 들어 올리는 지연을 빼면 실제로는 약 절반만 막는다 (사람이 타이밍을 놓치는 것처럼). */
+    private static final float SHIELD_RAISE_CHANCE = 0.57f;
+    private static final int SHIELD_WINDOW = 40;
+    private int shieldWindow;
+    private boolean shieldUp;
 
     private ItemStack enchanted(ItemStack stack, ResourceKey<Enchantment> key, int lvl) {
         var reg = this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
@@ -246,8 +251,13 @@ public class StandInEntity extends PathfinderMob {
         if (!off.is(Items.SHIELD)) return;
         LivingEntity t = this.getTarget();
         boolean want = t != null && t.isAlive() && this.distanceToSqr(t) < 64.0 && !this.eatingNow && !this.getMainHandItem().is(Items.BOW);
-        if (want && !this.isUsingItem()) this.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
-        else if (!want && this.isUsingItem() && this.getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) this.stopUsingItem();
+        if (want && --this.shieldWindow <= 0) {
+            this.shieldWindow = SHIELD_WINDOW;
+            this.shieldUp = this.random.nextFloat() < SHIELD_RAISE_CHANCE;
+        }
+        boolean raise = want && this.shieldUp;
+        if (raise && !this.isUsingItem()) this.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+        else if (!raise && this.isUsingItem() && this.getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) this.stopUsingItem();
     }
 
     @Override

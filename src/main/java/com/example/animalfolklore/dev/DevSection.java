@@ -366,6 +366,7 @@ public final class DevSection {
                         var box = new net.minecraft.world.phys.AABB(en.getValue()).inflate(24, 14, 24).move(0, 7, 0);
                         StringBuilder sb = new StringBuilder("SMOKE duel hp " + name + " " + en.getKey());
                         for (var st : level.getEntitiesOfClass(com.example.animalfolklore.standin.StandInEntity.class, box))
+                            sb.append(String.format(" | stand_in@%.1f,%.1f,%.1f target %s", st.getX(), st.getY(), st.getZ(), st.getTarget() == null ? "none" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(st.getTarget().getType()).getPath()));
                             sb.append(String.format(" | stand_in %.1f/%.1f abs %.1f alive %s armor %.0f tough %.0f off %s using %s slots %s/%s/%s/%s", st.getHealth(), st.getMaxHealth(), st.getAbsorptionAmount(), st.isAlive(),
                                     st.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR), st.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS),
                                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getOffhandItem().getItem()).getPath(), st.isBlocking(),
@@ -374,7 +375,12 @@ public final class DevSection {
                                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS).getItem()).getPath(),
                                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET).getItem()).getPath()));
                         for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box, m -> !(m instanceof com.example.animalfolklore.standin.StandInEntity)))
-                            sb.append(String.format(" | %s %.1f/%.1f", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath(), m.getHealth(), m.getMaxHealth()));
+                            {
+                                sb.append(String.format(" | %s %.1f/%.1f", net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath(), m.getHealth(), m.getMaxHealth()));
+                                var tg = m.getTarget();
+                                sb.append(String.format(" {at %.1f,%.1f,%.1f target %s navDone %s fire %s}", m.getX(), m.getY(), m.getZ(),
+                                        tg == null ? "none" : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(tg.getType()).getPath(), m.getNavigation().isDone(), m.isOnFire()));
+                            }
                         for (var g : level.getEntitiesOfClass(com.example.animalfolklore.entity.WaterGhostEntity.class, box))
                             sb.append(String.format(" [clinging %s gripDamage %.1f]", g.isClinging(), g.getGripDamage()));
                         System.out.println(sb);
