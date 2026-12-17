@@ -39,7 +39,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * 대타 (시험용): 크리에이티브로 구경할 때 서바이벌 플레이어 대신 "사람이 있다"는 판정을 내 주는 허수아비 전사.
  * 2026-12-17부터 "스티브"에 맞췄다: 체력 30, 다이아 투구·갑옷·바지·신발(보호 IV·내구성 III), 날카로움 V·내구성 III 다이아 검,
- * 무한·힘 V 활, 왼손에 무한 황금사과(체력 10 이하면 먹는다). 6블록보다 멀고 24블록 안에서 눈에 보이면 활(풀 차지, 1초에 한 발), 가까우면 검으로 싸운다.
+ * 무한·힘 V 활, 왼손에 내구성 III 방패(8블록 안이면 든다), 체력 10 이하면 무한 황금사과를 먹는다. 6블록보다 멀고 24블록 안에서 눈에 보이면 활(풀 차지, 1초에 한 발), 가까우면 검으로 싸운다.
  * <ul>
  *   <li>중간보스 자리(사방신 제단·둥지 돌·사흉 보금자리)와 사방신이 나오는 곳(분화구·물 빠진 방·산신각·정자)이 이 대타도 사람으로 센다.</li>
  *   <li>제자리에 서 있다가 둘레 16블록의 적대 몹에게 덤빈다. 맞으면 맞받아친다. 사라지지 않는다.</li>
@@ -57,6 +57,9 @@ public class StandInEntity extends PathfinderMob {
 
     // ------------------------------------------------------------------ 스티브 장비 (다이아 보호 IV · 날카 V 검 · 무한 힘 V 활)
 
+    /** 황금사과를 먹는 중인지 (먹는 동안은 방패를 내린다). */
+    private boolean eatingNow;
+
     private ItemStack enchanted(ItemStack stack, ResourceKey<Enchantment> key, int lvl) {
         var reg = this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         stack.enchant(reg.getOrThrow(key), lvl);
@@ -71,6 +74,10 @@ public class StandInEntity extends PathfinderMob {
         return enchanted(enchanted(new ItemStack(Items.DIAMOND_SWORD), Enchantments.SHARPNESS, 5), Enchantments.UNBREAKING, 3);
     }
 
+    private ItemStack shield() {
+        return enchanted(new ItemStack(Items.SHIELD), Enchantments.UNBREAKING, 3);
+    }
+
     private ItemStack bow() {
         return enchanted(enchanted(new ItemStack(Items.BOW), Enchantments.POWER, 5), Enchantments.INFINITY, 1);
     }
@@ -81,7 +88,7 @@ public class StandInEntity extends PathfinderMob {
         this.setItemSlot(EquipmentSlot.LEGS, armor(Items.DIAMOND_LEGGINGS));
         this.setItemSlot(EquipmentSlot.FEET, armor(Items.DIAMOND_BOOTS));
         this.setItemSlot(EquipmentSlot.MAINHAND, sword());
-        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.GOLDEN_APPLE));   // 무한 황금사과 (먹어도 줄지 않는다)
+        this.setItemSlot(EquipmentSlot.OFFHAND, shield());   // 방패 (내구성 III). 황금사과는 무한이라 먹을 때만 주 손에 든다.
         for (EquipmentSlot slot : EquipmentSlot.values()) this.setDropChance(slot, 0.0f);   // 시험용: 장비를 떨구지 않는다
     }
 
@@ -111,10 +118,23 @@ public class StandInEntity extends PathfinderMob {
             return this.eating > 0;
         }
 
+        private ItemStack prevMain = ItemStack.EMPTY;
+
         @Override
         public void start() {
             this.eating = 32;
             this.me.getNavigation().stop();
+            if (this.me.isUsingItem()) this.me.stopUsingItem();
+            this.me.eatingNow = true;
+            this.prevMain = this.me.getMainHandItem().copy();
+            this.me.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_APPLE));
+        }
+
+        @Override
+        public void stop() {
+            this.me.eatingNow = false;
+            if (!this.prevMain.isEmpty()) this.me.setItemSlot(EquipmentSlot.MAINHAND, this.prevMain);
+            this.prevMain = ItemStack.EMPTY;
         }
 
         @Override
@@ -216,9 +236,24 @@ public class StandInEntity extends PathfinderMob {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false, (t, l) -> t instanceof Enemy && !com.example.animalfolklore.entity.Allies.tamedMonster(t) && t.distanceTo(this) < 16));
     }
 
+    /** 상대가 8블록 안이고 활을 들지 않았으며 먹는 중이 아니면 왼손 방패를 든다. 방패가 부서지면 새 방패를 꺼낸다(예비 방패). */
+    private void shieldTick() {
+        ItemStack off = this.getOffhandItem();
+        if (off.isEmpty()) {
+            if (this.tickCount % 100 == 0) this.setItemSlot(EquipmentSlot.OFFHAND, shield());
+            return;
+        }
+        if (!off.is(Items.SHIELD)) return;
+        LivingEntity t = this.getTarget();
+        boolean want = t != null && t.isAlive() && this.distanceToSqr(t) < 64.0 && !this.eatingNow && !this.getMainHandItem().is(Items.BOW);
+        if (want && !this.isUsingItem()) this.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+        else if (!want && this.isUsingItem() && this.getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND) this.stopUsingItem();
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide()) this.shieldTick();
         // 둘레 적대 몹이 상대가 없거나 크리에이티브 플레이어만 보고 있으면 대타를 노리게 한다 (플레이어 대신 맞아 준다)
         if (this.level() instanceof ServerLevel level && this.tickCount % 20 == 3) {
             for (Mob m : level.getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(24.0), e -> e instanceof net.minecraft.world.entity.monster.Enemy && e.isAlive() && e != this)) {
