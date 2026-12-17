@@ -54,10 +54,10 @@ public class JangsanbeomEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 200.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 22.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.38)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ATTACK_DAMAGE, 56.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.0);

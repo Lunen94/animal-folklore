@@ -96,10 +96,10 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 600.0)
-                .add(Attributes.ARMOR, 14.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 24.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.1)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.ATTACK_DAMAGE, 35.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0);
     }
@@ -353,7 +353,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 if (t == 8) {
                     level.playSound(null, head.x, head.y, head.z, SoundEvents.TURTLE_EGG_CRACK, SoundSource.HOSTILE, 3.0f, 0.4f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(head, head).inflate(3.5), this::isFoe)) {
-                        e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f);
+                        e.hurtServer(level, this.damageSources().mobAttack(this), 35.0f);
                     }
                 }
             }
@@ -379,7 +379,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                     e.push(pull.x, pull.y * 0.5, pull.z);
                     e.hurtMarked = true;
                     if (e instanceof LivingEntity le && rel.length() < 3.0 && this.isFoe(le) && t % 10 == 0) {
-                        le.hurtServer(level, this.damageSources().mobAttack(this), 16.0f);
+                        le.hurtServer(level, this.damageSources().mobAttack(this), 40.0f);
                     }
                 }
             }
@@ -392,7 +392,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BIG_DRIPLEAF_TILT_DOWN, SoundSource.HOSTILE, 3.0f, 0.5f);
                 for (LivingEntity e : this.foes(level, 14)) {
                     if (e.distanceTo(this) > 14 + this.getBbWidth() / 2) continue;
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f)) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 15.0f)) {
                         e.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
                         e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
                     }
@@ -495,7 +495,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
             level.sendParticles(ParticleTypes.SPLASH, g.x, g.y + 2, g.z, 80, 0.8, 3.0, 0.8, 0.4);
             level.playSound(null, g.x, g.y, g.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.0f, 0.5f);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(g, g).inflate(1.6, 3, 1.6), this::isFoe)) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+                e.hurtServer(level, this.damageSources().mobAttack(this), 15.0f);
                 e.setDeltaMovement(e.getDeltaMovement().x * 0.3, 1.7, e.getDeltaMovement().z * 0.3);
                 e.hurtMarked = true;
             }

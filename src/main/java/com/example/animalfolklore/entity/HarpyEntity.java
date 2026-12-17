@@ -46,7 +46,7 @@ public class HarpyEntity extends Monster {
     public static final ResourceKey<DamageType> GALE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("harpy_gale"));
     public static final int WANDER = 0, CIRCLE = 1, GUST = 2, DIVE = 3, CLIMB = 4;
-    private static final float GUST_DAMAGE = 9.0f, DIVE_DAMAGE = 16.0f;
+    private static final float GUST_DAMAGE = 25.0f, DIVE_DAMAGE = 45.0f;
     private static final double GUST_SPEED = 1.4, GUST_RANGE = 32.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(HarpyEntity.class, EntityDataSerializers.INT);
 
@@ -68,11 +68,11 @@ public class HarpyEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 230.0)
-                .add(Attributes.ARMOR, 14.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 24.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.FLYING_SPEED, 0.6)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ATTACK_DAMAGE, 45.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0);
     }

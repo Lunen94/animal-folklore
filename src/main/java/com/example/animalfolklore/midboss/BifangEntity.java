@@ -98,7 +98,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
     }
 
     public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
-    private static final float PATCH_DAMAGE = 4.0f, BREATH_DAMAGE = 4.0f, STOMP_DAMAGE = 14.0f;
+    private static final float PATCH_DAMAGE = 10.0f, BREATH_DAMAGE = 10.0f, STOMP_DAMAGE = 35.0f;
     private static final double BREATH_RANGE = 18.0, STOMP_RADIUS = 8.0, WAKE_RANGE = 22.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(BifangEntity.class, EntityDataSerializers.INT);
 
@@ -130,11 +130,11 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 520.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 22.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.FLYING_SPEED, 0.6)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 30.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.SCALE, 2.1);   // 배만 한 거인
@@ -365,7 +365,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                     level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(0.5), this.getZ(), 8, 1.5, 0.5, 1.5, 0.02);
                     if (!this.diveHit && this.getBoundingBox().inflate(0.8 * this.reach()).intersects(target.getBoundingBox())) {
                         this.diveHit = true;
-                        if (target.hurtServer(level, this.fire(level), 12.0f)) target.igniteForSeconds(4.0f);
+                        if (target.hurtServer(level, this.fire(level), 30.0f)) target.igniteForSeconds(4.0f);
                     }
                 }
                 if (this.stateTicks >= 44 || (this.stateTicks > 12 && this.horizontalCollision)) this.setState(CLIMB);
@@ -392,7 +392,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                         for (int h = 0; h < 8; h++) level.sendParticles(ParticleTypes.FLAME, p.x, p.y + h, p.z, 12, 0.5, 0.4, 0.5, 0.05);
                         level.sendParticles(ParticleTypes.LAVA, p.x, p.y + 1, p.z, 6, 0.4, 0.4, 0.4, 0.0);
                         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p.x - 1.5, p.y - 0.5, p.z - 1.5, p.x + 1.5, p.y + 6, p.z + 1.5), e -> e != this && e.isAlive())) {
-                            if (e.hurtServer(level, this.fire(level), 12.0f)) {
+                            if (e.hurtServer(level, this.fire(level), 30.0f)) {
                                 e.igniteForSeconds(4.0f);
                                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
                                 e.hurtMarked = true;

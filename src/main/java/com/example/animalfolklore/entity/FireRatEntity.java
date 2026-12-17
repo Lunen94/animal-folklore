@@ -49,10 +49,10 @@ public class FireRatEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 170.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 22.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 42.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.SCALE, 2.15); // 키 약 1.5블록 (250kg짜리 쥐)

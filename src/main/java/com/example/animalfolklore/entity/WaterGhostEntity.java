@@ -52,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
 public class WaterGhostEntity extends Monster {
     public static final ResourceKey<DamageType> GRIP_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("drowning_grip"));
-    private static final float GRIP_AMOUNT = 3.0f;
+    private static final float GRIP_AMOUNT = 12.0f;
     private static final int GRIP_INTERVAL = 10;
     private static final int GRIP_MAX_TICKS = 160;
     private static final float BREAK_DAMAGE = 30.0f;
@@ -75,10 +75,10 @@ public class WaterGhostEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 170.0)
-                .add(Attributes.ARMOR, 8.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
+                .add(Attributes.ARMOR, 16.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)
+                .add(Attributes.ATTACK_DAMAGE, 24.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.STEP_HEIGHT, 1.0);

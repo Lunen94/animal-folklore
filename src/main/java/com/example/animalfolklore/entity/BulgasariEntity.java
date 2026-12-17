@@ -75,10 +75,10 @@ public class BulgasariEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 160.0)
-                .add(Attributes.ARMOR, 12.0)                // 쇠바늘 털
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 22.0)                // 쇠바늘 털
+                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.22)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.ATTACK_DAMAGE, 49.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 20.0);
@@ -136,8 +136,8 @@ public class BulgasariEntity extends Monster {
         double growth = Math.min(this.ironEaten, MAX_IRON) / (double) MAX_IRON; // 0~1
         setBase(Attributes.SCALE, 1.0 + growth);
         setBase(Attributes.MAX_HEALTH, 160.0 + growth * 80.0);  // 최대 240
-        setBase(Attributes.ARMOR, 12.0 + growth * 6.0);         // 최대 18
-        setBase(Attributes.ATTACK_DAMAGE, 14.0 + growth * 7.0); // 최대 21
+        setBase(Attributes.ARMOR, 22.0 + growth * 4.0);         // 최대 26
+        setBase(Attributes.ATTACK_DAMAGE, 49.0 + growth * 24.5); // 최대 73.5
         if (heal) {
             this.heal(4.0f);
         }

@@ -78,9 +78,9 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         return Math.max(1.0, this.getScale() / 4.0);
     }
     private static final double WAKE_RANGE = 12.0;
-    private static final float BOLT_DAMAGE = 12.0f;
+    private static final float BOLT_DAMAGE = 30.0f;
     private static final int EVOLVE_AFTER = 200;
-    private static final float CHARGE_AMOUNT = 18.0f;
+    private static final float CHARGE_AMOUNT = 45.0f;
     private static final float DODGE_CHANCE = 0.4f;
     private static final EntityDimensions WOLF_SIZE = EntityDimensions.scalable(1.0f, 1.05f).withEyeHeight(0.85f);
 
@@ -111,10 +111,10 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 420.0)
-                .add(Attributes.ARMOR, 12.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.ARMOR, 22.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.4)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 30.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
@@ -368,7 +368,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
             Vec3 to = hit.position().subtract(this.position()).multiply(1, 0, 1);
             if (to.length() > 7.0 || fwd.dot(to.normalize()) >= 0.3) continue;
-            if (hit.hurtServer(level, this.bolt(level), 10.0f)) hit.knockback(1.5, this.getX() - hit.getX(), this.getZ() - hit.getZ());
+            if (hit.hurtServer(level, this.bolt(level), 25.0f)) hit.knockback(1.5, this.getX() - hit.getX(), this.getZ() - hit.getZ());
         }
     }
 
@@ -381,7 +381,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         }
         level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0, 0, 0, 0);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
-            if (hit.distanceTo(this) < 6.0 * this.reach() && hit.hurtServer(level, this.bolt(level), 10.0f)) ParalysisEffect.addStack(level, hit);
+            if (hit.distanceTo(this) < 6.0 * this.reach() && hit.hurtServer(level, this.bolt(level), 25.0f)) ParalysisEffect.addStack(level, hit);
         }
     }
 
@@ -424,7 +424,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         }
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.dropAt.x, this.dropAt.y, this.dropAt.z, 1, 0, 0, 0, 0);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
-            if (hit.distanceTo(this) < 3.5 * this.reach() && hit.hurtServer(level, this.bolt(level), 16.0f)) {
+            if (hit.distanceTo(this) < 3.5 * this.reach() && hit.hurtServer(level, this.bolt(level), 40.0f)) {
                 ParalysisEffect.addStack(level, hit);
                 ParalysisEffect.addStack(level, hit);
             }
@@ -459,7 +459,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         }
         DamageSource burst = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(CHARGE_DAMAGE), this);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && e.isAlive())) {
-            if (hit.distanceTo(this) < 8.0 * this.reach() && hit.hurtServer(level, burst, 10.0f)) {
+            if (hit.distanceTo(this) < 8.0 * this.reach() && hit.hurtServer(level, burst, 25.0f)) {
                 ParalysisEffect.addStack(level, hit);
             }
         }

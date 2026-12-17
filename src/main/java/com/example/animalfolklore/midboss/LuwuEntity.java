@@ -98,7 +98,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
 
     public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
     private static final double WAKE_RANGE = 24.0, TAIL_RADIUS = 7.5, POUNCE_RADIUS = 4.0;
-    private static final float POUNCE_DAMAGE = 18.0f, TAIL_DAMAGE = 12.0f, BLADE_DAMAGE = 14.0f, ROAR_DAMAGE = 4.0f;
+    private static final float POUNCE_DAMAGE = 32.0f, TAIL_DAMAGE = 22.0f, BLADE_DAMAGE = 25.0f, ROAR_DAMAGE = 7.0f;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(LuwuEntity.class, EntityDataSerializers.INT);
 
     private record Blade(Vec3 pos) {}
@@ -119,10 +119,10 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 620.0)
-                .add(Attributes.ARMOR, 18.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 10.0)
+                .add(Attributes.ARMOR, 26.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 14.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 16.0)
+                .add(Attributes.ATTACK_DAMAGE, 29.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
