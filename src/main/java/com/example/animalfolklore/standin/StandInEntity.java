@@ -9,6 +9,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -37,7 +39,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * 대타 (시험용): 크리에이티브로 구경할 때 서바이벌 플레이어 대신 "사람이 있다"는 판정을 내 주는 허수아비 전사.
  * 2026-12-17부터 "스티브"에 맞췄다: 체력 30, 다이아 투구·갑옷·바지·신발(보호 IV·내구성 III), 날카로움 V·내구성 III 다이아 검,
- * 무한·힘 V 활. 6블록보다 멀고 24블록 안에서 눈에 보이면 활(풀 차지, 1초에 한 발), 가까우면 검으로 싸운다.
+ * 무한·힘 V 활, 왼손에 무한 황금사과(체력 10 이하면 먹는다). 6블록보다 멀고 24블록 안에서 눈에 보이면 활(풀 차지, 1초에 한 발), 가까우면 검으로 싸운다.
  * <ul>
  *   <li>중간보스 자리(사방신 제단·둥지 돌·사흉 보금자리)와 사방신이 나오는 곳(분화구·물 빠진 방·산신각·정자)이 이 대타도 사람으로 센다.</li>
  *   <li>제자리에 서 있다가 둘레 16블록의 적대 몹에게 덤빈다. 맞으면 맞받아친다. 사라지지 않는다.</li>
@@ -79,6 +81,7 @@ public class StandInEntity extends PathfinderMob {
         this.setItemSlot(EquipmentSlot.LEGS, armor(Items.DIAMOND_LEGGINGS));
         this.setItemSlot(EquipmentSlot.FEET, armor(Items.DIAMOND_BOOTS));
         this.setItemSlot(EquipmentSlot.MAINHAND, sword());
+        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.GOLDEN_APPLE));   // 무한 황금사과 (먹어도 줄지 않는다)
         for (EquipmentSlot slot : EquipmentSlot.values()) this.setDropChance(slot, 0.0f);   // 시험용: 장비를 떨구지 않는다
     }
 
@@ -86,6 +89,47 @@ public class StandInEntity extends PathfinderMob {
         boolean has = this.getMainHandItem().is(Items.BOW);
         if (bow && !has) this.setItemSlot(EquipmentSlot.MAINHAND, bow());
         else if (!bow && has) this.setItemSlot(EquipmentSlot.MAINHAND, sword());
+    }
+
+    /** 체력 10 이하면 황금사과를 먹는다 (1.6초, 그동안은 싸우지 못한다): 재생 II 5초 + 흡수 I. 사과는 무한이라 줄지 않는다. */
+    private static final class EatAppleGoal extends Goal {
+        private final StandInEntity me;
+        private int eating;
+
+        EatAppleGoal(StandInEntity me) {
+            this.me = me;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.me.getHealth() <= 10.0f && this.me.isAlive();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.eating > 0;
+        }
+
+        @Override
+        public void start() {
+            this.eating = 32;
+            this.me.getNavigation().stop();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (this.eating % 4 == 0) this.me.playSound(SoundEvents.GENERIC_EAT.value(), 0.8f, 1.0f);
+            if (--this.eating > 0) return;
+            this.me.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+            this.me.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 0));
+            this.me.playSound(SoundEvents.PLAYER_BURP, 0.6f, 1.0f);
+        }
     }
 
     /** 먼 거리에서 활을 쏜다: 풀 차지(화살 속도 3.0) 치명타 화살, 무한이라 화살은 줄지 않고 주울 수도 없다. */
@@ -163,6 +207,7 @@ public class StandInEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(0, new EatAppleGoal(this));
         this.goalSelector.addGoal(1, new BowGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, true));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0f));
