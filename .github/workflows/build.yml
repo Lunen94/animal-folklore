@@ -63,14 +63,19 @@ jobs:
           printf "affight hp t5\nschedule function smoke:rf11 300t\n" > $SP/data/smoke/function/rf10.mcfunction
           printf "affight hp t6\nschedule function smoke:rf12 300t\n" > $SP/data/smoke/function/rf11.mcfunction
           printf "affight hp t7\nschedule function smoke:rf13 300t\n" > $SP/data/smoke/function/rf12.mcfunction
-          printf "affight hp t8\nsay SMOKE fight done\n" > $SP/data/smoke/function/rf13.mcfunction
+          printf "affight hp t8\nschedule function smoke:rf14 300t\n" > $SP/data/smoke/function/rf13.mcfunction
+          printf "affight hp t9\nschedule function smoke:rf15 300t\n" > $SP/data/smoke/function/rf14.mcfunction
+          printf "affight hp t10\nschedule function smoke:rf16 300t\n" > $SP/data/smoke/function/rf15.mcfunction
+          printf "affight hp t11\nschedule function smoke:rf17 300t\n" > $SP/data/smoke/function/rf16.mcfunction
+          printf "affight hp t12\nschedule function smoke:rf18 300t\n" > $SP/data/smoke/function/rf17.mcfunction
+          printf "affight hp t13\nsay SMOKE fight done\n" > $SP/data/smoke/function/rf18.mcfunction
           nohup ./gradlew runServer --no-daemon < /dev/null > server.log 2>&1 &
           for i in $(seq 1 150); do
             sleep 4
             if grep -q "Done (" server.log; then echo "server started"; break; fi
             if grep -qE "Crash report|Failed to start|BUILD FAILED" server.log; then echo "server failed"; break; fi
           done
-          for i in $(seq 1 160); do sleep 3; if grep -q "SMOKE qilin done" server.log && grep -q "SMOKE ns done" server.log && grep -q "SMOKE fight done" server.log; then sleep 3; break; fi; done
+          for i in $(seq 1 220); do sleep 3; if grep -q "SMOKE qilin done" server.log && grep -q "SMOKE ns done" server.log && grep -q "SMOKE fight done" server.log; then sleep 3; break; fi; done
           grep -n "SMOKE" server.log || echo "no smoke output"
           pkill -f java || true
           sleep 3
