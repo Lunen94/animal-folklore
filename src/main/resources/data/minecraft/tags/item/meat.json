@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:glyptodon_meat",
+    "animalfolklore:cooked_glyptodon_meat",
+    "animalfolklore:steller_meat",
+    "animalfolklore:cooked_steller_meat",
+    "animalfolklore:mammoth_meat",
+    "animalfolklore:cooked_mammoth_meat",
+    "animalfolklore:aurochs_beef",
+    "animalfolklore:cooked_aurochs_beef",
+    "animalfolklore:entelodon_pork",
+    "animalfolklore:cooked_entelodon_pork",
+    "animalfolklore:elk_venison",
+    "animalfolklore:cooked_elk_venison",
+    "animalfolklore:moa_meat",
+    "animalfolklore:cooked_moa_meat",
+    "animalfolklore:dodo_meat",
+    "animalfolklore:cooked_dodo_meat"
+  ]
+}
