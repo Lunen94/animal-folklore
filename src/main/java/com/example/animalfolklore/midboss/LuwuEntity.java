@@ -98,7 +98,19 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
 
     public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
     private static final double WAKE_RANGE = 24.0, TAIL_RADIUS = 7.5, POUNCE_RADIUS = 4.0;
-    private static final float POUNCE_DAMAGE = 32.0f, TAIL_DAMAGE = 22.0f, BLADE_DAMAGE = 25.0f, ROAR_DAMAGE = 7.0f;
+    // 기본 공격 22: 약패턴 = 11, 덮치기 = 큰 패턴 ×1.6, 아홉 경계 칼날 = 큰 패턴 ×1.3
+    private static final float POUNCE_DAMAGE = 35.0f, TAIL_DAMAGE = 11.0f, BLADE_DAMAGE = 28.0f, ROAR_DAMAGE = 11.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 6);
+    /** 발악: 곤륜의 심판 — 아홉 꼬리 소용돌이 (체력 40%, 8초 전조, 반칸형). 아홉 줄 쇠 문양 사이 틈이나 2칸 위는 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.luwu.0", 0.4f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 28)
+            .onTick((l, b, left, total) -> { if (left % 4 == 0) com.example.animalfolklore.combat.Desperation.drawRadial(l, this.desperationRef(), 9, 28, new net.minecraft.core.particles.DustParticleOptions(0xB0B0C0, 1.6f)); });
+    {
+        this.desperation.safe(com.example.animalfolklore.combat.Desperation.radialGap(this.desperation, 9, 9).or(com.example.animalfolklore.combat.Desperation.high(this.desperation, 2)));
+    }
+
+    private com.example.animalfolklore.combat.Desperation desperationRef() {
+        return this.desperation;
+    }
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(LuwuEntity.class, EntityDataSerializers.INT);
 
     private record Blade(Vec3 pos) {}
@@ -245,6 +257,10 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             return;
         }
         this.idleTicks = 0;
+        if (this.desperation.tick(level, this)) {
+            if (this.getState() != PROWL) this.setState(PROWL);
+            return;
+        }
         switch (this.getState()) {
             case WAKE -> {
                 this.getNavigation().stop();
@@ -334,19 +350,25 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
         if (this.skillCooldown > 0) return;
         double d = this.distanceTo(target);
         boolean see = this.hasLineOfSight(target);
-        if (this.kunlunCooldown <= 0 && see && d < 16.0 && d > 4.0) {
+        boolean big = this.bigGate.ready(this.tickCount);
+        if (big && this.kunlunCooldown <= 0 && see && d < 16.0 && d > 4.0) {   // 곤륜의 포효 → 덮치기 (큰 패턴)
             this.kunlunCooldown = this.phaseTwo() ? 260 : 360;
+            this.bigGate.bigUsed(this.tickCount);
             this.setState(KUNLUN);
-        } else if (this.roarCooldown <= 0 && d < 14.0) {
-            this.roarCooldown = this.phaseTwo() ? 260 : 400;
+        } else if (big && see && d < 24.0 && this.random.nextFloat() < 0.4f) {   // 아홉 경계 칼날 (큰 패턴)
+            this.bigGate.bigUsed(this.tickCount);
+            this.setState(BOUNDARY);
+        } else if (big && see && d > 6.0 && d < 18.0) {   // 덮치기 (큰 패턴)
+            this.bigGate.bigUsed(this.tickCount);
+            this.setState(POUNCE_WIND);
+        } else if (this.roarCooldown <= 0 && d < 14.0) {   // 천제의 문지기 (약패턴)
+            this.roarCooldown = this.phaseTwo() ? 160 : 240;
+            this.bigGate.weakUsed();
             this.setState(ROAR);
-        } else if (d < TAIL_RADIUS - 1.0 && this.random.nextFloat() < 0.6f) {
+        } else if (d < TAIL_RADIUS - 1.0) {   // 아홉 꼬리 휘두르기 (약패턴)
+            this.bigGate.weakUsed();
             this.setState(TAIL_WIND);
             this.playSound(ModSounds.WHITE_TIGER_GROWL.get(), 2.0f, 0.8f);
-        } else if (see && d < 24.0 && this.random.nextFloat() < 0.4f) {
-            this.setState(BOUNDARY);
-        } else if (see && d > 6.0 && d < 18.0) {
-            this.setState(POUNCE_WIND);
         } else {
             this.skillCooldown = 20;   // 걸어서 다가간다
         }

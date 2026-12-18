@@ -224,6 +224,17 @@ public final class Desperation {
         };
     }
 
+    /** 근처 r 칸 안에 이름에 word 가 든 블록 (예: lightning_rod — 녹슨·밀랍 칠한 것까지) */
+    public static Safe nearNamed(String word, int r) {
+        return (l, b, e) -> {
+            BlockPos c = e.blockPosition();
+            for (BlockPos p : BlockPos.betweenClosed(c.offset(-r, -r, -r), c.offset(r, r, r))) {
+                if (!l.getBlockState(p).isAir() && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).getPath().contains(word)) return true;
+            }
+            return false;
+        };
+    }
+
     /** 근처 r 칸 안에 불·용암 */
     public static Safe nearHeat(int r) {
         return (l, b, e) -> {
@@ -252,5 +263,47 @@ public final class Desperation {
             for (Vec3 s : d.safeSpots) if (Math.hypot(e.getX() - s.x, e.getZ() - s.z) <= d.safeSpotRadius) return true;
             return false;
         };
+    }
+
+    /** 보스 둘레 n 줄의 방사선(위험) — 줄 사이 틈은 안전. halfDeg = 줄 반쪽 너비(도) */
+    public static Safe radialGap(Desperation d, int n, double halfDeg) {
+        return (l, b, e) -> {
+            double a = Math.toDegrees(Math.atan2(e.getZ() - d.origin.z, e.getX() - d.origin.x));
+            double step = 360.0 / n;
+            double off = ((a % step) + step) % step;
+            return Math.min(off, step - off) > halfDeg;
+        };
+    }
+
+    /** 방사선 전조 그리기 */
+    public static void drawRadial(ServerLevel level, Desperation d, int n, double len, ParticleOptions p) {
+        for (int i = 0; i < n; i++) {
+            double a = Math.toRadians(i * 360.0 / n);
+            for (double r = 1; r <= len; r += 1.0) {
+                level.sendParticles(p, d.origin.x + Math.cos(a) * r, d.origin.y + 0.2, d.origin.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    /** 무작위 안전 원 n 개를 고른다 (보스로부터 minR~maxR, 지면 높이) */
+    public void pickSpots(ServerLevel level, Mob boss, int n, double minR, double maxR, double spotR) {
+        this.safeSpots.clear();
+        this.safeSpotRadius = spotR;
+        for (int i = 0; i < n; i++) {
+            double a = boss.getRandom().nextDouble() * Math.PI * 2, r = minR + boss.getRandom().nextDouble() * (maxR - minR);
+            double x = this.origin.x + Math.cos(a) * r, z = this.origin.z + Math.sin(a) * r;
+            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+            if (Math.abs(y - this.origin.y) > 6) y = (int) Math.floor(this.origin.y);
+            this.safeSpots.add(new Vec3(x, y, z));
+        }
+    }
+
+    /** 원 그리기 (전조용) */
+    public static void drawCircle(ServerLevel level, Vec3 c, double r, ParticleOptions p) {
+        int n = (int) Math.max(12, r * 4);
+        for (int i = 0; i < n; i++) {
+            double a = i * Math.PI * 2 / n;
+            level.sendParticles(p, c.x + Math.cos(a) * r, c.y + 0.2, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
+        }
     }
 }

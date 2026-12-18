@@ -114,12 +114,23 @@ public class HaetaeEntity extends PathfinderMob {
     private static final int AMBUSH_WINDUP = 15;              // 0.75초 동안 기운을 모은다 (예고)
     private static final double AMBUSH_MIN_DIST = 3.0;
     private static final double AMBUSH_MAX_DIST = 24.0;
-    private static final float IMPALE_DAMAGE = 24.0f;
+    private static final float IMPALE_DAMAGE = 27.0f;   // 순간이동 기습 = 큰 패턴 (기본 18 ×1.5)
+    final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 시비 가리기 — 심판의 뿔 (체력 30%, 5초, 반칸형). 흰 안전 원 다섯 곳 안은 무사, 마을 주민·골렘은 해치지 않음 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.haetae.0", 0.3f, 5, com.example.animalfolklore.combat.Desperation.Kind.HALF, 24)
+            .onStart((l, b, left, total) -> this.desperationSpots(l));
+    {
+        this.desperation.safe(com.example.animalfolklore.combat.Desperation.inSpots(this.desperation).or((l, b, e) -> e.getType().is(PROTECTS)));
+    }
+
+    private void desperationSpots(ServerLevel l) {
+        this.desperation.pickSpots(l, this, 5, 4, 18, 2.0);
+    }
 
     // ---- 뿔 꿰기 + 할퀴기 ----
     private static final int PIN_TICKS = 60;                  // 3초 동안 붙잡는다
     private static final int CLAW_INTERVAL = 10;              // 0.5초마다 할퀴기
-    private static final float CLAW_DAMAGE = 7.0f;
+    private static final float CLAW_DAMAGE = 9.0f;   // 약패턴 (기본 18의 절반)
     private static final float PIN_BREAK_DAMAGE = 40.0f;      // 붙잡힌 동안 이만큼 때리면 풀려난다
 
     private final WallLeaper wallLeaper = new WallLeaper(4, 2);
@@ -265,6 +276,7 @@ public class HaetaeEntity extends PathfinderMob {
         if (this.tickCount % 100 == 0) {
             this.extinguishNearbyFires(serverLevel);
         }
+        if (!this.isStatue() && !this.isCompanion() && this.getTarget() != null && this.desperation.tick(serverLevel, this)) return;
         if (!this.isStatue()) {
             this.calmTicks = this.getTarget() == null ? this.calmTicks + 1 : 0;
             if (this.ambushCooldown > 0) {
@@ -437,6 +449,7 @@ public class HaetaeEntity extends PathfinderMob {
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
         if (hit) {
+            this.bigGate.weakUsed();
             this.playSound(SoundEvents.RAVAGER_ATTACK, 1.0f, 1.2f);
         }
         return hit;
@@ -888,7 +901,7 @@ public class HaetaeEntity extends PathfinderMob {
         @Override
         public boolean canUse() {
             LivingEntity target = haetae.getTarget();
-            if (target == null || !target.isAlive() || haetae.ambushCooldown > 0 || haetae.pinned != null) {
+            if (target == null || !target.isAlive() || haetae.ambushCooldown > 0 || haetae.pinned != null || !haetae.bigGate.ready(haetae.tickCount)) {
                 return false;
             }
             double dist = haetae.distanceTo(target);
@@ -943,6 +956,7 @@ public class HaetaeEntity extends PathfinderMob {
                     haetae.startPin(target);
                 }
                 haetae.ambushCooldown = AMBUSH_COOLDOWN;
+                haetae.bigGate.bigUsed(haetae.tickCount);
             } else {
                 haetae.ambushCooldown = 40; // 뒤에 설 자리가 없었다: 2초 뒤 다시 노린다
             }

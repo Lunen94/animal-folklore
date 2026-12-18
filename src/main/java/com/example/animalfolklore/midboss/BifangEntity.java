@@ -98,7 +98,17 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
     }
 
     public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
-    private static final float PATCH_DAMAGE = 10.0f, BREATH_DAMAGE = 10.0f, STOMP_DAMAGE = 35.0f;
+    // 기본 공격 18: 약패턴 = 9, 외발 내려찍기 = 큰 패턴 ×1.5
+    private static final float PATCH_DAMAGE = 9.0f, BREATH_DAMAGE = 9.0f, STOMP_DAMAGE = 27.0f, WEAK_FIRE = 9.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 6);
+    /** 발악: 화재 징조 — 불새의 대화재 (체력 40%, 7초, 전멸형). 물 칸에 서거나 화염 저항이면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.bifang.0", 0.4f, 7, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .safe(com.example.animalfolklore.combat.Desperation.inWater().or(com.example.animalfolklore.combat.Desperation.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)))
+            .onTick((l, b, left, total) -> {
+                b.setDeltaMovement(0, left > total - 30 ? 0.3 : 0, 0);
+                if (left % 3 == 0) l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() - 10, b.getZ(), 60, 18, 1, 18, 0.02);
+            })
+            .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() - 10, b.getZ(), 600, 20, 2, 20, 0.1));
     private static final double BREATH_RANGE = 18.0, STOMP_RADIUS = 8.0, WAKE_RANGE = 22.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(BifangEntity.class, EntityDataSerializers.INT);
 
@@ -297,6 +307,10 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
             return;
         }
         this.idleTicks = 0;
+        if (this.desperation.tick(level, this)) {
+            this.setNoGravity(true);
+            return;
+        }
         this.setNoGravity(this.getState() != LANDED);
         if (this.getState() == PERCH) {
             this.setState(CLIMB);
@@ -365,7 +379,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                     level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY(0.5), this.getZ(), 8, 1.5, 0.5, 1.5, 0.02);
                     if (!this.diveHit && this.getBoundingBox().inflate(0.8 * this.reach()).intersects(target.getBoundingBox())) {
                         this.diveHit = true;
-                        if (target.hurtServer(level, this.fire(level), 30.0f)) target.igniteForSeconds(4.0f);
+                        if (target.hurtServer(level, this.fire(level), WEAK_FIRE)) target.igniteForSeconds(4.0f);
                     }
                 }
                 if (this.stateTicks >= 44 || (this.stateTicks > 12 && this.horizontalCollision)) this.setState(CLIMB);
@@ -392,7 +406,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                         for (int h = 0; h < 8; h++) level.sendParticles(ParticleTypes.FLAME, p.x, p.y + h, p.z, 12, 0.5, 0.4, 0.5, 0.05);
                         level.sendParticles(ParticleTypes.LAVA, p.x, p.y + 1, p.z, 6, 0.4, 0.4, 0.4, 0.0);
                         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p.x - 1.5, p.y - 0.5, p.z - 1.5, p.x + 1.5, p.y + 6, p.z + 1.5), e -> e != this && e.isAlive())) {
-                            if (e.hurtServer(level, this.fire(level), 30.0f)) {
+                            if (e.hurtServer(level, this.fire(level), WEAK_FIRE)) {
                                 e.igniteForSeconds(4.0f);
                                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
                                 e.hurtMarked = true;
@@ -420,6 +434,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
             return;
         }
         float r = this.random.nextFloat();
+        this.bigGate.weakUsed();
         boolean rain = this.isInWaterOrRain();
         if (r < 0.25f) {
             this.setState(EMBERS);
@@ -431,9 +446,10 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
             this.glideDir = to.lengthSqr() < 1.0e-4 ? new Vec3(1, 0, 0) : to.normalize();
             this.setState(GLIDE);
             this.playSound(SoundEvents.PHANTOM_SWOOP, 2.0f, 0.6f);
-        } else if (r < 0.8f) {
+        } else if (r < 0.8f || !this.bigGate.ready(this.tickCount)) {
             this.setState(PILLAR);
-        } else {
+        } else {   // 외발 내려찍기 (큰 패턴)
+            this.bigGate.bigUsed(this.tickCount);
             this.setState(DIVE);
             this.playSound(SoundEvents.PHANTOM_SWOOP, 2.0f, 0.8f);
         }

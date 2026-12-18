@@ -79,6 +79,20 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
     /** 현무의 해저 신전 제단 (중간보스 자리). */
     private @Nullable BlockPos lair;
     private int castTicks, castAge, skillCooldown = 60, biteCooldown, aloneTicks;
+    // 기본 공격 16: 약패턴 = 8, 물기둥 분수 = 큰 패턴 ×1.4
+    private static final float WEAK = 8.0f, GEYSER_DMG = 22.4f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 섬이 잠수한다 — 큰 바다의 귀환 (체력 40%, 6초, 전멸형). 8칸 위나 배 위면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.aspidochelone.0", 0.4f, 6, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .onTick((l, b, left, total) -> {
+                if (left % 4 == 0) {
+                    l.sendParticles(ParticleTypes.SPLASH, b.getX(), b.getY() + 2, b.getZ(), 120, 14, 1, 14, 0.3);
+                    l.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, b.getX(), b.getY(), b.getZ(), 60, 16, 1, 16, 0.2);
+                }
+            });
+    {
+        this.desperation.safe(com.example.animalfolklore.combat.Desperation.high(this.desperation, 8).or(com.example.animalfolklore.combat.Desperation.riding()));
+    }
     private Vec3 aim = Vec3.ZERO;
     private final List<BlockPos> drained = new ArrayList<>();
     private int refillIn;
@@ -286,6 +300,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
             return;
         }
         this.aloneTicks = 0;
+        if (this.desperation.tick(level, this)) return;
         if (this.cast() != 0) {
             this.castAge++;
             this.tickCast(level, target);
@@ -312,11 +327,14 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
         }
         if (--this.skillCooldown > 0) return;
         this.skillCooldown = (this.isPhaseTwo() ? 70 : 110) + this.random.nextInt(40);
-        List<Integer> pool = new ArrayList<>(List.of(SUCK, VINES, FISH, GEYSER));
+        List<Integer> pool = new ArrayList<>(List.of(SUCK, VINES, FISH));
+        if (this.bigGate.ready(this.tickCount)) pool = new ArrayList<>(List.of(GEYSER));   // 큰 패턴 차례
         if (this.drained.isEmpty() && this.isInWater()) pool.add(COLLAPSE);
         if (this.drained.isEmpty() && this.isInWater() && this.random.nextInt(3) == 0) pool.add(COLLAPSE);
         int skill = pool.get(this.random.nextInt(pool.size()));
         this.aim = to.multiply(1, 0, 1).normalize();
+        if (skill == GEYSER) this.bigGate.bigUsed(this.tickCount);
+        else this.bigGate.weakUsed();
         switch (skill) {
             case SUCK -> this.start(SUCK, 100);
             case VINES -> this.start(VINES, 30);
@@ -353,7 +371,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 if (t == 8) {
                     level.playSound(null, head.x, head.y, head.z, SoundEvents.TURTLE_EGG_CRACK, SoundSource.HOSTILE, 3.0f, 0.4f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(head, head).inflate(3.5), this::isFoe)) {
-                        e.hurtServer(level, this.damageSources().mobAttack(this), 35.0f);
+                        e.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.base(this));
                     }
                 }
             }
@@ -379,7 +397,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                     e.push(pull.x, pull.y * 0.5, pull.z);
                     e.hurtMarked = true;
                     if (e instanceof LivingEntity le && rel.length() < 3.0 && this.isFoe(le) && t % 10 == 0) {
-                        le.hurtServer(level, this.damageSources().mobAttack(this), 40.0f);
+                        le.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
                     }
                 }
             }
@@ -392,7 +410,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BIG_DRIPLEAF_TILT_DOWN, SoundSource.HOSTILE, 3.0f, 0.5f);
                 for (LivingEntity e : this.foes(level, 14)) {
                     if (e.distanceTo(this) > 14 + this.getBbWidth() / 2) continue;
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 15.0f)) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                         e.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
                         e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
                     }
@@ -495,7 +513,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
             level.sendParticles(ParticleTypes.SPLASH, g.x, g.y + 2, g.z, 80, 0.8, 3.0, 0.8, 0.4);
             level.playSound(null, g.x, g.y, g.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.0f, 0.5f);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(g, g).inflate(1.6, 3, 1.6), this::isFoe)) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), 15.0f);
+                e.hurtServer(level, this.damageSources().mobAttack(this), GEYSER_DMG);
                 e.setDeltaMovement(e.getDeltaMovement().x * 0.3, 1.7, e.getDeltaMovement().z * 0.3);
                 e.hurtMarked = true;
             }
