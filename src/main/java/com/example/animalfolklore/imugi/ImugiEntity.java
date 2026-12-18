@@ -79,7 +79,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     public static final int ASCEND_TIME = 1800;
     public static final float SPIRIT_MAX = 100.0f;
     // 기본 공격 30: 약패턴 = 15, 독니 = 큰 패턴 ×1.3, 꼬리 내려치기 = ×1.5
-    private static final float WEAK = 15.0f, FANG = 39.0f, TAIL = 45.0f;
+    private static final float WEAK = 15.0f, FANG_DMG = 39.0f, TAIL_DMG = 45.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final java.util.List<Vec3> standMarks = new java.util.ArrayList<>();
     /** 발악 1: 승천 시도 — 하늘로 솟구침 (체력 50%, 7초, 반칸형). 서 있던 자리의 낙뢰 표식을 벗어나거나 건물 안 */
@@ -733,7 +733,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             level.playSound(null, m.x, m.y, m.z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 2.5f, 0.4f);
             level.sendParticles(ParticleTypes.ITEM_SLIME, m.x, m.y, m.z, 20, 1, 1, 1, 0.1);
             for (LivingEntity e : this.foesNear(m, 4.5)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), FANG)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), FANG_DMG)) {
                     e.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1), this);
                 }
             }
@@ -825,7 +825,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
                 }
             }
             for (LivingEntity e : hit) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), TAIL)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), TAIL_DMG)) {
                     e.addEffect(new MobEffectInstance(ModEffects.STUN, 60, 0), this);
                 }
             }
