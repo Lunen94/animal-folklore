@@ -26,7 +26,7 @@ public final class UeliteClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(UeliteRegistry.UTTURI.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.UTTURI)), Kind.UTTURI), "utturi", 0.5f, 0.75f, false));
+        event.registerEntityRenderer(UeliteRegistry.UTTURI.get(), UtturiRenderer::new);
         event.registerEntityRenderer(UeliteRegistry.JEOSEUNG.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.JEOSEUNG)), Kind.JEOSEUNG), "jeoseung_saja", 0.5f, 1.05f, false));
         event.registerEntityRenderer(UeliteRegistry.MINOTAUR.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MINOTAUR)), Kind.MINOTAUR), "minotaur", 0.5f, 1.45f, false));
         event.registerEntityRenderer(UeliteRegistry.BAEKDAEK.get(), ctx -> new EliteRenderer<>(ctx, new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA), false), "baekdaek", 0.8f, 1.1f, false));

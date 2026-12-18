@@ -117,8 +117,12 @@ public final class PetRescue {
                 return false;
             }
             double d = this.mob.distanceTo(o);
-            boolean drowning = this.mob.isInWater() && this.mob.getTarget() == null && d >= 4.0;
-            if (!(d >= 12.0 || drowning)) {
+            boolean fighting = this.mob.getTarget() != null && this.mob.getTarget().isAlive();
+            // 물속에서 숨 쉬는 펫(용마 우투리 등)은 물에 있어도 건져 올리지 않는다
+            boolean drowning = this.mob.isInWater() && !this.mob.canBreatheUnderwater() && !fighting && d >= 4.0;
+            // 멀리 떨어졌을 때: 길들인 동물은 자기 판정(우투리는 24/48블록)을 따르고, 싸우는 중에는 옮기지 않는다
+            boolean far = this.mob instanceof TamableAnimal ta ? ta.shouldTryTeleportToOwner() && (!fighting || ta instanceof com.example.animalfolklore.uelite.UtturiEntity) : !fighting && d >= 12.0;
+            if (!(far || drowning)) {
                 return false;
             }
             this.target = findSpot(this.mob, o);

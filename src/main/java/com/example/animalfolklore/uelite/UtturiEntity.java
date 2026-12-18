@@ -51,9 +51,10 @@ import net.minecraft.world.item.ItemStack;
  * 상급 엘리트 우호, 체력 220 · 방어 12. 물가 평원에서 드물게 만난다(나오는 곳은 사용자 결정 전의 임시 배치).
  * <ul>
  *   <li>구운 콩으로 길들인다(3분의 1 확률). 플레이어를 태우지 않고 곁에서 같이 싸우는 동료다(웅크려 우클릭하면 앉기/일어서기).</li>
- *   <li>주인이 길들인 용마가 12블록 안에 비어 있으면 우투리가 그 용마에 올라탄다(말 타기 자세로 앉는다). 용마에 탄 동안은 어떤 피해도 받지 않는다.
- *       길 찾기는 용마가 맡는다: 우투리의 적에게 달려가고, 적이 없으면 주인 곁 4블록까지 따라온다(YongmaEntity.CarryUtturiGoal).</li>
- *   <li>길들인 뒤에는 혼자 돌아다니지 않고 주인을 바짝(5블록) 따라온다.</li>
+ *   <li>완전체가 되면 주인의 길들인 용마(12블록 안)와 합쳐져 <b>용마 우투리</b>(최종 진화)가 된다. 한 몸이라 길찾기가 꼬이지 않는다.
+ *       날아다니고 물속에도 들어가며(숨이 막히지 않음), 체력 +30 · 받는 피해 20% 감소 · 이동 속도 +30% · 떨어져도 다치지 않는다.
+ *       용마의 안장·마갑은 바닥에 떨어진다. (사용자 결정 2026-12-19) 완전체가 아닌 우투리는 용마에 올라타지 않는다.</li>
+ *   <li>길들인 뒤에는 혼자 돌아다니지 않고 주인을 바짝(5블록) 따라온다. 주인과 24블록(싸우는 중엔 48블록) 넘게 떨어져야 순간이동한다.</li>
  *   <li>길들인 뒤 구운 콩을 100개 먹이면(콩 갑옷을 다 지어 주면) 완전체가 된다 — 체력 +100 · 공격 +8, 콩 갑옷을 두른다.
  *       완전체의 보상은 아직 사용자 결정 전이다.</li>
  * </ul>
@@ -66,6 +67,16 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     private static final Identifier FULL_SCALE = com.example.animalfolklore.AnimalFolklore.id("utturi_full_scale");
     private static final Identifier FULL_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_full_hp");
     private static final Identifier FULL_ATK = com.example.animalfolklore.AnimalFolklore.id("utturi_full_atk");
+    /** 용마 우투리 (최종 진화): 완전체가 주인의 용마와 합쳐진 한 몸. 날고 물속에 들어가며, 체력 +30 · 받는 피해 20% 감소 · 이동 속도 +30%. */
+    private static final EntityDataAccessor<Boolean> DATA_DRAGON = SynchedEntityData.defineId(UtturiEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final Identifier DRAGON_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_hp");
+    private static final Identifier DRAGON_SPEED = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_speed");
+    private static final Identifier DRAGON_FLY = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_fly");
+    private static final Identifier DRAGON_SWIM = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_swim");
+    /** 순간이동 거리: 싸우지 않을 때 24블록, 싸우는 중이면 48블록 넘게 주인과 떨어져야 주인 곁으로 간다. */
+    private static final double TELEPORT_IDLE = 24.0, TELEPORT_COMBAT = 48.0;
+    private Goal follow;
+    private boolean dragonApplied;
 
     public UtturiEntity(EntityType<? extends UtturiEntity> type, Level level) {
         super(type, level);
@@ -75,13 +86,37 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 220.0).add(Attributes.ARMOR, 8.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 2.0).add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 10.0).add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.ATTACK_DAMAGE, 10.0).add(Attributes.FOLLOW_RANGE, 32.0).add(Attributes.FLYING_SPEED, 0.45);
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_BEANS, 0);
+        builder.define(DATA_DRAGON, false);
+    }
+
+    public boolean isDragon() {
+        return this.entityData.get(DATA_DRAGON);
+    }
+
+    @Override
+    public boolean visualFlag() {
+        return this.isDragon();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_DRAGON.equals(key)) this.refreshDimensions();
+    }
+
+    /** 용마 우투리는 용마 몸집(너비 1.4 · 키 2.5). getScale()이 곱해지므로 미리 나눈다. */
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        if (!this.isDragon()) return super.getDefaultDimensions(pose);
+        float sc = Math.max(0.1f, this.getScale());
+        return net.minecraft.world.entity.EntityDimensions.scalable(1.4f / sc, 2.5f / sc);
     }
 
     public boolean isFull() {
@@ -95,7 +130,12 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new FloatGoal(this) {
+            @Override
+            public boolean canUse() {   // 용마 우투리는 물속으로 들어간다 (떠오르지 않는다)
+                return !UtturiEntity.this.isDragon() && super.canUse();
+            }
+        });
         this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.35, true) {
             @Override
@@ -108,17 +148,8 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                 return !UtturiEntity.this.isPassenger() && super.canContinueToUse();
             }
         });
-        this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f) {
-            @Override
-            public boolean canUse() {   // 끈에 묶였거나 앉아 있으면 따라오지도, 순간이동해 오지도 않는다
-                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canUse();
-            }
-
-            @Override
-            public boolean canContinueToUse() {
-                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canContinueToUse();
-            }
-        });
+        this.follow = this.makeFollow();
+        this.goalSelector.addGoal(5, this.follow);
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) {
             @Override
             public boolean canUse() {   // 길들인 뒤에는 혼자 돌아다니지 않고 주인 곁에 있는다
@@ -135,6 +166,35 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                         && t instanceof net.minecraft.world.entity.monster.Enemy && !(t instanceof net.minecraft.world.entity.NeutralMob)
                         && t.getMaxHealth() <= 200.0f && !com.example.animalfolklore.entity.Allies.tamedMonster(t)
                         && t.distanceToSqr(UtturiEntity.this) < 16 * 16));
+    }
+
+    /** 따라가기 목표. 바닐라 FollowOwnerGoal 은 만들 때의 길찾기를 쥐고 있으므로, 용마 우투리가 되어 하늘 길찾기로 바꾸면 새로 만든다. */
+    private Goal makeFollow() {
+        return new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f) {
+            @Override
+            public boolean canUse() {   // 끈에 묶였거나 앉아 있으면 따라오지도, 순간이동해 오지도 않는다
+                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canContinueToUse();
+            }
+        };
+    }
+
+    /** 주인 곁 순간이동: 바닐라(12블록)보다 멀리. 싸우는 중에는 더 멀어야 한다. */
+    @Override
+    public boolean shouldTryTeleportToOwner() {
+        LivingEntity owner = this.getOwner();
+        if (owner == null) return false;
+        double r = this.getTarget() != null && this.getTarget().isAlive() ? TELEPORT_COMBAT : TELEPORT_IDLE;
+        return this.distanceToSqr(owner) >= r * r;
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return this.isDragon() || super.canBreatheUnderwater();
     }
 
     @Override
@@ -183,6 +243,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                     level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 1.0, this.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
                     level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TOTEM_USE, SoundSource.NEUTRAL, 1.0f, 1.2f);
                     Kfolk.tell(player, "utturi.full", ChatFormatting.GOLD);
+                    this.tryMerge(level);
                 } else {
                     player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.animalfolklore.utturi.beans", this.entityData.get(DATA_BEANS), FULL_BEANS), true);
                 }
@@ -220,24 +281,62 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
             this.setOrderedToSit(true);
             this.setTarget(null);
         }
-        if (this.isOrderedToSit() && this.getVehicle() instanceof YongmaEntity) this.stopRiding();   // 앉으라 했으면 용마에서도 내린다
-        if (this.getVehicle() instanceof YongmaEntity) {
-            // 길 찾기·달리기는 용마(YongmaEntity.CarryUtturiGoal)가 맡는다. 우투리는 닿으면 휘두르기만.
-            this.getNavigation().stop();
-            LivingEntity t = this.getTarget();
-            if (t != null && t.isAlive() && this.distanceToSqr(t) < 3.4 * 3.4 && this.tickCount % 15 == 0) {
-                this.swing(InteractionHand.MAIN_HAND);
-                this.doHurtTarget(level, t);
+        // 예전처럼 용마에 올라탄 채 저장된 우투리: 내린다 (완전체면 아래에서 바로 합쳐진다)
+        if (this.getVehicle() instanceof YongmaEntity) this.stopRiding();
+        if (this.isDragon() && !this.dragonApplied) this.applyDragon();
+        if (this.isOrderedToSit() || this.tickCount % 20 != 0 || owner == null) return;
+        this.tryMerge(level);
+    }
+
+    /** 완전체가 주인의 길들인 용마(12블록 안, 아무도 안 탄)를 만나면 합쳐져 용마 우투리가 된다. 용마의 안장·마갑은 바닥에 떨군다. */
+    private void tryMerge(ServerLevel level) {
+        LivingEntity owner = this.getOwner();
+        if (!this.isFull() || this.isDragon() || owner == null || this.isOrderedToSit()) return;
+        for (YongmaEntity horse : level.getEntitiesOfClass(YongmaEntity.class, this.getBoundingBox().inflate(12.0),
+                h -> h.isAlive() && h.isTamed() && owner.getUUID().equals(h.getOwnerReference() == null ? null : h.getOwnerReference().getUUID()) && !h.isVehicle())) {
+            for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+                ItemStack st = horse.getItemBySlot(slot);
+                if (!st.isEmpty()) {
+                    horse.spawnAtLocation(level, st.copy());
+                    horse.setItemSlot(slot, ItemStack.EMPTY);
+                }
             }
+            this.snapTo(horse.getX(), horse.getY(), horse.getZ(), horse.getYRot(), 0.0f);
+            horse.discard();
+            this.entityData.set(DATA_DRAGON, true);
+            this.applyDragon();
+            this.setHealth(this.getMaxHealth());
+            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY() + 1.2, this.getZ(), 60, 0.6, 1.0, 0.6, 0.4);
+            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY() + 0.5, this.getZ(), 40, 0.8, 0.4, 0.8, 0.1);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 0.8f, 1.4f);
+            Kfolk.tell(owner, "utturi.dragon", ChatFormatting.AQUA);
             return;
         }
-        if (this.isOrderedToSit() || this.tickCount % 20 != 0 || owner == null) return;
-        for (YongmaEntity horse : level.getEntitiesOfClass(YongmaEntity.class, this.getBoundingBox().inflate(12.0),
-                h -> h.isTamed() && owner.getUUID().equals(h.getOwnerReference() == null ? null : h.getOwnerReference().getUUID()) && !h.isVehicle())) {
-            this.startRiding(horse);
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_SADDLE.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
-            break;
-        }
+    }
+
+    /** 용마 우투리의 능력을 붙인다: 체력 +30, 땅·하늘 속도 +30%, 물속 속도, 하늘 길찾기(물속 포함). 불러올 때도 다시 붙인다. */
+    private void applyDragon() {
+        this.dragonApplied = true;
+        var hp = this.getAttribute(Attributes.MAX_HEALTH);
+        if (!hp.hasModifier(DRAGON_HP)) hp.addPermanentModifier(new AttributeModifier(DRAGON_HP, 30.0, AttributeModifier.Operation.ADD_VALUE));
+        var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (!sp.hasModifier(DRAGON_SPEED)) sp.addPermanentModifier(new AttributeModifier(DRAGON_SPEED, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        var fly = this.getAttribute(Attributes.FLYING_SPEED);
+        if (fly != null && !fly.hasModifier(DRAGON_FLY)) fly.addPermanentModifier(new AttributeModifier(DRAGON_FLY, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        var swim = this.getAttribute(Attributes.WATER_MOVEMENT_EFFICIENCY);
+        if (swim != null && !swim.hasModifier(DRAGON_SWIM)) swim.addPermanentModifier(new AttributeModifier(DRAGON_SWIM, 1.0, AttributeModifier.Operation.ADD_VALUE));
+        this.moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl(this, 20, false);
+        var nav = new net.minecraft.world.entity.ai.navigation.FlyingPathNavigation(this, this.level());
+        nav.setCanFloat(true);
+        nav.setCanOpenDoors(false);
+        this.navigation = nav;
+        this.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER, 0.0f);
+        this.setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER_BORDER, 0.0f);
+        if (this.follow != null) this.goalSelector.removeGoal(this.follow);
+        this.follow = this.makeFollow();
+        this.goalSelector.addGoal(5, this.follow);
+        this.refreshDimensions();
+    }
     }
 
     private int bowCd = 60;
@@ -293,7 +392,10 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        if (this.getVehicle() instanceof YongmaEntity) return false;   // 용마에 탄 동안은 다치지 않는다
+        if (this.isDragon()) {   // 용마 우투리: 떨어져도 다치지 않고, 받는 피해 20% 감소
+            if (source.is(DamageTypeTags.IS_FALL)) return false;
+            amount *= 0.8f;
+        }
         return super.hurtServer(level, source, amount);
     }
 
@@ -301,6 +403,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putInt("Beans", this.entityData.get(DATA_BEANS));
+        out.putBoolean("Dragon", this.isDragon());
     }
 
     @Override
@@ -308,6 +411,10 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         super.readAdditionalSaveData(in);
         this.entityData.set(DATA_BEANS, in.getIntOr("Beans", 0));
         if (this.isFull()) this.applyFull();
+        if (in.getBooleanOr("Dragon", false)) {
+            this.entityData.set(DATA_DRAGON, true);
+            this.applyDragon();
+        }
     }
 
     @Override
