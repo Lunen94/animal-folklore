@@ -337,7 +337,6 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         this.goalSelector.addGoal(5, this.follow);
         this.refreshDimensions();
     }
-    }
 
     private int bowCd = 60;
 
