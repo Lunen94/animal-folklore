@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.level.Level;
@@ -24,14 +24,16 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * 없어서 바닐라 따라다니기와 같이 돌아간다. 물속에 있는 펫은 주인과 4블록 이상 떨어지면 바로 옮기고,
  * 그 밖에는 12블록 이상 떨어졌을 때 옮긴다. 마른 땅이 있으면 먼저 쓰고, 주인이 물에 있으면 물 칸도 쓴다.
  *
- * <p>모든 {@link OwnableEntity} 몹(길들인 늑대·고양이·삽살개·불사조·브라우니·고대 동료 등)에 자동으로 붙는다.
+ * <p>모든 {@link TamableAnimal}(길들인 늑대·고양이·삽살개·불사조·브라우니·고대 동료 등)에 자동으로 붙는다. 앉혀 두었거나
+ * 바닐라 {@code unableToMoveToOwner()}가 참이면(다른 모드의 개집 경비 포함) 옮기지 않는다.
  */
 public final class PetRescue {
     private PetRescue() {}
 
     /** 서버에 새로 생성되거나 저장에서 불러온 주인 있는 몹에 목표를 붙인다. */
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Mob mob) || !(mob instanceof OwnableEntity)) {
+        // 길들인 동물(TamableAnimal)만. 말·켈피 같은 탈것은 마구간에 둔 채로 있어야 하므로 붙이지 않는다.
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof TamableAnimal mob)) {
             return;
         }
         for (WrappedGoal w : mob.goalSelector.getAvailableGoals()) {
@@ -39,7 +41,7 @@ public final class PetRescue {
                 return;
             }
         }
-        mob.goalSelector.addGoal(1, new Rescue(mob, () -> ((OwnableEntity) mob).getOwner()));
+        mob.goalSelector.addGoal(1, new Rescue(mob, mob::getOwner));
     }
 
     /** 주인 곁의 순간이동 위치를 찾는다. 마른 땅을 우선하고, 주인이 물에 있을 때만 물 칸을 쓴다. 없으면 null. */
@@ -108,6 +110,10 @@ public final class PetRescue {
             LivingEntity o = this.owner.get();
             if (o == null || !o.isAlive() || !this.mob.isAlive() || o.level() != this.mob.level()
                     || this.mob.isPassenger() || this.mob.isLeashed()) {
+                return false;
+            }
+            // 바닐라 판정을 따른다: 앉아 있거나, 다른 모드가 붙잡아 둔 경우(농작물 모드 개집 경비 등) 옮기지 않는다
+            if (this.mob instanceof TamableAnimal t && (t.isOrderedToSit() || t.unableToMoveToOwner())) {
                 return false;
             }
             double d = this.mob.distanceTo(o);
