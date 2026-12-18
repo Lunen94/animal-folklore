@@ -65,6 +65,9 @@ public class BulgasariEntity extends Monster {
 
     private int ironEaten;
     private int oreCooldown;
+    /** 쇠 먹기 흡입 / 쇠가시 털 (약패턴 5초씩 번갈아) */
+    private int skillCd = 80, inhaleWind, bristleTicks;
+    private boolean nextBristle;
     private int warnedAt = -1000;
 
     public BulgasariEntity(EntityType<? extends BulgasariEntity> type, Level level) {
@@ -159,6 +162,7 @@ public class BulgasariEntity extends Monster {
         if (!(this.level() instanceof ServerLevel level)) {
             return;
         }
+        this.combatSkills(level);
         int eating = this.getEatingTicks();
         if (eating > 0) {
             this.entityData.set(DATA_EATING, eating - 1);
@@ -275,8 +279,45 @@ public class BulgasariEntity extends Monster {
 
     // ------------------------------------------------------------------ 전투
 
+    private void combatSkills(ServerLevel level) {
+        if (this.bristleTicks > 0) {
+            this.bristleTicks--;
+            if (this.tickCount % 4 == 0) level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() * 0.7, this.getZ(), 6, 0.6, 0.4, 0.6, 0.05);
+        }
+        LivingEntity t = this.getTarget();
+        if (this.inhaleWind > 0) {   // 입을 벌리고 빨아들인다
+            this.getNavigation().stop();
+            if (--this.inhaleWind == 0 && t != null && this.distanceToSqr(t) < 5 * 5) {
+                if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) {
+                    t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 0), this);
+                    for (net.minecraft.world.entity.EquipmentSlot slot : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET, net.minecraft.world.entity.EquipmentSlot.MAINHAND}) {
+                        ItemStack st = t.getItemBySlot(slot);
+                        if (!st.isEmpty() && st.isDamageableItem() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().matches(".*(iron|chainmail|chain).*")) st.hurtAndBreak(3, t, slot);
+                    }
+                }
+                this.playSound(SoundEvents.ANVIL_HIT, 1.0f, 0.6f);
+            }
+            return;
+        }
+        if (t == null || !t.isAlive() || --this.skillCd > 0) return;
+        if (this.distanceToSqr(t) > 5 * 5) { this.skillCd = 10; return; }
+        this.skillCd = 100;
+        if (this.nextBristle) {
+            this.bristleTicks = 60;
+            this.playSound(SoundEvents.ARMOR_EQUIP_IRON.value(), 1.5f, 0.6f);
+        } else {
+            this.inhaleWind = 14;
+            this.playSound(SoundEvents.PANDA_SNEEZE, 1.2f, 0.4f);
+        }
+        this.nextBristle = !this.nextBristle;
+    }
+
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.bristleTicks > 0 && source.getDirectEntity() instanceof LivingEntity att && att == source.getEntity() && att != this && att.distanceToSqr(this) < 6 * 6) {
+            if (att.hurtServer(level, this.damageSources().thorns(this), com.example.animalfolklore.combat.Patterns.weak(this))) att.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(40), this);   // 쇠가시 털
+        }
         if (source.is(DamageTypeTags.IS_FIRE)) {
             amount *= 3.0f; // 불로 물리친다
         } else if (source.getDirectEntity() instanceof LivingEntity attacker && source.getDirectEntity() == source.getEntity()

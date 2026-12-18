@@ -46,7 +46,10 @@ public class HarpyEntity extends Monster {
     public static final ResourceKey<DamageType> GALE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("harpy_gale"));
     public static final int WANDER = 0, CIRCLE = 1, GUST = 2, DIVE = 3, CLIMB = 4;
-    private static final float GUST_DAMAGE = 25.0f, DIVE_DAMAGE = 45.0f;
+    /** 돌풍 = 약패턴(기본 공격의 절반), 급강하 = 큰 패턴(1.5배, 2초 멈췄다가) */
+    private final com.example.animalfolklore.combat.Patterns.BigGate diveGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 6);
+    private int featherCd = 40;
+    private static final int DIVE_HOLD = 40;
     private static final double GUST_SPEED = 1.4, GUST_RANGE = 32.0;
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(HarpyEntity.class, EntityDataSerializers.INT);
 
@@ -128,8 +131,23 @@ public class HarpyEntity extends Monster {
                 Vec3 orbit = target.position().add(Mth.cos(this.orbitAngle) * 8.0, 6.0, Mth.sin(this.orbitAngle) * 8.0);
                 this.flyTowards(orbit, 0.55);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
+                // 깃털 공격 (약패턴 2초): 깃털 하나를 날려 3
+                if (--this.featherCd <= 0 && this.hasLineOfSight(target)) {
+                    this.featherCd = 40;
+                    Vec3 a = this.position().add(0, this.getBbHeight() * 0.6, 0), b = target.getEyePosition();
+                    for (int i = 0; i <= 10; i++) {
+                        Vec3 p = a.lerp(b, i / 10.0);
+                        level.sendParticles(ParticleTypes.WHITE_ASH, p.x, p.y, p.z, 2, 0.03, 0.03, 0.03, 0.0);
+                    }
+                    target.hurtServer(level, this.damageSources().mobAttack(this), 3.0f);
+                    this.playSound(SoundEvents.ARROW_SHOOT, 0.8f, 1.6f);
+                    this.diveGate.weakUsed();
+                }
                 if (this.stateTicks >= this.circleTime && this.hasLineOfSight(target)) {
-                    this.setState(this.random.nextFloat() < 0.6f ? GUST : DIVE);
+                    boolean dive = this.diveGate.ready(this.tickCount);
+                    if (!dive) this.diveGate.weakUsed();
+                    else this.diveGate.bigUsed(this.tickCount);
+                    this.setState(dive ? DIVE : GUST);
                     this.diveHit = false;
                     if (this.getState() == DIVE) {
                         this.playSound(SoundEvents.PHANTOM_SWOOP, 1.5f, 1.2f);
@@ -153,20 +171,27 @@ public class HarpyEntity extends Monster {
                 }
             }
             case DIVE -> {
+                if (this.stateTicks < DIVE_HOLD) {   // 전조: 높이 올라 2초 동안 멈춰 노려본다
+                    this.setDeltaMovement(0, this.stateTicks < 10 ? 0.15 : 0, 0);
+                    this.faceTowards(target.position());
+                    if (this.stateTicks % 8 == 0) level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 1, this.getZ(), 6, 0.4, 0.4, 0.4, 0.1);
+                    return;
+                }
                 Vec3 aim = target.position().add(0, target.getBbHeight() * 0.5, 0).subtract(this.position());
                 Vec3 want = aim.normalize().scale(1.15);
                 Vec3 cur = this.getDeltaMovement();
-                this.setDeltaMovement(this.stateTicks < 8 ? cur.add(want.subtract(cur).scale(0.4)) : cur);
+                this.setDeltaMovement(this.stateTicks < DIVE_HOLD + 8 ? cur.add(want.subtract(cur).scale(0.4)) : cur);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
                 if (!this.diveHit && this.getBoundingBox().inflate(0.6).intersects(target.getBoundingBox())) {
                     this.diveHit = true;
-                    if (target.hurtServer(level, this.damageSources().mobAttack(this), DIVE_DAMAGE)) {
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, target, 1.5f)) {
+                        target.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(60), this);
                         Vec3 d = this.getDeltaMovement().multiply(1, 0, 1).normalize();
                         target.knockback(0.8, -d.x, -d.z);
                         this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0f, 1.3f);
                     }
                     this.setState(CLIMB);
-                } else if (this.stateTicks > 30 || this.onGround() || this.horizontalCollision) {
+                } else if (this.stateTicks > DIVE_HOLD + 30 || this.onGround() || this.horizontalCollision) {
                     this.setState(CLIMB);
                 }
             }
@@ -235,7 +260,7 @@ public class HarpyEntity extends Monster {
             boolean hit = false;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(to, to).inflate(1.1),
                     e -> e != this && e.isAlive() && !(e instanceof HarpyEntity))) {
-                if (e.hurtServer(level, gale, GUST_DAMAGE)) {
+                if (e.hurtServer(level, gale, com.example.animalfolklore.combat.Patterns.weak(this))) {
                     e.push(g.dir.x * 1.6, 0.45, g.dir.z * 1.6);
                     e.hurtMarked = true;
                 }

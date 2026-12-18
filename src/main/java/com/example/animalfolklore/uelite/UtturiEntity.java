@@ -207,6 +207,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         super.aiStep();
         this.slowRegen();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
+        this.shootBow(level);
         LivingEntity owner = this.getOwner();
         // 울타리 매듭에 끈으로 묶으면 '집 지키기': 앉은 채로 남는다. 끈이 끊어지거나 풀려도 따라오지 않는다(빈손 우클릭으로 일으키면 다시 따라온다).
         if (this.getLeashHolder() instanceof net.minecraft.world.entity.decoration.LeashFenceKnotEntity && !this.isOrderedToSit()) {
@@ -231,6 +232,26 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_SADDLE.value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
             break;
         }
+    }
+
+    private int bowCd = 60;
+
+    /** 활쏘기 (약패턴 5초): 6~16블록 떨어진 상대에게 화살 (기본 공격의 절반) */
+    private void shootBow(ServerLevel level) {
+        LivingEntity t = this.getTarget();
+        if (--this.bowCd > 0 || t == null || !t.isAlive() || this.isOrderedToSit()) return;
+        double d = this.distanceToSqr(t);
+        if (d < 6 * 6 || d > 16 * 16 || !this.hasLineOfSight(t)) { this.bowCd = 10; return; }
+        this.bowCd = 100;
+        net.minecraft.world.entity.projectile.arrow.AbstractArrow arrow = net.minecraft.world.entity.projectile.ProjectileUtil.getMobArrow(this,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), 1.0f, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOW));
+        double dx = t.getX() - this.getX(), dz = t.getZ() - this.getZ(), dy = t.getY(0.33) - arrow.getY();
+        arrow.setBaseDamage(com.example.animalfolklore.combat.Patterns.weak(this) / 3.0);
+        arrow.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 3.0f, 1.0f);
+        arrow.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
+        level.addFreshEntity(arrow);
+        this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        this.playSound(SoundEvents.SKELETON_SHOOT, 1.0f, 1.2f);
     }
 
     /** 천천히 체력 회복: 전투 중(목표가 있거나 최근 5초 안에 맞음)에는 멈춘다. 평소 2초에 1, 앉아 있거나 가만히 있으면 2초에 4. */

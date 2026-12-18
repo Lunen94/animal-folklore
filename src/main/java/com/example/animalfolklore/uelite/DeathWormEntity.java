@@ -117,15 +117,15 @@ public class DeathWormEntity extends Monster {
                 Vec3 p = a.lerp(b, i / 10.0);
                 level.sendParticles(ParticleTypes.ITEM_SLIME, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
             }
-            t.hurtServer(level, this.damageSources().mobProjectile(this, this), 4.0f);
-            t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1), this);
+            t.hurtServer(level, this.damageSources().mobProjectile(this, this), com.example.animalfolklore.combat.Patterns.weak(this));
+            t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0), this);   // 독 I
             this.playSound(SoundEvents.LLAMA_SPIT, 1.5f, 0.5f);
         }
         if (--this.shock <= 0 && d < 4 * 4) {
             this.shock = 100;
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 40, 1.5, 0.5, 1.5, 0.3);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0), e -> e != this)) {
-                e.hurtServer(level, this.damageSources().indirectMagic(this, this), 6.0f);
+                e.hurtServer(level, this.damageSources().indirectMagic(this, this), com.example.animalfolklore.combat.Patterns.weak(this));
                 e.addEffect(new MobEffectInstance(ModEffects.PARALYSIS, 120, 0), this);
             }
             this.playSound(SoundEvents.LIGHTNING_BOLT_IMPACT, 1.0f, 1.6f);

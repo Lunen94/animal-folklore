@@ -39,6 +39,8 @@ public class AncientAnimal extends Animal {
         super(type, level);
     }
 
+    private int tuskCd = 80, tuskWind;
+
     public AncientKind kind() {
         return AncientKind.of(this.getType());
     }
@@ -69,6 +71,20 @@ public class AncientAnimal extends Animal {
     @Override
     public void aiStep() {
         super.aiStep();
+        // 매머드: 상아 쓸기 (약패턴 6초) — 머리를 숙였다가 앞을 쓸어 크게 밀침
+        if (this.kind() == AncientKind.MAMMOTH && this.level() instanceof net.minecraft.server.level.ServerLevel sl && this.getTarget() != null && this.getTarget().isAlive()) {
+            var t = this.getTarget();
+            if (this.tuskWind > 0) {
+                if (--this.tuskWind == 0 && this.distanceToSqr(t) < 5 * 5 && com.example.animalfolklore.combat.Patterns.hitWeak(sl, this, t)) {
+                    t.knockback(1.8, this.getX() - t.getX(), this.getZ() - t.getZ());
+                    t.hurtMarked = true;
+                }
+            } else if (--this.tuskCd <= 0 && this.distanceToSqr(t) < 4.5 * 4.5) {
+                this.tuskCd = 120;
+                this.tuskWind = 14;
+                this.playSound(SoundEvents.RAVAGER_ROAR, 1.0f, 0.8f);
+            }
+        }
         if (this.kind() == AncientKind.DODO && this.level() instanceof net.minecraft.server.level.ServerLevel level && this.isAlive() && !this.isBaby() && --this.eggTime <= 0) {
             this.playSound(SoundEvents.CHICKEN_EGG, 1.0f, (this.random.nextFloat() - this.random.nextFloat()) * 0.2f + 0.8f);
             this.spawnAtLocation(level, new ItemStack(AncientRegistry.DODO_EGG.get()));

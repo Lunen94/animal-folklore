@@ -108,7 +108,7 @@ public class ModgudrEntity extends Monster {
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.5, this.getZ(), 4, 2.5, 0.3, 2.5, 0.0);
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.5f, 0.6f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.5, 1.0, 4.5), e -> e != this && e.isAlive() && !(e instanceof HelDemonEntity))) {
-                    e.hurtServer(level, this.damageSources().mobAttack(this), 7.0f * (this.frenzied() ? 1.5f : 1.0f));
+                    e.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this) * (this.frenzied() ? 1.5f : 1.0f));
                 }
             }
             return;

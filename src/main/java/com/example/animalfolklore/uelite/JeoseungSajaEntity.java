@@ -48,6 +48,8 @@ import net.minecraft.world.item.Items;
 public class JeoseungSajaEntity extends Monster {
     private @Nullable UUID marked;
     private int chain = 80;
+    /** 명부 호령(약패턴: 사슬로 묶어 끌어옴) 뒤, 문이 열리면 다음 일격이 영혼 수확(큰 패턴 1.5배 + 3블록 휩쓸기) */
+    private final com.example.animalfolklore.combat.Patterns.BigGate reapGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 5);
     private boolean bigSlash;
 
     public JeoseungSajaEntity(EntityType<? extends JeoseungSajaEntity> type, Level level) {
@@ -103,7 +105,12 @@ public class JeoseungSajaEntity extends Monster {
         t.setDeltaMovement(pull.x, 0.3, pull.z);
         t.hurtMarked = true;
         t.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
-        this.bigSlash = true;
+        com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t);
+        this.reapGate.weakUsed();
+        if (this.reapGate.ready(this.tickCount)) {
+            this.reapGate.bigUsed(this.tickCount);
+            this.bigSlash = true;
+        }
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6f, 0.6f);
     }
 
@@ -113,12 +120,12 @@ public class JeoseungSajaEntity extends Monster {
         this.bigSlash = false;
         var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
         double base = atk.getBaseValue();
-        atk.setBaseValue(base * 1.8);
+        atk.setBaseValue(base * 1.5);
         boolean hit = super.doHurtTarget(level, target);
         atk.setBaseValue(base);
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + 1.0, target.getZ(), 3, 0.8, 0.2, 0.8, 0.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(3.0), e -> e != this && e != target)) {
-            e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
+            e.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));
         }
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.5f, 0.6f);
         return hit;

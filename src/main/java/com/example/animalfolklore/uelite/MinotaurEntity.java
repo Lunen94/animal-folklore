@@ -42,7 +42,9 @@ import com.example.animalfolklore.kelite.EliteVisual;
  * 움직이지 못하고 받는 피해가 1.5배 — 그때가 기회다. (미궁 구조물은 아직 없어 메마른 땅에 드물게 나온다.) 드롭: 미노타우로스의 뿔.
  */
 public class MinotaurEntity extends Monster implements EliteVisual {
-    private int cooldown = 80, charging, dazed;
+    private int cooldown = 80, charging, dazed, chargeWind, buttCd = 60;
+    /** 미궁 돌진 = 큰 패턴(1.5배, 1초 발굽 긁기 뒤), 머리 박기 = 약패턴 5초 */
+    private final com.example.animalfolklore.combat.Patterns.BigGate chargeGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 5);
     private Vec3 heading = Vec3.ZERO;
 
     public MinotaurEntity(EntityType<? extends MinotaurEntity> type, Level level) {
@@ -91,7 +93,7 @@ public class MinotaurEntity extends Monster implements EliteVisual {
             this.setDeltaMovement(this.heading.x, this.getDeltaMovement().y, this.heading.z);
             this.hurtMarked = true;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.5), e -> e != this)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) {
+                if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.5f)) {
                     e.knockback(2.0, -this.heading.x, -this.heading.z);
                     e.setDeltaMovement(e.getDeltaMovement().add(0, 0.5, 0));
                     this.charging = 0;
@@ -106,14 +108,30 @@ public class MinotaurEntity extends Monster implements EliteVisual {
             return;
         }
         LivingEntity t = this.getTarget();
+        if (this.chargeWind > 0) {   // 머리를 낮추고 발굽을 긁는다
+            this.getNavigation().stop();
+            if (this.tickCount % 4 == 0) level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())), this.getX(), this.getY() + 0.1, this.getZ(), 6, 0.4, 0.05, 0.4, 0.05);
+            if (--this.chargeWind == 0 && t != null) {
+                this.charging = 40;
+                this.heading = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.7);
+                this.setYRot((float) (Math.atan2(this.heading.z, this.heading.x) * (180 / Math.PI)) - 90.0f);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.5f, 0.8f);
+            }
+            return;
+        }
+        if (t != null && --this.buttCd <= 0 && this.distanceToSqr(t) < 3 * 3) {   // 머리 박기
+            this.buttCd = 100;
+            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) t.knockback(1.0, this.getX() - t.getX(), this.getZ() - t.getZ());
+            this.chargeGate.weakUsed();
+        }
         if (--this.cooldown > 0 || t == null || !this.onGround()) return;
         double d = this.distanceToSqr(t);
         if (d < 4 * 4 || d > 24 * 24 || !this.hasLineOfSight(t)) return;
+        if (!this.chargeGate.ready(this.tickCount)) { this.cooldown = 20; return; }
+        this.chargeGate.bigUsed(this.tickCount);
         this.cooldown = 120;
-        this.charging = 40;
-        this.heading = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.7);
-        this.setYRot((float) (Math.atan2(this.heading.z, this.heading.x) * (180 / Math.PI)) - 90.0f);
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.5f, 0.8f);
+        this.chargeWind = 20;
     }
 
     @Override

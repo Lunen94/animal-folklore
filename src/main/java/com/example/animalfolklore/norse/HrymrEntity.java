@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  */
 public class HrymrEntity extends Monster {
-    private int bashCooldown = 100, shoutCooldown = 160, bashTicks;
+    private int bashCooldown = 100, shoutCooldown = 160, bashTicks, shoveCd = 60;
     private Vec3 bashDir = Vec3.ZERO;
     private boolean escorted;
 
@@ -82,7 +82,7 @@ public class HrymrEntity extends Monster {
             this.setDeltaMovement(this.bashDir.x, this.getDeltaMovement().y, this.bashDir.z);
             if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 3, 0.6, 0.1, 0.6, 0.02);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.8), e -> e != this && e.isAlive() && !(e instanceof HelDemonEntity))) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
+                if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
                     e.push(this.bashDir.x * 2.0, 0.6, this.bashDir.z * 2.0);
                     e.hurtMarked = true;
                     e.addEffect(new MobEffectInstance(ModEffects.STUN, 20, 0), this);
@@ -95,6 +95,14 @@ public class HrymrEntity extends Monster {
         }
         if (t == null || !t.isAlive()) return;
         double d = this.distanceToSqr(t);
+        if (--this.shoveCd <= 0 && d < 3 * 3) {   // 방패 밀치기 (약패턴 5초)
+            this.shoveCd = 100;
+            this.swing(net.minecraft.world.InteractionHand.OFF_HAND);
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) {
+                t.knockback(1.2, this.getX() - t.getX(), this.getZ() - t.getZ());
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.HOSTILE, 1.5f, 0.8f);
+            }
+        }
         if (--this.shoutCooldown <= 0) {
             this.shoutCooldown = 300;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0f, 0.7f);

@@ -76,6 +76,8 @@ public class AmarokEntity extends Monster {
         if (t != null && this.tickCount % 20 == 0 && this.alone(t)) this.getNavigation().setSpeedModifier(1.45);
     }
 
+    private int biteReady;
+
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         if (!(target instanceof LivingEntity l)) return super.doHurtTarget(level, target);
@@ -86,6 +88,10 @@ public class AmarokEntity extends Monster {
         boolean hit = super.doHurtTarget(level, target);
         atk.setBaseValue(base);
         if (hit && alone) Kfolk.tell(l, "amarok.alone", ChatFormatting.DARK_AQUA);
+        if (hit && this.tickCount >= this.biteReady) {   // 물어 뜯기 (약패턴 5초): 출혈
+            this.biteReady = this.tickCount + 100;
+            l.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(60), this);
+        }
         return hit;
     }
 

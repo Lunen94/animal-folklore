@@ -174,7 +174,7 @@ public class WyvernEntity extends Monster {
 
     /** 급강하 받아 치기. */
     private void impact(ServerLevel level, LivingEntity t) {
-        t.hurtServer(level, this.damageSources().mobAttack(this), 20.0f);
+        t.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.base(this));
         t.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1), this);
         Vec3 away = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
         t.push(away.x * 1.4, 0.5, away.z * 1.4);
@@ -184,6 +184,8 @@ public class WyvernEntity extends Monster {
         level.sendParticles(VENOM, t.getX(), t.getY() + 0.8, t.getZ(), 25, 0.6, 0.6, 0.6, 0.05);
     }
 
+    final com.example.animalfolklore.combat.Patterns.BigGate stingGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 6);
+
     /** 꼬리 독침: 둘레를 휩쓴다. */
     private void tailSting(ServerLevel level) {
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.5f);
@@ -191,7 +193,7 @@ public class WyvernEntity extends Monster {
         level.sendParticles(VENOM, this.getX(), this.getY() + 0.8, this.getZ(), 30, 2.5, 0.4, 2.5, 0.05);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.5, 4.0),
                 e -> e != this && e.isAlive() && !(e instanceof WyvernEntity))) {
-            e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f);
+            com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.3f);   // 큰 패턴: 꼬리 독침
             e.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 2), this);
             Vec3 away = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             e.push(away.x * 1.4, 0.4, away.z * 1.4);
@@ -361,6 +363,7 @@ public class WyvernEntity extends Monster {
                         me.swing(InteractionHand.MAIN_HAND);
                         me.doHurtTarget(level, t);
                         this.biteCd = 24;
+                        me.stingGate.weakUsed();
                     }
                     if (this.tailWind > 0) {
                         if (--this.tailWind == 0) {
@@ -368,7 +371,8 @@ public class WyvernEntity extends Monster {
                             me.tailSting(level);
                             this.tailCd = 90;
                         }
-                    } else if (--this.tailCd <= 0 && d2 < 5.0 * 5.0) {
+                    } else if (--this.tailCd <= 0 && d2 < 5.0 * 5.0 && me.stingGate.ready(me.tickCount)) {
+                        me.stingGate.bigUsed(me.tickCount);
                         this.tailWind = 16;
                         me.entityData.set(DATA_TAIL, true);
                         level.playSound(null, me.getX(), me.getY(), me.getZ(), BeastRegistry.WYVERN_HISS.get(), SoundSource.HOSTILE, 2.0f, 0.8f);

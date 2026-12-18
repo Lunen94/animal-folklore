@@ -52,13 +52,19 @@ import org.jetbrains.annotations.Nullable;
 public class WaterGhostEntity extends Monster {
     public static final ResourceKey<DamageType> GRIP_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("drowning_grip"));
-    private static final float GRIP_AMOUNT = 12.0f;
+    private static final float GRIP_AMOUNT = 2.0f;   // 0.5초마다 2
     private static final int GRIP_INTERVAL = 10;
     private static final int GRIP_MAX_TICKS = 160;
     private static final float BREAK_DAMAGE = 30.0f;
     private static final int GRAB_COOLDOWN = 100;
     private static final double SWIM_SPEED = 0.16;
     private static final EntityDataAccessor<Boolean> DATA_CLINGING = SynchedEntityData.defineId(WaterGhostEntity.class, EntityDataSerializers.BOOLEAN);
+    /** 물귀신의 분노 (큰 패턴): 3초간 분노한 채 가만히 섰다가 반경 10 안 무작위 5곳에 젖은 머리카락 함정(반경 2, 10초) */
+    public static final EntityDataAccessor<Boolean> DATA_RAGE = SynchedEntityData.defineId(WaterGhostEntity.class, EntityDataSerializers.BOOLEAN);
+    private final com.example.animalfolklore.combat.Patterns.BigGate rageGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 6);
+    private int rageTicks;
+    private final java.util.List<double[]> hairTraps = new java.util.ArrayList<>();
+    private final java.util.Map<LivingEntity, Integer> hairPulled = new java.util.HashMap<>();
 
     private @Nullable LivingEntity clinging;
     private @Nullable BlockPos waterSpot;
@@ -96,6 +102,7 @@ public class WaterGhostEntity extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_CLINGING, false);
+        builder.define(DATA_RAGE, false);
     }
 
     @Override
@@ -154,6 +161,7 @@ public class WaterGhostEntity extends Monster {
         this.clingTicks = 0;
         this.damageWhileClinging = 0.0f;
         this.entityData.set(DATA_CLINGING, true);
+        this.rageGate.weakUsed();
         this.waterSpot = target.isInWater() ? null : BlockPos.findClosestMatch(target.blockPosition(), 16, 6,
                 p -> this.level().getFluidState(p).is(FluidTags.WATER) && this.level().getBlockState(p.above()).isAir()).orElse(null);
         this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 0.5f, 1.8f);
@@ -185,6 +193,34 @@ public class WaterGhostEntity extends Monster {
             this.stagger--;
         }
         this.setNoGravity(this.isInWater() || this.clinging != null);
+        this.tickHair(level);
+        if (this.rageTicks > 0) {   // 분노: 가만히 서서 붉은 눈으로 노려본다
+            this.getNavigation().stop();
+            this.setDeltaMovement(0, Math.min(0, this.getDeltaMovement().y), 0);
+            if (this.rageTicks % 5 == 0) {
+                level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0xFF1010, 1.2f), this.getX(), this.getEyeY(), this.getZ(), 4, 0.15, 0.05, 0.15, 0);
+                level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getEyeY() + 0.5, this.getZ(), 1, 0.2, 0.1, 0.2, 0);
+            }
+            if (--this.rageTicks == 0) {
+                this.entityData.set(DATA_RAGE, false);
+                for (int i = 0; i < 5; i++) {
+                    double a = this.random.nextDouble() * Math.PI * 2, r = 2 + this.random.nextDouble() * 8;
+                    double x = this.getX() + Math.cos(a) * r, z = this.getZ() + Math.sin(a) * r;
+                    int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+                    this.hairTraps.add(new double[] {x, y, z, 200});
+                }
+                this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 1.0f, 0.6f);
+            }
+            return;
+        }
+        LivingEntity foe = this.getTarget();
+        if (this.clinging == null && foe != null && foe.isAlive() && this.distanceToSqr(foe) < 14 * 14 && this.rageGate.ready(this.tickCount)) {
+            this.rageGate.bigUsed(this.tickCount);
+            this.rageTicks = 60;
+            this.entityData.set(DATA_RAGE, true);
+            this.playSound(SoundEvents.WARDEN_ROAR, 0.8f, 1.8f);
+            return;
+        }
         LivingEntity target = this.clinging;
         if (target == null) {
             return;
@@ -227,6 +263,41 @@ public class WaterGhostEntity extends Monster {
         }
         if (this.clingTicks >= GRIP_MAX_TICKS) {
             this.release(false);
+        }
+    }
+
+    /** 젖은 머리카락 함정: 닿으면 속박 3초 + 3초간 물귀신 쪽으로 천천히 끌려가며 0.5초마다 2 */
+    private void tickHair(ServerLevel level) {
+        java.util.Iterator<double[]> it = this.hairTraps.iterator();
+        while (it.hasNext()) {
+            double[] t = it.next();
+            if (--t[3] <= 0) { it.remove(); continue; }
+            if ((int) t[3] % 4 == 0) {
+                for (int i = 0; i < 6; i++) {
+                    double a = i * Math.PI / 3 + t[3] * 0.1;
+                    level.sendParticles(ParticleTypes.SQUID_INK, t[0] + Math.cos(a) * 2, t[1] + 0.1, t[2] + Math.sin(a) * 2, 1, 0, 0, 0, 0);
+                }
+                level.sendParticles(ParticleTypes.DRIPPING_WATER, t[0], t[1] + 0.3, t[2], 4, 1.0, 0.1, 1.0, 0);
+            }
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(t[0] - 2, t[1] - 1, t[2] - 2, t[0] + 2, t[1] + 2, t[2] + 2),
+                    e -> e != this && e.isAlive() && !(e instanceof WaterGhostEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
+                if (Math.hypot(e.getX() - t[0], e.getZ() - t[2]) > 2 || this.hairPulled.containsKey(e)) continue;
+                this.hairPulled.put(e, 60);
+                e.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.example.animalfolklore.registry.ModEffects.BINDING, 60, 0), this);
+                this.playSound(SoundEvents.SLIME_SQUISH, 1.0f, 0.5f);
+            }
+        }
+        java.util.Iterator<java.util.Map.Entry<LivingEntity, Integer>> pt = this.hairPulled.entrySet().iterator();
+        while (pt.hasNext()) {
+            var en = pt.next();
+            LivingEntity e = en.getKey();
+            int left = en.getValue() - 1;
+            if (left <= 0 || !e.isAlive()) { pt.remove(); continue; }
+            en.setValue(left);
+            Vec3 pull = this.position().subtract(e.position()).multiply(1, 0, 1).normalize().scale(0.08);
+            e.setDeltaMovement(e.getDeltaMovement().add(pull));
+            e.hurtMarked = true;
+            if (left % 10 == 0) e.hurtServer(level, this.damageSources().mobAttack(this), 2.0f);
         }
     }
 

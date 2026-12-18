@@ -45,6 +45,9 @@ public class UmibozuEntity extends Monster {
     private static final EntityDataAccessor<Integer> DATA_SINK = SynchedEntityData.defineId(UmibozuEntity.class, EntityDataSerializers.INT);
     public static final int RISE_TICKS = 60;
     private int skillCooldown = 80;
+    /** 먹물 쓰나미 (큰 패턴): 2초간 숨을 들이쉬었다가 반경 7 원형 15 + 어둠 7초 */
+    private final com.example.animalfolklore.combat.Patterns.BigGate inkGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 7);
+    private int inkWind;
     private int whirlTicks;
     private int meleeCooldown;
 
@@ -137,7 +140,7 @@ public class UmibozuEntity extends Monster {
         level.sendParticles(ParticleTypes.SPLASH, on.getX(), on.getY() + 2, on.getZ(), 120, 1.2, 1.5, 1.2, 0.4);
         level.sendParticles(ParticleTypes.FALLING_WATER, on.getX(), on.getY() + 4, on.getZ(), 80, 1.5, 0.5, 1.5, 0.0);
         level.playSound(null, on.getX(), on.getY(), on.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.0f, 0.6f);
-        on.hurtServer(level, this.damageSources().mobAttack(this), 4.0f);
+        on.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));   // 물 퍼붓기: 약패턴
         if (sinkBoat && on.getVehicle() instanceof AbstractBoat boat) {
             on.stopRiding();
             boat.hurtServer(level, this.damageSources().mobAttack(this), 1000.0f);   // 부서져 떠내려간다 (상자 배의 짐도 쏟아진다)
@@ -200,8 +203,30 @@ public class UmibozuEntity extends Monster {
             }
             return;
         }
+        if (this.inkWind > 0) {   // 숨을 들이쉰다
+            if (this.inkWind % 5 == 0) level.sendParticles(ParticleTypes.SQUID_INK, this.getX(), this.getEyeY(), this.getZ(), 10, 1.0, 0.5, 1.0, 0.02);
+            if (--this.inkWind == 0) {
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLOW_SQUID_SQUIRT, SoundSource.HOSTILE, 4.0f, 0.4f);
+                for (int i = 0; i < 48; i++) {
+                    double a = i * Math.PI / 24;
+                    level.sendParticles(ParticleTypes.SQUID_INK, this.getX() + Math.cos(a) * 7, level.getSeaLevel() + 0.5, this.getZ() + Math.sin(a) * 7, 4, 0.3, 0.6, 0.3, 0.05);
+                }
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0, 6.0, 7.0),
+                        e -> e != this && e.isAlive() && Math.hypot(e.getX() - this.getX(), e.getZ() - this.getZ()) <= 7.0 && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 15.0f)) e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 140, 0), this);
+                }
+            }
+            return;
+        }
+        if (this.inkGate.ready(this.tickCount) && this.distanceToSqr(target.getX(), this.getY(), target.getZ()) < 9 * 9) {
+            this.inkGate.bigUsed(this.tickCount);
+            this.inkWind = 40;
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SeaMobs.UMIBOZU_RUMBLE.get(), SoundSource.HOSTILE, 3.0f, 1.2f);
+            return;
+        }
         if (--this.skillCooldown > 0) return;
-        this.skillCooldown = 80 + this.random.nextInt(50);
+        this.skillCooldown = 100;   // 약패턴 5초
+        this.inkGate.weakUsed();
         double h = Math.sqrt(this.distanceToSqr(target.getX(), this.getY(), target.getZ()));
         if (target.getVehicle() instanceof AbstractBoat && h < 9.0) {
             // 배 부수기
@@ -210,7 +235,7 @@ public class UmibozuEntity extends Monster {
             AbstractBoat boat = (AbstractBoat) target.getVehicle();
             target.stopRiding();
             boat.hurtServer(level, this.damageSources().mobAttack(this), 1000.0f);   // 부서져 떠내려간다 (상자 배의 짐도 쏟아진다)
-            target.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
+            com.example.animalfolklore.combat.Patterns.hitWeak(level, this, target);
             level.sendParticles(ParticleTypes.SPLASH, target.getX(), target.getY() + 1, target.getZ(), 80, 1.0, 0.8, 1.0, 0.4);
         } else if (this.random.nextBoolean() && h < 10.0) {
             // 물 퍼붓기
@@ -218,7 +243,6 @@ public class UmibozuEntity extends Monster {
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(10.0))) {
                 if (p.isCreative() || p.isSpectator()) continue;
                 this.douse(level, p, false);
-                p.hurtServer(level, this.damageSources().mobAttack(this), 2.0f);
                 p.knockback(1.2, this.getX() - p.getX(), this.getZ() - p.getZ());
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
             }

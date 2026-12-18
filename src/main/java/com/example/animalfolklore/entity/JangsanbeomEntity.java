@@ -41,6 +41,9 @@ import org.jspecify.annotations.Nullable;
 public class JangsanbeomEntity extends Monster {
     private static final net.minecraft.resources.Identifier STARE_SLOW = com.example.animalfolklore.AnimalFolklore.id("jangsanbeom_stare");
     private int mimicCooldown = 40;
+    /** 점프 덮치기 (약패턴 5초) / 목소리 홀림 (큰 패턴 1.3배): 숨소리 3초 — 그동안 눈을 1초 맞추면 취소, 아니면 눈가림·멀미 6초 뒤 일격 */
+    private int pounceCd = 100, pounceLand, charmWind, charmLooked, charmStrike;
+    private final com.example.animalfolklore.combat.Patterns.BigGate charmGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 5);
     /** 이 거리 안으로 들어와야 덮친다. 그 밖에서는 숨어서 소리만 낸다. */
     private static final double POUNCE_RANGE = 7.0;
     /** 숨어서 따라붙는 거리. 소리를 낼 때마다 조금씩 다가온다. */
@@ -110,6 +113,50 @@ public class JangsanbeomEntity extends Monster {
                 SoundSource.HOSTILE, 1.4f, 1.15f);
     }
 
+    private void combatSkills(ServerLevel level, LivingEntity t, boolean watched) {
+        if (this.pounceLand > 0 && --this.pounceLand < 15 && this.onGround() && this.distanceToSqr(t) < 2.5 * 2.5) {
+            this.pounceLand = 0;
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) com.example.animalfolklore.effect.BleedingEffect.apply(t, 60, this);
+        }
+        if (this.charmStrike > 0) {   // 홀린 상대에게 다가가 일격
+            if (--this.charmStrike == 0 && this.distanceToSqr(t) < 10 * 10) {
+                if (t instanceof Player pl) this.pounce(pl);
+                com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.3f);
+                com.example.animalfolklore.effect.BleedingEffect.apply(t, 60, this);
+            }
+            return;
+        }
+        if (this.charmWind > 0) {
+            this.getNavigation().stop();
+            if (this.charmWind % 20 == 0) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.0f, 0.6f);
+            if (watched && ++this.charmLooked >= 20) {   // 눈을 맞추면 취소
+                this.charmWind = 0;
+                this.playSound(SoundEvents.FOX_SCREECH, 1.2f, 0.6f);
+                return;
+            }
+            if (--this.charmWind == 0) {
+                level.playSound(null, t.getX(), t.getY(), t.getZ(), com.example.animalfolklore.registry.ModSounds.JANGSANBEOM_CRY.get(), SoundSource.HOSTILE, 2.0f, 1.0f);
+                t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 120, 0), this);
+                t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 120, 0), this);
+                this.charmStrike = 120;
+            }
+            return;
+        }
+        if (this.charmGate.ready(this.tickCount) && this.distanceToSqr(t) < 16 * 16) {
+            this.charmGate.bigUsed(this.tickCount);
+            this.charmWind = 60;
+            this.charmLooked = 0;
+            return;
+        }
+        double d = this.distanceToSqr(t);
+        if (--this.pounceCd <= 0 && this.onGround() && d > 3 * 3 && d < POUNCE_RANGE * POUNCE_RANGE && t instanceof Player pl) {
+            this.pounceCd = 100;
+            this.pounce(pl);
+            this.pounceLand = 25;
+            this.charmGate.weakUsed();
+        }
+    }
+
     /** 노리는 플레이어가 나를 똑바로 보고 있는가. */
     private boolean isWatchedBy(@Nullable LivingEntity target) {
         if (!(target instanceof Player player) || !player.hasLineOfSight(this)) {
@@ -139,6 +186,7 @@ public class JangsanbeomEntity extends Monster {
         }
         if (target != null) {
             this.stalkDistance = 26.0;
+            this.combatSkills(level, target, watched);
         } else if (this.onGround()) {
             Player near = level.getNearestPlayer(this, POUNCE_RANGE);
             if (near != null && !near.isCreative() && !near.isSpectator()) {

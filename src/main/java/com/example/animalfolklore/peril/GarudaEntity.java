@@ -45,7 +45,9 @@ import org.jspecify.annotations.Nullable;
  */
 public class GarudaEntity extends PerilBoss {
     private boolean drankAmrita;
-    private int gustCooldown = 140;
+    private int gustCooldown = 140, diveTicks;
+    /** 내리꽂기 (큰 패턴 1.4배): 높이 올라 1초 멈췄다가 내리꽂아 불 4초 */
+    private final com.example.animalfolklore.combat.Patterns.BigGate diveGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 5);
 
     public GarudaEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, BossEvent.BossBarColor.YELLOW);
@@ -102,8 +104,35 @@ public class GarudaEntity extends PerilBoss {
         }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (this.diveTicks > 0) {
+            this.diveTicks--;
+            this.getNavigation().stop();
+            if (this.diveTicks > 40) {   // 전조: 높이 올라 멈춤
+                this.setDeltaMovement(0, this.diveTicks > 50 ? 0.5 : 0.0, 0);
+                this.setNoGravity(true);
+                if (this.diveTicks % 4 == 0) level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 1, this.getZ(), 10, 1.0, 1.0, 1.0, 0.05);
+            } else {
+                Vec3 v = t.position().add(0, 0.5, 0).subtract(this.position()).normalize().scale(1.6);
+                this.setDeltaMovement(v);
+                this.hurtMarked = true;
+                if (this.getBoundingBox().inflate(1.0).intersects(t.getBoundingBox()) || this.diveTicks == 0) {
+                    this.diveTicks = 0;
+                    this.setNoGravity(false);
+                    if (this.getBoundingBox().inflate(1.0).intersects(t.getBoundingBox()) && com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f)) t.igniteForSeconds(4.0f);
+                    level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 2, 0.5, 0.5, 0.5, 0);
+                }
+            }
+            return;
+        }
+        if (this.diveGate.ready(this.tickCount) && this.distanceToSqr(t) < 24 * 24) {
+            this.diveGate.bigUsed(this.tickCount);
+            this.diveTicks = 60;
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 2.0f, 1.4f);
+            return;
+        }
         if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
-            this.gustCooldown = 200;
+            this.gustCooldown = 100;   // 약패턴 5초
+            this.diveGate.weakUsed();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 3.0f, 1.0f);
             level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY(), this.getZ(), 60, 4.0, 1.0, 4.0, 0.2);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach()), e -> e != this && e.isAlive())) {
@@ -111,6 +140,7 @@ public class GarudaEntity extends PerilBoss {
                 e.push(away.x * 1.5, 1.0, away.z * 1.5);
                 e.hurtMarked = true;
                 e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 30, 1), this);
+                com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e);
             }
         }
     }

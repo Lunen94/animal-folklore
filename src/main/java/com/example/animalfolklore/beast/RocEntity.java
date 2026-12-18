@@ -141,7 +141,7 @@ public class RocEntity extends Monster {
         this.carried = t;
         this.carryTicks = 60;
         this.carryHits = 0;
-        t.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+        com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.5f);   // 큰 패턴: 움켜쥐어 던지기
         level.playSound(null, this.getX(), this.getY(), this.getZ(), BeastRegistry.ROC_SCREECH.get(), SoundSource.HOSTILE, 3.0f, 0.9f);
         if (t instanceof ServerPlayer p) {
             p.displayClientMessage(Component.translatable("message.animalfolklore.roc.grab").withStyle(ChatFormatting.RED), true);
@@ -151,6 +151,7 @@ public class RocEntity extends Monster {
     private void dropRocks(ServerLevel level, LivingEntity t) {
         for (int i = 0; i < 3; i++) {
             TrollBoulder rock = new TrollBoulder(level, this);
+            rock.damageScale = 0.5f;
             rock.setPos(this.getX() + (this.random.nextDouble() - 0.5) * 2, this.getY() - 1.0, this.getZ() + (this.random.nextDouble() - 0.5) * 2);
             Vec3 to = t.position().add((this.random.nextDouble() - 0.5) * 3, 0, (this.random.nextDouble() - 0.5) * 3).subtract(rock.position());
             rock.shoot(to.x, to.y, to.z, 1.1f, 1.0f);
@@ -198,6 +199,7 @@ public class RocEntity extends Monster {
     class SoarGoal extends Goal {
         private float angle;
         private int diveTimer = 160;
+        private final com.example.animalfolklore.combat.Patterns.BigGate grabGate = new com.example.animalfolklore.combat.Patterns.BigGate(20, 6);
         private int rockTimer = 100;
         private boolean diving;
 
@@ -241,8 +243,10 @@ public class RocEntity extends Monster {
             if (--this.rockTimer <= 0) {
                 this.rockTimer = 140;
                 me.dropRocks(level, t);
+                this.grabGate.weakUsed();
             }
-            if (--this.diveTimer <= 0) {
+            if (--this.diveTimer <= 0 && this.grabGate.ready(me.tickCount)) {
+                this.grabGate.bigUsed(me.tickCount);
                 this.diving = true;
                 this.diveTimer = 0;
                 level.playSound(null, me.getX(), me.getY(), me.getZ(), BeastRegistry.ROC_SCREECH.get(), SoundSource.HOSTILE, 4.0f, 1.0f);

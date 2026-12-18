@@ -19,6 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** 트롤이 던지는 바윗덩이: 맞으면 피해 9 + 밀쳐냄. 블록은 부수지 않는다. */
 public class TrollBoulder extends ThrowableItemProjectile {
+    /** 약패턴 피해에 곱하는 값 (로크의 바위 셋은 0.5) */
+    public float damageScale = 1.0f;
+
     public TrollBoulder(EntityType<? extends TrollBoulder> type, Level level) {
         super(type, level);
     }
@@ -41,7 +44,7 @@ public class TrollBoulder extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (!(this.level() instanceof ServerLevel level) || hit.getEntity() == this.getOwner()) return;
-        float dmg = this.getOwner() instanceof net.minecraft.world.entity.Mob m ? com.example.animalfolklore.combat.Patterns.weak(m) : 5.0f;
+        float dmg = (this.getOwner() instanceof net.minecraft.world.entity.Mob m ? com.example.animalfolklore.combat.Patterns.weak(m) : 5.0f) * this.damageScale;
         if (hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), dmg) && hit.getEntity() instanceof LivingEntity l) {
             Vec3 push = this.getDeltaMovement().multiply(1, 0, 1).normalize();
             double k = 0.35 + this.random.nextDouble() * 0.6;   // 2~6블록 밀침

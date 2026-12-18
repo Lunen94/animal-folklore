@@ -104,7 +104,7 @@ public class MokeleEntity extends Monster {
             Vec3 away = boat.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             boat.setDeltaMovement(away.x * 1.5, 0.9, away.z * 1.5);
             boat.hurtMarked = true;
-            t.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+            t.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));
             level.sendParticles(ParticleTypes.SPLASH, boat.getX(), boat.getY() + 0.5, boat.getZ(), 60, 1.0, 0.5, 1.0, 0.3);
             level.playSound(null, boat.getX(), boat.getY(), boat.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.0f, 0.6f);
             if (t instanceof ServerPlayer p) {
@@ -116,7 +116,7 @@ public class MokeleEntity extends Monster {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.4f);
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.0, this.getZ(), 8, 2.5, 0.3, 2.5, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.0, 4.0), e -> e != this && e.isAlive())) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this))) {
                     Vec3 away = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                     e.push(away.x * 1.4, 0.4, away.z * 1.4);
                     e.hurtMarked = true;
@@ -129,7 +129,7 @@ public class MokeleEntity extends Monster {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                     this.getX(), this.getY() + 0.1, this.getZ(), 50, 2.0, 0.1, 2.0, 0.2);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0, 0.5, 3.0), e -> e != this && e.onGround())) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this))) {
                     e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                 }
             }

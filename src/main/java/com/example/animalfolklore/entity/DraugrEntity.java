@@ -106,19 +106,15 @@ public class DraugrEntity extends Monster {
         this.entityData.set(DATA_LEFT_SWING, !this.isLeftSwing());
         this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        DamageSource frost = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(FROST_DAMAGE), this);
-        boolean hit = target.hurtServer(level, frost, damage);
+        boolean hit = target.hurtServer(level, this.damageSources().mobAttack(this), damage);   // 도끼 내리찍기 (냉기 없음)
         if (hit) {
             this.setLastHurtMob(target);
             this.playSound(SoundEvents.GLASS_BREAK, 0.8f, 0.6f + this.random.nextFloat() * 0.2f);
             if (target instanceof LivingEntity living) {
                 living.knockback(0.4, this.getX() - living.getX(), this.getZ() - living.getZ());
-                living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);
-                if (living.canFreeze()) {
-                    living.setTicksFrozen(Math.min(living.getTicksFrozen() + 50, 160));
-                }
+                living.addEffect(com.example.animalfolklore.registry.ModEffects.bleeding(40), this);   // 출혈 2초
             }
-            level.sendParticles(ParticleTypes.SNOWFLAKE, target.getX(), target.getY(0.6), target.getZ(), 10, 0.3, 0.4, 0.3, 0.05);
+            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.6), target.getZ(), 10, 0.3, 0.4, 0.3, 0.05);
         }
         return hit;
     }

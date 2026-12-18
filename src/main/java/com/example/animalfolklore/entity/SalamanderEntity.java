@@ -109,8 +109,32 @@ public class SalamanderEntity extends Monster {
         boolean hit = super.doHurtTarget(level, target);
         if (hit) {
             target.igniteForSeconds(3.0f);
+            this.shieldGate.weakUsed();
         }
         return hit;
+    }
+
+    /** 용암 비늘 방패 (큰 패턴): 몸을 둥글게 말아 1초 대기 → 5초간 용암색, 맞으면 반사 6 + 용암이 흘러나옴 */
+    final com.example.animalfolklore.combat.Patterns.BigGate shieldGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 6);
+    private int curlTicks, shieldTicks;
+
+    public boolean lavaShield() {
+        return this.shieldTicks > 0;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean r = super.hurtServer(level, source, amount);
+        if (r && this.shieldTicks > 0 && source.getEntity() instanceof LivingEntity att && att != this && att.distanceToSqr(this) < 8 * 8) {
+            att.hurtServer(level, this.damageSources().thorns(this), 6.0f);
+            att.igniteForSeconds(3.0f);
+            level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 0.5, this.getZ(), 10, 0.4, 0.3, 0.4, 0);
+            if (net.neoforged.neoforge.event.EventHooks.canEntityGrief(level, this)) {   // 비늘 틈으로 용암이 흘러나온다 (원천 없는 흐름이라 곧 마름)
+                BlockPos p = this.blockPosition().relative(net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(this.random));
+                if (level.getBlockState(p).isAir()) level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.LAVA.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 7));
+            }
+        }
+        return r;
     }
 
     @Override
@@ -125,7 +149,26 @@ public class SalamanderEntity extends Monster {
             return;
         }
         if (onLava && this.tickCount % 20 == 0 && this.getHealth() < this.getMaxHealth()) {
-            this.heal(1.0f);
+            this.heal(2.0f);   // 용암 걷기: 1초마다 2
+        }
+        if (!(this.level() instanceof ServerLevel level)) return;
+        if (this.curlTicks > 0) {
+            this.getNavigation().stop();
+            this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
+            if (--this.curlTicks == 0) {
+                this.shieldTicks = 100;
+                this.playSound(SoundEvents.LAVA_POP, 2.0f, 0.6f);
+            }
+        } else if (this.shieldTicks > 0) {
+            this.shieldTicks--;
+            if (this.tickCount % 2 == 0) {
+                level.sendParticles(ParticleTypes.DRIPPING_LAVA, this.getRandomX(0.6), this.getY() + 0.5, this.getRandomZ(0.6), 2, 0.1, 0.1, 0.1, 0);
+                level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 0.5, this.getZ(), 1, 0.3, 0.2, 0.3, 0);
+            }
+        } else if (this.getTarget() != null && this.shieldGate.ready(this.tickCount)) {
+            this.shieldGate.bigUsed(this.tickCount);
+            this.curlTicks = 20;
+            this.playSound(SoundEvents.STRIDER_HURT, 1.2f, 0.5f);
         }
     }
 
@@ -213,6 +256,7 @@ public class SalamanderEntity extends Monster {
                 Vec3 from = new Vec3(salamander.getX(), salamander.getY() + 0.35, salamander.getZ());
                 Vec3 aim = new Vec3(target.getX(), target.getY(0.5), target.getZ()).subtract(from).normalize();
                 // 상급 엘리트: 부채꼴로 불덩이 세 발
+                salamander.shieldGate.weakUsed();
                 for (int k = -1; k <= 1; k++) {
                     Vec3 dir = aim.yRot(k * 0.18f);
                     SmallFireball fireball = new SmallFireball(level, salamander, dir);
