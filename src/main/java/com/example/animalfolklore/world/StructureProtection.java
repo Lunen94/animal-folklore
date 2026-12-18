@@ -39,6 +39,9 @@ public final class StructureProtection {
 
     /** 자연 지형 블록: 구조물 상자 안이어도 캐고 놓을 수 있다. */
     public static boolean isNatural(net.minecraft.world.level.block.state.BlockState st) {
+        // 다른 모드 블록(무덤 모드의 무덤 등)은 구조물이 지은 것이 아니므로 보호하지 않는다 (사용자 지적 2026-12-19: 청룡 신전에서 죽은 무덤을 못 부숨)
+        String ns = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace();
+        if (!ns.equals("minecraft") && !ns.equals(AnimalFolklore.MODID)) return true;
         if (st.isAir() || !st.getFluidState().isEmpty() && st.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) return true;
         return st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.REPLACEABLE)
                 || st.is(BlockTags.FLOWERS) || st.is(BlockTags.SAPLINGS) || st.is(BlockTags.LEAVES) || st.is(BlockTags.SNOW) || st.is(BlockTags.ICE)
