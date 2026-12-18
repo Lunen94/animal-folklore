@@ -50,6 +50,35 @@ public class TaotieEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_STATE = SynchedEntityData.defineId(TaotieEntity.class, EntityDataSerializers.INT);
     public static final int IDLE = 0, DEVOUR = 1, STUFFED = 2, COWER = 3;
     private int devourCooldown = 120, hornCooldown = 100, hornTicks, cowerCooldown = 200;
+    // 기본 공격 22: 약패턴 = 11, 뿔 들이받기 = 큰 패턴 ×1.4
+    private static final float WEAK = 11.0f, HORN = 30.8f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private int despItems;
+    /** 발악: 대식 — 모든 것을 삼킴 (체력 35%, 8초, 전멸형). 아이템 20개를 입에 던져 넣으면 배가 불러 취소, 아니면 14블록 밖으로 버텨라 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.taotie.0", 0.35f, 8, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 14)
+            .onStart((l, b, left, total) -> this.despItems = 0)
+            .onTick((l, b, left, total) -> this.bigInhale(l));
+
+    private void bigInhale(ServerLevel level) {
+        Vec3 mouth = this.position().add(this.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(1.8)).add(0, 1.2, 0);
+        if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 12, 4.0, 1.5, 4.0, -0.3);
+        for (Entity e : level.getEntities(this, this.getBoundingBox().inflate(20), e -> e instanceof ItemEntity || (e instanceof Player p && !p.isCreative() && !p.isSpectator()))) {
+            Vec3 pull = mouth.subtract(e.position());
+            if (pull.lengthSqr() < 0.01) continue;
+            e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(e instanceof ItemEntity ? 0.3 : 0.05)));
+            e.hurtMarked = true;
+            if (e instanceof ItemEntity item && e.position().distanceToSqr(mouth) < 2.5 * 2.5) {
+                this.despItems += item.getItem().getCount();
+                item.discard();
+                this.playSound(SoundEvents.GENERIC_EAT.value(), 2.0f, 0.5f);
+                if (this.despItems >= 20) {
+                    this.desperation.cancel(level, this);
+                    this.setState(STUFFED, 100);
+                    return;
+                }
+            }
+        }
+    }
     private Vec3 hornDir = Vec3.ZERO;
     private final java.util.Set<Integer> gored = new java.util.HashSet<>();
     private int stateTicks;
@@ -147,6 +176,7 @@ public class TaotieEntity extends PerilBoss {
         if (speed != null) speed.setBaseValue(this.state() == STUFFED ? 0.12 : 0.24);
         if (this.stateTicks > 0 && --this.stateTicks == 0) this.setState(IDLE, 0);
 
+        if (this.state() == IDLE && this.getTarget() != null && this.desperation.tick(level, this)) return;
         Vec3 mouth = this.position().add(this.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(1.8)).add(0, 1.2, 0);
         if (this.state() == DEVOUR) {
             if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 6, 2.0, 1.0, 2.0, -0.2);
@@ -169,7 +199,7 @@ public class TaotieEntity extends PerilBoss {
                         this.swallow(level, 1, heal);
                         if (this.state() == STUFFED) return;
                     } else if (e instanceof Player p && this.tickCount % 10 == 0) {
-                        p.hurtServer(level, this.damageSources().mobAttack(this), 10.0f);
+                        p.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
                         p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 1), this);
                     }
                 }
@@ -191,7 +221,7 @@ public class TaotieEntity extends PerilBoss {
             this.setYRot((float) (Math.atan2(this.hornDir.z, this.hornDir.x) * 180 / Math.PI) - 90.0f);
             this.yBodyRot = this.getYRot();
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
-                if (this.gored.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
+                if (this.gored.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), HORN)) {
                     e.push(this.hornDir.x * 1.6, 0.5, this.hornDir.z * 1.6);
                     e.hurtMarked = true;
                 }
@@ -211,8 +241,9 @@ public class TaotieEntity extends PerilBoss {
             }
         }
         double hd = this.distanceToSqr(t);
-        if (--this.hornCooldown <= 0 && hd > 5 * 5 * this.reach() * this.reach() && hd < 14 * 14 * this.reach() * this.reach() && this.onGround()) {
+        if (--this.hornCooldown <= 0 && this.bigGate.ready(this.tickCount) && hd > 5 * 5 * this.reach() * this.reach() && hd < 14 * 14 * this.reach() * this.reach() && this.onGround()) {
             this.hornCooldown = 160;
+            this.bigGate.bigUsed(this.tickCount);
             this.hornTicks = 16;
             this.hornDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.8);
             this.gored.clear();
@@ -222,6 +253,7 @@ public class TaotieEntity extends PerilBoss {
         }
         if (--this.devourCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.devourCooldown = 240;
+            this.bigGate.weakUsed();
             this.setState(DEVOUR, 60);
             this.getNavigation().stop();
             this.lookAt(t, 360.0f, 30.0f);

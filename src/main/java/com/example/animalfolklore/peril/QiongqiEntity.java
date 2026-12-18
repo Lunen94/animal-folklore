@@ -39,6 +39,18 @@ import org.jspecify.annotations.Nullable;
  */
 public class QiongqiEntity extends PerilBoss {
     private int flyCooldown = 100;
+    // 기본 공격 22: 약패턴 = 11, 날아올라 덮치기 = 큰 패턴 ×1.5
+    private static final float WEAK = 11.0f, POUNCE = 33.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 악을 부르는 폭풍 (체력 40%, 6초, 반칸형). 블록 뒤에 숨으면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.qiongqi.0", 0.4f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 28)
+            .safe(com.example.animalfolklore.combat.Desperation.hidden())
+            .onTick((l, b, left, total) -> {
+                b.setNoGravity(true);
+                b.setDeltaMovement(0, left > total - 20 ? 0.25 : 0, 0);
+                if (left % 3 == 0) l.sendParticles(ParticleTypes.CLOUD, b.getX(), b.getY(), b.getZ(), 30, 12, 2, 12, 0.2);
+            })
+            .onEnd((l, b, left, total) -> b.setNoGravity(false));
     private int flyTicks;
     private int aidCooldown = 100, giftCooldown = 300, gustCooldown = 140;
 
@@ -78,6 +90,7 @@ public class QiongqiEntity extends PerilBoss {
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         LivingEntity t = this.getTarget();
+        if (t != null && this.desperation.tick(level, this)) return;
         if (this.flyTicks > 0) {
             this.flyTicks--;
             this.setNoGravity(this.flyTicks > 0);
@@ -87,7 +100,7 @@ public class QiongqiEntity extends PerilBoss {
                 double sp = this.flyTicks > 20 ? 0.6 : 1.4;
                 this.setDeltaMovement(v.length() > sp ? v.normalize().scale(sp) : v);
                 if (this.flyTicks <= 20 && this.getBoundingBox().inflate(0.5 * this.reach()).intersects(t.getBoundingBox())) {
-                    t.hurtServer(level, this.damageSources().mobAttack(this), 16.0f);
+                    t.hurtServer(level, this.damageSources().mobAttack(this), POUNCE);
                     Vec3 away = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                     t.push(away.x * 1.2, 0.5, away.z * 1.2);
                     t.hurtMarked = true;
@@ -99,8 +112,9 @@ public class QiongqiEntity extends PerilBoss {
             return;
         }
         if (t == null || !t.isAlive()) return;
-        if (--this.flyCooldown <= 0 && this.distanceToSqr(t) > 5 * 5 * this.reach() * this.reach()) {
+        if (--this.flyCooldown <= 0 && this.bigGate.ready(this.tickCount) && this.distanceToSqr(t) > 5 * 5 * this.reach() * this.reach()) {
             this.flyCooldown = 160;
+            this.bigGate.bigUsed(this.tickCount);
             this.flyTicks = 50;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.1f);
@@ -110,8 +124,9 @@ public class QiongqiEntity extends PerilBoss {
             this.giftBeasts(level, t);
         }
         if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
-            this.gustCooldown = 140;
+            this.gustCooldown = 100;
             this.gust(level);
+            this.bigGate.weakUsed();
         }
         if (--this.aidCooldown <= 0) {
             this.aidCooldown = 200;
@@ -149,7 +164,7 @@ public class QiongqiEntity extends PerilBoss {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach(), 3.0 * this.reach(), 10.0 * this.reach()), e -> e != this && e.isAlive())) {
             Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
             if (to.length() > 10.0 || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.6) continue;
-            if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+            if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                 Vec3 push = to.normalize().scale(1.5);
                 e.setDeltaMovement(push.x, 0.6, push.z);
                 e.hurtMarked = true;
@@ -172,7 +187,8 @@ public class QiongqiEntity extends PerilBoss {
             }
         }
         if (hit && full && target instanceof LivingEntity l2) {
-            l2.hurtServer(level, this.damageSources().mobAttack(this), 7.0f);   // 바른 자를 문다: +50%
+            l2.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
+            this.bigGate.weakUsed();   // 바른 자를 문다: +50%
         }
         return hit;
     }

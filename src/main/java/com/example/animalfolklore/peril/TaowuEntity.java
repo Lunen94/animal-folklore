@@ -50,6 +50,36 @@ import org.jspecify.annotations.Nullable;
 public class TaowuEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_CHARGE = SynchedEntityData.defineId(TaowuEntity.class, EntityDataSerializers.INT);
     private int chargeCooldown = 100;
+    // 기본 공격 24: 약패턴 = 12, 들이받기 = 큰 패턴 ×1.6
+    private static final float WEAK = 12.0f, RAM = 38.4f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final Vec3[] rageLines = new Vec3[3];
+    /** 발악: 난훈 폭주 — 짓밟는 분노 (체력 30%, 5초, 반칸형). 바닥의 세 줄 균열을 벗어나거나 두 칸 위로 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.taowu.0", 0.3f, 5, com.example.animalfolklore.combat.Desperation.Kind.HALF, 30)
+            .onStart((l, b, left, total) -> this.pickRageLines())
+            .onTick((l, b, left, total) -> {
+                if (left % 4 != 0) return;
+                for (Vec3 dir : this.rageLines) for (double r = 1; r < 30; r += 1) l.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x802010, 1.8f), b.getX() + dir.x * r, b.getY() + 0.2, b.getZ() + dir.z * r, 1, 0, 0, 0, 0);
+            });
+    {
+        this.desperation.safe(((com.example.animalfolklore.combat.Desperation.Safe) (l, b, e) -> {
+            for (Vec3 dir : this.rageLines) {
+                if (dir == null) continue;
+                Vec3 rel = e.position().subtract(this.desperation.origin).multiply(1, 0, 1);
+                double along = rel.dot(dir);
+                if (along > 0 && rel.subtract(dir.scale(along)).length() < 2.0) return false;
+            }
+            return true;
+        }).or(com.example.animalfolklore.combat.Desperation.high(this.desperation, 2)));
+    }
+
+    private void pickRageLines() {
+        LivingEntity t = this.getTarget();
+        Vec3 f = t != null ? t.position().subtract(this.position()).multiply(1, 0, 1).normalize() : new Vec3(1, 0, 0);
+        this.rageLines[0] = f;
+        this.rageLines[1] = f.yRot(0.6f);
+        this.rageLines[2] = f.yRot(-0.6f);
+    }
     private int tailCooldown = 60, tuskCooldown = 80, stompCooldown = 120, stompLeft;
     private boolean berserk;
     private int dazed;
@@ -119,6 +149,7 @@ public class TaowuEntity extends PerilBoss {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
+        if (this.getTarget() != null && this.chargeState() == 0 && this.desperation.tick(level, this)) return;
         int state = this.chargeState();
         if (state == 2) {
             if (this.tickCount % 5 == 0) level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getEyeY() + 0.5, this.getZ(), 4, 0.4, 0.1, 0.4, 0.0);
@@ -134,7 +165,7 @@ public class TaowuEntity extends PerilBoss {
                         this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.8, 0.1, 0.8, 0.1);
             }
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
-                if (this.rammed.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), 16.0f)) {
+                if (this.rammed.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), RAM)) {
                     e.push(this.chargeDir.x * 2.0, 0.7, this.chargeDir.z * 2.0);
                     e.hurtMarked = true;
                 }
@@ -183,19 +214,22 @@ public class TaowuEntity extends PerilBoss {
         if (--this.stompCooldown <= 0 && d < 5 * 5 * this.reach() * this.reach()) {
             this.stompCooldown = 160;
             this.stompLeft = 4;
+            this.bigGate.weakUsed();
             return;
         }
         if (--this.tuskCooldown <= 0 && d < 3.5 * 3.5 * this.reach() * this.reach()) {
             this.tuskCooldown = 120;
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
+            this.bigGate.weakUsed();
+            if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                 t.setDeltaMovement(t.getDeltaMovement().add(0, 1.0, 0));
                 t.hurtMarked = true;
             }
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ATTACK, SoundSource.HOSTILE, 2.0f, 0.6f);
         }
-        if (--this.chargeCooldown <= 0 && d > 6 * 6 * this.reach() * this.reach() && d < 22 * 22 * this.reach() * this.reach() && this.onGround()) {
+        if (--this.chargeCooldown <= 0 && this.bigGate.ready(this.tickCount) && d > 6 * 6 * this.reach() * this.reach() && d < 22 * 22 * this.reach() * this.reach() && this.onGround()) {
             this.chargeCooldown = 140;
+            this.bigGate.bigUsed(this.tickCount);
             this.chargeDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.75);
             this.rammed.clear();
             this.dazed = 60;   // 들이받는 시간 (3초)
@@ -205,13 +239,14 @@ public class TaowuEntity extends PerilBoss {
         }
         if (--this.tailCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.tailCooldown = 100;
+            this.bigGate.weakUsed();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
             for (int i = 0; i < 16; i++) {
                 double a = i / 16.0 * Math.PI * 2;
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(a) * 5, this.getY() + 1, this.getZ() + Math.sin(a) * 5, 1, 0, 0, 0, 0);
             }
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0 * this.reach(), 1.5 * this.reach(), 8.0 * this.reach()), e -> e != this && e.isAlive() && e.distanceTo(this) < 8.0 * this.reach())) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                     e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
                 }
             }

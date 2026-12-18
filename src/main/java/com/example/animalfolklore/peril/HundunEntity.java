@@ -53,6 +53,24 @@ import org.jspecify.annotations.Nullable;
 public class HundunEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_HOLES = SynchedEntityData.defineId(HundunEntity.class, EntityDataSerializers.INT);
     private int danceCooldown = 120;
+    // 기본 공격 15: 약패턴 = 7.5, 덮쳐 내려찍기 = 큰 패턴 ×1.4
+    private static final float WEAK = 7.5f, SLAM = 21.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private int despHits;
+    /** 발악: 일곱 구멍 — 숨 막히는 혼돈 (체력 35%, 7초, 전멸형). 전조 동안 일곱 번 때려 구멍을 막으면 취소 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.hundun.0", 0.35f, 7, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 24)
+            .onStart((l, b, left, total) -> this.despHits = 0)
+            .onTick((l, b, left, total) -> {
+                if (left % 20 == 0) {
+                    l.sendParticles(ParticleTypes.SQUID_INK, b.getX(), b.getY() + 1.4, b.getZ(), 30, 1.0, 0.8, 1.0, 0.05);
+                    for (Player p : l.getEntitiesOfClass(Player.class, b.getBoundingBox().inflate(24))) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 25, 0), b);
+                }
+                for (Player p : l.getEntitiesOfClass(Player.class, b.getBoundingBox().inflate(24))) {
+                    Vec3 pull = b.position().subtract(p.position()).multiply(1, 0, 1);
+                    if (pull.lengthSqr() > 4) p.setDeltaMovement(p.getDeltaMovement().add(pull.normalize().scale(0.03)));
+                    p.hurtMarked = true;
+                }
+            });
     private int pounceCooldown = 80;
     private int spinCooldown = 160, spinTicks, laughCooldown = 240;
     private long lastHole;
@@ -106,6 +124,7 @@ public class HundunEntity extends PerilBoss {
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         int holes = this.holes();
+        if (holes < 7 && this.getTarget() != null && this.desperation.tick(level, this)) return;
         if (holes >= 7 && this.tickCount % 20 == 0) {
             this.hurtServer(level, this.damageSources().magic(), this.getMaxHealth() * 0.01f);
             level.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1.4, this.getZ(), 10, 0.8, 0.6, 0.8, 0.02);
@@ -125,6 +144,7 @@ public class HundunEntity extends PerilBoss {
         if (--this.spinCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.spinCooldown = 200;
             this.spinTicks = 60;
+            this.bigGate.weakUsed();
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.4f);
             return;
@@ -132,13 +152,16 @@ public class HundunEntity extends PerilBoss {
         if (--this.laughCooldown <= 0 && d < 16 * 16 * this.reach() * this.reach()) {
             this.laughCooldown = 300;
             this.laugh(level);
+            this.bigGate.weakUsed();
         }
         if (--this.danceCooldown <= 0 && d < 12 * 12 * this.reach() * this.reach()) {
             this.danceCooldown = 240;
             this.dance(level);
+            this.bigGate.weakUsed();
         }
-        if (--this.pounceCooldown <= 0 && this.onGround() && d > 4 * 4 * this.reach() * this.reach() && d < 14 * 14 * this.reach() * this.reach()) {
+        if (--this.pounceCooldown <= 0 && this.bigGate.ready(this.tickCount) && this.onGround() && d > 4 * 4 * this.reach() * this.reach() && d < 14 * 14 * this.reach() * this.reach()) {
             this.pounceCooldown = 120;
+            this.bigGate.bigUsed(this.tickCount);
             Vec3 to = t.position().subtract(this.position());
             Vec3 h = new Vec3(to.x, 0, to.z).normalize().scale(Math.min(1.5, Math.sqrt(d) * 0.11));
             this.setDeltaMovement(h.x, 0.9, h.z);
@@ -150,7 +173,7 @@ public class HundunEntity extends PerilBoss {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 4, 1.5, 0.2, 1.5, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach(), 1.0 * this.reach(), 3.0 * this.reach()), e -> e != this)) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f);
+                e.hurtServer(level, this.damageSources().mobAttack(this), SLAM);
             }
         }
     }
@@ -170,7 +193,7 @@ public class HundunEntity extends PerilBoss {
             Vec3 pull = this.position().subtract(e.position()).multiply(1, 0, 1);
             if (this.spinTicks > 0) {
                 if (pull.lengthSqr() > 0.5) e.setDeltaMovement(e.getDeltaMovement().add(pull.normalize().scale(0.08)));
-                if (this.spinTicks % 10 == 0) e.hurtServer(level, this.damageSources().mobAttack(this), 4.0f);
+                if (this.spinTicks % 10 == 0) e.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
             } else {
                 Vec3 out = pull.lengthSqr() > 1.0e-4 ? pull.normalize().scale(-1.6) : new Vec3(1.6, 0, 0);
                 e.setDeltaMovement(out.x, 0.6, out.z);
@@ -232,6 +255,7 @@ public class HundunEntity extends PerilBoss {
         amount *= 1.0f + 0.15f * holes;
         if (holes >= 7) amount *= 2.0f;
         boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt && this.desperation.active() && source.getEntity() instanceof Player && ++this.despHits >= 7) this.desperation.cancel(level, this);   // 일곱 구멍을 막았다
         if (hurt && projectile && holes < 7 && level.getGameTime() - this.lastHole >= 20) {
             this.lastHole = level.getGameTime();
             this.entityData.set(DATA_HOLES, holes + 1);

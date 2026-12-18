@@ -2,6 +2,7 @@ package com.example.animalfolklore.peril;
 
 import com.example.animalfolklore.registry.ModEffects;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -58,6 +59,20 @@ public class HumbabaEntity extends PerilBoss {
     private static final EntityDataAccessor<Integer> DATA_AURAS = SynchedEntityData.defineId(HumbabaEntity.class, EntityDataSerializers.INT);
     public static final int MAX_AURAS = 7;
     private int roarCooldown = 100;
+    // 기본 공격 20: 약패턴 = 10, 홍수 같은 외침 = 큰 패턴 ×1.3
+    private static final float WEAK = 10.0f, ROAR = 26.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 삼나무 숲의 분노 — 쓰러지는 숲 (체력 30%, 6초, 반칸형). 4칸 안에 나무(통나무)가 없는 빈터나 땅속(머리 위 두 칸)이면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.humbaba.0", 0.3f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 24)
+            .safe(((com.example.animalfolklore.combat.Desperation.Safe) (l, b, e) -> {
+                BlockPos c = e.blockPosition();
+                for (BlockPos p : BlockPos.betweenClosed(c.offset(-4, -1, -4), c.offset(4, 6, 4))) if (l.getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS)) return false;
+                return true;
+            }).or(com.example.animalfolklore.combat.Desperation.covered(2)))
+            .onTick((l, b, left, total) -> {
+                if (left % 3 == 0) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ROOTED_DIRT.defaultBlockState()), b.getX(), b.getY() + 0.3, b.getZ(), 40, 12, 0.3, 12, 0.2);
+                if (left % 5 == 0) l.sendParticles(ParticleTypes.CHERRY_LEAVES, b.getX(), b.getY() + 6, b.getZ(), 40, 14, 3, 14, 0.0);
+            });
     private int rootCooldown = 140;
     private int calmTicks;
     private int gasCooldown = 120, glareCooldown = 200, glareTicks, sleepCooldown = 260, kickCooldown = 60, tailCooldown = 40;
@@ -182,6 +197,7 @@ public class HumbabaEntity extends PerilBoss {
             return;
         }
         this.calmTicks = 0;
+        if (this.glareTicks == 0 && this.desperation.tick(level, this)) return;
         double d = this.distanceToSqr(t);
         // 굳히는 눈빛: 모으는 동안엔 다른 기술을 쓰지 않는다
         if (this.glareTicks > 0) {
@@ -193,6 +209,7 @@ public class HumbabaEntity extends PerilBoss {
         }
         if (--this.glareCooldown <= 0 && d < 24 * 24 * this.reach() * this.reach()) {
             this.glareCooldown = 280;
+            this.bigGate.weakUsed();
             this.glareTicks = 20;
             this.setHPose(1, 22);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 1.5f, 0.6f);
@@ -201,8 +218,9 @@ public class HumbabaEntity extends PerilBoss {
             }
             return;
         }
-        if (--this.roarCooldown <= 0 && d < 16 * 16 * this.reach() * this.reach()) {
-            this.roarCooldown = 200;   // 홍수 같은 외침
+        if (--this.roarCooldown <= 0 && this.bigGate.ready(this.tickCount) && d < 16 * 16 * this.reach() * this.reach()) {
+            this.roarCooldown = 200;   // 홍수 같은 외침 (큰 패턴)
+            this.bigGate.bigUsed(this.tickCount);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.HUMBABA_ROAR.get(), SoundSource.HOSTILE, 4.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 3.0f, 0.5f);
             for (int i = 0; i < 24; i++) {
@@ -212,6 +230,7 @@ public class HumbabaEntity extends PerilBoss {
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16 * this.reach()), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1), this);
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
+                p.hurtServer(level, this.damageSources().mobAttack(this), ROAR);
                 net.minecraft.world.phys.Vec3 out = p.position().subtract(this.position()).multiply(1, 0, 1);
                 out = out.lengthSqr() > 1.0e-4 ? out.normalize().scale(1.4) : new net.minecraft.world.phys.Vec3(1.4, 0, 0);
                 p.setDeltaMovement(out.x, 0.45, out.z);
@@ -220,10 +239,12 @@ public class HumbabaEntity extends PerilBoss {
         }
         if (--this.gasCooldown <= 0 && d < 10 * 10 * this.reach() * this.reach()) {
             this.gasCooldown = 200;
+            this.bigGate.weakUsed();
             this.deathBreath(level, t);
         }
         if (--this.sleepCooldown <= 0 && d < 10 * 10 * this.reach() * this.reach()) {
             this.sleepCooldown = 360;   // 숲의 생명을 잠재우는 힘
+            this.bigGate.weakUsed();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2.5f, 0.5f);
             level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY() + 2.0, this.getZ(), 60, 5.0, 1.5, 5.0, 0.0);
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(10 * this.reach()), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
@@ -243,7 +264,7 @@ public class HumbabaEntity extends PerilBoss {
                 this.kickCooldown = 120;
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 2.0f, 0.8f);
                 for (LivingEntity e : back) {
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                         net.minecraft.world.phys.Vec3 out = e.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(2.2);
                         e.setDeltaMovement(out.x, 0.6, out.z);
                         e.hurtMarked = true;
@@ -257,15 +278,16 @@ public class HumbabaEntity extends PerilBoss {
                 this.tailCooldown = 60;
                 LivingEntity e = back.get(this.random.nextInt(back.size()));
                 level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 1.5f, 1.4f);
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1), this);
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1), this);
             } else this.tailCooldown = 10;
         }
         if (--this.rootCooldown <= 0 && d < 20 * 20 * this.reach() * this.reach()) {
             this.rootCooldown = 240;
+            this.bigGate.weakUsed();
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ROOTED_DIRT.defaultBlockState()),
                     t.getX(), t.getY() + 0.3, t.getZ(), 50, 0.6, 0.4, 0.6, 0.2);
             level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 2.0f, 0.6f);
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+            if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                 t.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
             }
         }
