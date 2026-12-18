@@ -92,6 +92,7 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.BossEffects::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BlindfoldEffect::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BlindfoldEffect::onEntityJoin);
+        NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.PetRescue::onJoin);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BlindfoldEffect::onAdded);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BlindfoldEffect::onExpired);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.effect.BlindfoldEffect::onRemove);

@@ -231,6 +231,7 @@ public class HaetaeEntity extends PathfinderMob {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new PinAndClawGoal(this));
+        this.goalSelector.addGoal(1, new PetRescue.Rescue(this, () -> this.getOwnerPlayer()));   // 물에 빠지면 주인 곁으로
         this.goalSelector.addGoal(2, new HornAmbushGoal(this));
         this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true));
         this.goalSelector.addGoal(4, new ReturnToPedestalGoal(this));
