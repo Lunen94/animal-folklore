@@ -59,6 +59,32 @@ public class KrakenEntity extends PathfinderMob {
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
     private @Nullable UUID shipId;
     private int side = 1;
+    // 기본 공격 20: 약패턴 = 10, 깨물기 = 큰 패턴 ×1.4 (문이 열렸을 때만, 평소 깨물기는 약패턴)
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 소용돌이 삼킴 — 바다 밑으로 (체력 30%, 8초, 전멸형). 물 밖 단단한 땅 위면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.kraken.0", 0.3f, 8, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .safe((l, b, e) -> !e.isInWater() && e.onGround() && l.getFluidState(e.blockPosition().below()).isEmpty() && !l.getBlockState(e.blockPosition().below()).isAir())
+            .onTick((l, b, left, total) -> {
+                if (left % 2 != 0) return;
+                for (int i = 0; i < 24; i++) {
+                    double a = i * Math.PI / 12 + left * 0.2, r = 4 + (i % 6) * 6;
+                    l.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, b.getX() + Math.cos(a) * r, l.getSeaLevel() - 0.5, b.getZ() + Math.sin(a) * r, 2, 0.3, 0.1, 0.3, 0.05);
+                }
+                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, b.getBoundingBox().inflate(40), e -> e != b && e.isInWater())) {
+                    Vec3 in = b.position().subtract(e.position()).multiply(1, 0, 1).normalize().scale(0.06);
+                    e.setDeltaMovement(e.getDeltaMovement().add(in));
+                    e.hurtMarked = true;
+                }
+            });
+
+    private float biteDamage() {
+        if (this.bigGate.ready(this.tickCount)) {
+            this.bigGate.bigUsed(this.tickCount);
+            return com.example.animalfolklore.combat.Patterns.big(this, 1.4f);
+        }
+        this.bigGate.weakUsed();
+        return com.example.animalfolklore.combat.Patterns.weak(this);
+    }
     private int castTicks, smashCooldown = 40, skillCooldown = 60, biteCooldown, aloneTicks;
     /** 감고 있는 상대 → 남은 틱. */
     private final Map<UUID, Integer> squeezed = new HashMap<>();
@@ -162,6 +188,9 @@ public class KrakenEntity extends PathfinderMob {
         super.customServerAiStep(level);
         this.tickBossBar(level);
         this.tickSqueeze(level);
+        if (this.getTarget() != null || this.shipId != null) {
+            if (this.desperation.tick(level, this)) return;
+        }
         ShipEntity ship = this.ship(level);
         if (ship == null && this.shipId == null) {
             // 노릴 배를 찾는다: 둘레 48블록에서 사람이 탄 배
@@ -212,7 +241,7 @@ public class KrakenEntity extends PathfinderMob {
             if (this.biteCooldown == 0 && e.position().distanceTo(this.headPos()) < 8.0) {
                 this.cast(BITE, 10);
                 this.biteCooldown = 30;
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) BleedingEffect.apply(e, 80, this);
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), this.biteDamage())) BleedingEffect.apply(e, 80, this);
                 level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.SQUID_HURT, SoundSource.HOSTILE, 2.0f, 0.4f);
             }
         }
@@ -255,7 +284,7 @@ public class KrakenEntity extends PathfinderMob {
         } else if (this.biteCooldown == 0 && to.length() < 4) {
             this.biteCooldown = 30;
             this.cast(BITE, 10);
-            if (target.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) BleedingEffect.apply(target, 80, this);
+            if (target.hurtServer(level, this.damageSources().mobAttack(this), this.biteDamage())) BleedingEffect.apply(target, 80, this);
         }
     }
 

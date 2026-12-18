@@ -47,7 +47,23 @@ import net.minecraft.world.BossEvent;
  * 드롭: 헬의 반쪽 왕관 (로키를 부르는 재료).
  */
 public class HelEntity extends NorseBoss {
-    private int drain = 80, call = 120;
+    private int drain = 80, call = 120, curseWind;
+    // 기본 공격 20: 약패턴 = 10, 반쪽 저주 = 큰 패턴 ×1.4
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 죽음 선고 — 산 자의 몸 반쪽 (체력 25%, 6초, 반칸형). 흰 원 안이면 무사, 하녀 강글로트를 쓰러뜨리면 취소 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.hel.0", 0.25f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 28)
+            .onStart((l, b, left, total) -> this.helSpots(l))
+            .onTick((l, b, left, total) -> {
+                if (left % 5 == 0) l.sendParticles(ParticleTypes.SCULK_SOUL, b.getX(), b.getY() + 0.3, b.getZ(), 60, 14, 0.2, 14, 0.01);
+                if (left < total - 10 && left % 10 == 0 && l.getEntitiesOfClass(HelServantEntity.class, b.getBoundingBox().inflate(64), s -> s.isAlive() && s.isMaid()).isEmpty()) this.desperation.cancel(l, this);
+            });
+    {
+        this.desperation.safe(com.example.animalfolklore.combat.Desperation.inSpots(this.desperation));
+    }
+
+    private void helSpots(ServerLevel l) {
+        this.desperation.pickSpots(l, this, 3, 6, 18, 2.0);
+    }
     private boolean servants, army;
     private static final String SUMMON_TAG = "animalfolklore_hel_summon";
     public static final int MAX_DEAD = 10;
@@ -68,11 +84,31 @@ public class HelEntity extends NorseBoss {
         if (this.tickCount % 4 == 0) level.sendParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0.4, 0.8, 0.4, 0.01);
         LivingEntity t = this.getTarget();
         if (t == null) return;
+        if (this.desperation.tick(level, this)) return;
+        if (this.curseWind > 0) {   // 썩은 반쪽 손을 든다
+            this.getNavigation().stop();
+            level.sendParticles(ParticleTypes.SCULK_SOUL, this.getX(), this.getY() + 2, this.getZ(), 4, 0.4, 0.4, 0.4, 0.02);
+            if (--this.curseWind == 0 && this.inRange(t, 0, 16 * this.reach())) {
+                this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.SCULK_SOUL, 16);
+                if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f)) {
+                    t.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1), this);
+                    t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
+                }
+            }
+            return;
+        }
+        if (this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 16 * this.reach())) {   // 반쪽 저주 (큰 패턴)
+            this.bigGate.bigUsed(this.tickCount);
+            this.curseWind = 24;
+            this.playSound(SoundEvents.WITHER_AMBIENT, 2.0f, 0.5f);
+            return;
+        }
         if (--this.drain <= 0 && this.inRange(t, 3 * this.reach(), 16 * this.reach())) {
             this.drain = 120;
+            this.bigGate.weakUsed();
             this.line(level, t.getEyePosition(), this.getEyePosition(), ParticleTypes.SCULK_SOUL, 16);
             float before = t.getHealth();
-            t.hurtServer(level, this.damageSources().indirectMagic(this, this), 8.0f);
+            t.hurtServer(level, this.damageSources().indirectMagic(this, this), com.example.animalfolklore.combat.Patterns.weak(this));
             t.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0), this);
             this.heal(Math.max(2.0f, before - t.getHealth()));
             this.playSound(SoundEvents.SOUL_ESCAPE.value(), 2.0f, 0.5f);
@@ -92,6 +128,7 @@ public class HelEntity extends NorseBoss {
         }
         if (--this.call <= 0) {   // 망자의 행렬: 여섯씩, 열까지
             this.call = 240;
+            this.bigGate.weakUsed();
             for (int i = 0; i < 6; i++) {
                 this.summonTagged(level, i < 4 ? NorseRegistry.HEL_DEAD.get() : NorseRegistry.HEL_WARRIOR.get(), t);
             }

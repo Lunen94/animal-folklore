@@ -58,6 +58,21 @@ public class JormungandrEntity extends NorseBoss {
     private static final EntityDataAccessor<Integer> DATA_POSE = SynchedEntityData.defineId(JormungandrEntity.class, EntityDataSerializers.INT);
     public static final int COIL = 0, REAR = 1, DIVE = 2, OUROBOROS = 3;
     private int spit = 60, sweep = 160, flood = 200, surge = 160, poseTicks, fightTicks;
+    // 기본 공격 22: 약패턴 = 11, 용암 해일 = 큰 패턴 ×1.4
+    private static final float WEAK = 11.0f, FLOOD = 30.8f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 세계를 감은 고리 — 요르문간드의 포옹 (체력 25%, 8초, 전멸형). 고리 밖(36블록)으로 빠져나가거나 물속 깊이(4칸) 잠수 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.jormungandr.0", 0.25f, 8, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 36)
+            .safe(com.example.animalfolklore.combat.Desperation.underwater(4))
+            .onTick((l, b, left, total) -> {
+                if (left % 3 != 0) return;
+                double r = 36.0 * (1.0 - (double) left / total) + 4;
+                for (int i = 0; i < 48; i++) {
+                    double a = i * Math.PI / 24;
+                    l.sendParticles(ParticleTypes.LAVA, b.getX() + Math.cos(a) * r, b.getY() + 0.5, b.getZ() + Math.sin(a) * r, 1, 0.2, 0.2, 0.2, 0);
+                }
+                l.sendParticles(ParticleTypes.ITEM_SLIME, b.getX(), b.getY() + 2, b.getZ(), 40, 16, 2, 16, 0);
+            });
     private boolean ouroborosUsed;
     private @Nullable Player mjolnirKiller;
 
@@ -146,6 +161,7 @@ public class JormungandrEntity extends NorseBoss {
             }
         }
         if (t == null || !t.isAlive()) return;
+        if (p == COIL && this.desperation.tick(level, this)) return;
         if (!this.ouroborosUsed && this.getHealth() < this.getMaxHealth() * 0.3f) {
             this.ouroborosUsed = true;
             this.setJPose(OUROBOROS, 80);
@@ -154,8 +170,9 @@ public class JormungandrEntity extends NorseBoss {
             return;
         }
         if (p == REAR) return;                 // 홍수를 일으키는 중
-        if (--this.flood <= 0 && this.distanceToSqr(t) < Math.pow(14 * this.reach(), 2)) {
+        if (--this.flood <= 0 && this.bigGate.ready(this.tickCount) && this.distanceToSqr(t) < Math.pow(14 * this.reach(), 2)) {
             this.flood = 300;
+            this.bigGate.bigUsed(this.tickCount);
             this.setJPose(REAR, 24);
             this.getNavigation().stop();
             this.playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 3.0f, 0.5f);
@@ -163,6 +180,7 @@ public class JormungandrEntity extends NorseBoss {
         }
         if (--this.surge <= 0 && this.distanceToSqr(t) > 25) {
             this.surge = 240;
+            this.bigGate.weakUsed();
             this.setJPose(DIVE, 40);
             this.setInvisible(true);
             this.playSound(SoundEvents.GENERIC_SPLASH, 3.0f, 0.5f);
@@ -172,16 +190,18 @@ public class JormungandrEntity extends NorseBoss {
         if (--this.spit <= 0 && this.inRange(t, 4 * this.reach(), 16 * this.reach())) {
             this.spit = 100;
             this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.ITEM_SLIME, 14);
-            t.hurtServer(level, this.damageSources().mobProjectile(this, this), 8.0f);
+            t.hurtServer(level, this.damageSources().mobProjectile(this, this), WEAK);
+            this.bigGate.weakUsed();
             t.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
             nineSteps(t, this);
             this.playSound(SoundEvents.LLAMA_SPIT, 2.0f, 0.4f);
         }
         if (this.getHealth() < this.getMaxHealth() * 0.5f && --this.sweep <= 0) {
             this.sweep = 140;
+            this.bigGate.weakUsed();
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.0, this.getZ(), 10, 3.0, 0.3, 3.0, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0 * this.reach()), e -> e != this)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
             }
             this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 0.4f);
         }
@@ -206,7 +226,7 @@ public class JormungandrEntity extends NorseBoss {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(r, 4.0, r), e -> e != this && e.isAlive())) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
                 if (to.length() > r || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.35) continue;
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), FLOOD)) {
                     Vec3 push = to.normalize().scale(2.0);
                     e.setDeltaMovement(push.x, 0.7, push.z);
                     e.hurtMarked = true;
@@ -220,7 +240,7 @@ public class JormungandrEntity extends NorseBoss {
                 level.sendParticles(ParticleTypes.LAVA, t.getX(), t.getY() + 1, t.getZ(), 40, 2, 1.5, 2, 0.0);
                 this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 1.3f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.0), e -> e != this && e.isAlive())) {
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 18.0f)) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 1.2, 0));
                         e.hurtMarked = true;
                         nineSteps(e, this);

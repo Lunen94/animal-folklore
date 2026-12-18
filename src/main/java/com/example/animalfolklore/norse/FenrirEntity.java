@@ -44,6 +44,24 @@ import net.minecraft.world.BossEvent;
  */
 public class FenrirEntity extends NorseBoss {
     private int leap = 80, howl = 160;
+    // 기본 공격 24: 약패턴 = 12, 덮치기 = 큰 패턴 ×1.4
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 해를 삼키는 입 — 아홉 아가리 (체력 25%, 6초, 반칸형). 이빨 사이 흰 원 안이면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.fenrir.0", 0.25f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 26)
+            .onStart((l, b, left, total) -> this.fenrirSpots(l))
+            .onTick((l, b, left, total) -> {
+                if (left % 4 == 0) for (int i = 0; i < 4; i++) {
+                    double a = i * Math.PI / 2;
+                    com.example.animalfolklore.combat.Desperation.drawCircle(l, b.position().add(Math.cos(a) * 12, 0, Math.sin(a) * 12), 6, new net.minecraft.core.particles.DustParticleOptions(0x600000, 1.8f));
+                }
+            });
+    {
+        this.desperation.safe(com.example.animalfolklore.combat.Desperation.inSpots(this.desperation));
+    }
+
+    private void fenrirSpots(ServerLevel l) {
+        this.desperation.pickSpots(l, this, 4, 5, 20, 2.0);
+    }
 
     public FenrirEntity(EntityType<? extends FenrirEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.WHITE);
@@ -61,8 +79,10 @@ public class FenrirEntity extends NorseBoss {
         if (this.isSealed()) return;   // 글레이프니르에 묶인 동안엔 덮치기·울부짖기를 못 한다
         LivingEntity t = this.getTarget();
         if (t == null) return;
-        if (--this.leap <= 0 && this.onGround() && this.inRange(t, 4 * this.reach(), 14 * this.reach())) {
+        if (this.desperation.tick(level, this)) return;
+        if (--this.leap <= 0 && this.bigGate.ready(this.tickCount) && this.onGround() && this.inRange(t, 4 * this.reach(), 14 * this.reach())) {
             this.leap = 100;
+            this.bigGate.bigUsed(this.tickCount);
             Vec3 to = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             this.setDeltaMovement(to.x * 1.4, 0.6, to.z * 1.4);
             this.hurtMarked = true;
@@ -70,14 +90,16 @@ public class FenrirEntity extends NorseBoss {
         }
         if (this.leap == 85) {
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 3, 1.0, 0.1, 1.0, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this)) e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this)) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f);
         }
         if (--this.howl <= 0) {
             this.howl = 200;
+            this.bigGate.weakUsed();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.legend.LegendRegistry.WEREWOLF_HOWL.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()))) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
+                com.example.animalfolklore.combat.Patterns.hitWeak(level, this, p);
             }
         }
     }

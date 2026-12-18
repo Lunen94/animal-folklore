@@ -42,7 +42,18 @@ import net.minecraft.world.BossEvent;
  * 15초마다 무스펠의 불꽃 졸개 둘을 불러낸다(곁에 넷까지). 드롭: 수르트의 불꽃 검 조각 (니드호그를 부르는 재료).
  */
 public class SurtrEntity extends NorseBoss {
-    private int swing = 80, call = 200;
+    private int swing = 80, call = 200, smashWind;
+    // 기본 공격 25: 약패턴 = 12.5, 화염 내려찍기 = 큰 패턴 ×1.5
+    private static final float WEAK = 12.5f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    /** 발악: 라그나로크의 불 — 세계를 태우는 검 (체력 30%, 9초, 전멸형). 땅속(머리 위 세 칸)이나 깊은 물속이면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.surtr.0", 0.3f, 9, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .safe(com.example.animalfolklore.combat.Desperation.covered(3).or(com.example.animalfolklore.combat.Desperation.underwater(3)))
+            .onTick((l, b, left, total) -> {
+                if (left % 2 == 0) l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() + 6, b.getZ(), 6, 0.3, 2.5, 0.3, 0.05);
+                if (left % 4 == 0) l.sendParticles(ParticleTypes.LAVA, b.getX(), b.getY() + 15, b.getZ(), 30, 20, 2, 20, 0);
+            })
+            .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, b.getX(), b.getY() + 1, b.getZ(), 6, 12, 1, 12, 0));
 
     public SurtrEntity(EntityType<? extends SurtrEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED);
@@ -86,19 +97,46 @@ public class SurtrEntity extends NorseBoss {
         if (!(this.level() instanceof ServerLevel level)) return;
         LivingEntity t = this.getTarget();
         if (t == null) return;
+        if (this.desperation.tick(level, this)) return;
+        if (this.smashWind > 0) {   // 검을 두 손으로 머리 위에 든다
+            this.getNavigation().stop();
+            level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + this.getBbHeight() + 1, this.getZ(), 6, 0.4, 0.4, 0.4, 0.02);
+            if (--this.smashWind == 0) {
+                double r = 6.0 * this.reach();
+                level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 6, r * 0.5, 0.3, r * 0.5, 0);
+                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 120, r * 0.6, 0.3, r * 0.6, 0.1);
+                this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0f, 0.6f);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(r, 3, r), e -> e != this && e.isAlive() && !(e instanceof MuspelMinionEntity) && e.distanceTo(this) < r + this.getBbWidth() * 0.5)) {
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.5f)) {
+                        e.igniteForSeconds(6.0f);
+                        e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
+                        e.hurtMarked = true;
+                    }
+                }
+            }
+            return;
+        }
+        if (this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 7 * this.reach())) {
+            this.bigGate.bigUsed(this.tickCount);
+            this.smashWind = 24;
+            this.playSound(SoundEvents.BLAZE_AMBIENT, 3.0f, 0.4f);
+            return;
+        }
         if (--this.swing <= 0 && this.inRange(t, 0 * this.reach(), 7 * this.reach())) {
             this.swing = 120;
+            this.bigGate.weakUsed();
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             Vec3 face = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && !(e instanceof MuspelMinionEntity))) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
-                if (to.dot(face) > 0.4 && e.hurtServer(level, this.damageSources().mobAttack(this), 10.0f)) e.igniteForSeconds(6.0f);
+                if (to.dot(face) > 0.4 && e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.igniteForSeconds(6.0f);
             }
             for (int i = 1; i <= 7; i++) level.sendParticles(ParticleTypes.FLAME, this.getX() + face.x * i, this.getY() + 1.0, this.getZ() + face.z * i, 8, 0.8, 0.4, 0.8, 0.02);
             this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.5f);
         }
         if (--this.call <= 0) {
             this.call = 300;
+            this.bigGate.weakUsed();
             if (this.countNear(level, NorseRegistry.MUSPEL_MINION.get(), 24) < 4) {
                 this.summonMinion(level, NorseRegistry.MUSPEL_MINION.get(), t);
                 this.summonMinion(level, NorseRegistry.MUSPEL_MINION.get(), t);

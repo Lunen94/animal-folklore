@@ -2073,5 +2073,15 @@
   "desperation.animalfolklore.taotie.0": "대식 — 모든 것을 삼킴",
   "desperation.animalfolklore.taotie.0.hint": "아이템 20개를 입에 던져 넣거나, 14블록 밖으로 버텨라!",
   "desperation.animalfolklore.humbaba.0": "삼나무 숲의 분노 — 쓰러지는 숲",
-  "desperation.animalfolklore.humbaba.0.hint": "나무가 없는 빈터나 땅속으로!"
+  "desperation.animalfolklore.humbaba.0.hint": "나무가 없는 빈터나 땅속으로!",
+  "desperation.animalfolklore.jormungandr.0": "세계를 감은 고리 — 요르문간드의 포옹",
+  "desperation.animalfolklore.jormungandr.0.hint": "고리 밖으로 빠져나가거나 깊은 물속으로!",
+  "desperation.animalfolklore.surtr.0": "라그나로크의 불 — 세계를 태우는 검",
+  "desperation.animalfolklore.surtr.0.hint": "땅속 깊이 파고들거나 깊은 물속으로!",
+  "desperation.animalfolklore.fenrir.0": "해를 삼키는 입 — 아홉 아가리",
+  "desperation.animalfolklore.fenrir.0.hint": "이빨 사이 흰 원 안으로!",
+  "desperation.animalfolklore.hel.0": "죽음 선고 — 산 자의 몸 반쪽",
+  "desperation.animalfolklore.hel.0.hint": "흰 원 안으로! 하녀 강글로트를 쓰러뜨리면 멈춘다",
+  "desperation.animalfolklore.kraken.0": "소용돌이 삼킴 — 바다 밑으로",
+  "desperation.animalfolklore.kraken.0.hint": "뭍이나 단단한 땅 위로 피하라!"
 }
