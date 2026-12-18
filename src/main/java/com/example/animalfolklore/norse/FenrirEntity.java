@@ -50,7 +50,7 @@ public class FenrirEntity extends NorseBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(850, 14, 24, 0.33).add(Attributes.ARMOR_TOUGHNESS, 5.0).add(Attributes.ARMOR_TOUGHNESS, 5.0)
+        return base(850, 14, 24, 0.33).add(Attributes.ARMOR_TOUGHNESS, 5.0)
                 .add(Attributes.SCALE, 4.2);   // 거대한 늑대 (예전 6배의 0.7)
     }
 

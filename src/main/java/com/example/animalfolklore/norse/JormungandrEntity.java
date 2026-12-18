@@ -66,7 +66,7 @@ public class JormungandrEntity extends NorseBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(950, 16, 22, 0.26).add(Attributes.ARMOR_TOUGHNESS, 6.0).add(Attributes.ARMOR_TOUGHNESS, 6.0)
+        return base(950, 16, 22, 0.26).add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.SCALE, 3.4);   // 배만 한 거인
     }
 

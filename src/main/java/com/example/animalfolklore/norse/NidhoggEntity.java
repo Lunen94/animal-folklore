@@ -60,7 +60,7 @@ public class NidhoggEntity extends NorseBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(2200, 20, 36, 0.3).add(Attributes.ARMOR_TOUGHNESS, 8.0).add(Attributes.ARMOR_TOUGHNESS, 8.0).add(Attributes.FLYING_SPEED, 0.5).add(Attributes.SCALE, 6.0);   // 거북선 세 배 (몸길이 약 75블록)
+        return base(2200, 20, 36, 0.3).add(Attributes.ARMOR_TOUGHNESS, 8.0).add(Attributes.FLYING_SPEED, 0.5).add(Attributes.SCALE, 6.0);   // 거북선 세 배 (몸길이 약 75블록)
     }
 
     @Override

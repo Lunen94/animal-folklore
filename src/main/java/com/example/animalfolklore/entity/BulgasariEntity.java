@@ -137,7 +137,7 @@ public class BulgasariEntity extends Monster {
         setBase(Attributes.SCALE, 1.0 + growth);
         setBase(Attributes.MAX_HEALTH, 200.0 + growth * 100.0);  // 최대 300
         setBase(Attributes.ARMOR, 10.0 + growth * 4.0);          // 최대 14
-        setBase(Attributes.ARMOR_TOUGHNESS, 4.0 + growth * 2.0); // 최대 6
+        setBase(Attributes.ARMOR_TOUGHNESS, 4.0 + growth * 2.0);  // 최대 6
         setBase(Attributes.ATTACK_DAMAGE, 12.0 + growth * 6.0);  // 최대 18
         if (heal) {
             this.heal(4.0f);

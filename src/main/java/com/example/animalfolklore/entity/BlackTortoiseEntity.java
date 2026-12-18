@@ -190,7 +190,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         this.placePart(this.snakeHeadPart, 0.0f, 9.0f + drop, -25.5f);
     }
 
-    public static AttributeSupplier.BuildercreateAttributes() {
+    public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 2400.0)
                 .add(Attributes.ARMOR, 28.0)
@@ -199,7 +199,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.MOVEMENT_SPEED, 0.2);;
+                .add(Attributes.MOVEMENT_SPEED, 0.2);
     }
 
     // ------------------------------------------------------------------ 상태

@@ -128,7 +128,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         this.setId(this.getId());
     }
 
-    public static AttributeSupplier.BuildercreateAttributes() {
+    public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 1800.0)
                 .add(Attributes.ARMOR, 20.0)
@@ -137,7 +137,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 2.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.35);;
+                .add(Attributes.MOVEMENT_SPEED, 0.35);
     }
 
     // ------------------------------------------------------------------ 부위

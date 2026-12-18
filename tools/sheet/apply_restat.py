@@ -27,6 +27,7 @@ for id_, (hp, ar, ts, at) in R.items():
     i0 = src.find("createAttributes"); i1 = src.find(";", i0) + 1
     blk = src[i0:i1] if i0 >= 0 else ""
     names = re.findall(r"Attributes\.(\w+)", blk)
+    orig_blk = blk
     if cls == "WarFolkEntity":
         rp = JAVA + "/mushroom/MushroomRegistry.java"; r = get(rp)
         def f(m): return "WarFolkEntity.attributes(%d, %s, %d, %d)%s" % (hp, m.group(1), at, ar, ".add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, %s)" % fmt(ts) if ts else "")
@@ -66,7 +67,7 @@ for id_, (hp, ar, ts, at) in R.items():
     elif "MAX_HEALTH" in names:
         blk = re.sub(r"(\.add\(Attributes\.MAX_HEALTH,\s*[^)]*\))", lambda m: m.group(1) + "\n                .add(Attributes.ARMOR, %s)\n                .add(Attributes.ARMOR_TOUGHNESS, %s)" % (fmt(ar), fmt(ts)), blk, count=1)
         res.append(("ARMOR", "추가함"))
-    src = src[:i0] + blk + src[i1:] if i0 >= 0 else src
+    src = src.replace(orig_blk, blk, 1) if i0 >= 0 else src   # 상수 고침으로 앞쪽 길이가 달라져도 안전하게
     # set_attr 이 상수를 고쳤다면 src 가 바뀐 것: blk 길이는 같음
     put(p, src)
     log.append((id_, "gen", res))
@@ -80,9 +81,9 @@ if "toughnessOf" not in n_:
     put(np_, n_)
 bp = JAVA + "/entity/BulgasariEntity.java"; b = get(bp)
 hp, ar, ts, at = R["bulgasari"]
-b = re.sub(r"setBase\(Attributes\.MAX_HEALTH, [^;]*;[^\n]*", "setBase(Attributes.MAX_HEALTH, 180.0 + growth * 120.0);  // 최대 300", b, count=1)
+b = re.sub(r"setBase\(Attributes\.MAX_HEALTH, [^;]*;[^\n]*", "setBase(Attributes.MAX_HEALTH, 200.0 + growth * 100.0);  // 최대 300", b, count=1)
 b = re.sub(r"setBase\(Attributes\.ARMOR, [^;]*;[^\n]*", "setBase(Attributes.ARMOR, 10.0 + growth * 4.0);          // 최대 14\n        setBase(Attributes.ARMOR_TOUGHNESS, 4.0 + growth * 2.0);  // 최대 6", b, count=1)
-b = re.sub(r"setBase\(Attributes\.ATTACK_DAMAGE, [^;]*;[^\n]*", "setBase(Attributes.ATTACK_DAMAGE, 10.0 + growth * 8.0);  // 최대 18", b, count=1)
+b = re.sub(r"setBase\(Attributes\.ATTACK_DAMAGE, [^;]*;[^\n]*", "setBase(Attributes.ATTACK_DAMAGE, 12.0 + growth * 6.0);  // 최대 18", b, count=1)
 put(bp, b)
 pp = JAVA + "/entity/PhoenixEntity.java"; ph = get(pp)
 ph = ph.replace("setBase(Attributes.MAX_HEALTH, 80.0);","setBase(Attributes.MAX_HEALTH, 120.0);").replace("setBase(Attributes.ATTACK_DAMAGE, 10.0);","setBase(Attributes.ATTACK_DAMAGE, 10.0);").replace("setBase(Attributes.ARMOR, 6.0);","setBase(Attributes.ARMOR, 6.0);\n        setBase(Attributes.ARMOR_TOUGHNESS, 1.0);",1)
