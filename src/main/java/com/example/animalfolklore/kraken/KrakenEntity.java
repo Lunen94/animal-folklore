@@ -72,11 +72,11 @@ public class KrakenEntity extends PathfinderMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 450.0)
-                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.MAX_HEALTH, 700.0)
+                .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.ATTACK_DAMAGE, 20.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0);
     }

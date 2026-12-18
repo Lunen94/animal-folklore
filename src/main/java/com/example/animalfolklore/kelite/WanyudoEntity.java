@@ -51,8 +51,9 @@ public class WanyudoEntity extends Monster implements EliteVisual {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 110.0).add(Attributes.ARMOR, 6.0).add(Attributes.MOVEMENT_SPEED, 0.26)
-                .add(Attributes.ATTACK_DAMAGE, 11.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.8).add(Attributes.FOLLOW_RANGE, 32.0);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 110.0).add(Attributes.ARMOR, 6.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 0.0).add(Attributes.MOVEMENT_SPEED, 0.26)
+                .add(Attributes.ATTACK_DAMAGE, 9.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.8).add(Attributes.FOLLOW_RANGE, 32.0);
     }
 
     @Override

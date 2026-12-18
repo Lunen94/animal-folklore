@@ -34,9 +34,9 @@ import org.jspecify.annotations.Nullable;
  */
 public class NidSerpentEntity extends Monster {
     public enum Kind {
-        GOINN("goinn", 70, 4, 7, 0.28, false), MOINN("moinn", 70, 4, 7, 0.28, false), GRAFVITNIR("grafvitnir", 80, 4, 8, 0.34, false),
-        GRABAKR("grabakr", 100, 12, 8, 0.24, false), GRAFVOLLUDR("grafvolludr", 160, 8, 10, 0.28, true), OFNIR("ofnir", 170, 8, 10, 0.28, true),
-        SVAFNIR("svafnir", 180, 8, 11, 0.28, true);
+        GOINN("goinn", 70, 4, 6, 0.28, false), MOINN("moinn", 70, 4, 6, 0.28, false), GRAFVITNIR("grafvitnir", 80, 4, 7, 0.34, false),
+        GRABAKR("grabakr", 100, 8, 7, 0.24, false), GRAFVOLLUDR("grafvolludr", 160, 6, 9, 0.28, true), OFNIR("ofnir", 170, 6, 9, 0.28, true),
+        SVAFNIR("svafnir", 180, 7, 10, 0.28, true);
 
         public final String id;
         public final double health, armor, attack, speed;
@@ -67,8 +67,21 @@ public class NidSerpentEntity extends Monster {
         return Kind.of(this.getType());
     }
 
+    /** 방어 강도 (뱀마다 다름) */
+    static double toughnessOf(Kind k) {
+        return switch (k) {
+            case GOINN -> 0.0;
+            case MOINN -> 0.0;
+            case GRAFVITNIR -> 0.0;
+            case GRABAKR -> 2.0;
+            case GRAFVOLLUDR -> 0.0;
+            case OFNIR -> 0.0;
+            case SVAFNIR -> 1.0;
+        };
+    }
+
     public static AttributeSupplier.Builder createAttributes(Kind k) {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, k.health).add(Attributes.ARMOR, k.armor)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, k.health).add(Attributes.ARMOR, k.armor).add(Attributes.ARMOR_TOUGHNESS, toughnessOf(k))
                 .add(Attributes.ATTACK_DAMAGE, k.attack).add(Attributes.MOVEMENT_SPEED, k.speed).add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, k.upper ? 0.6 : 0.3);
     }

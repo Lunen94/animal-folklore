@@ -60,7 +60,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final float BREATH_DAMAGE = 8.0f;
     private static final float DIVE_DAMAGE = 30.0f;
     private static final float METEOR_DAMAGE = 20.0f;
-    private static final float CONTACT_DAMAGE = 10.0f;
+    private static final float CONTACT_DAMAGE = 30.0f;
     private static final float FEATHER_DAMAGE = 12.0f;
     private static final double HEAT_RADIUS = 36.0;      // 2단계 열기: 수평 반경
     private static final double HEAT_HEIGHT = 48.0;      // 위아래 범위 (하늘을 도는 주작 아래 땅까지 닿게)
@@ -203,7 +203,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1000.0)
+                .add(Attributes.MAX_HEALTH, 1200.0)
                 .add(Attributes.ARMOR, 16.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

@@ -51,10 +51,11 @@ public class WerewolfEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 130.0)
-                .add(Attributes.ARMOR, 6.0)
+                .add(Attributes.MAX_HEALTH, 120.0)
+                .add(Attributes.ARMOR, 5.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
-                .add(Attributes.ATTACK_DAMAGE, 9.0)
+                .add(Attributes.ATTACK_DAMAGE, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
                 .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0);

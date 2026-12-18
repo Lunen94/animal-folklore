@@ -78,7 +78,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     public static final ResourceKey<DamageType> GALE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("white_tiger_gale"));
     private static final int R = WhiteTigerShrinePiece.R;
-    private static final float CONTACT_DAMAGE = 6.0f;
+    private static final float CONTACT_DAMAGE = 38.0f;
     private static final float POUNCE_DAMAGE = 18.0f;
     private static final float CLAW_DAMAGE = 10.0f;
     private static final float TAIL_DAMAGE = 12.0f;
@@ -128,16 +128,16 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         this.setId(this.getId());
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
+    public static AttributeSupplier.BuildercreateAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1500.0)
+                .add(Attributes.MAX_HEALTH, 1800.0)
                 .add(Attributes.ARMOR, 20.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 2.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.35);
+                .add(Attributes.MOVEMENT_SPEED, 0.35);;
     }
 
     // ------------------------------------------------------------------ 부위

@@ -57,8 +57,9 @@ public class NingenEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 140.0)
+                .add(Attributes.MAX_HEALTH, 130.0)
                 .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.ATTACK_DAMAGE, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)

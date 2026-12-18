@@ -125,10 +125,10 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
 
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 1400.0)
-                .add(Attributes.ARMOR, 16.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
-                .add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.MAX_HEALTH, 1800.0)
+                .add(Attributes.ARMOR, 20.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 10.0)
+                .add(Attributes.ATTACK_DAMAGE, 30.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 48.0);

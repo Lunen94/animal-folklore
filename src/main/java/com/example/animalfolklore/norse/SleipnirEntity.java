@@ -63,7 +63,8 @@ public class SleipnirEntity extends AbstractHorse implements com.example.animalf
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 400.0).add(Attributes.ARMOR, 14.0)
+        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 500.0).add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.42).add(Attributes.JUMP_STRENGTH, 1.1).add(Attributes.STEP_HEIGHT, 2.0).add(Attributes.SAFE_FALL_DISTANCE, 64.0);
     }
 

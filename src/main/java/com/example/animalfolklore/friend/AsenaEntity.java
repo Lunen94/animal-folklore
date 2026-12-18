@@ -54,8 +54,9 @@ public class AsenaEntity extends Animal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createAnimalAttributes()
-                .add(Attributes.MAX_HEALTH, 50.0)
+                .add(Attributes.MAX_HEALTH, 90.0)
                 .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 8.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0)

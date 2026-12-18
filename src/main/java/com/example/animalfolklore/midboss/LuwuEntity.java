@@ -118,11 +118,11 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 620.0)
-                .add(Attributes.ARMOR, 26.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 14.0)
+                .add(Attributes.MAX_HEALTH, 700.0)
+                .add(Attributes.ARMOR, 16.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 29.0)
+                .add(Attributes.ATTACK_DAMAGE, 22.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)

@@ -112,9 +112,9 @@ public final class MushroomRegistry {
         event.put(MILK_CAP.get(), WarFolkEntity.attributes(10, 0.28, 2, 0).build());
         event.put(FLY_AGARIC.get(), WarFolkEntity.attributes(14, 0.24, 0, 0).build());
         event.put(CHANTERELLE.get(), WarFolkEntity.attributes(10, 0.3, 0, 0).build());
-        event.put(BOROVIK.get(), WarFolkEntity.attributes(120, 0.26, 9, 6).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.6).build());
+        event.put(BOROVIK.get(), WarFolkEntity.attributes(120, 0.26, 8, 6).add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 1.0).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.6).build());
         event.put(PEA_SOLDIER.get(), WarFolkEntity.attributes(12, 0.26, 2, 2).build());
-        event.put(TSAR_GOROKH.get(), WarFolkEntity.attributes(120, 0.24, 8, 6).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.6).build());
+        event.put(TSAR_GOROKH.get(), WarFolkEntity.attributes(110, 0.24, 8, 5).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.6).build());
     }
 
     /** 버섯 들판의 균사체·버섯 블록 위 (밝기 상관없음). */

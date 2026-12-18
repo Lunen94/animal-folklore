@@ -15,7 +15,7 @@ public enum AncientKind {
     BULGAE("bulgae", 40, 0.32, 4, 7, s -> s.is(ItemTags.MEAT), true),
     GLYPTODON("glyptodon", 30, 0.14, 12, 0, s -> s.is(Items.SWEET_BERRIES), false),
     STELLER("steller_sea_cow", 60, 0.6, 2, 0, s -> s.is(Items.KELP), false),
-    MAMMOTH("mammoth", 250, 0.20, 15, 8, s -> s.is(Items.WHEAT), true),   // 상급 엘리트급 (방어 강도 7, 창만큼 긴 공격 거리)
+    MAMMOTH("mammoth", 300, 0.20, 12, 10, s -> s.is(Items.WHEAT), true),   // 상급 엘리트급 (방어 강도 7, 창만큼 긴 공격 거리)
     AUROCHS("aurochs", 30, 0.25, 2, 6, s -> s.is(Items.WHEAT), true),
     ENTELODON("entelodon", 28, 0.27, 2, 6, s -> s.is(Items.CARROT) || s.is(Items.POTATO) || s.is(Items.BEETROOT), true),
     IRISH_ELK("irish_elk", 28, 0.30, 1, 0, s -> s.is(Items.WHEAT), false),

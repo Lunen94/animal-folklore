@@ -67,12 +67,12 @@ public class HarpyEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 230.0)
-                .add(Attributes.ARMOR, 24.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 12.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
+                .add(Attributes.ARMOR, 8.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 3.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.FLYING_SPEED, 0.6)
-                .add(Attributes.ATTACK_DAMAGE, 45.0)
+                .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0);
     }

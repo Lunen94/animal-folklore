@@ -157,7 +157,7 @@
   "item.animalfolklore.bulgasari_spawn_egg": "Bulgasari Spawn Egg",
   "item.animalfolklore.iron_bristle": "Bulgasari Iron Bristle",
   "jei.animalfolklore.info.bulgasari_spawn_egg.0": "Bulgasari: an upper-elite beast that grows by eating iron (160-240 HP). A rare neutral mob deep in caves (below Y 40); it won't attack unless provoked.",
-  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "It eats exposed iron ore next to it (one every 5 seconds, turning it to stone) and iron lying on the ground, growing up to twice its size (health 160 to 240, armor 22 to 26, attack 49 to 73.5).",
+  "jei.animalfolklore.info.bulgasari_spawn_egg.1": "It eats exposed iron ore next to it (one every 5 seconds, turning it to stone) and iron lying on the ground, growing up to twice its size (health 200 to 300, armor 10 to 14, attack 12 to 18.5).",
   "jei.animalfolklore.info.bulgasari_spawn_egg.2": "Body of iron: unless it is on fire it holds on at 1 health, so only fire can finish it; fire deals triple damage. Its hits wear iron and chainmail gear 3 times faster, and iron weapons wear 3 times faster on it (for half damage). When defeated it returns 1.5 times the iron it ate as raw iron.",
   "jei.animalfolklore.info.bulgasari_spawn_egg.3": "Drops: 1-3 raw iron + 1.5 times the iron eaten, 1-2 Bulgasari Iron Bristles (Looting applies).",
   "jei.animalfolklore.info.iron_bristle.0": "Dropped by the bulgasari (upper elite): 1-2 (+0-1 per Looting level).",

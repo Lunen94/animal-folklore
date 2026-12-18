@@ -129,12 +129,12 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 520.0)
-                .add(Attributes.ARMOR, 22.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
+                .add(Attributes.MAX_HEALTH, 560.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.FLYING_SPEED, 0.6)
-                .add(Attributes.ATTACK_DAMAGE, 30.0)
+                .add(Attributes.ATTACK_DAMAGE, 18.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
                 .add(Attributes.SCALE, 2.1);   // 배만 한 거인

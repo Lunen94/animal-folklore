@@ -57,10 +57,10 @@ public class SalamanderEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 190.0)
-                .add(Attributes.ARMOR, 24.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 11.0)
+                .add(Attributes.ARMOR, 10.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 4.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.ATTACK_DAMAGE, 49.0)
+                .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.SCALE, 2.5); // 키 약 1블록 (맞히기 쉽게)

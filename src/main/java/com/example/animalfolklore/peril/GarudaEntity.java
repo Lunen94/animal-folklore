@@ -61,8 +61,8 @@ public class GarudaEntity extends PerilBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 260.0)
-                .add(Attributes.ARMOR, 14.0)
+                .add(Attributes.MAX_HEALTH, 360.0)
+                .add(Attributes.ARMOR, 12.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.FLYING_SPEED, 0.7)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)

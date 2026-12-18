@@ -96,10 +96,12 @@ public class PhoenixEntity extends TamableAnimal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createAnimalAttributes()
-                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.MAX_HEALTH, 80.0)
+                .add(Attributes.ARMOR, 2.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 0.0)
                 .add(Attributes.FLYING_SPEED, 0.6)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.ATTACK_DAMAGE, 5.0)
+                .add(Attributes.ATTACK_DAMAGE, 6.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.SCALE, BASE_SCALE); // 처음엔 앵무새만 하다
     }
@@ -446,9 +448,10 @@ public class PhoenixEntity extends TamableAnimal {
 
     private void finishAwakening(ServerLevel level) {
         this.entityData.set(DATA_AWAKENED, true);
-        setBase(Attributes.MAX_HEALTH, 80.0);
+        setBase(Attributes.MAX_HEALTH, 120.0);
         setBase(Attributes.ATTACK_DAMAGE, 10.0);
         setBase(Attributes.ARMOR, 6.0);
+        setBase(Attributes.ARMOR_TOUGHNESS, 1.0);
         setBase(Attributes.FLYING_SPEED, 0.8);
         setBase(Attributes.SCALE, AWAKENED_SCALE);
         this.setHealth(this.getMaxHealth());

@@ -77,7 +77,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("black_tortoise_frost"));
     private static final int R = BlackTortoiseTemplePiece.R;
     private static final int H = BlackTortoiseTemplePiece.H;
-    private static final float CONTACT_DAMAGE = 8.0f;
+    private static final float CONTACT_DAMAGE = 24.0f;
     private static final float WAVE_DAMAGE = 14.0f;
     private static final float SPIKE_DAMAGE = 16.0f;
     private static final float SNAKE_DAMAGE = 12.0f;
@@ -190,16 +190,16 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         this.placePart(this.snakeHeadPart, 0.0f, 9.0f + drop, -25.5f);
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
+    public static AttributeSupplier.BuildercreateAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1200.0)
-                .add(Attributes.ARMOR, 30.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 20.0)
+                .add(Attributes.MAX_HEALTH, 2400.0)
+                .add(Attributes.ARMOR, 28.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 16.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.MOVEMENT_SPEED, 0.2);
+                .add(Attributes.MOVEMENT_SPEED, 0.2);;
     }
 
     // ------------------------------------------------------------------ 상태

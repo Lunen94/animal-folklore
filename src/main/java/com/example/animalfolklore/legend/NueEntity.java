@@ -73,7 +73,8 @@ public class NueEntity extends Monster {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 120.0)
-                .add(Attributes.ARMOR, 6.0)
+                .add(Attributes.ARMOR, 5.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.FLYING_SPEED, 0.5)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 10.0)

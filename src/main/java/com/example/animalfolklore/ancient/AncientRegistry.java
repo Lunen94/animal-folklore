@@ -136,7 +136,7 @@ public final class AncientRegistry {
         event.put(BULGAE.get(), AncientCompanion.attributes(AncientKind.BULGAE).build());
         event.put(GLYPTODON.get(), AncientAnimal.attributes(AncientKind.GLYPTODON).build());
         event.put(STELLER.get(), SeaCowEntity.createAttributes().build());
-        event.put(MAMMOTH.get(), AncientAnimal.attributes(AncientKind.MAMMOTH).add(Attributes.KNOCKBACK_RESISTANCE, 0.8).add(Attributes.ARMOR_TOUGHNESS, 7.0).build());
+        event.put(MAMMOTH.get(), AncientAnimal.attributes(AncientKind.MAMMOTH).add(Attributes.KNOCKBACK_RESISTANCE, 0.8).add(Attributes.ARMOR_TOUGHNESS, 4.0).build());
         event.put(AUROCHS.get(), AncientAnimal.attributes(AncientKind.AUROCHS).build());
         event.put(ENTELODON.get(), AncientAnimal.attributes(AncientKind.ENTELODON).build());
         event.put(IRISH_ELK.get(), AncientAnimal.attributes(AncientKind.IRISH_ELK).build());

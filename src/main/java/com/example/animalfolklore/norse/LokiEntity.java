@@ -68,7 +68,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(1400, 16, 20, 0.3);
+        return base(1500, 16, 30, 0.3).add(Attributes.ARMOR_TOUGHNESS, 8.0).add(Attributes.ARMOR_TOUGHNESS, 8.0);
     }
 
     @Override

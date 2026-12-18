@@ -57,8 +57,9 @@ public class SimurghEntity extends Animal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createAnimalAttributes()
-                .add(Attributes.MAX_HEALTH, 60.0)
+                .add(Attributes.MAX_HEALTH, 70.0)
                 .add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.FLYING_SPEED, 0.6)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.FOLLOW_RANGE, 24.0);

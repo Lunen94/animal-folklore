@@ -48,7 +48,7 @@ public class HrymrEntity extends Monster {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 280.0).add(Attributes.ARMOR, 18.0).add(Attributes.ARMOR_TOUGHNESS, 6.0)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 300.0).add(Attributes.ARMOR, 14.0).add(Attributes.ARMOR_TOUGHNESS, 5.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.24).add(Attributes.ATTACK_DAMAGE, 15.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0).add(Attributes.STEP_HEIGHT, 1.5);
     }

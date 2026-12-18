@@ -60,7 +60,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(1300, 18, 22, 0.3);
+        return base(2600, 24, 38, 0.3).add(Attributes.ARMOR_TOUGHNESS, 12.0).add(Attributes.ARMOR_TOUGHNESS, 12.0);
     }
 
     @Override

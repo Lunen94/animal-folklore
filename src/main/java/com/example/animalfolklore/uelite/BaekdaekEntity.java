@@ -53,7 +53,8 @@ public class BaekdaekEntity extends PathfinderMob {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 200.0).add(Attributes.ARMOR, 10.0).add(Attributes.MOVEMENT_SPEED, 0.22);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 200.0).add(Attributes.ARMOR, 8.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 2.0).add(Attributes.MOVEMENT_SPEED, 0.22);
     }
 
     @Override

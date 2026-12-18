@@ -146,8 +146,8 @@ public class HaetaeEntity extends PathfinderMob {
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 320.0)
-                .add(Attributes.ARMOR, 14.0)
+                .add(Attributes.MAX_HEALTH, 600.0)
+                .add(Attributes.ARMOR, 16.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 6.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 18.0)       // 평소 앞발 공격

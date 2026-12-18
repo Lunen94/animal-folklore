@@ -51,8 +51,9 @@ public class NureOnnaEntity extends Monster implements EliteVisual {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.ARMOR, 4.0).add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0).add(Attributes.ATTACK_DAMAGE, 9.0).add(Attributes.FOLLOW_RANGE, 24.0);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 120.0).add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 0.0).add(Attributes.MOVEMENT_SPEED, 0.25)
+                .add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0).add(Attributes.ATTACK_DAMAGE, 8.0).add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
     @Override

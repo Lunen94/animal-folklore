@@ -48,7 +48,8 @@ public class GarmEntity extends Monster {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 260.0).add(Attributes.ARMOR, 14.0).add(Attributes.MOVEMENT_SPEED, 0.32)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 270.0).add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 3.0).add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 16.0).add(Attributes.FOLLOW_RANGE, 40.0);
     }
 

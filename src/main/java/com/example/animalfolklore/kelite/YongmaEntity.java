@@ -52,7 +52,8 @@ public class YongmaEntity extends AbstractHorse implements EliteVisual {
     private static final net.minecraft.resources.Identifier WATER_RUN = com.example.animalfolklore.AnimalFolklore.id("yongma_water_run");
 
     public static AttributeSupplier.Builder createAttributes() {
-        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 70.0).add(Attributes.ARMOR, 4.0)
+        return AbstractHorse.createBaseHorseAttributes().add(Attributes.MAX_HEALTH, 80.0).add(Attributes.ARMOR, 4.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 1.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32).add(Attributes.JUMP_STRENGTH, 0.95).add(Attributes.SAFE_FALL_DISTANCE, 10.0);
     }
 
