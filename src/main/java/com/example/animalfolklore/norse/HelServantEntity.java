@@ -1,5 +1,7 @@
 package com.example.animalfolklore.norse;
 
+import net.minecraft.world.entity.LivingEntity;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -52,10 +54,25 @@ public class HelServantEntity extends Monster {
         return list.isEmpty() ? null : list.get(0);
     }
 
+    private int slowHit = 80, slowWind;
+
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!(this.level() instanceof ServerLevel level) || this.tickCount % 10 != 0) return;
+        if (!(this.level() instanceof ServerLevel level)) return;
+        // 느릿한 손짓(강글로트)·발길질(강글라티) — 약패턴 6초: 1초 동안 천천히 들었다가 피해 + 느림 II 2초
+        LivingEntity tg = this.getTarget();
+        if (this.slowWind > 0) {
+            if (--this.slowWind == 0 && tg != null && this.distanceToSqr(tg) < 3.5 * 3.5) {
+                if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, tg)) tg.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), this);
+                this.playSound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, 0.8f, 0.5f);
+            }
+        } else if (--this.slowHit <= 0 && tg != null && this.distanceToSqr(tg) < 3.0 * 3.0) {
+            this.slowHit = 120;
+            this.slowWind = 20;
+            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        }
+        if (this.tickCount % 10 != 0) return;
         HelEntity hel = this.mistress(level);
         if (hel == null) return;
         if (this.getTarget() == null && hel.getTarget() != null) this.setTarget(hel.getTarget());

@@ -101,7 +101,7 @@ public class NureOnnaEntity extends Monster implements EliteVisual {
         if (this.distanceToSqr(t) < 4 * 4) {
             this.entityData.set(DATA_LURING, false);
             t.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
-            t.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+            com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1.5f, 0.5f);
             Kfolk.tell(t, "nure_onna.coil", ChatFormatting.DARK_AQUA);
         }

@@ -58,6 +58,7 @@ public class WarFolkEntity extends PathfinderMob implements RangedAttackMob {
     public static final int WAR_TICKS = 6000;
     private int warTicks;
     private int rallyCooldown = 100;
+    private int sporeCooldown = 80, sporeWind, shoveCooldown = 80;
     private int volleyCooldown = 160;
 
     public WarFolkEntity(EntityType<? extends PathfinderMob> type, Level level) {
@@ -181,7 +182,15 @@ public class WarFolkEntity extends PathfinderMob implements RangedAttackMob {
     }
 
     private void shootPea(ServerLevel level, LivingEntity target, double spread) {
+        this.shootPea(level, target, spread, false);
+    }
+
+    private void shootPea(ServerLevel level, LivingEntity target, double spread, boolean volley) {
         PeaProjectile pea = new PeaProjectile(level, this);
+        if (volley) {   // 약패턴: 기본 공격의 절반 + 느림 I 2초
+            pea.damage = com.example.animalfolklore.combat.Patterns.weak(this);
+            pea.slows = true;
+        }
         double dx = target.getX() - this.getX(), dz = target.getZ() - this.getZ();
         double dy = target.getY(0.4) - pea.getY();
         double d = Math.sqrt(dx * dx + dz * dz);
@@ -202,6 +211,35 @@ public class WarFolkEntity extends PathfinderMob implements RangedAttackMob {
             }
         }
         LivingEntity target = this.getTarget();
+        // 보로비크: 포자 내려치기 (약패턴 6초) — 주먹을 0.6초 들어 올렸다 내려쳐 독 3초·느림 I 2초
+        if (this.kind() == Kind.BOROVIK && target != null) {
+            if (this.sporeWind > 0) {
+                if (--this.sporeWind == 0) {
+                    level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY() + 0.3, this.getZ(), 40, 1.5, 0.2, 1.5, 0.02);
+                    level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.MOSS_BREAK, SoundSource.HOSTILE, 1.5f, 0.6f);
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.5, 1.0, 2.5), e -> e != this && e.isAlive() && !(e instanceof WarFolkEntity))) {
+                        if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
+                            e.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
+                            e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), this);
+                        }
+                    }
+                }
+            } else if (--this.sporeCooldown <= 0 && this.distanceToSqr(target) < 9.0) {
+                this.sporeCooldown = 120;
+                this.sporeWind = 12;
+                this.swing(InteractionHand.MAIN_HAND);
+            }
+        }
+        // 완두콩 차르: 홀 휘둘러 밀치기 (약패턴 6초)
+        if (this.kind() == Kind.TSAR_GOROKH && target != null && --this.shoveCooldown <= 0 && this.distanceToSqr(target) < 9.0) {
+            this.shoveCooldown = 120;
+            this.swing(InteractionHand.MAIN_HAND);
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, target)) {
+                net.minecraft.world.phys.Vec3 v = target.position().subtract(this.position()).normalize().scale(1.2);
+                target.push(v.x, 0.35, v.z);
+                target.hurtMarked = true;
+            }
+        }
         // 보로비크: 왕의 호령 — 곁의 젖버섯에게 힘·신속
         if (this.kind() == Kind.BOROVIK && target != null && --this.rallyCooldown <= 0) {
             this.rallyCooldown = 300;
@@ -220,7 +258,7 @@ public class WarFolkEntity extends PathfinderMob implements RangedAttackMob {
         if (this.kind() == Kind.TSAR_GOROKH && target != null && --this.volleyCooldown <= 0) {
             this.volleyCooldown = 160 + this.random.nextInt(60);
             this.swing(InteractionHand.MAIN_HAND);
-            for (int i = 0; i < 5; i++) this.shootPea(level, target, 14.0);
+            for (int i = 0; i < 5; i++) this.shootPea(level, target, 14.0, true);
             for (WarFolkEntity w : level.getEntitiesOfClass(WarFolkEntity.class, this.getBoundingBox().inflate(16.0), w -> w.kind() == Kind.PEA_SOLDIER)) {
                 if (w.getTarget() == null) w.setTarget(target);
                 LivingEntity t = w.getTarget();

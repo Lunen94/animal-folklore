@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  */
 public class WerewolfEntity extends Monster {
-    private int leapCooldown = 40;
+    private int leapCooldown = 40, leapTicks;
     private int baneTicks;
     private boolean howled;
 
@@ -102,10 +102,16 @@ public class WerewolfEntity extends Monster {
                 p.displayClientMessage(Component.translatable("message.animalfolklore.werewolf.howl").withStyle(ChatFormatting.DARK_RED), true);
             }
         }
+        // 덮치기 착지: 곁에 닿으면 약패턴 피해 + 구속 I 1.5초
+        if (this.leapTicks > 0 && --this.leapTicks < 20 && this.onGround() && this.distanceToSqr(t) < 2.5 * 2.5) {
+            this.leapTicks = 0;
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 30, 0), this);
+        }
         // 덮치기
         double d = this.distanceToSqr(t);
         if (--this.leapCooldown <= 0 && this.onGround() && d > 4 * 4 && d < 10 * 10 && this.hasLineOfSight(t)) {
-            this.leapCooldown = 60;
+            this.leapCooldown = 120;   // 약패턴 6초
+            this.leapTicks = 25;
             Vec3 to = t.position().subtract(this.position());
             Vec3 h = new Vec3(to.x, 0, to.z).normalize().scale(Math.min(1.6, Math.sqrt(d) * 0.18));
             this.setDeltaMovement(h.x, 0.55, h.z);
@@ -129,7 +135,7 @@ public class WerewolfEntity extends Monster {
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
         if (hit && LegendRegistry.fullMoon(level) && target instanceof LivingEntity l) {
-            l.hurtServer(level, this.damageSources().mobAttack(this), 4.5f);   // 보름달: +50%
+            l.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));   // 보름달: +50%
         }
         return hit;
     }

@@ -97,6 +97,63 @@ public class NidSerpentEntity extends Monster {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    private int skill = 80, wind, leapTicks;
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(this.level() instanceof ServerLevel level)) return;
+        LivingEntity t = this.getTarget();
+        if (t == null || !t.isAlive()) return;
+        double d = this.distanceToSqr(t);
+        Kind k = this.kind();
+        // 그라프비트니르: 뛰어 물기 착지
+        if (this.leapTicks > 0 && --this.leapTicks < 15 && this.onGround() && d < 2.5 * 2.5) {
+            this.leapTicks = 0;
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), this);
+        }
+        if (this.wind > 0) {   // 그라바크: 꼬리를 든 뒤
+            if (--this.wind == 0 && d < 3.5 * 3.5 && com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) {
+                t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), this);
+                net.minecraft.world.phys.Vec3 v = t.position().subtract(this.position()).normalize().scale(1.0);
+                t.push(v.x, 0.3, v.z);
+                t.hurtMarked = true;
+            }
+            return;
+        }
+        if (--this.skill > 0) return;
+        switch (k) {
+            case GOINN, MOINN -> {   // 독 숨 / 시듦 숨 (약패턴 6초): 사거리 5에 2×2 장판 5초
+                if (d > 5.5 * 5.5 || !this.hasLineOfSight(t)) return;
+                this.skill = 120;
+                net.minecraft.world.entity.AreaEffectCloud cloud = new net.minecraft.world.entity.AreaEffectCloud(level, t.getX(), t.getY(), t.getZ());
+                cloud.setOwner(this);
+                cloud.setRadius(1.2f);
+                cloud.setDuration(100);
+                cloud.setWaitTime(0);
+                cloud.setRadiusPerTick(0f);
+                cloud.addEffect(k == Kind.GOINN ? new MobEffectInstance(MobEffects.POISON, 40, 0) : new MobEffectInstance(MobEffects.WITHER, 20, 0));
+                level.addFreshEntity(cloud);
+                this.playSound(SoundEvents.LLAMA_SPIT, 1.2f, 0.5f);
+            }
+            case GRAFVITNIR -> {   // 뛰어 물기 (약패턴 6초)
+                if (d < 2.5 * 2.5 || d > 7 * 7 || !this.onGround()) return;
+                this.skill = 120;
+                this.leapTicks = 25;
+                net.minecraft.world.phys.Vec3 v = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.9);
+                this.setDeltaMovement(v.x, 0.45, v.z);
+                this.hurtMarked = true;
+            }
+            case GRABAKR -> {   // 꼬리 쳐서 밀기 (약패턴 6초)
+                if (d > 3 * 3) return;
+                this.skill = 120;
+                this.wind = 10;
+                this.playSound(SoundEvents.TURTLE_SHAMBLE, 1.2f, 0.5f);
+            }
+            default -> this.skill = 120;
+        }
+    }
+
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);

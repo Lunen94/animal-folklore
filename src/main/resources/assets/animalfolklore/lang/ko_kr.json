@@ -2050,5 +2050,8 @@
   "tooltip.animalfolklore.earth_turtle_flowing_frost_helmet.1": "+ 현무의 혼 → 현무의 투구 (대장장이 작업대) · 마법부여 최대 단계 +1",
   "item.animalfolklore.luwu_bristle_fur_boots": "육오의 쇠바늘 흰털 신발",
   "tooltip.animalfolklore.luwu_bristle_fur_boots.0": "백호의 칼바람·출혈 피해 완전 차단",
-  "tooltip.animalfolklore.luwu_bristle_fur_boots.1": "+ 백호의 혼 → 백호의 신발 (대장장이 작업대) · 마법부여 최대 단계 +1"
+  "tooltip.animalfolklore.luwu_bristle_fur_boots.1": "+ 백호의 혼 → 백호의 신발 (대장장이 작업대) · 마법부여 최대 단계 +1",
+  "message.animalfolklore.desperation.count": "%s — %s초",
+  "message.animalfolklore.desperation.cancel": "%s 을(를) 막아 냈다!",
+  "message.animalfolklore.desperation.safe": "버텨 냈다!"
 }

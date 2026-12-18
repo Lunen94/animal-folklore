@@ -118,7 +118,8 @@ public class GuardianPostEntity extends Monster {
             Vec3 p = eye.add(to.scale(i / 14.0));
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0.0);
         }
-        t.hurtServer(level, this.damageSources().indirectMagic(this, this), 6.0f);
+        if (t.hurtServer(level, this.damageSources().indirectMagic(this, this), com.example.animalfolklore.combat.Patterns.weak(this)))   // 약패턴: 눈빛
+            t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), this);
         level.playSound(null, this.getX(), this.getEyeY(), this.getZ(), SoundEvents.WOOD_HIT, SoundSource.HOSTILE, 1.5f, 0.5f);
     }
 

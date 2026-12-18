@@ -157,10 +157,10 @@ public class NingenEntity extends Monster {
         this.calmTicks = 0;
         double d = this.position().multiply(1, 0, 1).distanceToSqr(t.position().multiply(1, 0, 1));
         if (--this.grabCooldown <= 0 && d < 4.0 * 4.0) {
-            this.grabCooldown = 50;
+            this.grabCooldown = 120;   // 약패턴 6초
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             if (t.isPassenger()) t.stopRiding();
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) {
                 t.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
                 t.setDeltaMovement(t.getDeltaMovement().add(0, -0.7, 0));
                 t.hurtMarked = true;
@@ -194,6 +194,7 @@ public class NingenEntity extends Monster {
         }
         t.setTicksFrozen(Math.min(t.getTicksRequiredToFreeze() + 100, t.getTicksFrozen() + 100));
         t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1), this);
+        com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t);   // 약패턴 피해
         if (t instanceof ServerPlayer p) {
             p.displayClientMessage(Component.translatable("message.animalfolklore.ningen.frost").withStyle(ChatFormatting.AQUA), true);
         }

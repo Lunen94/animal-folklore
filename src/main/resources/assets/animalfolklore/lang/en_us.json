@@ -2050,5 +2050,8 @@
   "tooltip.animalfolklore.earth_turtle_flowing_frost_helmet.1": "+ Black Tortoise Soul → Black Tortoise Helmet (smithing table) · enchantment max level +1",
   "item.animalfolklore.luwu_bristle_fur_boots": "Luwu Bristle Fur Boots",
   "tooltip.animalfolklore.luwu_bristle_fur_boots.0": "Fully blocks the White Tiger's gale and bleeding",
-  "tooltip.animalfolklore.luwu_bristle_fur_boots.1": "+ White Tiger Soul → White Tiger Boots (smithing table) · enchantment max level +1"
+  "tooltip.animalfolklore.luwu_bristle_fur_boots.1": "+ White Tiger Soul → White Tiger Boots (smithing table) · enchantment max level +1",
+  "message.animalfolklore.desperation.count": "%s — %ss",
+  "message.animalfolklore.desperation.cancel": "You stopped %s!",
+  "message.animalfolklore.desperation.safe": "You endured it!"
 }

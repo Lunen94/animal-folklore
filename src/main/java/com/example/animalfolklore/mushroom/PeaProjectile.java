@@ -21,6 +21,10 @@ public class PeaProjectile extends ThrowableItemProjectile {
         super(MushroomRegistry.PEA.get(), owner, level, new ItemStack(MushroomRegistry.HARD_PEA.get()));
     }
 
+    /** 맞힌 피해 (기본 3). 차르의 일제 사격은 약패턴 피해 + 느림 */
+    public float damage = 3.0f;
+    public boolean slows;
+
     @Override
     protected Item getDefaultItem() {
         return MushroomRegistry.HARD_PEA.get();
@@ -31,7 +35,8 @@ public class PeaProjectile extends ThrowableItemProjectile {
         super.onHitEntity(hit);
         if (!(this.level() instanceof ServerLevel level)) return;
         if (hit.getEntity() instanceof WarFolkEntity w && w.isPea()) return;
-        hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), 3.0f);
+        hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), this.damage);
+        if (this.slows && hit.getEntity() instanceof LivingEntity l) l.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 40, 0));
     }
 
     @Override

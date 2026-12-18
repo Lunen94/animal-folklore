@@ -104,7 +104,7 @@ public class DokkaebiEntity extends PathfinderMob {
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 1.4f, 0.8f);
         level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.2, this.getZ(), 3, 1.5, 0.1, 1.5, 0.0);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.0, 4.0), e -> e != this && e.onGround())) {
-            if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.6, 0));
                 e.hurtMarked = true;
             }

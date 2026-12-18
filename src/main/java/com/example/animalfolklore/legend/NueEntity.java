@@ -146,8 +146,8 @@ public class NueEntity extends Monster {
             this.cryCooldown = 240;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), LegendRegistry.NUE_CRY.get(), SoundSource.HOSTILE, 3.0f, 1.0f);
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(20), pl -> pl.isAlive() && !pl.isSpectator())) {
-                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0), this);
-                p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 200, 0), this);
+                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
+                p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 100, 0), this);
                 if (p instanceof ServerPlayer sp) {
                     sp.displayClientMessage(Component.translatable("message.animalfolklore.nue.cry").withStyle(ChatFormatting.DARK_PURPLE), true);
                 }
@@ -177,7 +177,7 @@ public class NueEntity extends Monster {
         boolean hit = super.doHurtTarget(level, target);
         // 뱀 꼬리가 함께 문다 (절반 확률)
         if (hit && target instanceof LivingEntity l && this.random.nextBoolean()) {
-            l.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
+            l.addEffect(new MobEffectInstance(MobEffects.POISON, 40, 0), this);
         }
         return hit;
     }

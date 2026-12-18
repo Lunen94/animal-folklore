@@ -85,7 +85,7 @@ public class WanyudoEntity extends Monster implements EliteVisual {
                 level.setBlockAndUpdate(at, BaseFireBlock.getState(level, at));
             }
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.4), e -> e != this)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 8.0f)) {
+                if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
                     e.igniteForSeconds(5.0f);
                     e.knockback(1.2, -this.heading.x, -this.heading.z);
                 }

@@ -86,6 +86,7 @@ public class KrampusEntity extends Monster {
         t.setDeltaMovement(pull.x, 0.3, pull.z);
         t.hurtMarked = true;
         t.addEffect(new MobEffectInstance(ModEffects.BINDING, 40, 0), this);
+        com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t);   // 약패턴
         level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6f, 1.6f);
     }
 

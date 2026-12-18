@@ -75,7 +75,7 @@ public class PhoenixEntity extends TamableAnimal {
     private static final int AWAKENING_TIME = 60;             // 각성 연출 3초
     public static final double BASE_SCALE = 0.7;
     public static final double AWAKENED_SCALE = 2.0;          // 사람을 태울 수 있는 크기
-    private static final int BREATH_COOLDOWN = 50;
+    private static final int BREATH_COOLDOWN = 120;   // 약패턴 6초
     private static final double BREATH_RANGE = 12.0;
     private static final EntityDataAccessor<Boolean> DATA_AWAKENED =
             SynchedEntityData.defineId(PhoenixEntity.class, EntityDataSerializers.BOOLEAN);
@@ -388,7 +388,7 @@ public class PhoenixEntity extends TamableAnimal {
                         && !(e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwner() == this.getOwner() && this.getOwner() != null))) {
             nearby.igniteForSeconds(5.0f);
             if (awakened) {
-                nearby.hurtServer(level, this.damageSources().mobAttack(this), 8.0f);
+                nearby.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));
             }
             Vec3 push = nearby.position().subtract(this.position()).normalize().scale(0.8);
             nearby.push(push.x, 0.3, push.z);
@@ -511,8 +511,8 @@ public class PhoenixEntity extends TamableAnimal {
         }
         this.lookAt(target, 360.0f, 360.0f);
         this.playSound(SoundEvents.BLAZE_SHOOT, 1.0f, 0.9f);
-        target.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
-        target.igniteForSeconds(5.0f);
+        target.hurtServer(level, this.damageSources().mobAttack(this), com.example.animalfolklore.combat.Patterns.weak(this));   // 약패턴: 기본 공격의 절반
+        target.igniteForSeconds(3.0f);
     }
 
     // ------------------------------------------------------------------ 소리

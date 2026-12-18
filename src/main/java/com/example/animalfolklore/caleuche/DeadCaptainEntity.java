@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  * <b>마구잡이 휘젓기</b>: 가끔 2초 동안 미친 듯이 이리저리 뛰며 둘레 3.5블록을 0.25초마다 벤다 (6 + 밀침).
  */
 public class DeadCaptainEntity extends GhostSailorEntity {
-    private int flailTicks, flailCooldown = 100;
+    private int flailTicks, flailCooldown = 100, hookCooldown = 80;
 
     public DeadCaptainEntity(EntityType<? extends Skeleton> type, Level level) {
         super(type, level);
@@ -52,6 +52,22 @@ public class DeadCaptainEntity extends GhostSailorEntity {
         super.customServerAiStep(level);
         if (this.flailCooldown > 0) this.flailCooldown--;
         LivingEntity t = this.getTarget();
+        // 갈고리 던지기 (약패턴 6초): 5~14블록 상대를 4블록 끌어당김
+        if (--this.hookCooldown <= 0 && this.flailTicks == 0 && t != null && t.distanceTo(this) > 5 && t.distanceTo(this) < 14 && this.hasLineOfSight(t)) {
+            this.hookCooldown = 120;
+            this.swing(InteractionHand.MAIN_HAND);
+            Vec3 a = this.getEyePosition(), b = t.getEyePosition();
+            for (int i = 0; i <= 14; i++) {
+                Vec3 p = a.lerp(b, i / 14.0);
+                level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_NUGGET)), p.x, p.y, p.z, 1, 0, 0, 0, 0);
+            }
+            if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t)) {
+                Vec3 pull = this.position().subtract(t.position()).normalize().scale(0.9);
+                t.setDeltaMovement(pull.x, 0.3, pull.z);
+                t.hurtMarked = true;
+            }
+            level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6f, 1.6f);
+        }
         if (this.flailTicks == 0 && this.flailCooldown <= 0 && t != null && t.distanceTo(this) < 6) {
             this.flailTicks = 40;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WITHER_SKELETON_AMBIENT, SoundSource.HOSTILE, 2.5f, 0.5f);
@@ -67,7 +83,7 @@ public class DeadCaptainEntity extends GhostSailorEntity {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.2f, 0.7f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.5, 1.5, 3.5),
                         e -> e != this && e.isAlive() && !(e instanceof GhostSailorEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f)) {
+                    if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
                         Vec3 k = e.position().subtract(this.position()).normalize();
                         e.knockback(0.6, -k.x, -k.z);
                     }

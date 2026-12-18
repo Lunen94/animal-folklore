@@ -43,7 +43,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class GuEntity extends Monster implements EliteVisual {
     private static final EntityDataAccessor<Boolean> DATA_JAR = SynchedEntityData.defineId(GuEntity.class, EntityDataSerializers.BOOLEAN);
-    private int tongue = 60;
+    private int sting = 60, feed = 200;
 
     public GuEntity(EntityType<? extends GuEntity> type, Level level) {
         super(type, level);
@@ -109,15 +109,40 @@ public class GuEntity extends Monster implements EliteVisual {
             }
             return;
         }
+        // 독 보충 (약패턴 20초): 곁의 독충을 잡아먹고 그 몹 최대 체력의 절반만큼 회복
+        if (--this.feed <= 0) {
+            this.feed = 400;
+            net.minecraft.world.entity.Mob prey = null;
+            for (net.minecraft.world.entity.Mob m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, this.getBoundingBox().inflate(6.0), GuEntity::isVermin)) {
+                if (m != this && m.isAlive() && (prey == null || this.distanceToSqr(m) < this.distanceToSqr(prey))) prey = m;
+            }
+            if (prey != null) {
+                this.heal(prey.getMaxHealth() * 0.5f);
+                level.sendParticles(ParticleTypes.ITEM_SLIME, prey.getX(), prey.getY() + 0.5, prey.getZ(), 30, 0.4, 0.4, 0.4, 0.1);
+                level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 1.0, this.getZ(), 4, 0.4, 0.3, 0.4, 0.0);
+                this.playSound(SoundEvents.GENERIC_EAT.value(), 1.5f, 0.6f);
+                prey.discard();
+            } else this.feed = 100;
+        }
         LivingEntity t = this.getTarget();
-        if (--this.tongue > 0 || t == null) return;
+        if (--this.sting > 0 || t == null) return;
         double d = this.distanceToSqr(t);
-        if (d < 3 * 3 || d > 9 * 9 || !this.hasLineOfSight(t)) return;
-        this.tongue = 120;
-        Vec3 pull = this.position().subtract(t.position()).normalize().scale(1.1);
-        t.setDeltaMovement(pull.x, 0.35, pull.z);
-        t.hurtMarked = true;
-        this.playSound(SoundEvents.FROG_TONGUE, 1.2f, 0.5f);
+        // 독침 (약패턴 3초): 6블록 이상 떨어지면 원거리로 쏜다, 맞으면 30% 확률로 독 II 3초
+        if (d < 6 * 6 || d > 16 * 16 || !this.hasLineOfSight(t)) return;
+        this.sting = 60;
+        Vec3 a = this.getEyePosition(), b = t.getEyePosition();
+        for (int i = 0; i <= 12; i++) {
+            Vec3 p = a.lerp(b, i / 12.0);
+            level.sendParticles(ParticleTypes.ITEM_SLIME, p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0.0);
+        }
+        this.playSound(SoundEvents.LLAMA_SPIT, 1.2f, 0.6f);
+        if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t) && this.random.nextFloat() < 0.3f) t.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), this);
+    }
+
+    /** 고독이 잡아먹는 독충: 거대 말벌·전갈·나방·독거미·거대 독충들(거대 구렁이 등) */
+    private static boolean isVermin(net.minecraft.world.entity.Mob m) {
+        return m instanceof com.example.animalfolklore.vermin.FlyingVerminEntity || m instanceof com.example.animalfolklore.vermin.GiantScorpionEntity
+                || m instanceof com.example.animalfolklore.vermin.GiantVenomSpiderEntity || m instanceof com.example.animalfolklore.kfolk.GiantVerminEntity;
     }
 
     @Override

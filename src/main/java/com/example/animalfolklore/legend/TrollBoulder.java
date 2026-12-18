@@ -41,9 +41,11 @@ public class TrollBoulder extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (!(this.level() instanceof ServerLevel level) || hit.getEntity() == this.getOwner()) return;
-        if (hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), 9.0f) && hit.getEntity() instanceof LivingEntity l) {
+        float dmg = this.getOwner() instanceof net.minecraft.world.entity.Mob m ? com.example.animalfolklore.combat.Patterns.weak(m) : 5.0f;
+        if (hit.getEntity().hurtServer(level, this.damageSources().thrown(this, this.getOwner()), dmg) && hit.getEntity() instanceof LivingEntity l) {
             Vec3 push = this.getDeltaMovement().multiply(1, 0, 1).normalize();
-            l.push(push.x * 0.9, 0.35, push.z * 0.9);
+            double k = 0.35 + this.random.nextDouble() * 0.6;   // 2~6블록 밀침
+            l.push(push.x * k, 0.3, push.z * k);
             l.hurtMarked = true;
         }
     }

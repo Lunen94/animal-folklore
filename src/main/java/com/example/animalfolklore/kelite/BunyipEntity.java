@@ -87,6 +87,7 @@ public class BunyipEntity extends Monster {
         for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(10.0))) {
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
             p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), this);
+            com.example.animalfolklore.combat.Patterns.hitWeak(level, this, p);   // 약패턴
             Kfolk.tell(p, "bunyip.roar", ChatFormatting.DARK_GREEN);
         }
         Vec3 to = t.position().subtract(this.position()).normalize();

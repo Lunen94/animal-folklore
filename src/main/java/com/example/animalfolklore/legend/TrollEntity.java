@@ -135,20 +135,20 @@ public class TrollEntity extends Monster {
         if (t == null || this.stone() > 0.6f) return;
         double d = this.distanceToSqr(t);
         if (--this.slamCooldown <= 0 && d < 4 * 4) {
-            this.slamCooldown = 160;
+            this.slamCooldown = 120;   // 약패턴 6초
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 0.5f);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                     this.getX(), this.getY() + 0.1, this.getZ(), 60, 2.0, 0.1, 2.0, 0.2);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0, 1.0, 4.0), e -> e != this && e.isAlive())) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 7.0f)) {
-                    e.push(0, 0.7, 0);
+                if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e)) {
+                    e.push(0, 0.75, 0);   // 약 3블록 튕김
                     e.hurtMarked = true;
                 }
             }
         }
         if (--this.throwCooldown <= 0 && d > 6 * 6 && d < 22 * 22 && this.hasLineOfSight(t)) {
-            this.throwCooldown = 100;
+            this.throwCooldown = 160;   // 약패턴 8초
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             TrollBoulder rock = new TrollBoulder(level, this);
             rock.setPos(this.getX(), this.getY() + 2.8, this.getZ());
