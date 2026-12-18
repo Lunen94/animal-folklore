@@ -129,6 +129,12 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+        // 길들인 우투리는 둘레 16블록의 적대 몹을 먼저 친다 (삽살개와 같은 기준: 중립 몹·보스급(최대 체력 200 넘음)·길들인 몬스터 제외). 앉아 있으면 하지 않는다.
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.Mob.class, 10, true, false,
+                (t, l) -> UtturiEntity.this.isTame() && !UtturiEntity.this.isOrderedToSit()
+                        && t instanceof net.minecraft.world.entity.monster.Enemy && !(t instanceof net.minecraft.world.entity.NeutralMob)
+                        && t.getMaxHealth() <= 200.0f && !com.example.animalfolklore.entity.Allies.tamedMonster(t)
+                        && t.distanceToSqr(UtturiEntity.this) < 16 * 16));
     }
 
     @Override
