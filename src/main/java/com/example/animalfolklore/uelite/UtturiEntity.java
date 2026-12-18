@@ -254,6 +254,23 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         this.playSound(SoundEvents.SKELETON_SHOOT, 1.0f, 1.2f);
     }
 
+    /** 우투리 화살이 아군에 닿으면 맞히지 않고 그대로 지나간다: 주인, 같은 주인의 펫·탈것, 길들인 몬스터, 때릴 수 없는 플레이어. */
+    public static void onArrowImpact(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (!(event.getProjectile().getOwner() instanceof UtturiEntity u)
+                || !(event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit)) return;
+        if (u.isFriendly(hit.getEntity())) event.setCanceled(true);
+    }
+
+    private boolean isFriendly(Entity e) {
+        if (e == this) return true;
+        if (com.example.animalfolklore.entity.Allies.tamedMonster(e)) return true;
+        LivingEntity owner = this.getOwner();
+        if (owner == null) return false;
+        if (e == owner) return true;
+        if (e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwner() != null && o.getOwner().getUUID().equals(owner.getUUID())) return true;
+        return e instanceof Player p && owner instanceof Player op && !op.canHarmPlayer(p);
+    }
+
     /** 천천히 체력 회복: 전투 중(목표가 있거나 최근 5초 안에 맞음)에는 멈춘다. 평소 2초에 1, 앉아 있거나 가만히 있으면 2초에 4. */
     private void slowRegen() {
         if (this.level().isClientSide() || !this.isAlive() || this.getHealth() >= this.getMaxHealth() || this.tickCount % 40 != 0) return;
