@@ -78,6 +78,33 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     public static final int FANG_WINDUP = 12, TAIL_SLAM_AT = 28, EXPOSED_TIME = 80, JET_CHARGE = 20, JET_TIME = 40, CONSTRICT_TIME = 100;
     public static final int ASCEND_TIME = 1800;
     public static final float SPIRIT_MAX = 100.0f;
+    // 기본 공격 30: 약패턴 = 15, 독니 = 큰 패턴 ×1.3, 꼬리 내려치기 = ×1.5
+    private static final float WEAK = 15.0f, FANG = 39.0f, TAIL = 45.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final java.util.List<Vec3> standMarks = new java.util.ArrayList<>();
+    /** 발악 1: 승천 시도 — 하늘로 솟구침 (체력 50%, 7초, 반칸형). 서 있던 자리의 낙뢰 표식을 벗어나거나 건물 안 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.imugi.0", 0.5f, 7, com.example.animalfolklore.combat.Desperation.Kind.HALF, 40)
+            .onStart((l, b, left, total) -> {
+                this.standMarks.clear();
+                for (Player p : l.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(40))) this.standMarks.add(p.position());
+            })
+            .onTick((l, b, left, total) -> {
+                if (left % 4 == 0) for (Vec3 m : this.standMarks) com.example.animalfolklore.combat.Desperation.drawCircle(l, m, 3, ParticleTypes.ELECTRIC_SPARK);
+                if (left % 5 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, b.getX(), b.getY() + 20, b.getZ(), 60, 20, 2, 20, 0);
+            });
+    /** 발악 2: 대홍수 (체력 20%, 10초, 전멸형). 12칸 위로 오르거나 배 위에 서라 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.imugi.1", 0.2f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 44)
+            .onTick((l, b, left, total) -> {
+                if (left % 2 == 0) l.sendParticles(ParticleTypes.FALLING_WATER, b.getX(), b.getY() + 16, b.getZ(), 120, 24, 2, 24, 0);
+                if (left % 4 == 0) l.sendParticles(ParticleTypes.SPLASH, b.getX(), b.getY() + 1, b.getZ(), 80, 20, 1, 20, 0.2);
+            });
+    {
+        this.desp0.safe(((com.example.animalfolklore.combat.Desperation.Safe) (l, b, e) -> {
+            for (Vec3 m : this.standMarks) if (Math.hypot(e.getX() - m.x, e.getZ() - m.z) < 3) return false;
+            return true;
+        }).or(com.example.animalfolklore.combat.Desperation.covered(2)));
+        this.desp1.safe(com.example.animalfolklore.combat.Desperation.high(this.desp1, 12).or(com.example.animalfolklore.combat.Desperation.riding()));
+    }
     static final String WAVE_TAG = "animalfolklore_ascension";
     private static final Set<ResourceKey<MobEffect>> POISON = Set.of(MobEffects.POISON.unwrapKey().orElseThrow());
 
@@ -624,6 +651,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             this.swimTo(Vec3.atBottomCenterOf(this.home), 0.08);
             return;
         }
+        if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
         Vec3 to = f.position().subtract(this.position());
         Vec3 flat = new Vec3(to.x, 0, to.z);
         Vec3 dest = flat.lengthSqr() > 36 ? f.position().subtract(flat.normalize().scale(6)) : this.position();
@@ -632,15 +660,20 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
         if (--this.cooldown > 0) return;
         double d = this.mouth().distanceTo(f.position().add(0, f.getBbHeight() * 0.5, 0));
         float r = this.random.nextFloat();
-        if (d <= 7) {
-            if (r < 0.4f) this.setState(REND);
-            else if (r < 0.7f || this.constricted != null) this.setState(FANG);
+        boolean big = this.bigGate.ready(this.tickCount);
+        if (big && d <= 22) {   // 큰 패턴: 독니(가까이) / 꼬리 내려치기
+            this.bigGate.bigUsed(this.tickCount);
+            if (d <= 7) this.setState(FANG);
+            else this.startTail(level);
+        } else if (d <= 7) {
+            this.bigGate.weakUsed();
+            if (r < 0.6f || this.constricted != null) this.setState(REND);
             else this.startConstrict(level, f);
         } else if (d <= 22) {
-            if (r < 0.38f) this.startTail(level);
-            else if (r < 0.8f || d > 10) this.startJet(level);
-            else this.setState(FANG);
+            this.bigGate.weakUsed();
+            this.startJet(level);
         } else if (d <= 32) {
+            this.bigGate.weakUsed();
             this.startJet(level);
         } else {
             this.cooldown = 10;
@@ -686,7 +719,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
         if (this.stateTicks == 7) {
             level.playSound(null, this.mouth().x, this.mouth().y, this.mouth().z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 2.0f, 0.6f);
             for (LivingEntity e : this.foesNear(this.mouth(), 4.0)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) BleedingEffect.apply(e, 100, this);
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) BleedingEffect.apply(e, 100, this);
             }
         }
         if (this.stateTicks >= 16) this.setState(REAR);
@@ -700,7 +733,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             level.playSound(null, m.x, m.y, m.z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 2.5f, 0.4f);
             level.sendParticles(ParticleTypes.ITEM_SLIME, m.x, m.y, m.z, 20, 1, 1, 1, 0.1);
             for (LivingEntity e : this.foesNear(m, 4.5)) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 18.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), FANG)) {
                     e.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1), this);
                 }
             }
@@ -792,7 +825,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
                 }
             }
             for (LivingEntity e : hit) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), 20.0f)) {
+                if (e.hurtServer(level, this.damageSources().mobAttack(this), TAIL)) {
                     e.addEffect(new MobEffectInstance(ModEffects.STUN, 60, 0), this);
                 }
             }

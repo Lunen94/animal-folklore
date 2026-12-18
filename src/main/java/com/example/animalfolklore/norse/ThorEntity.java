@@ -53,7 +53,42 @@ import net.minecraft.world.entity.LightningBolt;
 public class ThorEntity extends DuelBoss implements com.example.animalfolklore.kelite.EliteVisual {
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_ARMORED =
             net.minecraft.network.syncher.SynchedEntityData.defineId(ThorEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
-    private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks;
+    private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks, burstWind;
+    // 기본 공격 38: 약패턴 = 19, 천둥 내려찍기 = 큰 패턴 ×1.5, 번개 갑옷 폭발(2단계) = ×1.4
+    private static final float WEAK = 19.0f, SLAM = 57.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private boolean burstNext;
+    private final java.util.List<Vec3> marks = new java.util.ArrayList<>();
+    /** 발악 1: 묠니르 낙뢰 — 천둥신의 분노 (체력 40%, 7초, 반칸형). 번개 표식 밖에 서거나 피뢰침 곁 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.thor.0", 0.4f, 7, com.example.animalfolklore.combat.Desperation.Kind.HALF, 36)
+            .onStart((l, b, left, total) -> {
+                this.marks.clear();
+                for (int i = 0; i < 20; i++) {
+                    double a = this.random.nextDouble() * Math.PI * 2, r = 3 + this.random.nextDouble() * 30;
+                    this.marks.add(this.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+                }
+                for (Player p : l.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(36))) this.marks.add(p.position());   // 서 있던 자리에도
+            })
+            .onTick((l, b, left, total) -> {
+                if (left % 4 == 0) for (Vec3 m : this.marks) com.example.animalfolklore.combat.Desperation.drawCircle(l, m, 3, ParticleTypes.ELECTRIC_SPARK);
+            })
+            .onEnd((l, b, left, total) -> { for (Vec3 m : this.marks) this.strike(l, m.x, m.y, m.z, true); })
+            .safe(((com.example.animalfolklore.combat.Desperation.Safe) (l, b, e) -> {
+                for (Vec3 m : this.marks) if (Math.hypot(e.getX() - m.x, e.getZ() - m.z) < 3) return false;
+                return true;
+            }).or(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3)));
+    /** 발악 2: 세계뱀과의 마지막 일격 (체력 25%, 10초, 전멸형). 땅속 방공호(머리 위 세 칸)나 40블록 밖 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.thor.1", 0.25f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .safe(com.example.animalfolklore.combat.Desperation.covered(3))
+            .onTick((l, b, left, total) -> {
+                b.setNoGravity(true);
+                b.setDeltaMovement(0, left > total - 30 ? 0.35 : 0, 0);
+                if (left % 2 == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY() + 2, b.getZ(), 30, 1.5, 1.5, 1.5, 0.3);
+            })
+            .onEnd((l, b, left, total) -> {
+                b.setNoGravity(false);
+                l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, b.getX(), b.getY() - 10, b.getZ(), 10, 16, 1, 16, 0);
+            });
 
     public ThorEntity(EntityType<? extends ThorEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.BLUE);
@@ -127,8 +162,28 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             this.slamStep(level, t);
             return;
         }
-        if (--this.slam <= 0 && this.onGround()) {
+        if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
+        if (this.burstWind > 0) {   // 번개 갑옷 폭발: 몸에 번개를 모은다
+            this.getNavigation().stop();
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 1.2, this.getZ(), 10, 0.6, 1.0, 0.6, 0.2);
+            if (--this.burstWind == 0) {
+                this.strike(level, this.getX(), this.getY(), this.getZ(), true);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive())) {
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+                }
+            }
+            return;
+        }
+        if (this.visualFlag() && this.burstNext && this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 6)) {
+            this.bigGate.bigUsed(this.tickCount);
+            this.burstNext = false;
+            this.burstWind = 20;
+            return;
+        }
+        if (--this.slam <= 0 && this.onGround() && this.bigGate.ready(this.tickCount)) {
             this.slam = 400;
+            this.bigGate.bigUsed(this.tickCount);
+            this.burstNext = true;
             this.slamPhase = 1;
             this.slamTicks = 20;
             this.setNoGravity(true);
@@ -141,14 +196,16 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         }
         if (--this.bolt <= 0) {
             this.bolt = 120;
+            this.bigGate.weakUsed();
             int n = this.visualFlag() ? 2 : 1;
             for (int i = 0; i < n; i++) this.strike(level, t.getX() + this.random.nextInt(3) - 1, t.getY(), t.getZ() + this.random.nextInt(3) - 1, false);
         }
         if (--this.hammer <= 0 && this.inRange(t, 3, 20)) {
             this.hammer = 200;
+            this.bigGate.weakUsed();
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.ELECTRIC_SPARK, 20);
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), 12.0f)) {
+            if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                 t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
                 t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
             }
@@ -187,7 +244,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 150, 6.0, 0.5, 6.0, 0.4);
         this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 4.0f, 0.7f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(40.0), e -> e != this && e.distanceToSqr(this) < 40 * 40)) {
-            if (e.hurtServer(level, this.damageSources().indirectMagic(this, this), 14.0f)) {
+            if (e.hurtServer(level, this.damageSources().indirectMagic(this, this), SLAM)) {
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
             }

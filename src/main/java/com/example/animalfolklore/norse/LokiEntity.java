@@ -61,6 +61,44 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
     private static final EntityDataAccessor<Integer> DATA_FORM = SynchedEntityData.defineId(LokiEntity.class, EntityDataSerializers.INT);
     public static final int HUMAN = 0, MARE = 1, HAWK = 2, SEAL = 3, FLY = 4;
     private int shift = 300, act = 60, lastBeast = -1;
+    // 기본 공격 30: 약패턴 = 15, 매 내리꽂기 = 큰 패턴 ×1.4 (문이 열렸을 때)
+    private static final float WEAK = 15.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final java.util.List<Vec3> decoys = new java.util.ArrayList<>();
+    private Vec3 ember = Vec3.ZERO;
+    /** 발악 1: 거짓말의 분신 — 사방의 로키 (체력 50%, 6초, 반칸형). 다섯 그림자 중 진짜 로키를 때리면 취소 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.loki.0", 0.5f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 32)
+            .onStart((l, b, left, total) -> {
+                this.decoys.clear();
+                for (int i = 0; i < 4; i++) {
+                    double a = i * Math.PI / 2 + 0.6, r = 6 + this.random.nextDouble() * 4;
+                    this.decoys.add(this.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+                }
+                this.setForm(l, HUMAN);
+                this.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 130, 0, false, false));
+            })
+            .onTick((l, b, left, total) -> {
+                if (left % 2 != 0) return;
+                for (Vec3 d : this.decoys) l.sendParticles(ParticleTypes.WITCH, d.x, d.y + 1.0, d.z, 6, 0.25, 0.6, 0.25, 0);
+                l.sendParticles(ParticleTypes.WITCH, b.getX(), b.getY() + 1.0, b.getZ(), 6, 0.25, 0.6, 0.25, 0);
+            })
+            .onEnd((l, b, left, total) -> this.removeEffect(MobEffects.INVISIBILITY));
+    /** 발악 2: 라그나로크의 불씨 (체력 20%, 9초, 전멸형). 하늘의 불씨를 화살·투사체로 맞히면 취소 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.loki.1", 0.2f, 9, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .onStart((l, b, left, total) -> {
+                this.ember = this.position().add(0, 12, 0);
+                this.setForm(l, HUMAN);
+            })
+            .onTick((l, b, left, total) -> {
+                this.ember = this.ember.add(0, -10.0 / total, 0);
+                l.sendParticles(ParticleTypes.FLAME, this.ember.x, this.ember.y, this.ember.z, 6, 0.3, 0.3, 0.3, 0.01);
+                l.sendParticles(ParticleTypes.LAVA, this.ember.x, this.ember.y, this.ember.z, 1, 0.2, 0.2, 0.2, 0);
+                if (!l.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, new net.minecraft.world.phys.AABB(this.ember, this.ember).inflate(1.5), pr -> pr.getOwner() instanceof net.minecraft.world.entity.player.Player).isEmpty()) {
+                    l.sendParticles(ParticleTypes.EXPLOSION, this.ember.x, this.ember.y, this.ember.z, 1, 0, 0, 0, 0);
+                    this.desp1.cancel(l, this);
+                }
+            })
+            .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() + 1, b.getZ(), 400, 20, 2, 20, 0.1));
     private boolean flameNext;
 
     public LokiEntity(EntityType<? extends LokiEntity> type, Level level) {
@@ -139,6 +177,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
                 this.setForm(level, HUMAN);
             }
         }
+        if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
         int form = this.visualForm();
         if (form == HAWK || form == FLY) this.getNavigation().stop();
         switch (form) {
@@ -163,7 +202,8 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
         this.flameNext = !this.flameNext;
         if (this.flameNext && this.inRange(t, 2, 18)) {
             this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.FLAME, 18);
-            if (t.hurtServer(level, this.damageSources().indirectMagic(this, this), 10.0f)) t.igniteForSeconds(5.0f);
+            this.bigGate.weakUsed();
+            if (t.hurtServer(level, this.damageSources().indirectMagic(this, this), WEAK)) t.igniteForSeconds(5.0f);
             this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.8f);
             return;
         }
@@ -182,8 +222,13 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
             Vec3 d = t.getEyePosition().subtract(this.position()).normalize().scale(1.1);
             this.setDeltaMovement(d);
             if (this.distanceToSqr(t) < 2.5 * 2.5) {
-                this.doHurtTarget(level, t);
-                t.hurtServer(level, this.damageSources().mobAttack(this), 14.0f);
+                if (this.bigGate.ready(this.tickCount)) {   // 큰 패턴: 매 내리꽂기
+                    this.bigGate.bigUsed(this.tickCount);
+                    com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f);
+                } else {
+                    this.bigGate.weakUsed();
+                    t.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
+                }
                 this.act = 40;
             }
             return;
@@ -217,6 +262,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
                 || source.is(net.minecraft.tags.DamageTypeTags.IS_FREEZING))) amount *= 0.4f;   // 두꺼운 지방
         if (form == MARE && this.svadilfariNear(level)) amount *= 0.5f;   // 스바딜파리에 홀려 있음
         boolean hit = super.hurtServer(level, source, amount);
+        if (hit && this.desp0.active() && source.getEntity() instanceof net.minecraft.world.entity.player.Player) this.desp0.cancel(level, this);   // 진짜 로키를 찾아냈다
         if (hit && form == FLY && this.isAlive()) {
             this.setHealth(Math.max(1.0f, this.getHealth() - this.getMaxHealth() / 5.0f));   // 파리를 맞히면 크게 깎인다
             level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY(), this.getZ(), 30, 0.3, 0.3, 0.3, 0.2);

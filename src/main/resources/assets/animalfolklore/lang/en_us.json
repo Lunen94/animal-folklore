@@ -2099,5 +2099,21 @@
   "desperation.animalfolklore.azure_dragon.0": "Deluge Lightning — Weather Calamity",
   "desperation.animalfolklore.azure_dragon.0.hint": "Stand by a lightning rod (within 3 blocks) or get indoors!",
   "desperation.animalfolklore.azure_dragon.1": "Thunder Dragon — Ascending to the Sky",
-  "desperation.animalfolklore.azure_dragon.1.hint": "Place three lightning rods beneath it, or run far away!"
+  "desperation.animalfolklore.azure_dragon.1.hint": "Place three lightning rods beneath it, or run far away!",
+  "desperation.animalfolklore.nidhogg.0": "Poison of Ragnarök — Scream of the World Tree",
+  "desperation.animalfolklore.nidhogg.0.hint": "Climb high where the poison can't reach (10 blocks up)!",
+  "desperation.animalfolklore.nidhogg.1": "Collapse of the World Tree's Roots",
+  "desperation.animalfolklore.nidhogg.1.hint": "Get onto a white-circled foothold, or glide away with an elytra!",
+  "desperation.animalfolklore.loki.0": "Lying Doubles — Loki Everywhere",
+  "desperation.animalfolklore.loki.0.hint": "Strike the real Loki among the five shadows!",
+  "desperation.animalfolklore.loki.1": "Ember of Ragnarök",
+  "desperation.animalfolklore.loki.1.hint": "Shoot the falling ember with an arrow!",
+  "desperation.animalfolklore.thor.0": "Mjölnir's Lightning — Wrath of the Thunder God",
+  "desperation.animalfolklore.thor.0.hint": "Step out of the lightning marks, or stand by a lightning rod!",
+  "desperation.animalfolklore.thor.1": "The Final Blow Against the World Serpent",
+  "desperation.animalfolklore.thor.1.hint": "Hide in a dugout or run far away!",
+  "desperation.animalfolklore.imugi.0": "Ascension Attempt — Soaring to the Sky",
+  "desperation.animalfolklore.imugi.0.hint": "Leave the lightning mark where you stood, or get indoors!",
+  "desperation.animalfolklore.imugi.1": "The Great Flood",
+  "desperation.animalfolklore.imugi.1.hint": "Climb 12 blocks up or stand on a boat!"
 }
