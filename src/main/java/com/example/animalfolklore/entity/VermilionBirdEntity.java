@@ -57,11 +57,28 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final double ORBIT_RADIUS = 28.0;
     private static final double ORBIT_HEIGHT = 22.0;
     private static final double ARENA = 80.0;          // 이 범위의 플레이어와 싸운다
-    private static final float BREATH_DAMAGE = 8.0f;
-    private static final float DIVE_DAMAGE = 30.0f;
-    private static final float METEOR_DAMAGE = 20.0f;
-    private static final float CONTACT_DAMAGE = 30.0f;
-    private static final float FEATHER_DAMAGE = 12.0f;
+    // 기본 공격 30: 약패턴 = 15 (숨결은 0.5초마다 7.5), 급강하 = 큰 패턴 ×1.5, 불비 = 큰 패턴 ×1.3
+    private static final float BREATH_DAMAGE = 7.5f;
+    private static final float DIVE_DAMAGE = 45.0f;
+    private static final float METEOR_DAMAGE = 39.0f;
+    private static final float CONTACT_DAMAGE = 15.0f;
+    private static final float FEATHER_DAMAGE = 15.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    /** 발악 1: 불의 심판 — 붉은 하늘 (체력 60%, 8초, 반칸형). 물 칸에 서거나 화염 저항 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.vermilion_bird.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 56)
+            .safe(com.example.animalfolklore.combat.Desperation.inWater().or(com.example.animalfolklore.combat.Desperation.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)))
+            .onTick((l, b, left, total) -> {
+                b.setDeltaMovement(Vec3.ZERO);
+                if (left % 3 == 0) l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() - 15, b.getZ(), 80, 28, 2, 28, 0.02);
+            });
+    /** 발악 2: 불사조의 폭발 낙하 (체력 25%, 9초, 전멸형). 땅속 방공호(머리 위 세 칸)에 숨어라 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.vermilion_bird.1", 0.25f, 9, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 56)
+            .safe(com.example.animalfolklore.combat.Desperation.covered(3))
+            .onTick((l, b, left, total) -> {
+                b.setDeltaMovement(0, left > total - 40 ? 0.4 : 0, 0);
+                if (left % 2 == 0) l.sendParticles(ParticleTypes.END_ROD, b.getX(), b.getY() + 3, b.getZ(), 10, 2, 2, 2, 0.05);
+            })
+            .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, b.getX(), b.getY() - 20, b.getZ(), 12, 20, 2, 20, 0));
     private static final double HEAT_RADIUS = 36.0;      // 2단계 열기: 수평 반경
     private static final double HEAT_HEIGHT = 48.0;      // 위아래 범위 (하늘을 도는 주작 아래 땅까지 닿게)
     private static final float HEAT_DAMAGE_AMOUNT = 2.0f;
@@ -207,7 +224,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ARMOR, 16.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 8.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, 30.0)
                 .add(Attributes.FOLLOW_RANGE, ARENA)
                 .add(Attributes.FLYING_SPEED, 1.0);
     }
@@ -325,6 +342,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
         if (BossEffects.isStunned(this)) {
             this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else if (this.getTarget() != null && this.getState() == CIRCLING && (this.desp0.tick(level, this) || this.desp1.tick(level, this))) {
+            this.stateTicks = 0;   // 발악 중
         } else
         switch (this.getState()) {
             case ARRIVING -> this.tickArriving(level);
@@ -431,15 +450,20 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         LivingEntity target = this.getTarget();
         if (target != null && this.attackCooldown <= 0) {
             float roll = this.random.nextFloat();
-            if (this.phaseTwo && roll < 0.2f) {
-                this.setState(METEOR);
-            } else if (roll < 0.45f) {
+            if (this.bigGate.ready(this.tickCount)) {   // 큰 패턴: 급강하 / 불비(2단계)
+                this.bigGate.bigUsed(this.tickCount);
+                if (this.phaseTwo && roll < 0.5f) {
+                    this.setState(METEOR);
+                } else {
+                    this.diveTarget = target.position();
+                    this.setState(DIVE);
+                }
+            } else if (roll < 0.5f) {
+                this.bigGate.weakUsed();
                 this.setState(FEATHERS);
-            } else if (roll < 0.72f) {
-                this.setState(BREATH);
             } else {
-                this.diveTarget = target.position();
-                this.setState(DIVE);
+                this.bigGate.weakUsed();
+                this.setState(BREATH);
             }
         } else if (target == null && this.idleTicks > 60) {
             this.setState(RESTING); // 노릴 상대가 없으면 둥지에 내려앉아 쉰다

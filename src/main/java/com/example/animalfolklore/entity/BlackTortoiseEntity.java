@@ -77,12 +77,25 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("black_tortoise_frost"));
     private static final int R = BlackTortoiseTemplePiece.R;
     private static final int H = BlackTortoiseTemplePiece.H;
-    private static final float CONTACT_DAMAGE = 24.0f;
-    private static final float WAVE_DAMAGE = 14.0f;
-    private static final float SPIKE_DAMAGE = 16.0f;
+    // 기본 공격 24: 약패턴 = 12, 소용돌이 = 큰 패턴 ×1.3, 돌진 ×1.5, 해일 구르기 ×1.4
+    private static final float CONTACT_DAMAGE = 12.0f;
+    private static final float WAVE_DAMAGE = 33.6f;
+    private static final float SPIKE_DAMAGE = 12.0f;
     private static final float SNAKE_DAMAGE = 12.0f;
-    private static final float BITE_DAMAGE = 18.0f;
-    private static final float CHARGE_DAMAGE = 18.0f;
+    private static final float BITE_DAMAGE = 31.2f;
+    private static final float CHARGE_DAMAGE = 36.0f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    /** 발악 1: 얼음 감옥 — 북쪽의 겨울 (체력 60%, 8초, 반칸형). 불·용암 3칸 안이나 높은 곳(6칸 위) */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.black_tortoise.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 52)
+            .onTick((l, b, left, total) -> { if (left % 3 == 0) l.sendParticles(ParticleTypes.SNOWFLAKE, b.getX(), b.getY() + 2, b.getZ(), 120, 26, 2, 26, 0.02); });
+    /** 발악 2: 등딱지 대폭발 (체력 25%, 10초, 전멸형). 등딱지 위(12칸 위)나 땅속 방공호 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.black_tortoise.1", 0.25f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 52)
+            .onTick((l, b, left, total) -> { if (left % 4 == 0) l.sendParticles(ParticleTypes.CLOUD, b.getX(), b.getY() + 4, b.getZ(), 40, 8, 4, 8, 0.05); })
+            .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, b.getX(), b.getY(), b.getZ(), 10, 16, 2, 16, 0));
+    {
+        this.desp0.safe(com.example.animalfolklore.combat.Desperation.nearHeat(3).or(com.example.animalfolklore.combat.Desperation.high(this.desp0, 6)));
+        this.desp1.safe(com.example.animalfolklore.combat.Desperation.high(this.desp1, 12).or(com.example.animalfolklore.combat.Desperation.covered(3)));
+    }
     private static final float FROST_AMOUNT = 2.0f;
     private static final int SPIKE_FUSE = 30;
     private static final float BREATH_DAMAGE = 4.0f;      // 0.25초마다
@@ -196,7 +209,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ARMOR, 28.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 16.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, 24.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.MOVEMENT_SPEED, 0.2);
@@ -421,6 +434,8 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (BossEffects.isStunned(this)) {
             this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else if (this.getTarget() != null && this.getState() == ROAMING && (this.desp0.tick(level, this) || this.desp1.tick(level, this))) {
+            this.stateTicks = 0;   // 발악 중
         } else
         switch (this.getState()) {
             case EMERGING -> this.tickEmerging(level);
@@ -626,15 +641,17 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.attackCooldown <= 0) {
             float roll = this.random.nextFloat();
-            if (this.phaseTwo && this.flooded) {
-                this.setState(roll < 0.2f ? WHIRLPOOL : roll < 0.45f ? CHARGE : roll < 0.65f ? BREATH : roll < 0.82f ? SNAKE : SPIKES);
-            } else if (dist < 13.0 && roll < 0.45f) {
-                this.setState(WAVE);
-            } else if (dist >= 13.0 && roll < 0.45f) {
-                this.setState(BREATH); // 멀리 있는 상대에겐 냉기 숨결
+            if (this.bigGate.ready(this.tickCount)) {   // 큰 패턴: 해일 구르기 / 소용돌이·돌진(물에 잠긴 2단계)
+                this.bigGate.bigUsed(this.tickCount);
+                this.setState(this.phaseTwo && this.flooded ? (roll < 0.5f ? WHIRLPOOL : CHARGE) : WAVE);
             } else {
-                float r2 = this.random.nextFloat();
-                this.setState(r2 < 0.3f ? SPIKES : r2 < 0.6f ? SNAKE : r2 < 0.8f ? BREATH : SHELL);
+                this.bigGate.weakUsed();
+                if (dist >= 13.0 && roll < 0.45f) {
+                    this.setState(BREATH); // 멀리 있는 상대에겐 냉기 숨결
+                } else {
+                    float r2 = this.random.nextFloat();
+                    this.setState(r2 < 0.3f ? SPIKES : r2 < 0.6f ? SNAKE : r2 < 0.8f ? BREATH : SHELL);
+                }
             }
             this.strikes = 0;
         }

@@ -78,12 +78,38 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     public static final ResourceKey<DamageType> GALE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("white_tiger_gale"));
     private static final int R = WhiteTigerShrinePiece.R;
-    private static final float CONTACT_DAMAGE = 38.0f;
-    private static final float POUNCE_DAMAGE = 18.0f;
-    private static final float CLAW_DAMAGE = 10.0f;
-    private static final float TAIL_DAMAGE = 12.0f;
-    private static final float BLADE_DAMAGE = 14.0f;
-    private static final float SPIKE_DAMAGE = 12.0f;
+    // 기본 공격 38: 약패턴 = 19 (발톱 연타는 세 번에 나눔), 덮치기 = 큰 패턴 ×1.5, 쇠칼날 비·쇠창살 = ×1.3
+    private static final float CONTACT_DAMAGE = 9.5f;
+    private static final float POUNCE_DAMAGE = 57.0f;
+    private static final float CLAW_DAMAGE = 6.5f;
+    private static final float TAIL_DAMAGE = 19.0f;
+    private static final float BLADE_DAMAGE = 49.4f;
+    private static final float SPIKE_DAMAGE = 49.4f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private @Nullable LivingEntity marked;
+    private Vec3 markDir = Vec3.ZERO;
+    /** 발악 1: 서역의 칼날 폭풍 (체력 60%, 7초, 반칸형). 블록 뒤에 숨으면 무사 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.white_tiger.0", 0.6f, 7, com.example.animalfolklore.combat.Desperation.Kind.HALF, 48)
+            .safe(com.example.animalfolklore.combat.Desperation.hidden())
+            .onTick((l, b, left, total) -> { if (left % 2 == 0) l.sendParticles(ParticleTypes.SWEEP_ATTACK, b.getX(), b.getY() + 6, b.getZ(), 10, 20, 4, 20, 0); });
+    /** 발악 2: 호랑이의 일격 — 백호의 눈 (체력 20%, 10초, 전멸형). 노려본 한 사람만: 마지막 순간 방패로 막거나 정면에서 비껴 서라 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.white_tiger.1", 0.2f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 48)
+            .onStart((l, b, left, total) -> {
+                this.marked = this.getTarget();
+                this.markDir = this.marked == null ? this.forward() : this.marked.position().subtract(this.position()).multiply(1, 0, 1).normalize();
+            })
+            .onTick((l, b, left, total) -> {
+                if (this.marked != null && left % 3 == 0) {
+                    Vec3 a = this.position().add(0, 2, 0);
+                    for (int i = 1; i <= 30; i++) l.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0xFF2020, 1.5f), a.x + this.markDir.x * i, a.y, a.z + this.markDir.z * i, 1, 0, 0, 0, 0);
+                }
+            })
+            .safe((l, b, e) -> {
+                if (e != this.marked) return true;
+                if (e.isBlocking()) return true;
+                Vec3 to = e.position().subtract(b.position()).multiply(1, 0, 1).normalize();
+                return to.dot(this.markDir) < 0.96;   // 정면 줄에서 비껴 섰다
+            });
     private static final float GALE_AMOUNT = 2.0f;
     public static final int POUNCE_CROUCH = 18;
 
@@ -134,7 +160,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ARMOR, 20.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.ATTACK_DAMAGE, CONTACT_DAMAGE)
+                .add(Attributes.ATTACK_DAMAGE, 38.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 2.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35);
@@ -385,6 +411,8 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         }
         if (BossEffects.isStunned(this)) {
             this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else if (this.getTarget() != null && this.getState() == PROWL && (this.desp0.tick(level, this) || this.desp1.tick(level, this))) {
+            this.stateTicks = 0;   // 발악 중
         } else
         switch (this.getState()) {
             case EMERGING -> this.tickEmerging(level);
@@ -524,19 +552,21 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         Vec3 to = target.position().subtract(this.position()).multiply(1.0, 0.0, 1.0).normalize();
         boolean behind = to.dot(this.forward()) < -0.3;
         float roll = this.random.nextFloat();
+        if (this.bigGate.ready(this.tickCount)) {   // 큰 패턴: 덮치기 / 쇠칼날 비·쇠창살(2단계)
+            this.bigGate.bigUsed(this.tickCount);
+            this.setState(this.phaseTwo && roll < 0.35f ? BLADES : this.phaseTwo && roll < 0.65f ? SPIKES : POUNCE);
+            return;
+        }
+        this.bigGate.weakUsed();
         if (behind && dist < 13.0 * BossScale.S && roll < 0.75f) {
             this.setState(TAIL);
-        } else if (this.roarCooldown <= 0 && roll < 0.15f) {
+        } else if (this.roarCooldown <= 0 && roll < 0.3f) {
             this.setState(ROAR);
-        } else if (this.phaseTwo && roll < 0.35f) {
-            this.setState(BLADES);
-        } else if (this.phaseTwo && dist > 8.0 && roll < 0.55f) {
-            this.setState(SPIKES);
         } else if (dist < 9.0 * BossScale.S) {
             this.swipes = 0;
             this.setState(CLAWS);
         } else {
-            this.setState(POUNCE);
+            this.attackCooldown = 10;   // 다가간다
         }
     }
 
@@ -692,7 +722,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
                 if (hit.distanceTo(this) > 34.0) {
                     continue;
                 }
-                hit.hurtServer(level, this.damageSources().mobAttack(this), 4.0f);
+                hit.hurtServer(level, this.damageSources().mobAttack(this), TAIL_DAMAGE);
                 hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 4));
                 hit.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
             }

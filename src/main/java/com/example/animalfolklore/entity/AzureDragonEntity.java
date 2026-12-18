@@ -77,9 +77,35 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     /** 날아갈 목표는 그 아래 땅보다 이만큼 위로. */
     private static final double CLEARANCE = 10.0;
     private static final double ARENA = 64.0;
+    // 기본 공격 32: 약패턴 = 16 (숨결은 0.25초마다 4), 낙뢰 = 큰 패턴 ×1.3
     private static final float BREATH_DAMAGE = 4.0f;
-    private static final float BLADE_DAMAGE = 10.0f;
-    private static final float BOLT_DAMAGE = 14.0f;
+    private static final float BLADE_DAMAGE = 16.0f;
+    private static final float BOLT_DAMAGE = 41.6f;
+    private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    /** 발악 1: 대홍수 번개 — 날씨 재앙 (체력 60%, 8초, 반칸형). 구리 피뢰침 곁(3칸)이나 건물 안 */
+    private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.azure_dragon.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 56)
+            .safe(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3).or(com.example.animalfolklore.combat.Desperation.covered(2)))
+            .onTick((l, b, left, total) -> {
+                b.setDeltaMovement(Vec3.ZERO);
+                if (left % Math.max(2, left / 10) == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY() - 10, b.getZ(), 60, 28, 6, 28, 0.2);
+            });
+    /** 발악 2: 천둥 용 — 하늘로 솟구침 (체력 20%, 10초, 전멸형). 청룡 아래(16칸 안)에 피뢰침 셋 이상이면 흡수, 아니면 직격 범위(24칸) 밖으로 */
+    private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.azure_dragon.1", 0.2f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 24)
+            .onTick((l, b, left, total) -> {
+                b.setDeltaMovement(0, left > total - 40 ? 0.4 : 0, 0);
+                if (left % 2 == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY(), b.getZ(), 30, 3, 3, 3, 0.3);
+                if (left == 2 && this.rodsBelow(l) >= 3) this.desp1.cancel(l, this);
+            });
+
+    private int rodsBelow(ServerLevel l) {
+        int n = 0;
+        net.minecraft.core.BlockPos c = net.minecraft.core.BlockPos.containing(this.desp1.origin.x, this.desp1.origin.y, this.desp1.origin.z);
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-16, -40, -16), c.offset(16, 4, 16))) {
+            var st = l.getBlockState(p);
+            if (!st.isAir() && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().contains("lightning_rod")) n++;
+        }
+        return n;
+    }
     private static final float STORM_AMOUNT = 2.0f;
     public static final int GATHER_TIME = 100;
     public static final int BREATH_WINDUP = 20;
@@ -131,6 +157,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 .add(Attributes.ARMOR_TOUGHNESS, 10.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 96.0)
+                .add(Attributes.ATTACK_DAMAGE, 32.0)
                 .add(Attributes.FLYING_SPEED, 0.6);
     }
 
@@ -379,6 +406,8 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         }
         if (BossEffects.isStunned(this)) {
             this.stateTicks--; // 기절: 하던 일이 멈춘다 (시간도 흐르지 않는다)
+        } else if (this.getTarget() != null && this.getState() == CIRCLING && (this.desp0.tick(level, this) || this.desp1.tick(level, this))) {
+            this.stateTicks = 0;   // 발악 중
         } else
         switch (this.getState()) {
             case GATHERING -> this.tickGathering(level);
@@ -541,9 +570,13 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         }
         if (this.attackCooldown <= 0) {
             float roll = this.random.nextFloat();
-            if (this.phaseTwo && roll < 0.35f) {
+            if (this.phaseTwo && this.bigGate.ready(this.tickCount)) {   // 큰 패턴: 낙뢰 (2단계)
+                this.bigGate.bigUsed(this.tickCount);
                 this.setState(THUNDER);
-            } else if (roll < (this.phaseTwo ? 0.65f : 0.5f)) {
+                return;
+            }
+            this.bigGate.weakUsed();
+            if (roll < 0.5f) {
                 this.setState(BREATH);
             } else {
                 this.setState(BLADES);

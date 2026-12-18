@@ -2083,5 +2083,21 @@
   "desperation.animalfolklore.hel.0": "Death Sentence — Half of the Living",
   "desperation.animalfolklore.hel.0.hint": "Get inside a white circle! Slay the maid Ganglöt to stop it",
   "desperation.animalfolklore.kraken.0": "Maelstrom — Into the Deep",
-  "desperation.animalfolklore.kraken.0.hint": "Flee onto land or solid ground!"
+  "desperation.animalfolklore.kraken.0.hint": "Flee onto land or solid ground!",
+  "desperation.animalfolklore.vermilion_bird.0": "Judgment of Fire — Crimson Sky",
+  "desperation.animalfolklore.vermilion_bird.0.hint": "Stand in water or have Fire Resistance!",
+  "desperation.animalfolklore.vermilion_bird.1": "Phoenix Meteor Fall",
+  "desperation.animalfolklore.vermilion_bird.1.hint": "Hide in a dugout with three blocks overhead!",
+  "desperation.animalfolklore.black_tortoise.0": "Ice Prison — Northern Winter",
+  "desperation.animalfolklore.black_tortoise.0.hint": "Stand by fire or lava (within 3 blocks), or climb high!",
+  "desperation.animalfolklore.black_tortoise.1": "Great Shell Burst",
+  "desperation.animalfolklore.black_tortoise.1.hint": "Climb high above the shell or hide in a dugout!",
+  "desperation.animalfolklore.white_tiger.0": "Blade Storm of the West",
+  "desperation.animalfolklore.white_tiger.0.hint": "Hide behind blocks!",
+  "desperation.animalfolklore.white_tiger.1": "The Tiger's Strike — Eye of the White Tiger",
+  "desperation.animalfolklore.white_tiger.1.hint": "The marked one: block with a shield at the last moment or step off the red line!",
+  "desperation.animalfolklore.azure_dragon.0": "Deluge Lightning — Weather Calamity",
+  "desperation.animalfolklore.azure_dragon.0.hint": "Stand by a lightning rod (within 3 blocks) or get indoors!",
+  "desperation.animalfolklore.azure_dragon.1": "Thunder Dragon — Ascending to the Sky",
+  "desperation.animalfolklore.azure_dragon.1.hint": "Place three lightning rods beneath it, or run far away!"
 }

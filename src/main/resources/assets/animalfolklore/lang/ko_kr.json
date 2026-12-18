@@ -2083,5 +2083,21 @@
   "desperation.animalfolklore.hel.0": "죽음 선고 — 산 자의 몸 반쪽",
   "desperation.animalfolklore.hel.0.hint": "흰 원 안으로! 하녀 강글로트를 쓰러뜨리면 멈춘다",
   "desperation.animalfolklore.kraken.0": "소용돌이 삼킴 — 바다 밑으로",
-  "desperation.animalfolklore.kraken.0.hint": "뭍이나 단단한 땅 위로 피하라!"
+  "desperation.animalfolklore.kraken.0.hint": "뭍이나 단단한 땅 위로 피하라!",
+  "desperation.animalfolklore.vermilion_bird.0": "불의 심판 — 붉은 하늘",
+  "desperation.animalfolklore.vermilion_bird.0.hint": "물 칸에 서거나 화염 저항을!",
+  "desperation.animalfolklore.vermilion_bird.1": "불사조의 폭발 낙하",
+  "desperation.animalfolklore.vermilion_bird.1.hint": "땅속 방공호(머리 위 세 칸)에 숨어라!",
+  "desperation.animalfolklore.black_tortoise.0": "얼음 감옥 — 북쪽의 겨울",
+  "desperation.animalfolklore.black_tortoise.0.hint": "불·용암 곁(3칸 안)이나 높은 곳으로!",
+  "desperation.animalfolklore.black_tortoise.1": "등딱지 대폭발",
+  "desperation.animalfolklore.black_tortoise.1.hint": "등딱지 위 높이 오르거나 땅속 방공호로!",
+  "desperation.animalfolklore.white_tiger.0": "서역의 칼날 폭풍",
+  "desperation.animalfolklore.white_tiger.0.hint": "블록 뒤에 숨어라!",
+  "desperation.animalfolklore.white_tiger.1": "호랑이의 일격 — 백호의 눈",
+  "desperation.animalfolklore.white_tiger.1.hint": "노려보인 자: 마지막 순간 방패로 막거나 붉은 줄에서 비켜라!",
+  "desperation.animalfolklore.azure_dragon.0": "대홍수 번개 — 날씨 재앙",
+  "desperation.animalfolklore.azure_dragon.0.hint": "구리 피뢰침 곁(3칸 안)이나 건물 안으로!",
+  "desperation.animalfolklore.azure_dragon.1": "천둥 용 — 하늘로 솟구침",
+  "desperation.animalfolklore.azure_dragon.1.hint": "청룡 아래에 피뢰침 셋을 세우거나 멀리 달아나라!"
 }
