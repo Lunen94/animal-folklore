@@ -420,9 +420,23 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         if (u.isFriendly(hit.getEntity())) event.setCanceled(true);
     }
 
+    /** 같은 편은 노리지 않는다 (주인이 실수로 친 우투리를 다른 우투리가 공격하던 것도 막음). */
+    @Override
+    public boolean wantsToAttack(LivingEntity target, LivingEntity owner) {
+        if (this.isFriendly(target)) return false;
+        return super.wantsToAttack(target, owner);
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        if (target != null && this.isTame() && (this.isFriendly(target) || target instanceof UtturiEntity u && u.isTame())) target = null;
+        super.setTarget(target);
+    }
+
     private boolean isFriendly(Entity e) {
         if (e == this) return true;
         if (com.example.animalfolklore.entity.Allies.tamedMonster(e)) return true;
+        if (e instanceof UtturiEntity u && u.isTame() && this.isTame()) return true;   // 길들인 우투리끼리는 한편
         LivingEntity owner = this.getOwner();
         if (owner == null) return false;
         if (e == owner) return true;
@@ -446,6 +460,9 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        // 같은 편(다른 우투리·같은 주인의 펫·켈피)에게서 받는 피해는 무시한다: 맞고 서로 반격하며 싸우는 것을 막는다
+        Entity by = source.getEntity();
+        if (by != null && by != this.getOwner() && this.isFriendly(by)) return false;
         if (this.isDragon()) {   // 용마 우투리: 떨어져도 다치지 않고, 받는 피해 20% 감소
             if (source.is(DamageTypeTags.IS_FALL)) return false;
             amount *= 0.8f;
