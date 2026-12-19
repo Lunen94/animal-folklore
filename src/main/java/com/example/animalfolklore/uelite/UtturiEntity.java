@@ -1,5 +1,7 @@
 package com.example.animalfolklore.uelite;
 
+import net.minecraft.util.Mth;
+
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -271,19 +273,57 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         if (!atk.hasModifier(FULL_ATK)) atk.addPermanentModifier(new AttributeModifier(FULL_ATK, 8.0, AttributeModifier.Operation.ADD_VALUE));
     }
 
+    /**
+     * 용마 우투리 비행 (크리에이티브 비행처럼): 바닐라 비행 몹은 공중 가속이 0.02로 고정이라 둥둥 떠다닌다.
+     * 갈 곳(moveControl 목표)이 있으면 그쪽으로 속도를 직접 맞춰 곧장 날아가고, 갈 곳이 없으면 그 자리에 멈춰 떠 있다가
+     * 땅 가까이면 내려앉는다. 날 때 속도는 같은 속성·배율로 땅에서 달릴 때의 최고 속도와 같다.
+     */
+    @Override
+    public void travel(Vec3 input) {
+        if (!this.isDragon() || this.isOrderedToSit() || this.isLeashed() || this.isPassenger() || !this.isEffectiveAi()) {
+            super.travel(input);
+            return;
+        }
+        var mc = this.getMoveControl();
+        // moveControl.tick()이 목표를 쓰고 나면 hasWanted()가 꺼지므로, 길찾기가 진행 중인지로 판단하고 목표 좌표는 그대로 읽는다
+        boolean wants = !this.getNavigation().isDone();
+        if (!wants && this.onGround()) {   // 땅에서 쉬는 중: 걷기
+            this.setNoGravity(false);
+            super.travel(input);
+            return;
+        }
+        this.setNoGravity(true);
+        Vec3 want = Vec3.ZERO;
+        if (wants) {
+            Vec3 d = new Vec3(mc.getWantedX() - this.getX(), mc.getWantedY() - this.getY(), mc.getWantedZ() - this.getZ());
+            double len = d.length();
+            if (len > 0.05) want = d.scale(Math.min(this.dragonFlySpeed(mc.getSpeedModifier()), len) / len);
+            if (d.horizontalDistanceSqr() > 0.01) {
+                float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0f;
+                this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 20.0f));
+                this.yBodyRot = this.getYRot();
+                this.yHeadRot = this.getYRot();
+            }
+        } else if (!this.level().getBlockState(this.blockPosition().below(2)).isAir() || this.isInWater()) {
+            want = new Vec3(0.0, -0.15, 0.0);   // 땅 가까이: 천천히 내려앉기
+        }
+        Vec3 v = this.getDeltaMovement().lerp(want, 0.4);
+        this.setDeltaMovement(v);
+        this.move(net.minecraft.world.entity.MoverType.SELF, v);
+        this.calculateEntityAnimation(true);
+    }
+
+    /** 땅에서 같은 속성·배율로 달릴 때의 최고 속도 (블록/틱). 땅 마찰 0.6 기준: 속도² / (1 − 0.546). */
+    private double dragonFlySpeed(double modifier) {
+        double s = this.getAttributeValue(Attributes.MOVEMENT_SPEED) * Math.max(0.6, modifier);
+        return Mth.clamp(s * s / 0.454, 0.2, 1.2);
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
         this.slowRegen();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
-        if (this.isDragon()) {
-            // 용마 우투리: 싸우거나 주인에게 가거나 물속일 때는 중력을 끄고 진짜로 날아다닌다.
-            // 땅에서 쉴 때는 중력을 켜서 내려앉는다 (안 그러면 공중에 떠 있게 됨).
-            LivingEntity dragonOwner = this.getOwner();
-            boolean airborne = this.getTarget() != null || this.isInWater()
-                    || (dragonOwner != null && this.distanceToSqr(dragonOwner) > 16.0);
-            this.setNoGravity(airborne && !this.isOrderedToSit() && !this.isLeashed());
-        }
         this.shootBow(level);
         LivingEntity owner = this.getOwner();
         // 울타리 매듭에 끈으로 묶으면 '집 지키기': 앉은 채로 남는다. 끈이 끊어지거나 풀려도 따라오지 않는다(빈손 우클릭으로 일으키면 다시 따라온다).
