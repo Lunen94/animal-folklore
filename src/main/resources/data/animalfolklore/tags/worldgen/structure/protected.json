@@ -1,13 +1,6 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:vermilion_volcano",
-    "animalfolklore:white_tiger_shrine",
-    "animalfolklore:azure_dragon_island",
-    "animalfolklore:black_tortoise_temple",
-    "animalfolklore:imugi_pool",
-    "animalfolklore:yonggung",
-    "animalfolklore:qilin_temple",
-    "animalfolklore:yggdrasil"
+    "animalfolklore:yonggung"
   ]
 }

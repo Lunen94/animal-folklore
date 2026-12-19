@@ -17,7 +17,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /**
- * 사방신·신급 보스의 구조물(태그 animalfolklore:protected)은 부서지지 않는다 (사용자 결정 2026-11-20).
+ * 태그 animalfolklore:protected 구조물은 부서지지 않는다 (사용자 결정 2026-11-20). 2026-12-20부터 용궁만 남김
+ * (사방신·이무기·기린·위그드라실 보호 해제: 발악 안전 조건대로 블록을 쌓을 수 있게).
  * <ul>
  *   <li>어떤 폭발도 구조물 안의 블록을 부수지 않는다 (총기모드 로켓·크리퍼·TNT·보스 기술 모두). 피해·밀려남은 그대로.</li>
  *   <li>서바이벌 플레이어는 구조물 안에서 블록을 캐거나 놓을 수 없다 (크리에이티브는 된다).</li>
