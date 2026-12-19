@@ -69,6 +69,8 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     private static final Identifier FULL_ATK = com.example.animalfolklore.AnimalFolklore.id("utturi_full_atk");
     /** 용마 우투리 (최종 진화): 완전체가 주인의 용마와 합쳐진 한 몸. 날고 물속에 들어가며, 체력 +30 · 받는 피해 20% 감소 · 이동 속도 +30%. */
     private static final EntityDataAccessor<Boolean> DATA_DRAGON = SynchedEntityData.defineId(UtturiEntity.class, EntityDataSerializers.BOOLEAN);
+    /** 용마의 기본 이동 속도 (YongmaEntity.createAttributes 와 같은 값). 용마 우투리의 땅 이동·비행 이동 기준. */
+    private static final double DRAGON_BASE_SPEED = 0.32;
     private static final Identifier DRAGON_HP = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_hp");
     private static final Identifier DRAGON_SPEED = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_speed");
     private static final Identifier DRAGON_FLY = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_fly");
@@ -327,10 +329,15 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         this.dragonApplied = true;
         var hp = this.getAttribute(Attributes.MAX_HEALTH);
         if (!hp.hasModifier(DRAGON_HP)) hp.addPermanentModifier(new AttributeModifier(DRAGON_HP, 30.0, AttributeModifier.Operation.ADD_VALUE));
+        // 기본 속도는 용마(0.32)로 맞추고, 땅 이동과 비행 이동을 같은 값으로 쓴다. 둘 다 +30%.
         var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        sp.setBaseValue(DRAGON_BASE_SPEED);
         if (!sp.hasModifier(DRAGON_SPEED)) sp.addPermanentModifier(new AttributeModifier(DRAGON_SPEED, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         var fly = this.getAttribute(Attributes.FLYING_SPEED);
-        if (fly != null && !fly.hasModifier(DRAGON_FLY)) fly.addPermanentModifier(new AttributeModifier(DRAGON_FLY, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        if (fly != null) {
+            fly.setBaseValue(DRAGON_BASE_SPEED);
+            if (!fly.hasModifier(DRAGON_FLY)) fly.addPermanentModifier(new AttributeModifier(DRAGON_FLY, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
         var swim = this.getAttribute(Attributes.WATER_MOVEMENT_EFFICIENCY);
         if (swim != null && !swim.hasModifier(DRAGON_SWIM)) swim.addPermanentModifier(new AttributeModifier(DRAGON_SWIM, 1.0, AttributeModifier.Operation.ADD_VALUE));
         this.moveControl = new net.minecraft.world.entity.ai.control.FlyingMoveControl(this, 20, false);
