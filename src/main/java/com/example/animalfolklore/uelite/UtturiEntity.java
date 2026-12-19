@@ -274,6 +274,14 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         super.aiStep();
         this.slowRegen();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
+        if (this.isDragon()) {
+            // 용마 우투리: 싸우거나 주인에게 가거나 물속일 때는 중력을 끄고 진짜로 날아다닌다.
+            // 땅에서 쉴 때는 중력을 켜서 내려앉는다 (안 그러면 공중에 떠 있게 됨).
+            LivingEntity dragonOwner = this.getOwner();
+            boolean airborne = this.getTarget() != null || this.isInWater()
+                    || (dragonOwner != null && this.distanceToSqr(dragonOwner) > 16.0);
+            this.setNoGravity(airborne && !this.isOrderedToSit() && !this.isLeashed());
+        }
         this.shootBow(level);
         LivingEntity owner = this.getOwner();
         // 울타리 매듭에 끈으로 묶으면 '집 지키기': 앉은 채로 남는다. 끈이 끊어지거나 풀려도 따라오지 않는다(빈손 우클릭으로 일으키면 다시 따라온다).
