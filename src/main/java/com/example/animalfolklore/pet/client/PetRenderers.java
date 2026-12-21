@@ -200,46 +200,92 @@ public final class PetRenderers {
         }
     }
 
-    /** 소형 영물: 몹 모델을 그대로 (성년기 = 원래 크기). */
-    public static class FireRat extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.FireRatRenderState, com.example.animalfolklore.client.model.FireRatModel> {
-        private static final Identifier TEX = AnimalFolklore.id("textures/entity/fire_rat.png");
+    /** 수호 영물: 중간보스 모델을 줄여서 (성년기 크기는 아래 배율). 단계 크기는 엔티티 배율이 맡는다. */
+    public static class Bifang extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.midboss.client.BifangRenderState, com.example.animalfolklore.midboss.client.BifangModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/bifang.png");
 
-        public FireRat(EntityRendererProvider.Context ctx) {
-            super(ctx, new com.example.animalfolklore.client.model.FireRatModel(ctx.bakeLayer(com.example.animalfolklore.client.model.FireRatModel.LAYER)), 0.25f);
+        public Bifang(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.midboss.client.BifangModel(ctx.bakeLayer(com.example.animalfolklore.midboss.client.BifangModel.LAYER)), 0.35f);
         }
 
         @Override
-        public com.example.animalfolklore.client.renderer.FireRatRenderState createRenderState() {
-            return new com.example.animalfolklore.client.renderer.FireRatRenderState();
+        public com.example.animalfolklore.midboss.client.BifangRenderState createRenderState() {
+            return new com.example.animalfolklore.midboss.client.BifangRenderState();
         }
 
         @Override
-        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.FireRatRenderState s) {
+        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.midboss.client.BifangRenderState s, float partial) {
+            super.extractRenderState(e, s, partial);
+            s.flying = !e.onGround();
+            s.state = s.flying ? com.example.animalfolklore.midboss.BifangEntity.CIRCLE : com.example.animalfolklore.midboss.BifangEntity.LANDED;
+            s.stateAge = 100;
+        }
+
+        @Override
+        protected void scale(com.example.animalfolklore.midboss.client.BifangRenderState s, PoseStack pose) {
+            pose.scale(1.0f, 1.0f, 1.0f);
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.midboss.client.BifangRenderState s) {
             return TEX;
         }
     }
 
-    public static class Bulgasari extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.BulgasariRenderState, com.example.animalfolklore.client.model.BulgasariModel> {
-        private static final Identifier TEX = AnimalFolklore.id("textures/entity/bulgasari.png");
+    public static class Luwu extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.midboss.client.LuwuRenderState, com.example.animalfolklore.midboss.client.LuwuModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/luwu.png");
 
-        public Bulgasari(EntityRendererProvider.Context ctx) {
-            super(ctx, new com.example.animalfolklore.client.model.BulgasariModel(ctx.bakeLayer(com.example.animalfolklore.client.model.BulgasariModel.LAYER)), 0.6f);
+        public Luwu(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.midboss.client.LuwuModel(ctx.bakeLayer(com.example.animalfolklore.midboss.client.LuwuModel.LAYER)), 0.5f);
         }
 
         @Override
-        public com.example.animalfolklore.client.renderer.BulgasariRenderState createRenderState() {
-            return new com.example.animalfolklore.client.renderer.BulgasariRenderState();
+        public com.example.animalfolklore.midboss.client.LuwuRenderState createRenderState() {
+            return new com.example.animalfolklore.midboss.client.LuwuRenderState();
         }
 
         @Override
-        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.client.renderer.BulgasariRenderState s, float partial) {
+        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.midboss.client.LuwuRenderState s, float partial) {
             super.extractRenderState(e, s, partial);
-            s.eating = 0;
-            s.attackProgress = e.getAttackAnim(partial);
+            s.state = com.example.animalfolklore.midboss.LuwuEntity.PROWL;
+            s.stateAge = 100;
         }
 
         @Override
-        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.BulgasariRenderState s) {
+        protected void scale(com.example.animalfolklore.midboss.client.LuwuRenderState s, PoseStack pose) {
+            pose.scale(0.8f, 0.8f, 0.8f);
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.midboss.client.LuwuRenderState s) {
+            return TEX;
+        }
+    }
+
+    public static class EarthTurtle extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.aspido.client.AspidoRenderState, com.example.animalfolklore.aspido.client.AspidoModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/aspidochelone.png");
+
+        public EarthTurtle(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.aspido.client.AspidoModel(ctx.bakeLayer(com.example.animalfolklore.aspido.client.AspidoModel.LAYER)), 0.6f);
+        }
+
+        @Override
+        public com.example.animalfolklore.aspido.client.AspidoRenderState createRenderState() {
+            return new com.example.animalfolklore.aspido.client.AspidoRenderState();
+        }
+
+        @Override
+        protected void scale(com.example.animalfolklore.aspido.client.AspidoRenderState s, PoseStack pose) {
+            pose.scale(0.35f, 0.35f, 0.35f);   // 보스는 4배 (등에 섬), 영물은 섬 없이 작게
+        }
+
+        @Override
+        protected float getFlipDegrees() {
+            return 0.0f;
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.aspido.client.AspidoRenderState s) {
             return TEX;
         }
     }
@@ -258,30 +304,6 @@ public final class PetRenderers {
 
         @Override
         public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.RaijuRenderState s) {
-            return TEX;
-        }
-    }
-
-    public static class Kappa extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.KappaRenderState, com.example.animalfolklore.client.model.KappaModel> {
-        private static final Identifier TEX = AnimalFolklore.id("textures/entity/kappa.png");
-
-        public Kappa(EntityRendererProvider.Context ctx) {
-            super(ctx, new com.example.animalfolklore.client.model.KappaModel(ctx.bakeLayer(com.example.animalfolklore.client.model.KappaModel.LAYER)), 0.35f);
-        }
-
-        @Override
-        public com.example.animalfolklore.client.renderer.KappaRenderState createRenderState() {
-            return new com.example.animalfolklore.client.renderer.KappaRenderState();
-        }
-
-        @Override
-        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.client.renderer.KappaRenderState s, float partial) {
-            super.extractRenderState(e, s, partial);
-            s.attackProgress = e.getAttackAnim(partial);
-        }
-
-        @Override
-        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.KappaRenderState s) {
             return TEX;
         }
     }

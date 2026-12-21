@@ -45,9 +45,9 @@ public final class PetClient {
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.WHITE_TIGER), PetRenderers.Tiger::new);
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.AZURE_DRAGON), PetRenderers.Dragon::new);
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.QILIN), PetRenderers.Qilin::new);
-        event.registerEntityRenderer(PetRegistry.type(SpiritKind.FIRE_RAT), PetRenderers.FireRat::new);
-        event.registerEntityRenderer(PetRegistry.type(SpiritKind.BULGASARI), PetRenderers.Bulgasari::new);
+        event.registerEntityRenderer(PetRegistry.type(SpiritKind.BIFANG), PetRenderers.Bifang::new);
+        event.registerEntityRenderer(PetRegistry.type(SpiritKind.LUWU), PetRenderers.Luwu::new);
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.RAIJU), PetRenderers.Raiju::new);
-        event.registerEntityRenderer(PetRegistry.type(SpiritKind.KAPPA), PetRenderers.Kappa::new);
+        event.registerEntityRenderer(PetRegistry.type(SpiritKind.EARTH_TURTLE), PetRenderers.EarthTurtle::new);
     }
 }
