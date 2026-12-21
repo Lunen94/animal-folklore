@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H H",
+    "CXC",
+    "CCC"
+  ],
+  "key": {
+    "H": "animalfolklore:taotie_horn",
+    "C": "minecraft:copper_block",
+    "X": "minecraft:chest"
+  },
+  "result": {
+    "id": "animalfolklore:taotie_jar",
+    "count": 1
+  }
+}

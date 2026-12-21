@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "LGL",
+    "LLL"
+  ],
+  "key": {
+    "W": "animalfolklore:qiongqi_wing",
+    "L": "minecraft:leather",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:qiongqi_plunder_gauntlet",
+    "count": 1
+  }
+}

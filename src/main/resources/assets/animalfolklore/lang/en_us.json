@@ -2111,5 +2111,14 @@
   "item.animalfolklore.guardian_sword": "Guardian Sword",
   "tooltip.animalfolklore.guardian_sword.0": "11.5 damage, 20% chance per hit of fire, frost, paralysis or bleeding",
   "tooltip.animalfolklore.guardian_sword.1": "Guardian weapon: max enchant level +1 · Four Guardians Soul turns it into the Four Guardians Sword",
-  "message.animalfolklore.norigae.hunt_first": "%s cannot be awakened with a soul item. Slay it while wearing the norigae"
+  "message.animalfolklore.norigae.hunt_first": "%s cannot be awakened with a soul item. Slay it while wearing the norigae",
+  "item.animalfolklore.taotie_jar": "Taotie Jar",
+  "tooltip.animalfolklore.taotie_jar.0": "Held in either hand, it swallows items and experience within 16 blocks",
+  "tooltip.animalfolklore.taotie_jar.1": "Every 7 XP becomes a Bottle o' Enchanting · Right-click: open (54 slots)",
+  "tooltip.animalfolklore.taotie_jar.fill": "Slots used %s/%s · Stored XP %s",
+  "item.animalfolklore.qiongqi_plunder_gauntlet": "Qiongqi Plunder Gauntlet",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.0": "Hands slot accessory (without Curios: hold in off hand)",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.1": "Melee hits steal one beneficial effect from the target and give it to you",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.2": "Once every 5 seconds · stolen effects last up to 30 seconds",
+  "message.animalfolklore.qiongqi_gauntlet.stole": "Stolen: %s"
 }

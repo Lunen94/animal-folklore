@@ -2111,5 +2111,14 @@
   "item.animalfolklore.guardian_sword": "수호신 검",
   "tooltip.animalfolklore.guardian_sword.0": "피해 11.5, 벨 때마다 20% 확률로 불·서리·마비·출혈 가운데 하나",
   "tooltip.animalfolklore.guardian_sword.1": "수호신 무기: 마법부여 최대 단계 +1 · 사방혼으로 사방신 검이 된다",
-  "message.animalfolklore.norigae.hunt_first": "%s은(는) 혼 아이템으로 깨울 수 없다. 노리개를 걸고 직접 잡아야 깨어난다"
+  "message.animalfolklore.norigae.hunt_first": "%s은(는) 혼 아이템으로 깨울 수 없다. 노리개를 걸고 직접 잡아야 깨어난다",
+  "item.animalfolklore.taotie_jar": "도철 항아리",
+  "tooltip.animalfolklore.taotie_jar.0": "손(왼손·오른손)에 들면 둘레 16블록의 아이템과 경험치를 빨아들인다",
+  "tooltip.animalfolklore.taotie_jar.1": "경험치는 7마다 경험치 병이 된다 · 우클릭: 열기 (54칸)",
+  "tooltip.animalfolklore.taotie_jar.fill": "든 칸 %s/%s · 모인 경험치 %s",
+  "item.animalfolklore.qiongqi_plunder_gauntlet": "궁기의 약탈장갑",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.0": "손 칸 장신구 (Curios 없으면 왼손에 들기)",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.1": "근접으로 때린 적의 이로운 효과 하나를 빼앗아 내게 옮긴다",
+  "tooltip.animalfolklore.qiongqi_plunder_gauntlet.2": "5초에 한 번 · 빼앗은 효과는 최대 30초",
+  "message.animalfolklore.qiongqi_gauntlet.stole": "빼앗았다: %s"
 }

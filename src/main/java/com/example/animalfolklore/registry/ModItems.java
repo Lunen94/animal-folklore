@@ -620,6 +620,7 @@ public final class ModItems {
                 for (var it : com.example.animalfolklore.craft.CraftRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.craft.SkyRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.craft.GuardianLineRegistry.tabItems()) output.accept(it.get());
+                for (var it : com.example.animalfolklore.fiend.FiendRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.wfolk.WfolkRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.norse.NorseRegistry.tabItems()) output.accept(it.get());
                 for (var it : com.example.animalfolklore.ancient.AncientRegistry.tabItems()) output.accept(it.get());
