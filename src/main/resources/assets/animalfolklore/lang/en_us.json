@@ -694,8 +694,8 @@
   "tooltip.animalfolklore.lesser_guardian_sword.0": "10 damage, 15% chance per hit of fire, frost, paralysis or bleeding",
   "tooltip.animalfolklore.lesser_guardian_sword.1": "Lesser weapon: max enchant level +1 · Guardian Soul turns it into the Guardian Sword",
   "item.animalfolklore.spirit_norigae": "Spirit Norigae",
-  "tooltip.animalfolklore.spirit_norigae.0": "Wear in a charm slot; slay spirit beasts to gather their souls",
-  "tooltip.animalfolklore.spirit_norigae.1": "Use with a soul in the other hand: awaken / feed · G: spirit list",
+  "tooltip.animalfolklore.spirit_norigae.0": "Wear it in the charm slot and slay spirit creatures: their souls gather and the spirit is reborn (only by slaying)",
+  "tooltip.animalfolklore.spirit_norigae.1": "G: spirit list · hold an awakened spirit's soul item in the other hand and right-click: +200 soul power",
   "key.animalfolklore.spirits": "Spirit list (Spirit Norigae)",
   "key.category.animalfolklore.spirits": "Animal Folklore: Spirits",
   "screen.animalfolklore.spirits": "Spirit Norigae",
@@ -711,7 +711,7 @@
   "spirit.animalfolklore.stage.young": "Young",
   "spirit.animalfolklore.stage.adolescent": "Adolescent",
   "spirit.animalfolklore.stage.adult": "Adult",
-  "message.animalfolklore.norigae.hint": "Use with a soul in the other hand to awaken a spirit (G: spirit list)",
+  "message.animalfolklore.norigae.hint": "Spirits awaken only when you slay that creature while wearing the norigae (G: spirit list)",
   "message.animalfolklore.norigae.awakened": "The spirit of the %s awakens in your norigae! Press G to call it.",
   "message.animalfolklore.norigae.fed": "Fed a soul to the %s (+%s spirit energy)",
   "message.animalfolklore.norigae.grew": "Your %s has grown: %s!",
@@ -2110,5 +2110,6 @@
   "tooltip.animalfolklore.guardian_soul.1": "Bifang beak, Luwu claw, Earth Turtle heart and Raiju thunder orb combined",
   "item.animalfolklore.guardian_sword": "Guardian Sword",
   "tooltip.animalfolklore.guardian_sword.0": "11.5 damage, 20% chance per hit of fire, frost, paralysis or bleeding",
-  "tooltip.animalfolklore.guardian_sword.1": "Guardian weapon: max enchant level +1 · Four Guardians Soul turns it into the Four Guardians Sword"
+  "tooltip.animalfolklore.guardian_sword.1": "Guardian weapon: max enchant level +1 · Four Guardians Soul turns it into the Four Guardians Sword",
+  "message.animalfolklore.norigae.hunt_first": "%s cannot be awakened with a soul item. Slay it while wearing the norigae"
 }

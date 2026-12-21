@@ -20,7 +20,8 @@ import java.util.function.Consumer;
 /**
  * 영혼 노리개: 영물의 혼이 깃드는 노리개 하나. Curios 부적 칸에 걸고 G 키로 영혼 목록을 연다.
  * 건 채 영물이 될 몹을 잡으면 혼이 쌓여 그 영물이 되살아난다 ({@link PetManager#onDeath}).
- * 노리개를 들고 다른 손에 혼(아이템)을 쥔 채 우클릭해도 깨어나고, 이미 있으면 혼 기운 +200.
+ * 영물은 잡아서 혼을 모아야만 깨어난다 (사용자 결정 2026-12-21). 이미 깨어난 영물은 노리개를 들고 다른 손에 그 혼(아이템)을 쥔 채
+ * 우클릭하면 혼 기운 +200.
  */
 public class SpiritNorigaeItem extends Item {
     public static final int SOUL_FEED = 200;
@@ -40,6 +41,11 @@ public class SpiritNorigaeItem extends Item {
         }
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         Norigae.Spirit had = Norigae.get(norigae, kind);
+        if (had == null) {   // 혼 아이템으로는 깨울 수 없다: 그 몹을 잡아 혼을 모아야 한다
+            player.displayClientMessage(Component.translatable("message.animalfolklore.norigae.hunt_first",
+                    Component.translatable("spirit.animalfolklore." + kind.id)).withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.FAIL;
+        }
         int before = had == null ? -1 : had.stage();
         Norigae.Spirit now = had == null ? new Norigae.Spirit(kind, 0, 0L) : new Norigae.Spirit(kind, had.growth() + SOUL_FEED, had.restUntil());
         Norigae.put(norigae, now);

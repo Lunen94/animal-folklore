@@ -694,8 +694,8 @@
   "tooltip.animalfolklore.lesser_guardian_sword.0": "피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나",
   "tooltip.animalfolklore.lesser_guardian_sword.1": "소혼 무기: 마법부여 최대 단계 +1 · 수호혼으로 수호신 검이 된다",
   "item.animalfolklore.spirit_norigae": "영혼 노리개",
-  "tooltip.animalfolklore.spirit_norigae.0": "부적 칸에 걸고 영물이 될 몹을 잡으면 혼이 쌓여 그 영물이 되살아난다",
-  "tooltip.animalfolklore.spirit_norigae.1": "G: 영혼 목록 · 다른 손에 혼(아이템)을 쥐고 우클릭: 깨우기·먹이기",
+  "tooltip.animalfolklore.spirit_norigae.0": "부적 칸에 걸고 영물이 될 몹을 잡으면 혼이 쌓여 그 영물이 되살아난다 (잡아야만 깨어남)",
+  "tooltip.animalfolklore.spirit_norigae.1": "G: 영혼 목록 · 깨어난 영물의 혼(아이템)을 다른 손에 쥐고 우클릭: 혼 기운 +200",
   "key.animalfolklore.spirits": "영혼 목록 (영혼 노리개)",
   "key.category.animalfolklore.spirits": "설화 속 동물들: 영물",
   "screen.animalfolklore.spirits": "영혼 노리개",
@@ -711,7 +711,7 @@
   "spirit.animalfolklore.stage.young": "조금 자람",
   "spirit.animalfolklore.stage.adolescent": "청년기",
   "spirit.animalfolklore.stage.adult": "성년기",
-  "message.animalfolklore.norigae.hint": "다른 손에 혼을 쥐고 우클릭하면 노리개에 영혼이 깃든다 (G: 영혼 목록)",
+  "message.animalfolklore.norigae.hint": "영물은 노리개를 걸고 그 몹을 잡아야 깨어난다 (G: 영혼 목록)",
   "message.animalfolklore.norigae.awakened": "노리개에 %s의 영혼이 깃들었다! G 키로 불러 보자.",
   "message.animalfolklore.norigae.fed": "%s에게 혼을 먹였다 (혼 기운 +%s)",
   "message.animalfolklore.norigae.grew": "%s(이)가 %s(이)가 되었다!",
@@ -2110,5 +2110,6 @@
   "tooltip.animalfolklore.guardian_soul.1": "필방의 흰 부리·육오의 발톱·대지거북의 심장·뇌수의 번개 구슬을 합쳤다",
   "item.animalfolklore.guardian_sword": "수호신 검",
   "tooltip.animalfolklore.guardian_sword.0": "피해 11.5, 벨 때마다 20% 확률로 불·서리·마비·출혈 가운데 하나",
-  "tooltip.animalfolklore.guardian_sword.1": "수호신 무기: 마법부여 최대 단계 +1 · 사방혼으로 사방신 검이 된다"
+  "tooltip.animalfolklore.guardian_sword.1": "수호신 무기: 마법부여 최대 단계 +1 · 사방혼으로 사방신 검이 된다",
+  "message.animalfolklore.norigae.hunt_first": "%s은(는) 혼 아이템으로 깨울 수 없다. 노리개를 걸고 직접 잡아야 깨어난다"
 }
