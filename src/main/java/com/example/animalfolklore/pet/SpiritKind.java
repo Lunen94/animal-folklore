@@ -13,10 +13,10 @@ public enum SpiritKind {
     AZURE_DRAGON("azure_dragon", () -> GearRegistry.AZURE_DRAGON_SOUL.get(), Mount.FLY, 1.0f, 0x2F6BD0),
     QILIN("qilin", () -> GearRegistry.QILIN_SOUL.get(), Mount.AIR, 1.4f, 0xFFD34A),
     // 소형 영물 (상급 엘리트의 하위 혼): 끝까지 타지 않는다
-    FIRE_RAT("fire_rat", () -> GearRegistry.LESSER_SOUL_FIRE.get(), Mount.NONE, 0.7f, 0xF07028),
-    BULGASARI("bulgasari", () -> GearRegistry.LESSER_SOUL_METAL.get(), Mount.NONE, 1.2f, 0xA8B0BC),
-    RAIJU("raiju", () -> GearRegistry.LESSER_SOUL_WOOD.get(), Mount.NONE, 0.7f, 0xF2E25A),
-    KAPPA("kappa", () -> GearRegistry.LESSER_SOUL_WATER.get(), Mount.NONE, 0.9f, 0x4FA070);
+    FIRE_RAT("fire_rat", () -> null, Mount.NONE, 0.7f, 0xF07028),
+    BULGASARI("bulgasari", () -> null, Mount.NONE, 1.2f, 0xA8B0BC),
+    RAIJU("raiju", () -> null, Mount.NONE, 0.7f, 0xF2E25A),
+    KAPPA("kappa", () -> null, Mount.NONE, 0.9f, 0x4FA070);
 
     public enum Mount { GROUND, FLY, SWIM, AIR, NONE }
 
@@ -38,6 +38,7 @@ public enum SpiritKind {
         this.color = color;
     }
 
+    /** 깨우는 혼 아이템. 소형 영물(화서·불가사리·라이주·갓파)은 혼 아이템이 없다 (하위 신수의 혼 삭제, 2026-12-21) → null. */
     public Item soul() {
         return this.soul.get();
     }
@@ -70,7 +71,7 @@ public enum SpiritKind {
     }
 
     public static SpiritKind bySoul(net.minecraft.world.item.ItemStack stack) {
-        for (SpiritKind k : values()) if (stack.is(k.soul())) return k;
+        for (SpiritKind k : values()) if (k.soul() != null && stack.is(k.soul())) return k;
         return null;
     }
 }

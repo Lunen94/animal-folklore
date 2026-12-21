@@ -11,6 +11,11 @@ MC = os.path.join(RES, "data", "minecraft")
 TEX = os.path.join(A, "textures")
 rnd = random.Random(1118)
 
+# 2026-12-21: 하위 신수의 혼 4종 삭제, 소혼·검 진화 라인은 tools/guardian_tier_gen.py 가 맡는다.
+# 이 스크립트를 그대로 돌리면 예전 소혼 조합법·번역(하위 신수의 혼)을 다시 써 버리므로 --force 없이는 멈춘다.
+if __name__ == "__main__" and "--force" not in sys.argv:
+    sys.exit("divine_gear_gen.py: 예전 생성기 (2026-12-21 이후 guardian_tier_gen.py 와 충돌). 꼭 필요하면 --force")
+
 # 보스 막이 방어구 아이콘 모양을 그대로 빌린다
 _src = open(os.path.join(HERE, "ward_armor_textures.py"), encoding="utf-8").read()
 ICONS = {}
@@ -174,10 +179,6 @@ def textures():
                         c = ring[(x + y) % len(ring)]
                     T.px(x, y, c, 4)
         outline(T, (20, 18, 28)); save_item(name, T.img)
-    soul("lesser_soul_fire", (220, 80, 30), (255, 210, 120))
-    soul("lesser_soul_metal", (170, 176, 186), (250, 250, 255))
-    soul("lesser_soul_water", (60, 120, 200), (200, 240, 255))
-    soul("lesser_soul_wood", (70, 150, 90), (250, 230, 110))
     soul("lesser_four_soul", (120, 110, 130), (230, 230, 240), [(220, 80, 30), (170, 176, 186), (60, 120, 200), (70, 150, 90)])
     soul("vermilion_soul", (200, 30, 30), (255, 220, 90), [(238, 196, 60)])
     soul("black_tortoise_soul", (30, 40, 60), (120, 210, 190), [(238, 196, 60)])

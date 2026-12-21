@@ -96,11 +96,6 @@ public final class GearRegistry {
     public static final DeferredItem<TooltipItem> QILIN_BOOTS = piece("qilin_boots", QILIN, ArmorType.BOOTS, false, Rarity.EPIC);
 
     // ---- 혼 (진화 재료) ----
-    /** 하위 신수의 혼: 상급 엘리트 재료 8 + 다이아몬드. 네더라이트 장비를 하위 신수 장비로. */
-    public static final DeferredItem<TooltipItem> LESSER_SOUL_FIRE = soul("lesser_soul_fire", Rarity.RARE);
-    public static final DeferredItem<TooltipItem> LESSER_SOUL_METAL = soul("lesser_soul_metal", Rarity.RARE);
-    public static final DeferredItem<TooltipItem> LESSER_SOUL_WATER = soul("lesser_soul_water", Rarity.RARE);
-    public static final DeferredItem<TooltipItem> LESSER_SOUL_WOOD = soul("lesser_soul_wood", Rarity.RARE);
     /** 소혼 (하위 사방의 혼): 내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털. 네더라이트 검을 소혼검으로. */
     public static final DeferredItem<TooltipItem> LESSER_FOUR_SOUL = soul("lesser_four_soul", Rarity.RARE);
     /** 신수의 혼: 보스 재료 8 + 네더라이트 주괴. 하위 신수 장비를 사방신 장비로. */
@@ -225,7 +220,7 @@ public final class GearRegistry {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+        return List.of(LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
                 WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
                 BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
                 QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS);
@@ -245,7 +240,7 @@ public final class GearRegistry {
                     QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS,
                     LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (var it : List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+            for (var it : List.of(LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
                     WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL)) event.accept(it);
         }
     }
