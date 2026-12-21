@@ -47,5 +47,40 @@ def gauntlet():
     outline(T, (24, 12, 16)); save_item("qiongqi_plunder_gauntlet", T.img)
 
 
+def hole():
+    """혼돈의 구멍: 누런 자루 살갗에 뚫린 보랏빛 소용돌이 구멍."""
+    import math
+    T = Tex(16, 16, 33)
+    skin, skin2, rim = (214, 176, 84), (176, 138, 60), (120, 84, 40)
+    for x in range(16):
+        for y in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d > 7.2: continue
+            if d > 5.2: c = skin if (x + y) < 15 else skin2
+            elif d > 4.4: c = rim
+            else:
+                a = math.atan2(y - 7.5, x - 7.5) + d * 0.9
+                t = (math.sin(a * 2) + 1) / 2
+                c = (int(40 + 90 * t), int(10 + 20 * t), int(70 + 110 * t)) if d > 1.2 else (230, 200, 255)
+            T.px(x, y, c, 0)
+    outline(T, (28, 18, 12)); save_item("hundun_hole", T.img)
+
+
+def mask():
+    """도올의 엄니 탈: 범 얼굴 탈에 멧돼지 엄니 둘."""
+    T = Tex(16, 16, 55)
+    face, shade, dark, tusk, eye = (196, 120, 56), (150, 86, 40), (70, 40, 24), (236, 226, 196), (200, 30, 30)
+    for y in range(2, 14):
+        w = 6 if 3 <= y <= 10 else 5
+        for x in range(8 - w, 8 + w):
+            T.px(x, y, shade if x in (8 - w, 7 + w) else face, 3)
+    for x, y in ((3, 2), (4, 1), (11, 2), (12, 1)): T.px(x, y, face, 2)        # 귀
+    for x in (4, 5, 10, 11): T.px(x, 6, dark, 0)                              # 눈두덩
+    for x in (5, 10): T.px(x, 7, eye, 0)                                      # 붉은 눈
+    for x in range(6, 10): T.px(x, 10, dark, 0)                               # 입
+    for x, y in ((5, 11), (5, 12), (4, 13), (10, 11), (10, 12), (11, 13)): T.px(x, y, tusk, 0)   # 엄니
+    outline(T, (30, 18, 10)); save_item("taowu_tusk_mask", T.img)
+
+
 if __name__ == "__main__":
-    jar(); gauntlet()
+    jar(); gauntlet(); hole(); mask()

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TLT",
+    "LIL"
+  ],
+  "key": {
+    "T": "animalfolklore:taowu_tusk",
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:taowu_tusk_mask",
+    "count": 1
+  }
+}

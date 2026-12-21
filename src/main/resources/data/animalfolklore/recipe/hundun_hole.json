@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OEO",
+    "HXH",
+    "OEO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "E": "minecraft:ender_pearl",
+    "H": "animalfolklore:hundun_heart",
+    "X": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "animalfolklore:hundun_hole",
+    "count": 1
+  }
+}
