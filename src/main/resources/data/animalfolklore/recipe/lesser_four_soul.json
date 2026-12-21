@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:heat_scale",
+    "animalfolklore:bristle_white_fur",
+    "animalfolklore:ink_silk",
+    "animalfolklore:sky_feather"
+  ],
+  "result": {
+    "id": "animalfolklore:lesser_four_soul",
+    "count": 1
+  }
+}

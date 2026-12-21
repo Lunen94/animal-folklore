@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:lesser_guardian_sword",
+  "addition": "animalfolklore:guardian_soul",
+  "result": {
+    "id": "animalfolklore:guardian_sword"
+  }
+}

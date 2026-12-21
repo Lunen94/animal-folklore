@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:bifang_white_beak",
+    "animalfolklore:luwu_claw",
+    "animalfolklore:earth_turtle_heart",
+    "animalfolklore:raiju_thunder_orb"
+  ],
+  "result": {
+    "id": "animalfolklore:guardian_soul",
+    "count": 1
+  }
+}

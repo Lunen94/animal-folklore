@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:white_tiger_boots",
+  "addition": "animalfolklore:qilin_soul",
+  "result": {
+    "id": "animalfolklore:qilin_boots"
+  }
+}

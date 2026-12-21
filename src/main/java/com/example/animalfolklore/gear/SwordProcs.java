@@ -22,6 +22,8 @@ final class SwordProcs {
             bleed(level, attacker, victim);
         } else if (weapon.is(GearRegistry.LESSER_GUARDIAN_SWORD.get())) {
             if (r.nextFloat() < 0.15f) proc(level, attacker, victim, r.nextInt(4));
+        } else if (weapon.is(GearRegistry.GUARDIAN_SWORD.get())) {
+            if (r.nextFloat() < 0.2f) proc(level, attacker, victim, r.nextInt(4));
         } else if (weapon.is(GearRegistry.FOUR_GUARDIAN_SWORD.get())) {
             if (r.nextFloat() < 0.3f) proc(level, attacker, victim, r.nextInt(4));
         } else if (weapon.is(GearRegistry.QILIN_SWORD.get())) {

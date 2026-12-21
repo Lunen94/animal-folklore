@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:vermilion_soul",
+    "animalfolklore:black_tortoise_soul",
+    "animalfolklore:white_tiger_soul",
+    "animalfolklore:azure_dragon_soul"
+  ],
+  "result": {
+    "id": "animalfolklore:four_guardian_soul",
+    "count": 1
+  }
+}

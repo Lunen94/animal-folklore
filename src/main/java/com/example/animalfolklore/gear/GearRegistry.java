@@ -101,16 +101,18 @@ public final class GearRegistry {
     public static final DeferredItem<TooltipItem> LESSER_SOUL_METAL = soul("lesser_soul_metal", Rarity.RARE);
     public static final DeferredItem<TooltipItem> LESSER_SOUL_WATER = soul("lesser_soul_water", Rarity.RARE);
     public static final DeferredItem<TooltipItem> LESSER_SOUL_WOOD = soul("lesser_soul_wood", Rarity.RARE);
-    /** 하위 사방의 혼: 하위 신수의 혼 넷. 네더라이트 검을 사방검으로. */
+    /** 소혼 (하위 사방의 혼): 내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털. 네더라이트 검을 소혼검으로. */
     public static final DeferredItem<TooltipItem> LESSER_FOUR_SOUL = soul("lesser_four_soul", Rarity.RARE);
     /** 신수의 혼: 보스 재료 8 + 네더라이트 주괴. 하위 신수 장비를 사방신 장비로. */
     public static final DeferredItem<TooltipItem> VERMILION_SOUL = soul("vermilion_soul", Rarity.EPIC);
     public static final DeferredItem<TooltipItem> BLACK_TORTOISE_SOUL = soul("black_tortoise_soul", Rarity.EPIC);
     public static final DeferredItem<TooltipItem> WHITE_TIGER_SOUL = soul("white_tiger_soul", Rarity.EPIC);
     public static final DeferredItem<TooltipItem> AZURE_DRAGON_SOUL = soul("azure_dragon_soul", Rarity.EPIC);
-    /** 사방의 혼: 신수의 혼 넷을 합친 것. 하위 검을 사신검으로. */
+    /** 수호혼: 필방의 흰 부리 + 육오의 발톱 + 대지거북의 심장 + 뇌수의 번개 구슬. 소혼검을 수호신 검으로. */
+    public static final DeferredItem<TooltipItem> GUARDIAN_SOUL = soul("guardian_soul", Rarity.EPIC);
+    /** 사방혼 (사방의 혼): 주작·현무·백호·청룡의 혼 넷. 수호신 검을 사방신 검으로. */
     public static final DeferredItem<TooltipItem> FOUR_GUARDIAN_SOUL = soul("four_guardian_soul", Rarity.EPIC);
-    /** 기린의 혼: 기린의 비늘 4 + 다이아몬드 블록. 사방신 장비·사신검을 기린 장비·기린검으로. */
+    /** 기린의 혼: 기린의 비늘 2 + 기린의 진기. 사방신 장비·사방신 검을 기린 장비·기린검으로. */
     public static final DeferredItem<TooltipItem> QILIN_SOUL = soul("qilin_soul", Rarity.EPIC);
 
     private static DeferredItem<TooltipItem> soul(String name, Rarity r) {
@@ -118,7 +120,7 @@ public final class GearRegistry {
                 .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
     }
 
-    // ---- 검 (네더라이트 8 → 하위 10 → 사신검 13 → 기린검 16) ----
+    // ---- 검 (네더라이트 8 → 소혼검 10 → 수호신 검 11.5 → 사방신 검 13 → 기린검 16) ----
     public static final net.minecraft.world.item.ToolMaterial DIVINE_TOOL = new net.minecraft.world.item.ToolMaterial(
             net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 3000, 9.0f, 4.0f, 18,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_four_guardian_sword")));
@@ -131,10 +133,13 @@ public final class GearRegistry {
     /** 쇠바늘 검 (쇠): 벨 때마다 3초 출혈. */
     public static final DeferredItem<TooltipItem> IRON_BRISTLE_SWORD = ModItems.ITEMS.registerItem("iron_bristle_sword",
             p -> new TooltipItem(p, "iron_bristle_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
-    /** 사방검 (하위 검): 네더라이트 검 + 하위 사방의 혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
+    /** 소혼검: 네더라이트 검 + 소혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> LESSER_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("lesser_guardian_sword",
             p -> new TooltipItem(p, "lesser_guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
-    /** 사신검 (四神劍): 피해 13. 벨 때마다 30% 확률로 불·서리·마비·출혈 가운데 하나. */
+    /** 수호신 검: 소혼검 + 수호혼. 피해 11.5, 벨 때마다 20% 확률로 불·서리·마비·출혈 가운데 하나. */
+    public static final DeferredItem<TooltipItem> GUARDIAN_SWORD = ModItems.ITEMS.registerItem("guardian_sword",
+            p -> new TooltipItem(p, "guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 6.5f, -2.4f).fireResistant().rarity(Rarity.EPIC));
+    /** 사방신 검 (四神劍): 수호신 검 + 사방혼. 피해 13. 벨 때마다 30% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> FOUR_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("four_guardian_sword",
             p -> new TooltipItem(p, "four_guardian_sword", 3), p -> p.sword(DIVINE_TOOL, 8.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
     /** 기린검: 피해 16, 흙 속성. 벨 때마다 40% 확률로 두 가지 기운. */
@@ -220,8 +225,8 @@ public final class GearRegistry {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
-                WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, LESSER_GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
+        return List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+                WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
                 BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
                 QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS);
     }
@@ -238,9 +243,9 @@ public final class GearRegistry {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var it : List.of(BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
                     QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS,
-                    LESSER_GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
+                    LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (var it : List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
+            for (var it : List.of(LESSER_SOUL_FIRE, LESSER_SOUL_METAL, LESSER_SOUL_WATER, LESSER_SOUL_WOOD, LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
                     WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL)) event.accept(it);
         }
     }
