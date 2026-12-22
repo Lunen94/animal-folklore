@@ -1,0 +1,7 @@
+{
+  "type": "animalfolklore:dvergr_village",
+  "biomes": "#animalfolklore:has_structure/dvergr_village",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

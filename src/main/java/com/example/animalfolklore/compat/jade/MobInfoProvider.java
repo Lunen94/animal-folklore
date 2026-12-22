@@ -122,6 +122,7 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
             Map.entry("umibozu", new Info(Tier.UPPER_ELITE, Attitude.HOSTILE)),
             Map.entry("hrymr", new Info(Tier.UPPER_ELITE, Attitude.HOSTILE)), Map.entry("modgudr", new Info(Tier.UPPER_ELITE, Attitude.HOSTILE)),
             Map.entry("ganglot", new Info(Tier.ELITE, Attitude.HOSTILE)), Map.entry("ganglati", new Info(Tier.ELITE, Attitude.HOSTILE)),
+            Map.entry("fafnir", new Info(Tier.MIDBOSS, Attitude.HOSTILE)), Map.entry("dvergr", new Info(Tier.NORMAL, Attitude.NEUTRAL)),
             Map.entry("hel_warrior", new Info(Tier.ELITE, Attitude.HOSTILE)), Map.entry("hel_demon", new Info(Tier.NORMAL, Attitude.HOSTILE)),
             Map.entry("dragon_king", new Info(Tier.GOD, Attitude.NEUTRAL)),
             Map.entry("qilin", new Info(Tier.GOD, Attitude.HOSTILE)),
