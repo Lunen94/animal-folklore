@@ -28,6 +28,9 @@ PAL = {
                         gem=C("e8c030"), gem_l=C("fff0a0"), gem_d=C("8a6a10"), cloth=C("f4f3ef"), cloth_d=C("1c1c22"), eye=C("ffd040")),
 }
 PAL["evo_guardian"] = dict(PAL["vermilion"])   # 사신수 소재 진화 갑옷 (깃털은 주작 빛깔, 나머지는 재질마다 따로)
+PAL["imugi_metalhide"] = dict(base=C("4c241c"), dark=C("30161a"), light=C("7a3a22"), cu=C("8e4426"), cu_l=C("d8843e"), cu_d=C("643022"))
+PAL["frozen_orichalcum"] = dict(base=C("484b5a"), dark=C("30323e"), light=C("626678"), leather=C("46302a"), leather_d=C("2e1f1c"), frost=C("a8c8e0"), frost_l=C("dceefa"))
+ORI = [C("e8ecf7"), C("c2c9de"), C("a9c4e6"), C("7488ae"), C("4e6688")]   # 오리할콘 (은백 · 차가운 청색 반사)
 INK = C("1c1c22")
 
 # ---------------------------------------------------------------- 재질 (면 위 무늬)
@@ -207,6 +210,53 @@ def paint(s, mat, face, i, j, w, h):
     if mat == "key":          # 현무: 청록 뇌문 테
         if j == 0 or j == h - 1 or i == 0 or i == w - 1: return p["gem_d"]
         return p["gem"] if (i + j) % 4 == 0 else p["base"]
+    # ---- 이무기 금속가죽 · 오리할콘 · 얼어붙은 갑주 (사용자 시안 2026-12-22, mod-board [465]·[471])
+    if mat in ("mscale", "mscale_s"):   # 금속가죽 비늘: 마름모 비늘마다 위 어둡고 아래 끝에 붉은 금빛 반사, 틈은 짙은 적갈색
+        k = 1.1 - 0.22 * (j / max(1, h - 1))
+        row = j // 3; jj = j % 3; ii = (i + (2 if row % 2 else 0)) % 4
+        glow = ((i // 2 * 5 + row * 3) % 7) < 2
+        if jj == 0: c = p["dark"] if ii in (0, 3) else p["base"]
+        elif jj == 1: c = p["base"] if ii in (0, 3) else p["cu_d"]
+        else: c = (p["cu_l"] if glow else p["cu"]) if ii in (1, 2) else p["dark"]
+        return sh(c, k)
+    if mat == "mplate":        # 큰 비늘 한 장: 아래 끝으로 갈수록 붉은 금빛
+        t = j / max(1, h - 1)
+        c = mix(p["base"], p["cu"], t)
+        if j == h - 1 and h > 1: c = p["cu_l"] if (i % 4) in (1, 2) else p["cu"]
+        if i in (0, w - 1) and w > 2: c = sh(c, 0.72)
+        return c
+    if mat == "mband":         # 금속가죽 띠: 위 밝은 테, 아래 어두운 테
+        return p["cu"] if j == 0 else (p["dark"] if j == h - 1 and h > 1 else p["cu_d"])
+    if mat in ("ori", "orir"):   # 오리할콘: 은백 바탕, 비스듬한 흰 광택, 차가운 푸른 그늘 (orir = 리벳 띠)
+        if mat == "orir" and w >= 6 and j == h // 2 and i % 5 == 2: return ORI[0]
+        if face in ("up", "down"): return ORI[0] if (i + j) % 5 == 1 else ORI[1]
+        if j == 0: return ORI[0]
+        c = mix(ORI[1], ORI[2], 0.55 * j / max(1, h - 1))
+        if (i + j) % 6 == 2: c = mix(c, ORI[0], 0.6)
+        elif (i + j) % 6 == 5: c = mix(c, ORI[3], 0.25)
+        if j == h - 1 and h > 2: c = mix(c, ORI[3], 0.5)
+        return c
+    if mat == "ori_d": return ORI[3]
+    if mat == "ori_l": return ORI[0]
+    if mat == "eye_m":
+        return C("1a0d0a") if i == w // 2 and w > 1 else C("f0b040")
+    if mat == "fleather":      # 낡은 갈색 가죽 (누빔 줄)
+        c = p["leather"] if (j % 3) else p["leather_d"]
+        return sh(c, 1.1 - 0.16 * (j / max(1, h - 1)) + (0.08 if (i * 7 + j * 3) % 5 == 0 else 0))
+    if mat in ("shard", "shardf"):   # 갑주 조각: 짙은 회색의 깨진 판. shardf 는 위쪽에 서리가 앉음
+        n = (i * 13 + j * 7 + (i * j) % 5) % 9
+        c = p["base"] if n > 3 else (p["light"] if n > 1 else p["dark"])
+        if mat == "shardf":
+            if face in ("up", "down"):   # 윗면: 가장자리에만 듬성듬성
+                rim = min(i, j, w - 1 - i, h - 1 - j)
+                return p["frost"] if rim == 0 and (i * 3 + j * 5) % 7 < 4 else c
+            edge = (1 if (i * 5 + w) % 4 else 0) + (h > 4 and i % 5 == 3)
+            if j < edge: return p["frost_l"] if j == 0 else p["frost"]
+            if j == edge and i % 2: return mix(c, p["frost"], 0.5)
+        if j == h - 1 or i == w - 1: return sh(c, 0.72)
+        return c
+    if mat == "ice":
+        return p["frost_l"] if j == 0 else (C("e8f6ff") if j == h - 1 else p["frost"])
     return C("ff00ff")
 
 # ---------------------------------------------------------------- 상자 정의
@@ -612,14 +662,130 @@ def evo_guardian():
     ]
     return c
 
-DESIGNS = {"qilin": qilin, "azure_dragon": azure_dragon, "black_tortoise": black_tortoise, "vermilion": vermilion, "white_tiger": white_tiger, "evo_guardian": evo_guardian}
+def imugi_metalhide():
+    """이무기 금속가죽 · 오리할콘 갑옷 (사용자 시안 2026-12-22): 이무기 머리 투구 + 입·턱 가리개, 흉갑·팔·정강이·발등만 오리할콘 판."""
+    s = "imugi_metalhide"
+    c = base(s, "mscale", "mscale", "mscale", "mscale", "mscale")
+    c += [
+        # ---- 투구: 앞으로 내민 윗주둥이, 호박빛 눈, 뒤로 겹친 비늘 갈기
+        Cube("helm", -4.6, -9.8, -8.6, 9.2, 3.0, 4.4, "mscale"), Cube("helm", -3.8, -9.2, -10.6, 7.6, 2.4, 2.2, "mplate"),
+        Cube("helm", -3.4, -10.4, -7.4, 6.8, 0.9, 4.0, "mplate", 0, pivot=(0, -10, -5), rot=(0.08, 0, 0)),
+        S(Cube("helm", -5.1, -8.9, -7.2, 0.7, 1.1, 2.6, "eye_m")),
+        S(Cube("helm", -5.5, -10.1, -7.8, 1.6, 1.1, 5.0, "mplate", 0, pivot=(-4.8, -9.6, -5), rot=(0.1, 0, 0.12))),
+        S(Cube("helm", -2.7, -8.5, -10.8, 0.9, 0.8, 0.4, "dark")),                                      # 콧구멍
+        Cube("helm", -4.6, -10.6, -4.4, 9.2, 1.4, 9.6, "mplate"),                                        # 정수리
+        # 오리할콘: 정수리 판 둘
+        Cube("helm", -1.8, -11.4, -4.6, 3.6, 1.0, 6.4, "ori"), Cube("helm", -1.3, -11.0, -7.8, 2.6, 0.9, 3.4, "ori"),
+        # 입·턱 가리개: 앞판 · 턱 · 볼 · 뒤로 도는 띠
+        Cube("helm", -4.7, -3.1, -6.2, 9.4, 1.9, 1.2, "ori"), Cube("helm", -3.9, -1.3, -6.0, 7.8, 1.9, 1.2, "ori"),
+        Cube("helm", -1.0, -3.1, -6.6, 2.0, 3.4, 0.6, "ori_l"),
+        S(Cube("helm", -5.7, -3.1, -5.9, 1.0, 3.0, 5.4, "ori")), S(Cube("helm", -5.9, -5.3, -1.6, 1.0, 5.4, 2.0, "ori")),
+        S(Cube("helm", -5.6, -1.5, 0.2, 0.9, 1.6, 5.2, "ori")), Cube("helm", -5.2, -1.5, 5.0, 10.4, 1.6, 0.9, "ori"),
+    ]
+    for k, y in enumerate((-9.6, -7.0, -4.4)):   # 비늘 갈기: 옆 두 장씩 세 단, 뒤 세 단
+        c.append(S(Cube("helm", -0.6, 0, 0, 1.2, 3.2, 5.0, "mplate", 0, pivot=(-5.0, y, -1.8 + k * 0.5), rot=(-0.22, -0.32, 0), local=True)))
+        c.append(S(Cube("helm", -0.6, 0, 0, 1.2, 3.2, 4.2, "mplate", 0, pivot=(-4.8, y + 0.8, 2.0), rot=(-0.3, -0.5, 0), local=True)))
+        c.append(Cube("helm", -4.4, 0, -0.6, 8.8, 3.6, 1.2, "mplate", 0, pivot=(0, y, 5.0), rot=(0.42, 0, 0), local=True))
+    c += [
+        # ---- 상의: 목깃, 세 단으로 좁아지는 흉갑, 허리 띠와 자락
+        Cube("chest", -4.8, -1.0, -3.4, 9.6, 1.5, 6.8, "mband"),
+        Cube("chest", -4.6, 0.8, -4.0, 9.2, 3.4, 1.0, "ori"), Cube("chest", -3.6, 4.0, -3.9, 7.2, 2.2, 0.9, "ori"), Cube("chest", -2.2, 6.0, -3.8, 4.4, 2.0, 0.8, "ori"),
+        Cube("chest", -0.6, 1.2, -4.4, 1.2, 6.2, 0.6, "ori_l"),
+        S(Cube("chest", -0.5, 0, -0.5, 1.0, 5.2, 1.0, "ori", 0, pivot=(-4.4, 1.0, -3.6), rot=(0, 0, -0.32), local=True)),
+        Cube("chest", -5.3, 9.0, -3.3, 10.6, 1.4, 6.6, "mband"), Cube("chest", -1.2, 8.8, -3.8, 2.4, 1.8, 0.8, "mplate"),
+        S(Cube("chest", -5.2, 10.4, -3.3, 4.8, 2.6, 1.0, "mplate", 0, pivot=(-3, 10.4, -3), rot=(-0.12, 0, 0.05))),
+        Cube("chest", -5.2, 10.4, 2.3, 10.4, 2.6, 1.0, "mplate", 0, pivot=(0, 10.4, 2.8), rot=(0.12, 0, 0)),
+        # 어깨는 가죽 비늘, 위팔·아래팔 바깥에 오리할콘
+        Cube("rarm", -4.6, -3.6, -3.4, 6.0, 3.0, 6.8, "mplate"),
+        Cube("rarm", -5.0, -0.8, -2.7, 1.2, 3.0, 5.4, "ori", 0, pivot=(-4.4, -0.8, 0), rot=(0, 0, 0.1)), Cube("rarm", -4.8, 2.0, -2.3, 1.0, 2.0, 4.6, "ori"),
+        Cube("rarm", -4.1, 3.9, -3.1, 6.0, 1.0, 6.2, "mband"),
+        Cube("rarm", -5.0, 5.0, -2.7, 1.2, 4.4, 5.4, "ori"), Cube("rarm", -5.3, 4.4, -1.5, 1.2, 2.2, 3.0, "ori_l"),
+        Cube("rarm", -4.2, 5.4, -3.6, 2.6, 3.8, 0.9, "ori"),
+        Cube("rarm", -4.1, 9.6, -3.1, 6.0, 1.0, 6.2, "mband"),
+        # ---- 하의: 허벅지 비늘판, 무릎에서 내려오는 정강이판
+        Cube("belt", -4.8, 7.6, -2.8, 9.6, 1.4, 5.6, "mband"),
+        Cube("rgreave", -3.0, 0.4, -2.9, 1.0, 4.2, 5.8, "mplate", 0, pivot=(-2.6, 0.4, 0), rot=(0, 0, 0.08)),
+        Cube("rgreave", -2.2, 0.8, -3.0, 4.4, 2.4, 0.7, "mplate"),
+        Cube("rgreave", -2.7, 3.0, -2.7, 5.4, 0.9, 5.4, "mband"),
+        Cube("rgreave", -2.4, 4.2, -3.9, 4.8, 3.0, 1.2, "ori"), Cube("rgreave", -1.9, 7.0, -3.8, 3.8, 2.6, 1.0, "ori"),
+        Cube("rgreave", -0.5, 3.4, -4.3, 1.0, 5.4, 0.6, "ori_l"), Cube("rgreave", -3.45, 4.4, -3.35, 0.9, 3.6, 2.6, "ori"),
+        # ---- 신발: 가죽 목 띠, 발등 두 단, 어두운 밑창
+        Cube("rboot", -3.2, 6.0, -3.2, 6.4, 1.3, 6.4, "mband"),
+        Cube("rboot", -2.4, 8.9, -4.3, 4.8, 1.6, 1.6, "ori"), Cube("rboot", -2.6, 10.3, -5.2, 5.2, 1.7, 2.4, "ori"),
+        Cube("rboot", -3.1, 11.9, -5.0, 6.2, 1.1, 8.1, "dark"),
+    ]
+    return c
+
+def frozen_orichalcum():
+    """얼어붙은 오리할콘 전쟁갑옷 (사용자 시안 2026-12-22): 갈색 가죽 위에 깨진 드라우그 갑주 조각을 오리할콘 띠·리벳으로 이어 붙임. 서리와 고드름."""
+    s = "frozen_orichalcum"
+    c = base(s, "fleather", "fleather", "fleather", "fleather", "fleather")
+    def icicles(group, pts):
+        return [Cube(group, x, y, z, 0.7, ln, 0.7, "ice") for x, y, z, ln in pts]
+    c += [
+        # ---- 전쟁헬멧: 조각 덮개 + 이마 띠 + 볼 가리개
+        Cube("helm", -4.8, -10.0, -4.8, 9.6, 1.3, 9.6, "shardf"), Cube("helm", -3.4, -10.8, -3.2, 5.0, 1.0, 6.2, "shardf"),
+        Cube("helm", 0.6, -11.1, -4.4, 4.0, 1.2, 4.4, "ice"),
+        Cube("helm", -5.6, -9.0, -5.5, 5.2, 2.2, 1.0, "shardf"), Cube("helm", 0.6, -8.8, -5.4, 4.8, 2.0, 0.9, "shard"),
+        S(Cube("helm", -5.7, -8.8, -3.6, 0.9, 4.0, 7.0, "shardf")),
+        Cube("helm", -4.4, -8.4, 5.0, 6.0, 5.4, 0.9, "shardf"), Cube("helm", 0.8, -5.6, 5.0, 4.1, 4.4, 0.7, "shard"),
+        Cube("helm", -5.8, -7.2, -5.9, 11.6, 1.7, 1.0, "orir"), Cube("helm", -5.8, -7.2, 5.1, 11.6, 1.7, 1.0, "orir"),
+        S(Cube("helm", -6.0, -7.2, -5.6, 1.0, 1.7, 11.2, "orir")),
+        Cube("helm", -0.9, -7.6, -6.3, 1.8, 2.5, 0.7, "ori"), S(Cube("helm", -4.4, -7.4, -6.2, 1.5, 2.1, 0.6, "ori_l")),
+        S(Cube("helm", -5.7, -5.4, -5.8, 2.2, 5.6, 1.1, "shardf")), S(Cube("helm", -5.9, -5.4, -5.4, 0.9, 5.4, 2.6, "ori")),
+        S(Cube("helm", -5.0, -2.6, -6.1, 0.9, 0.9, 0.5, "ori_l")),
+    ]
+    c += icicles("helm", ((3.2, -5.5, -5.7, 1.6), (-5.9, 0.0, -5.4, 1.4), (5.1, 0.0, -4.6, 1.8)))
+    c += [
+        # ---- 전쟁갑옷: 엇갈린 가슴 조각, 어깨끈, 비스듬한 가슴 띠
+        Cube("chest", -4.9, 0.6, -3.9, 5.2, 4.8, 1.0, "shardf"), Cube("chest", 0.5, 1.8, -3.8, 4.4, 5.0, 0.9, "shard"),
+        Cube("chest", -3.6, 5.8, -3.7, 4.0, 3.8, 0.8, "shard"), Cube("chest", 0.0, 7.2, -3.8, 3.8, 3.4, 0.9, "shardf"),
+        Cube("chest", -4.4, 0.4, 2.9, 5.0, 5.2, 1.0, "shard"), Cube("chest", 0.2, 3.6, 3.0, 4.4, 5.2, 1.0, "shardf"),
+        S(Cube("chest", -4.6, -1.4, -3.6, 1.8, 1.0, 7.2, "ori")), S(Cube("chest", -4.6, -1.0, -4.3, 1.8, 3.4, 0.9, "orir")), S(Cube("chest", -4.6, -1.0, 3.5, 1.8, 3.4, 0.9, "ori")),
+        S(Cube("chest", -4.1, 0.6, -4.7, 0.9, 0.9, 0.5, "ori_l")),
+        Cube("chest", -6.4, -0.9, -0.5, 12.8, 1.8, 0.9, "orir", 0, pivot=(0, 4.6, -4.3), rot=(0, 0, -0.62), local=True),
+        Cube("chest", -1.1, -1.2, -0.9, 2.2, 2.4, 0.6, "ori", 0, pivot=(0, 4.6, -4.3), rot=(0, 0, -0.62), local=True),
+        # 어깨: 조각 두 겹 + 서리 + 고드름 / 아래팔: 조각 판을 띠 둘로 고정
+        Cube("rarm", -5.0, -4.2, -3.6, 6.4, 3.4, 7.2, "shardf"), Cube("rarm", -5.3, -1.2, -3.3, 2.6, 3.0, 6.6, "shardf", 0, pivot=(-4.4, -1.2, 0), rot=(0, 0, 0.16)),
+        Cube("rarm", -4.4, -4.9, -2.4, 4.0, 1.0, 4.6, "ice"),
+        Cube("rarm", -4.8, 5.0, -2.8, 1.2, 4.4, 5.6, "shardf"), Cube("rarm", -3.8, 5.4, -3.7, 3.6, 3.8, 0.9, "shard"),
+        Cube("rarm", -4.3, 4.8, -3.3, 6.5, 1.2, 6.6, "ori"), Cube("rarm", -4.3, 8.4, -3.3, 6.5, 1.2, 6.6, "ori"),
+        Cube("rarm", -5.2, 4.8, -0.8, 0.8, 4.8, 1.6, "ori"), Cube("rarm", -2.6, 4.9, -4.0, 1.0, 1.0, 0.6, "ori_l"), Cube("rarm", -2.6, 8.5, -4.0, 1.0, 1.0, 0.6, "ori_l"),
+    ]
+    c += icicles("rarm", ((-5.4, 1.6, -2.8, 2.0), (-5.6, 1.6, -0.4, 1.4), (-5.4, 1.6, 1.8, 2.2), (-4.6, 9.4, -2.6, 1.4)))
+    c += icicles("chest", ((1.0, 10.4, -3.8, 1.8), (2.8, 10.4, -3.8, 1.2), (-2.8, 9.4, -3.7, 1.4)))
+    c += [
+        # ---- 전쟁바지: 오리할콘 허리띠·버클, 찢긴 조각 자락, 무릎판과 정강이 띠
+        Cube("belt", -5.2, 8.4, -3.3, 10.4, 1.8, 6.6, "orir"),
+        Cube("belt", -1.6, 7.8, -4.0, 3.2, 3.0, 0.8, "ori_l"), Cube("belt", -0.8, 8.6, -4.2, 1.6, 1.4, 0.5, "leather_d"),
+        Cube("rgreave", -3.1, -1.6, -3.1, 2.4, 5.4, 6.2, "shardf", 0, pivot=(-2.6, -1.6, 0), rot=(0, 0, 0.14)),
+        Cube("rgreave", -2.4, -1.4, -3.4, 3.8, 4.4, 0.9, "shardf", 0, pivot=(0, -1.4, -3), rot=(-0.12, 0, 0)),
+        Cube("rgreave", -2.2, -1.4, 2.5, 4.0, 5.0, 0.9, "shard", 0, pivot=(0, -1.4, 3), rot=(0.12, 0, 0)),
+        Cube("rgreave", -2.9, 4.4, -2.9, 5.8, 1.6, 5.8, "ori"),
+        Cube("rgreave", -1.9, 3.4, -4.0, 3.8, 3.6, 1.2, "shardf"), Cube("rgreave", -2.6, 4.2, -3.8, 5.2, 2.0, 0.9, "shard"),
+        Cube("rgreave", -2.3, 7.2, -3.3, 3.2, 2.0, 0.8, "shard"),
+        # ---- 전쟁부츠: 목의 서리 앉은 띠, 발등 띠, 서리 낀 앞코, 갈색 밑창
+        Cube("rboot", -3.3, 6.0, -3.3, 6.6, 1.9, 6.6, "ori"), Cube("rboot", -2.2, 5.6, -3.7, 4.0, 2.2, 0.8, "shardf"),
+        Cube("rboot", -2.8, 10.0, -5.2, 5.6, 2.0, 3.0, "shardf"), Cube("rboot", -3.3, 8.6, -4.0, 6.6, 1.3, 3.4, "ori", 0, pivot=(0, 9, -2.5), rot=(0.25, 0, 0)),
+        Cube("rboot", -3.4, 8.6, -1.0, 0.7, 3.2, 1.4, "ori"), Cube("rboot", 2.7, 8.6, -1.0, 0.7, 3.2, 1.4, "ori"),
+        Cube("rboot", -3.2, 11.8, -5.3, 6.4, 1.2, 8.5, "leather_d"),
+    ]
+    c += icicles("rgreave", ((-3.4, 3.6, -2.4, 1.8), (-3.5, 3.6, 0.8, 1.3), (-1.8, 2.8, -3.9, 1.4)))
+    return c
+
+EXACT = {"imugi_metalhide", "frozen_orichalcum"}   # 소수 크기 상자의 무늬가 옆 칸을 물지 않게: 정수 크기 + 축별 늘림으로 쓴다
+DESIGNS = {"qilin": qilin, "azure_dragon": azure_dragon, "black_tortoise": black_tortoise, "vermilion": vermilion, "white_tiger": white_tiger, "evo_guardian": evo_guardian,
+           "imugi_metalhide": imugi_metalhide, "frozen_orichalcum": frozen_orichalcum}
 
 def cubes_of(s):
-    return mirror_arm(mirror_x(DESIGNS[s]()))
+    out = mirror_arm(mirror_x(DESIGNS[s]()))
+    for c in out: c.exact = s in EXACT
+    return out
 
 # ---------------------------------------------------------------- UV 배치 (상자마다 (2d+2w) × (d+h) 자리)
 def uv_size(c):
-    w, h, d = math.floor(c.w), math.floor(c.h), math.floor(c.d)
+    r = (lambda v: math.floor(v + 0.5)) if getattr(c, "exact", False) else math.floor
+    w, h, d = r(c.w), r(c.h), r(c.d)
     return max(1, w), max(1, h), max(1, d)
 
 def pack(cubes):
@@ -685,6 +851,9 @@ def java(all_sets):
         for k, (c, (u, v)) in enumerate(zip(cubes, uvs)):
             mir = ""
             cube = f"CubeListBuilder.create().texOffs({u}, {v}){mir}.addBox({f(c.x)}, {f(c.y)}, {f(c.z)}, {f(c.w)}, {f(c.h)}, {f(c.d)}, new CubeDeformation({f(c.inf)}))"
+            if s in EXACT:
+                W, H, D = uv_size(c); gx, gy, gz = (c.w - W) / 2, (c.h - H) / 2, (c.d - D) / 2
+                cube = f"CubeListBuilder.create().texOffs({u}, {v}).addBox({f(c.x + gx)}, {f(c.y + gy)}, {f(c.z + gz)}, {f(W)}, {f(H)}, {f(D)}, new CubeDeformation({f(gx + c.inf)}, {f(gy + c.inf)}, {f(gz + c.inf)}))"
             if c.pivot is None:
                 pose = "PartPose.ZERO"
             else:
@@ -744,7 +913,7 @@ def render(s, cubes, uvs, tex, yaw, pose):
         w, h, d = uv_size(c)
         addbox(xf, c.x, c.y, c.z, c.w, c.h, c.d, c.inf, uv=faces_uv(u, v, w, h, d), mirror=getattr(c, "mirror", False))
     # 투영 (yaw 회전, 정사영) + 텍스처 샘플: 면을 잘게 나눠 그림
-    Sc = 9; Wd, Ht = 46 * Sc, 56 * Sc
+    Sc = int(os.environ.get("SC", 9)); Wd, Ht = 46 * Sc, 56 * Sc
     img = Image.new("RGBA", (Wd, Ht), (205, 200, 196, 255)); dr = ImageDraw.Draw(img)
     cy_, sy_ = math.cos(yaw), math.sin(yaw); pit = 0.18
     def view(p):
@@ -757,7 +926,7 @@ def render(s, cubes, uvs, tex, yaw, pose):
         vv = [view(q) for q in pp]
         # 뒷면 빼기 (화면 기준 감김)
         ax, ay = vv[1][0] - vv[0][0], vv[1][1] - vv[0][1]; bx, by = vv[3][0] - vv[0][0], vv[3][1] - vv[0][1]
-        if ax * by - ay * bx > 0: continue
+        if ax * by - ay * bx < 0: continue   # (2026-12-22 고침: 예전엔 거꾸로여서 안쪽 면이 보였다)
         if uvi is None:
             polys3.append((0, [(Wd / 2 + q[0] * Sc, 22 * Sc + q[1] * Sc, q[2]) for q in vv], col)); continue
         u, v, fw, fh, mir = uvi
@@ -822,4 +991,4 @@ if __name__ == "__main__":
         for s, (cubes, uvs, tex) in sets.items(): tex.save(os.path.join(A, "textures/entity/beast_armor", f"{s}.png"))
         java({s: (v[0], v[1]) for s, v in sets.items()})
     out = [a for a in sys.argv[1:] if a.endswith(".png")]
-    if out: preview(out[0], sets)
+    if out: preview(out[0], {k: v for k, v in sets.items() if k in sys.argv} or sets)   # 세트 이름을 주면 그것만

@@ -58,7 +58,7 @@ public final class WeaponMotion {
     static Table tableOf(ItemStack s) {
         if (s == null || s.isEmpty()) return null;
         if (s.is(BeastGear.QILIN_STAFF.get()) || s.is(BeastGear.AZURE_DRAGON_STAFF.get())) return STAFF;
-        if (s.is(BeastGear.BLACK_TORTOISE_HAMMER.get())) return HAMMER;
+        if (s.is(BeastGear.BLACK_TORTOISE_HAMMER.get()) || s.is(com.example.animalfolklore.gear.MythicGear.FROZEN_WAR_MACE.get())) return HAMMER;
         if (s.is(BeastGear.WHITE_TIGER_CLAWS.get())) return PUNCH;
         return null;
     }

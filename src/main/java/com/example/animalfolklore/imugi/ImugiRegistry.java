@@ -62,7 +62,7 @@ public final class ImugiRegistry {
     public static final DeferredItem<TooltipItem> IMUGI_HIDE = ModItems.ITEMS.registerItem("imugi_hide",
             p -> new TooltipItem(p, "imugi_hide", 1), p -> p.rarity(Rarity.EPIC));
 
-    // ---- 이무기 장비: 네더라이트 장비 + 이무기 재료 (대장장이 작업대)
+    // ---- 이무기 장비: 방어구 4종 = 이무기의 금속가죽 + 오리할콘 (일반 조합, 사용자 결정 2026-12-22). 창·금속가죽은 gear/MythicGear
     public static final ToolMaterial IMUGI_TOOL = new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 9.0f, 4.0f, 18,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")));
     /** 이무기 독니검 (10): 벨 때마다 독 II 5초, 이미 중독된 상대에게 +4 (언데드는 시듦). */
@@ -83,7 +83,7 @@ public final class ImugiRegistry {
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")), IMUGI_ASSET);
     }
 
-    /** 투구: 물속이 밝게 보인다. 갑옷: 독 면역. 각반: 물속에서 빨리 헤엄친다. 장화: 물속에서 땅처럼 걷는다. */
+    /** 투구: 물속에서 숨 쉬고 밝게 보인다. 갑옷: 독 면역. 각반: 물속에서 빨리 헤엄친다. 장화: 물속에서 땅처럼 걷는다. */
     public static final DeferredItem<TooltipItem> IMUGI_HELMET = piece("imugi_helmet", ArmorType.HELMET);
     public static final DeferredItem<TooltipItem> IMUGI_CHESTPLATE = piece("imugi_chestplate", ArmorType.CHESTPLATE);
     public static final DeferredItem<TooltipItem> IMUGI_LEGGINGS = piece("imugi_leggings", ArmorType.LEGGINGS);

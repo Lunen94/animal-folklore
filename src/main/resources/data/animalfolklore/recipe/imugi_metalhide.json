@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:imugi_hide",
+    "animalfolklore:adamantite_ingot"
+  ],
+  "result": {
+    "id": "animalfolklore:imugi_metalhide",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S O",
+    "SOS",
+    "OSS"
+  ],
+  "key": {
+    "S": "animalfolklore:frozen_armor_shard",
+    "O": "animalfolklore:orichalcum_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:frozen_orichalcum_chestplate",
+    "count": 1
+  }
+}

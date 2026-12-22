@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " FF",
+    "MOF",
+    "AM "
+  ],
+  "key": {
+    "M": "animalfolklore:imugi_metalhide",
+    "O": "animalfolklore:orichalcum_ingot",
+    "F": "animalfolklore:imugi_fang",
+    "A": "animalfolklore:adamantite_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:imugi_spear",
+    "count": 1
+  }
+}

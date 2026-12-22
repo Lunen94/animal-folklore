@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "MOM"
+  ],
+  "key": {
+    "M": "animalfolklore:imugi_metalhide",
+    "O": "animalfolklore:orichalcum_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:imugi_helmet",
+    "count": 1
+  }
+}

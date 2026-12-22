@@ -55,6 +55,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.ship.ShipRegistry.init(modEventBus);   // 대형 선박
         com.example.animalfolklore.qilin.QilinRegistry.init(modEventBus);   // 기린 (신급 최종 보스)
         com.example.animalfolklore.gear.GearRegistry.init(modEventBus);
+        com.example.animalfolklore.gear.MythicGear.init();                       // 이무기 금속가죽·창, 얼어붙은 오리할콘 전쟁장비
         com.example.animalfolklore.gear.BeastGear.init(modEventBus);              // 신수 갑주 5벌·무기 5종 (일반 제작법)
         com.example.animalfolklore.pet.PetRegistry.init(modEventBus);
         com.example.animalfolklore.aspido.AspidoRegistry.init(modEventBus);

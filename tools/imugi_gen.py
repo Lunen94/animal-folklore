@@ -5,7 +5,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 from sea_gen import A, D, NS, Tex, mix, wjson, save_item, outline, egg
 from sea_mobs_gen import paint
-import divine_gear_gen as G
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 TEX = os.path.join(A, "textures")
@@ -89,14 +88,7 @@ for i in range(3): T.px(3 - i, 12 + i, SC_D, 2)
 T.px(4, 11, (226, 180, 40), 0)
 outline(T, (20, 18, 24)); save_item("imugi_fang_sword", T.img)
 
-G.SETS["imugi"] = dict(base=[SC_D, SC, SC_L], spot=[(110, 170, 60), (226, 180, 40)], trim=[BELLY, BELLY_D, (226, 180, 40)])
-for piece in ("helmet", "chestplate", "leggings", "boots"):
-    G.icon("imugi", piece, False).save(os.path.join(TEX, "item", f"imugi_{piece}.png"))
-    wjson(os.path.join(A, "items", f"imugi_{piece}.json"), {"model": {"type": "minecraft:model", "model": f"{NS}:item/imugi_{piece}"}})
-    wjson(os.path.join(A, "models", "item", f"imugi_{piece}.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/imugi_{piece}"}})
-G.worn("imugi")
-wjson(os.path.join(A, "equipment", "imugi.json"), {"layers": {"humanoid": [{"texture": f"{NS}:imugi"}], "humanoid_leggings": [{"texture": f"{NS}:imugi"}]}})
-
+# 방어구 4종의 아이콘·입은 모습·조합법·설명은 tools/mythic_gear_gen.py · tools/beast_armor3d.py (2026-12-22 새 외형)
 save_item("imugi_spawn_egg", egg("imugi", SC, SC_D, BELLY))
 save_item("divine_dragon_spawn_egg", egg("divine_dragon", (236, 190, 60), (180, 120, 30), (255, 246, 210)))
 
@@ -134,9 +126,6 @@ def smith(base, add, result):
     wjson(os.path.join(D, "recipe", f"{result}.json"), {"type": "minecraft:smithing_transform", "base": base,
           "addition": f"{NS}:{add}", "result": {"id": f"{NS}:{result}"}})
 smith("minecraft:netherite_sword", "imugi_fang", "imugi_fang_sword")
-for piece in ("helmet", "chestplate", "leggings", "boots"):
-    smith(f"minecraft:netherite_{piece}", "imugi_hide", f"imugi_{piece}")
-wjson(os.path.join(D, "tags", "item", "repairs_imugi_gear.json"), {"values": [f"{NS}:imugi_hide", f"{NS}:imugi_fang"]})
 wjson(os.path.join(D, "loot_table", "entities", "imugi.json"), {"type": "minecraft:entity", "pools": [
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_fang", "functions": [
         {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]},
@@ -174,23 +163,9 @@ ko = {
     "item.animalfolklore.imugi_fang": "이무기의 독니",
     "item.animalfolklore.imugi_hide": "이무기의 가죽",
     "item.animalfolklore.imugi_fang_sword": "이무기 독니검",
-    "item.animalfolklore.imugi_helmet": "이무기 비늘 투구",
-    "item.animalfolklore.imugi_chestplate": "이무기 비늘 갑옷",
-    "item.animalfolklore.imugi_leggings": "이무기 비늘 각반",
-    "item.animalfolklore.imugi_boots": "이무기 비늘 장화",
     "block.animalfolklore.sanctuary_altar": "신역의 제단",
-    "tooltip.animalfolklore.imugi_fang.0": "칼 재료: 대장장이 작업대에서 네더라이트 검과 합치면 이무기 독니검",
-    "tooltip.animalfolklore.imugi_hide.0": "방어구 재료: 대장장이 작업대에서 네더라이트 방어구와 합치면 이무기 비늘 방어구",
     "tooltip.animalfolklore.imugi_fang_sword.0": "피해 10, 벨 때마다 독 II 5초 (언데드는 시듦)",
     "tooltip.animalfolklore.imugi_fang_sword.1": "이미 중독된 상대에게 +4",
-    "tooltip.animalfolklore.imugi_helmet.0": "물속이 밝게 보인다",
-    "tooltip.animalfolklore.imugi_helmet.1": "네더라이트와 같은 방어, 강도 3.5",
-    "tooltip.animalfolklore.imugi_chestplate.0": "독에 걸리지 않는다",
-    "tooltip.animalfolklore.imugi_chestplate.1": "네더라이트와 같은 방어, 강도 3.5",
-    "tooltip.animalfolklore.imugi_leggings.0": "물속에서 돌고래처럼 빨리 헤엄친다",
-    "tooltip.animalfolklore.imugi_leggings.1": "네더라이트와 같은 방어, 강도 3.5",
-    "tooltip.animalfolklore.imugi_boots.0": "물속에서 땅처럼 걷는다",
-    "tooltip.animalfolklore.imugi_boots.1": "네더라이트와 같은 방어, 강도 3.5",
     "bossbar.animalfolklore.imugi.spirit": "이무기의 기운",
     "bossbar.animalfolklore.imugi.ascend": "승천",
     "message.animalfolklore.imugi.appears": "폭포 아래 소 깊은 곳에서 거대한 그림자가 솟아오른다… 이무기다!",
@@ -216,23 +191,9 @@ en = {
     "item.animalfolklore.imugi_fang": "Imugi Fang",
     "item.animalfolklore.imugi_hide": "Imugi Hide",
     "item.animalfolklore.imugi_fang_sword": "Imugi Fang Sword",
-    "item.animalfolklore.imugi_helmet": "Imugi Scale Helmet",
-    "item.animalfolklore.imugi_chestplate": "Imugi Scale Chestplate",
-    "item.animalfolklore.imugi_leggings": "Imugi Scale Leggings",
-    "item.animalfolklore.imugi_boots": "Imugi Scale Boots",
     "block.animalfolklore.sanctuary_altar": "Sanctuary Altar",
-    "tooltip.animalfolklore.imugi_fang.0": "Sword material: smith with a netherite sword for the Imugi Fang Sword",
-    "tooltip.animalfolklore.imugi_hide.0": "Armor material: smith with netherite armor for Imugi Scale armor",
     "tooltip.animalfolklore.imugi_fang_sword.0": "10 damage, Poison II 5s on hit (Wither on undead)",
     "tooltip.animalfolklore.imugi_fang_sword.1": "+4 against poisoned targets",
-    "tooltip.animalfolklore.imugi_helmet.0": "See clearly underwater",
-    "tooltip.animalfolklore.imugi_helmet.1": "Netherite defense, toughness 3.5",
-    "tooltip.animalfolklore.imugi_chestplate.0": "Immune to poison",
-    "tooltip.animalfolklore.imugi_chestplate.1": "Netherite defense, toughness 3.5",
-    "tooltip.animalfolklore.imugi_leggings.0": "Swim fast like a dolphin",
-    "tooltip.animalfolklore.imugi_leggings.1": "Netherite defense, toughness 3.5",
-    "tooltip.animalfolklore.imugi_boots.0": "Walk underwater like on land",
-    "tooltip.animalfolklore.imugi_boots.1": "Netherite defense, toughness 3.5",
     "bossbar.animalfolklore.imugi.spirit": "Imugi's Spirit",
     "bossbar.animalfolklore.imugi.ascend": "Ascension",
     "message.animalfolklore.imugi.appears": "Something huge stirs deep in the mountain lake... an Imugi!",

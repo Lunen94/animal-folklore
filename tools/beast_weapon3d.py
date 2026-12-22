@@ -19,6 +19,9 @@ COL = {
     "red": C("d0302a"), "red_d": C("8c1a1c"), "orange": C("ff8a2a"), "amber": C("ffb030"), "string": C("f0e0b0"), "wood": C("7a3a1c"),
     "neth": C("3e3644"), "neth_d": C("26202a"), "neth_l": C("5c5066"), "tshell": C("27331f"), "tgreen": C("6a9a48"), "scale_b": C("1f5fc0"), "scale_c": C("3fc8e8"),
     "white": C("f4f3ef"), "white_d": C("c4c1b8"), "ink": C("1c1c22"), "steel": C("d8dce6"), "steel_d": C("9aa0ae"), "grip": C("2a2a30"),
+    # 이무기 창 · 얼어붙은 전쟁둔기 (사용자 시안 2026-12-22)
+    "hide": C("4c241c"), "hide_d": C("30161a"), "cu": C("8e4426"), "adam": C("c8643a"), "adam_l": C("f6c98a"), "adam_d": C("7c2a24"), "fang": C("ece6d2"), "fang_d": C("beb496"),
+    "ori": C("aab6d6"), "ori_l": C("eef1fa"), "ori_d": C("5f76a4"), "fbone": C("dcdcd2"), "fbone_l": C("d6e8f0"), "fbone_d": C("a8c0ce"), "ice": C("bfe2f6"), "fgrip": C("46302a"), "fgrip_d": C("2e1f1c"),
 }
 KEYS = list(COL)
 TEXW = 32   # 32×32 팔레트 그림: 칸마다 한 색 (모델 UV 16 단위 → 칸 하나 = 0.5)
@@ -275,7 +278,40 @@ def mirror(boxes):
 def hand_bow(stage):
     return mirror(bow(stage))
 
-WEAPONS = {"qilin_staff": qilin_staff, "azure_dragon_staff": dragon_staff, "black_tortoise_hammer": tortoise_hammer,
+def imugi_spear():
+    """이무기 창 (사용자 시안 2026-12-22): 금속가죽을 감은 자루, 아다만타이트 고리·물미, 양옆으로 휜 독니 갈고리가 달린 긴 창날."""
+    L = [B(8, -9.0, 8, 0.7, 1.2, 0.7, "adam_l"), B(8, -7.9, 8, 1.2, 1.8, 1.2, "adam"), B(8, -6.2, 8, 1.9, 1.2, 1.9, "adam_l"), B(8, -5.0, 8, 1.6, 0.6, 1.6, "adam_d")]
+    L.append(B(8, -4.6, 8, 1.2, 20.4, 1.2, "hide_d"))
+    for k in range(10):                                                                     # 감긴 비늘: 엇갈린 금빛 끝
+        y = -4.0 + k * 1.85; sd = -1 if k % 2 else 1
+        L += [B(8, y, 8, 1.5, 1.2, 1.5, "hide"), B(8 + sd * 0.35, y + 0.2, 8, 1.0, 0.6, 1.7, "cu")]
+    L += [B(8, 14.4, 8, 2.0, 0.9, 2.0, "adam"), B(8, 15.3, 8, 1.6, 0.9, 1.6, "adam_d"), B(8, 16.1, 8, 2.2, 1.2, 2.2, "adam_l"), B(8, 17.2, 8, 1.7, 1.2, 1.4, "adam")]
+    for sd in (-1, 1):                                                                      # 독니 갈고리: 바깥으로 벌어졌다가 위로
+        L.append(B(8 + sd * 1.0, 17.0, 8, 1.1, 2.8, 0.9, "adam", rot=-sd * 45, pivot=(8 + sd * 0.8, 17.4, 8)))
+        L.append(B(8 + sd * 2.6, 18.6, 8, 0.9, 2.2, 0.8, "fang_d")); L.append(B(8 + sd * 2.5, 20.6, 8, 0.6, 1.5, 0.6, "fang"))
+    for y, w, h in ((18.2, 1.8, 1.4), (19.4, 2.8, 2.4), (21.7, 2.3, 2.0), (23.6, 1.7, 1.8), (25.3, 1.1, 1.5), (26.7, 0.5, 1.2)):   # 창날: 밝은 날 + 가운데 짙은 등
+        L += [B(8, y, 8, w, h, 0.5, "adam_l"), B(8, y, 8, max(0.3, w - 1.0), h, 0.8, "adam" if w > 1.2 else "adam_l")]
+    L.append(B(8, 18.4, 8, 0.5, 6.4, 1.1, "adam_d"))
+    return L
+
+def frozen_war_mace():
+    """얼어붙은 전쟁둔기 (사용자 시안 2026-12-22): 가죽 감은 손잡이, 위로 굵어지는 서리뼈 몸통을 오리할콘 띠 셋으로 조인 몽둥이."""
+    L = [B(8, -8.0, 8, 1.8, 0.7, 1.8, "ori_d"), B(8, -7.4, 8, 2.5, 1.5, 2.5, "ori")]
+    L.append(B(8, -6.0, 8, 1.7, 9.4, 1.7, "fgrip_d"))
+    for k in range(5): L.append(B(8, -5.7 + k * 1.8, 8, 2.0, 1.1, 2.0, "fgrip"))
+    L.append(B(8, 3.2, 8, 2.6, 1.3, 2.6, "ori"))
+    for y, h, w in ((4.4, 3.6, 1.9), (7.8, 3.2, 2.4), (10.8, 3.0, 3.2), (13.6, 3.2, 4.1), (16.6, 3.6, 5.0), (20.0, 3.4, 5.4)):
+        L += [B(8, y, 8, w, h, w, "fbone"), B(8 - w * 0.22, y + 0.3, 8, w * 0.42, h * 0.55, w + 0.3, "fbone_l"), B(8 + w * 0.25, y + h * 0.4, 8, w * 0.34, h * 0.45, w + 0.3, "fbone_d")]
+    L += [B(6.4, 22.8, 7.2, 2.8, 1.9, 3.4, "fbone_l"), B(9.5, 22.6, 8.4, 2.6, 2.4, 3.2, "fbone"), B(8.6, 23.0, 6.6, 2.0, 1.2, 1.8, "fbone_d")]   # 뼈 끝 혹
+    for y, w in ((11.6, 3.9), (15.2, 4.9), (19.0, 5.9)):                                      # 오리할콘 띠 + 리벳
+        L += [B(8, y, 8, w, 1.4, w, "ori"), B(8, y + 1.1, 8, w + 0.1, 0.35, w + 0.1, "ori_l"), B(8, y - 0.35, 8, w + 0.05, 0.5, w + 0.05, "ori_d")]
+        L += [B(8 - w * 0.25, y + 0.3, 8, 0.8, 0.8, w + 0.7, "ori_l"), B(8, y + 0.3, 8 - w * 0.0, w + 0.7, 0.8, 0.8, "ori_l")]
+    L += [B(8, 12.4, 8, 0.8, 7.0, 5.5, "ori_d")]                                              # 띠를 잇는 세로 살
+    for x, z, y, h in ((10.8, 7.0, 17.0, 2.2), (10.9, 8.6, 17.8, 1.4), (5.2, 8.4, 17.4, 1.8), (10.2, 8.0, 13.8, 1.6)):   # 고드름
+        L.append(B(x, y, z, 0.5, h, 0.5, "ice"))
+    return L
+
+WEAPONS = {"imugi_spear": imugi_spear, "frozen_war_mace": frozen_war_mace, "qilin_staff": qilin_staff, "azure_dragon_staff": dragon_staff, "black_tortoise_hammer": tortoise_hammer,
            "white_tiger_claws": tiger_claws}
 
 # ---------------------------------------------------------------- JSON (통째 회전과 상자 회전을 하나로 합침)

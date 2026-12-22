@@ -38,7 +38,7 @@ def data():
         pool((3, 5), item("minecraft:gold_ingot", 6, 16)), pool((1, 2), item("minecraft:diamond", 1, 4), item("minecraft:emerald", 2, 6)),
         pool((1, 2), item("minecraft:golden_apple", 1, 2), item("minecraft:netherite_scrap", 1, 2), item("minecraft:gold_block", 1, 2))], "random_sequence": f"{NS}:chests/fafnir_hoard"})
     wjson(os.path.join(D, "loot_table", "entities", "fafnir.json"), {"type": "minecraft:entity", "pools": [
-        pool(1, item(O, 2, 3)), pool(1, item(AD, 2, 3)), pool(1, item("minecraft:gold_ingot", 8, 16))], "random_sequence": f"{NS}:entities/fafnir"})
+        pool(1, item(O, 1, 3)), pool(1, item(AD, 1, 3)), pool(1, item("minecraft:gold_ingot", 8, 16))], "random_sequence": f"{NS}:entities/fafnir"})
     W = os.path.join(D, "worldgen")
     wjson(os.path.join(W, "structure", "dvergr_village.json"), {"type": f"{NS}:dvergr_village", "biomes": f"#{NS}:has_structure/dvergr_village", "step": "underground_structures", "terrain_adaptation": "none", "spawn_overrides": {"monster": {"bounding_box": "piece", "spawns": []}}})
     wjson(os.path.join(W, "structure_set", "dvergr_villages.json"), {"placement": {"type": "minecraft:random_spread", "salt": 7321222, "separation": 14, "spacing": 32}, "structures": [{"structure": f"{NS}:dvergr_village", "weight": 1}]})
@@ -52,10 +52,10 @@ def data():
 
 LANG = {
     "item.animalfolklore.orichalcum_ingot": ("오리할콘", "Orichalcum"),
-    "tooltip.animalfolklore.orichalcum_ingot.0": ("장밋빛으로 빛나는 신화의 금속", "A mythic metal with a rosy gleam"),
+    "tooltip.animalfolklore.orichalcum_ingot.0": ("은백색에 차가운 푸른빛이 도는 신화의 금속", "A silver-white mythic metal with a cold blue sheen"),
     "tooltip.animalfolklore.orichalcum_ingot.1": ("광맥이 없다: 드베르그와의 교환, 마을 상자, 파프니르", "No ore veins: trade with the dvergar, village chests, Fafnir"),
     "item.animalfolklore.adamantite_ingot": ("아다만타이트", "Adamantite"),
-    "tooltip.animalfolklore.adamantite_ingot.0": ("무엇으로도 깨지지 않는다는 짙은 청록빛 금속", "A deep teal metal said to be unbreakable"),
+    "tooltip.animalfolklore.adamantite_ingot.0": ("무엇으로도 깨지지 않는다는 붉은 황금빛 금속", "A red-gold metal said to be unbreakable"),
     "tooltip.animalfolklore.adamantite_ingot.1": ("광맥이 없다: 드베르그와의 교환, 마을 상자, 파프니르", "No ore veins: trade with the dvergar, village chests, Fafnir"),
     "entity.animalfolklore.fafnir": ("파프니르", "Fafnir"),
     "item.animalfolklore.fafnir_spawn_egg": ("파프니르 생성 알", "Fafnir Spawn Egg"),
@@ -96,7 +96,7 @@ def lang():
 
 
 if __name__ == "__main__":
-    ingot("orichalcum_ingot", (214, 122, 108), (255, 196, 170), (142, 66, 70), 7711, (64, 26, 34))
-    ingot("adamantite_ingot", (38, 104, 104), (110, 196, 184), (18, 58, 66), 7712, (8, 24, 32))
+    ingot("orichalcum_ingot", (178, 190, 216), (240, 244, 253), (104, 126, 166), 7711, (40, 50, 78))   # 은백 + 차가운 청색 반사 (사용자 시안 2026-12-22)
+    ingot("adamantite_ingot", (190, 84, 56), (246, 198, 134), (120, 38, 38), 7712, (44, 14, 30))   # 붉은 황금
     save_item("fafnir_spawn_egg", egg("fafnir", (78, 40, 38), (40, 22, 26), (206, 158, 54)))
     data(); lang()

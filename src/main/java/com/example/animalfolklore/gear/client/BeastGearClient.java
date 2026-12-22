@@ -17,10 +17,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class BeastGearClient {
     private BeastGearClient() {}
 
-    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[6];
+    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[8];
     static {
         for (int i = 0; i < 5; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("beast_armor_" + BeastGear.SETS[i]), "main");
         LAYERS[5] = new ModelLayerLocation(AnimalFolklore.id("evo_guardian_armor"), "main");
+        LAYERS[6] = new ModelLayerLocation(AnimalFolklore.id("imugi_metalhide_armor"), "main");
+        LAYERS[7] = new ModelLayerLocation(AnimalFolklore.id("frozen_orichalcum_armor"), "main");
     }
 
     /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
@@ -33,7 +35,8 @@ public final class BeastGearClient {
                                                    float partialTick, float equipProcess, float swingProcess) {
                 return WeaponMotion.firstPerson(pose, arm, stack, equipProcess, swingProcess);
             }
-        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get(), BeastGear.BLACK_TORTOISE_HAMMER.get(), BeastGear.WHITE_TIGER_CLAWS.get());
+        }, BeastGear.QILIN_STAFF.get(), BeastGear.AZURE_DRAGON_STAFF.get(), BeastGear.BLACK_TORTOISE_HAMMER.get(), BeastGear.WHITE_TIGER_CLAWS.get(),
+                com.example.animalfolklore.gear.MythicGear.FROZEN_WAR_MACE.get());
     }
 
     @SubscribeEvent
@@ -55,16 +58,17 @@ public final class BeastGearClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         LayerDefinition[] defs = {BeastArmorModels.qilin(), BeastArmorModels.azureDragon(), BeastArmorModels.blackTortoise(),
-                BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger(), BeastArmorModels.evoGuardian()};
-        for (int i = 0; i < 6; i++) {
+                BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger(), BeastArmorModels.evoGuardian(),
+                BeastArmorModels.imugiMetalhide(), BeastArmorModels.frozenOrichalcum()};
+        for (int i = 0; i < LAYERS.length; i++) {
             LayerDefinition d = defs[i];
             event.registerLayerDefinition(LAYERS[i], () -> d);
         }
     }
 
     private static BeastArmorModel[] bake(EntityRenderersEvent.AddLayers event) {
-        BeastArmorModel[] m = new BeastArmorModel[6];
-        for (int i = 0; i < 6; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]));
+        BeastArmorModel[] m = new BeastArmorModel[LAYERS.length];
+        for (int i = 0; i < LAYERS.length; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]));
         return m;
     }
 

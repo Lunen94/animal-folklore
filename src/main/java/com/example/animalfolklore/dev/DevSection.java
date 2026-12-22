@@ -219,6 +219,7 @@ public final class DevSection {
                         com.example.animalfolklore.norse.NorseSitePiece.bridge(level, at, true);
                         com.example.animalfolklore.norse.NorseSitePiece.hatch(level, at, true);
                         dumpBlocks(level, at.offset(-50, -9, -18), at.offset(50, 37, 82), "naglfar_open");
+                        com.example.animalfolklore.gear.MythicSelfTest.run(level);
                         com.example.animalfolklore.norse.dvergr.DvergrSelfTest.run(level);
                     } catch (Exception e) {
                         System.out.println("SMOKE naglfar failed " + e);

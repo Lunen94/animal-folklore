@@ -67,6 +67,10 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.DRAUGR_SPAWN_EGG.get(), "draugr_spawn_egg", 3);
         info(registration, ModItems.WATER_GHOST_SPAWN_EGG.get(), "water_ghost_spawn_egg", 3);
         info(registration, ModItems.FROZEN_ARMOR_SHARD.get(), "frozen_armor_shard", 1);
+        info(registration, com.example.animalfolklore.gear.MythicGear.IMUGI_METALHIDE.get(), "imugi_metalhide", 1);
+        info(registration, com.example.animalfolklore.gear.MythicGear.IMUGI_SPEAR.get(), "imugi_spear", 1);
+        info(registration, com.example.animalfolklore.gear.MythicGear.FROZEN_CHESTPLATE.get(), "frozen_orichalcum", 1);
+        info(registration, com.example.animalfolklore.gear.MythicGear.FROZEN_WAR_MACE.get(), "frozen_war_mace", 1);
         info(registration, ModItems.FROST_BONE.get(), "frost_bone", 1);
         info(registration, ModItems.SOAKED_SOBOK.get(), "soaked_sobok", 1);
         info(registration, ModItems.FROST_DIAMOND_SWORD.get(), "frost_diamond_sword", 2);
