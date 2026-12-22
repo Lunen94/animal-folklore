@@ -17,12 +17,9 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class BeastGearClient {
     private BeastGearClient() {}
 
-    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[8];
+    private static final ModelLayerLocation[] LAYERS = new ModelLayerLocation[WornGear.SETS.length];
     static {
-        for (int i = 0; i < 5; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("beast_armor_" + BeastGear.SETS[i]), "main");
-        LAYERS[5] = new ModelLayerLocation(AnimalFolklore.id("evo_guardian_armor"), "main");
-        LAYERS[6] = new ModelLayerLocation(AnimalFolklore.id("imugi_metalhide_armor"), "main");
-        LAYERS[7] = new ModelLayerLocation(AnimalFolklore.id("frozen_orichalcum_armor"), "main");
+        for (int i = 0; i < LAYERS.length; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("worn_" + WornGear.SETS[i]), "main");
     }
 
     /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
@@ -57,18 +54,15 @@ public final class BeastGearClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        LayerDefinition[] defs = {BeastArmorModels.qilin(), BeastArmorModels.azureDragon(), BeastArmorModels.blackTortoise(),
-                BeastArmorModels.vermilion(), BeastArmorModels.whiteTiger(), BeastArmorModels.evoGuardian(),
-                BeastArmorModels.imugiMetalhide(), BeastArmorModels.frozenOrichalcum()};
         for (int i = 0; i < LAYERS.length; i++) {
-            LayerDefinition d = defs[i];
+            LayerDefinition d = WornGear.MODELS[i].get();
             event.registerLayerDefinition(LAYERS[i], () -> d);
         }
     }
 
     private static BeastArmorModel[] bake(EntityRenderersEvent.AddLayers event) {
         BeastArmorModel[] m = new BeastArmorModel[LAYERS.length];
-        for (int i = 0; i < LAYERS.length; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]));
+        for (int i = 0; i < LAYERS.length; i++) m[i] = new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]), i);
         return m;
     }
 

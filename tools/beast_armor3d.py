@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 A = os.path.join(ROOT, "src/main/resources/assets/animalfolklore")
 JAVA = os.path.join(ROOT, "src/main/java/com/example/animalfolklore/gear/client/BeastArmorModels.java")
-TEX = 128
+TEX = 256
 
 def C(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
@@ -777,6 +777,9 @@ EXACT = {"imugi_metalhide", "frozen_orichalcum"}   # 소수 크기 상자의 무
 DESIGNS = {"qilin": qilin, "azure_dragon": azure_dragon, "black_tortoise": black_tortoise, "vermilion": vermilion, "white_tiger": white_tiger, "evo_guardian": evo_guardian,
            "imugi_metalhide": imugi_metalhide, "frozen_orichalcum": frozen_orichalcum}
 
+import armor3d_designs
+armor3d_designs.register(globals())   # 2026-12-23: 모든 방어구를 새 재질·새 모델로 (옛 신수 5벌·진화 갑옷도 덮어씀)
+
 def cubes_of(s):
     out = mirror_arm(mirror_x(DESIGNS[s]()))
     for c in out: c.exact = s in EXACT
@@ -818,7 +821,7 @@ def texture(s, cubes, uvs):
                     if c.front:
                         o = c.front(face, ii, j, fw, fh)
                         if o == "none": continue
-                    col = paint(s, mat, face, ii, j, fw, fh)
+                    col = mat(face, ii, j, fw, fh) if callable(mat) else paint(s, mat, face, ii, j, fw, fh)
                     if col is None: continue
                     img.putpixel((x0 + i, y0 + j), sh(col, k))
     return img
@@ -900,7 +903,7 @@ def render(s, cubes, uvs, tex, yaw, pose):
         o = PARTS[part]; r = pose.get(part, (0, 0, 0))
         R = rotm(*r)
         xf = lambda p, o=o, R=R: tuple(a + b for a, b in zip(R(p), o))
-        pass   # 맨몸은 그리지 않는다 (겹침 정렬이 흐트러지므로)
+        if os.environ.get('SKIN', '1') == '1': addbox(xf, x, y, z, w, h, d, 0, col=(150, 122, 104, 255))   # 맨몸 (마네킹)
     parent = {"helm": "head", "chest": "body", "belt": "body", "rarm": "right_arm", "larm": "left_arm",
               "rgreave": "right_leg", "lgreave": "left_leg", "rboot": "right_leg", "lboot": "left_leg"}
     for c, (u, v) in zip(cubes, uvs):
@@ -982,9 +985,9 @@ def preview(path, sets):
 
 if __name__ == "__main__":
     sets = {}
-    for s in DESIGNS:
+    only = [a for a in sys.argv[1:] if a in DESIGNS] if '--write' not in sys.argv else []
+    for s in only or DESIGNS:
         cubes = cubes_of(s); uvs = pack(cubes); tex = texture(s, cubes, uvs)
-        tex.save(os.path.join(A, "textures/entity/beast_armor", f"{s}.png")) if os.path.isdir(os.path.join(A, "textures/entity/beast_armor")) else None
         sets[s] = (cubes, uvs, tex)
     if "--write" in sys.argv:
         os.makedirs(os.path.join(A, "textures/entity/beast_armor"), exist_ok=True)

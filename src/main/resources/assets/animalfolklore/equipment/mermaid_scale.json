@@ -1,9 +1,3 @@
 {
-  "layers": {
-    "humanoid_leggings": [
-      {
-        "texture": "animalfolklore:mermaid_scale"
-      }
-    ]
-  }
+  "layers": {}
 }

@@ -1,14 +1,3 @@
 {
-  "layers": {
-    "humanoid": [
-      {
-        "texture": "animalfolklore:ghost_sailor"
-      }
-    ],
-    "humanoid_leggings": [
-      {
-        "texture": "animalfolklore:ghost_sailor"
-      }
-    ]
-  }
+  "layers": {}
 }

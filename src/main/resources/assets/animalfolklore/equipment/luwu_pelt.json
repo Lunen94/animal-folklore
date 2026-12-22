@@ -1,14 +1,3 @@
 {
-  "layers": {
-    "humanoid": [
-      {
-        "texture": "animalfolklore:luwu_pelt"
-      }
-    ],
-    "humanoid_leggings": [
-      {
-        "texture": "animalfolklore:luwu_pelt"
-      }
-    ]
-  }
+  "layers": {}
 }

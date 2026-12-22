@@ -1,14 +1,3 @@
 {
-  "layers": {
-    "humanoid": [
-      {
-        "texture": "animalfolklore:qilin"
-      }
-    ],
-    "humanoid_leggings": [
-      {
-        "texture": "animalfolklore:qilin"
-      }
-    ]
-  }
+  "layers": {}
 }
