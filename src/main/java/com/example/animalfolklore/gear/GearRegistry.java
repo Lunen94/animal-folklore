@@ -122,12 +122,6 @@ public final class GearRegistry {
     public static final net.minecraft.world.item.ToolMaterial QILIN_TOOL = new net.minecraft.world.item.ToolMaterial(
             net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0f, 4.0f, 22,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_qilin_armor")));
-    /** 화염 비늘 검 (불): 벨 때마다 4초 불. */
-    public static final DeferredItem<TooltipItem> FLAME_SCALE_SWORD = ModItems.ITEMS.registerItem("flame_scale_sword",
-            p -> new TooltipItem(p, "flame_scale_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
-    /** 쇠바늘 검 (쇠): 벨 때마다 3초 출혈. */
-    public static final DeferredItem<TooltipItem> IRON_BRISTLE_SWORD = ModItems.ITEMS.registerItem("iron_bristle_sword",
-            p -> new TooltipItem(p, "iron_bristle_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
     /** 소혼검: 네더라이트 검 + 소혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> LESSER_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("lesser_guardian_sword",
             p -> new TooltipItem(p, "lesser_guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
@@ -221,7 +215,7 @@ public final class GearRegistry {
 
     public static List<DeferredItem<? extends Item>> tabItems() {
         return List.of(LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
-                WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
+                WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL, LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD,
                 BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
                 QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS);
     }
@@ -238,7 +232,7 @@ public final class GearRegistry {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var it : List.of(BLACK_TORTOISE_HELMET, VERMILION_CHESTPLATE, VERMILION_WINGED_CHESTPLATE, AZURE_DRAGON_LEGGINGS, WHITE_TIGER_BOOTS,
                     QILIN_HELMET, QILIN_CHESTPLATE, QILIN_WINGED_CHESTPLATE, QILIN_LEGGINGS, QILIN_BOOTS,
-                    LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FLAME_SCALE_SWORD, IRON_BRISTLE_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
+                    LESSER_GUARDIAN_SWORD, GUARDIAN_SWORD, FOUR_GUARDIAN_SWORD, QILIN_SWORD)) event.accept(it);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             for (var it : List.of(LESSER_FOUR_SOUL, GUARDIAN_SOUL, VERMILION_SOUL, BLACK_TORTOISE_SOUL,
                     WHITE_TIGER_SOUL, AZURE_DRAGON_SOUL, FOUR_GUARDIAN_SOUL, QILIN_SOUL)) event.accept(it);

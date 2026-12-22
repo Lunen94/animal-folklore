@@ -31,6 +31,11 @@ public final class MythicSelfTest {
             case 'S' -> "animalfolklore:frozen_armor_shard";
             case 'B' -> "animalfolklore:frost_bone";
             case '|' -> "minecraft:stick";
+            case 'j' -> "animalfolklore:jormungandr_scale";
+            case 's' -> "animalfolklore:surtr_shard";
+            case 'c' -> "minecraft:crimson_stem";
+            case 'w' -> "minecraft:warped_stem";
+            case 'b' -> "minecraft:bone_block";
             default -> null;
         };
         return id == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)));
@@ -40,7 +45,7 @@ public final class MythicSelfTest {
         try {
             String[][] want = {{"imugi_metalhide", "HA"}, {"imugi_helmet", "MMM", "MOM"}, {"imugi_chestplate", "O.O", "MOM", "MMM"}, {"imugi_leggings", "MMM", "M.M", "O.O"},
                     {"imugi_boots", "M.M", "O.O"}, {"imugi_spear", ".FF", "MOF", "AM."}, {"frozen_orichalcum_helmet", "SSS", "O.O"}, {"frozen_orichalcum_chestplate", "S.O", "SOS", "OSS"},
-                    {"frozen_orichalcum_leggings", "SOS", "S.S", "O.O"}, {"frozen_orichalcum_boots", "S.S", "O.O"}, {"frozen_war_mace", ".BB", "OBO", "|B."}};
+                    {"frozen_orichalcum_leggings", "SOS", "S.S", "O.O"}, {"frozen_orichalcum_boots", "S.S", "O.O"}, {"frozen_war_mace", ".BB", "OBO", "|B."}, {"gnawed_root", "jsc", "wb."}};
             int ok = 0;
             StringBuilder bad = new StringBuilder();
             for (String[] w : want) {
@@ -86,6 +91,22 @@ public final class MythicSelfTest {
             int hit = MythicEvents.aura(level, z);
             System.out.println("SMOKE mythic berserk " + rage + "/2000 dealt " + took[0] + " -> " + took[1] + " cold reduction " + com.example.animalfolklore.craft.CraftEvents.coldReduction(z)
                     + " aura hit " + hit + " for " + (foe.getMaxHealth() - foe.getHealth()) + " speed " + z.getAttributeValue(Attributes.MOVEMENT_SPEED) / z.getAttributeBaseValue(Attributes.MOVEMENT_SPEED));
+            // 영물 해태: 노리개가 알아보는지, 성년기 능력치, 외뿔 심판
+            var kind = com.example.animalfolklore.pet.SpiritKind.byEntity(com.example.animalfolklore.registry.ModEntities.HAETAE.get());
+            var pet = com.example.animalfolklore.pet.PetRegistry.type(kind).create(level, EntitySpawnReason.MOB_SUMMONED);
+            var fp = FakePlayerFactory.getMinecraft(level);
+            pet.setPos(6, 200, 0);
+            pet.setup(fp.getUUID(), 3);
+            level.addFreshEntity(pet);
+            foe.setHealth(foe.getMaxHealth());
+            foe.invulnerableTime = 0;
+            var special = com.example.animalfolklore.pet.SpiritPetEntity.class.getDeclaredMethod("special", ServerLevel.class, net.minecraft.world.entity.player.Player.class, net.minecraft.world.entity.LivingEntity.class);
+            special.setAccessible(true);
+            special.invoke(pet, level, fp, foe);
+            System.out.println("SMOKE haetae spirit " + kind + " ride " + kind.mount + " hp " + pet.getMaxHealth() + " special " + (foe.getMaxHealth() - foe.getHealth()) + " stun " + foe.hasEffect(com.example.animalfolklore.registry.ModEffects.STUN));
+            pet.discard();
+            var statue = com.example.animalfolklore.registry.ModEntities.HAETAE.get().create(level, EntitySpawnReason.COMMAND);
+            System.out.println("SMOKE haetae village statue " + statue.isStatue() + " leftover items " + List.of("haetae_mane", "haetae_necklace", "flame_scale_sword", "iron_bristle_sword", "frost_diamond_sword", "storm_wind_sword", "imugi_fang_sword").stream().filter(n -> BuiltInRegistries.ITEM.containsKey(AnimalFolklore.id(n))).toList());
             foe.discard();
             var p = FakePlayerFactory.getMinecraft(level);
             for (var it : List.of(MythicGear.IMUGI_SPEAR, MythicGear.FROZEN_WAR_MACE)) {

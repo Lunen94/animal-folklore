@@ -327,7 +327,7 @@ def data():
 
     def shapeless(name, ings, result, count=1):
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ings, "result": {"id": result, "count": count}})
-    shapeless("sapsal_armor", [f"{NS}:werewolf_pelt", f"{NS}:haetae_mane", f"{NS}:nue_snake_scale", f"{NS}:mermaid_scale", "minecraft:leather", "minecraft:leather"], f"{NS}:sapsal_armor")
+    shapeless("sapsal_armor", [f"{NS}:werewolf_pelt", f"{NS}:nue_snake_scale", f"{NS}:mermaid_scale", "minecraft:leather", "minecraft:leather"], f"{NS}:sapsal_armor")
     shapeless("buckwheat_jelly", ["minecraft:bowl", "minecraft:wheat", "minecraft:wheat", "minecraft:wheat", "minecraft:water_bucket"], f"{NS}:buckwheat_jelly")
     shapeless("kui_drum", [f"{NS}:kui_hide", f"{NS}:kui_hide", "#minecraft:planks", "#minecraft:planks"], f"{NS}:kui_drum")
     shapeless("kui_drumstick", [f"{NS}:kui_bone", "minecraft:stick"], f"{NS}:kui_drumstick")

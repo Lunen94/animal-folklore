@@ -65,9 +65,6 @@ public final class ImugiRegistry {
     // ---- 이무기 장비: 방어구 4종 = 이무기의 금속가죽 + 오리할콘 (일반 조합, 사용자 결정 2026-12-22). 창·금속가죽은 gear/MythicGear
     public static final ToolMaterial IMUGI_TOOL = new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 9.0f, 4.0f, 18,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")));
-    /** 이무기 독니검 (10): 벨 때마다 독 II 5초, 이미 중독된 상대에게 +4 (언데드는 시듦). */
-    public static final DeferredItem<TooltipItem> IMUGI_FANG_SWORD = ModItems.ITEMS.registerItem("imugi_fang_sword",
-            p -> new TooltipItem(p, "imugi_fang_sword", 2), p -> p.sword(IMUGI_TOOL, 5.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
 
     private static final ResourceKey<EquipmentAsset> IMUGI_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id("imugi"));
     private static final ArmorMaterial IMUGI_ARMOR = material();
@@ -134,7 +131,7 @@ public final class ImugiRegistry {
             p -> new SpawnEggItem(p.spawnEgg(DIVINE_DRAGON.get())));
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(IMUGI_EGG, DIVINE_DRAGON_EGG, IMUGI_FANG, IMUGI_HIDE, IMUGI_FANG_SWORD, IMUGI_HELMET, IMUGI_CHESTPLATE, IMUGI_LEGGINGS,
+        return List.of(IMUGI_EGG, DIVINE_DRAGON_EGG, IMUGI_FANG, IMUGI_HIDE, IMUGI_HELMET, IMUGI_CHESTPLATE, IMUGI_LEGGINGS,
                 IMUGI_BOOTS, SANCTUARY_ALTAR_ITEM);
     }
 

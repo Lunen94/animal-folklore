@@ -43,15 +43,6 @@ public final class RelicEvents {
     private static final long WING_BEAT_COOLDOWN = 60;    // 3초
     private static final double WING_BEAT_POWER = 0.9;
 
-    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> FROST_BLADE =
-            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
-                    com.example.animalfolklore.AnimalFolklore.id("frost_blade"));
-    private static final float FROST_BLADE_AMOUNT = 4.0f;
-    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> STORM_BLADE =
-            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
-                    com.example.animalfolklore.AnimalFolklore.id("storm_blade"));
-    private static final float STORM_BLADE_AMOUNT = 4.0f;
-
     private RelicEvents() {}
 
     /** 맨손·근접 무기로 직접 때린 피해인가 (총알·화살은 직접 엔티티가 쏜 사람이어도 공격 유형이 다르다). */
@@ -89,31 +80,6 @@ public final class RelicEvents {
                 player.heal(NECKLACE_HEAL);
                 level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, victim.getX(), victim.getY(0.6), victim.getZ(), 2, 0.2, 0.2, 0.2, 0.0);
             }
-        }
-
-        // 냉기 다이아몬드 검: 벨 때마다 냉기 피해 4 (무적 시간 무시) + 느려짐 + 서리
-        if (attacker.getMainHandItem().is(ModItems.FROST_DIAMOND_SWORD.get())) {
-            DamageSource chill = new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                    .getOrThrow(FROST_BLADE), attacker);
-            victim.hurtServer(level, chill, FROST_BLADE_AMOUNT);
-            victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), attacker);
-            if (victim.canFreeze()) {
-                victim.setTicksFrozen(Math.min(victim.getTicksFrozen() + 40, 150));
-            }
-            level.sendParticles(ParticleTypes.SNOWFLAKE, victim.getX(), victim.getY(0.6), victim.getZ(), 8, 0.25, 0.3, 0.25, 0.02);
-        }
-
-        // 번개를 두른 바람의 검: 벨 때마다 번개 피해 4 (무적 시간 무시) + 바람에 밀침 + 마비 25%
-        if (attacker.getMainHandItem().is(ModItems.STORM_WIND_SWORD.get())) {
-            DamageSource zap = new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                    .getOrThrow(STORM_BLADE), attacker);
-            victim.hurtServer(level, zap, STORM_BLADE_AMOUNT);
-            victim.knockback(0.7, attacker.getX() - victim.getX(), attacker.getZ() - victim.getZ());
-            if (attacker.getRandom().nextFloat() < 0.25f) {
-                com.example.animalfolklore.effect.ParalysisEffect.addStack(level, victim);
-            }
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY(0.6), victim.getZ(), 10, 0.3, 0.4, 0.3, 0.1);
-            level.sendParticles(ParticleTypes.CLOUD, victim.getX(), victim.getY(0.5), victim.getZ(), 4, 0.3, 0.2, 0.3, 0.05);
         }
 
         // 사신의 낫: 맞은 적은 시든다 (10초)

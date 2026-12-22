@@ -19,7 +19,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** 영혼 노리개와 영물 (사방신·기린 + 수호 영물 필방·육오·라이주·대지거북). */
+/** 영혼 노리개와 영물 (사방신·기린 + 수호 영물 필방·육오·라이주·대지거북·해태). */
 public final class PetRegistry {
     private PetRegistry() {}
 
@@ -38,6 +38,7 @@ public final class PetRegistry {
         reg(SpiritKind.LUWU, 1.0f, 1.1f);
         reg(SpiritKind.RAIJU, 0.6f, 0.5f);
         reg(SpiritKind.EARTH_TURTLE, 1.4f, 0.8f);
+        reg(SpiritKind.HAETAE, 1.2f, 1.6f);
     }
 
     private static void reg(SpiritKind kind, float w, float h) {

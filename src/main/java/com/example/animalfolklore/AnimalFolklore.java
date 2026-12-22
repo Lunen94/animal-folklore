@@ -84,7 +84,6 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.world.StructureProtection::onPlace);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(PhoenixEvents::onLivingDrops);
-        NeoForge.EVENT_BUS.addListener(PhoenixEvents::onHaetaeDrops);
         NeoForge.EVENT_BUS.addListener(DewCollecting::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(RelicEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.item.ElementWard::onDamage);

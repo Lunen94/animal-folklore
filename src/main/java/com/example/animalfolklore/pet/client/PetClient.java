@@ -49,5 +49,6 @@ public final class PetClient {
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.LUWU), PetRenderers.Luwu::new);
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.RAIJU), PetRenderers.Raiju::new);
         event.registerEntityRenderer(PetRegistry.type(SpiritKind.EARTH_TURTLE), PetRenderers.EarthTurtle::new);
+        event.registerEntityRenderer(PetRegistry.type(SpiritKind.HAETAE), PetRenderers.Haetae::new);
     }
 }

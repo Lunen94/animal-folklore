@@ -194,9 +194,6 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
         Info info = INFO.get(path);
         if (info != null) {
             Attitude attitude = info.attitude();
-            if (e instanceof HaetaeEntity h && h.isCompanion()) {
-                attitude = Attitude.FRIENDLY;
-            }
             tooltip.add(Component.translatable("jade.animalfolklore.tier." + info.tier().name().toLowerCase())
                     .withStyle(info.tier().color)
                     .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))

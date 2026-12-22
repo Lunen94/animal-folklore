@@ -16,7 +16,9 @@ public enum SpiritKind {
     BIFANG("bifang", () -> null, Mount.NONE, 0.9f, 0xE05A2A),
     LUWU("luwu", () -> null, Mount.NONE, 1.2f, 0xC9A24A),
     RAIJU("raiju", () -> null, Mount.NONE, 0.8f, 0xF2E25A),
-    EARTH_TURTLE("aspidochelone", () -> null, Mount.NONE, 1.5f, 0x4F8A6A);
+    EARTH_TURTLE("aspidochelone", () -> null, Mount.NONE, 1.5f, 0x4F8A6A),
+    /** 해태 (한옥 마을의 수호수, 2026-12-22): 목걸이 대신 노리개로. 목걸이 때처럼 탈 수 있다. */
+    HAETAE("haetae", () -> null, Mount.GROUND, 1.4f, 0x4FA8A0);
 
     public enum Mount { GROUND, FLY, SWIM, AIR, NONE }
 
@@ -38,12 +40,12 @@ public enum SpiritKind {
         this.color = color;
     }
 
-    /** 깃든 뒤 먹이는 혼 아이템. 수호 영물(필방·육오·라이주·대지거북)은 혼 아이템이 없다 → null. */
+    /** 깃든 뒤 먹이는 혼 아이템. 수호 영물(필방·육오·라이주·대지거북·해태)은 혼 아이템이 없다 → null. */
     public Item soul() {
         return this.soul.get();
     }
 
-    /** 사방신·기린은 대형 (청년기부터 탄다). */
+    /** 사방신·기린·해태는 청년기부터 탄다. */
     public boolean large() {
         return this.mount != Mount.NONE;
     }

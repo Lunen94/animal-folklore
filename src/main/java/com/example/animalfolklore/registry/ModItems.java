@@ -150,12 +150,7 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> CHUPACABRA_NECKLACE = ITEMS.registerItem("chupacabra_necklace",
             props -> new TooltipItem(props, "chupacabra_necklace", 3), props -> props.stacksTo(1));
 
-    /** 해태 갈기: 해태가 50% 확률로 떨군다(목걸이 하나에 약 10마리). 해태의 목걸이 재료. */
-    public static final DeferredItem<Item> HAETAE_MANE = ITEMS.registerSimpleItem("haetae_mane", props -> props.fireResistant());
 
-    /** 해태의 목걸이: 해태 갈기 5 + 금괴로 만든다. 쓰면 길들여진 해태를 불러내고, 다시 쓰면 돌려보낸다. */
-    public static final DeferredItem<com.example.animalfolklore.item.HaetaeNecklaceItem> HAETAE_NECKLACE = ITEMS.registerItem("haetae_necklace",
-            com.example.animalfolklore.item.HaetaeNecklaceItem::new, props -> props.stacksTo(1).fireResistant());
 
     /** 레드캡의 쇠장화: 장신구 발 칸. 신고 있는 동안 늘 신속 I (쇠장화를 신고도 빠른 레드캡처럼). */
     public static final DeferredItem<TooltipItem> REDCAP_BOOTS = ITEMS.registerItem("redcap_boots",
@@ -241,13 +236,10 @@ public final class ModItems {
     // ---- 현무 쪽 상급 엘리트 재료 ----
     /** 얼어붙은 갑주 조각 (드라우그): 흐르는 물의 냉기 방어구 재료(모서리)·수리. */
     public static final DeferredItem<Item> FROZEN_ARMOR_SHARD = ITEMS.registerSimpleItem("frozen_armor_shard");
-    /** 서리뼈 (드라우그): 다이아몬드 검과 합치면 냉기 다이아몬드 검. */
+    /** 서리뼈 (드라우그): 얼어붙은 전쟁둔기 재료. */
     public static final DeferredItem<Item> FROST_BONE = ITEMS.registerSimpleItem("frost_bone");
     /** 물에 젖은 소복 (물귀신): 흐르는 물의 냉기 방어구 재료(가장자리). */
     public static final DeferredItem<Item> SOAKED_SOBOK = ITEMS.registerSimpleItem("soaked_sobok");
-    /** 냉기 다이아몬드 검: 다이아몬드 검(피해 7) + 벨 때마다 냉기 피해 4·느려짐·서리. */
-    public static final DeferredItem<TooltipItem> FROST_DIAMOND_SWORD = ITEMS.registerItem("frost_diamond_sword",
-            props -> new TooltipItem(props, "frost_diamond_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
 
     public static final DeferredItem<SpawnEggItem> DRAUGR_SPAWN_EGG =
             ITEMS.registerItem("draugr_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.DRAUGR.get())));
@@ -316,11 +308,8 @@ public final class ModItems {
     public static final DeferredItem<Item> RAIJU_TAIL = ITEMS.registerSimpleItem("raiju_tail");
     /** 하피의 깃털: 번개를 두른 깃털 방어구(모서리) 재료·수리. */
     public static final DeferredItem<Item> HARPY_FEATHER = ITEMS.registerSimpleItem("harpy_feather");
-    /** 하피의 발톱: 번개를 두른 바람의 검 재료. */
+    /** 하피의 발톱. */
     public static final DeferredItem<Item> HARPY_TALON = ITEMS.registerSimpleItem("harpy_talon");
-    /** 번개를 두른 바람의 검: 다이아몬드 검(피해 7) + 벨 때마다 번개 피해 4·바람에 밀침·마비 25%. */
-    public static final DeferredItem<TooltipItem> STORM_WIND_SWORD = ITEMS.registerItem("storm_wind_sword",
-            props -> new TooltipItem(props, "storm_wind_sword", 2), props -> props.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
 
     public static final DeferredItem<SpawnEggItem> RAIJU_SPAWN_EGG =
             ITEMS.registerItem("raiju_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.RAIJU.get())));
@@ -552,7 +541,6 @@ public final class ModItems {
                 output.accept(SALAMANDER_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
                 output.accept(TALISMAN.get());
-                output.accept(HAETAE_MANE.get());
                 output.accept(BLUE_EMBER.get());
                 output.accept(SHADOW_FRAGMENT.get());
                 output.accept(JACKALOPE_ANTLER.get());
@@ -566,7 +554,6 @@ public final class ModItems {
                 output.accept(KAPPA_DISH.get());
                 output.accept(SHADOW_CLOAK.get());
                 output.accept(LUCKY_ANTLER_CHARM.get());
-                output.accept(HAETAE_NECKLACE.get());
                 output.accept(CURSED_CLAW_BLADE.get());
                 output.accept(REAPER_SCYTHE.get());
                 output.accept(SIN_ORB.get());
@@ -579,7 +566,6 @@ public final class ModItems {
                 output.accept(FROZEN_ARMOR_SHARD.get());
                 output.accept(FROST_BONE.get());
                 output.accept(SOAKED_SOBOK.get());
-                output.accept(FROST_DIAMOND_SWORD.get());
                 output.accept(DRAUGR_SPAWN_EGG.get());
                 output.accept(WATER_GHOST_SPAWN_EGG.get());
                 output.accept(STORM_FEATHER_LEGGINGS.get());
@@ -587,7 +573,6 @@ public final class ModItems {
                 output.accept(RAIJU_TAIL.get());
                 output.accept(HARPY_FEATHER.get());
                 output.accept(HARPY_TALON.get());
-                output.accept(STORM_WIND_SWORD.get());
                 output.accept(RAIJU_SPAWN_EGG.get());
                 output.accept(HARPY_SPAWN_EGG.get());
                 output.accept(BLOODY_SICKLE.get());
@@ -685,7 +670,6 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
             event.accept(TALISMAN);
-            event.accept(HAETAE_MANE);
             event.accept(BLUE_EMBER);
             event.accept(SHADOW_FRAGMENT);
             event.accept(JACKALOPE_ANTLER);
@@ -715,7 +699,6 @@ public final class ModItems {
             event.accept(FROZEN_ARMOR_SHARD);
             event.accept(FROST_BONE);
             event.accept(SOAKED_SOBOK);
-            event.accept(FROST_DIAMOND_SWORD);
             event.accept(DRAUGR_SPAWN_EGG);
             event.accept(WATER_GHOST_SPAWN_EGG);
             event.accept(STORM_FEATHER_LEGGINGS);
@@ -723,7 +706,6 @@ public final class ModItems {
             event.accept(RAIJU_TAIL);
             event.accept(HARPY_FEATHER);
             event.accept(HARPY_TALON);
-            event.accept(STORM_WIND_SWORD);
             event.accept(RAIJU_SPAWN_EGG);
             event.accept(HARPY_SPAWN_EGG);
             event.accept(BLOODY_SICKLE);
@@ -736,7 +718,6 @@ public final class ModItems {
             event.accept(REAPER_SCYTHE);
             event.accept(SHADOW_CLOAK);
             event.accept(LUCKY_ANTLER_CHARM);
-            event.accept(HAETAE_NECKLACE);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(GIWA_TILES);
             event.accept(GIWA_TILE_STAIRS);

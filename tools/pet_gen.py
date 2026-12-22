@@ -36,7 +36,7 @@ ko = {
     "tooltip.animalfolklore.spirit_norigae.1": "G: 영혼 목록 · 다른 손에 혼(아이템)을 쥐고 우클릭: 깨우기·먹이기",
     "key.animalfolklore.spirits": "영혼 목록 (영혼 노리개)", "key.category.animalfolklore.spirits": "설화 속 동물들: 영물",
     "screen.animalfolklore.spirits": "영혼 노리개", "screen.animalfolklore.spirits.resting": " — 쉬는 중 %s초",
-    "screen.animalfolklore.spirits.empty": "깃든 영혼이 없다. 노리개를 건 채 사방신·기린·화서·불가사리·라이주·갓파를 잡아 보자.",
+    "screen.animalfolklore.spirits.empty": "깃든 영혼이 없다. 노리개를 건 채 사방신·기린·필방·육오·라이주·대지거북·해태를 잡아 보자.",
     "screen.animalfolklore.spirits.no_norigae": "영혼 노리개를 부적 칸에 걸어야 한다.",
     "spirit.animalfolklore.vermilion_bird": "주작", "spirit.animalfolklore.black_tortoise": "현무", "spirit.animalfolklore.white_tiger": "백호",
     "spirit.animalfolklore.azure_dragon": "청룡", "spirit.animalfolklore.qilin": "기린",
@@ -57,6 +57,7 @@ ko = {
     "tooltip.animalfolklore.spirit_norigae.souls": " — 혼 %s/%s",
     "entity.animalfolklore.spirit_vermilion_bird": "주작 (영물)", "entity.animalfolklore.spirit_black_tortoise": "현무 (영물)",
     "entity.animalfolklore.spirit_white_tiger": "백호 (영물)", "entity.animalfolklore.spirit_azure_dragon": "청룡 (영물)", "entity.animalfolklore.spirit_qilin": "기린 (영물)",
+    "spirit.animalfolklore.haetae": "해태", "entity.animalfolklore.spirit_haetae": "해태 (영물)",
 }
 en = {
     "item.animalfolklore.spirit_norigae": "Spirit Norigae",
@@ -64,7 +65,7 @@ en = {
     "tooltip.animalfolklore.spirit_norigae.1": "Use with a soul in the other hand: awaken / feed · G: spirit list",
     "key.animalfolklore.spirits": "Spirit list (Spirit Norigae)", "key.category.animalfolklore.spirits": "Animal Folklore: Spirits",
     "screen.animalfolklore.spirits": "Spirit Norigae", "screen.animalfolklore.spirits.resting": " - resting %ss",
-    "screen.animalfolklore.spirits.empty": "No spirits yet. Use the norigae while holding a soul.",
+    "screen.animalfolklore.spirits.empty": "No spirits yet. Slay a guardian, the Qilin, Bifang, Luwu, Raiju, the Earth Turtle or a Haetae while wearing the norigae.",
     "screen.animalfolklore.spirits.no_norigae": "Wear the Spirit Norigae in a charm slot.",
     "spirit.animalfolklore.vermilion_bird": "Vermilion Bird", "spirit.animalfolklore.black_tortoise": "Black Tortoise", "spirit.animalfolklore.white_tiger": "White Tiger",
     "spirit.animalfolklore.azure_dragon": "Azure Dragon", "spirit.animalfolklore.qilin": "Qilin",
@@ -85,6 +86,7 @@ en = {
     "tooltip.animalfolklore.spirit_norigae.souls": " - souls %s/%s",
     "entity.animalfolklore.spirit_vermilion_bird": "Vermilion Bird (Spirit)", "entity.animalfolklore.spirit_black_tortoise": "Black Tortoise (Spirit)",
     "entity.animalfolklore.spirit_white_tiger": "White Tiger (Spirit)", "entity.animalfolklore.spirit_azure_dragon": "Azure Dragon (Spirit)", "entity.animalfolklore.spirit_qilin": "Qilin (Spirit)",
+    "spirit.animalfolklore.haetae": "Haetae", "entity.animalfolklore.spirit_haetae": "Haetae (Spirit)",
 }
 for code, dd in (("ko_kr", ko), ("en_us", en)):
     p = os.path.join(A, "lang", f"{code}.json")

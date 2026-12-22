@@ -152,7 +152,7 @@ public class SpiritPetEntity extends PathfinderMob {
         if (this.isPassenger() || source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.FALL)) return false;
         Entity src = source.getEntity();
         if (src != null && (src.getUUID().equals(this.owner) || src instanceof SpiritPetEntity || src instanceof Player)) return false;
-        if (this.kind == SpiritKind.VERMILION && source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) return false;
+        if ((this.kind == SpiritKind.VERMILION || this.kind == SpiritKind.HAETAE) && source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) return false;
         return super.hurtServer(level, source, amount);
     }
 
@@ -406,6 +406,7 @@ public class SpiritPetEntity extends PathfinderMob {
         if (target.hurtServer(level, this.damageSources().mobAttack(this), this.damage())) {
             if (this.kind == SpiritKind.WHITE_TIGER) BleedingEffect.apply(target, 60, this.ownerPlayer());
             if (this.kind == SpiritKind.QILIN) target.knockback(1.0, this.getX() - target.getX(), this.getZ() - target.getZ());
+            if (this.kind == SpiritKind.HAETAE) target.knockback(0.6, this.getX() - target.getX(), this.getZ() - target.getZ());
             if (this.kind == SpiritKind.BIFANG) target.igniteForSeconds(3.0f);
             if (this.kind == SpiritKind.RAIJU && this.random.nextFloat() < 0.25f) ParalysisEffect.addStack(level, target);
         }
@@ -517,6 +518,16 @@ public class SpiritPetEntity extends PathfinderMob {
                 level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.3, this.getZ(), 80, 3.0, 0.3, 3.0, 0.1);
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 1.0f, 1.0f);
             }
+            case HAETAE -> {   // 외뿔 심판: 상대의 등 뒤로 순간이동해 뿔로 꿰고 2초 굳힌다
+                Vec3 back = Vec3.directionFromRotation(0.0f, target.getYHeadRot() + 180.0f).scale(target.getBbWidth() * 0.5 + this.getBbWidth() * 0.5 + 0.4);
+                level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.8, this.getZ(), 20, 0.5, 0.5, 0.5, 0.03);
+                this.randomTeleport(target.getX() + back.x, target.getY() + 0.5, target.getZ() + back.z, false);
+                this.getNavigation().stop();
+                this.lookAt(target, 360, 360);
+                if (target.hurtServer(level, this.damageSources().mobAttack(this), 14.0f)) target.addEffect(new MobEffectInstance(ModEffects.STUN, 40, 0), this);
+                level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.6), target.getZ(), 25, 0.4, 0.5, 0.4, 0.3);
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 1.0f, 1.5f);
+            }
             case QILIN -> {   // 금신: 8초 동안 주인이 받는 피해 절반
                 PetManager.guard(owner, 160);
                 level.sendParticles(new DustParticleOptions(0xFFD34A, 2.0f), owner.getX(), owner.getY() + 1, owner.getZ(), 50, 0.6, 0.9, 0.6, 0);
@@ -545,6 +556,7 @@ public class SpiritPetEntity extends PathfinderMob {
             case LUWU -> SoundEvents.CAT_PURR;
             case RAIJU -> SoundEvents.FOX_AMBIENT;
             case EARTH_TURTLE -> SoundEvents.TURTLE_AMBIENT_LAND;
+            case HAETAE -> SoundEvents.RAVAGER_AMBIENT;
         };
     }
 

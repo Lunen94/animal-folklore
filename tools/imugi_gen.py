@@ -78,15 +78,6 @@ for x in range(16):
             T.px(x, y, c, 5)
 outline(T, (14, 22, 20)); save_item("imugi_hide", T.img)
 
-T = Tex(16, 16, 79)
-for i in range(10):
-    x, y = 5 + i, 10 - i
-    T.px(x, y, (220, 216, 196), 3); T.px(x - 1, y, (250, 248, 236), 3); T.px(x, y + 1, (160, 156, 130) if i < 9 else (220, 216, 196), 3)
-    if i in (3, 6): T.px(x, y, (110, 170, 60), 2)
-for k in range(-2, 3): T.px(4 + k, 11 + k, SC_L, 2)
-for i in range(3): T.px(3 - i, 12 + i, SC_D, 2)
-T.px(4, 11, (226, 180, 40), 0)
-outline(T, (20, 18, 24)); save_item("imugi_fang_sword", T.img)
 
 # 방어구 4종의 아이콘·입은 모습·조합법·설명은 tools/mythic_gear_gen.py · tools/beast_armor3d.py (2026-12-22 새 외형)
 save_item("imugi_spawn_egg", egg("imugi", SC, SC_D, BELLY))
@@ -125,7 +116,6 @@ wjson(os.path.join(A, "items", "sanctuary_altar.json"), {"model": {"type": "mine
 def smith(base, add, result):
     wjson(os.path.join(D, "recipe", f"{result}.json"), {"type": "minecraft:smithing_transform", "base": base,
           "addition": f"{NS}:{add}", "result": {"id": f"{NS}:{result}"}})
-smith("minecraft:netherite_sword", "imugi_fang", "imugi_fang_sword")
 wjson(os.path.join(D, "loot_table", "entities", "imugi.json"), {"type": "minecraft:entity", "pools": [
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_fang"}],
      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.7}]},   # 사용자 결정 2026-12-22: 독니 70%, 가죽 2~5
@@ -148,7 +138,6 @@ add_tag("animalfolklore/tags/entity_type/divine_beasts.json", [f"{NS}:imugi", f"
 add_tag("animalfolklore/tags/entity_type/element/water.json", [f"{NS}:imugi"])
 for slot in ("head", "chest", "leg", "foot"):
     pass
-add_tag("minecraft/tags/item/swords.json", [f"{NS}:imugi_fang_sword"])
 add_tag("minecraft/tags/item/head_armor.json", [f"{NS}:imugi_helmet"])
 add_tag("minecraft/tags/item/chest_armor.json", [f"{NS}:imugi_chestplate"])
 add_tag("minecraft/tags/item/leg_armor.json", [f"{NS}:imugi_leggings"])
@@ -162,10 +151,7 @@ ko = {
     "item.animalfolklore.divine_dragon_spawn_egg": "신룡 생성 알",
     "item.animalfolklore.imugi_fang": "이무기의 독니",
     "item.animalfolklore.imugi_hide": "이무기의 가죽",
-    "item.animalfolklore.imugi_fang_sword": "이무기 독니검",
     "block.animalfolklore.sanctuary_altar": "신역의 제단",
-    "tooltip.animalfolklore.imugi_fang_sword.0": "피해 10, 벨 때마다 독 II 5초 (언데드는 시듦)",
-    "tooltip.animalfolklore.imugi_fang_sword.1": "이미 중독된 상대에게 +4",
     "bossbar.animalfolklore.imugi.spirit": "이무기의 기운",
     "bossbar.animalfolklore.imugi.ascend": "승천",
     "message.animalfolklore.imugi.appears": "폭포 아래 소 깊은 곳에서 거대한 그림자가 솟아오른다… 이무기다!",
@@ -190,10 +176,7 @@ en = {
     "item.animalfolklore.divine_dragon_spawn_egg": "Divine Dragon Spawn Egg",
     "item.animalfolklore.imugi_fang": "Imugi Fang",
     "item.animalfolklore.imugi_hide": "Imugi Hide",
-    "item.animalfolklore.imugi_fang_sword": "Imugi Fang Sword",
     "block.animalfolklore.sanctuary_altar": "Sanctuary Altar",
-    "tooltip.animalfolklore.imugi_fang_sword.0": "10 damage, Poison II 5s on hit (Wither on undead)",
-    "tooltip.animalfolklore.imugi_fang_sword.1": "+4 against poisoned targets",
     "bossbar.animalfolklore.imugi.spirit": "Imugi's Spirit",
     "bossbar.animalfolklore.imugi.ascend": "Ascension",
     "message.animalfolklore.imugi.appears": "Something huge stirs deep in the mountain lake... an Imugi!",

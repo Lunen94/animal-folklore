@@ -60,10 +60,4 @@ public final class PhoenixEvents {
         }
     }
 
-    /** 목걸이로 불러낸 해태는 아무것도 떨구지 않는다 (목걸이 복제 방지). */
-    public static void onHaetaeDrops(LivingDropsEvent event) {
-        if (event.getEntity() instanceof HaetaeEntity haetae && haetae.isCompanion()) {
-            event.setCanceled(true);
-        }
-    }
 }

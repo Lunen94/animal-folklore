@@ -307,4 +307,30 @@ public final class PetRenderers {
             return TEX;
         }
     }
+
+    /** 해태: 마을의 해태와 같은 모델 (성년기가 원래 크기, 돌 석상 모습은 없음). */
+    public static class Haetae extends MobRenderer<SpiritPetEntity, com.example.animalfolklore.client.renderer.HaetaeRenderState, com.example.animalfolklore.client.model.HaetaeModel> {
+        private static final Identifier TEX = AnimalFolklore.id("textures/entity/haetae.png");
+
+        public Haetae(EntityRendererProvider.Context ctx) {
+            super(ctx, new com.example.animalfolklore.client.model.HaetaeModel(ctx.bakeLayer(com.example.animalfolklore.client.model.HaetaeModel.LAYER)), 0.6f);
+        }
+
+        @Override
+        public com.example.animalfolklore.client.renderer.HaetaeRenderState createRenderState() {
+            return new com.example.animalfolklore.client.renderer.HaetaeRenderState();
+        }
+
+        @Override
+        public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.client.renderer.HaetaeRenderState s, float partial) {
+            super.extractRenderState(e, s, partial);
+            s.statue = e.isPassenger();   // 어깨 위에서는 앉은 자세 (텍스처는 그대로)
+            s.biteProgress = e.getAttackAnim(partial);
+        }
+
+        @Override
+        public Identifier getTextureLocation(com.example.animalfolklore.client.renderer.HaetaeRenderState s) {
+            return TEX;
+        }
+    }
 }

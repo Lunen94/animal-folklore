@@ -236,24 +236,6 @@ icon(out, [
     ".....c...c......",
     "................",
     "................"], {"l": LEG_D, "L": LEG, "c": CLAW}, "harpy_talon")
-icon(out, [
-    "..............y.",
-    ".............yY.",
-    "............yYD.",
-    "...........yYDy.",
-    "..........yYDy..",
-    ".........yYDy...",
-    "........yYDy....",
-    ".......yYDy.....",
-    "..ff..yYDy......",
-    "..fFfyYDy.......",
-    "...fFFDy........",
-    "....wfF.........",
-    "...wwfFf........",
-    "..ww..fF........",
-    ".ww.............",
-    "................"], {"y": (60, 90, 170), "Y": (130, 190, 255), "D": (230, 245, 255), "f": FEA_L, "F": FEA_W, "w": (90, 70, 50)},
-     "storm_wind_sword")
 
 mask = Image.open(os.path.join(out, "item", "jangsanbeom_spawn_egg.png")).convert("RGBA")
 for name, base, spot in (("raiju_spawn_egg", (238, 214, 120), (52, 70, 150)),

@@ -162,7 +162,7 @@ public final class PetManager {
                             .withStyle(ChatFormatting.AQUA), true);
                 }
             } else {
-                addGrowth(owner, from, from.large() ? 200 : 40);
+                addGrowth(owner, from, from.soul() != null ? 200 : 40);
             }
         }
         SpiritPetEntity pet = active(owner);
@@ -210,6 +210,10 @@ public final class PetManager {
             }
             case BIFANG -> buff(player, MobEffects.FIRE_RESISTANCE, 0);
             case LUWU -> buff(player, MobEffects.RESISTANCE, 0);
+            case HAETAE -> {   // 불을 막는 수호수
+                buff(player, MobEffects.FIRE_RESISTANCE, 0);
+                player.clearFire();
+            }
             case RAIJU -> buff(player, MobEffects.SPEED, 0);
             case EARTH_TURTLE -> {
                 buff(player, MobEffects.WATER_BREATHING, 0);

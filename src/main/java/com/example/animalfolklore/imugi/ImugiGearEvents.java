@@ -37,13 +37,13 @@ public final class ImugiGearEvents {
         }
     }
 
-    /** 독니검·이무기 창: 이미 중독된 상대에게 +4, 벨 때마다 독 II 5초 (언데드는 시듦 5초). */
+    /** 이무기 창: 이미 중독된 상대에게 +4, 벨 때마다 독 II 5초 (언데드는 시듦 5초). */
     public static void onHurt(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide() || !(event.getSource().getEntity() instanceof LivingEntity attacker)
                 || event.getSource().getDirectEntity() != attacker) return;
         ItemStack weapon = attacker.getMainHandItem();
-        if (!weapon.is(ImugiRegistry.IMUGI_FANG_SWORD.get()) && !weapon.is(com.example.animalfolklore.gear.MythicGear.IMUGI_SPEAR.get())) return;
+        if (!weapon.is(com.example.animalfolklore.gear.MythicGear.IMUGI_SPEAR.get())) return;
         if (victim.hasEffect(MobEffects.POISON) || victim.hasEffect(MobEffects.WITHER)) event.setAmount(event.getAmount() + 4.0f);
         boolean undead = victim.getType().is(EntityTypeTags.UNDEAD);
         victim.addEffect(new MobEffectInstance(undead ? MobEffects.WITHER : MobEffects.POISON, 100, undead ? 0 : 1), attacker);

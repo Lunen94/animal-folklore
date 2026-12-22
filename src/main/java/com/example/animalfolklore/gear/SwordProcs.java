@@ -16,11 +16,7 @@ final class SwordProcs {
 
     static void onHit(ServerLevel level, LivingEntity attacker, ItemStack weapon, LivingEntity victim) {
         var r = attacker.getRandom();
-        if (weapon.is(GearRegistry.FLAME_SCALE_SWORD.get())) {
-            fire(level, victim);
-        } else if (weapon.is(GearRegistry.IRON_BRISTLE_SWORD.get())) {
-            bleed(level, attacker, victim);
-        } else if (weapon.is(GearRegistry.LESSER_GUARDIAN_SWORD.get())) {
+        if (weapon.is(GearRegistry.LESSER_GUARDIAN_SWORD.get())) {
             if (r.nextFloat() < 0.15f) proc(level, attacker, victim, r.nextInt(4));
         } else if (weapon.is(GearRegistry.GUARDIAN_SWORD.get())) {
             if (r.nextFloat() < 0.2f) proc(level, attacker, victim, r.nextInt(4));
