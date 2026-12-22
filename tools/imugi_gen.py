@@ -127,10 +127,10 @@ def smith(base, add, result):
           "addition": f"{NS}:{add}", "result": {"id": f"{NS}:{result}"}})
 smith("minecraft:netherite_sword", "imugi_fang", "imugi_fang_sword")
 wjson(os.path.join(D, "loot_table", "entities", "imugi.json"), {"type": "minecraft:entity", "pools": [
-    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_fang", "functions": [
-        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_fang"}],
+     "conditions": [{"condition": "minecraft:random_chance", "chance": 0.7}]},   # 사용자 결정 2026-12-22: 독니 70%, 가죽 2~5
     {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:imugi_hide", "functions": [
-        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}]}],
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]}]}],
     "random_sequence": f"{NS}:entities/imugi"})
 wjson(os.path.join(D, "loot_table", "blocks", "sanctuary_altar.json"), {"type": "minecraft:block", "pools": [{"rolls": 1,
       "entries": [{"type": "minecraft:item", "name": f"{NS}:sanctuary_altar"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}],
