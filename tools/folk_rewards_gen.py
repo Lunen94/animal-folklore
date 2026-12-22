@@ -1,4 +1,4 @@
-# 일반급 재료 정리 (2026-12-10 사용자 결정): 코볼트 부스러기 → 청금석, 도깨비불 → 영혼 횃불, 갓파의 접시를 그릇 대신,
+# 일반급 재료 정리 (2026-12-10 사용자 결정): 코볼트 부스러기 → 자수정 조각, 도깨비불 → 영혼 횃불, 갓파의 접시를 그릇 대신,
 # 잭알로프 뿔 → 뼛가루, 죄악의 구슬·사신의 낫·합성 버섯 모자 (아이템 그림·모델·조합법·번역).
 # 실행: python3 tools/folk_rewards_gen.py
 import json, math, os
@@ -26,7 +26,7 @@ def shapeless(name, ings, result, count=1):
 
 
 # ---- 조합법
-shaped("lapis_from_kobold_ore", ["KKK", "KKK", "KKK"], {"K": f"{NS}:kobold_ore"}, "minecraft:lapis_lazuli")
+shaped("amethyst_from_kobold_ore", ["KKK", "KKK", "KKK"], {"K": f"{NS}:kobold_ore"}, "minecraft:amethyst_shard")
 shaped("soul_torch_from_blue_ember", ["E", "S"], {"E": f"{NS}:blue_ember", "S": "minecraft:stick"}, "minecraft:soul_torch", 4)
 shapeless("bone_meal_from_jackalope_antler", [f"{NS}:jackalope_antler"], "minecraft:bone_meal", 4)
 # 갓파의 접시를 그릇 대신 (바닐라 그릇 요리 셋)

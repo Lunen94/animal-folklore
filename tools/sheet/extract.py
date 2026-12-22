@@ -28,7 +28,7 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","palace/PalaceRegistr
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
                       fire="fireImmune" in rest,attrs=attrs,xpr=int(_x.group(1)) if _x else None))
 # 신규 레지스트리 (mob("id", Cls::new, MobCategory.X, w, h, eye[, fire]) 형태)
-for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","vermin/VerminRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java","ancient/AncientRegistry.java"):
+for reg in ("kelite/KeliteRegistry.java","kfolk/KfolkRegistry.java","vermin/VerminRegistry.java","uelite/UeliteRegistry.java","wfolk/WfolkRegistry.java","norse/NorseRegistry.java","norse/dvergr/DvergrRegistry.java","ancient/AncientRegistry.java"):
     src_r=open(JAVA+"/"+reg).read()
     found=[m.groups() for m in re.finditer(r'= mob\("(\w+)",\s*(\w+)::new,\s*MobCategory\.(\w+),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f(?:,\s*(true|false))?\)', src_r)]
     # 탄 사람 자리 등을 따로 정한 것: registerEntityType("id", Cls::new, MobCategory.X, b -> b.sized(w, h).eyeHeight(e)...);

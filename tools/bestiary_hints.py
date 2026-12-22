@@ -96,6 +96,8 @@ MANUAL = {
     "basilisk": ("밤의 사막·악지", "deserts and badlands at night"),
     "cockatrice": ("밤의 평원·숲", "plains and forests at night"),
     "mokele_mbembe": ("늪·정글의 물가", "swamp and jungle waters"),
+    "dvergr": ("네더 지하의 드베르그 대장장이 마을 (가끔 현무암 삼각주·네더 황무지)", "the dvergr smith villages under the Nether (sometimes basalt deltas, nether wastes)"),
+    "fafnir": ("드베르그 마을 뒤 통로 끝의 보물 굴", "the hoard cave behind a dvergr village"),
     "fenrir": ("네더 용암 바다의 나글파르 항구 광장", "the Naglfar harbour plaza on the Nether lava sea"),
     "hel": ("나글파르 갑판", "the deck of Naglfar"),
     "loki": ("나글파르 배 안 창고", "the hold of Naglfar"),

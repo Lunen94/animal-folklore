@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7321222,
+    "separation": 14,
+    "spacing": 32
+  },
+  "structures": [
+    {
+      "structure": "animalfolklore:dvergr_village",
+      "weight": 1
+    }
+  ]
+}

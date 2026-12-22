@@ -219,6 +219,7 @@ public final class DevSection {
                         com.example.animalfolklore.norse.NorseSitePiece.bridge(level, at, true);
                         com.example.animalfolklore.norse.NorseSitePiece.hatch(level, at, true);
                         dumpBlocks(level, at.offset(-50, -9, -18), at.offset(50, 37, 82), "naglfar_open");
+                        com.example.animalfolklore.norse.dvergr.DvergrSelfTest.run(level);
                     } catch (Exception e) {
                         System.out.println("SMOKE naglfar failed " + e);
                     }
@@ -428,7 +429,7 @@ public final class DevSection {
     }
 
     /** 상자 안 블록을 팔레트 + 번호로 적는다: 첫 줄 "minX minY minZ sx sy sz", 다음 "P id" 줄들, 그다음 "D" 와 x→z→y 순 번호들. */
-    private static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
+    public static void dumpBlocks(ServerLevel level, BlockPos a, BlockPos b, String name) throws Exception {
         new File("sections").mkdirs();
         int sx = b.getX() - a.getX() + 1, sy = b.getY() - a.getY() + 1, sz = b.getZ() - a.getZ() + 1;
         java.util.Map<String, Integer> pal = new java.util.LinkedHashMap<>();

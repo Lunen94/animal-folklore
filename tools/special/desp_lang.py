@@ -12,6 +12,7 @@ L["taowu.0"]=("난훈 폭주 — 짓밟는 분노","붉은 균열 세 줄을 피
 L["taotie.0"]=("대식 — 모든 것을 삼킴","아이템 20개를 입에 던져 넣거나, 14블록 밖으로 버텨라!","Gluttony — Devour Everything","Throw 20 items into its mouth, or hold out beyond 14 blocks!")
 L["humbaba.0"]=("삼나무 숲의 분노 — 쓰러지는 숲","나무가 없는 빈터나 땅속으로!","Wrath of the Cedar Forest — Falling Woods","Find a clearing without trees, or dig underground!")
 L["jormungandr.0"]=("세계를 감은 고리 — 요르문간드의 포옹","고리 밖으로 빠져나가거나 깊은 물속으로!","The World-Encircling Ring — Jörmungandr's Embrace","Escape outside the ring or dive deep underwater!")
+L["fafnir.0"]=("저주받은 황금 — 안드바리의 반지","지닌 금을 모두 버려라!","Cursed Gold — Andvari's Ring","Throw away all the gold you carry!")
 L["surtr.0"]=("라그나로크의 불 — 세계를 태우는 검","땅속 깊이 파고들거나 깊은 물속으로!","Fire of Ragnarök — The World-Burning Sword","Dig deep underground or dive deep underwater!")
 L["fenrir.0"]=("해를 삼키는 입 — 아홉 아가리","이빨 사이 흰 원 안으로!","The Sun-Swallowing Maw — Nine Jaws","Get inside a white circle between the teeth!")
 L["hel.0"]=("죽음 선고 — 산 자의 몸 반쪽","흰 원 안으로! 하녀 강글로트를 쓰러뜨리면 멈춘다","Death Sentence — Half of the Living","Get inside a white circle! Slay the maid Ganglöt to stop it")

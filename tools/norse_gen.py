@@ -100,9 +100,6 @@ LANG = {
     "tooltip.animalfolklore.muspel_ember.1": ("화로 연료로 쓸 수 있다 (석탄과 같음)", "Burns as furnace fuel (same as coal)"),
     "item.animalfolklore.hel_bone": ("망자의 푸른 뼛조각", "Blue Bone of the Dead"),
     "tooltip.animalfolklore.hel_bone.0": ("헬의 나라의 냉기가 스며 푸르스름한 뼈", "A bone tinged blue by the cold of Hel's realm"),
-    "message.animalfolklore.dvergr.gift": ("드베르그가 무언가를 벼려 건넨다", "The dvergr forges something and hands it over"),
-    "message.animalfolklore.dvergr.busy": ("드베르그가 아직 망치질 중이다", "The dvergr is still hammering"),
-    "message.animalfolklore.dvergr.more": ("드베르그가 손가락 넷을 펴 보인다 (주괴 4개)", "The dvergr holds up four fingers (4 ingots)"),
 }
 
 

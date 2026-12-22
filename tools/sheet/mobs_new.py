@@ -132,8 +132,10 @@ M2 = {
  "qalupalik": ("적대", "이누이트 (얼음 아래 바다의 노파)", "-", "물속 호흡·헤엄",
     "허밍으로 16블록 안 상대를 4초마다 조금씩 끌어당김 / 맞으면 속박 2초, 5블록 안에 물이 있으면 물 쪽으로 끌려감", "속박", "물가에서 떨어져 싸우기"),
  # ---------------------------------------------------------------- 북유럽 12종
- "dvergr": ("중립", "북유럽 (신들의 보물을 벼린 난쟁이 대장장이)", "-", "불에 타지 않음",
-    "광석을 두드림 / 철 주괴 4개 또는 금 주괴 4개를 건네면 보상을 줌(한 번 받으면 30초 쉼) / 맞으면 망치로 반격", "", "-"),
+ "dvergr": ("중립", "북유럽 (신들의 보물을 벼린 난쟁이 대장장이)", "네더 지하의 대장장이 마을(소형 7명·중형 약 13명·대형 약 26명)에 살고, 혼자 떠도는 이도 있음", "불에 타지 않음",
+    "우클릭하면 거래창(재고 무제한): 오리할콘 = 철 64 + 금 32 + 다이아 8 + 네더 석영 64, 아다만타이트 = 구리 128 + 금 32 + 다이아 8 + 청금석 64 / 장비 제작 의뢰: 철·금·구리·다이아 장비와 설화 장비 전부를 제작법 재료 그대로 받고 30레벨 수준의 무작위 마법을 붙여 줌 / 마을 상자·금속 블록에서 철·구리 16개, 금 8개, 그 밖은 1개 이상 가져가면 그 사람에게 마을 전체가 적대 (거래 거절) / 그 마을의 파프니르가 쓰러지면 적대가 풀리고 더는 절도로 치지 않음 / 맞으면 망치로 반격", "", "-"),
+ "fafnir": ("적대", "북유럽 (저주받은 황금을 차지하고 용이 된 자)", "드베르그 마을 맨 윗단 뒤 통로 끝의 보물 굴에 한 마리 (다시 나오지 않음, 굴에서 40블록 넘게 떠나지 않음)", "불에 타지 않음",
+    "앞쪽 9블록 독 숨결 12 + 독 II 5초 (6초마다) / 꼬리 휩쓸기 둘레 5블록 12 + 밀침 (8초마다) / 안드바리의 저주: 24블록 안에서 금을 지닌 사람에게 금 16개마다 한 겹(4겹까지) 겹마다 피해 2 + 나약함·구속 5초 (12초마다) / 1.2초 웅크렸다가 몸통 돌진 36 + 크게 밀침 / 체력 30% 발악 '저주받은 황금': 10초 뒤 금을 지닌 사람은 죽음", "독, 나약함, 구속", "싸우기 전에 금을 두고 오기, 발악 때 금 버리기, 돌진은 옆으로"),
  "muspel_minion": ("적대", "북유럽 (무스펠헤임 불의 거인 졸개)", "-", "불에 타지 않음",
     "4초마다 3~10블록 상대에게 불붙은 몸으로 돌진 / 맞으면 불 5초", "불붙음", "물, 화염 저항"),
  "hel_dead": ("적대", "북유럽 (헬의 나라로 간 반쯤 썩은 시체)", "나글파르 근처도 걸어 다님", "",
@@ -228,7 +230,7 @@ EN2 = {"svadilfari": "Svaðilfari", "goinn": "Góinn", "moinn": "Móinn", "grafv
        "utturi": "Utturi", "baekdaek": "Baekdaek", "jeoseung_saja": "Jeoseung Saja", "minotaur": "Minotaur", "olgoi_khorkhoi": "Olgoi-Khorkhoi", "amarok": "Amarok", "garm": "Garm",
        "karakasa": "Karakasa", "kamaitachi": "Kamaitachi", "sunakake_baba": "Sunakake-baba", "ovinnik": "Ovinnik", "kikimora": "Kikimora", "upir": "Upir", "kobold": "Kobold",
        "brownie": "Brownie", "leprechaun": "Leprechaun", "saci": "Saci", "korpokkur": "Korpokkur", "alux": "Alux", "tokoloshe": "Tokoloshe", "krasue": "Krasue", "qalupalik": "Qalupalik",
-       "dvergr": "Dvergr", "muspel_minion": "Muspel Minion", "hel_dead": "Hel's Dead", "jormungandr": "Jormungandr", "surtr": "Surtr", "fenrir": "Fenrir", "hel": "Hel", "ganglot": "Ganglöt", "ganglati": "Ganglati", "hel_warrior": "Dead Warrior of Hel", "hrymr": "Hrymr", "modgudr": "Móðguðr", "hel_demon": "Demon of Hel",
+       "dvergr": "Dvergr", "muspel_minion": "Muspel Minion", "hel_dead": "Hel's Dead", "jormungandr": "Jormungandr", "surtr": "Surtr", "fafnir": "Fafnir", "fenrir": "Fenrir", "hel": "Hel", "ganglot": "Ganglöt", "ganglati": "Ganglati", "hel_warrior": "Dead Warrior of Hel", "hrymr": "Hrymr", "modgudr": "Móðguðr", "hel_demon": "Demon of Hel",
        "kraken": "Kraken", "imugi": "Imugi", "divine_dragon": "Divine Dragon", "caleuche": "Caleuche", "ghost_sailor": "Ghost Sailor", "dead_captain": "Dead Captain", "nidhogg": "Nidhogg", "loki": "Loki", "thor": "Thor", "odin": "Odin", "sleipnir": "Sleipnir"}
 
 ORDER2 = list(M2)
@@ -272,12 +274,14 @@ def tier_row(root, mid, e, gmap):
     tier = gmap.get(mid, "일반급")
     xp = e.get("xp") if e.get("xp") is not None else e.get("xpr")
     if xp is None:
-        xp = 200 if mid in ("jormungandr", "surtr", "fenrir", "hel", "nidhogg", "loki", "thor", "odin", "sleipnir") else (5 if e["cat"] == "MONSTER" else 0)
+        xp = 200 if mid in ("fafnir", "jormungandr", "surtr", "fenrir", "hel", "nidhogg", "loki", "thor", "odin", "sleipnir") else (5 if e["cat"] == "MONSTER" else 0)
     return (tier, t[0], t[1], spawn_text(root, mid, t[2]), t[3], t[4], t[5], t[6], xp)
 
 # ---------------------------------------------------------------- 아이템 설명 보충 (정리표 '아이템' 시트에 없던 것)
 # id: (분류, 착용 칸/쓰임, 얻는 곳, 효과·능력치)
 IT2 = {
+ "orichalcum_ingot": ("신화 금속", "", "드베르그 교환 / 마을 상자 0.5% / 파프니르 (2~3)", "광맥 없음. 쓰임은 앞으로 더할 예정"),
+ "adamantite_ingot": ("신화 금속", "", "드베르그 교환 / 마을 상자 1% / 파프니르 (2~3)", "광맥 없음. 쓰임은 앞으로 더할 예정"),
  "baekrok_velvet": ("음식 (보약)", "먹기", "길들인 백록이 10~20분마다 떨어뜨림", "재생 II 10초, 배불러도 먹음, 영양 2"),
  "dodo_egg": ("재료 (알)", "익히기", "도도가 5~10분마다 낳음", "화로·훈연기·모닥불에 익히면 삶은 도도 알. c:eggs 태그"),
  "boiled_dodo_egg": ("음식", "먹기", "도도 알을 익힘", "영양 5"),
