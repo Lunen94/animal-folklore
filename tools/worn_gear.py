@@ -27,8 +27,13 @@ WORN = {
     "dead_captain": {"dead_captain_hat": "helmet", "dead_captain_coat": "chestplate", "dead_captain_trousers": "leggings", "dead_captain_boots": "boots"},
     "ghost_sailor": {"ghost_sailor_cap": "helmet", "ghost_sailor_shirt": "chestplate", "ghost_sailor_trousers": "leggings", "ghost_sailor_boots": "boots"},
     "nurikabe": {"nurikabe_helmet": "helmet"}, "mermaid_scale": {"mermaid_scale_leggings": "leggings"},
+    "odin": {"odin_helm": "helmet", "odin_cloak": "chestplate"}, "dokkaebi_gamtu": {"dokkaebi_gamtu": "helmet"},
+    # 장신구 겉옷: 장신구 칸이라 WornGear 표에는 아이템이 없고 CraftWearLayer 가 이름으로 부른다
+    "mammoth_bone_armor": {}, "crimson_white_fur_coat": {}, "amarok_claw_gloves": {}, "light_white_tiger_belt": {}, "black_wave_silk_cape": {},
 }
-GROUPS = {"helmet": ("helm",), "chestplate": ("chest", "rarm", "larm"), "leggings": ("belt", "rgreave", "lgreave"), "boots": ("rboot", "lboot")}
+EXTRA = {"mammoth_bone_armor": "chestplate", "crimson_white_fur_coat": "chestplate", "amarok_claw_gloves": "gloves", "light_white_tiger_belt": "chestplate", "black_wave_silk_cape": "chestplate",
+         "shadow_cloak": "chestplate", "taowu_tusk_mask": "mask", "fungal_hat": "mask", "sapsal_armor": "chestplate", "redcap_boots": "boots", "saci_cap": "mask"}
+GROUPS = {"gloves": ("rarm", "larm"), "mask": ("helm",), "helmet": ("helm",), "chestplate": ("chest", "rarm", "larm"), "leggings": ("belt", "rgreave", "lgreave"), "boots": ("rboot", "lboot")}
 
 
 def wings(gold):
@@ -41,7 +46,7 @@ def wings(gold):
 
 
 def icon(item, s, piece):
-    cubes = AR.DESIGNS[s]()
+    cubes = (AR.DESIGNS.get(s) or AR.ICONS_ONLY[s])()
     if "winged" in item: cubes = cubes + wings(s == "qilin_divine")
     cubes = AR.mirror_arm(AR.mirror_x(cubes))
     for c in cubes: c.exact = s in AR.EXACT
@@ -49,7 +54,7 @@ def icon(item, s, piece):
     sel = [(c, u) for c, u in zip(cubes, uvs) if c.group in GROUPS[piece]]
     gap = {"leggings": 3.3, "boots": 4.6}.get(piece, 1.9)
     old = dict(AR.PARTS); AR.PARTS["right_leg"], AR.PARTS["left_leg"] = (-gap, 12, 0), (gap, 12, 0)
-    img = AR.render(s, [c for c, _ in sel], [u for _, u in sel], tex, {"helmet": 0.62, "boots": 0.45}.get(piece, 0.25), {"right_arm": (0, 0, 0.14), "left_arm": (0, 0, -0.14)})
+    img = AR.render(s, [c for c, _ in sel], [u for _, u in sel], tex, {"helmet": 0.62, "boots": 0.45, "mask": 0.35}.get(piece, 0.25), {"right_arm": (0, 0.0 if piece != "gloves" else -1.1, 0.14), "left_arm": (0, 0 if piece != "gloves" else 1.1, -0.14)})
     AR.PARTS.update(old)
     bg = img.getpixel((0, 0)); img.putdata([(0, 0, 0, 0) if p == bg else p for p in img.getdata()])
     img = img.crop(img.getbbox()); side = max(img.size)
@@ -79,7 +84,7 @@ def java():
          "    @SuppressWarnings(\"unchecked\")\n    static final Supplier<LayerDefinition>[] MODELS = new Supplier[] {"]
     L += [f"            (Supplier<LayerDefinition>) BeastArmorModels::{fn(n)}," for n in names] + ["    };\n", "    private static final String[][] ITEMS = {"]
     L += ["            {" + ", ".join(f'"{i}"' for i in WORN[n]) + "}," for n in names] + ["    };\n",
-         "    private static Map<Item, Integer> map;\n",
+         "    /** 장신구 겉옷 (장비 칸 아이템 없음). */\n    static boolean isAccessory(int set) {\n        return ITEMS[set].length == 0;\n    }\n", "    private static Map<Item, Integer> map;\n",
          "    /** 이 아이템을 그리는 모델 번호, 없으면 -1. */\n    public static int of(ItemStack stack) {\n        if (stack.isEmpty()) return -1;\n        if (map == null) {\n            Map<Item, Integer> m = new IdentityHashMap<>();\n            for (int s = 0; s < ITEMS.length; s++) for (String id : ITEMS[s]) m.put(BuiltInRegistries.ITEM.getValue(AnimalFolklore.id(id)), s);\n            map = m;\n        }\n        return map.getOrDefault(stack.getItem(), -1);\n    }\n}"]
     open(os.path.join(os.path.dirname(AR.JAVA), "WornGear.java"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
@@ -101,3 +106,4 @@ if __name__ == "__main__":
     if "--models" not in sys.argv:
         for s, items in WORN.items():
             for item, piece in items.items(): save_item(item, icon(item, s, piece))
+        for item, piece in EXTRA.items(): icon(item, item, piece).save(os.path.join(A, "textures/item", item + ".png"))   # 모델·정의 파일은 그대로

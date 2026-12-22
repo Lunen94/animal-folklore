@@ -2,10 +2,7 @@ package com.example.animalfolklore.gear.client;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.core.Rotations;
-import net.minecraft.util.Mth;
 
 /** 신수 갑주 입체 모델: 머리·몸통·팔·다리 아래에 칸별 묶음(helm·chest·belt·arm·greave·boot)이 달려 있다. */
 public class BeastArmorModel extends HumanoidModel<HumanoidRenderState> {
@@ -13,10 +10,13 @@ public class BeastArmorModel extends HumanoidModel<HumanoidRenderState> {
 
     /** WornGear 의 세트 번호. */
     private final int set;
+    private final boolean accessory, cape;
 
     public BeastArmorModel(ModelPart root, int set) {
         super(root);
         this.set = set;
+        this.accessory = set >= 0 && WornGear.isAccessory(set);
+        this.cape = this.accessory && WornGear.SETS[set].endsWith("_cape");
         this.helm = this.head.getChild("helm");
         this.chest = this.body.getChild("chest");
         this.belt = this.body.getChild("belt");
@@ -35,22 +35,14 @@ public class BeastArmorModel extends HumanoidModel<HumanoidRenderState> {
     @Override
     public void setupAnim(HumanoidRenderState state) {
         super.setupAnim(state);
-        if (state instanceof ArmorStandRenderState stand) {   // 갑옷 거치대는 정해 둔 자세 그대로
-            turn(this.head, stand.headPose);
-            turn(this.body, stand.bodyPose);
-            turn(this.leftArm, stand.leftArmPose);
-            turn(this.rightArm, stand.rightArmPose);
-            turn(this.leftLeg, stand.leftLegPose);
-            turn(this.rightLeg, stand.rightLegPose);
+        if (this.accessory) {   // 장신구 겉옷은 모델 전체를 그린다. 망토는 걸을 때 뒤로 날린다
+            this.setAllVisible(true);
+            this.hat.visible = false;
+            if (this.cape) this.chest.xRot = Math.min(0.75f, state.walkAnimationSpeed * 0.9f);
+            return;
         }
         show(WornGear.of(state.headEquipment) == this.set, WornGear.of(state.chestEquipment) == this.set,
                 WornGear.of(state.legsEquipment) == this.set, WornGear.of(state.feetEquipment) == this.set);
-    }
-
-    private static void turn(ModelPart part, Rotations r) {
-        part.xRot = Mth.DEG_TO_RAD * r.x();
-        part.yRot = Mth.DEG_TO_RAD * r.y();
-        part.zRot = Mth.DEG_TO_RAD * r.z();
     }
 
     /** 입은 칸만 보이게. */

@@ -3,6 +3,8 @@
 # 무기 좌표: 세운 상태 (아래 자루 → 위 머리), 손잡이 = (8, 1.6, 8). 통째로 z축 -45° 돌려 바닐라 검 그림처럼 오른쪽 위를 향하게 한다.
 # 활: 활대가 세로(y), 볼록한 쪽이 +x, 통째로 +45° 돌려 바닐라 활 그림과 같은 방향.
 import os, sys, json, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import weapon3d_designs as W2
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -24,20 +26,30 @@ COL = {
     "ori": C("aab6d6"), "ori_l": C("eef1fa"), "ori_d": C("5f76a4"), "fbone": C("dcdcd2"), "fbone_l": C("d6e8f0"), "fbone_d": C("a8c0ce"), "ice": C("bfe2f6"), "fgrip": C("46302a"), "fgrip_d": C("2e1f1c"),
 }
 KEYS = list(COL)
-TEXW = 32   # 32×32 팔레트 그림: 칸마다 한 색 (모델 UV 16 단위 → 칸 하나 = 0.5)
+TEXW, TEXH = 256, 128   # 색마다 8×8 칸: 얼룩과 결이 있어 면이 밋밋하지 않다 (2026-12-23)
+
+def _n(i, j, k):
+    v = (i * 374761393 + j * 668265263 + k * 1274126177) & 0xffffffff
+    v = ((v ^ (v >> 13)) * 1274126177) & 0xffffffff
+    return ((v ^ (v >> 16)) & 0xffff) / 65535.0
 
 def palette():
-    img = Image.new("RGBA", (TEXW, TEXW), (0, 0, 0, 0))
+    img = Image.new("RGBA", (TEXW, TEXH), (0, 0, 0, 0))
     for k, name in enumerate(KEYS):
-        x, y = (k % 16) * 2, (k // 16) * 2
-        for dx in range(2):
-            for dy in range(2): img.putpixel((x + dx, y + dy), COL[name])
+        x, y = (k % 32) * 8, (k // 32) * 8
+        for dx in range(8):
+            for dy in range(8):
+                m = 1.0 + 0.20 * (_n(dx, dy, k) - 0.5) + (0.05 if (dx + dy) % 5 == 0 else 0)
+                img.putpixel((x + dx, y + dy), tuple(max(0, min(255, int(v * m))) for v in COL[name][:3]) + (255,))
     return img
 
-def uv(name):
-    k = KEYS.index(name); x, y = (k % 16) * 2, (k // 16) * 2
-    s = 16 / TEXW
-    return [(x + 0.5) * s, (y + 0.5) * s, (x + 1.5) * s, (y + 1.5) * s]
+def uv(name, w=1, h=1, seed=0):
+    """면 크기(칸)에 맞춰 색 칸에서 잘라 쓴다: 1 단위 ≈ 1 텍셀."""
+    k = KEYS.index(name)
+    if k >= 32 * (TEXH // 8): raise SystemExit("팔레트 자리 모자람")
+    w, h = max(1, min(8, round(w))), max(1, min(8, round(h)))
+    x = (k % 32) * 8 + int(_n(seed, 1, k) * (8 - w + 0.999)); y = (k // 32) * 8 + int(_n(seed, 2, k) * (8 - h + 0.999))
+    return [x * 16 / TEXW, y * 16 / TEXH, (x + w) * 16 / TEXW, (y + h) * 16 / TEXH]
 
 class Box:
     def __init__(self, x, y, z, w, h, d, col, rot=0.0, pivot=None, top=None):
@@ -188,7 +200,12 @@ def tiger_claws():
           Box(4.4, 4.0, 6.6, 0.4, 0.5, 2.8, "ink"),                                                    # 입
           Box(4.5, 0.9, 5.8, 0.3, 0.5, 1.2, "ink"), Box(4.5, 0.9, 9.0, 0.3, 0.5, 1.2, "ink"),          # 이마 줄
           Box(4.3, 0.2, 5.6, 1.0, 1.0, 1.0, "white"), Box(4.3, 0.2, 9.4, 1.0, 1.0, 1.0, "white")]       # 귀
-    L += [B(8, 5.6, 8, 5.4, 1.0, 5.4, "steel")]                                        # 은 손마디
+    c = W2.col
+    for q in range(3):                                                                 # 털 손목 결 · 손등 호피 줄 (2026-12-23)
+        for z in (5.0, 7.0, 9.0, 10.8): L.append(Box(4.4 + (q % 2) * .1, -3.6 + q * .5, z - .5 + q * .3, 7.2, .9, .8, c(("d4cecc", "f8f6f4", "e8e4e0")[q])))
+        L.append(Box(4.55, 1.9 + q * 1.0, 5.6, .3, .45, .9 + .2 * (q % 2), "ink")); L.append(Box(4.55, 1.9 + q * 1.0, 9.5 - .2 * (q % 2), .3, .45, .9, "ink"))
+    L += [Box(4.4, 2.4, 7.2, .5, 1.4, 1.6, "white_d"), Box(5.2, .8, 5.3, 5.6, 4.4, .3, c("3a3840")), Box(5.2, .8, 10.4, 5.6, 4.4, .3, c("3a3840")), B(8, -.2, 8, 5.6, .8, 5.6, "steel_d")]
+    L += [B(8, 5.6, 8, 5.4, 1.0, 5.4, "steel")] + [Box(5.0, 5.4, z - .6, 6, 1.5, 1.2, "steel_d") for z in (6.3, 8.0, 9.7)]    # 은 손마디
     for z in (6.3, 8.0, 9.7):                                                          # 갈고리 발톱: 곧게 → 손바닥 쪽(+x)으로 휨
         L.append(Box(7.2, 6.6, z - 0.45, 0.9, 5.0, 0.9, "steel"))
         L.append(Box(7.25, 11.4, z - 0.4, 0.8, 3.4, 0.8, "steel_d", rot=-22.5, pivot=(7.65, 11.4, z)))
@@ -314,6 +331,8 @@ def frozen_war_mace():
 WEAPONS = {"imugi_spear": imugi_spear, "frozen_war_mace": frozen_war_mace, "qilin_staff": qilin_staff, "azure_dragon_staff": dragon_staff, "black_tortoise_hammer": tortoise_hammer,
            "white_tiger_claws": tiger_claws}
 
+W2.register(globals())   # 2026-12-23: 납작하던 무기들
+
 # ---------------------------------------------------------------- JSON (통째 회전과 상자 회전을 하나로 합침)
 def compose(box, total_angle, origin):
     """상자 하나: 자기 pivot 기준 box.rot 만큼 돈 뒤 origin 기준 total_angle 만큼 → z축 회전 하나 (각 = 합, 중심 = 고정점)."""
@@ -357,7 +376,9 @@ def elements(boxes, total, origin=(8, 8, 8)):
             f = [round(f[0] + org[1], 3), round(f[1] + org[2], 3), f[2]]; t = [round(t[0] + org[1], 3), round(t[1] + org[2], 3), t[2]]
         for v in f + t:
             if not -16 <= v <= 32: raise SystemExit(f"범위 밖 {v}")
-        e = {"from": f, "to": t, "faces": {d: {"uv": uv(b.col), "texture": "#0"} for d in ("north", "east", "south", "west", "up", "down")}}
+        e = {"from": f, "to": t, "_c": b.col}
+        W_, H_, D_ = b.t[0] - b.f[0], b.t[1] - b.f[1], b.t[2] - b.f[2]
+        e["faces"] = {d: {"uv": uv(b.col, a1, a2, len(out) * 7 + q), "texture": "#0"} for q, (d, a1, a2) in enumerate((("north", W_, H_), ("east", D_, H_), ("south", W_, H_), ("west", D_, H_), ("up", W_, D_), ("down", W_, D_)))}
         if ang != 0 and org[0] != "shift": e["rotation"] = {"angle": ang, "axis": "z", "origin": [round(org[0], 3), round(org[1], 3), round(org[2], 3)]}
         out.append(e)
     return out
@@ -383,7 +404,7 @@ def wjson(path, obj):
 def model3d(name, boxes, total, display):
     wjson(os.path.join(A, "models/item", name + "_3d.json"),
           {"textures": {"0": f"{NS}:item/beast_weapon_palette", "particle": f"{NS}:item/{name.split('_3d')[0].replace('_pulling_0','').replace('_pulling_1','').replace('_pulling_2','')}"},
-           "elements": elements(boxes, total), "display": display})
+           "elements": [{k: v for k, v in e.items() if k != "_c"} for e in elements(boxes, total)], "display": display})
 
 def icon_model(name, tex):
     wjson(os.path.join(A, "models/item", name + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{tex}"}})
@@ -422,16 +443,14 @@ def write():
     icon_model("four_guardian_sword", "four_guardian_sword")
     item_def("four_guardian_sword", {"type": "minecraft:model", "model": f"{NS}:item/four_guardian_sword_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
-    model3d("vermilion_bow", hand_bow(None), -45.0, BOW)
-    for k in range(3): model3d(f"vermilion_bow_pulling_{k}", hand_bow(k), -45.0, BOW)
-    icon_model("vermilion_bow", "vermilion_bow")
-    pulled = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
-              "entries": [{"threshold": 0.65, "model": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_1_3d"}},
-                          {"threshold": 0.9, "model": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_2_3d"}}],
-              "fallback": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_pulling_0_3d"}}
-    hand = {"type": "minecraft:condition", "property": "minecraft:using_item",
-            "on_true": pulled, "on_false": {"type": "minecraft:model", "model": f"{NS}:item/vermilion_bow_3d"}}
-    item_def("vermilion_bow", hand)
+    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow)):
+        model3d(nm, mirror(f(None)), -45.0, BOW)
+        for k in range(3): model3d(f"{nm}_pulling_{k}", mirror(f(k)), -45.0, BOW)
+        icon_model(nm, nm)
+        m = lambda x: {"type": "minecraft:model", "model": f"{NS}:item/{nm}{x}_3d"}
+        pulled = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
+                  "entries": [{"threshold": 0.65, "model": m("_pulling_1")}, {"threshold": 0.9, "model": m("_pulling_2")}], "fallback": m("_pulling_0")}
+        item_def(nm, {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": pulled, "on_false": m("")})
 
 # ---------------------------------------------------------------- 미리보기 (앞에서 본 모습, 회전 적용)
 def preview(path):
@@ -445,7 +464,7 @@ def preview(path):
         for e in elements(boxes, total):
             f, t = e["from"], e["to"]
             rot = e.get("rotation")
-            col = COL[[k for k in KEYS if uv(k) == e["faces"]["north"]["uv"]][0]]
+            col = COL[e["_c"]]
             corners = [(x, y, z) for x in (f[0], t[0]) for y in (f[1], t[1]) for z in (f[2], t[2])]
             def tr(p):
                 x, y, z = p
@@ -481,9 +500,13 @@ def preview(path):
         return Image.fromarray(cb, "RGBA")
     if path == "ICONS":
         out = {}
-        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None))]:
+        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None))]:
             yaw = 1.3 if name == "white_tiger_claws" else 0.0001     # 클로: 손등 호랑이 얼굴이 보이게
-            img = draw(fn(), 45.0 if name == "vermilion_bow" else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
+            bx = fn()
+            if name.endswith("_bow"):   # 가는 활시위가 줄이면서 사라지지 않게 그림에서만 굵게
+                for b in bx:
+                    if b.t[0] - b.f[0] < 0.35 and b.t[1] - b.f[1] > 8: b.f = (b.f[0] - 0.3, b.f[1], b.f[2]); b.t = (b.t[0] + 0.3, b.t[1], b.t[2])
+            img = draw(bx, 45.0 if name.endswith("_bow") else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
             bb = img.getbbox(); img = img.crop(bb)
             side = max(img.width, img.height); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
             small = sq.resize((30, 30), Image.LANCZOS)
@@ -501,10 +524,10 @@ def preview(path):
             out[name] = ic
         return out
     for name, fn in WEAPONS.items(): tiles.append(draw(fn(), -45.0))
-    for st in (None, 0, 2): tiles.append(draw(bow(st), 45.0))
-    out = Image.new("RGBA", (sum(t.width for t in tiles), tiles[0].height))
-    x = 0
-    for t in tiles: out.paste(t, (x, 0)); x += t.width
+    for f in (bow, W2.celestial_bow):
+        for st in (None, 2): tiles.append(draw(f(st), 45.0))
+    out = Image.new("RGBA", (6 * tiles[0].width, (len(tiles) + 5) // 6 * tiles[0].height))
+    for q, t in enumerate(tiles): out.paste(t, (q % 6 * t.width, q // 6 * t.height))
     out.save(path)
 
 if __name__ == "__main__":

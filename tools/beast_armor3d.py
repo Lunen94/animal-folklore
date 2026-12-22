@@ -777,6 +777,7 @@ EXACT = {"imugi_metalhide", "frozen_orichalcum"}   # 소수 크기 상자의 무
 DESIGNS = {"qilin": qilin, "azure_dragon": azure_dragon, "black_tortoise": black_tortoise, "vermilion": vermilion, "white_tiger": white_tiger, "evo_guardian": evo_guardian,
            "imugi_metalhide": imugi_metalhide, "frozen_orichalcum": frozen_orichalcum}
 
+ICONS_ONLY = {}   # 아이콘 그림만 쓰는 모델
 import armor3d_designs
 armor3d_designs.register(globals())   # 2026-12-23: 모든 방어구를 새 재질·새 모델로 (옛 신수 5벌·진화 갑옷도 덮어씀)
 

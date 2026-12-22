@@ -730,12 +730,102 @@ def set_mermaid_scale():
     c += [side("rgreave", -2.8, -1.2, .4, 5.4, 7, fin(5), rz=.3, d=.8), side("rgreave", -2.8, 5.2, .6, 5, 5.4, fin(6), rz=.34, d=.8), side("rgreave", -3, 5, 1.6, 3, 3.6, fin(7, PK, PH), rz=.5, d=.7), Cube("rgreave", -2.9, 4.4, -2.9, 5.5, 1, 5.8, gold), Cube("rgreave", -1.1, 3.6, -3.6, 2.2, 2.2, 1, plate(PK, PH, C("9c5478"), 8)), Cube("rgreave", -2.9, 10, -2.9, 5.5, 1, 5.8, gold), hang("rgreave", 0, 6, 2.8, 4, 4.6, fin(8), rx=.3, d=.8)]
     return c
 
+# ================================================================= 장신구 겉옷·오딘 장비
+def set_mammoth_bone_armor():
+    H, D = C("8e4a26"), C("5a2c1a"); hide = leather(H, 1, C("d09050")); bn = lambda s: plate(C("e8cc98"), C("fff0c8"), C("b08c58"), s); f = lambda s, jag=1: fur([C("4e2a28"), C("3a1e1e"), C("5e3632")], s, jag); cord = solid(C("4a2616"))
+    c = [torso(hide, 1.05), arm(hide, -2, 6, 1.0)] + fringe("rarm", -4, -3, 2, 3, 3.6, 2.2, lambda s: f(s), .12, "FBRL", 1.2) + fringe("chest", -5, -3.1, 5, 3.1, 11.2, 2.2, lambda s: f(s + 5), .08, "FBRL", 1.2)
+    c += [Cube("chest", -1, 1.2, -4.6, 2, 9.4, 1.2, bn(2)), Cube("chest", -1.3, .6, -4.7, 2.6, 1.4, 1.3, bn(3))]
+    for q, y in enumerate((3, 5.7, 8.4)):
+        c += [S(Cube("chest", -4.2, -.8, -.5, 4.2, 1.7, 1.1, bn(4 + q), 0, pivot=(-.6, y + .4, -3.9), rot=(0, 0, .16), local=True)), S(Cube("chest", -1.8, y - .7, -4.55, .6, 2.2, 1.1, cord)), S(Cube("chest", -4.7, y - 1.4, -4.3, .6, 2, 1, cord)), Cube("chest", -1.6, -.3, -.5, 3.2, .6, 1.1, cord, 0, pivot=(0, y + .2, -4.8), rot=(0, 0, .7), local=True), Cube("chest", -1.6, -.3, -.5, 3.2, .6, 1.1, cord, 0, pivot=(0, y + .2, -4.8), rot=(0, 0, -.7), local=True),
+              S(Cube("chest", -4.4, y - .6, 2.9, 3.4, 1.7, 1, bn(8 + q)))]
+    c += [Cube("chest", -1, 1.4, 3, 2, 9.4, 1.2, bn(12)), S(Cube("chest", -5, -2, -3.8, 3, 2.2, 7.6, f(14, 0))), hang("chest", 0, -1.6, -3.7, 6, 2.8, f(15), rx=-.2, d=1.4), hang("chest", 0, -1.8, 3.5, 10, 3, f(16), rx=.24, d=1.5)]
+    c += [Cube("rarm", -5.4, -3.8, -3.6, 5.8, 2.6, 7.2, bn(17), 0, pivot=(0, -3, 0), rot=(0, 0, -.14)), Cube("rarm", -5.6, -1.2, -3.4, 4.8, 2.2, 6.8, bn(18), 0, pivot=(0, -1.2, 0), rot=(0, 0, -.06)), Cube("rarm", -3.6, -3.6, -3.9, .8, 4, 7.8, cord)]
+    return c
+
+def set_crimson_white_fur_coat():
+    K = [C("35303a"), C("28242c"), C("433c48")]; R = [C("7c1430"), C("94203c"), C("5e0e24")]; W = [C("ece6e0"), C("fbf7f2"), C("cfc6c0")]
+    m = lambda s: fur(R if rnd(s, 3, 1) < .42 else K, s, 3); c = [torso(fur(K, 1, 0), 1.0), arm(fur(K, 2, 0), -2, 7, 1.0)]
+    for r in range(5): c += ring("chest", -4.6, -3.1 - (4 - r) * .1, 4.6, 3.1 + (4 - r) * .1, 9.4 - r * 2.2, 3.4, 4.2, [m(r * 11 + q) for q in range(10)], .14, 4 if r % 2 else 3, 2, "FBRL" if r == 0 else "FB", .1)
+    for r in range(4): c += ring("rarm", -4.3, -3.1, 1.6, 3.1, 2.8 - r * 1.9, 3.4, 4.2, [m(r * 7 + 60 + q) for q in range(8)], .22 + r * .1, 2, 2, "FBR", .15)
+    w = lambda s: fur(W, s, 3, C("b4aaa8"))
+    c += [S(hang("chest", -3.2, -1.8, -4, 4.6, 6.6, w(1), rx=-.22, rz=-.42, d=1.6)), S(hang("chest", -1.6, 1.6, -4.4, 3, 4.4, w(2), rx=-.1, rz=-.25, d=1.2)), hang("chest", 0, -2, 3.7, 11, 5.6, w(3), rx=.36, d=1.6), S(Cube("chest", -5.2, -2.3, -3.9, 3.4, 2, 7.8, fur(W, 4, 0))), S(side("chest", -5, -1.6, 0, 7, 4.4, w(5), rz=.5, d=1.4)), Cube("chest", -1.3, 4.6, -5, 2.6, 1.1, 1, leather(C("3e2a22"), 1)), Cube("chest", -.6, 4.5, -5.3, 1.2, 1.3, .8, plate(C("a8a4a8"), C("d8d4d8"), C("6c686c")))]
+    return c
+
+def set_amarok_claw_gloves():
+    K = leather(C("453a4a"), 1); ST = plate(C("8a90a8"), C("d4daf0"), C("565c74"), 2); f = lambda s: fur([C("e4dedc"), C("d2cac8"), C("f2eeec")], s, 2, C("9c9296"))
+    c = [Cube("rarm", -3, 4, -2, 4, 6, 4, K, .7)]
+    c += fringe("rarm", -3.9, -2.9, 1.9, 2.9, 3.4, 3.4, lambda s: f(s), .3, "FBRL", 1.2) + fringe("rarm", -3.8, -2.8, 1.8, 2.8, 5.8, 2.4, lambda s: f(s + 5), .24, "FBRL", 1.1) + [Cube("rarm", -4, 5.3, -3, 6, .9, 6, leather(C("2a232f"), 3)), Cube("rarm", -4.4, 5.1, -.4, .8, 1.2, 1.2, gem(C("b0282c"))), Cube("rarm", -4.4, 5.1, .9, .8, 1.2, 1.2, gem(C("23888a")))]
+    for q in range(4):
+        z = -2.4 + q * 1.6; c += [Cube("rarm", -3.9, 8.4, z - .6, 1.6, 2.8, 1.2, plate(C("5a4c60"), C("7c6c84"), C("2a232f"), q)), Cube("rarm", -.6, 0, -.45, 1.1, 2.6, .9, ST, 0, pivot=(-3.2, 10.8, z), rot=(0, 0, -.1), local=True), Cube("rarm", -.45, 0, -.35, .9, 2.2, .7, plate(C("c4cce4"), C("ffffff"), C("8a90a8"), q), 0, pivot=(-2.9, 13.2, z), rot=(0, 0, -.55), local=True)]
+    return c
+
+def set_light_white_tiger_belt():
+    K = leather(C("3e3444"), 1); f = lambda s: fur([C("e4dedc"), C("d2cac8"), C("f2eeec")], s, 2, C("9c9296")); RB, TB = gem(C("b0282c")), gem(C("23888a"))
+    c = [Cube("chest", -5.1, 9.2, -3.2, 10.2, 2, 6.4, K), hang("chest", 0, 9, 3.3, 10.6, 4.4, f(1), rx=.2, d=1.1), side("chest", -5.2, 9, .2, 6, 4.4, f(2), rz=.22, d=1.1), side("chest", 5.2, 9, .2, 6, 4.4, f(3), rz=-.22, d=1.1), S(hang("chest", -3.9, 9, -3.4, 2.8, 4, f(4), rx=-.16, d=1.1))]
+    for q in range(3): c.append(S(Cube("chest", -2.7, 9 + q * .9, -4.2, .9, .9, .9, (RB, TB, RB)[q])))
+    return c + [Cube("chest", -1.1, 8.8, -4.5, 2.2, 2.2, 1.3, bone(1)), Cube("chest", -.8, 0, -.5, 1.6, 2.4, 1.1, bone(2), 0, pivot=(0, 10.8, -4), rot=(0, 0, .12), local=True), Cube("chest", -.5, 0, -.45, 1, 1.4, .9, bone(3), 0, pivot=(-.2, 13, -4), rot=(0, 0, .3), local=True), S(Cube("chest", -1.8, 10.6, -4, .8, 2.6, .8, plate(C("6a5e74"), C("8a7e96"), C("453a4a"))))]
+
+def set_black_wave_silk_cape():
+    N, D, G, W = C("2a2c4e"), C("191a32"), C("5470d0"), C("dcdcec"); k = lambda s, rag=2: silk(N, D, G, W, s, rag); T = plate(C("6c8a3c"), C("a4c464"), C("40581f"), 1)
+    c = [Cube("chest", -5.4, -1.6, -3.8, 10.8, 2, 8.4, silk(N, D, G, None, 1)), Cube("chest", -5.6, .2, -4, 11.2, .7, 8.8, solid(W)), S(hang("chest", -4.6, .4, -3.9, 2.4, 6, k(2, 1), rx=-.06, rz=.12, d=.8))]
+    c += [hang("chest", 0, -.8, 4.6, 6.4, 19, k(3), rx=.02, d=.9), S(hang("chest", -3.8, -.6, 4.4, 5, 18.4, k(5), rx=.03, ry=.25, rz=.07, d=.9)), S(hang("chest", -5.4, -.4, 3.4, 3, 16.8, k(8), rx=0, ry=.7, rz=.12, d=.9))]
+    return c + [Cube("chest", -1.4, -.6, -4.9, 2.8, 2.4, 1.2, hexes(C("6c8a3c"), C("a4c464"), C("40581f"), None, 1, 3, 2)), Cube("chest", -.6, -1.4, -4.7, 1.2, 1, .9, T), S(Cube("chest", -2.1, -.5, -4.6, .8, .7, .7, T)), S(Cube("chest", -2, 1.2, -4.6, .8, .7, .7, T))]
+
+def set_odin():
+    G, GH, GL = C("d8a838"), C("ffe08c"), C("8a621c"); B, BD = C("24386c"), C("142244"); gold = plate(G, GH, GL, 1); st = plate(C("4c5468"), C("7c86a0"), C("2a3040"), 2); stg = plate(C("4c5468"), C("7c86a0"), C("2a3040"), 3, G); rune = C("7cd8ff"); W = [C("d8d2c8"), C("f0ece4"), C("b4aca0")]
+    cl = lambda s, rag=0: cloth(B, BD, s, 4, G, C("1a2c58"), rag)
+    c = [skull(st, 1.0, (1, 6), (3, 7)), Cube("helm", -5.4, -6.6, -5.7, 10.8, 1.6, 11.2, gold), Cube("helm", -.9, -10.6, -5.6, 1.8, 2, 11, gold), Cube("helm", -.8, -8.8, -6, 1.6, 6.6, 1.1, gold), S(Cube("helm", -5.4, -5, -5.6, 2, 5.4, 1.4, stg)), Cube("helm", -4.4, -10, -4.4, 8.8, 1.4, 8.8, stg), Cube("helm", 1.2, -4.8, -5.7, 2.6, 2, .8, plate(C("2a2024"), C("4a3a40"), C("181014"))), S(Cube("helm", -4.6, -6.3, -6.1, .8, 1, .6, gem(rune)))]
+    # 황금 두 뿔 + 까마귀 깃
+    for (x, y, z, h, rx, rz, w) in ((-5, -7.6, -1, 3.6, 0, -1.25, 2), (-8, -9, -1, 3.8, -.1, -.6, 1.7), (-9.8, -12, -1.3, 3.4, -.2, -.1, 1.3), (-10, -15, -2, 2.4, -.3, .3, .9)): c.append(S(Cube("helm", -w / 2, -h, -w / 2, w, h, w, gold, 0, pivot=(x, y, z), rot=(rx, 0, rz), local=True)))
+    for q in range(3): c.append(S(side("helm", -5.6, -6.4 + q * 1.2, 1 + q * .8, 2.6, 6 - q * .6, feather(C("1c1e2a"), C("3c4460"), C("6474a0"), None, seed=q), rz=.35, rx=1.0)))
+    # 망토: 사슬 갑옷 위 푸른 망토, 털 어깨, 까마귀 두 마리 브로치
+    ch = lambda face, i, j, w, h: sh(C("8a92a8") if (i + j) % 2 else C("4c5468"), 1.05 - .15 * j / max(1, h - 1))
+    c += [torso(ch, .9), arm(ch, -2, 9, .85), Cube("chest", -4.9, 7.6, -3.3, 9.8, 1.6, 6.6, leather(C("4e3424"), 1, G)), Cube("chest", -1.3, 7.2, -3.9, 2.6, 2.4, 1, gold), Cube("chest", -.6, 7.8, -4.2, 1.2, 1.2, .7, gem(rune)), Cube("chest", -3, 1.4, -3.7, 6, 4.4, .9, art(["g....g", ".gccg.", "..cc..", ".gccg.", "g....g"], {"g": G, "c": rune}, st))]
+    f = lambda s, jag=3: fur(W, s, jag, C("8c8478")); c += [S(hang("chest", -3.6, -1.8, -4, 4.4, 4.8, f(1), rx=-.24, rz=-.2, d=1.6)), hang("chest", 0, -2, 4.6, 11, 5, f(3), rx=.3, d=1.6), S(Cube("chest", -5.2, -2.2, -3.9, 3.6, 1.9, 8.2, f(4, 0))), S(Cube("chest", -3.4, .6, -5.2, 1.9, 1.9, 1, gold)), S(Cube("chest", -2.8, 1.1, -5.5, .8, .8, .6, solid(C("1c1e2a")))), Cube("chest", -1.6, 1.3, -5, 3.2, .6, .6, gold)]
+    c += [hang("chest", 0, 0, 4, 10.4, 20.6, art(["bbbbbbbbbb", "bbbbggbbbb", "bbbgbbgbbb", "bbgbccbgbb", "bbbgbbgbbb", "bbgbggbgbb", "bbbbbbbbbb", "bbbgbbgbbb", "bbbbggbbbb", "bbbbbbbbbb", "bbbbbbbbbb", "bgbgbgbgbg", "gggggggggg"], {"g": G, "c": rune}, cl(5)), rx=.1, d=1), S(hang("chest", -5.2, .2, 2.8, 4.4, 19.6, cl(6), rx=.04, ry=.8, rz=.1, d=1))]
+    c += [Cube("rarm", -4.6, -4, -3.5, 6.2, 2.6, 7, f(8, 0))] + fringe("rarm", -4.4, -3.2, 1.4, 3.2, -2, 3.6, lambda s: f(s + 9), .4, "FBR", 1.3) + [Cube("rarm", -4.1, 5.6, -3.1, 6.2, 3.4, 6.2, stg), Cube("rarm", -4.5, 6.6, -.7, .8, 1.4, 1.4, gem(rune))]
+    return c
+
+def set_dokkaebi_gamtu():
+    # 도깨비감투: 말총 감투 + 도깨비불 + 뿔
+    K, KH, KD = C("2a2830"), C("4a4654"), C("141218"); hair = lambda face, i, j, w, h: sh(KH if (i + 2 * j) % 5 == 0 else K if (i - j) % 3 else KD, 1.08 - .16 * j / max(1, h - 1)); FI = C("5ce8ff")
+    c = [Cube("helm", -5.2, -8.4, -5.2, 10.4, 3.2, 10.4, hair), Cube("helm", -5.4, -5.4, -5.4, 10.8, 1.1, 10.8, plate(C("6a4a8c"), C("9a78c4"), C("3e2858"), 1)), Cube("helm", -4.4, -11, -4.2, 8.8, 2.8, 8.4, hair), Cube("helm", -4.8, -13.2, .4, 9.6, 5.2, 4.2, hair), Cube("helm", -5, -13.6, .2, 10, .8, 4.6, plate(C("6a4a8c"), C("9a78c4"), C("3e2858"), 2))]
+    c += [Cube("helm", -1.2, -7.6, -6, 2.4, 2.4, 1, plate(C("d8a838"), C("ffe08c"), C("8a621c"), 3)), Cube("helm", -.6, -7, -6.4, 1.2, 1.2, .8, gem(FI)), S(Cube("helm", -.9, -3, -.9, 1.8, 3, 1.8, plate(C("c8683c"), C("f0a068"), C("7c3418"), 4), 0, pivot=(-3, -10.6, -2.6), rot=(-.2, 0, -.3), local=True)), S(Cube("helm", -.5, -2, -.5, 1, 2, 1, bone(1), 0, pivot=(-3.8, -13.2, -2.1), rot=(-.1, 0, 0), local=True))]
+    return c + [S(Cube("helm", -7.6, -12, -1, 1.4, 1.8, 1.4, solid(FI))), S(Cube("helm", -7.3, -13.4, -.7, .8, 1.4, .8, solid(C("c8f8ff")))), S(hang("helm", -5.6, -4.6, -1, 1, 5, solid(C("6a4a8c")), rz=.06))]
+
+# ---- 그림(아이콘)만 쓰는 장신구
+def ico_shadow_cloak():
+    K, D, P = C("2c2440"), C("16101f"), C("8a5cd8"); k = lambda s, rag=4: silk(K, D, C("4c3a78"), None, s, rag)
+    return [Cube("chest", -4.4, -7, -3.6, 8.8, 6.6, 8, silk(K, D, C("4c3a78"), None, 1), front=lambda face, i, j, w, h: "none" if face == "north" and 2 <= i <= w - 3 and j >= 2 else None), Cube("chest", -3, -8.4, -2.6, 6, 1.6, 6, silk(K, D, P, None, 2)), Cube("chest", -2.6, -5, 2.4, 5.2, 5, .6, solid(C("0a0710"))), S(Cube("chest", -1.9, -3.6, 1.6, 1.1, .8, .6, solid(C("c89cff")))),
+            Cube("chest", -5.6, -.8, -4, 11.2, 2.4, 8.4, silk(K, D, C("4c3a78"), None, 3)), S(hang("chest", -3.6, 1.2, -4, 5, 16.4, k(4), rx=-.05, rz=.1, d=1)), hang("chest", 0, 1.2, 3.6, 10, 17, k(6), rx=.08, d=1), S(side("chest", -5.4, 1.2, 0, 7, 16, k(7), rz=.2, d=1)), Cube("chest", -1.1, -.4, -5, 2.2, 2.2, 1.1, gem(P)), S(Cube("chest", -2.4, 0, -4.6, 1.4, .9, .8, plate(C("8a86a0"), C("c4c0d8"), C("56526c"))))]
+def ico_taowu_tusk_mask():
+    O, H, L = C("a8562a"), C("d07c40"), C("6a3218"); p = lambda s: plate(O, H, L, s); bn = bone; r = solid(C("ff3a24"))
+    return [Cube("helm", -4.6, -8, -5, 9.2, 9, 2, p(1)), Cube("helm", -5, -9.6, -5.4, 10, 2.4, 2.4, fur([C("4a2a1c"), C("33201a"), C("6a4028")], 2, 0)), S(Cube("helm", -4.4, -.7, -.6, 3.8, 1.5, 1.2, plate(L, O, C("3e1c10"), 3), 0, pivot=(-.4, -5.4, -5.4), rot=(0, 0, .3), local=True)), S(Cube("helm", -3.3, -4.6, -5.3, 1.9, 1, .5, r)), Cube("helm", -1.4, -4.6, -6.4, 2.8, 3, 1.6, p(4)), S(Cube("helm", -1, -2.6, -6.7, .7, .7, .5, solid(C("2a120a")))), Cube("helm", -3.4, -1, -5.4, 6.8, 1.4, .6, solid(C("2a120a"))),
+            S(Cube("helm", -.7, -5, -.7, 1.4, 5, 1.4, bn(1), 0, pivot=(-3.4, .4, -5.6), rot=(-.2, 0, -.25), local=True)), S(Cube("helm", -.5, -2.6, -.5, 1, 2.6, 1, bn(2), 0, pivot=(-4.6, -4.2, -4.8), rot=(-.2, 0, .3), local=True)), S(Cube("helm", -1.2, -.4, -5.8, .8, 1.4, .8, bn(3))), S(Cube("helm", -1, -3.6, -.8, 2, 3.6, 1.6, p(5), 0, pivot=(-3.6, -9, -4.2), rot=(0, 0, -.4), local=True)), S(side("helm", -4.8, -8, -3.6, 2, 8, fur([C("4a2a1c"), C("33201a"), C("6a4028")], 6, 3), rz=.2)), S(Cube("helm", -4.4, -3.2, -5.4, 1.2, .6, .5, solid(C("f0d090"))))]
+def ico_fungal_hat():
+    R, RH, RD = C("c42a24"), C("ec5a48"), C("7c1414"); cap = plate(R, RH, RD, 1); wt = solid(C("fff4e4")); g1 = lambda face, i, j, w, h: sh(C("e8d4b0") if i % 2 else C("c4a880"), 1)
+    c = [Cube("helm", -7, -6.6, -7, 14, 2.6, 14, cap), Cube("helm", -6, -9, -6, 12, 2.6, 12, cap), Cube("helm", -4.4, -10.8, -4.4, 8.8, 2, 8.8, cap), Cube("helm", -2.4, -11.8, -2.4, 4.8, 1.2, 4.8, plate(RH, C("ff8c78"), R, 2)), Cube("helm", -6.4, -4.2, -6.4, 12.8, .9, 12.8, g1), Cube("helm", -3.4, -3.6, -3.4, 6.8, 3.4, 6.8, plate(C("f0e2c4"), C("fff8e4"), C("b89c70"), 3)), hang("helm", 0, -3.4, -3.8, 8, 2, fur([C("fff4e4"), C("e4d0b0")], 4, 1), rx=-.3, d=.8)]
+    for x, y, z, s in ((-3.4, -8.4, -6.5, 2.2), (2.6, -7.6, -6.6, 1.8), (-5.2, -6, -7.4, 1.6), (4.4, -6, -7.4, 1.8), (0, -10.6, -4.9, 1.8), (-7.4, -6.2, -2, 2), (-6.4, -8.6, 2, 2), (-2, -12, -1.4, 2)): c.append(Cube("helm", x, y, z, s, s * .8, s, wt))
+    return c + [Cube("helm", 4.4, -4, -5.2, 1.6, 3, 1.6, plate(C("e8b040"), C("ffd878"), C("9a6418"), 5)), Cube("helm", 3.8, -5, -5.8, 2.8, 1.4, 2.8, plate(C("e88a28"), C("ffb858"), C("9a5010"), 6))]
+def ico_sapsal_armor():
+    T, TH, TD = C("3c8a7c"), C("7cc8b4"), C("1f5248"); L_ = leather(C("6e4c30"), 1, C("d0a868")); G = plate(C("d8a838"), C("ffe08c"), C("8a621c"), 1); sc = scales(T, TD, TH, None, 0, 1, 4, 3)
+    return [Cube("chest", -5, 0, -4, 10, 9, 8, sc), Cube("chest", -5.4, -1, -4.4, 10.8, 1.6, 8.8, G), Cube("chest", -5.3, 7.6, -4.3, 10.6, 1.4, 8.6, L_), Cube("chest", -5.3, 3.4, -4.3, 10.6, 1.2, 8.6, L_), Cube("chest", -2.4, 1.4, -5.4, 4.8, 5, 1.4, plate(T, TH, TD, 2, C("d8a838"))), Cube("chest", -1.2, 2.6, -5.9, 2.4, 2.4, .9, gem(C("ff9a3c"))), S(Cube("chest", -7, -1.6, -3.2, 2.6, 4.6, 6.4, plate(T, TH, TD, 3, C("d8a838")))), S(hang("chest", -3, 8.6, -4.2, 3.6, 4, fur([C("e8d8b4"), C("d0b888"), C("fff0d0")], 4, 2), rx=-.1)), hang("chest", 0, 8.6, -4.2, 2.4, 4.6, blade(T, TH, TD), d=1), Cube("chest", -.9, -2.6, -4.6, 1.8, 2, 1.2, G)]
+def ico_redcap_boots():
+    I = plate(C("6c707c"), C("a8aebc"), C("3c4048"), 1); R = [C("a81c20"), C("c83430"), C("7c1014")]
+    return [Cube("rboot", -2, 3, -2, 4, 9, 4, I, 1), Cube("rboot", -3.3, 4, -3.3, 6.6, 1, 6.6, plate(C("4a4e58"), C("7c828e"), C("2a2d34"), 2)), Cube("rboot", -3.3, 7.6, -3.3, 6.6, 1, 6.6, plate(C("4a4e58"), C("7c828e"), C("2a2d34"), 3))] + toe(plate(C("7c828e"), C("c0c6d4"), C("4a4e58"), 4), plate(C("2a2d34"), C("4a4e58"), C("16181c"), 5)) + fringe("rboot", -3.1, -3.1, 2.9, 3.1, 1.6, 3, lambda s: fur(R, s, 2), .16, "FBRL", 1.2) + [Cube("rboot", x, 10, -6, 1, 1.4, 1.4, plate(C("c0c6d4"), C("ffffff"), C("7c828e"), 6)) for x in (-2.4, -.5, 1.4)] + [Cube("rboot", 0, 9.4, -4.95, 2, 1.4, .3, solid(C("8a1218"))), Cube("rboot", -3.7, 5.6, -.6, .8, 1.4, 1.4, plate(C("c0c6d4"), C("ffffff"), C("7c828e"), 7))]
+def ico_saci_cap():
+    R, D = C("d02428"), C("8c1218"); k = lambda s: cloth(R, D, s, 4)
+    c = [Cube("helm", -5, -4, -5, 10, 2.4, 10, plate(C("a8181e"), C("e84a44"), C("6a0c12"), 1)), Cube("helm", -4.6, -7, -4.6, 9.2, 3.2, 9.2, k(2))]
+    for x, y, z, w, h, rz in ((-.4, -6.6, 0, 7.6, 3, .1), (.4, -9, .2, 5.8, 3, .3), (1.8, -11, .6, 4.4, 3, .65), (4, -12.4, .8, 3.2, 3, 1.15), (6.4, -12.6, 1, 2.4, 2.6, 1.7)): c.append(Cube("helm", -w / 2, -h, -w / 2, w, h, w, k(int(w)), 0, pivot=(x, y, z), rot=(0, 0, rz), local=True))
+    return c + [Cube("helm", 7.6, -11.6, -.4, 2.6, 2.6, 2.6, fur([C("fff0e0"), C("e8d0b8")], 3, 0)), Cube("helm", -4, -3.6, -5.6, 1.6, 1.6, .8, gem(C("ffc040"))), Cube("helm", -1.6, -5.4, -5, 2.4, 2.2, .5, plate(C("a8181e"), C("d8403a"), C("6a0c12"), 4))]
+
 #DESIGNS#
 
 def register(g):
     global Cube, S
     Cube, S = g["Cube"], g["S"]
     for k, fn in list(globals().items()):
+        if k.startswith("ico_"): g["ICONS_ONLY"][k[4:]] = fn; g["EXACT"].add(k[4:])
         if k.startswith("set_"):
             name = k[4:]
             g["DESIGNS"][name] = fn; g["EXACT"].add(name); g["PAL"].setdefault(name, {})

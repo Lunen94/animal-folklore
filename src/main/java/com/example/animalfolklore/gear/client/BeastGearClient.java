@@ -22,6 +22,12 @@ public final class BeastGearClient {
         for (int i = 0; i < LAYERS.length; i++) LAYERS[i] = new ModelLayerLocation(AnimalFolklore.id("worn_" + WornGear.SETS[i]), "main");
     }
 
+    /** 이름으로 모델 하나 굽기 (장신구 겉옷: CraftClient). */
+    public static BeastArmorModel bake(EntityRenderersEvent.AddLayers event, String name) {
+        for (int i = 0; i < LAYERS.length; i++) if (WornGear.SETS[i].equals(name)) return new BeastArmorModel(event.getEntityModels().bakeLayer(LAYERS[i]), i);
+        throw new IllegalArgumentException(name);
+    }
+
     /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
     @SubscribeEvent
     static void extensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {

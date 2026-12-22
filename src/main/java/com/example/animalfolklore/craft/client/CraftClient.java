@@ -1,10 +1,10 @@
 package com.example.animalfolklore.craft.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.gear.client.BeastGearClient;
 import com.example.animalfolklore.compat.Accessories;
 import com.example.animalfolklore.craft.CraftRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -29,11 +29,7 @@ public final class CraftClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(WornTopModel.LAYER, WornTopModel::createLayer);
         event.registerLayerDefinition(HaloModel.LAYER, HaloModel::createLayer);
-        event.registerLayerDefinition(GloveModel.LAYER, GloveModel::createLayer);
-        event.registerLayerDefinition(CapeModel.LAYER, CapeModel::createLayer);
-        event.registerLayerDefinition(BeltModel.LAYER, BeltModel::createLayer);
     }
 
     @SubscribeEvent
@@ -41,11 +37,10 @@ public final class CraftClient {
         for (PlayerModelType skin : event.getSkins()) {
             var player = event.getPlayerRenderer(skin);
             if (player != null) player.addLayer(new CraftWearLayer<>(player,
-                    new HumanoidModel<>(event.getEntityModels().bakeLayer(WornTopModel.LAYER)),
+                    BeastGearClient.bake(event, "crimson_white_fur_coat"), BeastGearClient.bake(event, "mammoth_bone_armor"),
                     new HaloModel(event.getEntityModels().bakeLayer(HaloModel.LAYER)),
-                    new HumanoidModel<>(event.getEntityModels().bakeLayer(GloveModel.LAYER)),
-                    new CapeModel(event.getEntityModels().bakeLayer(CapeModel.LAYER)),
-                    new BeltModel(event.getEntityModels().bakeLayer(BeltModel.LAYER))));
+                    BeastGearClient.bake(event, "amarok_claw_gloves"), BeastGearClient.bake(event, "black_wave_silk_cape"),
+                    BeastGearClient.bake(event, "light_white_tiger_belt")));
         }
     }
 

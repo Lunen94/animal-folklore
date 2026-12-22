@@ -1,0 +1,183 @@
+# 장신구 아이콘 32칸 + 방패 3종 입체 모델 (2026-12-23). 실행: python3 tools/trinket_icons.py
+import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+from sea_gen import A, NS, wjson
+import armor3d_designs as DZ
+C, mix, sh, rnd = DZ.C, DZ.mix, DZ.sh, DZ.rnd
+
+class P:
+    """32칸 그림. 빛은 왼쪽 위."""
+    def __init__(self): self.im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    def fill(self, f):
+        for y in range(32):
+            for x in range(32):
+                c = f(x + .5, y + .5)
+                if c: self.im.putpixel((x, y), c)
+    def tube(self, pts, w, col, closed=False):
+        """굵은 선 (둥근 대롱 빛). col(t) 또는 색, w(t) 또는 수."""
+        if closed: pts = pts + [pts[0]]
+        L = [math.dist(a, b) for a, b in zip(pts, pts[1:])]; T = sum(L)
+        def f(x, y):
+            best = None; acc = 0
+            for a, b, l in zip(pts, pts[1:], L):
+                if l == 0: continue
+                ux, uy = (b[0] - a[0]) / l, (b[1] - a[1]) / l; q = max(0, min(l, (x - a[0]) * ux + (y - a[1]) * uy)); px, py = a[0] + ux * q, a[1] + uy * q; d = math.hypot(x - px, y - py)
+                if best is None or d < best[0]: best = (d, (acc + q) / T, x - px, y - py)
+                acc += l
+            d, t, dx, dy = best; ww = (w(t) if callable(w) else w) / 2
+            if d > ww: return None
+            c = col(t) if callable(col) else col; return sh(c, 1.0 - .32 * (dx + dy) / max(ww, .6) * .7 + .08 * (rnd(int(x), int(y)) - .5))
+        self.fill(f)
+    def ell(self, cx, cy, rx, ry, col, hl=True, k=.45):
+        def f(x, y):
+            u, v = (x - cx) / rx, (y - cy) / ry
+            if u * u + v * v > 1: return None
+            c = col(u, v) if callable(col) else col
+            if c is None: return None
+            if hl and math.hypot(u + .42, v + .45) < .22: return mix(c, C("ffffff"), .8)
+            return sh(c, 1.08 - k * (u + v) * .55)
+        self.fill(f)
+    def poly(self, pts, col):
+        def f(x, y):
+            ins = False
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+                if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: ins = not ins
+            return (col(x, y) if callable(col) else sh(col, 1.05 - .1 * rnd(int(x), int(y)))) if ins else None
+        self.fill(f)
+    def done(self, name, edge=(24, 16, 22, 255)):
+        s = self.im.copy()
+        for y in range(32):
+            for x in range(32):
+                if not s.getpixel((x, y))[3] and any(0 <= x + a < 32 and 0 <= y + b < 32 and s.getpixel((x + a, y + b))[3] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): self.im.putpixel((x, y), edge)
+        self.im.save(os.path.join(A, "textures/item", name + ".png"))
+circ = lambda cx, cy, rx, ry, a0=0, a1=360, n=40: [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + ry * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+
+def trinkets():
+    # 필방의 부리 반지: 비늘 고리 + 부리 + 붉은 끈
+    p = P(); p.tube(circ(17, 20, 8.6, 8.4), 5, lambda t: C("ff8a1e") if int(t * 40) % 7 == 0 else C("5a5262") if int(t * 40) % 2 else C("3c3544"))
+    p.tube([(22, 9), (15, 6.6), (8.6, 9), (4.4, 16)], lambda t: 6.6 * (1 - t) ** .6 + .8, lambda t: mix(C("f6e6c4"), C("d0a878"), t)); p.tube([(20.4, 7.6), (22.6, 13.4)], 2.2, C("c8281e")); p.tube([(12, 11.6), (13.4, 15.6)], 2, C("c8281e")); p.tube([(23.6, 13), (25, 17)], lambda t: 2.4 * (1 - t) + .6, C("f0dcb4")); p.tube([(11, 27), (13.4, 29.6)], 2.4, C("a81c18")); p.done("bifang_beak_ring")
+    # 천상천하 유아독존 (광배): 금 고리 + 빛살 + 연꽃 가운데
+    p = P()
+    for k in range(16):
+        a = math.radians(k * 22.5); r = 15.4 if k % 2 == 0 else 13; p.tube([(16 + 9 * math.cos(a), 16 + 9 * math.sin(a)), (16 + r * math.cos(a), 16 + r * math.sin(a))], lambda t: 3 * (1 - t) + .6, C("ffd75a") if k % 2 == 0 else C("f0a030"))
+    p.ell(16, 16, 11, 11, lambda u, v: C("ffe890") if math.hypot(u, v) > .8 else C("e09a28") if math.hypot(u, v) > .7 else C("fff6d0"), False, .2)
+    for k in range(8): a = math.radians(k * 45); p.tube([(16 + 2 * math.cos(a), 16 + 2 * math.sin(a)), (16 + 6 * math.cos(a), 16 + 6 * math.sin(a))], lambda t: 1 + 5 * t * (1 - t) * 2, C("ffb84a") if k % 2 else C("ffcf70"))
+    p.ell(16, 16, 2.6, 2.6, C("ffffff"), False, .1); p.done("cheonsang_halo", (150, 90, 20, 255))
+    # 추파카브라 송곳니 목걸이
+    p = P(); p.tube(circ(16, 8, 12, 14, 10, 170), 1.8, lambda t: C("8a5a38") if int(t * 30) % 2 else C("5c3a24"))
+    for x, y, l, w in ((6.6, 15.8, 6, 3), (11, 20, 7, 3.4), (16, 21.4, 10, 4.6), (21, 20, 7, 3.4), (25.4, 15.8, 6, 3)): p.tube([(x, y), (x + .3, y + l * .55), (x - .4 if x < 17 else x + .4, y + l)], lambda t, w=w: w * (1 - t) ** .7 + .5, lambda t: mix(C("fff4d8"), C("c8a878"), t)); p.ell(x, y, w * .55, 1.5, C("a82028"), False)
+    p.done("chupacabra_necklace")
+    # 네잎클로버 반지
+    p = P(); p.tube(circ(16, 21.6, 7.4, 7.2), 3.6, lambda t: mix(C("e8c860"), C("fff0b0"), .5 + .5 * math.sin(t * 6.28 + 3.6)))
+    p.tube([(16, 12), (16, 16)], 5, C("c89a34"))
+    for sx in (-1, 1):
+        for sy in (-1, 1): p.ell(16 + sx * 3.7, 8.6 + sy * 3.5, 4, 3.8, lambda u, v: C("2f9a3c") if abs(u * sx - v * sy) > .22 else C("8ce070"), False)
+    p.ell(16, 8.6, 1.3, 1.3, C("fff0b0"), False); p.done("four_leaf_clover_ring")
+    # 갓파의 접시: 청자 접시 + 물 + 연잎
+    p = P(); p.ell(16, 20, 14, 8.4, lambda u, v: C("8cb8a4"), False, .6); p.ell(16, 18, 14, 7.6, lambda u, v: C("d8f0e0") if math.hypot(u, v) > .86 else C("a8d4c0"), False, .3)
+    p.ell(16, 18, 11, 5.6, lambda u, v: C("8ce0ff") if abs(math.sin(u * 5 + v * 9)) > .93 else C("3c8cd8") if v > -.1 else C("5cb0ec"), False, .3); p.ell(21, 17.6, 3.6, 1.9, C("4c9a48"), False); p.ell(21.4, 16.4, 1.5, 1.2, C("ffb8d0"), False); p.ell(10.4, 16.4, 2.2, .8, C("e8fbff"), False); p.done("kappa_dish")
+    # 행운의 뿔 부적
+    p = P(); hn = lambda t: mix(C("b08858"), C("f4e0b4"), t)
+    p.tube([(15, 28), (14.6, 20), (10, 13), (8.4, 4)], lambda t: 4.4 - 2.8 * t, hn); p.tube([(14.6, 19), (20, 14), (23, 6)], lambda t: 3.8 - 2.2 * t, hn); p.tube([(20, 14), (26, 12.6)], lambda t: 2.4 - 1.2 * t, hn); p.tube([(10.4, 14), (5, 13)], lambda t: 2.6 - 1.2 * t, hn)
+    p.tube([(11.6, 22.6), (18, 21)], 2.6, C("d02428")); p.tube([(11.6, 25), (18, 23.4)], 2, C("a81820")); p.tube([(18, 22), (22, 26), (21.4, 30)], 1.8, C("d02428")); p.tube([(18.6, 23), (25, 26.6)], 1.6, C("a81820")); p.ell(15, 23, 2, 2, C("ffd75a")); p.done("lucky_antler_charm")
+    # 인어의 눈물 팔찌
+    p = P(); p.tube(circ(16, 14.6, 11.4, 9), 2.4, lambda t: C("d8e8f4") if int(t * 40) % 2 else C("8cb0cc"))
+    for k in range(9): a = math.radians(-180 + k * 22.5 * 2); p.ell(16 + 11.4 * math.cos(a), 14.6 + 9 * math.sin(a), 2.1, 2.1, C("f4f0ff") if k % 2 else C("8ce0ea"))
+    p.poly([(16, 19), (20.4, 25.6), (19, 29.6), (16, 30.8), (13, 29.6), (11.6, 25.6)], lambda x, y: C("e8fbff") if x < 15 and y < 27 else C("4cb4ec") if x + y > 44 else C("84d4fa")); p.ell(16, 19.6, 2.2, 1.6, C("e8c860"), False); p.done("mermaid_tear_bracelet")
+    # 포포바와 날개 장식
+    p = P()
+    for s in (-1, 1):
+        X = lambda x: 16 + s * x
+        p.poly([(X(1), 10), (X(6), 4), (X(14.6), 5), (X(14), 13), (X(12.6), 21.4), (X(10), 17), (X(8.2), 24.6), (X(5.4), 18.6), (X(3), 25), (X(1), 18)], lambda x, y: mix(C("8a1c24"), C("3c0c14"), min(1, abs(x - 16) / 18 + (y - 4) / 40)))
+        for e in ((12.6, 21), (8.2, 24.4), (3, 24.6)): p.tube([(X(6), 4.8), (X(e[0]), e[1])], lambda t: 1.9 - .9 * t, C("4a1018"))
+        p.tube([(X(1), 10), (X(6), 4), (X(14.6), 5)], lambda t: 3 - 1.4 * t, C("6a1a22")); p.tube([(X(6), 4.4), (X(6.6), 1)], lambda t: 2 * (1 - t) + .4, C("e8dcc4"))
+    p.ell(16, 13, 3, 4, C("c83a30")); p.ell(16, 13, 1.3, 2, C("ffb03a"), False); p.done("popobawa_wing_ornament")
+    # 궁기의 약탈장갑
+    p = P(); G = lambda t: C("7c1c20"); p.poly([(7, 14), (22, 14), (21.6, 24), (8, 24)], lambda x, y: sh(C("8a2226"), 1.15 - .02 * y - .012 * x + .1 * rnd(int(x), int(y))))
+    for k, (x, l) in enumerate(((8.4, 7), (12, 9), (15.8, 9), (19.6, 7.4))): p.tube([(x, 15), (x + .2, 14 - l * .7)], 3.4, lambda t: C("9a2a2c") if int(t * 6) % 2 else C("6a161a")); p.tube([(x + .2, 14 - l * .7), (x + 1.2, 10 - l * .95)], lambda t: 2.8 * (1 - t) + .5, C("f0e0b8")); p.ell(x, 15.4, 1.9, 1.6, C("d8a838"))
+    p.tube([(22, 20), (26.4, 15.6)], 3.8, C("8a2226")); p.tube([(26.4, 15.6), (28.8, 12)], lambda t: 2.8 * (1 - t) + .5, C("f0e0b8"))
+    p.poly([(6.4, 23), (23.4, 23), (24.4, 30), (5.4, 30)], lambda x, y: C("d8a838") if y < 24.6 or y > 28.8 else C("3c1a1c") if int(x) % 4 else C("5c2a2c")); p.ell(14.6, 19.6, 2.6, 2.4, C("ff5a2a")); p.done("qiongqi_plunder_gauntlet")
+    # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
+    p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
+    p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)
+    for x, c, c2 in ((10, "d02428", "ff7a6a"), (16, "ffd04a", "fff0a8"), (22, "2f6cd8", "8cc0ff")): p.tube([(16, 19.6), (x, 21.6)], 1.3, C("d8a838")); p.ell(x, 21.8, 1.9, 1.5, C("ffe08c"), False); p.poly([(x - 1.8, 23), (x + 1.8, 23), (x + 2.8, 31), (x - 2.8, 31)], lambda px, py, c=c, c2=c2: C(c2) if int(px) % 3 == 0 else C(c))
+    p.done("spirit_norigae")
+    # 번개구슬 목걸이
+    p = P(); p.tube(circ(16, 11, 11.6, 10), 2, lambda t: C("f2c25e") if int(t * 36) % 3 else C("3d3474"))
+    for s in (-1, 1): p.tube([(16 + s * 8, 17.6), (16 + s * 6.4, 24), (16 + s * 2, 29)], lambda t: 3.4 - 1.8 * t, C("fdf2dc"))
+    p.ell(16, 22.6, 6.4, 6.4, C("8a34e0"));  p.poly([(18.6, 17.6), (13.6, 23), (16, 23), (13.4, 27.6), (18.8, 21.8), (16.4, 21.8)], lambda x, y: C("ffffff")); p.ell(16, 16, 2, 1.6, C("d8a838"), False); p.done("thunder_orb_necklace")
+    # 칼레우체의 뱃고동: 소라 고둥 나팔
+    p = P(); p.tube([(4.6, 26), (10, 23), (16, 18), (21, 12)], lambda t: 3 + 10.4 * t, lambda t: C("5a8a98") if int(t * 11) % 3 == 0 else mix(C("c8dcd8"), C("8cb4bc"), t)); p.ell(23.4, 9.4, 6.6, 6.4, lambda u, v: C("e8f4ec") if math.hypot(u, v) > .72 else C("1c4450") if math.hypot(u, v) < .5 else C("3f8a90"), False)
+    p.tube([(2.4, 28), (5.6, 25.6)], 3.4, C("d8a838")); p.tube([(9, 26.6), (14, 29.4), (20, 25), (22, 17.6)], 1.3, C("8a6a40")); p.ell(12, 20.4, 1.3, 1.3, C("5ff0d0"), False); p.ell(17, 15.8, 1.4, 1.4, C("5ff0d0"), False); p.done("caleuche_horn")
+
+# ================================================================= 방패 (64칸 그림, UV 16 단위: 1 단위 = 4칸)
+DISP = json.load(open(os.path.join(A, "models/item/scale_shield.json")))["display"]
+BLOCK = json.load(open(os.path.join(A, "models/item/scale_shield_blocking.json")))["display"]
+def shield(name, front, rim, rim_lo, accent, accent_hi, wood, extra, frame=True):
+    T = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for y in range(44):
+        for x in range(24):
+            T.putpixel((x, y), front(x, y)); pl = (x % 6 == 0); T.putpixel((24 + x, y), sh(wood, (.7 if pl else 1.0) + .14 * (rnd(x // 1, y // 4, 3) - .5) - .004 * y))
+        for x in range(4): T.putpixel((48 + x, y), sh(mix(rim, rim_lo, x / 4), 1.1 - .3 * (y % 11 == 10) + .14 * (rnd(x, y, 5) - .5)))
+    for y in range(12):
+        for x in range(12): T.putpixel((52 + x, y), sh(wood, .8 + .2 * rnd(x, y // 3, 7)))
+    for y in range(12, 24):
+        for x in range(12): T.putpixel((52 + x, y), sh(mix(accent_hi, accent, (y - 12) / 11), 1 + .16 * (rnd(x, y, 9) - .5)))
+    T.save(os.path.join(A, "textures/item", name + ".png"))
+    def box(f, t, kind, rot=None):
+        w, h, d = (t[k] - f[k] for k in range(3)); R = lambda a, b: ([12, 0, 12 + min(1, a), min(11, max(.5, b / 2))] if kind == "rim" else [13, 3, 13 + min(3, max(.5, a / 2)), 3 + min(3, max(.5, b / 2))] if kind == "acc" else [13, 0, 16, 3])
+        e = {"from": f, "to": t, "faces": {n: {"uv": R(*s), "texture": "#s"} for n, s in (("north", (w, h)), ("south", (w, h)), ("east", (d, h)), ("west", (d, h)), ("up", (w, d)), ("down", (w, d)))}}
+        if rot: e["rotation"] = rot
+        return e
+    E = []
+    for (x0, y0, x1, y1, z) in extra["plates"]:       # 앞면 조각 (그림을 그 자리에서 잘라 씀)
+        u0, u1, v0, v1 = (x0 + 6) / 2, (x1 + 6) / 2, (11 - y1) / 2, (11 - y0) / 2
+        E.append({"from": [x0, y0, 1], "to": [x1, y1, z], "faces": {"south": {"uv": [u0, v0, u1, v1], "texture": "#s"}, "north": {"uv": [12 - u0, v0, 12 - u1, v1], "texture": "#s"}, **{n: {"uv": [12, v0, 12.5, v1] if n in ("east", "west") else [12, 0, 12.5, (x1 - x0) / 2], "texture": "#s"} for n in ("east", "west", "up", "down")}}})
+    E.append(box([-1, -3, -5], [1, 3, 1], "wood")); E += [box(f, t, k, r) for f, t, k, r in extra["boxes"]]
+    for sfx, d in (("", DISP), ("_blocking", BLOCK)): wjson(os.path.join(A, "models/item", name + sfx + ".json"), {"gui_light": "front", "textures": {"s": f"{NS}:item/{name}", "particle": f"{NS}:item/{name}"}, "elements": E, "display": d})
+    wjson(os.path.join(A, "items", name + ".json"), {"model": {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": {"type": "minecraft:model", "model": f"{NS}:item/{name}_blocking"}, "on_false": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}}})
+
+def scale_front(base, hi, lo, edge):
+    """늘어진 겹비늘: 한 장 = 8칸 폭, 5칸마다 한 줄. 위 줄이 아래 줄을 덮고 끝은 둥글고 밝다."""
+    HALF = (4, 4, 4, 4, 4, 3.5, 2.5, 1.5); px = {}
+    for r in range(9, -2, -1):
+        for k in range(-1, 4):
+            cx, y0 = k * 8 + (4 if r % 2 else 0) + 4, r * 5
+            for j, hw in enumerate(HALF):
+                for x in range(cx - 4, cx + 4):
+                    d = abs(x + .5 - cx); y = y0 + j
+                    if d > hw or not (0 <= x < 24 and 0 <= y < 44): continue
+                    nxt = HALF[j + 1] if j + 1 < len(HALF) else 0
+                    if j == 0 or (d > 3 and j < 4): c = lo(x, y)
+                    elif d > nxt or j == len(HALF) - 1: c = edge(x, y)
+                    elif x - cx in (-2, -1) and j in (3, 4) and not (x - cx == -2 and j == 4): c = hi(x, y)
+                    else: c = sh(base(x, y), .8 + .075 * j - .03 * d)
+                    px[(x, y)] = c
+    return lambda x, y: px[(x, y)]
+
+def shields():
+    full = [(-6, -8, 6, 11, 2), (-5, -9.5, 5, -8, 2), (-4, -11, 4, -9.5, 2)]
+    frame = [([-6.6, -8, .6], [-5.4, 11.6, 2.8], "rim", None), ([5.4, -8, .6], [6.6, 11.6, 2.8], "rim", None), ([-5.4, 10.4, .6], [5.4, 11.6, 2.8], "rim", None), ([-4, -11.6, .6], [4, -10.4, 2.8], "rim", None),
+             ([-6.2, -9.8, .6], [-4.6, -7.8, 2.8], "rim", None), ([-5.2, -11.2, .6], [-3.6, -9.4, 2.8], "rim", None), ([4.6, -9.8, .6], [6.2, -7.8, 2.8], "rim", None), ([3.6, -11.2, .6], [5.2, -9.4, 2.8], "rim", None)]
+    riv = [([x, y, 2.6], [x + 1, y + 1, 3.3], "acc", None) for x, y in ((-6.5, 10.5), (5.5, 10.5), (-5.9, -9.2), (4.9, -9.2))]
+    g = lambda x, y: min(1, abs(x - 11.5) / 11 + .1); b = lambda x, y: mix(C("3cc49a"), C("1c5c9c"), g(x, y))
+    shield("scale_shield", scale_front(b, lambda x, y: mix(b(x, y), C("ffffff"), .55), lambda x, y: C("0c2c4a"), lambda x, y: mix(C("9cf4d4"), C("4ca0d8"), g(x, y))), C("8c909c"), C("585c68"), C("a8acb8"), C("e4e8f2"), C("6e4c30"), {"plates": full, "boxes": frame + riv})
+    vb = lambda x, y: mix(C("46544a"), C("262f2a"), g(x, y))
+    horn = [([-7.6, 11, 1], [-6, 14, 2.6], "acc", {"angle": 22.5, "axis": "z", "origin": [-6, 11, 1.8]}), ([6, 11, 1], [7.6, 14, 2.6], "acc", {"angle": -22.5, "axis": "z", "origin": [6, 11, 1.8]})] + [([s * 6.4 - .7, y, 1.2], [s * 6.4 + .7, y + 1.8, 2.4], "acc", {"angle": s * -45, "axis": "z", "origin": [s * 6.4, y, 1.8]}) for s in (-1, 1) for y in (5.4, .4, -4.6)]
+    ridge = [([-.8, y, 2], [.8, y + 3, 3], "acc", None) for y in (6.6, 2, -2.6, -7.2)]
+    shield("venom_scale_shield", scale_front(vb, lambda x, y: mix(vb(x, y), C("ffffff"), .3), lambda x, y: C("0c120c"), lambda x, y: C("a4f02c") if y % 5 in (1, 2) else C("5cb01c")), C("5c5e66"), C("34363c"), C("2c5c24"), C("8ce03c"), C("4a3828"), {"plates": full, "boxes": frame + horn + ridge})
+    # 대지거북: 타원 등딱지 (가로 줄마다 폭이 다른 판 + 가운데가 솟음)
+    def hx(x, y):
+        best = sorted((math.hypot((x + .5 - cx) * 1.0, (y + .5 - cy) * .86), q) for q, (cx, cy) in enumerate(((12, 9), (12, 22), (12, 35), (3, 14.5), (21, 14.5), (3, 28.5), (21, 28.5), (3, 2), (21, 2), (3, 42), (21, 42))))
+        if best[1][0] - best[0][0] < 1.7: return sh(C("a07c48"), 1 + .16 * (rnd(x, y, 3) - .5))
+        if best[0][1] == 0 and (abs(x - 11.5) <= 2.6 and 6 <= y <= 8 and not (abs(x - 11.5) < .6 and y == 6) or abs(x - 11.5) <= 1.6 and y == 9 or abs(x - 11.5) <= .6 and y == 10): return C("a8e06a")
+        return sh(mix(C("8c9c44"), C("53632a"), min(1, best[0][0] / 8)), 1.06 + .16 * (rnd(x, y, 4) - .5))
+    rows = [(9, 11, 2.6), (7, 9, 4.2), (4, 7, 5.4), (-4, 4, 6), (-7, -4, 5.4), (-9, -7, 4.2), (-11, -9, 2.6)]
+    pl = [(-w, a, w, c, 2.2) for a, c, w in rows] + [(-w + 1.4, a, w - 1.4, c, 3.0) for a, c, w in rows[1:-1]] + [(-w + 2.8, a, w - 2.8, c, 3.6) for a, c, w in rows[2:-2]]
+    bx = []
+    for a, c, w in rows: bx += [([-w - .9, a, .7], [-w + .3, c, 3], "rim", None), ([w - .3, a, .7], [w + .9, c, 3], "rim", None)]
+    bx += [([-2.6, 10.8, .7], [2.6, 11.9, 3], "rim", None), ([-2.6, -11.9, .7], [2.6, -10.8, 3], "rim", None)]
+    shield("earth_turtle_shield", hx, C("dcc48c"), C("a88850"), C("8c9c44"), C("c0d06c"), C("6e4c30"), {"plates": pl, "boxes": bx})
+
+if __name__ == "__main__": trinkets(); shields()
