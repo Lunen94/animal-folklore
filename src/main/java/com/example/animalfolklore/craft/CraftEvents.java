@@ -35,12 +35,13 @@ public final class CraftEvents {
         return e instanceof Player p && Accessories.isWearing(p, "body", CraftRegistry.MAMMOTH_BONE_ARMOR.get());
     }
 
-    /** 냉기 피해를 줄이는 비율 (0..1): 털옷 30%, 매머드 뼈 갑옷 60%, 냉기 저항 단계마다 10%. 더해서 최대 100%. */
+    /** 냉기 피해를 줄이는 비율 (0..1): 털옷 30%, 매머드 뼈 갑옷 60%, 얼어붙은 오리할콘 방어구 부위마다 15%, 냉기 저항 단계마다 10%. 더해서 최대 100%. */
     public static float coldReduction(LivingEntity e) {
         float r = 0.0f;
         if (wearsCoat(e)) r += 0.30f;
         if (wearsMammoth(e)) r += 0.60f;
         if (GuardianLineEvents.wearsCape(e)) r += 0.60f;   // 검은 물결비단 망토
+        r += com.example.animalfolklore.gear.MythicEvents.COLD_RESIST * com.example.animalfolklore.gear.MythicEvents.pieces(e);
         MobEffectInstance cold = e.getEffect(CraftRegistry.COLD_RESISTANCE);
         if (cold != null) r += 0.10f * (cold.getAmplifier() + 1);
         return Math.min(1.0f, r);

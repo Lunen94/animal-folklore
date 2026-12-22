@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#minecraft:swords",
-    "#minecraft:enchantable/bow"
+    "#minecraft:enchantable/bow",
+    "animalfolklore:frozen_war_mace"
   ]
 }

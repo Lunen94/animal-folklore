@@ -62,6 +62,31 @@ public final class MythicSelfTest {
             z.tick();
             System.out.println("SMOKE mythic frozen armor " + z.getAttributeValue(Attributes.ARMOR) + " toughness " + z.getAttributeValue(Attributes.ARMOR_TOUGHNESS) + " kb " + z.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)
                     + " sets " + MythicGear.setOf(z.getItemBySlot(EquipmentSlot.HEAD)) + MythicGear.setOf(new ItemStack(ImugiRegistry.IMUGI_BOOTS.get())));
+            // 광폭화 확률·배율, 냉기 감소
+            var foe = EntityType.HUSK.create(level, EntitySpawnReason.COMMAND);
+            foe.setPos(2, 200, 0);
+            level.addFreshEntity(foe);
+            int rage = 0;
+            for (int i = 0; i < 2000; i++) {
+                z.invulnerableTime = 0;
+                z.setHealth(z.getMaxHealth());
+                z.hurtServer(level, level.damageSources().mobAttack(foe), 1.0f);
+                if (z.hasEffect(MythicGear.FROST_BERSERK)) { rage++; z.removeEffect(MythicGear.FROST_BERSERK); }
+            }
+            float[] took = new float[2];
+            for (int i = 0; i < 2; i++) {
+                if (i == 1) z.addEffect(new net.minecraft.world.effect.MobEffectInstance(MythicGear.FROST_BERSERK, 100, 0));
+                foe.invulnerableTime = 0;
+                foe.setHealth(foe.getMaxHealth());
+                foe.hurtServer(level, level.damageSources().indirectMagic(z, z), 10.0f);
+                took[i] = foe.getMaxHealth() - foe.getHealth();
+            }
+            z.removeEffect(MythicGear.FROST_BERSERK);
+            foe.setHealth(foe.getMaxHealth());
+            int hit = MythicEvents.aura(level, z);
+            System.out.println("SMOKE mythic berserk " + rage + "/2000 dealt " + took[0] + " -> " + took[1] + " cold reduction " + com.example.animalfolklore.craft.CraftEvents.coldReduction(z)
+                    + " aura hit " + hit + " for " + (foe.getMaxHealth() - foe.getHealth()) + " speed " + z.getAttributeValue(Attributes.MOVEMENT_SPEED) / z.getAttributeBaseValue(Attributes.MOVEMENT_SPEED));
+            foe.discard();
             var p = FakePlayerFactory.getMinecraft(level);
             for (var it : List.of(MythicGear.IMUGI_SPEAR, MythicGear.FROZEN_WAR_MACE)) {
                 var pig = EntityType.COW.create(level, EntitySpawnReason.COMMAND);
@@ -73,6 +98,26 @@ public final class MythicSelfTest {
                 System.out.println("SMOKE mythic " + s + " poison " + pig.hasEffect(MobEffects.POISON) + " enchantable sharp " + s.is(net.minecraft.tags.ItemTags.SWORDS) + " durability " + s.getMaxDamage());
                 pig.discard();
             }
+            p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MythicGear.FROZEN_WAR_MACE.get()));
+            var cow = EntityType.COW.create(level, EntitySpawnReason.COMMAND);
+            cow.setPos(3, 200, 0);
+            level.addFreshEntity(cow);
+            int stun = 0, ice = 0;
+            float dealt = 0;
+            for (int i = 0; i < 2000; i++) {
+                cow.invulnerableTime = 0;
+                cow.setHealth(cow.getMaxHealth());
+                cow.setTicksFrozen(0);
+                cow.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);
+                dealt = cow.getMaxHealth() - cow.getHealth();
+                if (cow.hasEffect(com.example.animalfolklore.registry.ModEffects.STUN)) stun++;
+                if (cow.isFullyFrozen()) ice++;
+                cow.removeAllEffects();
+            }
+            cow.discard();
+            System.out.println("SMOKE mythic mace 1 + cold = " + dealt + " stun " + stun + " frozen " + ice + " /2000 sword tag " + p.getMainHandItem().is(net.minecraft.tags.ItemTags.SWORDS)
+                    + " sweep ability " + p.getMainHandItem().canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SWORD_SWEEP)
+                    + " enchants " + level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).listElements().filter(h -> h.value().canEnchant(p.getMainHandItem())).map(h -> h.key().identifier().getPath()).toList());
             p.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             z.discard();
         } catch (Throwable t) {

@@ -3,6 +3,7 @@ package com.example.animalfolklore.gear;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.imugi.ImugiRegistry;
 import com.example.animalfolklore.item.TooltipItem;
+import com.example.animalfolklore.registry.ModEffects;
 import com.example.animalfolklore.registry.ModItems;
 import java.util.EnumMap;
 import java.util.List;
@@ -14,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -27,12 +29,14 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
  * 신화 금속 장비 (사용자 결정 2026-12-22): 이무기의 금속가죽 · 이무기 창 · 얼어붙은 오리할콘 전쟁갑옷 4종 · 얼어붙은 전쟁둔기.
  * 이무기 갑옷 4종은 ImugiRegistry (ID 그대로, 외형과 조합만 바뀜). 입은 모습은 BeastArmorLayer 의 입체 모델.
- * 얼어붙은 장비의 특수 능력은 아직 없음 (사용자 결정 대기).
+ * 얼어붙은 장비의 능력은 MythicEvents.
  */
 public final class MythicGear {
     private MythicGear() {}
@@ -54,7 +58,7 @@ public final class MythicGear {
     }
 
     private static DeferredItem<TooltipItem> weapon(String name, ToolMaterial tm, double damage, double speed, double reach, Rarity rarity, SwingAnimation swing) {
-        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 2),
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, name.equals("frozen_war_mace") ? 3 : 2),
                 p -> p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(damage, speed, reach))
                         .fireResistant().rarity(rarity).component(DataComponents.SWING_ANIMATION, swing));
     }
@@ -63,9 +67,11 @@ public final class MythicGear {
     public static final DeferredItem<TooltipItem> IMUGI_SPEAR = weapon("imugi_spear", ImugiRegistry.IMUGI_TOOL, 12.0, 1.2, 1.0, Rarity.EPIC,
             new SwingAnimation(SwingAnimationType.STAB, 10));
 
+    public static final DeferredHolder<MobEffect, FrostBerserkEffect> FROST_BERSERK = ModEffects.EFFECTS.register("frost_berserk", FrostBerserkEffect::new);
+
     public static final ToolMaterial FROZEN_TOOL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2200, 9.0f, 4.0f, 15, tag("repairs_frozen_war_mace"));
-    /** 얼어붙은 전쟁둔기: 피해 14, 공격 속도 0.9. 현무 망치와 같은 두 손 내려찍기 모션. */
-    public static final DeferredItem<TooltipItem> FROZEN_WAR_MACE = weapon("frozen_war_mace", FROZEN_TOOL, 14.0, 0.9, 0.0, Rarity.RARE,
+    /** 얼어붙은 전쟁둔기: 피해 11 + 냉기 5, 공격 속도 0.8, 기절 15%·얼어붙음 25%, 휩쓸기 없음. 현무 망치와 같은 두 손 내려찍기 모션. */
+    public static final DeferredItem<TooltipItem> FROZEN_WAR_MACE = weapon("frozen_war_mace", FROZEN_TOOL, 11.0, 0.8, 0.0, Rarity.RARE,
             new SwingAnimation(SwingAnimationType.WHACK, 17));
 
     private static final ArmorMaterial FROZEN = frozen();
@@ -83,7 +89,18 @@ public final class MythicGear {
 
     private static DeferredItem<TooltipItem> piece(ArmorType type) {
         String name = "frozen_orichalcum_" + type.getName();
-        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 1), p -> p.humanoidArmor(FROZEN, type).rarity(Rarity.RARE).fireResistant());
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, type == ArmorType.LEGGINGS ? 1 : 2), p -> {
+            Item.Properties q = p.humanoidArmor(FROZEN, type).rarity(Rarity.RARE).fireResistant();
+            if (type != ArmorType.BOOTS) return q;
+            var add = AttributeModifier.Operation.ADD_VALUE;
+            Identifier id = Identifier.withDefaultNamespace("armor.boots");   // 무거운 부츠: 이동 속도 -15%
+            return q.attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ARMOR, new AttributeModifier(id, 3.0, add), EquipmentSlotGroup.FEET)
+                    .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, 3.0, add), EquipmentSlotGroup.FEET)
+                    .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, 0.1, add), EquipmentSlotGroup.FEET)
+                    .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(AnimalFolklore.id("frozen_boots_weight"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.FEET)
+                    .build());
+        });
     }
 
     public static final DeferredItem<TooltipItem> FROZEN_HELMET = piece(ArmorType.HELMET);
@@ -103,6 +120,11 @@ public final class MythicGear {
         return List.of(IMUGI_METALHIDE, IMUGI_SPEAR, FROZEN_HELMET, FROZEN_CHESTPLATE, FROZEN_LEGGINGS, FROZEN_BOOTS, FROZEN_WAR_MACE);
     }
 
-    /** 클래스를 읽혀 아이템을 등록 목록에 올린다. */
-    public static void init() {}
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(MythicEvents::onDamage);
+        NeoForge.EVENT_BUS.addListener(MythicEvents::onDamaged);
+        NeoForge.EVENT_BUS.addListener(MythicEvents::onAttack);
+        NeoForge.EVENT_BUS.addListener(MythicEvents::onSweep);
+        NeoForge.EVENT_BUS.addListener(MythicEvents::onPlayerTick);
+    }
 }

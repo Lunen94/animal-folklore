@@ -73,6 +73,18 @@ SHAPED = {
 }
 
 
+def effect_icon():
+    """광폭화: 푸른 서리 불꽃 속 붉은 눈."""
+    im = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    rows = ["........1.........", ".......12....1....", "...1...122..12....", "...21.1222.122....", "..122.12322222.1..", "..1222233322221...", ".122233333332221..", ".122333333333221..",
+            ".12R33333333R221..", ".12RR333333RR21...", ".1223RR33RR3321...", ".12233333333321...", "..122333333321....", "...1223443221.....", "....12244221......", "......1221........"]
+    pal = {"1": (34, 74, 120), "2": (86, 160, 216), "3": (188, 228, 248), "4": (34, 74, 120), "R": (214, 40, 40)}
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch in pal: im.putpixel((x, y + 1), pal[ch] + (255,))
+    im.save(os.path.join(A, "textures", "mob_effect", "frost_berserk.png"))
+
+
 def data():
     for n, (pat, key) in SHAPED.items():
         wjson(os.path.join(D, "recipe", n + ".json"), {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pat, "key": key, "result": {"id": af(n), "count": 1}})
@@ -81,9 +93,11 @@ def data():
     wjson(os.path.join(D, "tags", "item", "repairs_frozen_orichalcum.json"), {"values": [S]})
     wjson(os.path.join(D, "tags", "item", "repairs_frozen_war_mace.json"), {"values": [B]})
     slots = dict(zip(PIECES, ("head", "chest", "leg", "foot")))
-    for t, vals in [(f"{slots[p]}_armor", [af("imugi_" + p), af("frozen_orichalcum_" + p)]) for p in PIECES] + [("swords", [af("imugi_spear"), af("frozen_war_mace")])]:
+    for t, vals in [(f"{slots[p]}_armor", [af("imugi_" + p), af("frozen_orichalcum_" + p)]) for p in PIECES] + [("swords", [af("imugi_spear")])]\
+            + [("enchantable/" + e, [af("frozen_war_mace")]) for e in ("weapon", "melee_weapon", "sharp_weapon", "fire_aspect", "durability", "vanishing")]:
         path = os.path.join(ROOT, "data", "minecraft", "tags", "item", t + ".json")
-        cur = json.load(open(path, encoding="utf-8"))
+        cur = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"replace": False, "values": []}
+        if t == "swords" and af("frozen_war_mace") in cur["values"]: cur["values"].remove(af("frozen_war_mace"))   # 둔기: 휩쓸기 없음
         cur["values"] += [v for v in vals if v not in cur["values"]]
         wjson(path, cur)
 
@@ -110,14 +124,19 @@ LANG = {
     "item.animalfolklore.frozen_orichalcum_chestplate": ("얼어붙은 오리할콘 전쟁갑옷", "Frozen Orichalcum War Armor"),
     "item.animalfolklore.frozen_orichalcum_leggings": ("얼어붙은 오리할콘 전쟁바지", "Frozen Orichalcum War Leggings"),
     "item.animalfolklore.frozen_orichalcum_boots": ("얼어붙은 오리할콘 전쟁부츠", "Frozen Orichalcum War Boots"),
-    **{f"tooltip.animalfolklore.frozen_orichalcum_{p}.0": ("드라우그의 갑주 조각을 오리할콘으로 이어 붙였다", "Draugr armor shards bound with orichalcum") for p in PIECES},
+    **{f"tooltip.animalfolklore.frozen_orichalcum_{p}.0": ('받는 냉기 피해 -15%, 주는 냉기 피해 +5%', 'Cold damage taken -15%, cold damage dealt +5%') for p in PIECES},
+    "tooltip.animalfolklore.frozen_orichalcum_helmet.1": ("둘레 4블록의 적에게 1초마다 냉기 피해 1", "Deals 1 cold damage per second to foes within 4 blocks"),
+    "tooltip.animalfolklore.frozen_orichalcum_chestplate.1": ("공격받으면 5% 확률로 10초 광폭화 (주는 피해 +30%, 받는 피해 +10%)", "5% chance when hit to go berserk for 10s (+30% damage dealt, +10% taken)"),
+    "tooltip.animalfolklore.frozen_orichalcum_boots.1": ("무겁다: 이동 속도 -15%", "Heavy: -15% movement speed"),
+    "effect.animalfolklore.frost_berserk": ("광폭화", "Berserk"),
     "item.animalfolklore.frozen_war_mace": ("얼어붙은 전쟁둔기", "Frozen War Mace"),
-    "tooltip.animalfolklore.frozen_war_mace.0": ("서리뼈를 오리할콘 띠로 조인 묵직한 둔기", "A heavy frost-bone club bound with orichalcum"),
-    "tooltip.animalfolklore.frozen_war_mace.1": ("피해 14 · 공격 속도 0.9", "14 damage · 0.9 attack speed"),
+    "tooltip.animalfolklore.frozen_war_mace.0": ("피해 11 + 냉기 5 · 공격 속도 0.8", "11 damage + 5 cold · 0.8 attack speed"),
+    "tooltip.animalfolklore.frozen_war_mace.1": ("15% 확률로 기절 2초, 25% 확률로 얼어붙음 5초", "15% chance to stun for 2s, 25% chance to freeze for 5s"),
+    "tooltip.animalfolklore.frozen_war_mace.2": ("휩쓸기 없음", "No sweeping"),
     "jei.animalfolklore.info.imugi_metalhide.0": ("이무기의 가죽 1 + 아다만타이트 1. 이무기 가죽 방어구 4종과 이무기 창의 재료이자 수리 재료.", "1 Imugi Hide + 1 Adamantite. Used to craft and repair Imugi armor and the Imugi Spear."),
     "jei.animalfolklore.info.imugi_spear.0": ("피해 12, 공격 속도 1.2, 사거리 +1. 찌를 때마다 독 II 5초(언데드는 시듦), 이미 중독된 상대에게 +4.", "12 damage, 1.2 speed, +1 reach. Poison II 5s on hit (Wither on undead), +4 against poisoned targets."),
-    "jei.animalfolklore.info.frozen_orichalcum.0": ("얼어붙은 갑주 조각과 오리할콘으로 만든다. 방어 3·8·6·3, 강도 3, 밀치기 저항 10%씩. 얼어붙은 갑주 조각으로 수리.", "Made from Frozen Armor Shards and Orichalcum. Armor 3/8/6/3, toughness 3, 10% knockback resistance each. Repaired with Frozen Armor Shards."),
-    "jei.animalfolklore.info.frozen_war_mace.0": ("서리뼈와 오리할콘으로 만든다. 피해 14, 공격 속도 0.9, 두 손으로 내려찍는다. 서리뼈로 수리.", "Made from Frost Bones and Orichalcum. 14 damage, 0.9 speed, two-handed slam. Repaired with Frost Bones."),
+    "jei.animalfolklore.info.frozen_orichalcum.0": ("얼어붙은 갑주 조각과 오리할콘으로 만든다. 방어 3·8·6·3, 강도 3, 밀치기 저항 10%씩. 부위마다 받는 냉기 피해 -15%·주는 냉기 피해 +5%. 헬멧은 둘레 적에게 냉기, 갑옷은 광폭화, 부츠는 이동 속도 -15%. 얼어붙은 갑주 조각으로 수리.", "Made from Frozen Armor Shards and Orichalcum. Armor 3/8/6/3, toughness 3, 10% knockback resistance each. Each piece: -15% cold damage taken, +5% cold dealt. Helmet: cold aura. Chest: berserk. Boots: -15% speed. Repaired with Frozen Armor Shards."),
+    "jei.animalfolklore.info.frozen_war_mace.0": ("서리뼈와 오리할콘으로 만든다. 피해 11 + 냉기 5, 공격 속도 0.8. 기절 15%·얼어붙음 25%, 휩쓸기 없음. 힘이 다 차지 않은 공격은 냉기 피해가 줄고 기절·얼어붙음이 없다. 서리뼈로 수리.", "Made from Frost Bones and Orichalcum. 11 damage + 5 cold, 0.8 speed. 15% stun, 25% freeze, no sweep. Weak swings deal less cold and never stun or freeze. Repaired with Frost Bones."),
     "jei.animalfolklore.info.frozen_armor_shard.0": ("드라우그가 떨어뜨린다. 오리할콘과 함께 얼어붙은 오리할콘 전쟁장비를 만들고 고친다.", "Dropped by the Draugr. Used with orichalcum to craft and repair Frozen Orichalcum war gear."),
     "jei.animalfolklore.info.frost_bone.0": ("드라우그가 떨어뜨린다. 오리할콘과 함께 얼어붙은 전쟁둔기를 만들고 고친다.", "Dropped by the Draugr. Used with orichalcum to craft and repair the Frozen War Mace."),
 }
@@ -132,5 +151,5 @@ def lang():
 
 
 if __name__ == "__main__":
-    armor_icons(); metalhide_icon(); data(); lang()
+    armor_icons(); metalhide_icon(); effect_icon(); data(); lang()
     print("mythic gear ok")
