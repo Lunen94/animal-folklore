@@ -133,7 +133,7 @@ public final class DamageRules {
 
     private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-    /** 속성 피해를 줄이는 비율: 몹의 등급별 저항 + 입은 방어구의 속성치(이기는 속성은 그대로, 같은 속성은 절반). 음수면 더 받는다. */
+    /** 속성 피해를 줄이는 비율: 몹의 등급별 저항 + 입은 방어구의 속성치(이기는 속성은 그대로, 같은 속성은 절반). 음수면 더 받고, 1 이상이면 다치지 않는다. */
     public static float elementDefense(LivingEntity e, Element attack) {
         float n = mobResistance(e, attack);
         for (EquipmentSlot s : ARMOR) {
@@ -142,7 +142,7 @@ public final class DamageRules {
             if (w.element().beats(attack)) n += w.points();
             else if (w.element() == attack) n += w.points() * 0.5f;
         }
-        return Math.min(0.9f, n / 100.0f);
+        return n / 100.0f;
     }
 
     /** 독 저항 (1 이상이면 독에 걸리지 않는다). 이무기·요르문간드 갑옷은 네 벌이면 1.15. */
@@ -165,8 +165,45 @@ public final class DamageRules {
     private static final int COMMON = -20;
     /** 바닐라 보스는 중간보스로 친다. */
     private static final java.util.Set<String> VANILLA_BOSSES = java.util.Set.of("ender_dragon", "wither", "warden");
-    /** 설화에 맞춘 개별 첨삭: "몹 이름" → 속성별로 등급 저항에 더하는 값(%). 아직 비어 있다. */
+    /** 설화에 맞춘 개별 첨삭: "몹 이름" → 속성별로 등급 저항에 더하는 값(%). 한 속성은 100을 넘어도 된다(사용자 결정 2026-12-23): 그 속성에 다치지 않고, 넘친 만큼은 저항 감소를 버틴다. */
     private static final Map<String, Map<Element, Integer>> ADJUST = new HashMap<>();
+
+    private static void adjust(Element e, int more, String... names) {
+        for (String s : names) ADJUST.computeIfAbsent(s, k -> new java.util.EnumMap<>(Element.class)).put(e, more);
+    }
+
+    static {
+        // 자기 속성의 주인 (등급 저항과 더해 100 이상)
+        adjust(Element.FIRE, 80, "vermilion_bird", "bifang");
+        adjust(Element.WATER, 80, "black_tortoise", "jormungandr");
+        adjust(Element.METAL, 80, "white_tiger");
+        adjust(Element.WIND, 80, "azure_dragon", "thor", "raiju");
+        adjust(Element.WATER, 65, "dragon_king");
+        // 불: 수르트(불의 거인) · 화서(불 속에 사는 쥐) · 살라만더 · 해태(불을 막는 짐승) · 불로 된 것들
+        adjust(Element.FIRE, 100, "surtr", "wanyudo");
+        adjust(Element.FIRE, 110, "fire_rat", "salamander");
+        adjust(Element.FIRE, 90, "haetae");
+        adjust(Element.FIRE, 120, "muspel_minion", "bulgae", "dokkaebi_fire", "phoenix");
+        adjust(Element.FIRE, 40, "fafnir");
+        adjust(Element.WATER, -20, "surtr", "salamander", "muspel_minion");
+        adjust(Element.WATER, -40, "fire_rat");   // 물에 젖으면 죽는다
+        // 쇠: 불가사리(쇠를 먹고 불에만 죽는다) · 펜리르(쇠사슬을 끊었다)
+        adjust(Element.METAL, 100, "bulgasari");
+        adjust(Element.FIRE, -40, "bulgasari");
+        adjust(Element.METAL, 40, "fenrir");
+        // 물과 냉기: 바다와 얼음의 것들
+        adjust(Element.WATER, 100, "wendigo");
+        adjust(Element.WATER, 70, "draugr", "hrymr");
+        adjust(Element.WATER, 60, "kraken");
+        adjust(Element.WATER, 45, "nidhogg");
+        adjust(Element.WATER, 30, "imugi");
+        adjust(Element.FIRE, -30, "wendigo", "draugr", "hrymr", "troll");
+        adjust(Element.FIRE, -10, "nidhogg");
+        // 바람과 번개
+        adjust(Element.WIND, 40, "harpy");
+        adjust(Element.WIND, -20, "jormungandr");   // 토르의 천둥에 쓰러진다
+        adjust(Element.WIND, -10, "kraken");
+    }
 
     private static void grade(int magic, int element, String... names) {
         for (String s : names) MOBS.put(s, new Grade(magic, element));
@@ -292,7 +329,7 @@ public final class DamageRules {
             level.sendParticles(ElementCycle.particle(attack), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
                     10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
         }
-        return amount * (1.0f - elementDefense(victim, attack));
+        return Math.max(0.0f, amount * (1.0f - elementDefense(victim, attack)));
     }
 
     static void onIncoming(LivingIncomingDamageEvent event, ServerLevel level) {
@@ -304,7 +341,9 @@ public final class DamageRules {
         LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
         Element element = ElementCycle.of(source);
         if (element != null) {   // 화염·냉기·번개 …: 속성 피해
-            event.setAmount(elemental(level, victim, by, element, amount));
+            float left = elemental(level, victim, by, element, amount);
+            if (left <= 0.0f) event.setCanceled(true);
+            else event.setAmount(left);
             return;
         }
         boolean magic = source.is(MAGIC);
