@@ -51,6 +51,7 @@ public final class NorseClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(NorseRegistry.GUNGNIR_THROWN.get(), GungnirRenderer::new);
         event.registerEntityRenderer(NorseRegistry.DVERGR.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.DVERGR)), Kind.DVERGR), "dvergr", 0.5f, 0.62f, false));
         event.registerEntityRenderer(NorseRegistry.MUSPEL_MINION.get(), ctx -> new WfolkRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MUSPEL)), Kind.MUSPEL), "muspel_minion", 0.5f, 1.05f, true));
         event.registerEntityRenderer(NorseRegistry.JORMUNGANDR.get(), ctx -> new com.example.animalfolklore.peril.client.PerilRenderer<>(ctx, new JormungandrModel(ctx.bakeLayer(JormungandrModel.LAYER)), "jormungandr", 1.2f, 1.2f));

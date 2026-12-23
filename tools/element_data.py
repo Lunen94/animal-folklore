@@ -33,11 +33,11 @@ tag(T + "magic", "minecraft:magic", "minecraft:indirect_magic", "minecraft:drago
     "vermilion_heat", "black_tortoise_frost", "azure_dragon_storm", "qilin_frost", "qilin_thunder", "frost", "frost_blade", "bifang_fire", "bifang_fan_vortex", "thunder_orb", "harpy_gale",
     "qilin_energy", "azure_lightning", "laevateinn_fire")
 dt = lambda n, **k: w(f"animalfolklore/damage_type/{n}.json", {"message_id": f"animalfolklore.{n}", "scaling": "never", "exhaustion": 0.1, **k})
-dt("true_damage"); dt("qilin_energy"); dt("azure_lightning"); dt("laevateinn_fire", effects="burning")
+dt("true_damage"); dt("qilin_energy"); dt("azure_lightning"); dt("gungnir_throw"); dt("laevateinn_fire", effects="burning")
 V = "minecraft/tags/damage_type/"
-add(V + "bypasses_armor", "true_damage", "qilin_energy", "azure_lightning", "laevateinn_fire", "thunder_orb", "frost_blade", "bifang_fan_vortex")
-for t in ("bypasses_effects", "bypasses_enchantments", "bypasses_resistance"): add(V + t, "true_damage")
-add(V + "bypasses_cooldown", "laevateinn_fire", "true_damage"); add(V + "no_knockback", "laevateinn_fire"); add(V + "is_fire", "laevateinn_fire"); add(V + "is_lightning", "azure_lightning")
+add(V + "bypasses_armor", "true_damage", "gungnir_throw", "qilin_energy", "azure_lightning", "laevateinn_fire", "thunder_orb", "frost_blade", "bifang_fan_vortex")
+for t in ("bypasses_effects", "bypasses_enchantments", "bypasses_resistance"): add(V + t, "true_damage", "gungnir_throw")
+add(V + "bypasses_cooldown", "laevateinn_fire", "true_damage", "gungnir_throw"); add(V + "no_knockback", "laevateinn_fire"); add(V + "is_fire", "laevateinn_fire"); add(V + "is_lightning", "azure_lightning")
 # 마법부여
 E = "minecraft/tags/item/enchantable/"
 for t in ("sharp_weapon", "weapon", "melee_weapon", "fire_aspect", "durability", "vanishing"): add(E + t, "gungnir")
@@ -74,7 +74,7 @@ ko = {
  "death.attack.animalfolklore.qilin_energy": "%1$s이(가) 기린의 기운에 맞았다", "death.attack.animalfolklore.qilin_energy.player": "%1$s이(가) %2$s의 기린의 기운에 맞았다",
  "death.attack.animalfolklore.azure_lightning": "%1$s이(가) 청룡의 벼락에 맞았다", "death.attack.animalfolklore.azure_lightning.player": "%1$s이(가) %2$s이(가) 부른 벼락에 맞았다",
  "death.attack.animalfolklore.laevateinn_fire": "%1$s이(가) 레바테인의 불에 탔다", "death.attack.animalfolklore.laevateinn_fire.player": "%1$s이(가) %2$s의 레바테인에 탔다",
- "tooltip.animalfolklore.qilin_sword.0": "벨 때마다 40% 확률로 두 가지 기운", "tooltip.animalfolklore.gungnir.0": "고정 피해는 방어력에 줄지 않는다 · 검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3",
+ "tooltip.animalfolklore.qilin_sword.0": "벨 때마다 40% 확률로 두 가지 기운", "tooltip.animalfolklore.gungnir.0": "우클릭: 창을 던진다. 고정 피해 15, 맞히면 손으로 돌아온다", "tooltip.animalfolklore.gungnir.2": "검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3", "tooltip.animalfolklore.damage.gold": "황금 속성 피해 +%s", "entity.animalfolklore.gungnir_thrown": "궁니르", "death.attack.animalfolklore.gungnir_throw": "%1$s이(가) 궁니르에 꿰뚫렸다", "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다",
  "tooltip.animalfolklore.qilin_staff.1": "좌클릭: 휘두를 때마다 옥에서 금빛·옥빛 기린의 기운이 약 16칸 날아간다",
  "tooltip.animalfolklore.black_tortoise_helmet.1": "현무의 혹한·냉기 피해 완전 차단", "tooltip.animalfolklore.vermilion_chestplate.1": "주작의 열기 완전 차단, 불 피해 -50%", "tooltip.animalfolklore.element.accessory": "주는 %s 피해 +5%%",
  "tooltip.animalfolklore.qilin_helmet.2": "기린 네 벌: 사방신의 오라를 모두 막는다",
@@ -99,7 +99,7 @@ en = {
  "death.attack.animalfolklore.qilin_energy": "%1$s was struck by Qilin energy", "death.attack.animalfolklore.qilin_energy.player": "%1$s was struck by %2$s's Qilin energy",
  "death.attack.animalfolklore.azure_lightning": "%1$s was struck by the Azure Dragon's bolt", "death.attack.animalfolklore.azure_lightning.player": "%1$s was struck by a bolt called by %2$s",
  "death.attack.animalfolklore.laevateinn_fire": "%1$s was burned by Laevateinn", "death.attack.animalfolklore.laevateinn_fire.player": "%1$s was burned by %2$s's Laevateinn",
- "tooltip.animalfolklore.qilin_sword.0": "40% chance per hit for two random energies", "tooltip.animalfolklore.gungnir.0": "True damage ignores armor · takes sword enchantments and Impaling · max enchantment level +3",
+ "tooltip.animalfolklore.qilin_sword.0": "40% chance per hit for two random energies", "tooltip.animalfolklore.gungnir.0": "Right-click: throw it for 15 true damage; it returns to your hand", "tooltip.animalfolklore.gungnir.2": "Takes sword enchantments and Impaling · max enchantment level +3", "tooltip.animalfolklore.damage.gold": "Gold elemental damage +%s", "entity.animalfolklore.gungnir_thrown": "Gungnir", "death.attack.animalfolklore.gungnir_throw": "%1$s was impaled by Gungnir", "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s",
  "tooltip.animalfolklore.qilin_staff.1": "Left-click: each swing sends golden and jade Qilin energy about 16 blocks",
  "tooltip.animalfolklore.black_tortoise_helmet.1": "Blocks the Black Tortoise's frost and cold damage", "tooltip.animalfolklore.vermilion_chestplate.1": "Blocks the Vermilion Bird's heat, fire damage -50%", "tooltip.animalfolklore.element.accessory": "%s damage dealt +5%%",
  "tooltip.animalfolklore.qilin_helmet.2": "Full Qilin set: blocks all four guardians' auras",

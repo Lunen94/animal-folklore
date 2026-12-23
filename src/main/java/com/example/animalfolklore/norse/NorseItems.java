@@ -71,15 +71,47 @@ public final class NorseItems {
         }
     }
 
-    /** 궁니르: 휘둘러 맞히면 물리 22 + 방어력을 무시하는 고정 피해 4 (DamageRules). 검과 같은 마법부여와 찌르기가 붙는다. */
+    /** 궁니르 (사용자 결정 2026-12-23): 휘둘러 맞히면 물리 10 + 고정 피해 5 (DamageRules). 우클릭으로 던지면 전부 고정 피해이고 늘 손으로 돌아온다 ({@link GungnirProjectile}). */
     public static class Gungnir extends Item {
+        private static final int MIN_CHARGE = 10;
+
         public Gungnir(Properties p) {
             super(p);
         }
 
         @Override
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            player.startUsingItem(hand);
+            return InteractionResult.CONSUME;
+        }
+
+        @Override
+        public net.minecraft.world.item.ItemUseAnimation getUseAnimation(ItemStack stack) {
+            return net.minecraft.world.item.ItemUseAnimation.TRIDENT;
+        }
+
+        @Override
+        public int getUseDuration(ItemStack stack, LivingEntity entity) {
+            return 72000;
+        }
+
+        @Override
+        public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remaining) {
+            if (!(entity instanceof Player p) || this.getUseDuration(stack, entity) - remaining < MIN_CHARGE) return false;
+            if (!(level instanceof ServerLevel server)) return true;
+            boolean main = p.getUsedItemHand() == InteractionHand.MAIN_HAND;
+            stack.hurtAndBreak(1, p, main ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+            if (stack.isEmpty()) return true;
+            ItemStack thrown = stack.copy();
+            stack.setCount(0);
+            server.addFreshEntity(new GungnirProjectile(server, p, thrown, main ? p.getInventory().getSelectedSlot() : -1));
+            server.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0f, 0.9f);
+            return true;
+        }
+
+        @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-            tips(tooltip, "gungnir", 2);
+            tips(tooltip, "gungnir", 3);
             com.example.animalfolklore.gear.DamageRules.tooltip(stack, tooltip);
         }
     }
@@ -87,7 +119,7 @@ public final class NorseItems {
     public static void onAttack(AttackEntityEvent event) {
         Player p = event.getEntity();
         if (!(p.level() instanceof ServerLevel level) || !p.getMainHandItem().is(NorseRegistry.GUNGNIR.get()) || !(event.getTarget() instanceof LivingEntity target)) return;
-        // 피해(물리 22 + 고정 4)는 보통 근접 공격으로 들어간다: 여기서는 빛과 소리, 닳기만
+        // 피해(물리 10 + 고정 5)는 보통 근접 공격으로 들어간다: 여기서는 빛과 소리, 닳기만
         if (target.isAlive() && p.getAttackStrengthScale(0.5f) > 0.9f) {
             level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 8, 0.2, 0.3, 0.2, 0.05);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0f, 1.2f);

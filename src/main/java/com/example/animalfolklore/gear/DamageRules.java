@@ -41,7 +41,8 @@ import org.jspecify.annotations.Nullable;
  *   <li><b>물리</b>: 방어력으로 줄인다. 출혈은 방어력을 절반만 적용한다.</li>
  *   <li><b>마법</b> (피해 종류 태그 animalfolklore:magic): 마법 방어(%)로 줄인다. 갑옷 꿰뚫기는 마법 방어도 그만큼 뚫는다.
  *       플레이어 무기의 마법 피해는 방어력을 무시한다. 몹의 냉기·번개·불은 방어력도 함께 적용한다(예전 피해량 그대로).</li>
- *   <li><b>고정</b>: 줄지 않는다. 시듦(바닐라), 기린검 +3, 궁니르 +4, 보스 즉사기(animalfolklore:true_damage).</li>
+ *   <li><b>고정</b>: 줄지 않는다. 시듦(바닐라), 궁니르 +5 와 던진 궁니르 전부, 보스 즉사기(animalfolklore:true_damage).</li>
+ *   <li><b>황금 속성 피해</b>: 기린검 +8. 마법 방어로만 줄고 황금 상성을 받는다.</li>
  * </ul>
  * 방어구의 속성치·마법 방어·독 저항, 장신구의 속성 피해 증가도 여기서 다룬다.
  */
@@ -49,7 +50,7 @@ public final class DamageRules {
     private DamageRules() {}
 
     public static final TagKey<DamageType> MAGIC = TagKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("magic"));
-    public static final ResourceKey<DamageType> TRUE_DAMAGE = type("true_damage"), QILIN_ENERGY = type("qilin_energy"), AZURE_LIGHTNING = type("azure_lightning");
+    public static final ResourceKey<DamageType> TRUE_DAMAGE = type("true_damage"), QILIN_ENERGY = type("qilin_energy"), AZURE_LIGHTNING = type("azure_lightning"), GUNGNIR_THROW = type("gungnir_throw");
     private static final ResourceKey<DamageType> NEO_POISON = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("neoforge", "poison"));
     private static final ResourceKey<Enchantment> SHARPNESS = vanilla("sharpness"), IMPALING = vanilla("impaling");
     private static final TagKey<EntityType<?>> DIVINE_BEASTS = TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("divine_beasts"));
@@ -196,9 +197,13 @@ public final class DamageRules {
 
     /** 무기에 붙은 고정 피해. */
     public static float fixedDamage(ItemStack weapon) {
-        if (weapon.is(GearRegistry.QILIN_SWORD.get())) return 3.0f;
-        if (weapon.is(com.example.animalfolklore.norse.NorseRegistry.GUNGNIR.get())) return 4.0f;
+        if (weapon.is(com.example.animalfolklore.norse.NorseRegistry.GUNGNIR.get())) return 5.0f;
         return 0.0f;
+    }
+
+    /** 무기에 붙은 황금 속성 피해 (사용자 결정 2026-12-23): 마법 방어로 줄인다. */
+    public static float goldDamage(ItemStack weapon) {
+        return weapon.is(GearRegistry.QILIN_SWORD.get()) ? 8.0f : 0.0f;
     }
 
     private static int level(ServerLevel level, ItemStack stack, ResourceKey<Enchantment> key) {
@@ -243,6 +248,11 @@ public final class DamageRules {
         DamageSource source = event.getSource();
         float amount = event.getAmount();
         if (amount <= 0.0f || source.is(TRUE_DAMAGE)) return;
+        if (source.is(GUNGNIR_THROW)) {   // 전부 고정 피해: 상성만 받는다
+            Element target = ElementCycle.of(victim);
+            if (target != null && Element.GOLD.beats(target)) event.setAmount(amount * ElementCycle.BONUS);
+            return;
+        }
         boolean magic = source.is(MAGIC);
         LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
         ItemStack weapon = source.getWeaponItem();
@@ -253,10 +263,11 @@ public final class DamageRules {
         int pierce = weapon != null && by != null ? level(level, weapon, GearRegistry.ARMOR_PIERCE) : 0;
         float keep = Math.max(0.7f, 1.0f - 0.03f * pierce);
 
-        // 고정 피해: 덜 휘두른 힘이나 보스의 막는 자세에서는 그만큼 준다
+        // 고정 피해와 황금 속성 피해: 덜 휘두른 힘이나 보스의 막는 자세에서는 그만큼 준다
         float fixed = 0.0f;
         if (by != null && weapon != null && !magic && source.getDirectEntity() == by) {
-            float f = fixedDamage(weapon);
+            float f = fixedDamage(weapon), gold = goldDamage(weapon);
+            if (gold > 0.0f) f += gold * (1.0f - magicDefense(victim) * keep) * (1.0f - elementDefense(victim, Element.GOLD));
             if (f > 0.0f) {
                 float full = (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim);
                 fixed = f * Math.min(1.0f, amount / Math.max(1.0f, full));
@@ -348,6 +359,8 @@ public final class DamageRules {
             default -> null;
         };
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
+        float gold = goldDamage(stack);
+        if (gold > 0.0f) out.accept(Component.translatable("tooltip.animalfolklore.damage.gold", (int) gold).withStyle(ChatFormatting.GOLD));
         Ward w = ward(stack);
         if (w == null) return;
         if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));

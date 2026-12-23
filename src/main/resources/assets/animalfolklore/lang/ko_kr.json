@@ -1291,7 +1291,7 @@
   "tooltip.animalfolklore.mjolnir.0": "우클릭: 보고 있는 곳(32블록)에 번개 (3초에 한 번)",
   "tooltip.animalfolklore.mjolnir.1": "토르를 쓰러뜨린 증표. 지니고 오딘에게 가면 자격을 인정받는다",
   "item.animalfolklore.gungnir": "궁니르",
-  "tooltip.animalfolklore.gungnir.0": "고정 피해는 방어력에 줄지 않는다 · 검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3",
+  "tooltip.animalfolklore.gungnir.0": "우클릭: 창을 던진다. 고정 피해 15, 맞히면 손으로 돌아온다",
   "tooltip.animalfolklore.gungnir.1": "오딘의 창. 겨눈 것은 반드시 맞힌다고 한다",
   "item.animalfolklore.odin_helm": "오딘의 투구",
   "tooltip.animalfolklore.odin_helm.0": "방어 6 · 강도 4",
@@ -2204,5 +2204,10 @@
   "death.attack.animalfolklore.azure_lightning.player": "%1$s이(가) %2$s이(가) 부른 벼락에 맞았다",
   "death.attack.animalfolklore.laevateinn_fire": "%1$s이(가) 레바테인의 불에 탔다",
   "death.attack.animalfolklore.laevateinn_fire.player": "%1$s이(가) %2$s의 레바테인에 탔다",
-  "tooltip.animalfolklore.element.accessory": "주는 %s 피해 +5%%"
+  "tooltip.animalfolklore.element.accessory": "주는 %s 피해 +5%%",
+  "tooltip.animalfolklore.gungnir.2": "검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3",
+  "tooltip.animalfolklore.damage.gold": "황금 속성 피해 +%s",
+  "entity.animalfolklore.gungnir_thrown": "궁니르",
+  "death.attack.animalfolklore.gungnir_throw": "%1$s이(가) 궁니르에 꿰뚫렸다",
+  "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다"
 }

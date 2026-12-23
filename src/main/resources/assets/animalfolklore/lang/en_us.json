@@ -1291,7 +1291,7 @@
   "tooltip.animalfolklore.mjolnir.0": "Right-click: lightning where you look (32 blocks, every 3s)",
   "tooltip.animalfolklore.mjolnir.1": "Proof you bested Thor. Carry it to Odin to be deemed worthy",
   "item.animalfolklore.gungnir": "Gungnir",
-  "tooltip.animalfolklore.gungnir.0": "True damage ignores armor · takes sword enchantments and Impaling · max enchantment level +3",
+  "tooltip.animalfolklore.gungnir.0": "Right-click: throw it for 15 true damage; it returns to your hand",
   "tooltip.animalfolklore.gungnir.1": "Odin's spear. It is said never to miss",
   "item.animalfolklore.odin_helm": "Odin's Helm",
   "tooltip.animalfolklore.odin_helm.0": "Armor 6, toughness 4",
@@ -2204,5 +2204,10 @@
   "death.attack.animalfolklore.azure_lightning.player": "%1$s was struck by a bolt called by %2$s",
   "death.attack.animalfolklore.laevateinn_fire": "%1$s was burned by Laevateinn",
   "death.attack.animalfolklore.laevateinn_fire.player": "%1$s was burned by %2$s's Laevateinn",
-  "tooltip.animalfolklore.element.accessory": "%s damage dealt +5%%"
+  "tooltip.animalfolklore.element.accessory": "%s damage dealt +5%%",
+  "tooltip.animalfolklore.gungnir.2": "Takes sword enchantments and Impaling · max enchantment level +3",
+  "tooltip.animalfolklore.damage.gold": "Gold elemental damage +%s",
+  "entity.animalfolklore.gungnir_thrown": "Gungnir",
+  "death.attack.animalfolklore.gungnir_throw": "%1$s was impaled by Gungnir",
+  "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s"
 }

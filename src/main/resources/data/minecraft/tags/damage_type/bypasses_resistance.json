@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:true_damage"
+    "animalfolklore:true_damage",
+    "animalfolklore:gungnir_throw"
   ]
 }
