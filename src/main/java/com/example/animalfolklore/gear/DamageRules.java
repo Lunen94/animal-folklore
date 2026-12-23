@@ -173,16 +173,19 @@ public final class DamageRules {
     }
 
     static {
-        // 자기 속성의 주인 (등급 저항과 더해 100 이상)
-        adjust(Element.FIRE, 80, "vermilion_bird", "bifang");
-        adjust(Element.WATER, 80, "black_tortoise", "jormungandr");
-        adjust(Element.METAL, 80, "white_tiger");
-        adjust(Element.WIND, 80, "azure_dragon", "thor", "raiju");
-        adjust(Element.WATER, 65, "dragon_king");
-        // 불: 수르트(불의 거인) · 화서(불 속에 사는 쥐) · 살라만더 · 해태(불을 막는 짐승) · 불로 된 것들
-        adjust(Element.FIRE, 100, "surtr", "wanyudo");
-        adjust(Element.FIRE, 110, "fire_rat", "salamander");
-        adjust(Element.FIRE, 90, "haetae");
+        // 사방신: 그 속성의 지배자라 누구보다 높다 (합 200). 그다음이 신과 거인·용왕(합 130), 라이주·필방·바다뱀(합 110~120), 나머지는 100 안팎
+        adjust(Element.FIRE, 165, "vermilion_bird");
+        adjust(Element.WATER, 165, "black_tortoise");
+        adjust(Element.METAL, 165, "white_tiger");
+        adjust(Element.WIND, 165, "azure_dragon");
+        adjust(Element.FIRE, 110, "surtr");
+        adjust(Element.WIND, 95, "thor");
+        adjust(Element.WATER, 95, "dragon_king");
+        adjust(Element.WATER, 100, "jormungandr");
+        adjust(Element.FIRE, 90, "bifang", "haetae");
+        adjust(Element.WIND, 90, "raiju");
+        // 불 속에 사는 것과 불로 된 것들
+        adjust(Element.FIRE, 100, "fire_rat", "salamander", "wanyudo");
         adjust(Element.FIRE, 120, "muspel_minion", "bulgae", "dokkaebi_fire", "phoenix");
         adjust(Element.FIRE, 40, "fafnir");
         adjust(Element.WATER, -20, "surtr", "salamander", "muspel_minion");
