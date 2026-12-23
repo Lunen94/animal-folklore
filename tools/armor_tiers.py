@@ -3,15 +3,15 @@
 import json, os, re
 P4 = ("helmet", "chestplate", "leggings", "boots")
 SETS = {
-    "sky_feather": ("하위신수", (3, 7, 6, 3), 2.25, 33, 0), "heat_scale": ("하위신수", (3, 8, 6, 3), 2.5, 33, 0),
-    "bristle_white_fur": ("하위신수", (3, 8, 7, 3), 2.75, 33, 0), "ink_silk": ("하위신수", (4, 8, 7, 4), 3.25, 33, 0),
+    "sky_feather": ("하위신수", (3, 7, 6, 3), 2.25, 35, 0), "heat_scale": ("하위신수", (3, 8, 6, 3), 2.5, 35, 0),
+    "bristle_white_fur": ("하위신수", (3, 8, 7, 3), 2.75, 35, 0), "ink_silk": ("하위신수", (4, 8, 7, 4), 3.25, 35, 0),
     "frozen_orichalcum": ("하위신수와 중간보스 사이", (4, 8, 7, 3), 3.0, 37, 10),
-    "raiju_hide": ("중간보스", (3, 8, 7, 3), 3.0, 37, 0), "bifang_flame": ("중간보스", (4, 8, 7, 3), 3.25, 37, 0),
-    "luwu_pelt": ("중간보스", (4, 8, 7, 4), 3.5, 37, 0), "earth_turtle": ("중간보스", (4, 9, 8, 4), 3.75, 40, 5),
+    "raiju_hide": ("중간보스", (3, 8, 7, 3), 3.0, 48, 0), "bifang_flame": ("중간보스", (4, 8, 7, 3), 3.25, 48, 0),
+    "luwu_pelt": ("중간보스", (4, 8, 7, 4), 3.5, 48, 0), "earth_turtle": ("중간보스", (4, 9, 8, 4), 3.75, 48, 5),
     "imugi": ("이무기", (4, 9, 8, 4), 4.0, 40, 10),
-    "azure_dragon_guard": ("사신수", (4, 9, 7, 4), 3.75, 45, 15), "vermilion_guard": ("사신수", (4, 9, 8, 4), 3.75, 45, 15),
-    "white_tiger_guard": ("사신수", (5, 9, 8, 4), 4.0, 45, 15), "black_tortoise_guard": ("사신수", (5, 11, 9, 5), 4.5, 45, 15),
-    "qilin_guard": ("기린", (5, 11, 9, 5), 5.0, 55, 20), "qilin": ("기린 진화", (5, 10, 8, 5), 4.5, 55, 20),
+    "azure_dragon_guard": ("사신수", (4, 9, 7, 4), 3.75, 74, 15), "vermilion_guard": ("사신수", (4, 9, 8, 4), 3.75, 74, 15),
+    "white_tiger_guard": ("사신수", (5, 9, 8, 4), 4.0, 74, 15), "black_tortoise_guard": ("사신수", (5, 11, 9, 5), 4.5, 74, 15),
+    "qilin_guard": ("기린", (5, 11, 9, 5), 5.0, 93, 20), "qilin": ("기린 진화", (5, 10, 8, 5), 4.5, 93, 20),
 }
 PIECES = {f"{s}_{p}": (v[1][i], v[2], v[4]) for s, v in SETS.items() for i, p in enumerate(P4)}
 EVO = {"하위신수 진화": {"flowing_frost_helmet": 3, "heatproof_scale_chestplate": 8, "storm_feather_leggings": 6, "bristle_fur_boots": 3},

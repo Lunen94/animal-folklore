@@ -67,13 +67,13 @@ public final class GuardianLineRegistry {
 
     // ---- 갑옷 ----
     /** 하위신수 단계 재료 갑옷 (방어·강도 합): 내열 비늘 20·10, 쇠바늘 흰털 21·11, 먹빛 물비단 23·13. */
-    static final ArmorMaterial HEAT_SCALE_MAT = SkyRegistry.armor("heat_scale", 33, new int[]{3, 8, 6, 3}, 18, SoundEvents.ARMOR_EQUIP_IRON, 2.5f, 0.0f);
-    static final ArmorMaterial INK_SILK_MAT = SkyRegistry.armor("ink_silk", 33, new int[]{4, 8, 7, 4}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 3.25f, 0.0f);
-    static final ArmorMaterial BRISTLE_WHITE_FUR_MAT = SkyRegistry.armor("bristle_white_fur", 33, new int[]{3, 8, 7, 3}, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 2.75f, 0.0f);
+    static final ArmorMaterial HEAT_SCALE_MAT = SkyRegistry.armor("heat_scale", 35, new int[]{3, 8, 6, 3}, 18, SoundEvents.ARMOR_EQUIP_IRON, 2.5f, 0.0f);
+    static final ArmorMaterial INK_SILK_MAT = SkyRegistry.armor("ink_silk", 35, new int[]{4, 8, 7, 4}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 3.25f, 0.0f);
+    static final ArmorMaterial BRISTLE_WHITE_FUR_MAT = SkyRegistry.armor("bristle_white_fur", 35, new int[]{3, 8, 7, 3}, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 2.75f, 0.0f);
     /** 중간보스 단계 재료 갑옷 (방어·강도 합): 필방 22·13, 육오 23·14, 대지거북 25·15. 등딱지는 밀치기 저항 +5%씩. */
-    static final ArmorMaterial BIFANG_FLAME_MAT = SkyRegistry.armor("bifang_flame", 37, new int[]{4, 8, 7, 3}, 15, SoundEvents.ARMOR_EQUIP_ELYTRA, 3.25f, 0.0f);
-    static final ArmorMaterial EARTH_TURTLE_MAT = SkyRegistry.armor("earth_turtle", 40, new int[]{4, 9, 8, 4}, 12, SoundEvents.ARMOR_EQUIP_TURTLE, 3.75f, 0.05f);
-    static final ArmorMaterial LUWU_PELT_MAT = SkyRegistry.armor("luwu_pelt", 37, new int[]{4, 8, 7, 4}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 3.5f, 0.0f);
+    static final ArmorMaterial BIFANG_FLAME_MAT = SkyRegistry.armor("bifang_flame", 48, new int[]{4, 8, 7, 3}, 15, SoundEvents.ARMOR_EQUIP_ELYTRA, 3.25f, 0.0f);
+    static final ArmorMaterial EARTH_TURTLE_MAT = SkyRegistry.armor("earth_turtle", 48, new int[]{4, 9, 8, 4}, 12, SoundEvents.ARMOR_EQUIP_TURTLE, 3.75f, 0.05f);
+    static final ArmorMaterial LUWU_PELT_MAT = SkyRegistry.armor("luwu_pelt", 48, new int[]{4, 8, 7, 4}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 3.5f, 0.0f);
 
     private static final ArmorType[] TYPES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
     private static final String[] PARTS = {"helmet", "chestplate", "leggings", "boots"};

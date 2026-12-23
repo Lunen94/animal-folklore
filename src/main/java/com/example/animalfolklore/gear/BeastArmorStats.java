@@ -13,6 +13,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
  * 사신수     진화 26·16 / 청룡 24·15, 주작 25·15, 백호 26·16, 현무 30·18
  * 기린       진화 28·18 / 갑주 30·20
  * </pre>
+ * 내구 배수: 하위신수 35 (다이아몬드 33 과 네더라이트 37 사이), 중간보스 48 (네더라이트 1.3배), 사방신 74 (2배), 기린 93 (2.5배).
  */
 final class BeastArmorStats {
     private BeastArmorStats() {}
@@ -20,11 +21,11 @@ final class BeastArmorStats {
     /** 방어 = 투구·갑옷·각반·장화, 강도는 부위마다. */
     static ArmorMaterial of(String set) {
         return switch (set) {
-            case "qilin" -> make(set, 55, new int[]{5, 11, 9, 5}, 22, 5.0f, 0.2f);
-            case "black_tortoise" -> make(set, 45, new int[]{5, 11, 9, 5}, 18, 4.5f, 0.15f);
-            case "white_tiger" -> make(set, 45, new int[]{5, 9, 8, 4}, 18, 4.0f, 0.15f);
-            case "vermilion" -> make(set, 45, new int[]{4, 9, 8, 4}, 18, 3.75f, 0.15f);
-            case "azure_dragon" -> make(set, 45, new int[]{4, 9, 7, 4}, 18, 3.75f, 0.15f);
+            case "qilin" -> make(set, 93, new int[]{5, 11, 9, 5}, 22, 5.0f, 0.2f);
+            case "black_tortoise" -> make(set, 74, new int[]{5, 11, 9, 5}, 18, 4.5f, 0.15f);
+            case "white_tiger" -> make(set, 74, new int[]{5, 9, 8, 4}, 18, 4.0f, 0.15f);
+            case "vermilion" -> make(set, 74, new int[]{4, 9, 8, 4}, 18, 3.75f, 0.15f);
+            case "azure_dragon" -> make(set, 74, new int[]{4, 9, 7, 4}, 18, 3.75f, 0.15f);
             default -> throw new IllegalArgumentException(set);
         };
     }

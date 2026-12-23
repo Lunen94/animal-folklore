@@ -70,11 +70,11 @@ public final class GearRegistry {
     static final int[] QILIN_DEF = {5, 10, 8, 5};
     static final float QILIN_TOUGH = 4.5f, QILIN_KB = 0.2f;
 
-    private static final ArmorMaterial BLACK_TORTOISE = material("black_tortoise", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_black_tortoise_helmet");
-    private static final ArmorMaterial VERMILION = material("vermilion", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_vermilion_chestplate");
-    private static final ArmorMaterial AZURE_DRAGON = material("azure_dragon", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_azure_dragon_leggings");
-    private static final ArmorMaterial WHITE_TIGER = material("white_tiger", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_white_tiger_boots");
-    private static final ArmorMaterial QILIN = material("qilin", 55, QILIN_DEF, 22, QILIN_TOUGH, QILIN_KB, "repairs_qilin_armor");
+    private static final ArmorMaterial BLACK_TORTOISE = material("black_tortoise", 74, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_black_tortoise_helmet");
+    private static final ArmorMaterial VERMILION = material("vermilion", 74, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_vermilion_chestplate");
+    private static final ArmorMaterial AZURE_DRAGON = material("azure_dragon", 74, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_azure_dragon_leggings");
+    private static final ArmorMaterial WHITE_TIGER = material("white_tiger", 74, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_white_tiger_boots");
+    private static final ArmorMaterial QILIN = material("qilin", 93, QILIN_DEF, 22, QILIN_TOUGH, QILIN_KB, "repairs_qilin_armor");
 
     // ---- 사방신 장비 ----
     /** 현무의 투구: 숨이 줄지 않는다. */
