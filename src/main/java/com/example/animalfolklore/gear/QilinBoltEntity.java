@@ -63,7 +63,11 @@ public class QilinBoltEntity extends ThrowableItemProjectile {
         if (!(this.level() instanceof ServerLevel level)) return;
         Entity owner = this.getOwner();
         if (hit.getEntity() == owner) return;
-        if (hit.getEntity().hurtServer(level, this.damageSources().indirectMagic(this, owner), this.damage)
+        float amount = this.damage;
+        if (owner instanceof ServerPlayer sp && QilinStaff.holds(sp) && hit.getEntity() instanceof LivingEntity victim) {
+            amount += DamageRules.enchantBonus(level, sp.getMainHandItem(), victim) * this.damage / QilinStaff.BOLT_DAMAGE;   // 날카로움·신수 특효
+        }
+        if (hit.getEntity().hurtServer(level, DamageRules.source(level, DamageRules.QILIN_ENERGY, this, owner), amount)
                 && owner instanceof ServerPlayer p && hit.getEntity() instanceof LivingEntity target) {
             QilinStaff.onHit(p, target);
         }

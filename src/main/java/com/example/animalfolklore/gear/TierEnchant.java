@@ -17,8 +17,12 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
 public final class TierEnchant {
     private TierEnchant() {}
 
+    /** 찌르기는 V 까지 (사용자 결정 2026-12-23). */
+    private static final net.minecraft.resources.ResourceKey<Enchantment> IMPALING = net.minecraft.resources.ResourceKey.create(
+            net.minecraft.core.registries.Registries.ENCHANTMENT, net.minecraft.resources.Identifier.withDefaultNamespace("impaling"));
+
     static boolean grows(Holder<Enchantment> e) {
-        return e.value().getMaxLevel() >= 2 && !e.is(EnchantmentTags.CURSE) && !e.is(GearRegistry.ARMOR_PIERCE);
+        return e.value().getMaxLevel() >= 2 && !e.is(EnchantmentTags.CURSE) && !e.is(GearRegistry.ARMOR_PIERCE) && !e.is(IMPALING);
     }
 
     private static ItemEnchantments enchants(ItemStack s) {

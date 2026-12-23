@@ -46,5 +46,6 @@ public class CelestialBowItem extends BowItem {
         for (int i = 0; i < 3; i++) {
             tooltip.accept(Component.translatable("tooltip.animalfolklore.celestial_bow." + i).withStyle(i == 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         }
+        com.example.animalfolklore.gear.DamageRules.tooltip(stack, tooltip);
     }
 }

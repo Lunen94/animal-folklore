@@ -16,7 +16,7 @@ WORN = {
     "qilin": four("qilin_guard"), "azure_dragon": four("azure_dragon_guard"), "black_tortoise": four("black_tortoise_guard"),
     "vermilion": four("vermilion_guard"), "white_tiger": four("white_tiger_guard"),
     "evo_guardian": {"black_tortoise_helmet": "helmet", "vermilion_chestplate": "chestplate", "vermilion_winged_chestplate": "chestplate", "azure_dragon_leggings": "leggings", "white_tiger_boots": "boots"},
-    "imugi_metalhide": four("imugi"), "frozen_orichalcum": four("frozen_orichalcum"),
+    "imugi_metalhide": four("imugi"), "frozen_orichalcum": four("frozen_orichalcum"), "jormungandr": four("jormungandr"),
     "qilin_divine": {**four("qilin"), "qilin_winged_chestplate": "chestplate"},
     "heat_scale": four("heat_scale"), "bifang_flame": four("bifang_flame"), "ink_silk": four("ink_silk"), "earth_turtle": four("earth_turtle"),
     "bristle_white_fur": four("bristle_white_fur"), "luwu_pelt": four("luwu_pelt"), "sky_feather": four("sky_feather"), "raiju_hide": four("raiju_hide"),

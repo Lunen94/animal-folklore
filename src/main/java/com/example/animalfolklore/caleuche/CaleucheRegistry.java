@@ -62,7 +62,7 @@ public final class CaleucheRegistry {
 
     /** 망자 선장의 커틀러스: 다이아몬드급 (7, 조금 빠르다). */
     public static final DeferredItem<Item> DEAD_CAPTAIN_CUTLASS = ModItems.ITEMS.registerSimpleItem("dead_captain_cutlass",
-            p -> p.sword(ToolMaterial.DIAMOND, 3.0f, -2.2f).rarity(Rarity.UNCOMMON));
+            p -> p.sword(ToolMaterial.DIAMOND, 2.0f, -2.2f).rarity(Rarity.UNCOMMON));
     /** 유령 선원의 커틀러스: 구리급. */
     public static final DeferredItem<Item> GHOST_SAILOR_CUTLASS = ModItems.ITEMS.registerSimpleItem("ghost_sailor_cutlass",
             p -> p.sword(ToolMaterial.COPPER, 3.0f, -2.2f));

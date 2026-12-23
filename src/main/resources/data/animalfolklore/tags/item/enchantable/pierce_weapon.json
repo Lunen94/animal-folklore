@@ -3,6 +3,7 @@
   "values": [
     "#minecraft:swords",
     "#minecraft:enchantable/bow",
-    "animalfolklore:frozen_war_mace"
+    "animalfolklore:frozen_war_mace",
+    "animalfolklore:gungnir"
   ]
 }

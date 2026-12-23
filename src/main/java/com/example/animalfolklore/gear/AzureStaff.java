@@ -91,7 +91,7 @@ public final class AzureStaff {
         List<Entity> hit = level.getEntities(p, new AABB(at, at).inflate(STRIKE_RADIUS, STRIKE_RADIUS + 1.0, STRIKE_RADIUS), e -> foe(e, p));
         for (Entity e : hit) {
             if (e.position().distanceTo(at) > STRIKE_RADIUS + 0.5 + e.getBbWidth() / 2) continue;
-            e.hurtServer(level, level.damageSources().indirectMagic(p, p), damage);
+            e.hurtServer(level, DamageRules.source(level, DamageRules.AZURE_LIGHTNING, p, p), damage + (e instanceof net.minecraft.world.entity.LivingEntity le ? DamageRules.enchantBonus(level, p.getMainHandItem(), le) : 0.0f) * damage / STRIKE_DAMAGE);
         }
         burst(level, at.add(0, 0.7, 0), p.getRandom());
         level.playSound(null, at.x, at.y, at.z, com.example.animalfolklore.registry.ModSounds.AZURE_STAFF_ZAP.get(), SoundSource.PLAYERS, 0.8f, 0.92f + p.getRandom().nextFloat() * 0.16f);
@@ -162,7 +162,7 @@ public final class AzureStaff {
         for (Entity e : level.getEntities(p, new AABB(from, to).inflate(1.5), e -> foe(e, p))) {
             double r = 0.6 + Math.min(1.0, from.distanceTo(e.position()) * 0.06);
             if (e.getBoundingBox().inflate(r).clip(from, to).isPresent() || e.getBoundingBox().inflate(r).contains(from)) {
-                e.hurtServer(level, level.damageSources().indirectMagic(p, p), BREATH_DAMAGE);
+                e.hurtServer(level, DamageRules.source(level, DamageRules.AZURE_LIGHTNING, p, p), BREATH_DAMAGE);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ(), 8, 0.3, 0.4, 0.3, 0.2);
             }
         }

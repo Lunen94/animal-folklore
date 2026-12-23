@@ -116,7 +116,7 @@ public final class NorseRegistry {
     public static final DeferredItem<NorseItems.Mjolnir> MJOLNIR = ModItems.ITEMS.registerItem("mjolnir", p -> new NorseItems.Mjolnir(p.stacksTo(1).durability(2500).fireResistant()
             .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("mjolnir", 13, -3.0))));
     public static final DeferredItem<NorseItems.Gungnir> GUNGNIR = ModItems.ITEMS.registerItem("gungnir", p -> new NorseItems.Gungnir(p.stacksTo(1).durability(3000).fireResistant()
-            .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("gungnir", 1, -2.6))));
+            .rarity(net.minecraft.world.item.Rarity.EPIC).enchantable(18).attributes(weapon("gungnir", 21, -2.6))));
     public static final DeferredItem<TooltipItem> ODIN_HELM = ModItems.ITEMS.registerItem("odin_helm", p -> new TooltipItem(p.stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)
             .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD).setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE).build())
             .attributes(armor("odin_helm", net.minecraft.world.entity.EquipmentSlotGroup.HEAD, 6, 4)), "odin_helm", 2));

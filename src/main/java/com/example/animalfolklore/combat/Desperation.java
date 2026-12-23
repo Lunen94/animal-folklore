@@ -169,7 +169,7 @@ public final class Desperation {
                 e.hurtServer(level, boss.damageSources().indirectMagic(boss, boss), 0.0f);
                 level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, e.getX(), e.getY() + 1, e.getZ(), 8, 0.3, 0.5, 0.3, 0.1);
             } else {
-                e.hurtServer(level, boss.damageSources().indirectMagic(boss, boss), 200.0f);
+                e.hurtServer(level, com.example.animalfolklore.gear.DamageRules.source(level, com.example.animalfolklore.gear.DamageRules.TRUE_DAMAGE, boss, boss), 200.0f);
             }
         }
     }

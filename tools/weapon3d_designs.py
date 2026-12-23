@@ -272,8 +272,21 @@ def celestial_bow(stage):
         al = 12 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("dfe4ec")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("8a96b8"))]
     return L
 
+def laevateinn():
+    """레바테인 (사용자 확정 B안): 룬이 새겨진 금빛 심에 물결치는 불길."""
+    cv = Cv(.7)        # 타오르는 불꽃 날: 룬이 새겨진 금빛 심, 물결치는 불
+    def e(y, s): return (2.0 + 1.25 * abs(math.sin(y * .62 + (0 if s > 0 else 1.2))) + (1.3 if 7 < y < 10 else 0)) * (1 if y < 23 else max(0, (31.5 - y) / 8.5))
+    def cc(x, y):
+        o = x - 8; w = e(y, 1 if o > 0 else -1)
+        if abs(o) < .75 and y < 27: return ("5a1e10" if int(y * .8) % 3 == 1 and int(y * 2.9) % 2 else "fff2b8") if 9 < y < 25 else "ffe07a"
+        t = (abs(o) - .7) / max(.1, w - .7); return "ffd24a" if t < .3 else "ff9a24" if t < .6 else "f05a18" if t < .85 else "b82a10"
+    cv.shape(lambda x, y: 6 <= y <= 31.5 and abs(x - 8) <= e(y, 1 if x > 8 else -1), cc, lambda x, y: 1.3 if abs(x - 8) < .75 else .8)
+    L = cv.boxes() + grip(-3, 4, ("3a1c14", "8a3418"), 1.5, 1.5, .8) + [B(8, 3.8, 8, 3.8, 2.2, 2.6, "2c2024"), B(8, 4.2, 8, 1.6, 1.5, 3.1, "ffd24a"), B(8, -4.6, 8, 2.2, 1.8, 2.2, "2c2024"), B(8, -5.8, 8, 1.2, 1.4, 1.2, "ff9a24")]
+    for s in (-1, 1): L += [B(8 + s * 2.9, 4, 8, 2.4, 1.6, 1.8, "3e2e32"), B(8 + s * 4.6, 3.2, 8, 1.6, 2.2, 1.5, "2c2024", rot=-s * 22.5, pivot=(8 + s * 4, 4, 8)), B(8 + s * 5.5, 1.4, 8, 1.1, 2.4, 1.1, "2c2024"), B(8 + s * 5.5, .4, 8, .7, 1.2, .7, "ff9a24"), B(8 + s * 4.4, 5.4, 8, 1, 2.6, .8, "ff9a24", rot=s * 22.5, pivot=(8 + s * 4.2, 5.4, 8)), B(8 + s * 5.4, 7.2, 8, .7, 1.8, .6, "ffd24a", rot=s * 22.5, pivot=(8 + s * 5, 7.2, 8))]
+    return L + [B(4, 25, 8, .8, .8, .8, "ff9a24"), B(12.4, 27.6, 8, .7, .7, .7, "ffd24a"), B(11.4, 30.4, 8, .6, .6, .6, "f05a18")]
+
 NEW = {f.__name__: f for f in (cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
-       black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir)}
+       black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
 def register(gg):
     g.update(gg)
     for n, f in NEW.items(): f(); gg["WEAPONS"][n] = f      # 한 번 불러 색을 팔레트에 넣는다

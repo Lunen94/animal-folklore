@@ -28,11 +28,11 @@ public final class ImugiGearEvents {
         }
     }
 
-    /** 갑옷: 독 면역. */
+    /** 이무기·요르문간드 갑옷: 독 저항 (20·50·30·15%). 합이 100%를 넘으면 독에 걸리지 않고, 못 미치면 독 피해가 그만큼 준다. */
     public static void onEffect(MobEffectEvent.Applicable event) {
         MobEffectInstance in = event.getEffectInstance();
         if (in == null || event.getEntity().level().isClientSide()) return;
-        if (in.getEffect().is(MobEffects.POISON) && ImugiRegistry.wears(event.getEntity(), EquipmentSlot.CHEST, ImugiRegistry.IMUGI_CHESTPLATE)) {
+        if (in.getEffect().is(MobEffects.POISON) && com.example.animalfolklore.gear.DamageRules.poisonResistance(event.getEntity()) >= 1.0f) {
             event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }

@@ -87,7 +87,7 @@ public class QilinSpiritEntity extends Mob {
             if (Math.abs(d.dot(this.dir)) > HALF_LEN + r || Math.abs(d.dot(side)) > HALF_W + r
                     || e.getY() + e.getBbHeight() < this.getY() - 0.5 || e.getY() > this.getY() + HEIGHT) continue;
             if (!this.hit.add(e.getUUID())) continue;
-            DamageSource src = p != null ? this.damageSources().indirectMagic(this, p) : this.damageSources().magic();
+            DamageSource src = DamageRules.source(level, DamageRules.QILIN_ENERGY, this, p);
             if (e.hurtServer(level, src, QilinStaff.SPIRIT_DAMAGE)) {
                 e.push(this.dir.x * 1.8, 0.6, this.dir.z * 1.8);
                 e.hurtMarked = true;

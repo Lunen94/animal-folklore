@@ -819,6 +819,11 @@ def ico_saci_cap():
     for x, y, z, w, h, rz in ((-.4, -6.6, 0, 7.6, 3, .1), (.4, -9, .2, 5.8, 3, .3), (1.8, -11, .6, 4.4, 3, .65), (4, -12.4, .8, 3.2, 3, 1.15), (6.4, -12.6, 1, 2.4, 2.6, 1.7)): c.append(Cube("helm", -w / 2, -h, -w / 2, w, h, w, k(int(w)), 0, pivot=(x, y, z), rot=(0, 0, rz), local=True))
     return c + [Cube("helm", 7.6, -11.6, -.4, 2.6, 2.6, 2.6, fur([C("fff0e0"), C("e8d0b8")], 3, 0)), Cube("helm", -4, -3.6, -5.6, 1.6, 1.6, .8, gem(C("ffc040"))), Cube("helm", -1.6, -5.4, -5, 2.4, 2.2, .5, plate(C("a8181e"), C("d8403a"), C("6a0c12"), 4))]
 
+def set_jormungandr():
+    """요르문간드의 맹독갑옷 (사용자 확정 A안)."""
+    import mock_norse
+    return mock_norse.jormungandr("A")
+
 #DESIGNS#
 
 def register(g):

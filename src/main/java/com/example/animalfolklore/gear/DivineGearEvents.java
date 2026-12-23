@@ -23,9 +23,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -45,7 +43,7 @@ import java.util.UUID;
  *   <li>백호(기린) 신발: 달리면 +30%, 한 칸 반 오르기, 낙하 피해 없음, 출혈 면역(기린의 칼바람은 30% 확률로 뚫는다), 근접 공격에 25% 출혈 3초.</li>
  *   <li>기린 네 벌 (오행 조화): 주작의 열기·백호의 칼바람·현무의 혹한·청룡의 번개 두르기를 모두 막는다 ({@link com.example.animalfolklore.item.ElementWard}).</li>
  * </ul>
- * 그리고 무기 쪽: 갑옷 꿰뚫기 마법부여, 오행 상극 ({@link ElementCycle}).
+ * 피해 종류와 속성 상성은 {@link DamageRules}, {@link ElementCycle}.
  */
 public final class DivineGearEvents {
     private DivineGearEvents() {}
@@ -127,24 +125,9 @@ public final class DivineGearEvents {
         }
         Entity attacker = source.getEntity();
         ItemStack weapon = source.getWeaponItem();
-        // 갑옷 꿰뚫기 (검·활): 상대 방어가 줄여 주는 피해를 단계마다 3% 무시 (X = 30%)
-        if (weapon != null && !weapon.isEmpty() && attacker != null) {
-            var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(GearRegistry.ARMOR_PIERCE);
-            int lvl = holder.map(h -> EnchantmentHelper.getItemEnchantmentLevel(h, weapon)).orElse(0);
-            if (lvl > 0) {
-                float keep = Math.max(0.7f, 1.0f - 0.03f * lvl);
-                event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> reduction * keep);
-            }
-        }
-        // 오행 상극
-        if (attacker instanceof LivingEntity living) {
-            float mul = ElementCycle.multiplier(living, weapon, victim);
-            if (mul != 1.0f) {
-                event.setAmount(event.getAmount() * mul);
-                level.sendParticles(ElementCycle.particle(living, weapon), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
-                        10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
-            }
-        }
+        // 피해 종류(물리·마법·고정), 속성, 갑옷 꿰뚫기
+        DamageRules.onIncoming(event, level);
+        if (event.isCanceled()) return;
         // 검의 기운 (근접): 화염 비늘 검 불, 쇠바늘 검 출혈, 사신검 30% 하나, 기린검 40% 둘
         if (attacker instanceof LivingEntity living && source.getDirectEntity() == living && weapon != null && !victim.isDeadOrDying()) {
             SwordProcs.onHit(level, living, weapon, victim);

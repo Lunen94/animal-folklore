@@ -133,7 +133,7 @@ public final class GearRegistry {
             p -> new TooltipItem(p, "four_guardian_sword", 3), p -> p.sword(DIVINE_TOOL, 8.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
     /** 기린검: 피해 16, 흙 속성. 벨 때마다 40% 확률로 두 가지 기운. */
     public static final DeferredItem<TooltipItem> QILIN_SWORD = ModItems.ITEMS.registerItem("qilin_sword",
-            p -> new TooltipItem(p, "qilin_sword", 3), p -> p.sword(QILIN_TOOL, 11.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
+            p -> new TooltipItem(p, "qilin_sword", 3), p -> p.sword(QILIN_TOOL, 15.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
 
     // ---- 진화 단계 (마법부여 최대 단계가 오른다) ----
     public static final TagKey<Item> TIER_LESSER = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/lesser"));

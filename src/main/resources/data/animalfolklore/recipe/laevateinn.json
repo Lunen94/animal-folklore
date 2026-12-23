@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_sword",
+  "addition": "animalfolklore:surtr_ember",
+  "result": {
+    "id": "animalfolklore:laevateinn"
+  }
+}

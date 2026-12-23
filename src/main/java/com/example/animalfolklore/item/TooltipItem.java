@@ -25,5 +25,6 @@ public class TooltipItem extends Item {
         for (int i = 0; i < this.lines; i++) {
             tooltip.accept(Component.translatable(this.key + i).withStyle(i == 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         }
+        com.example.animalfolklore.gear.DamageRules.tooltip(stack, tooltip);
     }
 }

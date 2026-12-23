@@ -1,0 +1,3 @@
+bash go.sh; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; X="--add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED --add-exports java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED"
+java $X -cp bin Patch5 >/dev/null; C=/home/claude/animal-folklore/src/main/java/com/example/animalfolklore/gear/client; javac -nowarn -proc:none --release 21 -cp ../stub:cur -d new $C/BeastArmorModels.java $C/WornGear.java 2>&1 | grep -A2 error | head
+find new -name "*.class" | wc -l; find new -name "*.class" | xargs javap -c -p | grep -oE "(invoke\w+|get\w+|put\w+) .*// *(Method|Field|InterfaceMethod) (net|com/mojang|org|it)/.*" | sed -E 's/#[0-9]+(, *[0-9]+)? *//; s/ +/ /g' | sort -u > nrefs.txt; comm -13 refs.txt nrefs.txt | cut -c1-230

@@ -80,7 +80,7 @@ public final class ImugiRegistry {
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")), IMUGI_ASSET);
     }
 
-    /** 투구: 물속에서 숨 쉬고 밝게 보인다. 갑옷: 독 면역. 각반: 물속에서 빨리 헤엄친다. 장화: 물속에서 땅처럼 걷는다. */
+    /** 투구: 물속에서 숨 쉬고 밝게 보인다. 네 벌 모두 독 저항 (합 115%). 각반: 물속에서 빨리 헤엄친다. 장화: 물속에서 땅처럼 걷는다. */
     public static final DeferredItem<TooltipItem> IMUGI_HELMET = piece("imugi_helmet", ArmorType.HELMET);
     public static final DeferredItem<TooltipItem> IMUGI_CHESTPLATE = piece("imugi_chestplate", ArmorType.CHESTPLATE);
     public static final DeferredItem<TooltipItem> IMUGI_LEGGINGS = piece("imugi_leggings", ArmorType.LEGGINGS);

@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -33,8 +32,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class MythicEvents {
     private MythicEvents() {}
 
-    /** 부위마다: 받는 냉기 피해 -15%, 주는 냉기 피해 +5%. */
-    public static final float COLD_RESIST = 0.15f, COLD_POWER = 0.05f;
+    /** 부위마다: 받는 냉기 피해 -15%. */
+    public static final float COLD_RESIST = 0.15f;
     /** 헬멧: 둘레의 적에게 1초마다 냉기 1. */
     public static final float AURA_DAMAGE = 1.0f;
     public static final double AURA_RADIUS = 4.0;
@@ -63,14 +62,11 @@ public final class MythicEvents {
         return new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(FROST_BLADE), by);
     }
 
-    /** 주는 냉기 피해 +5%씩, 광폭화. (받는 냉기 피해 감소는 CraftEvents.coldReduction 에 더한다.) */
+    /** 광폭화. (받는 냉기 피해 감소는 CraftEvents.coldReduction 에 더한다.) */
     public static void onDamage(LivingDamageEvent.Pre event) {
         float k = 1.0f;
         if (event.getEntity().hasEffect(MythicGear.FROST_BERSERK)) k *= BERSERK_TAKEN;
-        if (event.getSource().getEntity() instanceof LivingEntity by && by != event.getEntity()) {
-            if (by.hasEffect(MythicGear.FROST_BERSERK)) k *= BERSERK_DEALT;
-            if (event.getSource().is(DamageTypeTags.IS_FREEZING)) k *= 1.0f + COLD_POWER * pieces(by);
-        }
+        if (event.getSource().getEntity() instanceof LivingEntity by && by != event.getEntity() && by.hasEffect(MythicGear.FROST_BERSERK)) k *= BERSERK_DEALT;
         if (k != 1.0f) event.setNewDamage(event.getNewDamage() * k);
     }
 

@@ -61,7 +61,7 @@ public class OdinEntity extends DuelBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(2600, 20, 24, 0.3);
+        return base(2700, 23, 24, 0.3).add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 13.0);
     }
 
     @Override

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:netherite_leggings",
+  "addition": "animalfolklore:jormungandr_venom_scale",
+  "result": {
+    "id": "animalfolklore:jormungandr_leggings"
+  }
+}

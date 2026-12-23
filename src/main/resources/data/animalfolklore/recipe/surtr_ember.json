@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SNS",
+    " S "
+  ],
+  "key": {
+    "S": "animalfolklore:surtr_shard",
+    "N": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "animalfolklore:surtr_ember",
+    "count": 1
+  }
+}

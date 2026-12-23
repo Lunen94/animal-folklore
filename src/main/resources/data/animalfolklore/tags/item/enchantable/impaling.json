@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/trident",
+    "animalfolklore:gungnir",
+    "animalfolklore:imugi_spear",
+    "animalfolklore:hellfire_spear"
+  ]
+}

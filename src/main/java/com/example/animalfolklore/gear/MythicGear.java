@@ -117,10 +117,14 @@ public final class MythicGear {
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(IMUGI_METALHIDE, IMUGI_SPEAR, FROZEN_HELMET, FROZEN_CHESTPLATE, FROZEN_LEGGINGS, FROZEN_BOOTS, FROZEN_WAR_MACE);
+        List<DeferredItem<? extends Item>> l = new java.util.ArrayList<>(List.of(IMUGI_METALHIDE, IMUGI_SPEAR, FROZEN_HELMET, FROZEN_CHESTPLATE, FROZEN_LEGGINGS, FROZEN_BOOTS, FROZEN_WAR_MACE));
+        l.addAll(JormGear.tabItems());
+        return l;
     }
 
     public static void init() {
+        JormGear.init();
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, DamageRules::onDamage);
         NeoForge.EVENT_BUS.addListener(MythicEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(MythicEvents::onDamaged);
         NeoForge.EVENT_BUS.addListener(MythicEvents::onAttack);

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public final class WornGear {
     private WornGear() {}
 
-    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape"};
+    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "jormungandr", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape"};
     public static final Identifier[] TEXTURES = new Identifier[SETS.length];
     static {
         for (int i = 0; i < SETS.length; i++) TEXTURES[i] = AnimalFolklore.id("textures/entity/beast_armor/" + SETS[i] + ".png");
@@ -30,6 +30,7 @@ public final class WornGear {
             (Supplier<LayerDefinition>) BeastArmorModels::evoGuardian,
             (Supplier<LayerDefinition>) BeastArmorModels::imugiMetalhide,
             (Supplier<LayerDefinition>) BeastArmorModels::frozenOrichalcum,
+            (Supplier<LayerDefinition>) BeastArmorModels::jormungandr,
             (Supplier<LayerDefinition>) BeastArmorModels::qilinDivine,
             (Supplier<LayerDefinition>) BeastArmorModels::heatScale,
             (Supplier<LayerDefinition>) BeastArmorModels::bifangFlame,
@@ -69,6 +70,7 @@ public final class WornGear {
             {"black_tortoise_helmet", "vermilion_chestplate", "vermilion_winged_chestplate", "azure_dragon_leggings", "white_tiger_boots"},
             {"imugi_helmet", "imugi_chestplate", "imugi_leggings", "imugi_boots"},
             {"frozen_orichalcum_helmet", "frozen_orichalcum_chestplate", "frozen_orichalcum_leggings", "frozen_orichalcum_boots"},
+            {"jormungandr_helmet", "jormungandr_chestplate", "jormungandr_leggings", "jormungandr_boots"},
             {"qilin_helmet", "qilin_chestplate", "qilin_leggings", "qilin_boots", "qilin_winged_chestplate"},
             {"heat_scale_helmet", "heat_scale_chestplate", "heat_scale_leggings", "heat_scale_boots"},
             {"bifang_flame_helmet", "bifang_flame_chestplate", "bifang_flame_leggings", "bifang_flame_boots"},

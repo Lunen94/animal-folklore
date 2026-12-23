@@ -85,10 +85,10 @@ public final class BeastGear {
                 p -> p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(damage, speed, reach)).fireResistant().rarity(Rarity.EPIC));
     }
 
-    /** 기린 지팡이: 피해 16, 공격 속도 1.6. */
+    /** 기린 지팡이: 마법 피해 30 (기운), 공격 속도 1.6. 적힌 공격 피해도 30 으로 맞춘다. */
     public static final DeferredItem<QilinStaffItem> QILIN_STAFF = ModItems.ITEMS.registerItem("qilin_staff", QilinStaffItem::new,
-            p -> p.sword(GearRegistry.QILIN_TOOL, (float) (14.0 - 1.0 - GearRegistry.QILIN_TOOL.attackDamageBonus()), (float) (1.6 - 4.0))
-                    .attributes(melee(14.0, 1.6, 0.0)).fireResistant().rarity(Rarity.EPIC)
+            p -> p.sword(GearRegistry.QILIN_TOOL, (float) (30.0 - 1.0 - GearRegistry.QILIN_TOOL.attackDamageBonus()), (float) (1.6 - 4.0))
+                    .attributes(melee(30.0, 1.6, 0.0)).fireResistant().rarity(Rarity.EPIC)
                     // 휘두르는 모습을 0.6초(12틱)로: 전용 휩쓸기 모션이 보이도록 (공격 속도는 그대로)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
 
@@ -138,6 +138,7 @@ public final class BeastGear {
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
             tooltip.accept(Component.translatable("tooltip.animalfolklore.vermilion_bow.0").withStyle(net.minecraft.ChatFormatting.GRAY));
+            DamageRules.tooltip(stack, tooltip);
         }
     }
 
