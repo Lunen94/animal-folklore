@@ -178,13 +178,13 @@ public final class ModItems {
 
     /** 불타는 내열 비늘 (살라만더 비늘 + 화서의 털가죽): 네더라이트급, 살라만더 비늘로 고친다. 부위마다 주작의 열기 -25%, 불 피해 -12.5%. */
     public static final TagKey<Item> HEATPROOF_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_heatproof_scale_armor"));
-    /** 2026-12-17 사용자: 네더라이트 진화 장비는 폭풍 바지처럼 — 하위는 엘리트 재료 갑옷보다, 중간은 중간보스 재료 갑옷보다 약하게. */
-    public static final ArmorMaterial HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 22, 5, 0.5f, 20);
-    public static final ArmorMaterial BLAZING_HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 30, 7, 1.5f, 15);
+    /** 2026-12-23 사용자: 진화 갑옷은 다이아몬드에서 시작. 네 부위 합 하위신수 20·강도 10, 중간보스 23·강도 13 (단계표 gear/BeastArmorStats). */
+    public static final ArmorMaterial HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 33, 8, 2.5f, 20);
+    public static final ArmorMaterial BLAZING_HEATPROOF_MATERIAL = pieceArmor("heatproof_scale", HEATPROOF_REPAIR, 37, 8, 3.25f, 15);
     /** 쇠바늘 흰털 (불가사리 쇠바늘 + 장산범의 흰 털): 네더라이트급, 쇠바늘로 고친다. 부위마다 백호의 칼바람·출혈 -25%. */
     public static final TagKey<Item> BRISTLE_FUR_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_bristle_fur_armor"));
-    public static final ArmorMaterial BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 22, 1, 0.5f, 20);
-    public static final ArmorMaterial LUWU_BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 30, 2, 1.5f, 15);
+    public static final ArmorMaterial BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 33, 3, 2.5f, 20);
+    public static final ArmorMaterial LUWU_BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 37, 4, 3.25f, 15);
 
     public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_CHESTPLATE = wardPiece("heatproof_scale_chestplate", HEATPROOF_MATERIAL, ArmorType.CHESTPLATE, true);
     public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = wardPiece("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS, false);
@@ -195,8 +195,8 @@ public final class ModItems {
     /** 흐르는 물의 냉기 (얼어붙은 갑주 조각 + 물에 젖은 소복): 네더라이트급, 얼어붙은 갑주 조각으로 고친다.
      *  투구 물속 호흡, 갑옷·바지 냉기 피해 -50%씩 (둘 다면 현무의 혹한 차단), 신발 물속 이동(물갈퀴 III). */
     public static final TagKey<Item> FLOWING_FROST_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_flowing_frost_armor"));
-    public static final ArmorMaterial FLOWING_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 22, 2, 0.5f, 20);
-    public static final ArmorMaterial EARTH_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 30, 2, 1.5f, 15);
+    public static final ArmorMaterial FLOWING_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 33, 3, 2.5f, 20);
+    public static final ArmorMaterial EARTH_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 37, 4, 3.25f, 15);
     public static final DeferredItem<TooltipItem> FLOWING_FROST_HELMET = frostPiece("flowing_frost_helmet", ArmorType.HELMET);
     public static final DeferredItem<TooltipItem> EARTH_FROST_HELMET = midWard("earth_turtle_flowing_frost_helmet", EARTH_FROST_MATERIAL, ArmorType.HELMET);
 
@@ -249,9 +249,9 @@ public final class ModItems {
     /** 번개를 두른 깃털 (하피의 깃털 + 라이주의 꼬리): 네더라이트급, 하피의 깃털로 고친다.
      *  투구 마비가 쌓일 확률 절반, 갑옷·바지 번개 피해 -50%씩 (둘 다면 청룡의 번개 두르기 차단), 신발 느린 낙하·가벼운 착지. */
     public static final TagKey<Item> STORM_FEATHER_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_storm_feather_armor"));
-    /** 2026-12-17 사용자: 폭풍 바지는 하늘 깃털 바지(5, 강도 1)보다, 번개폭풍 바지는 라이주 가죽 바지(6, 강도 2)보다 약하게. */
-    public static final ArmorMaterial STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 22, 4, 0.5f, 20);
-    public static final ArmorMaterial THUNDER_STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 30, 5, 1.5f, 15);
+    /** 하위신수 바지 6·강도 2.5, 중간보스 바지 7·강도 3.25 (위 진화 갑옷과 한 묶음). */
+    public static final ArmorMaterial STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 33, 6, 2.5f, 20);
+    public static final ArmorMaterial THUNDER_STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 37, 7, 3.25f, 15);
     public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = stormPiece("storm_feather_leggings", ArmorType.LEGGINGS);
     /** 번개폭풍의 하늘깃털바지: 폭풍의 하늘깃털바지 + 뇌수의 번개 구슬 (대장장이 작업대). 번개 막기는 같다. */
     public static final DeferredItem<TooltipItem> THUNDER_STORM_FEATHER_LEGGINGS = ITEMS.registerItem("thunder_storm_feather_leggings",

@@ -102,7 +102,7 @@ def data():
         wjson(path, cur)
 
 
-NETH = ("네더라이트와 같은 방어, 강도 3.5", "Netherite defense, toughness 3.5")
+NETH = ("사방신급 방어구, 강도 4", "Guardian-tier armor, toughness 4")
 LANG = {
     "item.animalfolklore.imugi_metalhide": ("이무기의 금속가죽", "Imugi Metalhide"),
     "tooltip.animalfolklore.imugi_metalhide.0": ("이무기의 가죽에 아다만타이트를 입힌 재료: 이무기 가죽 방어구, 이무기 창", "Imugi hide fused with adamantite: for Imugi armor and the Imugi Spear"),
@@ -135,7 +135,7 @@ LANG = {
     "tooltip.animalfolklore.frozen_war_mace.2": ("휩쓸기 없음", "No sweeping"),
     "jei.animalfolklore.info.imugi_metalhide.0": ("이무기의 가죽 1 + 아다만타이트 1. 이무기 가죽 방어구 4종과 이무기 창의 재료이자 수리 재료.", "1 Imugi Hide + 1 Adamantite. Used to craft and repair Imugi armor and the Imugi Spear."),
     "jei.animalfolklore.info.imugi_spear.0": ("피해 12, 공격 속도 1.2, 사거리 +1. 찌를 때마다 독 II 5초(언데드는 시듦), 이미 중독된 상대에게 +4.", "12 damage, 1.2 speed, +1 reach. Poison II 5s on hit (Wither on undead), +4 against poisoned targets."),
-    "jei.animalfolklore.info.frozen_orichalcum.0": ("얼어붙은 갑주 조각과 오리할콘으로 만든다. 방어 3·8·6·3, 강도 3, 밀치기 저항 10%씩. 부위마다 받는 냉기 피해 -15%·주는 냉기 피해 +5%. 헬멧은 둘레 적에게 냉기, 갑옷은 광폭화, 부츠는 이동 속도 -15%. 얼어붙은 갑주 조각으로 수리.", "Made from Frozen Armor Shards and Orichalcum. Armor 3/8/6/3, toughness 3, 10% knockback resistance each. Each piece: -15% cold damage taken, +5% cold dealt. Helmet: cold aura. Chest: berserk. Boots: -15% speed. Repaired with Frozen Armor Shards."),
+    "jei.animalfolklore.info.frozen_orichalcum.0": ("얼어붙은 갑주 조각과 오리할콘으로 만든다. 방어 4·8·7·3, 강도 3, 밀치기 저항 10%씩. 부위마다 받는 냉기 피해 -15%·주는 냉기 피해 +5%. 헬멧은 둘레 적에게 냉기, 갑옷은 광폭화, 부츠는 이동 속도 -15%. 얼어붙은 갑주 조각으로 수리.", "Made from Frozen Armor Shards and Orichalcum. Armor 4/8/7/3, toughness 3, 10% knockback resistance each. Each piece: -15% cold damage taken, +5% cold dealt. Helmet: cold aura. Chest: berserk. Boots: -15% speed. Repaired with Frozen Armor Shards."),
     "jei.animalfolklore.info.frozen_war_mace.0": ("서리뼈와 오리할콘으로 만든다. 피해 11 + 냉기 5, 공격 속도 0.8. 기절 15%·얼어붙음 25%, 휩쓸기 없음. 힘이 다 차지 않은 공격은 냉기 피해가 줄고 기절·얼어붙음이 없다. 서리뼈로 수리.", "Made from Frost Bones and Orichalcum. 11 damage + 5 cold, 0.8 speed. 15% stun, 25% freeze, no sweep. Weak swings deal less cold and never stun or freeze. Repaired with Frost Bones."),
     "jei.animalfolklore.info.frozen_armor_shard.0": ("드라우그가 떨어뜨린다. 오리할콘과 함께 얼어붙은 오리할콘 전쟁장비를 만들고 고친다.", "Dropped by the Draugr. Used with orichalcum to craft and repair Frozen Orichalcum war gear."),
     "jei.animalfolklore.info.frost_bone.0": ("드라우그가 떨어뜨린다. 오리할콘과 함께 얼어붙은 전쟁둔기를 만들고 고친다.", "Dropped by the Draugr. Used with orichalcum to craft and repair the Frozen War Mace."),

@@ -285,7 +285,7 @@ def data():
         smith(f"{st}_{pc}", f"minecraft:netherite_{pc}", f"{NS}:lesser_soul_{el}", f"{NS}:{st}_{pc}")
     wjson(os.path.join(R, "lesser_four_soul.json"), {"type": "minecraft:crafting_shapeless", "category": "misc",
           "ingredients": ns("lesser_soul_fire", "lesser_soul_metal", "lesser_soul_water", "lesser_soul_wood"), "result": {"id": f"{NS}:lesser_four_soul", "count": 1}})
-    smith("lesser_guardian_sword", "minecraft:netherite_sword", f"{NS}:lesser_four_soul", f"{NS}:lesser_guardian_sword")
+    smith("lesser_guardian_sword", "minecraft:diamond_sword", f"{NS}:lesser_four_soul", f"{NS}:lesser_guardian_sword")
     # 3) 신수의 혼: 보스 재료 8 + 네더라이트 주괴
     # 사방신의 혼: 보스 재료 6 + 그 사방신의 중간보스 재료 2 + 네더라이트 주괴 (midboss_gen.py와 같게)
     for soul_, mat, core in (("vermilion_soul", "vermilion_plume", "bifang_flame_feather"), ("black_tortoise_soul", "black_tortoise_shell", "earth_turtle_carapace"),

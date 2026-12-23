@@ -1,5 +1,5 @@
 # 검 진화 라인 정리 (사용자 결정 2026-12-21):
-#   소혼검 = 네더라이트 검 + 소혼 (내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털)
+#   소혼검 = 다이아몬드 검 + 소혼 (내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털)
 #   수호신 검 = 소혼검 + 수호혼 (필방의 흰 부리 + 육오의 발톱 + 대지거북의 심장 + 뇌수의 번개 구슬)
 #   사방신 검 = 수호신 검 + 사방혼 (주작·현무·백호·청룡의 혼)
 #   기린 장비 = 사방신 장비 + 기린의 혼 (기린의 비늘 2 + 기린의 진기, 다른 사방신의 혼과 같은 꼴)
@@ -74,7 +74,7 @@ def main():
     wjson(os.path.join(R, "qilin_soul.json"), {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SOS"],
           "key": {"S": f"{NS}:qilin_scale", "O": f"{NS}:qilin_spirit"}, "result": {"id": f"{NS}:qilin_soul", "count": 1}})
     # 검
-    smith("lesser_guardian_sword", "minecraft:netherite_sword", "lesser_four_soul", "lesser_guardian_sword")
+    smith("lesser_guardian_sword", "minecraft:diamond_sword", "lesser_four_soul", "lesser_guardian_sword")
     smith("guardian_sword", "lesser_guardian_sword", "guardian_soul", "guardian_sword")
     smith("four_guardian_sword", "guardian_sword", "four_guardian_soul", "four_guardian_sword")
     smith("qilin_sword", "four_guardian_sword", "qilin_soul", "qilin_sword")

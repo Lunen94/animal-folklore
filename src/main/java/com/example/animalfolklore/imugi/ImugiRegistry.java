@@ -71,12 +71,12 @@ public final class ImugiRegistry {
 
     private static ArmorMaterial material() {
         Map<ArmorType, Integer> d = new EnumMap<>(ArmorType.class);
-        d.put(ArmorType.HELMET, 3);
-        d.put(ArmorType.CHESTPLATE, 8);
-        d.put(ArmorType.LEGGINGS, 6);
-        d.put(ArmorType.BOOTS, 3);
-        d.put(ArmorType.BODY, 11);
-        return new ArmorMaterial(40, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 3.5f, 0.1f,
+        d.put(ArmorType.HELMET, 4);
+        d.put(ArmorType.CHESTPLATE, 9);
+        d.put(ArmorType.LEGGINGS, 8);
+        d.put(ArmorType.BOOTS, 4);
+        d.put(ArmorType.BODY, 12);
+        return new ArmorMaterial(40, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 4.0f, 0.1f,
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")), IMUGI_ASSET);
     }
 
@@ -94,8 +94,8 @@ public final class ImugiRegistry {
                 var add = AttributeModifier.Operation.ADD_VALUE;
                 net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots");
                 q = q.attributes(ItemAttributeModifiers.builder()
-                        .add(Attributes.ARMOR, new AttributeModifier(id, 3, add), g)
-                        .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, 3.5, add), g)
+                        .add(Attributes.ARMOR, new AttributeModifier(id, 4, add), g)
+                        .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, 4.0, add), g)
                         .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, 0.1, add), g)
                         .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(AnimalFolklore.id("imugi_boots_water"), 1.0, add), g)
                         .build());

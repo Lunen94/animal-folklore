@@ -70,10 +70,10 @@ public final class SkyRegistry {
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_" + name + "_armor")), asset(name));
     }
 
-    /** 하늘 깃털 갑옷: 철(2·6·5·2)보다 조금 위, 다이아몬드보다 아래. 하늘 깃털로 고친다. */
-    static final ArmorMaterial SKY_FEATHER_MATERIAL = armor("sky_feather", 25, new int[]{3, 6, 5, 2}, 20, SoundEvents.ARMOR_EQUIP_ELYTRA, 1.0f, 0.0f);
-    /** 라이주 가죽 갑옷: 다이아몬드급 (3·8·6·3, 강도 2). 라이주의 꼬리로 고친다. */
-    static final ArmorMaterial RAIJU_MATERIAL = armor("raiju_hide", 33, new int[]{3, 8, 6, 3}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 2.0f, 0.0f);
+    /** 하늘 깃털 갑옷: 하위신수 단계 (방어 합 19, 강도 합 9). 단계표는 gear/BeastArmorStats. 하늘 깃털로 고친다. */
+    static final ArmorMaterial SKY_FEATHER_MATERIAL = armor("sky_feather", 33, new int[]{3, 7, 6, 3}, 20, SoundEvents.ARMOR_EQUIP_ELYTRA, 2.25f, 0.0f);
+    /** 라이주 가죽 갑옷: 중간보스 단계 (방어 합 21, 강도 합 12). 라이주의 꼬리로 고친다. */
+    static final ArmorMaterial RAIJU_MATERIAL = armor("raiju_hide", 37, new int[]{3, 8, 7, 3}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 3.0f, 0.0f);
 
     private static DeferredItem<TooltipItem> piece(String name, ArmorMaterial m, ArmorType type, Rarity rarity) {
         return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 1), p -> p.humanoidArmor(m, type).rarity(rarity));

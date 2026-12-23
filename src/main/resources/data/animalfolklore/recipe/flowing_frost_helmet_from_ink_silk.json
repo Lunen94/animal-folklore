@@ -1,6 +1,6 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": "minecraft:netherite_helmet",
+  "base": "minecraft:diamond_helmet",
   "addition": "animalfolklore:ink_silk",
   "result": {
     "id": "animalfolklore:flowing_frost_helmet"

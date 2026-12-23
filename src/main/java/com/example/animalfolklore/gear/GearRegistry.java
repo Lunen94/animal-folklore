@@ -39,7 +39,7 @@ import java.util.Map;
 
 /**
  * 신수 장비 진화 (대장장이 작업대, 견본 없이):
- * 네더라이트 + 하위 신수의 혼 → 하위 신수 장비(막이 방어구·하위 검) → + 신수의 혼(검은 사방의 혼) → 사방신 장비·사신검 → + 기린의 혼 → 기린 장비·기린검.
+ * 다이아몬드 + 하위 신수 재료 → 하위 신수 장비(막이 방어구·하위 검) → + 신수의 혼(검은 사방의 혼) → 사방신 장비·사신검 → + 기린의 혼 → 기린 장비·기린검.
  * 진화할수록 마법부여 최대 단계가 오른다 ({@link TierEnchant}). 새 마법부여 (신수 사냥 · 갑옷 꿰뚫기), 오행 상극.
  */
 public final class GearRegistry {
@@ -63,12 +63,12 @@ public final class GearRegistry {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(name));
     }
 
-    /** 사방신 장비: 네더라이트(3·8·6·3, 강도 3, 밀치기 0.1, 내구 37배)보다 한 단 위. */
-    static final int[] GUARDIAN_DEF = {4, 9, 7, 4};
+    /** 사방신 진화 장비 (현무 투구·주작 갑옷·청룡 각반·백호 신발 합 26, 강도 16). 단계표는 {@link BeastArmorStats}. */
+    static final int[] GUARDIAN_DEF = {5, 9, 8, 4};
     static final float GUARDIAN_TOUGH = 4.0f, GUARDIAN_KB = 0.15f;
-    /** 기린 장비: 그보다 또 한 단 위. */
+    /** 기린 진화 장비: 합 28, 강도 18. */
     static final int[] QILIN_DEF = {5, 10, 8, 5};
-    static final float QILIN_TOUGH = 5.0f, QILIN_KB = 0.2f;
+    static final float QILIN_TOUGH = 4.5f, QILIN_KB = 0.2f;
 
     private static final ArmorMaterial BLACK_TORTOISE = material("black_tortoise", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_black_tortoise_helmet");
     private static final ArmorMaterial VERMILION = material("vermilion", 45, GUARDIAN_DEF, 18, GUARDIAN_TOUGH, GUARDIAN_KB, "repairs_vermilion_chestplate");
@@ -96,7 +96,7 @@ public final class GearRegistry {
     public static final DeferredItem<TooltipItem> QILIN_BOOTS = piece("qilin_boots", QILIN, ArmorType.BOOTS, false, Rarity.EPIC);
 
     // ---- 혼 (진화 재료) ----
-    /** 소혼 (하위 사방의 혼): 내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털. 네더라이트 검을 소혼검으로. */
+    /** 소혼 (하위 사방의 혼): 내열 비늘 + 쇠바늘 흰털 + 먹빛 물비단 + 하늘 깃털. 다이아몬드 검을 소혼검으로. */
     public static final DeferredItem<TooltipItem> LESSER_FOUR_SOUL = soul("lesser_four_soul", Rarity.RARE);
     /** 신수의 혼: 보스 재료 8 + 네더라이트 주괴. 하위 신수 장비를 사방신 장비로. */
     public static final DeferredItem<TooltipItem> VERMILION_SOUL = soul("vermilion_soul", Rarity.EPIC);
@@ -115,14 +115,14 @@ public final class GearRegistry {
                 .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
     }
 
-    // ---- 검 (네더라이트 8 → 소혼검 10 → 수호신 검 11.5 → 사방신 검 13 → 기린검 16) ----
+    // ---- 검 (다이아몬드 7 → 소혼검 10 → 수호신 검 11.5 → 사방신 검 13 → 기린검 16) ----
     public static final net.minecraft.world.item.ToolMaterial DIVINE_TOOL = new net.minecraft.world.item.ToolMaterial(
             net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 3000, 9.0f, 4.0f, 18,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_four_guardian_sword")));
     public static final net.minecraft.world.item.ToolMaterial QILIN_TOOL = new net.minecraft.world.item.ToolMaterial(
             net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4000, 10.0f, 4.0f, 22,
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_qilin_armor")));
-    /** 소혼검: 네더라이트 검 + 소혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
+    /** 소혼검: 다이아몬드 검 + 소혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> LESSER_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("lesser_guardian_sword",
             p -> new TooltipItem(p, "lesser_guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
     /** 수호신 검: 소혼검 + 수호혼. 피해 11.5, 벨 때마다 20% 확률로 불·서리·마비·출혈 가운데 하나. */

@@ -78,9 +78,9 @@ public final class MythicGear {
 
     private static ArmorMaterial frozen() {
         Map<ArmorType, Integer> d = new EnumMap<>(ArmorType.class);
-        d.put(ArmorType.HELMET, 3);
+        d.put(ArmorType.HELMET, 4);
         d.put(ArmorType.CHESTPLATE, 8);
-        d.put(ArmorType.LEGGINGS, 6);
+        d.put(ArmorType.LEGGINGS, 7);
         d.put(ArmorType.BOOTS, 3);
         d.put(ArmorType.BODY, 11);
         return new ArmorMaterial(37, d, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0f, 0.1f, tag("repairs_frozen_orichalcum"),

@@ -409,7 +409,7 @@ def recipes():
     shaped("celestial_bow", ["FTS", "| S", "FTS"], {"F": af("sky_feather"), "T": af("harpy_talon"), "S": "minecraft:string", "|": "minecraft:stick"}, af("celestial_bow"))
     shaped("thunder_orb_wand", ["TOT", " | "], {"T": af("raiju_tail"), "O": af("raiju_thunder_orb"), "|": "minecraft:stick"}, af("thunder_orb_wand"))
     wjson(os.path.join(D, NS, "recipe", "storm_feather_leggings.json"), {"type": "minecraft:smithing_transform",
-          "base": "minecraft:netherite_leggings", "addition": af("sky_feather"), "result": {"id": af("storm_feather_leggings")}})
+          "base": "minecraft:diamond_leggings", "addition": af("sky_feather"), "result": {"id": af("storm_feather_leggings")}})
 
 
 def tags_loot_misc():

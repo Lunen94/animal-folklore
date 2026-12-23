@@ -653,14 +653,14 @@ def recipes():
         shaped(f"bristle_white_fur_{k}", VANILLA[k], {"M": af("bristle_white_fur")}, af(f"bristle_white_fur_{k}"))
         shaped(f"luwu_pelt_{k}", ONE_GAP[k], {"M": af("luwu_tail_hair"), "O": af("luwu_claw")}, af(f"luwu_pelt_{k}"))
     shaped("hellfire_spear", ["IH ", "H| ", "  I"], {"I": af("fire_rat_incisor"), "H": af("heat_scale"), "|": STICK}, af("hellfire_spear"))
-    smith("heatproof_scale_chestplate_from_heat_scale", "minecraft:netherite_chestplate", af("heat_scale"), af("heatproof_scale_chestplate"))
+    smith("heatproof_scale_chestplate_from_heat_scale", "minecraft:diamond_chestplate", af("heat_scale"), af("heatproof_scale_chestplate"))
     shaped("bifang_flame_fan", ["FFF", "|B|"], {"F": af("bifang_flame_feather"), "B": af("bifang_white_beak"), "|": STICK}, af("bifang_flame_fan"))
     # 현무
     shaped("black_wave_silk_cape", ["SHS", "RWR", "I I"], {"S": af("soaked_sobok"), "H": af("earth_turtle_heart"), "R": af("umibozu_torn_robe"),
                                                          "W": "minecraft:white_wool", "I": af("umibozu_ink")}, af("black_wave_silk_cape"))
     shapeless("ink_silk", [af("umibozu_torn_robe"), af("soaked_sobok")], af("ink_silk"))
     shaped("black_silk_whip", ["SSS", "I T", "  |"], {"S": af("ink_silk"), "I": af("umibozu_ink"), "T": "minecraft:lead", "|": STICK}, af("black_silk_whip"))
-    smith("flowing_frost_helmet_from_ink_silk", "minecraft:netherite_helmet", af("ink_silk"), af("flowing_frost_helmet"))
+    smith("flowing_frost_helmet_from_ink_silk", "minecraft:diamond_helmet", af("ink_silk"), af("flowing_frost_helmet"))
     # 대지거북의 방패 (아스피도켈론 드랍) 를 만들 수도 있게
     shaped("earth_turtle_shield", ["CHC", " | "], {"C": af("earth_turtle_carapace"), "H": af("earth_turtle_heart"), "|": STICK}, af("earth_turtle_shield"))
     # 백호
@@ -668,7 +668,7 @@ def recipes():
                                                            "C": af("amarok_claw"), "L": af("luwu_claw")}, af("light_white_tiger_belt"))
     shapeless("bristle_white_fur", [af("jangsanbeom_fur"), af("amarok_fur")], af("bristle_white_fur"))
     shaped("amarok_claw_gloves", ["CCC", "BIB"], {"C": af("amarok_claw"), "B": af("bristle_white_fur"), "I": IRON}, af("amarok_claw_gloves"))
-    smith("bristle_fur_boots_from_bristle_white_fur", "minecraft:netherite_boots", af("bristle_white_fur"), af("bristle_fur_boots"))
+    smith("bristle_fur_boots_from_bristle_white_fur", "minecraft:diamond_boots", af("bristle_white_fur"), af("bristle_fur_boots"))
     shaped("luwu_claw_battleaxe", ["CI ", "C| ", " |T"], {"C": af("luwu_claw"), "I": IRON, "|": STICK, "T": af("luwu_tail_hair")}, af("luwu_claw_battleaxe"))
     # 사방신의 혼 (청룡과 같은 방식: 보스 재료 · 진기 · 보스 재료) → 하위 방어구 + 혼 → 사방신 방어구
     for soul, mat, spirit in (("vermilion_soul", "vermilion_plume", "vermilion_spirit"), ("black_tortoise_soul", "black_tortoise_shell", "black_tortoise_spirit"),
@@ -780,9 +780,9 @@ LANG = {
     "tooltip.animalfolklore.flowing_frost_helmet.1": ("+ 대지거북의 심장 → 대지거북의 먹빛 물 비단 투구 (대장장이 작업대) · 마법부여 최대 단계 +1", "+ Earth Turtle Heart → Earth Turtle Ink Silk Frost Helmet (smithing table) · enchantment max level +1"),
     "tooltip.animalfolklore.vermilion_soul.0": ("필방의 불타는 내열 비늘 갑옷 + 이 혼 → 주작의 갑옷 (대장장이 작업대)", "Bifang's Blazing Heatproof Scale Chestplate + this soul → Vermilion Chestplate (smithing table)"),
     "tooltip.animalfolklore.white_tiger_soul.0": ("육오의 쇠바늘 흰털 신발 + 이 혼 → 백호의 신발 (대장장이 작업대)", "Luwu Bristle Fur Boots + this soul → White Tiger Boots (smithing table)"),
-    "jei.animalfolklore.info.heatproof_scale_armor.1": ("하위: 방어 5·강도 0.5 (내열 비늘 흉갑보다 약함), 중간: 방어 7·강도 1.5 (필방 불깃 흉갑보다 약함). 불에 타지 않음.", "Lower: 5 armor, 0.5 toughness; middle: 7 armor, 1.5 toughness. Fireproof."),
-    "jei.animalfolklore.info.bristle_fur_armor.1": ("하위: 방어 1·강도 0.5 (쇠바늘 흰털 장화보다 약함), 중간: 방어 2·강도 1.5 (육오 털가죽 신발보다 약함).", "Lower: 1 armor, 0.5 toughness; middle: 2 armor, 1.5 toughness."),
-    "jei.animalfolklore.info.flowing_frost_armor.2": ("하위: 방어 2·강도 0.5 (먹빛 물비단 두건보다 약함), 중간: 방어 2·강도 1.5 (대지거북 등딱지 투구보다 약함).", "Lower: 2 armor, 0.5 toughness; middle: 2 armor, 1.5 toughness."),
+    "jei.animalfolklore.info.heatproof_scale_armor.1": ("하위신수: 방어 8·강도 2.5, 중간보스: 방어 8·강도 3.25. 불에 타지 않음.", "Lower: 8 armor, 2.5 toughness; middle: 8 armor, 3.25 toughness. Fireproof."),
+    "jei.animalfolklore.info.bristle_fur_armor.1": ("하위신수: 방어 3·강도 2.5, 중간보스: 방어 4·강도 3.25.", "Lower: 3 armor, 2.5 toughness; middle: 4 armor, 3.25 toughness."),
+    "jei.animalfolklore.info.flowing_frost_armor.2": ("하위신수: 방어 3·강도 2.5, 중간보스: 방어 4·강도 3.25.", "Lower: 3 armor, 2.5 toughness; middle: 4 armor, 3.25 toughness."),
     "item.animalfolklore.amarok_claw_gloves": ("아마로크 발톱 장갑", "Amarok Claw Gloves"),
     "tooltip.animalfolklore.amarok_claw_gloves.0": ("한 번 휘두르면 두 번 벤다 (두 번째는 공격력의 60%)", "Each swing slashes twice (second slash 60% damage)"),
     "tooltip.animalfolklore.amarok_claw_gloves.1": ("벨 때마다 출혈 3초", "Each slash bleeds for 3s"),
@@ -798,9 +798,9 @@ LANG = {
     "death.attack.animalfolklore.bifang_fan_vortex.item": ("%1$s이(가) %2$s의 %3$s 소용돌이에 휩쓸렸다", "%1$s was swept up in the whirl of %2$s's %3$s"),
     # 하위 사방신 방어구 (이름·만드는 법 바뀜)
     "item.animalfolklore.flowing_frost_helmet": ("먹빛 물 비단 투구", "Ink Silk Frost Helmet"),
-    "jei.animalfolklore.info.heatproof_scale_armor.0": ("대장장이 작업대: 네더라이트 흉갑 + 내열 비늘.", "Smithing table: netherite chestplate + Heatproof Scale."),
-    "jei.animalfolklore.info.flowing_frost_armor.0": ("대장장이 작업대: 네더라이트 투구 + 먹빛 물비단.", "Smithing table: netherite helmet + Ink Silk."),
-    "jei.animalfolklore.info.bristle_fur_armor.0": ("대장장이 작업대: 네더라이트 부츠 + 쇠바늘 흰털.", "Smithing table: netherite boots + Bristle White Fur."),
+    "jei.animalfolklore.info.heatproof_scale_armor.0": ("대장장이 작업대: 다이아몬드 흉갑 + 내열 비늘.", "Smithing table: diamond chestplate + Heatproof Scale."),
+    "jei.animalfolklore.info.flowing_frost_armor.0": ("대장장이 작업대: 다이아몬드 투구 + 먹빛 물비단.", "Smithing table: diamond helmet + Ink Silk."),
+    "jei.animalfolklore.info.bristle_fur_armor.0": ("대장장이 작업대: 다이아몬드 부츠 + 쇠바늘 흰털.", "Smithing table: diamond boots + Bristle White Fur."),
     "tooltip.animalfolklore.black_tortoise_soul.0": ("대지거북의 먹빛 물 비단 투구 + 이 혼 → 현무의 투구 (대장장이 작업대)", "Earth Turtle Ink Silk Frost Helmet + this soul → Black Tortoise Helmet (smithing table)"),
 }
 for s, (ko, en, kp, ep) in NAMES.items():

@@ -43,8 +43,7 @@ public final class BeastGear {
     public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger"};
 
     private static ArmorMaterial mat(String set, boolean qilin) {
-        return GearRegistry.material("beast_" + set, qilin ? 55 : 45, qilin ? GearRegistry.QILIN_DEF : GearRegistry.GUARDIAN_DEF, qilin ? 22 : 18,
-                qilin ? GearRegistry.QILIN_TOUGH : GearRegistry.GUARDIAN_TOUGH, qilin ? GearRegistry.QILIN_KB : GearRegistry.GUARDIAN_KB, "repairs_" + set + "_guard");
+        return BeastArmorStats.of(set);
     }
 
     private static final ArmorMaterial[] MATS = {mat("qilin", true), mat("azure_dragon", false), mat("black_tortoise", false), mat("vermilion", false), mat("white_tiger", false)};
