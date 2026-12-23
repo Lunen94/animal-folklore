@@ -1935,3 +1935,7 @@ src/main/resources/data/animalfolklore/
    (구조물 블록 최대 크기는 48이라 두 번 나눠 저장하거나, 저장된 파일을 저에게 주시면 합쳐 드려요.)
 3. 저장된 파일(`world/generated/animalfolklore/structure/...`)을 `src/main/resources/data/animalfolklore/structure/hanok_village/`에 덮어씁니다.
 해태 석상은 엔티티라 함께 저장되도록 "엔티티 포함"을 켜 주세요.
+
+## 효과음 출처
+
+일부 효과음: [Pixabay](https://pixabay.com/ko/sound-effects/) (Pixabay Content License)
