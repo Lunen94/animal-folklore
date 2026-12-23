@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.registry.ModEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -198,6 +200,7 @@ public class HumbabaEntity extends PerilBoss {
         }
         this.calmTicks = 0;
         if (this.glareTicks == 0 && this.desperation.tick(level, this)) return;
+        if (Cue.busy(this)) return;   // 기술을 준비하는 중
         double d = this.distanceToSqr(t);
         // 굳히는 눈빛: 모으는 동안엔 다른 기술을 쓰지 않는다
         if (this.glareTicks > 0) {
@@ -221,8 +224,12 @@ public class HumbabaEntity extends PerilBoss {
         if (--this.roarCooldown <= 0 && this.bigGate.ready(this.tickCount) && d < 16 * 16 * this.reach() * this.reach()) {
             this.roarCooldown = 200;   // 홍수 같은 외침 (큰 패턴)
             this.bigGate.bigUsed(this.tickCount);
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.HUMBABA_ROAR.get(), SoundSource.HOSTILE, 4.0f, 0.9f);
+            Cue.circle(level, this, 16.0 * this.reach() + this.getBbWidth() * 0.5, 26, Cue.WATER);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 26, true, () -> {
+                        level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.HUMBABA_ROAR.get(), SoundSource.HOSTILE, 4.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 3.0f, 0.5f);
+            Cue.impact(level, this, this.position(), 16.0 * this.reach(), 1.8f, Cue.WATER);
             for (int i = 0; i < 24; i++) {
                 double a = i / 24.0 * Math.PI * 2;
                 level.sendParticles(ParticleTypes.SPLASH, this.getX() + Math.cos(a) * 4, this.getY() + 0.5, this.getZ() + Math.sin(a) * 4, 6, 0.4, 0.2, 0.4, 0.3);
@@ -236,11 +243,17 @@ public class HumbabaEntity extends PerilBoss {
                 p.setDeltaMovement(out.x, 0.45, out.z);
                 p.hurtMarked = true;
             }
+            });
+            return;
         }
         if (--this.gasCooldown <= 0 && d < 10 * 10 * this.reach() * this.reach()) {
             this.gasCooldown = 200;
             this.bigGate.weakUsed();
-            this.deathBreath(level, t);
+            Vec3 ahead = t.position().subtract(this.position()).multiply(1, 0, 1);
+            Vec3 dir = ahead.lengthSqr() > 1.0e-4 ? ahead.normalize() : Vec3.directionFromRotation(0, this.getYRot());
+            Cue.line(level, this, this.position(), dir, 13.0, 5.0, 16, Cue.POISON);
+            Cue.after(level, this, 16, true, () -> this.deathBreath(level, dir));
+            return;
         }
         if (--this.sleepCooldown <= 0 && d < 10 * 10 * this.reach() * this.reach()) {
             this.sleepCooldown = 360;   // 숲의 생명을 잠재우는 힘
@@ -262,14 +275,18 @@ public class HumbabaEntity extends PerilBoss {
             var back = this.behind(level, 4.0);
             if (!back.isEmpty()) {
                 this.kickCooldown = 120;
+                Cue.cone(level, this, this.position(), Vec3.directionFromRotation(0, this.yBodyRot).scale(-1.0), 4.0, 78.0, 13, Cue.DANGER);
+                Cue.after(level, this, 13, true, () -> {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 2.0f, 0.8f);
-                for (LivingEntity e : back) {
+                for (LivingEntity e : this.behind(level, 4.0)) {
                     if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                         net.minecraft.world.phys.Vec3 out = e.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(2.2);
                         e.setDeltaMovement(out.x, 0.6, out.z);
                         e.hurtMarked = true;
                     }
                 }
+                });
+                return;
             } else this.kickCooldown = 10;
         }
         if (--this.tailCooldown <= 0) {   // 뱀 꼬리 물기
@@ -284,20 +301,21 @@ public class HumbabaEntity extends PerilBoss {
         if (--this.rootCooldown <= 0 && d < 20 * 20 * this.reach() * this.reach()) {
             this.rootCooldown = 240;
             this.bigGate.weakUsed();
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ROOTED_DIRT.defaultBlockState()),
-                    t.getX(), t.getY() + 0.3, t.getZ(), 50, 0.6, 0.4, 0.6, 0.2);
-            level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 2.0f, 0.6f);
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
-                t.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
-            }
+            Vec3 at = t.position();   // 발밑에서 뿌리가 솟는다: 예고를 보고 벗어나면 피한다
+            Cue.circle(level, this, at, 2.2, 18, Cue.EARTH);
+            Cue.after(level, this, 18, false, () -> {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ROOTED_DIRT.defaultBlockState()), at.x, at.y + 0.3, at.z, 50, 0.9, 0.4, 0.9, 0.2);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 2.0f, 0.6f);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(3.0), e -> e != this && e.isAlive() && Cue.inCircle(e, at, 2.2))) {
+                    if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.addEffect(new MobEffectInstance(ModEffects.BINDING, 60, 0), this);
+                }
+            });
         }
     }
 
     /** 죽음의 숨: 앞쪽에 독안개 구름 셋 (불은 쓰지 않는다 — 삼나무 숲이 타면 안 되니까). */
-    private void deathBreath(ServerLevel level, LivingEntity t) {
+    private void deathBreath(ServerLevel level, Vec3 fwd) {
         this.setHPose(2, 30);
-        net.minecraft.world.phys.Vec3 fwd = t.position().subtract(this.position()).multiply(1, 0, 1);
-        fwd = fwd.lengthSqr() > 1.0e-4 ? fwd.normalize() : net.minecraft.world.phys.Vec3.directionFromRotation(0, this.getYRot());
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PUFFER_FISH_BLOW_OUT, SoundSource.HOSTILE, 3.0f, 0.4f);
         for (int i = 1; i <= 3; i++) {
             double dist = i * 3.2;

@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.HashSet;
 import java.util.Set;
@@ -56,7 +57,10 @@ public class TaowuEntity extends PerilBoss {
     private final Vec3[] rageLines = new Vec3[3];
     /** 발악: 난훈 폭주 — 짓밟는 분노 (체력 30%, 5초, 반칸형). 바닥의 세 줄 균열을 벗어나거나 두 칸 위로 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.taowu.0", 0.3f, 5, com.example.animalfolklore.combat.Desperation.Kind.HALF, 30)
-            .onStart((l, b, left, total) -> this.pickRageLines())
+            .onStart((l, b, left, total) -> {
+                this.pickRageLines();
+                for (Vec3 dir : this.rageLines) Cue.line(l, b, b.position().add(0, 0.05, 0), dir, 30.0, 4.0, total, 0xD81038);
+            })
             .onTick((l, b, left, total) -> {
                 if (left % 4 != 0) return;
                 for (Vec3 dir : this.rageLines) for (double r = 1; r < 30; r += 1) l.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x802010, 1.8f), b.getX() + dir.x * r, b.getY() + 0.2, b.getZ() + dir.z * r, 1, 0, 0, 0, 0);
@@ -185,6 +189,7 @@ public class TaowuEntity extends PerilBoss {
         }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (Cue.busy(this)) return;   // 기술을 준비하는 중
         double d = this.distanceToSqr(t);
         if (!this.berserk && this.getHealth() < this.getMaxHealth() * 0.3f) {
             this.berserk = true;   // 난훈: 죽을 때까지 싸운다
@@ -202,6 +207,7 @@ public class TaowuEntity extends PerilBoss {
             this.getNavigation().stop();
             if (this.tickCount % 6 == 0) {
                 this.stompLeft--;
+                Cue.impact(level, this, this.position(), 4.0 * this.reach() + this.getBbWidth() * 0.5, 0.9f, Cue.EARTH);
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0f, 0.6f);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                         this.getX(), this.getY() + 0.1, this.getZ(), 30, 2.0, 0.1, 2.0, 0.1);
@@ -213,7 +219,9 @@ public class TaowuEntity extends PerilBoss {
         }
         if (--this.stompCooldown <= 0 && d < 5 * 5 * this.reach() * this.reach()) {
             this.stompCooldown = 160;
-            this.stompLeft = 4;
+            Cue.circle(level, this, 4.0 * this.reach() + this.getBbWidth() * 0.5, 16, Cue.EARTH);
+            Cue.warn(level, this, false);
+            Cue.after(level, this, 16, true, () -> this.stompLeft = 4);
             this.bigGate.weakUsed();
             return;
         }
@@ -232,15 +240,22 @@ public class TaowuEntity extends PerilBoss {
             this.bigGate.bigUsed(this.tickCount);
             this.chargeDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.75);
             this.rammed.clear();
-            this.dazed = 60;   // 들이받는 시간 (3초)
-            this.entityData.set(DATA_CHARGE, 1);
+            Cue.line(level, this, this.position(), this.chargeDir, 45.0, this.getBbWidth() + 1.2 * this.reach(), 24, Cue.DANGER);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 24, true, () -> {
+                this.dazed = 60;   // 들이받는 시간 (3초)
+                this.entityData.set(DATA_CHARGE, 1);
+            });
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
+            return;
         }
         if (--this.tailCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.tailCooldown = 100;
             this.bigGate.weakUsed();
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
+            Cue.circle(level, this, 8.0 * this.reach(), 16, Cue.DANGER);
+            Cue.after(level, this, 16, true, () -> {
+                        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
             for (int i = 0; i < 16; i++) {
                 double a = i / 16.0 * Math.PI * 2;
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(a) * 5, this.getY() + 1, this.getZ() + Math.sin(a) * 5, 1, 0, 0, 0, 0);
@@ -250,6 +265,7 @@ public class TaowuEntity extends PerilBoss {
                     e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
                 }
             }
+            });
         }
     }
 

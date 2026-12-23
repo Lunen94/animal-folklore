@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -113,6 +114,7 @@ public class NidhoggEntity extends NorseBoss {
             if (--this.rearing == 0) {
                 this.dashDir = t.getEyePosition().subtract(this.position()).normalize();
                 this.dashing = 30;
+                Cue.line(level, this, new Vec3(this.getX(), t.getY(), this.getZ()), this.dashDir, 42.0, 7.0, 10, Cue.DARK);
                 this.playSound(SoundEvents.ENDER_DRAGON_FLAP, 3.0f, 0.6f);
             }
             return;
@@ -131,6 +133,7 @@ public class NidhoggEntity extends NorseBoss {
             }
             return;
         }
+        if (Cue.busy(this)) return;   // 기술을 준비하는 중 (제자리에 떠 있는다)
         this.getLookControl().setLookAt(t, 20, 20);
         Vec3 goal = t.position().add(Math.sin(this.tickCount * 0.03) * 8, 6, Math.cos(this.tickCount * 0.03) * 8);
         Vec3 to = goal.subtract(this.position());
@@ -139,20 +142,31 @@ public class NidhoggEntity extends NorseBoss {
         if (--this.dash <= 0 && this.bigGate.ready(this.tickCount)) {
             this.dash = 160;
             this.bigGate.bigUsed(this.tickCount);
-            this.rearing = 10;
+            this.rearing = 22;
+            Cue.circle(level, t, 3.6, 22, Cue.DARK);
+            Cue.warn(level, this, true);
             this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.0f, 0.7f);
         }
         if (--this.doom <= 0 && this.bigGate.ready(this.tickCount)) {
             this.doom = 500;
             this.bigGate.bigUsed(this.tickCount);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && e.isAlive() && !(e instanceof NidSerpentEntity))) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.3f);
-            this.endOfTheWorld(level);
+            Vec3 under = new Vec3(this.getX(), t.getY(), this.getZ());
+            Cue.circle(level, this, under, 24.0 + this.getBbWidth() * 0.5, 44, Cue.DARK);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 44, true, () -> {
+                Cue.impact(level, this, under, 24.0, 2.2f, Cue.DARK);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && e.isAlive() && !(e instanceof NidSerpentEntity))) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.3f);
+                this.endOfTheWorld(level);
+            });
+            return;
         }
         if (--this.breath <= 0 && this.inRange(t, 0, 12)) {
             this.breath = 120;
             this.bigGate.weakUsed();
             Vec3 face = t.position().subtract(this.position()).normalize();
-            for (int i = 1; i <= 10; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 10, 0.6, 0.6, 0.6, 0.01);
+            Cue.cone(level, this, new Vec3(this.getX(), t.getY(), this.getZ()), face, 10.0 + this.getBbWidth() * 0.5, 53.0, 16, Cue.POISON);
+            Cue.after(level, this, 16, true, () -> {
+                        for (int i = 1; i <= 10; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 10, 0.6, 0.6, 0.6, 0.01);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0), e -> e != this && !(e instanceof NidSerpentEntity))) {
                 if (e.position().subtract(this.position()).normalize().dot(face) > 0.6 && e.hurtServer(level, this.damageSources().indirectMagic(this, this), WEAK)) {
                     e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
@@ -160,18 +174,22 @@ public class NidhoggEntity extends NorseBoss {
                 }
             }
             this.playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2.0f, 0.6f);
+            });
         }
         if (--this.rain <= 0) {
             this.rain = 200;
             this.bigGate.weakUsed();
-            for (int i = 0; i < 5; i++) {
-                double x = t.getX() + this.random.nextInt(9) - 4, z = t.getZ() + this.random.nextInt(9) - 4;
-                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.BONE_BLOCK.defaultBlockState()), x, t.getY() + 0.5, z, 20, 0.5, 0.5, 0.5, 0.1);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(x - 1.5, t.getY() - 1, z - 1.5, x + 1.5, t.getY() + 3, z + 1.5), e -> e != this && !(e instanceof NidSerpentEntity))) {
-                    e.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
-                }
+            for (int i = 0; i < 5; i++) {   // 뼈 비: 떨어질 자리가 먼저 보인다
+                Vec3 at = new Vec3(t.getX() + this.random.nextInt(9) - 4, t.getY(), t.getZ() + this.random.nextInt(9) - 4);
+                Cue.circle(level, this, at, 1.8, 20 + i * 2, Cue.DARK);
+                Cue.after(level, this, 20 + i * 2, false, () -> {
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.BONE_BLOCK.defaultBlockState()), at.x, at.y + 0.5, at.z, 30, 0.6, 0.8, 0.6, 0.1);
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at.x - 1.5, at.y - 1, at.z - 1.5, at.x + 1.5, at.y + 3, at.z + 1.5), e -> e != this && !(e instanceof NidSerpentEntity))) {
+                        e.hurtServer(level, this.damageSources().mobAttack(this), WEAK);
+                    }
+                    level.playSound(null, at.x, at.y, at.z, SoundEvents.BONE_BLOCK_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 1.5f, 0.6f);
+                });
             }
-            this.playSound(SoundEvents.SKELETON_HURT, 2.0f, 0.4f);
         }
     }
 

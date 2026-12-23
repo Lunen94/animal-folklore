@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -112,10 +113,13 @@ public class QiongqiEntity extends PerilBoss {
             return;
         }
         if (t == null || !t.isAlive()) return;
+        if (Cue.busy(this)) return;   // 날개 바람을 모으는 중
         if (--this.flyCooldown <= 0 && this.bigGate.ready(this.tickCount) && this.distanceToSqr(t) > 5 * 5 * this.reach() * this.reach()) {
             this.flyCooldown = 160;
             this.bigGate.bigUsed(this.tickCount);
             this.flyTicks = 50;
+            Cue.circle(level, t, 3.0, 30, Cue.DANGER);
+            Cue.warn(level, this, true);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.1f);
         }
@@ -125,7 +129,8 @@ public class QiongqiEntity extends PerilBoss {
         }
         if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.gustCooldown = 100;
-            this.gust(level);
+            Cue.cone(level, this, this.getY(), 10.0, 53.0, 15, 0, Cue.GALE);
+            Cue.after(level, this, 15, true, () -> this.gust(level));
             this.bigGate.weakUsed();
         }
         if (--this.aidCooldown <= 0) {
@@ -156,7 +161,7 @@ public class QiongqiEntity extends PerilBoss {
 
     /** 날개 바람: 앞쪽 원뿔 10블록, 8 + 밀쳐 띄움. */
     private void gust(ServerLevel level) {
-        Vec3 fwd = this.getViewVector(1.0f).multiply(1, 0, 1).normalize();
+        Vec3 fwd = Vec3.directionFromRotation(0.0f, this.getYRot());
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.5f, 0.7f);
         for (int i = 1; i <= 10; i++) {
             level.sendParticles(ParticleTypes.CLOUD, this.getX() + fwd.x * i, this.getY() + 1.2, this.getZ() + fwd.z * i, 4, i * 0.2, 0.4, i * 0.2, 0.05);

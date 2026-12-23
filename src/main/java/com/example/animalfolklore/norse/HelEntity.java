@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -100,6 +101,9 @@ public class HelEntity extends NorseBoss {
         if (this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 16 * this.reach())) {   // 반쪽 저주 (큰 패턴)
             this.bigGate.bigUsed(this.tickCount);
             this.curseWind = 24;
+            Cue.circle(level, t, 2.0, 24, Cue.DARK);
+            Cue.circle(level, this, this.position(), 16.0 * this.reach(), 24, Cue.DARK);
+            Cue.warn(level, this, true);
             this.playSound(SoundEvents.WITHER_AMBIENT, 2.0f, 0.5f);
             return;
         }

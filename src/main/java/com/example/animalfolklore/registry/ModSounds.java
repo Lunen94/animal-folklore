@@ -33,6 +33,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_SNARL = register("entity.white_tiger.snarl");
     /** 백호: 쓰러질 때 길게 잦아드는 포효. */
     public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_DEATH = register("entity.white_tiger.death");
+    /** 청룡·기린이 쓰러지는 소리 (엔더 드래곤 소리 대신). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRAGON_DEATH = register("entity.dragon.death");
 
     /** 기린 지팡이 우클릭: 기린의 영혼이 내달릴 때 신비로운 울림 (사용자가 준 녹음 앞 3.6초, 끝을 잦아들게). */
     public static final DeferredHolder<SoundEvent, SoundEvent> QILIN_SPIRIT_RELEASE = register("item.qilin_staff.spirit");

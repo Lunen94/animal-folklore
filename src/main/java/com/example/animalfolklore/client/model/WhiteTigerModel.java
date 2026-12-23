@@ -119,10 +119,10 @@ public class WhiteTigerModel extends EntityModel<WhiteTigerRenderState> {
                 }
             }
             case WhiteTigerEntity.CLAWS -> {
-                // 12틱마다 한 번: 앞발을 치켜들었다가 내리친다 (오른발·왼발 번갈아)
-                float p = (age % 12.0f) / 12.0f;
-                int i = ((int) (age / 12.0f)) % 2;
-                float swing = p < 0.7f ? -1.5f * (p / 0.7f) : -1.5f + 1.9f * Math.min(1.0f, (p - 0.7f) / 0.1f);
+                // CLAW 틱마다 한 번: 앞발을 치켜들었다가 내리친다 (오른발·왼발 번갈아)
+                float p = (age % WhiteTigerEntity.CLAW) / WhiteTigerEntity.CLAW;
+                int i = ((int) (age / WhiteTigerEntity.CLAW)) % 2;
+                float swing = p < 0.76f ? -1.7f * (p / 0.76f) : -1.7f + 2.1f * Math.min(1.0f, (p - 0.76f) / 0.08f);
                 leg[0] = i == 0 ? swing : 0.1f;
                 leg[1] = i == 1 ? swing : 0.1f;
                 leg[2] = 0.1f;
@@ -131,7 +131,7 @@ public class WhiteTigerModel extends EntityModel<WhiteTigerRenderState> {
             }
             case WhiteTigerEntity.TAIL -> {
                 // 꼬리를 크게 휘두른다
-                float k = Mth.clamp((age - 4.0f) / 10.0f, 0.0f, 1.0f);
+                float k = Mth.clamp((age - WhiteTigerEntity.TAIL_HIT + 5.0f) / 11.0f, 0.0f, 1.0f);
                 tailYaw = Mth.sin(k * Mth.PI * 2.0f) * 1.4f;
                 tailA = -0.3f;
                 tailB = 0.2f;
@@ -139,14 +139,16 @@ public class WhiteTigerModel extends EntityModel<WhiteTigerRenderState> {
             }
             case WhiteTigerEntity.ROAR, WhiteTigerEntity.BLADES -> {
                 // 고개를 쳐들고 크게 포효한다 (칼날 비는 하늘을 향해)
-                float k = Mth.clamp(age / 12.0f, 0.0f, 1.0f);
+                float open = s == WhiteTigerEntity.ROAR ? WhiteTigerEntity.ROAR_HIT - 3.0f : 10.0f;
+                float k = Mth.clamp(age / (open + 2.0f), 0.0f, 1.0f);
                 this.head.xRot = (s == WhiteTigerEntity.BLADES ? -0.9f : -0.6f) * k;
-                this.jaw.xRot = age > 10.0f && age < 30.0f ? 0.8f : 0.2f * k;
+                this.jaw.xRot = age > open && age < open + 19.0f ? 0.8f : 0.2f * k;
                 this.body.xRot = -0.08f * k;
             }
             case WhiteTigerEntity.SPIKES -> {
                 // 두 앞발로 땅을 내리친다
-                float k = age < 9.0f ? age / 9.0f : Math.max(0.0f, 1.0f - (age - 9.0f) / 3.0f);
+                float up = WhiteTigerEntity.SPIKES_HIT - 1.0f;
+                float k = age < up ? age / up : Math.max(0.0f, 1.0f - (age - up) / 3.0f);
                 leg[0] = -1.2f * k;
                 leg[1] = -1.2f * k;
                 this.body.xRot = -0.25f * k;

@@ -1,5 +1,6 @@
 package com.example.animalfolklore.kelite;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -34,12 +35,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.LightningBolt;
 
 /**
  * 기(夔) (중국 산해경) — 푸른 소 같은 몸에 뿔 없이 다리가 하나뿐인 뇌수. 울음소리가 천둥 같다. 엘리트 적대, 체력 130 · 방어 6 · 공격 12.
- * 비가 올 때만 숲·산에 나온다. 외다리로 껑충껑충 뛰고, 8초마다 포효하며 상대 곁에 번개를 내리친다(마비 1겹 — 라이주보다 약하게).
+ * 비가 올 때만 숲·산에 나온다. 외다리로 껑충껑충 뛰고, 8초마다 포효하며 상대 곁에 1초 예고 뒤 번개 줄기를 내리친다(피해 5 + 마비 1겹 — 라이주보다 약하게).
  * 드롭: 기의 뼈·기의 가죽(→ 북채와 북).
  */
 public class KuiEntity extends Monster {
@@ -76,13 +75,16 @@ public class KuiEntity extends Monster {
         LivingEntity t = this.getTarget();
         if (--this.roar > 0 || t == null || this.distanceToSqr(t) > 20 * 20) return;
         this.roar = 160;
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.0f, 0.6f);
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
-        if (bolt != null) {
-            bolt.snapTo(t.getX() + this.random.nextInt(3) - 1, t.getY(), t.getZ() + this.random.nextInt(3) - 1);
-            level.addFreshEntity(bolt);
-        }
-        if (this.random.nextBoolean()) t.addEffect(new MobEffectInstance(ModEffects.PARALYSIS, 120, 0), this);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.4f, 0.6f);
+        // 땅에 1초 예고 뒤 소리 작은 번개 줄기: 온 세상에 울리는 진짜 번개는 쓰지 않는다 (사용자 지적 2026-12-24)
+        Vec3 at = t.position().add(this.random.nextInt(3) - 1, 0, this.random.nextInt(3) - 1);
+        Cue.circle(level, this, at, 2.2, 20, Cue.WIND);
+        Cue.after(level, this, 20, false, () -> {
+            Cue.bolt(level, at);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(3.0), e -> e != this && e.isAlive() && Cue.inCircle(e, at, 2.2))) {
+                if (e.hurtServer(level, this.damageSources().lightningBolt(), 5.0f)) e.addEffect(new MobEffectInstance(ModEffects.PARALYSIS, 120, 0), this);
+            }
+        });
     }
 
     @Override

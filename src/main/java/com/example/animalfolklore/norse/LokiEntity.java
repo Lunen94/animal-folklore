@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import net.minecraft.world.entity.EntitySpawnReason;
 
 import net.minecraft.world.entity.Pose;
@@ -178,6 +179,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
             }
         }
         if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
+        if (Cue.busy(this)) return;   // 불길을 모으는 중
         int form = this.visualForm();
         if (form == HAWK || form == FLY) this.getNavigation().stop();
         switch (form) {
@@ -201,10 +203,15 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
         this.act = 60;
         this.flameNext = !this.flameNext;
         if (this.flameNext && this.inRange(t, 2, 18)) {
-            this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.FLAME, 18);
             this.bigGate.weakUsed();
-            if (t.hurtServer(level, this.damageSources().indirectMagic(this, this), WEAK)) t.igniteForSeconds(5.0f);
-            this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.8f);
+            Vec3 from = this.position(), to = t.position().subtract(from), aim = t.getEyePosition();
+            double len = to.horizontalDistance() + 2.0;
+            Cue.line(level, this, from, to, len, 2.0, 14, Cue.FIRE);
+            Cue.after(level, this, 14, true, () -> {
+                this.line(level, this.getEyePosition(), aim, ParticleTypes.FLAME, 18);
+                if (Cue.inLine(t, from, to, len, 2.0) && t.hurtServer(level, this.damageSources().indirectMagic(this, this), WEAK)) t.igniteForSeconds(5.0f);
+                this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.8f);
+            });
             return;
         }
         Vec3 back = t.getViewVector(1.0f).multiply(1, 0, 1).normalize().scale(-2.5);
@@ -218,6 +225,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
     /** 매: 상대 위를 돌다가 2초마다 내리꽂는다. */
     private void hawk(ServerLevel level, LivingEntity t) {
         this.getLookControl().setLookAt(t, 30, 30);
+        if (this.act == 14) Cue.circle(level, t, 2.0, 14, Cue.DANGER);
         if (--this.act <= 0 && this.act > -16) {
             Vec3 d = t.getEyePosition().subtract(this.position()).normalize().scale(1.1);
             this.setDeltaMovement(d);

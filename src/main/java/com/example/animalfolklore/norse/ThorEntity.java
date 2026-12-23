@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -163,11 +164,13 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             return;
         }
         if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
+        if (Cue.busy(this)) return;   // 망치를 겨누는 중
         if (this.burstWind > 0) {   // 번개 갑옷 폭발: 몸에 번개를 모은다
             this.getNavigation().stop();
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 1.2, this.getZ(), 10, 0.6, 1.0, 0.6, 0.2);
             if (--this.burstWind == 0) {
-                this.strike(level, this.getX(), this.getY(), this.getZ(), true);
+                Cue.bolt(level, this.position());
+                Cue.impact(level, this, this.position(), 6.0 + this.getBbWidth() * 0.5, 1.6f, Cue.WIND);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive())) {
                     if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 }
@@ -177,7 +180,9 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         if (this.visualFlag() && this.burstNext && this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 6)) {
             this.bigGate.bigUsed(this.tickCount);
             this.burstNext = false;
-            this.burstWind = 20;
+            this.burstWind = 22;
+            Cue.circle(level, this, 6.0 + this.getBbWidth() * 0.5, 22, Cue.WIND);
+            Cue.warn(level, this, true);
             return;
         }
         if (--this.slam <= 0 && this.onGround() && this.bigGate.ready(this.tickCount)) {
@@ -186,6 +191,8 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             this.burstNext = true;
             this.slamPhase = 1;
             this.slamTicks = 20;
+            Cue.circle(level, this, this.position(), 40.0, 42, Cue.WIND);
+            Cue.warn(level, this, true);
             this.setNoGravity(true);
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 3.0f, 0.6f);
@@ -198,18 +205,32 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             this.bolt = 120;
             this.bigGate.weakUsed();
             int n = this.visualFlag() ? 2 : 1;
-            for (int i = 0; i < n; i++) this.strike(level, t.getX() + this.random.nextInt(3) - 1, t.getY(), t.getZ() + this.random.nextInt(3) - 1, false);
+            for (int i = 0; i < n; i++) {   // 1초 예고 뒤 소리 작은 번개
+                Vec3 at = t.position().add(this.random.nextInt(3) - 1, 0, this.random.nextInt(3) - 1);
+                Cue.circle(level, this, at, 2.5, 20, Cue.WIND);
+                Cue.after(level, this, 20, false, () -> {
+                    Cue.bolt(level, at);
+                    for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(3.5), e -> e != this && e.isAlive() && Cue.inCircle(e, at, 2.5))) {
+                        if (e.hurtServer(level, this.damageSources().lightningBolt(), 5.0f)) e.igniteForSeconds(4.0f);
+                    }
+                });
+            }
         }
         if (--this.hammer <= 0 && this.inRange(t, 3, 20)) {
             this.hammer = 200;
             this.bigGate.weakUsed();
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-            this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.ELECTRIC_SPARK, 20);
-            if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
-                t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
-                t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
-            }
-            this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 2.0f, 1.0f);
+            Vec3 from = this.position(), to = t.position().subtract(from), aim = t.getEyePosition();
+            double len = to.horizontalDistance() + 2.0;
+            Cue.line(level, this, from, to, len, 2.4, 15, Cue.WIND);
+            Cue.after(level, this, 15, true, () -> {
+                this.line(level, this.getEyePosition(), aim, ParticleTypes.ELECTRIC_SPARK, 20);
+                if (Cue.inLine(t, from, to, len, 2.4) && t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
+                    t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
+                    t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
+                }
+                this.playSound(SoundEvents.TRIDENT_HIT, 2.0f, 0.7f);
+            });
         }
     }
 
@@ -238,17 +259,18 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     }
 
     private void land(ServerLevel level) {
+        Cue.impact(level, this, this.position(), 24.0, 2.5f, Cue.WIND);
         this.slamPhase = 0;
         this.setNoGravity(false);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 150, 6.0, 0.5, 6.0, 0.4);
-        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 4.0f, 0.7f);
+        this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 2.0f, 0.7f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(40.0), e -> e != this && e.distanceToSqr(this) < 40 * 40)) {
             if (e.hurtServer(level, this.damageSources().indirectMagic(this, this), SLAM)) {
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
             }
-            if (e instanceof Player) this.strike(level, e.getX(), e.getY(), e.getZ(), true);
+            if (e instanceof Player) Cue.bolt(level, e.position());
         }
     }
 

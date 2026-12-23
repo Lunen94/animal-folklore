@@ -60,6 +60,8 @@ public final class Desperation {
     private Hook onEnd = (l, b, left, total) -> {};
     private boolean fired, cancelled, seen;
     private int left;
+    /** 땅에 그린 예고 (취소되면 지운다). */
+    private final List<AttackMark> marks = new ArrayList<>();
     /** 전조를 시작한 순간 보스의 위치·높이 (안전 판정 기준) */
     public Vec3 origin = Vec3.ZERO;
     /** 안전 원 (반칸형 등에서 쓰는 흰 원) */
@@ -91,6 +93,8 @@ public final class Desperation {
     public void cancel(ServerLevel level, Mob boss) {
         if (!this.active()) return;
         this.cancelled = true;
+        for (AttackMark m : this.marks) m.discard();
+        this.marks.clear();
         this.left = 0;
         level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0f, 0.8f);
         for (ServerPlayer p : this.players(level, boss)) {
@@ -112,6 +116,7 @@ public final class Desperation {
             this.origin = boss.position();
             this.onStart.run(level, boss, this.left, this.telegraph);
             this.announce(level, boss);
+            this.mark(level, boss);
         }
         if (this.left <= 0) return false;
         boss.getNavigation().stop();
@@ -127,6 +132,21 @@ public final class Desperation {
         }
         if (--this.left == 0 && !this.cancelled) this.resolve(level, boss);
         return true;
+    }
+
+    /** 닿는 범위 전체를 붉게, 안전한 원은 초록으로 그린다. 다 차오르는 순간 터진다. */
+    private void mark(ServerLevel level, Mob boss) {
+        this.marks.clear();
+        double y = this.origin.y;
+        Player near = level.getNearestPlayer(boss, this.radius + 16);
+        if (near != null && Math.abs(near.getY() - y) > 5.0) y = near.getY();   // 하늘에 뜬 보스: 사람들이 선 높이에
+        AttackMark area = Cue.circle(level, boss, new Vec3(this.origin.x, y, this.origin.z), this.radius, this.telegraph, this.kind == Kind.WIPE ? 0xD81038 : Cue.DANGER);
+        if (area != null) this.marks.add(area);
+        for (Vec3 s : this.safeSpots) {
+            AttackMark safeMark = Cue.pool(level, boss, s, this.safeSpotRadius, this.telegraph, Cue.SAFE);
+            if (safeMark != null) this.marks.add(safeMark);
+        }
+        Cue.warn(level, boss, true);
     }
 
     private void announce(ServerLevel level, Mob boss) {
@@ -156,6 +176,8 @@ public final class Desperation {
 
     private void resolve(ServerLevel level, Mob boss) {
         this.onEnd.run(level, boss, 0, this.telegraph);
+        Cue.impact(level, boss, this.marks.isEmpty() ? this.origin : this.marks.getFirst().position(), this.radius, 2.4f, Cue.DANGER);
+        this.marks.clear();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, boss.getBoundingBox().inflate(this.radius, this.radius, this.radius),
                 e -> e != boss && e.isAlive() && !(e instanceof Enemy) && e.distanceToSqr(this.origin.x, e.getY(), this.origin.z) <= this.radius * this.radius)) {
             if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;

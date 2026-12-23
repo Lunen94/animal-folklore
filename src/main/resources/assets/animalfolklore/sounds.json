@@ -635,6 +635,37 @@
       }
     ]
   },
+  "entity.wyvern.hurt": {
+    "subtitle": "subtitles.animalfolklore.wyvern.hurt",
+    "sounds": [
+      {
+        "name": "animalfolklore:beast/wyvern_hurt1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "animalfolklore:beast/wyvern_hurt2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.wyvern.death": {
+    "subtitle": "subtitles.animalfolklore.wyvern.death",
+    "sounds": [
+      {
+        "name": "animalfolklore:beast/wyvern_death",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "entity.dragon.death": {
+    "subtitle": "subtitles.animalfolklore.dragon.death",
+    "sounds": [
+      {
+        "name": "animalfolklore:beast/dragon_death",
+        "attenuation_distance": 128
+      }
+    ]
+  },
   "entity.wyvern.hiss": {
     "subtitle": "subtitles.animalfolklore.wyvern.hiss",
     "sounds": [

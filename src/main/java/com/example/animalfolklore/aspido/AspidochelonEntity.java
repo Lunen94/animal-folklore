@@ -1,5 +1,6 @@
 package com.example.animalfolklore.aspido;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.registry.ModEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -368,6 +369,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
         Vec3 head = this.headPos();
         switch (this.cast()) {
             case BITE -> {
+                if (t == 1) Cue.circle(level, this, head, 3.8, 7, Cue.DANGER);
                 if (t == 8) {
                     level.playSound(null, head.x, head.y, head.z, SoundEvents.TURTLE_EGG_CRACK, SoundSource.HOSTILE, 3.0f, 0.4f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(head, head).inflate(3.5), this::isFoe)) {
@@ -376,6 +378,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 }
             }
             case SUCK -> {   // 향기 흡입
+                if (t == 1) Cue.cone(level, this, head.y, 25.0, 66.0, 19, 80, Cue.WATER);
                 if (t == 1) level.playSound(null, head.x, head.y, head.z, SoundEvents.CONDUIT_ACTIVATE, SoundSource.HOSTILE, 3.0f, 0.5f);
                 if (t < 20) {
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER, head.x, head.y, head.z, 4, 1.0, 0.6, 1.0, 0.02);
@@ -402,6 +405,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
                 }
             }
             case VINES -> {   // 등껍질 덩굴
+                if (t == 1) Cue.circle(level, this, this.position().add(0, SINK, 0), 14.0 + this.getBbWidth() / 2, 19, Cue.POISON);
                 if (t < 20) {
                     level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.getX(), this.getY() + SINK + 1.5, this.getZ(), 20, 6, 1, 6, 0);
                     return;
@@ -435,7 +439,10 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
             }
             case GEYSER -> {   // 물기둥 분수: 예고 1초
                 if (t == 1) {
-                    for (LivingEntity e : this.foes(level, 24)) if (e instanceof Player) this.geysers.add(e.position());
+                    for (LivingEntity e : this.foes(level, 24)) if (e instanceof Player) {
+                        this.geysers.add(e.position());
+                        Cue.circle(level, this, e.position(), 1.9, 19, Cue.WATER);
+                    }
                     level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.HOSTILE, 3.0f, 0.5f);
                 }
             }

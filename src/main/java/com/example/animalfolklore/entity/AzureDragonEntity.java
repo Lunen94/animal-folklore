@@ -1,5 +1,6 @@
 package com.example.animalfolklore.entity;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.effect.ParalysisEffect;
 import com.example.animalfolklore.item.ElementWard;
 import com.example.animalfolklore.registry.ModBlocks;
@@ -646,6 +647,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, mouth.x, mouth.y, mouth.z, 10, 0.8, 0.8, 0.8, 0.2);
             if (t == 1) {
                 level.playSound(null, BlockPos.containing(mouth), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4.0f, 1.6f);
+                Cue.line(level, this, target != null ? target.getY() : this.getY() - ORBIT_HEIGHT, 44.0, 3.4, BREATH_WINDUP, 40, Cue.WIND);
             }
             return;
         }
@@ -685,6 +687,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         }
         int count = this.phaseTwo ? 5 : 3;
         int t = this.stateTicks;
+        if (t == 1 && target != null) Cue.circle(level, target, 1.8, 14, Cue.GALE);
         Vec3 pearl = this.pearl();
         level.sendParticles(ParticleTypes.END_ROD, pearl.x, pearl.y, pearl.z, 3, 0.4, 0.4, 0.4, 0.02);
         if (t >= 14 && (t - 14) % 7 == 0 && (t - 14) / 7 < count && target != null) {
@@ -735,6 +738,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         this.hover();
         if (this.stateTicks == 10) {
             this.roar(level);
+            Cue.warn(level, this, true);
             for (Player p : this.arenaPlayers(level)) {
                 this.bolts.add(new Bolt(p.position(), 30));
                 for (int i = 0; i < 4; i++) {
@@ -743,6 +747,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 }
             }
         }
+        if (this.stateTicks == 10) for (Bolt b : this.bolts) Cue.circle(level, this, b.pos(), 3.0, b.fuse(), Cue.WIND);
         if (this.stateTicks >= 30) {
             this.endAttack(70);
         }
@@ -765,12 +770,8 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 next.add(new Bolt(p, fuse));
                 continue;
             }
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-            if (bolt != null) {
-                bolt.snapTo(p.x, p.y, p.z);
-                bolt.setVisualOnly(true);   // 불이 나지 않게 모습만, 피해는 직접
-                level.addFreshEntity(bolt);
-            }
+            Cue.bolt(level, p);   // 소리 작은 번개 줄기, 피해는 직접
+            Cue.impact(level, this, p, 3.0, 0.5f, Cue.WIND);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(p)).inflate(2.5, 4.0, 2.5),
                     e -> e != this && e.isAlive())) {
                 if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT), this), BOLT_DAMAGE)) {
@@ -893,7 +894,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 this.blades.clear();
                 this.bolts.clear();
                 level.setWeatherParameters(12000, 0, false, false);
-                level.playSound(null, this.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 6.0f, 1.3f);
+                level.playSound(null, this.blockPosition(), com.example.animalfolklore.registry.ModSounds.DRAGON_DEATH.get(), SoundSource.HOSTILE, 6.0f, 1.0f);
             }
             if (this.deathTime % 4 == 0) {
                 for (BossPart part : this.parts) {
@@ -937,7 +938,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENDER_DRAGON_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.DRAGON_DEATH.get();
     }
 
     @Override

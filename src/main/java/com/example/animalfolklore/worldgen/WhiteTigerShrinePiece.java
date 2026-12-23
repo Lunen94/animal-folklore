@@ -283,6 +283,105 @@ public class WhiteTigerShrinePiece extends StructurePiece {
                 {"amarok", -8, 9, -16}, {"amarok", -42, 3, -10},
                 {"jangsanbeom", -44, -5, 4}, {"jangsanbeom", -38, -21, 30}};
         for (Object[] m : mobs) this.spawn(level, chunkBox, (String) m[0], (int) m[1], (int) m[2], (int) m[3]);
+        this.guide(level, chunkBox);
+    }
+
+    // ------------------------------------------------------------------ 길 안내 (사용자 지적 2026-12-24: 입구를 찾지 못한다)
+
+    /** 산길 너비 반경, 산길 위로 비우는 높이. */
+    private static final double PATH_R = 2.6;
+    private static final int PATH_CLEAR = 5;
+
+    /**
+     * 산길을 돌바닥으로 깔고 (다른 산에 묻혔으면 위를 비우고), 굽이마다 석등, 남쪽 산자락과 동쪽 굴 입구에 붉은 홍살문, 그 곁에 멀리서도 보이는 연기 모닥불을 세운다.
+     * 새로 생기는 신전은 땅을 만들 때, 이미 생긴 신전은 {@link WhiteTigerTrail} 이 사람이 다가올 때 한 번 부른다.
+     */
+    void guide(WorldGenLevel level, BoundingBox box) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        BlockState air = Blocks.AIR.defaultBlockState();
+        double[][] t = this.trail();
+        int cx = this.center.getX(), cy = this.center.getY(), cz = this.center.getZ(), ex = this.entranceX();
+        for (int dx = -26; dx <= R_M + 4; dx++) {
+            for (int dz = -6; dz <= R_M + 4; dz++) {
+                if (!box.isInside(pos.set(cx + dx, cy, cz + dz)) && !(cx + dx >= box.minX() && cx + dx <= box.maxX() && cz + dz >= box.minZ() && cz + dz <= box.maxZ())) continue;
+                double best = 99, h = 0;
+                for (int i = 0; i + 1 < t.length; i++) {
+                    double[] q = seg(dx, dz, t[i], t[i + 1]);
+                    if (q[0] < best) {
+                        best = q[0];
+                        h = q[1];
+                    }
+                }
+                // 굴 입구 앞마당
+                boolean yard = dx >= ex - 1 && dx <= ex + 6 && Math.abs(dz) <= 4;
+                if (best > PATH_R && !yard) continue;
+                int y = yard ? ENTRY_Y - 2 : Math.min((int) Math.floor(h), ENTRY_Y - 2);
+                for (int k = 1; k <= (yard ? 7 : PATH_CLEAR); k++) level.setBlock(pos.set(cx + dx, cy + y + k, cz + dz), air, 2);
+                double n = this.noise(dx, dz, 41);
+                BlockState floor = best > 1.7 && !yard ? (n < 0.5 ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE).defaultBlockState()
+                        : (n < 0.7 ? Blocks.STONE_BRICKS : n < 0.88 ? Blocks.MOSSY_STONE_BRICKS : Blocks.CRACKED_STONE_BRICKS).defaultBlockState();
+                level.setBlock(pos.set(cx + dx, cy + y, cz + dz), floor, 2);
+                for (int k = 1; k <= 24; k++) {   // 허공에 뜬 길 밑을 받친다
+                    BlockState under = level.getBlockState(pos.set(cx + dx, cy + y - k, cz + dz));
+                    if (!under.isAir() && !under.liquid() && !under.canBeReplaced()) break;
+                    level.setBlock(pos, Blocks.COBBLESTONE.defaultBlockState(), 2);
+                }
+            }
+        }
+        // 굽이마다 석등 (바깥쪽 가장자리)
+        for (int i = 1; i + 1 < t.length; i++) {
+            double r = Math.hypot(t[i][0], t[i][2]), k = (r + 2.0) / r;
+            int lx = (int) Math.round(t[i][0] * k), lz = (int) Math.round(t[i][2] * k);
+            double[] q = seg(lx, lz, t[i - 1], t[i]), q2 = seg(lx, lz, t[i], t[i + 1]);
+            int y = Math.min((int) Math.floor(q[0] < q2[0] ? q[1] : q2[1]), ENTRY_Y - 2);
+            this.put(level, box, lx, y, lz, Blocks.STONE_BRICKS.defaultBlockState());
+            this.put(level, box, lx, y + 1, lz, Blocks.STONE_BRICK_WALL.defaultBlockState());
+            this.put(level, box, lx, y + 2, lz, Blocks.LANTERN.defaultBlockState());
+        }
+        // 산자락 문: 산길이 시작하는 남쪽 끝 / 굴 입구 문: 동쪽 비탈
+        this.gate(level, box, (int) Math.round(t[0][0]) + 2, 1, (int) Math.round(t[0][2]));
+        this.gate(level, box, ex + 5, ENTRY_Y - 2, 0);
+    }
+
+    /** 홍살문: 동서로 지나가는 붉은 두 기둥과 살, 양옆에 연기가 높이 오르는 모닥불. y = 바닥 블록 높이. */
+    private void gate(WorldGenLevel level, BoundingBox box, int x, int y, int z) {
+        BlockState post = Blocks.STRIPPED_MANGROVE_LOG.defaultBlockState();
+        BlockState beam = post.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.Z);
+        for (int s = -1; s <= 1; s += 2) {
+            for (int k = -6; k <= 0; k++) this.put(level, box, x, y + k, z + 4 * s, Blocks.STONE_BRICKS.defaultBlockState());
+            for (int k = 1; k <= 8; k++) this.put(level, box, x, y + k, z + 4 * s, post);
+            this.put(level, box, x + 1, y + 5, z + 4 * s, Blocks.STRIPPED_MANGROVE_WOOD.defaultBlockState());
+            this.put(level, box, x + 1, y + 4, z + 4 * s, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+            // 모닥불: 짚단 위라 연기가 24칸 높이까지 오른다
+            for (int k = -6; k <= 0; k++) this.put(level, box, x, y + k, z + 6 * s, Blocks.STONE_BRICKS.defaultBlockState());
+            this.put(level, box, x, y + 1, z + 6 * s, Blocks.HAY_BLOCK.defaultBlockState());
+            this.put(level, box, x, y + 2, z + 6 * s, Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.SIGNAL_FIRE, true));
+            for (int k = 3; k <= 6; k++) this.put(level, box, x, y + k, z + 6 * s, Blocks.AIR.defaultBlockState());
+        }
+        for (int d = -5; d <= 5; d++) {
+            this.put(level, box, x, y + 7, z + d, beam);
+            this.put(level, box, x, y + 9, z + d, beam);
+            if (Math.abs(d) != 4) this.put(level, box, x, y + 8, z + d, d % 2 == 0 ? Blocks.MANGROVE_FENCE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+            if (d % 2 == 0) this.put(level, box, x, y + 10, z + d, Blocks.MANGROVE_FENCE.defaultBlockState());
+        }
+    }
+
+    /** 이미 생긴 신전에 길 안내를 세운다. 산길이 놓인 청크가 모두 불려 있을 때만. 끝났으면(또는 이미 있으면) true. */
+    boolean refit(net.minecraft.server.level.ServerLevel level) {
+        BlockPos mark = this.center.offset(this.entranceX() + 5, ENTRY_Y - 2 + 9, 0);
+        for (int x = this.center.getX() - 32; x <= this.center.getX() + R_M + 16; x += 16) {
+            for (int z = this.center.getZ() - 16; z <= this.center.getZ() + R_M + 16; z += 16) {
+                if (!level.hasChunkAt(new BlockPos(x, 0, z))) return false;
+            }
+        }
+        if (level.getBlockState(mark).is(Blocks.STRIPPED_MANGROVE_LOG)) return true;
+        BoundingBox b = this.getBoundingBox();
+        this.guide(level, new BoundingBox(b.minX(), level.getMinY(), b.minZ(), b.maxX() + 4, level.getMaxY(), b.maxZ() + 4));
+        return true;
+    }
+
+    long centerKey() {
+        return this.center.asLong();
     }
 
     private void put(WorldGenLevel level, BoundingBox chunk, int dx, int dy, int dz, BlockState st) {

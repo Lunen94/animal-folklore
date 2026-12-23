@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse.dvergr;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.combat.Desperation;
 import com.example.animalfolklore.combat.Patterns;
 import com.example.animalfolklore.kfolk.Kfolk;
@@ -122,9 +123,11 @@ public class FafnirEntity extends NorseBoss {
         if (this.wind > 0) {
             this.getNavigation().stop();
             this.getLookControl().setLookAt(t, 30, 30);
+            if (this.wind > 6) this.dir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();   // 마지막 0.3초는 방향이 굳는다
+            this.setYRot((float) (Math.atan2(this.dir.z, this.dir.x) * (180 / Math.PI)) - 90.0f);
+            this.yBodyRot = this.getYRot();
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GOLD_BLOCK.defaultBlockState()), this.getX(), this.getY() + 0.2, this.getZ(), 6, 1.5, 0.1, 1.5, 0.1);
             if (--this.wind == 0) {
-                this.dir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                 this.charge = 16;
                 this.playSound(SoundEvents.RAVAGER_ROAR, 3.0f, 0.6f);
             }
@@ -145,9 +148,12 @@ public class FafnirEntity extends NorseBoss {
             if (this.horizontalCollision) this.charge = 0;
             return;
         }
+        if (Cue.busy(this)) return;   // 숨결·꼬리를 준비하는 중
         if (this.bigGate.ready(this.tickCount) && this.inRange(t, 4, 22)) {
             this.bigGate.bigUsed(this.tickCount);
             this.wind = 24;
+            Cue.line(level, this, this.getY(), 1.1 * 16 + this.getBbWidth() * 0.5 + 1.0, this.getBbWidth() + 3.2, 24, 0, Cue.GOLD);
+            Cue.warn(level, this, true);
             this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 2.0f, 0.8f);
             return;
         }
@@ -155,16 +161,21 @@ public class FafnirEntity extends NorseBoss {
             this.breath = 120;
             this.bigGate.weakUsed();
             Vec3 face = t.getEyePosition().subtract(this.getEyePosition()).normalize();
-            for (int i = 2; i <= 9; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 5 + i * 2, 0.15 * i, 0.15 * i, 0.15 * i, 0.01);
+            Cue.cone(level, this, this.position(), face, 9.0 + this.getBbWidth() * 0.5, 53.0, 16, Cue.POISON);
+            Cue.after(level, this, 16, true, () -> {
+                        for (int i = 2; i <= 9; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 5 + i * 2, 0.15 * i, 0.15 * i, 0.15 * i, 0.01);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(9.0), this::prey)) {
                 if (e.position().subtract(this.position()).normalize().dot(face) > 0.6 && Patterns.hitWeak(level, this, e)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
             }
             this.playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2.0f, 0.7f);
+            });
         }
         if (--this.sweep <= 0 && this.inRange(t, 0, 7)) {
             this.sweep = 160;
             this.bigGate.weakUsed();
-            this.swing(InteractionHand.MAIN_HAND);
+            Cue.circle(level, this, 5.0 + this.getBbWidth() * 0.5, 16, Cue.DANGER);
+            Cue.after(level, this, 16, true, () -> {
+                        this.swing(InteractionHand.MAIN_HAND);
             for (int i = 0; i < 24; i++) level.sendParticles(ParticleTypes.CLOUD, this.getX() + Math.cos(i * Math.PI / 12) * 6, this.getY() + 0.4, this.getZ() + Math.sin(i * Math.PI / 12) * 6, 1, 0.1, 0.1, 0.1, 0.02);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0, 1.0, 5.0), this::prey)) {
                 if (Patterns.hitWeak(level, this, e)) {
@@ -173,6 +184,7 @@ public class FafnirEntity extends NorseBoss {
                 }
             }
             this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 0.5f);
+            });
         }
         if (--this.curse <= 0) {
             this.curse = 240;

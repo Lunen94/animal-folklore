@@ -1,5 +1,6 @@
 package com.example.animalfolklore.midboss;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.registry.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
@@ -337,11 +338,17 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
             case BREATH -> {
                 this.setDeltaMovement(this.getDeltaMovement().scale(0.6));
                 this.faceTowards(target.position());
-                if (this.stateTicks >= 12 && this.stateTicks % 4 == 0) this.breathe(level, target);
-                if (this.stateTicks >= 52) this.backToCircle();
+                if (this.stateTicks == 1) Cue.cone(level, this, target.getY(), BREATH_RANGE, 28.0, 17, 40, Cue.FIRE);
+                if (this.stateTicks >= 18 && this.stateTicks % 4 == 0) this.breathe(level, target);
+                if (this.stateTicks >= 58) this.backToCircle();
             }
             case DIVE -> {
                 Vec3 aim = target.position().subtract(this.position());
+                if (this.stateTicks == 1) {
+                    Cue.circle(level, target, STOMP_RADIUS, 9, Cue.FIRE);
+                    Cue.warn(level, this, true);
+                }
+                if (this.stateTicks == 10) Cue.circle(level, this, target.position(), STOMP_RADIUS, (int) Mth.clamp(aim.length() / 1.1, 6, 28), Cue.DANGER);
                 Vec3 want = aim.normalize().scale(1.1);
                 Vec3 cur = this.getDeltaMovement();
                 this.setDeltaMovement(this.stateTicks < 10 ? cur.add(want.subtract(cur).scale(0.35)) : cur);
@@ -366,6 +373,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                 if (this.stateTicks >= 24) this.backToCircle();
             }
             case GLIDE -> {
+                if (this.stateTicks == 1) Cue.line(level, this, target.position().subtract(this.glideDir.scale(14.0)), this.glideDir, 30.0, this.getBbWidth() + 1.6 * this.reach(), 14, Cue.FIRE);
                 if (this.stateTicks < 12) {   // 낮게 내려온다
                     this.flyTowards(target.position().subtract(this.glideDir.scale(14.0)).add(0, 2.0, 0), 0.7);
                     this.faceTowards(target.position());
@@ -397,6 +405,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                         }
                     }
                     this.playSound(SoundEvents.BLAZE_AMBIENT, 2.0f, 0.5f);
+                    for (Vec3 p : this.pillars) Cue.circle(level, this, p, 1.8, 19, Cue.FIRE);
                 }
                 if (this.stateTicks < 20 && this.stateTicks % 3 == 0) {
                     for (Vec3 p : this.pillars) level.sendParticles(ParticleTypes.SMALL_FLAME, p.x, p.y + 0.1, p.z, 10, 1.0, 0.05, 1.0, 0.01);
@@ -578,6 +587,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
 
     /** 한 발로 내려앉으며 불의 고리. */
     private void stomp(ServerLevel level) {
+        Cue.impact(level, this, this.position(), STOMP_RADIUS, 1.6f, Cue.FIRE);
         this.setDeltaMovement(0, 0, 0);
         this.setNoGravity(false);
         DamageSource src = this.fire(level);

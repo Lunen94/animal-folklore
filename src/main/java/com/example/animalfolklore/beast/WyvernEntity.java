@@ -233,12 +233,12 @@ public class WyvernEntity extends Monster {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ENDER_DRAGON_HURT;
+        return BeastRegistry.WYVERN_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENDER_DRAGON_DEATH;
+        return BeastRegistry.WYVERN_DEATH.get();
     }
 
     @Override

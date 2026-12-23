@@ -57,6 +57,8 @@ public final class BeastRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> COCKATRICE_SCREECH = sound("entity.cockatrice.screech");
     public static final DeferredHolder<SoundEvent, SoundEvent> WYVERN_ROAR = sound("entity.wyvern.roar");
     public static final DeferredHolder<SoundEvent, SoundEvent> WYVERN_HISS = sound("entity.wyvern.hiss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WYVERN_HURT = sound("entity.wyvern.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WYVERN_DEATH = sound("entity.wyvern.death");
 
     // ---- 아이템 (상급 엘리트 재료: 크로스 공정 금지) ----
     private static DeferredItem<TooltipItem> material(String id) {

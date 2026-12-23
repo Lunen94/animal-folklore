@@ -1,5 +1,6 @@
 package com.example.animalfolklore.imugi;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.effect.BleedingEffect;
 import com.example.animalfolklore.entity.BossEffects;
 import com.example.animalfolklore.entity.BossPart;
@@ -434,7 +435,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY(), this.getZ(), 10, 3, 0.5, 3, 0.1);
         }
         if (t % 70 == 35) {
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
+            LightningBolt bolt = Cue.QUIET_BOLT.get().create(level, EntitySpawnReason.EVENT);   // 소리 작은 번개
             if (bolt != null) {
                 double a = this.random.nextDouble() * Math.PI * 2, r = 8 + this.random.nextDouble() * 16;
                 bolt.snapTo(c.getX() + Math.cos(a) * r, level.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getX() + (int) (Math.cos(a) * r), c.getZ() + (int) (Math.sin(a) * r)),
@@ -714,7 +715,14 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     }
 
     // ---- 물어뜯기 · 독니
+    private void markBite(ServerLevel level, double r, int time) {
+        Vec3 m = this.mouth();
+        double y = this.foe != null ? this.foe.getY() : m.y;
+        Cue.cone(level, this, y, Math.hypot(m.x - this.getX(), m.z - this.getZ()) + r, 26.0, time, 0, Cue.POISON);
+    }
+
     private void tickRend(ServerLevel level) {
+        if (this.stateTicks == 1) this.markBite(level, 4.0, 7);
         if (this.foe != null) this.faceTowards(this.foe.position(), 0.2f);
         if (this.stateTicks == 7) {
             level.playSound(null, this.mouth().x, this.mouth().y, this.mouth().z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 2.0f, 0.6f);
@@ -727,6 +735,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
 
     private void tickFang(ServerLevel level) {
         if (this.foe != null && this.stateTicks < FANG_WINDUP) this.faceTowards(this.foe.position(), 0.3f);
+        if (this.stateTicks == 1) this.markBite(level, 4.5, FANG_WINDUP + 2);
         if (this.stateTicks == 1) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SNIFFER_SCENTING, SoundSource.HOSTILE, 2.5f, 0.4f);
         if (this.stateTicks == FANG_WINDUP + 2) {
             Vec3 m = this.mouth();
@@ -804,6 +813,12 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             double waterY = this.getY() + (24 - ImugiBody.WATER_Y) * ImugiBody.UNIT;
             this.entityData.set(DATA_DROP, (float) Mth.clamp((waterY - g - 0.3) / ImugiBody.UNIT, -30, 30));
         }
+        if (t == 13) {
+            float[][] flat = ImugiBody.points(level.getGameTime(), TAIL_EXPOSED, 0, this.tailDrop());
+            Vec3 a = this.modelToWorld(flat[6][0], flat[6][1], flat[6][2]), b = this.modelToWorld(flat[ImugiBody.N - 1][0], flat[ImugiBody.N - 1][1], flat[ImugiBody.N - 1][2]);
+            Cue.line(level, this, new Vec3(a.x, b.y + 0.5, a.z), b.subtract(a), b.subtract(a).horizontalDistance() + 3.0, 6.4, TAIL_SLAM_AT - 13, Cue.DANGER);
+            Cue.warn(level, this, true);
+        }
         if (t > 12 && t < TAIL_SLAM_AT && t % 3 == 0) {   // 떨어질 자리 예고
             float[][] flat = ImugiBody.points(level.getGameTime(), TAIL_EXPOSED, 0, this.tailDrop());
             for (int i = 6; i < ImugiBody.N; i += 2) {
@@ -814,6 +829,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
         if (t == TAIL_SLAM_AT) {
             this.setState(TAIL_EXPOSED);
             float[][] p = this.points();
+            Cue.impact(level, this, this.tailTip.position(), 7.0, 2.0f, Cue.EARTH);
             level.playSound(null, this.tailTip.getX(), this.tailTip.getY(), this.tailTip.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.5f, 0.6f);
             List<LivingEntity> hit = new ArrayList<>();
             for (int i = 6; i < ImugiBody.N; i++) {
@@ -840,6 +856,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
         this.setState(JET);
         this.jetDir = this.foe != null ? this.foe.getEyePosition().subtract(this.mouth()).normalize() : this.forward();
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.CONDUIT_ACTIVATE, SoundSource.HOSTILE, 3.0f, 0.5f);
+        Cue.line(level, this, this.foe != null ? this.foe.getY() : this.mouth().y, 30.0, 3.0, JET_CHARGE, JET_TIME, Cue.WATER);
     }
 
     private void tickJet(ServerLevel level) {

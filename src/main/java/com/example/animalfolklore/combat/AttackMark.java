@@ -17,8 +17,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  * 피해는 주지 않는다. {@link Cue} 로 만든다. 저장하지 않는다.
  */
 public class AttackMark extends Entity {
-    /** 원(a=반지름) · 고리(a=바깥, b=안쪽) · 부채꼴(a=길이, b=반쪽 각도) · 직선(a=길이, b=너비) · 충격파(b→a 로 퍼지는 고리). */
-    public static final int CIRCLE = 0, RING = 1, CONE = 2, LINE = 3, WAVE = 4;
+    /** 원(a=반지름) · 고리(a=바깥, b=안쪽) · 부채꼴(a=길이, b=반쪽 각도) · 직선(a=길이, b=너비) · 충격파(b→a 로 퍼지는 고리) · 자리(a=반지름, 차오르지 않고 머무는 원: 독 늪·안전한 원). */
+    public static final int CIRCLE = 0, RING = 1, CONE = 2, LINE = 3, WAVE = 4, POOL = 5;
 
     private static final EntityDataAccessor<Integer> SHAPE = SynchedEntityData.defineId(AttackMark.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(AttackMark.class, EntityDataSerializers.INT);
@@ -30,7 +30,7 @@ public class AttackMark extends Entity {
 
     /** 따라다닐 주인 (서버). 주인이 죽거나 사라지면 표시도 사라진다. */
     private @org.jspecify.annotations.Nullable Entity owner;
-    private boolean follow;
+    private int follow, hold;
     /** 클라이언트: 땅 높이 표 (렌더러가 채운다). */
     public float @org.jspecify.annotations.Nullable [] heights;
     public double heightsX, heightsZ;
@@ -52,9 +52,11 @@ public class AttackMark extends Entity {
         return this;
     }
 
-    AttackMark owner(Entity owner, boolean follow) {
+    /** follow: 0 = 제자리, 1 = 따라다님, 2 = 따라다니되 높이는 그대로 (나는 보스). hold = 다 찬 뒤 더 머무는 틱. */
+    AttackMark owner(Entity owner, int follow, int hold) {
         this.owner = owner;
         this.follow = follow;
+        this.hold = hold;
         return this;
     }
 
@@ -79,12 +81,12 @@ public class AttackMark extends Entity {
     public void tick() {
         super.tick();
         if (!(this.level() instanceof ServerLevel)) return;
-        if (this.tickCount > this.time() || this.owner != null && !this.owner.isAlive()) {
+        if (this.tickCount > this.time() + this.hold || this.owner != null && !this.owner.isAlive()) {
             this.discard();
             return;
         }
-        if (this.follow && this.owner != null) {
-            this.setPos(this.owner.getX(), this.owner.getY(), this.owner.getZ());
+        if (this.follow > 0 && this.owner != null) {
+            this.setPos(this.owner.getX(), this.follow == 2 ? this.getY() : this.owner.getY(), this.owner.getZ());
             this.setYRot(Mth.wrapDegrees(this.owner.getYRot()));
         }
     }

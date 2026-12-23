@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -215,6 +216,7 @@ public class TaotieEntity extends PerilBoss {
         }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (Cue.busy(this)) return;   // 뿔을 겨누는 중
         if (this.hornTicks > 0) {
             this.hornTicks--;
             this.setDeltaMovement(this.hornDir.x, this.getDeltaMovement().y, this.hornDir.z);
@@ -244,8 +246,10 @@ public class TaotieEntity extends PerilBoss {
         if (--this.hornCooldown <= 0 && this.bigGate.ready(this.tickCount) && hd > 5 * 5 * this.reach() * this.reach() && hd < 14 * 14 * this.reach() * this.reach() && this.onGround()) {
             this.hornCooldown = 160;
             this.bigGate.bigUsed(this.tickCount);
-            this.hornTicks = 16;
             this.hornDir = t.position().subtract(this.position()).multiply(1, 0, 1).normalize().scale(0.8);
+            Cue.line(level, this, this.position(), this.hornDir, 0.8 * 16 + this.getBbWidth() * 0.5 + 1.0, this.getBbWidth() + 1.2 * this.reach(), 22, Cue.DANGER);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 22, true, () -> this.hornTicks = 16);
             this.gored.clear();
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.0f, 0.9f);
@@ -255,6 +259,7 @@ public class TaotieEntity extends PerilBoss {
             this.devourCooldown = 240;
             this.bigGate.weakUsed();
             this.setState(DEVOUR, 60);
+            Cue.pool(level, this, 10.0 * this.reach(), 60, Cue.DARK);
             this.getNavigation().stop();
             this.lookAt(t, 360.0f, 30.0f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 3.0f, 0.6f);

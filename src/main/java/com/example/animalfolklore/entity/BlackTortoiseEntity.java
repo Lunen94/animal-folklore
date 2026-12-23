@@ -1,5 +1,6 @@
 package com.example.animalfolklore.entity;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.item.ElementWard;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece;
@@ -716,6 +717,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (this.stateTicks == 1) {
             this.playSound(SoundEvents.SHULKER_CLOSE, 4.0f, 0.5f);
         }
+        if (this.stateTicks == 40) Cue.circle(level, this, 10.0, 30, Cue.WATER);
         if (this.stateTicks % 10 == 0) {
             level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 3.0, this.getZ(), 20, 4.0, 2.0, 4.0, 0.02);
         }
@@ -733,6 +735,10 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (target != null && this.stateTicks < 20) {
             this.faceTowards(target.position(), 0.1f);
         }
+        if (this.stateTicks == 1) {
+            Cue.circle(level, this, 6.0, 20, Cue.WATER);
+            Cue.warn(level, this, true);
+        }
         if (this.stateTicks < 20) {
             if (this.stateTicks % 4 == 0) {
                 level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 12, 4.0, 0.1, 4.0, 0.02);
@@ -741,6 +747,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.stateTicks == 20) {
             this.waveRadius = 4.0;
+            Cue.wave(level, this, new Vec3(this.getX(), this.floorY() + 1.0, this.getZ()), 4.0, R, Math.max(1, (int) ((R - 4.0) / 0.9)), Cue.WATER, 1.6f);
             level.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0f, 0.5f);
             level.playSound(null, this.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 4.0f, 0.6f);
         }
@@ -790,6 +797,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (t < BREATH_WINDUP) {
             if (t == 1) {
                 this.playSound(SoundEvents.POWDER_SNOW_STEP, 5.0f, 0.4f);
+                Cue.cone(level, this, this.getY(), BREATH_RANGE, 11.0, BREATH_WINDUP, BREATH_TIME, Cue.WATER);
             }
             level.sendParticles(ParticleTypes.SNOWFLAKE, mouth.x, mouth.y, mouth.z, 6, 0.8, 0.6, 0.8, 0.02);
             level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 2, 0.5, 0.4, 0.5, 0.0);
@@ -853,6 +861,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
                 }
             }
         }
+        if (this.stateTicks == 5) for (Spike s : this.spikes) Cue.circle(level, this, s.pos(), 1.9, s.fuse(), Cue.WATER);
         if (this.stateTicks >= 30) {
             this.endAttack(60);
         }
@@ -904,8 +913,10 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (target != null && t < 20) {
             this.faceTowards(target.position(), 0.1f);
         }
-        if (target != null && t == 14) {
+        if (target != null && t == 8) {   // 겨눈 곳이 굳는다: 0.6초 안에 줄 밖으로
             this.aim = target.getEyePosition();
+            Vec3 from = this.snakeHead(), dir = this.aim.subtract(from);
+            Cue.line(level, this, new Vec3(from.x, target.getY(), from.z), dir, Math.min(26.0, dir.multiply(1, 0, 1).length() + 4.0), 3.4, 12, Cue.POISON);
         }
         if (t == 20 && !this.aim.equals(Vec3.ZERO)) {
             Vec3 from = this.snakeHead();
@@ -1042,6 +1053,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         if (t == 1) {
             this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 4.0f, 0.6f);
         }
+        if (t == 40) Cue.circle(level, this, this.turtleHead(), 7.0, 30, Cue.DANGER);
         if (t >= 10 && t < 70) {
             for (LivingEntity hit : this.arenaVictims(level)) {
                 Vec3 to = this.turtleHead().subtract(hit.position());
@@ -1061,6 +1073,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (t == 70) {
             Vec3 head = this.turtleHead();
+            Cue.impact(level, this, head, 7.0, 1.5f, Cue.WATER);
             this.playSound(SoundEvents.EVOKER_FANGS_ATTACK, 5.0f, 0.4f);
             level.sendParticles(ParticleTypes.SPLASH, head.x, head.y, head.z, 80, 3.0, 2.0, 3.0, 0.3);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(head)).inflate(7.0), e -> e != this && e.isAlive())) {
@@ -1080,7 +1093,11 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private void tickCharge(ServerLevel level) {
         LivingEntity target = this.getTarget();
         int t = this.stateTicks;
-        if (t < 15) {
+        if (t == 1) {
+            Cue.line(level, this, this.getY(), 32.0, this.getBbWidth() + 2.0, 20, 0, Cue.DANGER);
+            Cue.warn(level, this, true);
+        }
+        if (t < 20) {
             this.hold();
             if (target != null) {
                 this.faceTowards(target.position(), 0.2f);
@@ -1089,7 +1106,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 2.0, this.getZ(), 10, 3.0, 2.0, 3.0, 0.1);
             return;
         }
-        if (t == 15) {
+        if (t == 20) {
             this.playSound(SoundEvents.RAVAGER_ROAR, 5.0f, 0.5f);
         }
         Vec3 motion = this.aim.scale(1.1);
@@ -1104,7 +1121,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         Vec3 c = this.center();
         double fromCenter = Math.sqrt(Math.pow(this.getX() - c.x, 2) + Math.pow(this.getZ() - c.z, 2));
-        if (t > 45 || this.horizontalCollision || this.verticalCollision || fromCenter > R - 7) {
+        if (t > 50 || this.horizontalCollision || this.verticalCollision || fromCenter > R - 7) {
             this.setDeltaMovement(Vec3.ZERO);
             this.endAttack(50);
         }
@@ -1132,6 +1149,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     // ------------------------------------------------------------------ 공통
 
     private void shockwave(ServerLevel level, Vec3 at, double radius, float damage) {
+        Cue.impact(level, this, at, radius, 1.4f, Cue.WATER);
         level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 1.0, at.z, 120, radius * 0.5, 0.5, radius * 0.5, 0.3);
         level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 1.0, at.z, 60, radius * 0.5, 1.0, radius * 0.5, 0.1);
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0f, 0.6f);

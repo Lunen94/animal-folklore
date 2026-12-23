@@ -1,5 +1,6 @@
 package com.example.animalfolklore.palace;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.entity.BossEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -281,7 +282,10 @@ public class DragonKingEntity extends PathfinderMob {
         this.geysers.clear();
         LivingEntity target = this.getTarget();
         switch (kind) {
-            case CAST_WAVE -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.HOSTILE, 3.0f, 0.6f);
+            case CAST_WAVE -> {
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.HOSTILE, 3.0f, 0.6f);
+                Cue.cone(level, this, this.getY(), 10.5, 40.0, ticks, 0, Cue.WATER);
+            }
             case CAST_GEYSER -> {
                 if (target != null) {
                     this.geysers.add(target.position());
@@ -309,6 +313,7 @@ public class DragonKingEntity extends PathfinderMob {
             }
             default -> { }
         }
+        for (Vec3 g : this.geysers) Cue.circle(level, this, g, 1.9, ticks, kind == CAST_WRATH ? Cue.WIND : Cue.WATER);
     }
 
     private void tickCast(ServerLevel level) {
@@ -371,12 +376,7 @@ public class DragonKingEntity extends PathfinderMob {
             }
             case CAST_WRATH -> {
                 for (Vec3 g : this.geysers) {
-                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-                    if (bolt != null) {
-                        bolt.snapTo(g.x, g.y, g.z);
-                        bolt.setVisualOnly(true);
-                        level.addFreshEntity(bolt);
-                    }
+                    Cue.bolt(level, g);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.8, 3.0, 1.8), this::isFoe)) {
                         e.hurtServer(level, this.damageSources().lightningBolt(), 24.0f);
                     }

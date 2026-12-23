@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.registry.ModEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -136,6 +137,7 @@ public class HundunEntity extends PerilBoss {
             if (near != null) this.setTarget(near);
             return;
         }
+        if (Cue.busy(this)) return;   // 덮치려고 웅크린 중
         double d = this.distanceToSqr(t);
         if (this.spinTicks > 0) {
             this.spin(level);
@@ -144,6 +146,7 @@ public class HundunEntity extends PerilBoss {
         if (--this.spinCooldown <= 0 && d < 8 * 8 * this.reach() * this.reach()) {
             this.spinCooldown = 200;
             this.spinTicks = 60;
+            Cue.pool(level, this, 5.0 * this.reach() + this.getBbWidth() * 0.5, 60, Cue.DARK);
             this.bigGate.weakUsed();
             this.getNavigation().stop();
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.4f);
@@ -164,12 +167,19 @@ public class HundunEntity extends PerilBoss {
             this.bigGate.bigUsed(this.tickCount);
             Vec3 to = t.position().subtract(this.position());
             Vec3 h = new Vec3(to.x, 0, to.z).normalize().scale(Math.min(1.5, Math.sqrt(d) * 0.11));
-            this.setDeltaMovement(h.x, 0.9, h.z);
-            this.hurtMarked = true;
-            this.slamPending = true;
+            Cue.circle(level, this, t.position(), 3.0 * this.reach() + this.getBbWidth() * 0.5, 36, Cue.DANGER);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 18, true, () -> {
+                this.setDeltaMovement(h.x, 0.9, h.z);
+                this.hurtMarked = true;
+                this.setOnGround(false);
+                this.slamPending = true;
+            });
+            return;
         }
         if (this.slamPending && this.onGround() && this.getDeltaMovement().y <= 0.0 && this.tickCount % 2 == 0) {
             this.slamPending = false;
+            Cue.impact(level, this, this.position(), 3.0 * this.reach() + this.getBbWidth() * 0.5, 1.8f, Cue.EARTH);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 4, 1.5, 0.2, 1.5, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach(), 1.0 * this.reach(), 3.0 * this.reach()), e -> e != this)) {

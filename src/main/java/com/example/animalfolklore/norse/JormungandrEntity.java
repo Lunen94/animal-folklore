@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -165,15 +166,20 @@ public class JormungandrEntity extends NorseBoss {
         if (!this.ouroborosUsed && this.getHealth() < this.getMaxHealth() * 0.3f) {
             this.ouroborosUsed = true;
             this.setJPose(OUROBOROS, 80);
+            Cue.pool(level, this, 6.0 * this.reach(), 80, Cue.POISON);
             this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 3.0f, 0.5f);
             this.announce(level, "message.animalfolklore.jormungandr.ouroboros");
             return;
         }
+        if (Cue.busy(this)) return;
         if (p == REAR) return;                 // 홍수를 일으키는 중
         if (--this.flood <= 0 && this.bigGate.ready(this.tickCount) && this.distanceToSqr(t) < Math.pow(14 * this.reach(), 2)) {
             this.flood = 300;
             this.bigGate.bigUsed(this.tickCount);
-            this.setJPose(REAR, 24);
+            this.setJPose(REAR, 28);
+            Cue.cone(level, this, this.position(), Vec3.directionFromRotation(0, this.yBodyRot), 12.0 * this.reach(), 69.0, 28, Cue.FIRE);
+            Cue.warn(level, this, true);
+            this.floodYaw = this.yBodyRot;
             this.getNavigation().stop();
             this.playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 3.0f, 0.5f);
             return;
@@ -182,6 +188,7 @@ public class JormungandrEntity extends NorseBoss {
             this.surge = 240;
             this.bigGate.weakUsed();
             this.setJPose(DIVE, 40);
+            Cue.circle(level, t, 2.0 + this.getBbWidth() * 0.5, 40, Cue.FIRE);
             this.setInvisible(true);
             this.playSound(SoundEvents.GENERIC_SPLASH, 3.0f, 0.5f);
             level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 1, this.getZ(), 30, 3, 0.5, 3, 0.0);
@@ -199,20 +206,26 @@ public class JormungandrEntity extends NorseBoss {
         if (this.getHealth() < this.getMaxHealth() * 0.5f && --this.sweep <= 0) {
             this.sweep = 140;
             this.bigGate.weakUsed();
-            level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.0, this.getZ(), 10, 3.0, 0.3, 3.0, 0.0);
+            Cue.circle(level, this, 5.0 * this.reach() + this.getBbWidth() * 0.5, 16, Cue.DANGER);
+            Cue.after(level, this, 16, true, () -> {
+                        level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.0, this.getZ(), 10, 3.0, 0.3, 3.0, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0 * this.reach()), e -> e != this)) {
                 if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.knockback(1.5, this.getX() - e.getX(), this.getZ() - e.getZ());
             }
             this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 0.4f);
+            });
         }
     }
+
+    private float floodYaw;
 
     /** 자세가 끝날 때: 홍수 내리치기 / 솟구치기 / 고리 풀기. */
     private void poseEnd(ServerLevel level, int p) {
         this.entityData.set(DATA_POSE, COIL);
         LivingEntity t = this.getTarget();
         if (p == REAR) {                        // 홍수: 앞쪽 부채꼴 용암 해일
-            Vec3 fwd = Vec3.directionFromRotation(0, this.yBodyRot);
+            Vec3 fwd = Vec3.directionFromRotation(0, this.floodYaw);   // 예고한 쪽 그대로
+            Cue.impact(level, this, this.position(), 8.0, 1.8f, Cue.FIRE);
             double r = 12.0 * this.reach();
             this.playSound(SoundEvents.GENERIC_SPLASH, 4.0f, 0.4f);
             this.playSound(SoundEvents.LAVA_POP, 4.0f, 0.5f);

@@ -1,5 +1,6 @@
 package com.example.animalfolklore.peril;
 
+import com.example.animalfolklore.combat.Cue;
 import java.util.EnumSet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -104,6 +105,7 @@ public class GarudaEntity extends PerilBoss {
         }
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) return;
+        if (Cue.busy(this)) return;
         if (this.diveTicks > 0) {
             this.diveTicks--;
             this.getNavigation().stop();
@@ -127,13 +129,17 @@ public class GarudaEntity extends PerilBoss {
         if (this.diveGate.ready(this.tickCount) && this.distanceToSqr(t) < 24 * 24) {
             this.diveGate.bigUsed(this.tickCount);
             this.diveTicks = 60;
+            Cue.circle(level, t, 3.0, 20, Cue.FIRE);
+            Cue.warn(level, this, true);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 2.0f, 1.4f);
             return;
         }
         if (--this.gustCooldown <= 0 && this.distanceToSqr(t) < 10 * 10 * this.reach() * this.reach()) {
             this.gustCooldown = 100;   // 약패턴 5초
             this.diveGate.weakUsed();
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 3.0f, 1.0f);
+            Cue.circle(level, this, new Vec3(this.getX(), t.getY(), this.getZ()), 10.0 * this.reach(), 16, Cue.GALE);
+            Cue.after(level, this, 16, true, () -> {
+                        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 3.0f, 1.0f);
             level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY(), this.getZ(), 60, 4.0, 1.0, 4.0, 0.2);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach()), e -> e != this && e.isAlive())) {
                 Vec3 away = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
@@ -142,6 +148,7 @@ public class GarudaEntity extends PerilBoss {
                 e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 30, 1), this);
                 com.example.animalfolklore.combat.Patterns.hitWeak(level, this, e);
             }
+            });
         }
     }
 

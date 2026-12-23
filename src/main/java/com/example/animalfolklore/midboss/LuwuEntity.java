@@ -1,5 +1,6 @@
 package com.example.animalfolklore.midboss;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.effect.BleedingEffect;
 import com.example.animalfolklore.registry.ModSounds;
 import java.util.ArrayList;
@@ -275,7 +276,12 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             case POUNCE_WIND -> {
                 this.getNavigation().stop();
                 this.getLookControl().setLookAt(target, 60.0f, 60.0f);
+                if (this.stateTicks == 1) {
+                    Cue.circle(level, target, POUNCE_RADIUS + this.getBbWidth() * 0.5, 15, Cue.METAL);
+                    Cue.warn(level, this, true);
+                }
                 if (this.stateTicks >= 16) {
+                    Cue.circle(level, this, target.position(), POUNCE_RADIUS + this.getBbWidth() * 0.5, 15, Cue.DANGER);
                     Vec3 to = target.position().subtract(this.position());
                     double flat = Math.sqrt(to.x * to.x + to.z * to.z);
                     double v = Math.min(1.3, flat / 13.0);
@@ -295,6 +301,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             }
             case TAIL_WIND -> {
                 this.getNavigation().stop();
+                if (this.stateTicks == 1) Cue.circle(level, this, TAIL_RADIUS, 17, Cue.METAL);
                 if (this.stateTicks >= 14) {
                     this.setState(TAIL_SWEEP);
                     this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.5f, 0.5f);
@@ -313,14 +320,19 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             }
             case ROAR -> {
                 this.getNavigation().stop();
-                if (this.stateTicks == 8) this.roar(level);
-                if (this.stateTicks >= 24) this.endSkill(50);
+                if (this.stateTicks == 1) Cue.circle(level, this, 14.0 * this.reach(), 17, Cue.METAL);
+                if (this.stateTicks == 18) this.roar(level);
+                if (this.stateTicks >= 32) this.endSkill(50);
             }
             case KUNLUN -> {
                 this.getNavigation().stop();
                 this.getLookControl().setLookAt(target, 30.0f, 30.0f);
-                if (this.stateTicks == 10) this.kunlunRoar(level);
-                if (this.stateTicks >= 18) this.setState(POUNCE_WIND);   // 굳은 상대에게 곧장 덮치기
+                if (this.stateTicks == 1) {
+                    Cue.circle(level, this, 16.0 * this.reach(), 21, Cue.DANGER);
+                    Cue.warn(level, this, true);
+                }
+                if (this.stateTicks == 22) this.kunlunRoar(level);
+                if (this.stateTicks >= 30) this.setState(POUNCE_WIND);   // 굳은 상대에게 곧장 덮치기
             }
             default -> this.setState(PROWL);
         }
@@ -380,6 +392,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
     }
 
     private void pounceLand(ServerLevel level) {
+        Cue.impact(level, this, this.position(), POUNCE_RADIUS + this.getBbWidth() * 0.5, 1.5f, Cue.METAL);
         this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5f, 1.2f);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()), this.getX(), this.getY() + 0.2, this.getZ(),
                 40, 2.0, 0.1, 2.0, 0.2);
@@ -424,6 +437,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             this.blades.add(new Blade(new Vec3(p.x, ground.getY(), p.z)));
         }
         this.bladeTicks = 30;
+        for (Blade b : this.blades) Cue.circle(level, this, b.pos, 1.7, 30, Cue.METAL);
     }
 
     private int bladeTicks;

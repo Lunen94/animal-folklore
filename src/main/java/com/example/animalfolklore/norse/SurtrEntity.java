@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -98,11 +99,13 @@ public class SurtrEntity extends NorseBoss {
         LivingEntity t = this.getTarget();
         if (t == null) return;
         if (this.desperation.tick(level, this)) return;
+        if (Cue.busy(this)) return;   // 검을 휘두르려는 중
         if (this.smashWind > 0) {   // 검을 두 손으로 머리 위에 든다
             this.getNavigation().stop();
             level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + this.getBbHeight() + 1, this.getZ(), 6, 0.4, 0.4, 0.4, 0.02);
             if (--this.smashWind == 0) {
                 double r = 6.0 * this.reach();
+                Cue.impact(level, this, this.position(), r + this.getBbWidth() * 0.5, 2.0f, Cue.FIRE);
                 level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 6, r * 0.5, 0.3, r * 0.5, 0);
                 level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 120, r * 0.6, 0.3, r * 0.6, 0.1);
                 this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0f, 0.6f);
@@ -118,21 +121,27 @@ public class SurtrEntity extends NorseBoss {
         }
         if (this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 7 * this.reach())) {
             this.bigGate.bigUsed(this.tickCount);
-            this.smashWind = 24;
+            this.smashWind = 26;
+            Cue.circle(level, this, 6.0 * this.reach() + this.getBbWidth() * 0.5, 26, Cue.FIRE);
+            Cue.warn(level, this, true);
             this.playSound(SoundEvents.BLAZE_AMBIENT, 3.0f, 0.4f);
             return;
         }
         if (--this.swing <= 0 && this.inRange(t, 0 * this.reach(), 7 * this.reach())) {
             this.swing = 120;
             this.bigGate.weakUsed();
-            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             Vec3 face = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
+            Cue.cone(level, this, this.position(), face, 7.0 * this.reach() + this.getBbWidth() * 0.5, 66.0, 15, Cue.FIRE);
+            Cue.after(level, this, 15, true, () -> {
+            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && !(e instanceof MuspelMinionEntity))) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                 if (to.dot(face) > 0.4 && e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.igniteForSeconds(6.0f);
             }
             for (int i = 1; i <= 7; i++) level.sendParticles(ParticleTypes.FLAME, this.getX() + face.x * i, this.getY() + 1.0, this.getZ() + face.z * i, 8, 0.8, 0.4, 0.8, 0.02);
             this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.5f);
+            });
+            return;
         }
         if (--this.call <= 0) {
             this.call = 300;

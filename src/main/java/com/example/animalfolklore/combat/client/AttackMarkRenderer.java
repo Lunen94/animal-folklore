@@ -91,16 +91,19 @@ public class AttackMarkRenderer extends EntityRenderer<AttackMark, AttackMarkRen
         out[1] = (fz * c + fx * n) * r;
     }
 
-    /** 그 자리 땅 높이 (표시 기준 높이와의 차이). 위 3칸 ~ 아래 6칸에서 찾고, 없으면 기준 높이. */
+    /** 그 자리 땅 높이 (표시 기준 높이와의 차이). 위 4칸 ~ 아래 14칸에서 찾고 (물 밖에서 내려오면 물낯), 없으면 기준 높이. */
     private static float ground(Level level, double x, double y, double z) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        int top = Mth.floor(y + 0.01) + 3;
-        boolean open = false;
-        for (int i = 0; i <= 9; i++) {
+        int top = Mth.floor(y + 0.01) + 4;
+        boolean open = false, air = false;
+        for (int i = 0; i <= 18; i++) {
             p.set(Mth.floor(x), top - i, Mth.floor(z));
             var state = level.getBlockState(p);
             VoxelShape shape = state.getCollisionShape(level, p);
             boolean solid = !shape.isEmpty();
+            boolean fluid = !solid && !state.getFluidState().isEmpty();
+            if (fluid && air) return (float) (p.getY() + 0.9 - y);
+            if (!solid && !fluid) air = true;
             if (solid && open) return (float) (p.getY() + shape.max(net.minecraft.core.Direction.Axis.Y) - y);
             if (!solid) open = true;
         }
@@ -129,6 +132,12 @@ public class AttackMarkRenderer extends EntityRenderer<AttackMark, AttackMarkRen
             float fade = 1.0f - t * t;
             band(s, pose, out, Math.max(0.0f, t - w * 2.0f), t, 0.0f, 1.0f, 0.10f * fade, 0.55f * fade, LIFT);
             band(s, pose, out, Math.max(0.0f, t - w * 0.35f), t, 0.0f, 1.0f, 0.95f * fade, 0.95f * fade, LIFT + 0.03f);
+            return;
+        }
+        if (s.shape == AttackMark.POOL) {   // 머무는 자리: 그대로 은은하게
+            float f = Math.min(1.0f, Math.min(t * s.time / 8.0f, (1.0f - t) * s.time / 10.0f)), w = 0.24f / Math.max(0.5f, s.a);
+            band(s, pose, out, 0.0f, 1.0f, 0.0f, 1.0f, 0.22f * f, 0.40f * f, LIFT + 0.05f);
+            band(s, pose, out, 1.0f - w, 1.0f, 0.0f, 1.0f, 0.95f * f, 0.95f * f, LIFT + 0.07f);
             return;
         }
         float in = Math.min(1.0f, t * 6.0f);

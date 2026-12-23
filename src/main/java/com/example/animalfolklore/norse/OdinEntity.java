@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -121,18 +122,26 @@ public class OdinEntity extends DuelBoss {
         if (--this.spear <= 0 && this.inRange(t, 0, 24)) {
             this.spear = 80;
             float boost = (float) Math.min(1.0, this.gallop() * 2.5);   // 슬레이프니르의 기세: 최대 2배
-            this.line(level, this.getEyePosition(), t.getEyePosition(), boost > 0.3f ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD, 20 + (int) (boost * 20));
-            t.hurtServer(level, this.damageSources().indirectMagic(this, this), 14.0f * (1.0f + boost));
-            this.playSound(SoundEvents.TRIDENT_THROW.value(), 2.0f, 0.7f + boost * 0.4f);
+            Vec3 from = this.position(), to = t.position().subtract(from), aim = t.getEyePosition();   // 겨눈 줄 밖으로 비키면 빗나간다
+            double len = to.horizontalDistance() + 2.0;
+            Cue.line(level, this, new Vec3(from.x, t.getY(), from.z), to, len, 2.2, 14, Cue.GOLD);
+            Cue.after(level, this, 14, false, () -> {
+                this.line(level, this.getEyePosition(), aim, boost > 0.3f ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD, 20 + (int) (boost * 20));
+                if (Cue.inLine(t, from, to, len, 2.2)) t.hurtServer(level, this.damageSources().indirectMagic(this, this), 14.0f * (1.0f + boost));
+                this.playSound(SoundEvents.TRIDENT_THROW.value(), 2.0f, 0.7f + boost * 0.4f);
+            });
         }
         if (--this.gale <= 0) {
             this.gale = 200;
-            level.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0, 0, 0, 0);
+            Cue.circle(level, this, 8.0 + this.getBbWidth() * 0.5, 16, Cue.GALE);
+            Cue.after(level, this, 16, false, () -> {
+                        level.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0, 0, 0, 0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8.0), e -> e != this && e != this.getVehicle())) {
                 e.knockback(2.5, this.getX() - e.getX(), this.getZ() - e.getZ());
                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.6, 0));
             }
             this.playSound(SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 2.0f, 0.6f);
+            });
         }
     }
 
@@ -170,6 +179,7 @@ public class OdinEntity extends DuelBoss {
         } else if (this.tickCount % 10 == 0) {
             if (dist > 3.5) horse.getNavigation().moveTo(t, 1.8); else horse.getNavigation().stop();
         }
+        if (this.charge == 16 && dist < 32.0) Cue.line(level, horse, horse.getY(), 28.0, horse.getBbWidth() + 1.6, 16, 0, Cue.DANGER);
         if (--this.charge <= 0 && dist > 5.0 && dist < 28.0) {
             this.charge = 120;
             this.charging = 24;

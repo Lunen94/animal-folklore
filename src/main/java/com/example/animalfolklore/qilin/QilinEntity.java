@@ -1,5 +1,6 @@
 package com.example.animalfolklore.qilin;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.effect.BleedingEffect;
 import com.example.animalfolklore.effect.ParalysisEffect;
@@ -342,9 +343,17 @@ public class QilinEntity extends PathfinderMob {
                 Collections.shuffle(this.dashOrder, new java.util.Random(this.random.nextLong()));
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_ANGRY, SoundSource.HOSTILE, 4.0f, 0.5f);
             }
-            case THUNDER -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 3.0f, 1.5f);
+            case KICK -> Cue.circle(level, this, this.position().add(this.aim.scale(5.4)), 4.4, 9, Cue.GOLD);
+            case THUNDER -> {
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 2.0f, 1.5f);
+                Cue.circle(level, this, this.position(), 5.0, 22, Cue.WIND);
+                Cue.line(level, this, this.position(), this.aim, 30.0, 4.0, 22, Cue.WIND);
+            }
             case MIASMA -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.HOSTILE, 3.0f, 0.6f);
-            case GALE -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0f, 0.7f);
+            case GALE -> {
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0f, 0.7f);
+                Cue.cone(level, this, this.position(), this.aim, 22.0, 35.0, 20, Cue.METAL);
+            }
             case GOLDEN -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 4.0f, 0.6f);
             case SCALES -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_JUMP, SoundSource.HOSTILE, 4.0f, 0.5f);
             case FROST -> level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_BREATHE, SoundSource.HOSTILE, 4.0f, 0.5f);
@@ -442,6 +451,7 @@ public class QilinEntity extends PathfinderMob {
             this.setPos(start.x, start.y, start.z);
             this.face(dir);
             this.setInvisible(false);
+            Cue.line(level, this, start, dir, half * 2 + 4, 7.6, warn, Cue.GOLD);
             level.sendParticles(ParticleTypes.END_ROD, start.x, start.y + 2, start.z, 40, 1.0, 1.5, 1.0, 0.1);
             level.playSound(null, start.x, start.y, start.z, SoundEvents.HORSE_ANGRY, SoundSource.HOSTILE, 5.0f, 0.6f);
         }
@@ -501,15 +511,11 @@ public class QilinEntity extends PathfinderMob {
             return;
         }
         if (this.castAge != fire) return;
-        level.playSound(null, o.x, o.y, o.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 5.0f, 1.2f);
+        level.playSound(null, o.x, o.y, o.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.0f, 1.2f);
+        Cue.impact(level, this, o, 5.0, 1.2f, Cue.WIND);
         for (int i = 0; i <= 30; i += 6) {
             Vec3 p = o.add(this.aim.scale(Math.max(3, i)));
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-            if (bolt != null) {
-                bolt.snapTo(p.x, p.y, p.z);
-                bolt.setVisualOnly(true);
-                level.addFreshEntity(bolt);
-            }
+            Cue.bolt(level, p);
         }
         for (int i = 2; i <= 30; i++) {
             Vec3 p = o.add(this.aim.scale(i)).add(0, 1.0, 0);
@@ -534,6 +540,7 @@ public class QilinEntity extends PathfinderMob {
 
     // ---- 3. 독기의 늪
     private void tickMiasma(ServerLevel level) {
+        if (this.castAge == 1) Cue.circle(level, this, this.position(), 10.0, 19, Cue.DARK);
         if (this.castAge < 20) {
             level.sendParticles(ParticleTypes.WITCH, this.getX(), this.getY() + 2.5, this.getZ(), 10, 1.5, 1.0, 1.5, 0.02);
             return;
@@ -541,12 +548,14 @@ public class QilinEntity extends PathfinderMob {
         if (this.castAge != 20) return;
         Vec3 o = this.position();
         level.playSound(null, o.x, o.y, o.z, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 3.0f, 1.4f);
+        int before = this.swamps.size();
         this.swamps.add(new Patch(o, 4.0, 200));
         for (int i = 0; i < 7; i++) {
             double a = i * Mth.TWO_PI / 7 + this.random.nextDouble() * 0.4, r = 6 + this.random.nextDouble() * 4;
             this.swamps.add(new Patch(this.ground(level, o.add(Math.cos(a) * r, 0, Math.sin(a) * r)), 3.5, 200));
         }
         if (this.getTarget() != null) this.swamps.add(new Patch(this.ground(level, this.getTarget().position()), 3.5, 200));
+        for (Patch p : this.swamps.subList(before, this.swamps.size())) Cue.pool(level, this, p.pos(), p.radius(), p.life(), Cue.DARK);
     }
 
     private Vec3 ground(ServerLevel level, Vec3 p) {
@@ -641,12 +650,17 @@ public class QilinEntity extends PathfinderMob {
     private void tickGolden(ServerLevel level) {
         if (this.goldenTicks <= 0) return;
         if (--this.goldenTicks > 0) {
+            if (this.goldenTicks == 40) {
+                Cue.circle(level, this, 16.0, 40, Cue.GOLD);
+                Cue.warn(level, this, true);
+            }
             if (this.goldenTicks < 40 && this.goldenTicks % 10 == 0) {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 3.0f, 0.5f + (40 - this.goldenTicks) * 0.03f);
             }
             return;
         }
         this.entityData.set(DATA_GOLDEN, false);
+        Cue.impact(level, this, this.position(), 16.0, 2.4f, Cue.GOLD);
         var speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.removeModifier(SLOW_ID);
         // 받은 피해의 절반을 터뜨린다
@@ -714,6 +728,7 @@ public class QilinEntity extends PathfinderMob {
                 level.sendParticles(scale, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0);
                 BlockPos below = BlockPos.containing(pos);
                 boolean hit = !level.getBlockState(below).getCollisionShape(level, below).isEmpty() || pos.y < this.center().y - 4;
+                if (hit) Cue.circle(level, this, new Vec3(pos.x, Math.floor(pos.y) + 1.0, pos.z), 2.6, s.fuse(), Cue.GOLD);
                 next.add(hit ? new Scale(new Vec3(pos.x, Math.floor(pos.y) + 1.0, pos.z), Vec3.ZERO, true, s.fuse()) : new Scale(pos, vel, false, s.fuse()));
             } else {
                 int fuse = s.fuse() - 1;
@@ -747,6 +762,7 @@ public class QilinEntity extends PathfinderMob {
         level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 4, this.getZ(), 10, 1.0, 0.8, 1.0, 0.05);
         if (this.castAge != 20) return;
         this.frostTicks = 200;
+        Cue.pool(level, this, 6.0 + this.getBbWidth() / 2, 200, Cue.WATER);
         this.entityData.set(DATA_FROST, true);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.POWDER_SNOW_BREAK, SoundSource.HOSTILE, 4.0f, 0.5f);
         level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + 3, this.getZ(), 80, 3, 1.5, 3, 0.1);
@@ -852,7 +868,7 @@ public class QilinEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENDER_DRAGON_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.DRAGON_DEATH.get();
     }
 
     @Override

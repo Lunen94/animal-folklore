@@ -1,5 +1,6 @@
 package com.example.animalfolklore.entity;
 
+import com.example.animalfolklore.combat.Cue;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -484,6 +485,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         if (this.stateTicks < 20) {
             if (this.stateTicks == 1) {
                 this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
+                Cue.circle(level, target, 2.4, 19, Cue.FIRE);
             }
             return; // 숨을 들이켠다 (예고)
         }
@@ -516,6 +518,11 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     /** 머리 위로 솟구쳤다가 내리꽂는다. */
     private void tickDive(ServerLevel level) {
         LivingEntity target = this.getTarget();
+        if (target != null && this.stateTicks == 1) {
+            Cue.circle(level, target, 6.0, 29, Cue.FIRE);
+            Cue.warn(level, this, true);
+        }
+        if (this.stateTicks == 30) Cue.circle(level, this, this.diveTarget, 6.0, (int) Math.max(6, this.position().distanceTo(this.diveTarget) / 2.2), Cue.DANGER);
         if (target != null && this.stateTicks < 30) {
             this.diveTarget = target.position();
             this.flyTowards(this.diveTarget.add(0.0, 24.0, 0.0), 1.6); // 솟구친다
@@ -539,6 +546,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     /** 폭발하는 불꽃 충격 (블록은 부수지 않는다). */
     private void impact(ServerLevel level, Vec3 at, double radius, float damage) {
+        Cue.impact(level, this, at, radius, radius > 4.0 ? 1.8f : 0.5f, Cue.FIRE);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 0.5, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.5, at.z, 120, radius * 0.5, 1.0, radius * 0.5, 0.15);
         level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.5, at.z, 20, radius * 0.4, 0.5, radius * 0.4, 0.0);
@@ -577,6 +585,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                     BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, BlockPos.containing(x, v.getY(), z));
                     double y = Math.min(ground.getY(), v.getY() + 2.0);
                     this.strikes.add(new Strike(new Vec3(x, y, z), 30 + i * 4));
+                    Cue.circle(level, this, new Vec3(x, y, z), 3.0, 30 + i * 4, Cue.FIRE);
                 }
             }
         }
@@ -660,6 +669,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 if (hitGround || age > 200) {
                     Vec3 rest = new Vec3(pos.x, Math.floor(pos.y) + 1.0, pos.z);
                     level.playSound(null, below, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 0.6f, 1.6f);
+                    Cue.circle(level, this, rest, 2.5, f.fuse(), Cue.FIRE);
                     next.add(new Feather(rest, Vec3.ZERO, true, f.fuse(), age));
                 } else {
                     next.add(new Feather(pos, vel, false, f.fuse(), age));

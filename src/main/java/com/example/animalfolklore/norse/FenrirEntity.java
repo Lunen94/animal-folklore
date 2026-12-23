@@ -1,5 +1,6 @@
 package com.example.animalfolklore.norse;
 
+import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.kfolk.Kfolk;
 import com.example.animalfolklore.registry.ModEffects;
 import java.util.EnumSet;
@@ -80,27 +81,38 @@ public class FenrirEntity extends NorseBoss {
         LivingEntity t = this.getTarget();
         if (t == null) return;
         if (this.desperation.tick(level, this)) return;
+        if (Cue.busy(this)) return;   // 덮치려고 웅크린 중
         if (--this.leap <= 0 && this.bigGate.ready(this.tickCount) && this.onGround() && this.inRange(t, 4 * this.reach(), 14 * this.reach())) {
             this.leap = 100;
             this.bigGate.bigUsed(this.tickCount);
             Vec3 to = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
-            this.setDeltaMovement(to.x * 1.4, 0.6, to.z * 1.4);
-            this.hurtMarked = true;
-            this.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 1.2f);
+            Cue.line(level, this, this.position(), to, 15.0, this.getBbWidth() + 2.0, 18, Cue.DANGER);
+            Cue.warn(level, this, true);
+            Cue.after(level, this, 18, true, () -> {
+                this.setDeltaMovement(to.x * 1.4, 0.6, to.z * 1.4);
+                this.hurtMarked = true;
+                this.playSound(SoundEvents.RAVAGER_ROAR, 1.5f, 1.2f);
+                Cue.circle(level, this, 3.0 * this.reach() + this.getBbWidth() * 0.5, 15, Cue.DANGER);
+            });
+            return;
         }
         if (this.leap == 85) {
+            Cue.impact(level, this, this.position(), 3.0 * this.reach() + this.getBbWidth() * 0.5, 1.8f, Cue.EARTH);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 3, 1.0, 0.1, 1.0, 0.0);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this)) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f);
         }
         if (--this.howl <= 0) {
             this.howl = 200;
             this.bigGate.weakUsed();
-            level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.legend.LegendRegistry.WEREWOLF_HOWL.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
+            Cue.circle(level, this, 16.0 * this.reach(), 20, Cue.WATER);
+            Cue.after(level, this, 20, true, () -> {
+                        level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.legend.LegendRegistry.WEREWOLF_HOWL.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()))) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), this);
                 com.example.animalfolklore.combat.Patterns.hitWeak(level, this, p);
             }
+            });
         }
     }
 
