@@ -168,10 +168,10 @@ public class AttackMarkRenderer extends EntityRenderer<AttackMark, AttackMarkRen
             float aa = Mth.lerp(i / (float) nu, a0, a1), ab = Mth.lerp((i + 1) / (float) nu, a0, a1);
             for (int k = 0; k < nv; k++) {
                 float va = Mth.lerp(k / (float) nv, v0, v1), vb = Mth.lerp((k + 1) / (float) nv, v0, v1);
-                vertex(s, pose, out, ua, va, aa, lift);
-                vertex(s, pose, out, ub, va, ab, lift);
-                vertex(s, pose, out, ub, vb, ab, lift);
+                vertex(s, pose, out, ua, va, aa, lift);   // 위에서 보이는 쪽으로 감는다
                 vertex(s, pose, out, ua, vb, aa, lift);
+                vertex(s, pose, out, ub, vb, ab, lift);
+                vertex(s, pose, out, ub, va, ab, lift);
             }
         }
     }

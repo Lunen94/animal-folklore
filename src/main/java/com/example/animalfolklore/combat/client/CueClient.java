@@ -43,7 +43,7 @@ public final class CueClient {
         var mc = Minecraft.getInstance();
         if (shake <= 0.01f || mc.player == null) return;
         double now = mc.player.tickCount + event.getPartialTick();
-        double dt = Mth.clamp(now - lastTime, 0.0, 1.0);
+        double dt = now < lastTime ? 1.0 : Mth.clamp(now - lastTime, 0.0, 1.0);   // 되살아나면 시간이 처음부터 다시 흐른다
         lastTime = now;
         float k = shake * mc.options.screenEffectScale().get().floatValue();
         event.setPitch(event.getPitch() + k * 0.9f * Mth.sin((float) (now * 2.9)));
