@@ -173,38 +173,40 @@ public final class DamageRules {
     }
 
     static {
-        // 사방신: 그 속성의 지배자라 누구보다 높다 (합 200). 그다음이 신과 거인·용왕(합 130), 라이주·필방·바다뱀(합 110~120), 나머지는 100 안팎
-        adjust(Element.FIRE, 165, "vermilion_bird");
-        adjust(Element.WATER, 165, "black_tortoise");
-        adjust(Element.METAL, 165, "white_tiger");
-        adjust(Element.WIND, 165, "azure_dragon");
-        adjust(Element.FIRE, 110, "surtr");
-        adjust(Element.WIND, 95, "thor");
-        adjust(Element.WATER, 95, "dragon_king");
-        adjust(Element.WATER, 100, "jormungandr");
-        adjust(Element.FIRE, 90, "bifang", "haetae");
-        adjust(Element.WIND, 90, "raiju");
-        // 불 속에 사는 것과 불로 된 것들
-        adjust(Element.FIRE, 100, "fire_rat", "salamander", "wanyudo");
-        adjust(Element.FIRE, 120, "muspel_minion", "bulgae", "dokkaebi_fire", "phoenix");
-        adjust(Element.FIRE, 40, "fafnir");
+        // 사방신은 자기 속성 90%, 기린은 황금 70% (사용자 결정 2026-12-23). 나머지는 지배자인 사방신보다 낮게 둔다. 주석의 값은 등급 저항과 더한 합
+        adjust(Element.FIRE, 55, "vermilion_bird");      // 90
+        adjust(Element.WATER, 55, "black_tortoise");
+        adjust(Element.METAL, 55, "white_tiger");
+        adjust(Element.WIND, 55, "azure_dragon");
+        adjust(Element.GOLD, 10, "qilin");               // 70
+        adjust(Element.FIRE, 60, "surtr");               // 80
+        adjust(Element.WIND, 45, "thor");
+        adjust(Element.WATER, 45, "dragon_king");
+        adjust(Element.WATER, 55, "jormungandr");        // 75
+        adjust(Element.FIRE, 65, "haetae");
+        adjust(Element.FIRE, 75, "fire_rat", "salamander");
+        adjust(Element.FIRE, 50, "bifang");              // 70
+        adjust(Element.WIND, 50, "raiju");
+        adjust(Element.METAL, 60, "bulgasari");
+        adjust(Element.FIRE, 70, "phoenix");
+        adjust(Element.WATER, 60, "wendigo");            // 60
+        adjust(Element.WATER, 50, "draugr", "hrymr");
+        adjust(Element.WATER, 25, "nidhogg");
+        adjust(Element.WATER, 45, "kraken");             // 55
+        adjust(Element.WATER, 20, "imugi");
+        adjust(Element.FIRE, 50, "wanyudo");             // 50
+        adjust(Element.FIRE, 70, "muspel_minion", "bulgae");
+        adjust(Element.FIRE, 25, "fafnir");              // 45
+        adjust(Element.METAL, 25, "fenrir");
+        adjust(Element.WIND, 25, "harpy");               // 35
+        adjust(Element.FIRE, 50, "dokkaebi_fire");       // 30: 뜨겁지 않은 혼불
+        // 약점
         adjust(Element.WATER, -20, "surtr", "salamander", "muspel_minion");
-        adjust(Element.WATER, -40, "fire_rat");   // 물에 젖으면 죽는다
-        // 쇠: 불가사리(쇠를 먹고 불에만 죽는다) · 펜리르(쇠사슬을 끊었다)
-        adjust(Element.METAL, 100, "bulgasari");
-        adjust(Element.FIRE, -40, "bulgasari");
-        adjust(Element.METAL, 40, "fenrir");
-        // 물과 냉기: 바다와 얼음의 것들
-        adjust(Element.WATER, 100, "wendigo");
-        adjust(Element.WATER, 70, "draugr", "hrymr");
-        adjust(Element.WATER, 60, "kraken");
-        adjust(Element.WATER, 45, "nidhogg");
-        adjust(Element.WATER, 30, "imugi");
+        adjust(Element.WATER, -40, "fire_rat");          // 물에 젖으면 죽는다
+        adjust(Element.FIRE, -40, "bulgasari");          // 불에만 죽는다
         adjust(Element.FIRE, -30, "wendigo", "draugr", "hrymr", "troll");
         adjust(Element.FIRE, -10, "nidhogg");
-        // 바람과 번개
-        adjust(Element.WIND, 40, "harpy");
-        adjust(Element.WIND, -20, "jormungandr");   // 토르의 천둥에 쓰러진다
+        adjust(Element.WIND, -20, "jormungandr");        // 토르의 천둥에 쓰러진다
         adjust(Element.WIND, -10, "kraken");
     }
 
