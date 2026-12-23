@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -36,13 +37,13 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 피해 종류 셋 (사용자 결정 2026-12-23).
+ * 피해 종류 넷 (사용자 결정 2026-12-23).
  * <ul>
  *   <li><b>물리</b>: 방어력으로 줄인다. 출혈은 방어력을 절반만 적용한다.</li>
- *   <li><b>마법</b> (피해 종류 태그 animalfolklore:magic): 마법 방어(%)로 줄인다. 갑옷 꿰뚫기는 마법 방어도 그만큼 뚫는다.
- *       플레이어 무기의 마법 피해는 방어력을 무시한다. 몹의 냉기·번개·불은 방어력도 함께 적용한다(예전 피해량 그대로).</li>
- *   <li><b>고정</b>: 줄지 않는다. 시듦(바닐라), 궁니르 +5 와 던진 궁니르 전부, 보스 즉사기(animalfolklore:true_damage).</li>
- *   <li><b>황금 속성 피해</b>: 기린검 +8. 마법 방어로만 줄고 황금 상성을 받는다.</li>
+ *   <li><b>마법</b> (피해 종류 태그 animalfolklore:magic): 마법 방어(%)로 줄인다. 갑옷 꿰뚫기는 마법 방어도 그만큼 뚫는다.</li>
+ *   <li><b>속성</b> (불·물·바람·쇠·황금): 속성 저항으로만 줄이고 상성 1.5배를 받는다. 화염·냉기·번개 같은 피해 종류와, 무기의 물리·마법 피해에 덧붙는 속성 피해.
+ *       몹의 속성 공격 가운데 원래 방어력으로 줄던 것은 방어력도 함께 적용한다(예전 피해량 그대로).</li>
+ *   <li><b>고정</b>: 줄지도 늘지도 않는다. 시듦(바닐라), 궁니르 +5 와 던진 궁니르 전부, 보스 즉사기(animalfolklore:true_damage).</li>
  * </ul>
  * 방어구의 속성치·마법 방어·독 저항, 장신구의 속성 피해 증가도 여기서 다룬다.
  */
@@ -132,16 +133,16 @@ public final class DamageRules {
 
     private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-    /** 입은 방어구의 속성치가 이 속성의 피해를 줄이는 비율: 이기는 속성은 그대로, 같은 속성은 절반 (사용자 결정 2026-12-23). */
+    /** 속성 피해를 줄이는 비율: 몹의 등급별 저항 + 입은 방어구의 속성치(이기는 속성은 그대로, 같은 속성은 절반). 음수면 더 받는다. */
     public static float elementDefense(LivingEntity e, Element attack) {
-        float n = 0.0f;
+        float n = mobResistance(e, attack);
         for (EquipmentSlot s : ARMOR) {
             Ward w = ward(e.getItemBySlot(s));
             if (w == null || w.element() == null) continue;
             if (w.element().beats(attack)) n += w.points();
             else if (w.element() == attack) n += w.points() * 0.5f;
         }
-        return n / 100.0f;
+        return Math.min(0.9f, n / 100.0f);
     }
 
     /** 독 저항 (1 이상이면 독에 걸리지 않는다). 이무기·요르문간드 갑옷은 네 벌이면 1.15. */
@@ -154,38 +155,61 @@ public final class DamageRules {
         return n / 100.0f;
     }
 
-    // ------------------------------------------------------------------ 몹의 마법 방어
+    // ------------------------------------------------------------------ 몹의 등급: 마법 방어와 속성 저항
 
-    private static final Map<String, Integer> MOBS = new HashMap<>();
+    /** 몹 하나: 마법 방어(%), 모든 속성 저항(%). */
+    private record Grade(int magic, int element) {}
 
-    private static void mobs(int percent, String... names) {
-        for (String s : names) MOBS.put(s, percent);
+    private static final Map<String, Grade> MOBS = new HashMap<>();
+    /** 등급이 없는 적(일반)의 모든 속성 저항. 바닐라 적도 같다. 적이 아닌 동물·주민과 다른 모드의 몹은 0. */
+    private static final int COMMON = -20;
+    /** 바닐라 보스는 중간보스로 친다. */
+    private static final java.util.Set<String> VANILLA_BOSSES = java.util.Set.of("ender_dragon", "wither", "warden");
+    /** 설화에 맞춘 개별 첨삭: "몹 이름" → 속성별로 등급 저항에 더하는 값(%). 아직 비어 있다. */
+    private static final Map<String, Map<Element, Integer>> ADJUST = new HashMap<>();
+
+    private static void grade(int magic, int element, String... names) {
+        for (String s : names) MOBS.put(s, new Grade(magic, element));
     }
 
     static {
         // 엘리트
-        mobs(10, "dead_captain", "gu", "nure_onna", "dokkaebi", "krampus", "wanyudo", "aswang", "bunyip", "cheonha_daejanggun", "jiha_yeojanggun", "curupira", "kui", "skoll", "hati",
+        grade(10, 0, "dead_captain", "gu", "nure_onna", "dokkaebi", "krampus", "wanyudo", "aswang", "bunyip", "cheonha_daejanggun", "jiha_yeojanggun", "curupira", "kui", "skoll", "hati",
                 "black_shuck", "centaur", "ningen", "kelpie", "nue", "troll", "werewolf", "wendigo", "qalupalik", "cockatrice", "fire_rat", "water_ghost", "salamander",
                 "svadilfari", "hel_warrior", "ganglot", "ganglati");
         // 상급 엘리트
-        mobs(20, "amarok", "minotaur", "olgoi_khorkhoi", "garm", "utturi", "baekdaek", "jeoseung_saja", "shun", "garuda", "mokele_mbembe", "roc", "wyvern", "basilisk", "umibozu",
+        grade(20, 10, "amarok", "minotaur", "olgoi_khorkhoi", "garm", "utturi", "baekdaek", "jeoseung_saja", "shun", "garuda", "mokele_mbembe", "roc", "wyvern", "basilisk", "umibozu",
                 "hrymr", "modgudr", "harpy", "bulgasari", "jangsanbeom", "draugr", "gumiho", "sleipnir");
         // 하위신수
-        mobs(30, "haetae", "kraken", "aspidochelone");
+        grade(30, 15, "haetae", "kraken", "aspidochelone");
         // 중간보스
-        mobs(40, "bifang", "luwu", "raiju", "humbaba", "hundun", "taowu", "taotie", "qiongqi", "surtr", "fenrir", "hel", "jormungandr", "fafnir", "loki", "white_tiger");
+        grade(40, 20, "bifang", "luwu", "raiju", "humbaba", "hundun", "taowu", "taotie", "qiongqi", "surtr", "fenrir", "hel", "jormungandr", "fafnir", "loki");
         // 사신수급
-        mobs(50, "vermilion_bird", "imugi", "dragon_king", "nidhogg", "thor");
-        mobs(60, "azure_dragon", "odin");
-        mobs(65, "qilin", "divine_dragon");
-        mobs(70, "black_tortoise");
+        grade(40, 35, "white_tiger");
+        grade(50, 35, "vermilion_bird", "imugi", "dragon_king", "nidhogg", "thor");
+        grade(60, 35, "azure_dragon");
+        grade(70, 35, "black_tortoise");
+        // 기린급
+        grade(60, 60, "odin");
+        grade(65, 60, "qilin", "divine_dragon");
+    }
+
+    private static float mobResistance(LivingEntity e, Element attack) {
+        if (e instanceof Player) return 0.0f;
+        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        String p = path(id);
+        int common = e instanceof net.minecraft.world.entity.monster.Enemy ? COMMON : 0;
+        if (p == null) return !id.getNamespace().equals("minecraft") ? 0 : VANILLA_BOSSES.contains(id.getPath()) ? 20 : common;
+        Grade g = MOBS.get(p);
+        return (g == null ? common : g.element()) + ADJUST.getOrDefault(p, Map.of()).getOrDefault(attack, 0);
     }
 
     /** 마법 방어 (0..1): 몹은 표, 사람은 입은 방어구의 합. */
     public static float magicDefense(LivingEntity e) {
         int n = 0;
         String p = path(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()));
-        if (p != null) n = MOBS.getOrDefault(p, 0);
+        Grade g = p == null ? null : MOBS.get(p);
+        if (g != null) n = g.magic();
         for (EquipmentSlot s : ARMOR) {
             Ward w = ward(e.getItemBySlot(s));
             if (w != null) n += w.magic();
@@ -201,9 +225,28 @@ public final class DamageRules {
         return 0.0f;
     }
 
-    /** 무기에 붙은 황금 속성 피해 (사용자 결정 2026-12-23): 마법 방어로 줄인다. */
-    public static float goldDamage(ItemStack weapon) {
-        return weapon.is(GearRegistry.QILIN_SWORD.get()) ? 8.0f : 0.0f;
+    /** 무기의 물리·마법 피해에 덧붙는 속성 피해. base 는 힘이 다 찼을 때의 물리·마법 피해(덜 찬 만큼 속성 피해도 준다), 0 이면 공격력에서 읽는다. */
+    public record Infusion(Element element, float amount, float base) {}
+
+    private static final Map<String, Infusion> INFUSED = new HashMap<>();
+
+    static {
+        INFUSED.put("qilin_staff", new Infusion(Element.GOLD, 8.0f, QilinStaff.BOLT_DAMAGE));
+        INFUSED.put("qilin_sword", new Infusion(Element.GOLD, 8.0f, 0.0f));
+        INFUSED.put("black_tortoise_hammer", new Infusion(Element.WATER, 5.0f, 0.0f));
+        INFUSED.put("imugi_spear", new Infusion(Element.WATER, 3.0f, 0.0f));
+        INFUSED.put("white_tiger_claws", new Infusion(Element.METAL, 3.0f, 0.0f));
+        INFUSED.put("luwu_claw_battleaxe", new Infusion(Element.METAL, 3.0f, 0.0f));
+        INFUSED.put("azure_dragon_staff", new Infusion(Element.WIND, 4.0f, AzureStaff.STRIKE_DAMAGE));
+        INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 3.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
+        INFUSED.put("mjolnir", new Infusion(Element.WIND, 3.0f, 0.0f));
+        INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 4.0f, 9.0f));
+        INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 2.0f, 0.0f));
+    }
+
+    private static @Nullable Infusion infusion(ItemStack weapon) {
+        String p = path(BuiltInRegistries.ITEM.getKey(weapon.getItem()));
+        return p == null ? null : INFUSED.get(p);
     }
 
     private static int level(ServerLevel level, ItemStack stack, ResourceKey<Enchantment> key) {
@@ -237,57 +280,60 @@ public final class DamageRules {
 
     // ------------------------------------------------------------------ 피해 계산
 
-    /** 방어력을 거친 뒤 더할 고정 피해 (같은 피해의 들어옴 → 깎임 사이에만 쓴다). */
-    private static @Nullable DamageSource fixedSource;
-    private static @Nullable LivingEntity fixedVictim;
-    private static float fixedAmount;
+    /** 방어력을 거친 뒤 더할 고정 피해와 속성 피해 (같은 피해의 들어옴 → 깎임 사이에만 쓴다). */
+    private static @Nullable DamageSource extraSource;
+    private static @Nullable LivingEntity extraVictim;
+    private static float extraAmount;
+
+    /** 속성 피해 하나가 이 상대에게 들어가는 양: 장신구 +5% · 상성 1.5배 · 속성 저항. */
+    private static float elemental(ServerLevel level, LivingEntity victim, @Nullable LivingEntity by, Element attack, float amount) {
+        if (by instanceof Player p) amount *= 1.0f + accessoryPower(p, attack);
+        Element target = ElementCycle.of(victim);
+        if (by != null && target != null && attack.beats(target)) {
+            amount *= ElementCycle.BONUS;
+            level.sendParticles(ElementCycle.particle(attack), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
+                    10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
+        }
+        return amount * (1.0f - elementDefense(victim, attack));
+    }
 
     static void onIncoming(LivingIncomingDamageEvent event, ServerLevel level) {
-        fixedSource = null;
+        extraSource = null;
         LivingEntity victim = event.getEntity();
         DamageSource source = event.getSource();
         float amount = event.getAmount();
-        if (amount <= 0.0f || source.is(TRUE_DAMAGE)) return;
-        if (source.is(GUNGNIR_THROW)) {   // 전부 고정 피해: 상성만 받는다
-            Element target = ElementCycle.of(victim);
-            if (target != null && Element.GOLD.beats(target)) event.setAmount(amount * ElementCycle.BONUS);
+        if (amount <= 0.0f || source.is(TRUE_DAMAGE) || source.is(GUNGNIR_THROW)) return;
+        LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
+        Element element = ElementCycle.of(source);
+        if (element != null) {   // 화염·냉기·번개 …: 속성 피해
+            event.setAmount(elemental(level, victim, by, element, amount));
             return;
         }
         boolean magic = source.is(MAGIC);
-        LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
+        boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE);
         ItemStack weapon = source.getWeaponItem();
-        if ((weapon == null || weapon.isEmpty()) && by instanceof Player && (source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING))) weapon = by.getMainHandItem();
+        if ((weapon == null || weapon.isEmpty()) && by instanceof Player && staff) weapon = by.getMainHandItem();
         if (weapon != null && weapon.isEmpty()) weapon = null;
 
         // 갑옷 꿰뚫기: 상대 방어력·마법 방어가 줄여 주는 몫을 단계마다 3% 무시 (X = 30%)
         int pierce = weapon != null && by != null ? level(level, weapon, GearRegistry.ARMOR_PIERCE) : 0;
         float keep = Math.max(0.7f, 1.0f - 0.03f * pierce);
 
-        // 고정 피해와 황금 속성 피해: 덜 휘두른 힘이나 보스의 막는 자세에서는 그만큼 준다
-        float fixed = 0.0f;
-        if (by != null && weapon != null && !magic && source.getDirectEntity() == by) {
-            float f = fixedDamage(weapon), gold = goldDamage(weapon);
-            if (gold > 0.0f) f += gold * (1.0f - magicDefense(victim) * keep) * (1.0f - elementDefense(victim, Element.GOLD));
-            if (f > 0.0f) {
-                float full = (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim);
-                fixed = f * Math.min(1.0f, amount / Math.max(1.0f, full));
+        // 무기에 덧붙은 고정 피해와 속성 피해: 덜 휘두른 힘이나 보스의 막는 자세에서는 그만큼 준다
+        float extra = 0.0f;
+        boolean melee = by != null && source.getDirectEntity() == by
+                && (source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK) || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO));
+        boolean arrow = source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+        if (by != null && weapon != null && (melee || staff || arrow)) {
+            float fixed = melee ? fixedDamage(weapon) : 0.0f;
+            Infusion in = infusion(weapon);
+            if (in != null && (in.base() == 0.0f) != melee) in = null;   // 활로 때리기, 창을 든 채 쏜 화살 등은 뺀다
+            if (fixed > 0.0f || in != null) {
+                float full = melee ? (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim) : in.base();
+                float ratio = Math.min(1.0f, amount / Math.max(1.0f, full));
+                extra = fixed * ratio + (in == null ? 0.0f : elemental(level, victim, by, in.element(), in.amount() * ratio));
             }
         }
-
-        // 속성: 상성 1.5배 · 장신구 +5% · 방어구 속성치
-        Element attack = ElementCycle.of(source, weapon);
-        if (attack != null && by != null) {
-            if (by instanceof Player p) amount *= 1.0f + accessoryPower(p, attack);
-            Element target = ElementCycle.of(victim);
-            if (target != null && attack.beats(target)) {
-                amount *= ElementCycle.BONUS;
-                fixed *= ElementCycle.BONUS;
-                level.sendParticles(ElementCycle.particle(attack), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
-                        10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
-            }
-        }
-        Element hurting = attack != null ? attack : by != null && !(by instanceof Player) ? ElementCycle.of(by) : null;   // 속성 몹의 맨몸 공격은 그 몹의 속성
-        if (hurting != null) amount *= 1.0f - elementDefense(victim, hurting);
 
         if (magic) {
             amount *= 1.0f - magicDefense(victim) * keep;
@@ -305,10 +351,10 @@ public final class DamageRules {
             amount *= 1.0f - r;
         }
         event.setAmount(amount);
-        if (fixed > 0.0f) {
-            fixedSource = source;
-            fixedVictim = victim;
-            fixedAmount = fixed;
+        if (extra > 0.0f) {
+            extraSource = source;
+            extraVictim = victim;
+            extraAmount = extra;
         }
     }
 
@@ -318,12 +364,12 @@ public final class DamageRules {
         return Math.min(20.0f, Math.max(armor * 0.2f, armor - damage / (2.0f + tough / 4.0f))) / 25.0f;
     }
 
-    /** 고정 피해를 방어력·보호 마법부여를 거친 뒤에 더한다. */
+    /** 고정 피해와 속성 피해를 방어력·보호 마법부여를 거친 뒤에 더한다. */
     public static void onDamage(LivingDamageEvent.Pre event) {
-        if (fixedSource == null || fixedSource != event.getSource() || fixedVictim != event.getEntity()) return;
-        event.setNewDamage(event.getNewDamage() + fixedAmount);
-        fixedSource = null;
-        fixedVictim = null;
+        if (extraSource == null || extraSource != event.getSource() || extraVictim != event.getEntity()) return;
+        event.setNewDamage(event.getNewDamage() + extraAmount);
+        extraSource = null;
+        extraVictim = null;
     }
 
     // ------------------------------------------------------------------ 설명 줄
@@ -342,12 +388,10 @@ public final class DamageRules {
         };
     }
 
-    /** 장비 설명 끝에 붙는 줄: 무기 속성·마법/고정 피해, 방어구 속성치·마법 방어·독 저항. */
+    /** 장비 설명 끝에 붙는 줄: 무기의 마법·고정·속성 피해, 방어구 속성치·마법 방어·독 저항. */
     public static void tooltip(ItemStack stack, Consumer<Component> out) {
-        Element e = ElementCycle.of(stack);
-        if (e != null) out.accept(Component.translatable("tooltip.animalfolklore.element.weapon", name(e)).withStyle(color(e)));
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        int magic = "qilin_staff".equals(p) ? 30 : "azure_dragon_staff".equals(p) ? 12 : "thunder_orb_wand".equals(p) ? 9 : "frozen_war_mace".equals(p) ? 5 : "laevateinn".equals(p) ? 2 : 0;
+        int magic = "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : 0;
         if (magic > 0) out.accept(Component.translatable("tooltip.animalfolklore.damage.magic", magic).withStyle(ChatFormatting.LIGHT_PURPLE));
         float fixed = fixedDamage(stack);
         if (fixed > 0.0f) out.accept(Component.translatable("tooltip.animalfolklore.damage.true", (int) fixed).withStyle(ChatFormatting.WHITE));
@@ -359,8 +403,10 @@ public final class DamageRules {
             default -> null;
         };
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
-        float gold = goldDamage(stack);
-        if (gold > 0.0f) out.accept(Component.translatable("tooltip.animalfolklore.damage.gold", (int) gold).withStyle(ChatFormatting.GOLD));
+        Infusion in = infusion(stack);
+        if (in == null && "frozen_war_mace".equals(p)) in = new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
+        if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 2.0f, 0.0f);
+        if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));
         Ward w = ward(stack);
         if (w == null) return;
         if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));

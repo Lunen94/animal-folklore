@@ -114,7 +114,7 @@ public final class NorseRegistry {
                 .build();
     }
     public static final DeferredItem<NorseItems.Mjolnir> MJOLNIR = ModItems.ITEMS.registerItem("mjolnir", p -> new NorseItems.Mjolnir(p.stacksTo(1).durability(2500).fireResistant()
-            .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("mjolnir", 13, -3.0))));
+            .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("mjolnir", 11, -3.0))));
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<GungnirProjectile>> GUNGNIR_THROWN =
             com.example.animalfolklore.registry.ModEntities.ENTITY_TYPES.register("gungnir_thrown", () -> net.minecraft.world.entity.EntityType.Builder.<GungnirProjectile>of(GungnirProjectile::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(0.4f, 0.4f).clientTrackingRange(8).updateInterval(1)

@@ -4,25 +4,12 @@
     "minecraft:magic",
     "minecraft:indirect_magic",
     "minecraft:dragon_breath",
-    "minecraft:on_fire",
-    "minecraft:freeze",
     {
       "id": "neoforge:poison",
       "required": false
     },
-    "animalfolklore:vermilion_heat",
-    "animalfolklore:black_tortoise_frost",
-    "animalfolklore:azure_dragon_storm",
-    "animalfolklore:qilin_frost",
-    "animalfolklore:qilin_thunder",
-    "animalfolklore:frost",
-    "animalfolklore:frost_blade",
-    "animalfolklore:bifang_fire",
-    "animalfolklore:bifang_fan_vortex",
-    "animalfolklore:thunder_orb",
-    "animalfolklore:harpy_gale",
     "animalfolklore:qilin_energy",
     "animalfolklore:azure_lightning",
-    "animalfolklore:laevateinn_fire"
+    "animalfolklore:thunder_orb"
   ]
 }

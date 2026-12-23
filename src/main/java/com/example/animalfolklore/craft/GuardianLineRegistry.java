@@ -114,7 +114,7 @@ public final class GuardianLineRegistry {
     /** 지옥불꽃 창: 피해 8, 공격 속도 1.2, 사거리 +1. 찌르는 동작. 맞으면 5초 불. */
     public static final double SPEAR_REACH = 1.0;
     public static final DeferredItem<TooltipItem> HELLFIRE_SPEAR = ModItems.ITEMS.registerItem("hellfire_spear", p -> new TooltipItem(p, "hellfire_spear", 2),
-            p -> weapon(p, "hellfire_spear", ToolMaterial.DIAMOND, 8.0, 1.2, SPEAR_REACH).fireResistant().rarity(Rarity.RARE)
+            p -> weapon(p, "hellfire_spear", ToolMaterial.DIAMOND, 7.0, 1.2, SPEAR_REACH).fireResistant().rarity(Rarity.RARE)
                     .component(DataComponents.SWING_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 10)));
     /** 검은 비단 채찍: 피해 4, 공격 속도 2.0 (빠름), 사거리 창 + 0.5. 맞으면 실명 3초 · 느려짐 5초. */
     public static final DeferredItem<TooltipItem> BLACK_SILK_WHIP = ModItems.ITEMS.registerItem("black_silk_whip", p -> new TooltipItem(p, "black_silk_whip", 2),
@@ -125,7 +125,7 @@ public final class GuardianLineRegistry {
             p -> weapon(p, "amarok_claw_gloves", ToolMaterial.DIAMOND, 6.0, 1.6, 0.0).rarity(Rarity.RARE));
     /** 육오의 발톱 전투도끼: 피해 13, 공격 속도 0.8. 25% 출혈 5초. 우클릭 산군의 노기 (60초에 한 번). */
     public static final DeferredItem<LuwuAxeItem> LUWU_CLAW_AXE = ModItems.ITEMS.registerItem("luwu_claw_battleaxe", LuwuAxeItem::new,
-            p -> weapon(p, "luwu_claw_battleaxe", ToolMaterial.DIAMOND, 13.0, 0.8, 0.0).rarity(Rarity.EPIC)
+            p -> weapon(p, "luwu_claw_battleaxe", ToolMaterial.DIAMOND, 11.0, 0.8, 0.0).rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new SwingAnimation(SwingAnimationType.WHACK, 14)));
     /** 필방의 불깃 부채: 내구도 400, 필방의 불깃으로 고친다. 공격 속도 1.0. */
     public static final DeferredItem<BifangFanItem> BIFANG_FAN = ModItems.ITEMS.registerItem("bifang_flame_fan", BifangFanItem::new,

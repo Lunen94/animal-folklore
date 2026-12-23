@@ -9,16 +9,14 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
  * 속성 상성 (사용자 결정 2026-12-23): 불 &lt; 물 &lt; 바람 &lt; 쇠 &lt; 불, 그리고 넷 다 &lt; 금(황금). 이기는 속성으로 때리면 피해 1.5배, 지는 속성은 그대로.
  * <ul>
  *   <li>상대 속성: 몹 태그 animalfolklore:element/&lt;속성&gt;.</li>
- *   <li>때리는 속성: 피해 종류 태그(불·냉기·번개·출혈 …)가 먼저, 없으면 든 무기의 아이템 태그. 입은 방어구는 때리는 속성을 주지 않는다.</li>
- *   <li>막는 속성: 방어구의 속성치 ({@link DamageRules}). 물 속성치가 오르면 불 피해가 준다.</li>
+ *   <li>상성은 <b>속성 피해</b>에만 붙는다: 피해 종류 태그 animalfolklore:element/&lt;속성&gt; (화염·냉기·번개 …)와 무기에 덧붙은 속성 피해 ({@link DamageRules}).</li>
+ *   <li>막는 속성: 몹은 등급별 속성 저항, 사람은 방어구의 속성치. 물 속성치가 오르면 불 피해가 준다.</li>
  * </ul>
  */
 public final class ElementCycle {
@@ -27,7 +25,6 @@ public final class ElementCycle {
     public enum Element {
         FIRE, WATER, WIND, METAL, GOLD;
 
-        final TagKey<Item> items = TagKey.create(Registries.ITEM, AnimalFolklore.id("element/" + key()));
         final TagKey<EntityType<?>> mobs = TagKey.create(Registries.ENTITY_TYPE, AnimalFolklore.id("element/" + key()));
         final TagKey<DamageType> damage = TagKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("element/" + key()));
 
@@ -54,15 +51,11 @@ public final class ElementCycle {
         return null;
     }
 
-    static @Nullable Element of(ItemStack stack) {
-        for (Element e : Element.values()) if (stack.is(e.items)) return e;
-        return null;
-    }
-
-    /** 이 피해의 속성: 피해 종류 → 든 무기. */
-    static @Nullable Element of(DamageSource source, @Nullable ItemStack weapon) {
+    /** 이 피해가 속성 피해이면 그 속성. 마법으로 정한 피해는 속성이 없다. */
+    static @Nullable Element of(DamageSource source) {
+        if (source.is(DamageRules.MAGIC)) return null;
         for (Element e : Element.values()) if (source.is(e.damage)) return e;
-        return weapon == null ? null : of(weapon);
+        return null;
     }
 
     static ParticleOptions particle(Element e) {

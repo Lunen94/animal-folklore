@@ -63,8 +63,8 @@ public final class MythicGear {
                         .fireResistant().rarity(rarity).component(DataComponents.SWING_ANIMATION, swing));
     }
 
-    /** 이무기 창: 피해 12, 공격 속도 1.2, 사거리 +1, 찌르기. 독은 독니검과 같다 (ImugiGearEvents). */
-    public static final DeferredItem<TooltipItem> IMUGI_SPEAR = weapon("imugi_spear", ImugiRegistry.IMUGI_TOOL, 12.0, 1.2, 1.0, Rarity.EPIC,
+    /** 이무기 창: 피해 10 + 물 3, 공격 속도 1.2, 사거리 +1, 찌르기. 독은 독니검과 같다 (ImugiGearEvents). */
+    public static final DeferredItem<TooltipItem> IMUGI_SPEAR = weapon("imugi_spear", ImugiRegistry.IMUGI_TOOL, 10.0, 1.2, 1.0, Rarity.EPIC,
             new SwingAnimation(SwingAnimationType.STAB, 10));
 
     public static final DeferredHolder<MobEffect, FrostBerserkEffect> FROST_BERSERK = ModEffects.EFFECTS.register("frost_berserk", FrostBerserkEffect::new);

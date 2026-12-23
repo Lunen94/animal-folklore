@@ -30,9 +30,9 @@ public final class AzureStaff {
 
     public static final double STRIKE_RANGE = 36.0;
     public static final double STRIKE_RADIUS = 2.5;
-    public static final float STRIKE_DAMAGE = 12.0f;
+    public static final float STRIKE_DAMAGE = 9.0f;
     public static final double BREATH_RANGE = 14.0;
-    public static final float BREATH_DAMAGE = 6.0f;   // 0.5초마다
+    public static final float BREATH_DAMAGE = 4.5f;   // 0.5초마다
     public static final int BREATH_TICKS = 60, BREATH_INTERVAL = 10, BREATH_COOLDOWN = 240;
     public static final int DUST_BLUE = 0x2F6CFF, DUST_CYAN = 0x5FE8FF;
 

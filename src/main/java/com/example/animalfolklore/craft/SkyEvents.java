@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class SkyEvents {
     private static final Identifier NECKLACE_KB = AnimalFolklore.id("thunder_orb_necklace_kb");
     public static final double SWING_RANGE = 16.0, NOVA_RANGE = 10.0;
-    public static final float SWING_DAMAGE = 9.0f, NOVA_DAMAGE = 6.0f;
+    public static final float SWING_DAMAGE = 6.0f, NOVA_DAMAGE = 4.0f;
 
     private SkyEvents() {}
 

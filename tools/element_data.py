@@ -10,7 +10,7 @@ def add(p, *v):
 def remove(p, *v):
     o = json.load(open(D + p + ".json")); o["values"] = [x for x in o["values"] if x not in [q(y) for y in v]]; w(p + ".json", o)
 for k in ("entity_type", "item"):
-    for e in ("earth", "wood"):
+    for e in ("earth", "wood") if k == "entity_type" else ("earth", "wood", "fire", "water", "wind", "metal", "gold"):
         f = D + f"animalfolklore/tags/{k}/element/{e}.json"
         if os.path.exists(f): os.remove(f)
 M, I, T = "animalfolklore/tags/entity_type/element/", "animalfolklore/tags/item/element/", "animalfolklore/tags/damage_type/"
@@ -19,19 +19,12 @@ tag(M + "water", "black_tortoise", "dragon_king", "draugr", "water_ghost", "imug
 tag(M + "wind", "azure_dragon", "raiju", "harpy", "thor", "nidhogg", "roc", "garuda", "wyvern")
 tag(M + "metal", "white_tiger", "bulgasari", "jangsanbeom", "luwu", "fenrir", "kamaitachi")
 tag(M + "gold", "qilin", "odin", "divine_dragon")
-tag(I + "fire", "vermilion_bow", "hellfire_spear", "bifang_flame_fan", "laevateinn")
-tag(I + "water", "black_tortoise_hammer", "imugi_spear", "frozen_war_mace", "qalupalik_nail_sword")
-tag(I + "wind", "azure_dragon_staff", "thunder_orb_wand", "celestial_bow", "mjolnir")
-tag(I + "metal", "white_tiger_claws", "luwu_claw_battleaxe")
-tag(I + "gold", "qilin_sword", "qilin_staff", "gungnir")
 tag(T + "element/fire", "#minecraft:is_fire")
 tag(T + "element/water", "#minecraft:is_freezing", "drowning_grip")
 tag(T + "element/wind", "#minecraft:is_lightning", "harpy_gale")
-tag(T + "element/metal", "bleeding", "white_tiger_gale")
-tag(T + "element/gold", "qilin_energy")
-tag(T + "magic", "minecraft:magic", "minecraft:indirect_magic", "minecraft:dragon_breath", "minecraft:on_fire", "minecraft:freeze", {"id": "neoforge:poison", "required": False},
-    "vermilion_heat", "black_tortoise_frost", "azure_dragon_storm", "qilin_frost", "qilin_thunder", "frost", "frost_blade", "bifang_fire", "bifang_fan_vortex", "thunder_orb", "harpy_gale",
-    "qilin_energy", "azure_lightning", "laevateinn_fire")
+tag(T + "element/metal", "white_tiger_gale")
+tag(T + "element/gold")
+tag(T + "magic", "minecraft:magic", "minecraft:indirect_magic", "minecraft:dragon_breath", {"id": "neoforge:poison", "required": False}, "qilin_energy", "azure_lightning", "thunder_orb")
 dt = lambda n, **k: w(f"animalfolklore/damage_type/{n}.json", {"message_id": f"animalfolklore.{n}", "scaling": "never", "exhaustion": 0.1, **k})
 dt("true_damage"); dt("qilin_energy"); dt("azure_lightning"); dt("gungnir_throw"); dt("laevateinn_fire", effects="burning")
 V = "minecraft/tags/damage_type/"
@@ -57,7 +50,7 @@ tag("animalfolklore/tags/item/repairs_jormungandr_armor", "jormungandr_scale"); 
 # 말
 ko = {
  "element.animalfolklore.fire": "불", "element.animalfolklore.water": "물", "element.animalfolklore.wind": "바람", "element.animalfolklore.metal": "쇠", "element.animalfolklore.gold": "황금",
- "tooltip.animalfolklore.element.weapon": "%s 속성", "tooltip.animalfolklore.damage.magic": "마법 피해 %s", "tooltip.animalfolklore.damage.true": "고정 피해 +%s",
+ "tooltip.animalfolklore.damage.element": "%s 속성 피해 +%s", "tooltip.animalfolklore.damage.magic": "마법 피해 %s", "tooltip.animalfolklore.damage.true": "고정 피해 +%s",
  "tooltip.animalfolklore.element.armor.fire": "불 속성 +%1$s (쇠 피해 -%1$s%%, 불 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.water": "물 속성 +%1$s (불 피해 -%1$s%%, 물 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.wind": "바람 속성 +%1$s (물 피해 -%1$s%%, 바람 피해 -%2$s%%)",
  "tooltip.animalfolklore.element.armor.metal": "쇠 속성 +%1$s (바람 피해 -%1$s%%, 쇠 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.gold": "황금 속성 +%1$s (불·물·바람·쇠 피해 -%1$s%%, 황금 피해 -%2$s%%)",
  "tooltip.animalfolklore.magic_defense": "마법 방어 +%s%%", "tooltip.animalfolklore.poison_resistance": "독 저항 +%s%%",
@@ -74,7 +67,7 @@ ko = {
  "death.attack.animalfolklore.qilin_energy": "%1$s이(가) 기린의 기운에 맞았다", "death.attack.animalfolklore.qilin_energy.player": "%1$s이(가) %2$s의 기린의 기운에 맞았다",
  "death.attack.animalfolklore.azure_lightning": "%1$s이(가) 청룡의 벼락에 맞았다", "death.attack.animalfolklore.azure_lightning.player": "%1$s이(가) %2$s이(가) 부른 벼락에 맞았다",
  "death.attack.animalfolklore.laevateinn_fire": "%1$s이(가) 레바테인의 불에 탔다", "death.attack.animalfolklore.laevateinn_fire.player": "%1$s이(가) %2$s의 레바테인에 탔다",
- "tooltip.animalfolklore.qilin_sword.0": "벨 때마다 40% 확률로 두 가지 기운", "tooltip.animalfolklore.gungnir.0": "우클릭: 창을 던진다. 고정 피해 15, 맞히면 손으로 돌아온다", "tooltip.animalfolklore.gungnir.2": "검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3", "tooltip.animalfolklore.damage.gold": "황금 속성 피해 +%s", "entity.animalfolklore.gungnir_thrown": "궁니르", "death.attack.animalfolklore.gungnir_throw": "%1$s이(가) 궁니르에 꿰뚫렸다", "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다",
+ "tooltip.animalfolklore.qilin_sword.0": "벨 때마다 40% 확률로 두 가지 기운", "tooltip.animalfolklore.gungnir.0": "우클릭: 창을 던진다. 고정 피해 15, 맞히면 손으로 돌아온다", "tooltip.animalfolklore.gungnir.2": "검 마법부여와 찌르기가 붙는다 · 마법부여 최대 단계 +3", "entity.animalfolklore.gungnir_thrown": "궁니르", "death.attack.animalfolklore.gungnir_throw": "%1$s이(가) 궁니르에 꿰뚫렸다", "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다",
  "tooltip.animalfolklore.qilin_staff.1": "좌클릭: 휘두를 때마다 옥에서 금빛·옥빛 기린의 기운이 약 16칸 날아간다",
  "tooltip.animalfolklore.black_tortoise_helmet.1": "현무의 혹한·냉기 피해 완전 차단", "tooltip.animalfolklore.vermilion_chestplate.1": "주작의 열기 완전 차단, 불 피해 -50%", "tooltip.animalfolklore.element.accessory": "주는 %s 피해 +5%%",
  "tooltip.animalfolklore.qilin_helmet.2": "기린 네 벌: 사방신의 오라를 모두 막는다",
@@ -82,7 +75,7 @@ ko = {
 }
 en = {
  "element.animalfolklore.fire": "Fire", "element.animalfolklore.water": "Water", "element.animalfolklore.wind": "Wind", "element.animalfolklore.metal": "Metal", "element.animalfolklore.gold": "Gold",
- "tooltip.animalfolklore.element.weapon": "%s element", "tooltip.animalfolklore.damage.magic": "Magic damage %s", "tooltip.animalfolklore.damage.true": "True damage +%s",
+ "tooltip.animalfolklore.damage.element": "%s damage +%s", "tooltip.animalfolklore.damage.magic": "Magic damage %s", "tooltip.animalfolklore.damage.true": "True damage +%s",
  "tooltip.animalfolklore.element.armor.fire": "Fire +%1$s (metal damage -%1$s%%, fire damage -%2$s%%)", "tooltip.animalfolklore.element.armor.water": "Water +%1$s (fire damage -%1$s%%, water damage -%2$s%%)", "tooltip.animalfolklore.element.armor.wind": "Wind +%1$s (water damage -%1$s%%, wind damage -%2$s%%)",
  "tooltip.animalfolklore.element.armor.metal": "Metal +%1$s (wind damage -%1$s%%, metal damage -%2$s%%)", "tooltip.animalfolklore.element.armor.gold": "Gold +%1$s (fire, water, wind and metal damage -%1$s%%, gold damage -%2$s%%)",
  "tooltip.animalfolklore.magic_defense": "Magic defense +%s%%", "tooltip.animalfolklore.poison_resistance": "Poison resistance +%s%%",
@@ -99,15 +92,29 @@ en = {
  "death.attack.animalfolklore.qilin_energy": "%1$s was struck by Qilin energy", "death.attack.animalfolklore.qilin_energy.player": "%1$s was struck by %2$s's Qilin energy",
  "death.attack.animalfolklore.azure_lightning": "%1$s was struck by the Azure Dragon's bolt", "death.attack.animalfolklore.azure_lightning.player": "%1$s was struck by a bolt called by %2$s",
  "death.attack.animalfolklore.laevateinn_fire": "%1$s was burned by Laevateinn", "death.attack.animalfolklore.laevateinn_fire.player": "%1$s was burned by %2$s's Laevateinn",
- "tooltip.animalfolklore.qilin_sword.0": "40% chance per hit for two random energies", "tooltip.animalfolklore.gungnir.0": "Right-click: throw it for 15 true damage; it returns to your hand", "tooltip.animalfolklore.gungnir.2": "Takes sword enchantments and Impaling · max enchantment level +3", "tooltip.animalfolklore.damage.gold": "Gold elemental damage +%s", "entity.animalfolklore.gungnir_thrown": "Gungnir", "death.attack.animalfolklore.gungnir_throw": "%1$s was impaled by Gungnir", "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s",
+ "tooltip.animalfolklore.qilin_sword.0": "40% chance per hit for two random energies", "tooltip.animalfolklore.gungnir.0": "Right-click: throw it for 15 true damage; it returns to your hand", "tooltip.animalfolklore.gungnir.2": "Takes sword enchantments and Impaling · max enchantment level +3", "entity.animalfolklore.gungnir_thrown": "Gungnir", "death.attack.animalfolklore.gungnir_throw": "%1$s was impaled by Gungnir", "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s",
  "tooltip.animalfolklore.qilin_staff.1": "Left-click: each swing sends golden and jade Qilin energy about 16 blocks",
  "tooltip.animalfolklore.black_tortoise_helmet.1": "Blocks the Black Tortoise's frost and cold damage", "tooltip.animalfolklore.vermilion_chestplate.1": "Blocks the Vermilion Bird's heat, fire damage -50%", "tooltip.animalfolklore.element.accessory": "%s damage dealt +5%%",
  "tooltip.animalfolklore.qilin_helmet.2": "Full Qilin set: blocks all four guardians' auras",
  "tooltip.animalfolklore.imugi_chestplate.0": "Full set: immune to poison",
 }
+NUM = [((k, a), b) for k, a, b in (
+ ("tooltip.animalfolklore.black_tortoise_hammer.0", "피해 16", "피해 14 + 물 5"), ("tooltip.animalfolklore.white_tiger_claws.0", "피해 9", "피해 7 + 쇠 3"),
+ ("tooltip.animalfolklore.azure_dragon_staff.1", "번개 피해 12", "마법 피해 9 + 바람 4"), ("tooltip.animalfolklore.azure_dragon_staff.2", "0.5초마다 피해 6", "0.5초마다 마법 4.5 + 바람 2"),
+ ("tooltip.animalfolklore.thunder_orb_wand.0", "피해 9", "마법 6 + 바람 3"), ("tooltip.animalfolklore.thunder_orb_wand.1", "피해 6", "마법 4 + 바람 2"),
+ ("tooltip.animalfolklore.imugi_spear.0", "피해 12", "피해 10 + 물 3"), ("jei.animalfolklore.info.imugi_spear.0", "피해 12", "피해 10 + 물 3"), ("tooltip.animalfolklore.qilin_staff.2", "피해 50", "마법 42 + 황금 8"))]
+NUM_EN = [((k, a), b) for k, a, b in (
+ ("tooltip.animalfolklore.black_tortoise_hammer.0", "16 damage", "14 + 5 water damage"), ("tooltip.animalfolklore.white_tiger_claws.0", "9 damage", "7 + 3 metal damage"),
+ ("tooltip.animalfolklore.azure_dragon_staff.1", "12 lightning damage", "9 magic + 4 wind damage"), ("tooltip.animalfolklore.azure_dragon_staff.2", "6 damage every", "4.5 magic + 2 wind damage every"),
+ ("tooltip.animalfolklore.thunder_orb_wand.0", "(9 damage)", "(6 magic + 3 wind damage)"), ("tooltip.animalfolklore.thunder_orb_wand.1", "(6 damage", "(4 magic + 2 wind damage"),
+ ("tooltip.animalfolklore.imugi_spear.0", "12 damage", "10 + 3 water damage"), ("jei.animalfolklore.info.imugi_spear.0", "12 damage", "10 + 3 water damage"), ("tooltip.animalfolklore.qilin_staff.2", "50 damage", "42 magic + 8 gold damage"))]
 for lang, d in (("ko_kr", ko), ("en_us", en)):
     f = R + f"/assets/animalfolklore/lang/{lang}.json"; L = json.load(open(f, encoding="utf-8")); K = lang == "ko_kr"
     L.update(d)
+    for old in ("tooltip.animalfolklore.element.weapon", "tooltip.animalfolklore.damage.gold"): L.pop(old, None)
+    for a, b in (NUM if K else NUM_EN):   # 무기 수치가 적힌 설명
+        for k, v in L.items():
+            if k.startswith(a[0]) and a[1] in v: L[k] = v.replace(a[1], b)
     for p in ("helmet", "chestplate", "winged_chestplate", "leggings", "boots"):
         L[f"tooltip.animalfolklore.qilin_{p}.1"] = "마법부여 최대 단계 +3" if K else "Max enchantment level +3"; L[f"tooltip.animalfolklore.qilin_{p}.2"] = d["tooltip.animalfolklore.qilin_helmet.2"]
     for p in ("helmet", "chestplate", "leggings", "boots"): L[f"tooltip.animalfolklore.frozen_orichalcum_{p}.0"] = "받는 냉기 피해 -15%" if K else "Cold damage taken -15%"
