@@ -131,12 +131,14 @@ public final class DamageRules {
 
     private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-    /** 입은 방어구의 속성치가 이 속성의 피해를 줄이는 비율. */
+    /** 입은 방어구의 속성치가 이 속성의 피해를 줄이는 비율: 이기는 속성은 그대로, 같은 속성은 절반 (사용자 결정 2026-12-23). */
     public static float elementDefense(LivingEntity e, Element attack) {
-        int n = 0;
+        float n = 0.0f;
         for (EquipmentSlot s : ARMOR) {
             Ward w = ward(e.getItemBySlot(s));
-            if (w != null && w.element() != null && w.element().beats(attack)) n += w.points();
+            if (w == null || w.element() == null) continue;
+            if (w.element().beats(attack)) n += w.points();
+            else if (w.element() == attack) n += w.points() * 0.5f;
         }
         return n / 100.0f;
     }
@@ -348,7 +350,7 @@ public final class DamageRules {
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
         Ward w = ward(stack);
         if (w == null) return;
-        if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points()).withStyle(color(w.element())));
+        if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));
         if (w.magic() > 0) out.accept(Component.translatable("tooltip.animalfolklore.magic_defense", w.magic()).withStyle(ChatFormatting.LIGHT_PURPLE));
         if (w.poison() > 0) out.accept(Component.translatable("tooltip.animalfolklore.poison_resistance", w.poison()).withStyle(ChatFormatting.DARK_GREEN));
     }

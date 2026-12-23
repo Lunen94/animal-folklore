@@ -58,8 +58,8 @@ tag("animalfolklore/tags/item/repairs_jormungandr_armor", "jormungandr_scale"); 
 ko = {
  "element.animalfolklore.fire": "불", "element.animalfolklore.water": "물", "element.animalfolklore.wind": "바람", "element.animalfolklore.metal": "쇠", "element.animalfolklore.gold": "황금",
  "tooltip.animalfolklore.element.weapon": "%s 속성", "tooltip.animalfolklore.damage.magic": "마법 피해 %s", "tooltip.animalfolklore.damage.true": "고정 피해 +%s",
- "tooltip.animalfolklore.element.armor.fire": "불 속성 +%1$s (쇠 피해 -%1$s%%)", "tooltip.animalfolklore.element.armor.water": "물 속성 +%1$s (불 피해 -%1$s%%)", "tooltip.animalfolklore.element.armor.wind": "바람 속성 +%1$s (물 피해 -%1$s%%)",
- "tooltip.animalfolklore.element.armor.metal": "쇠 속성 +%1$s (바람 피해 -%1$s%%)", "tooltip.animalfolklore.element.armor.gold": "황금 속성 +%1$s (불·물·바람·쇠 피해 -%1$s%%)",
+ "tooltip.animalfolklore.element.armor.fire": "불 속성 +%1$s (쇠 피해 -%1$s%%, 불 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.water": "물 속성 +%1$s (불 피해 -%1$s%%, 물 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.wind": "바람 속성 +%1$s (물 피해 -%1$s%%, 바람 피해 -%2$s%%)",
+ "tooltip.animalfolklore.element.armor.metal": "쇠 속성 +%1$s (바람 피해 -%1$s%%, 쇠 피해 -%2$s%%)", "tooltip.animalfolklore.element.armor.gold": "황금 속성 +%1$s (불·물·바람·쇠 피해 -%1$s%%, 황금 피해 -%2$s%%)",
  "tooltip.animalfolklore.magic_defense": "마법 방어 +%s%%", "tooltip.animalfolklore.poison_resistance": "독 저항 +%s%%",
  "item.animalfolklore.jormungandr_venom_scale": "요르문간드의 맹독비늘", "tooltip.animalfolklore.jormungandr_venom_scale.0": "네더라이트 방어구와 대장장이 작업대에서 합치면 요르문간드의 맹독갑옷이 된다",
  "item.animalfolklore.surtr_ember": "수르트의 불꽃조각", "tooltip.animalfolklore.surtr_ember.0": "네더라이트 검과 대장장이 작업대에서 합치면 레바테인이 된다",
@@ -83,8 +83,8 @@ ko = {
 en = {
  "element.animalfolklore.fire": "Fire", "element.animalfolklore.water": "Water", "element.animalfolklore.wind": "Wind", "element.animalfolklore.metal": "Metal", "element.animalfolklore.gold": "Gold",
  "tooltip.animalfolklore.element.weapon": "%s element", "tooltip.animalfolklore.damage.magic": "Magic damage %s", "tooltip.animalfolklore.damage.true": "True damage +%s",
- "tooltip.animalfolklore.element.armor.fire": "Fire +%1$s (metal damage -%1$s%%)", "tooltip.animalfolklore.element.armor.water": "Water +%1$s (fire damage -%1$s%%)", "tooltip.animalfolklore.element.armor.wind": "Wind +%1$s (water damage -%1$s%%)",
- "tooltip.animalfolklore.element.armor.metal": "Metal +%1$s (wind damage -%1$s%%)", "tooltip.animalfolklore.element.armor.gold": "Gold +%1$s (fire, water, wind and metal damage -%1$s%%)",
+ "tooltip.animalfolklore.element.armor.fire": "Fire +%1$s (metal damage -%1$s%%, fire damage -%2$s%%)", "tooltip.animalfolklore.element.armor.water": "Water +%1$s (fire damage -%1$s%%, water damage -%2$s%%)", "tooltip.animalfolklore.element.armor.wind": "Wind +%1$s (water damage -%1$s%%, wind damage -%2$s%%)",
+ "tooltip.animalfolklore.element.armor.metal": "Metal +%1$s (wind damage -%1$s%%, metal damage -%2$s%%)", "tooltip.animalfolklore.element.armor.gold": "Gold +%1$s (fire, water, wind and metal damage -%1$s%%, gold damage -%2$s%%)",
  "tooltip.animalfolklore.magic_defense": "Magic defense +%s%%", "tooltip.animalfolklore.poison_resistance": "Poison resistance +%s%%",
  "item.animalfolklore.jormungandr_venom_scale": "Jörmungandr's Venom Scale", "tooltip.animalfolklore.jormungandr_venom_scale.0": "Upgrades netherite armor into Jörmungandr's venom armor at a smithing table",
  "item.animalfolklore.surtr_ember": "Surtr's Ember", "tooltip.animalfolklore.surtr_ember.0": "Upgrades a netherite sword into Laevateinn at a smithing table",
