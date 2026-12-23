@@ -76,7 +76,7 @@ public final class ImugiRegistry {
         d.put(ArmorType.LEGGINGS, 8);
         d.put(ArmorType.BOOTS, 4);
         d.put(ArmorType.BODY, 12);
-        return new ArmorMaterial(40, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 4.0f, 0.1f,
+        return new ArmorMaterial(60, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 4.0f, 0.1f,
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")), IMUGI_ASSET);
     }
 
