@@ -672,5 +672,32 @@
         "name": "animalfolklore:gear/celestial_harp2"
       }
     ]
+  },
+  "item.gungnir.throw": {
+    "subtitle": "subtitles.animalfolklore.gungnir.throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "item.gungnir.hit": {
+    "subtitle": "subtitles.animalfolklore.gungnir.hit",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "item.gungnir.return": {
+    "subtitle": "subtitles.animalfolklore.gungnir.return",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
   }
 }

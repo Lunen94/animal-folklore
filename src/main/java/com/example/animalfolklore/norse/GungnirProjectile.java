@@ -101,14 +101,14 @@ public class GungnirProjectile extends ThrowableItemProjectile {
         float amount = DAMAGE + (target instanceof LivingEntity l ? DamageRules.enchantBonus(level, this.getItem(), l) : 0.0f);
         target.hurtServer(level, DamageRules.source(level, DamageRules.GUNGNIR_THROW, this, owner == null ? this : owner), amount);
         level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(), 16, 0.2, 0.2, 0.2, 0.12);
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.2f, 1.1f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.registry.ModSounds.GUNGNIR_HIT.get(), SoundSource.PLAYERS, 1.2f, 1.1f);
     }
 
     private void turnBack(ServerLevel level) {
         this.returning = true;
         this.noPhysics = true;
         this.setDeltaMovement(Vec3.ZERO);
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 1.5f, 1.0f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.registry.ModSounds.GUNGNIR_RETURN.get(), SoundSource.PLAYERS, 1.5f, 1.0f);
     }
 
     private void comeBack(ServerLevel level) {

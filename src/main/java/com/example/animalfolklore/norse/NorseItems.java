@@ -105,7 +105,7 @@ public final class NorseItems {
             ItemStack thrown = stack.copy();
             stack.setCount(0);
             server.addFreshEntity(new GungnirProjectile(server, p, thrown, main ? p.getInventory().getSelectedSlot() : -1));
-            server.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 1.0f, 0.9f);
+            server.playSound(null, p.getX(), p.getY(), p.getZ(), com.example.animalfolklore.registry.ModSounds.GUNGNIR_THROW.get(), SoundSource.PLAYERS, 1.0f, 0.9f);
             return true;
         }
 

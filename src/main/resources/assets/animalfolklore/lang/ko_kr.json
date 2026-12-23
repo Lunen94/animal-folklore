@@ -2209,5 +2209,8 @@
   "tooltip.animalfolklore.damage.gold": "황금 속성 피해 +%s",
   "entity.animalfolklore.gungnir_thrown": "궁니르",
   "death.attack.animalfolklore.gungnir_throw": "%1$s이(가) 궁니르에 꿰뚫렸다",
-  "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다"
+  "death.attack.animalfolklore.gungnir_throw.player": "%1$s이(가) %2$s이(가) 던진 궁니르에 꿰뚫렸다",
+  "subtitles.animalfolklore.gungnir.throw": "궁니르를 던짐",
+  "subtitles.animalfolklore.gungnir.hit": "궁니르가 꿰뚫음",
+  "subtitles.animalfolklore.gungnir.return": "궁니르가 돌아옴"
 }

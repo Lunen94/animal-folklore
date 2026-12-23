@@ -37,6 +37,10 @@ public final class ModSounds {
     /** 기린 지팡이 우클릭: 기린의 영혼이 내달릴 때 신비로운 울림 (사용자가 준 녹음 앞 3.6초, 끝을 잦아들게). */
     public static final DeferredHolder<SoundEvent, SoundEvent> QILIN_SPIRIT_RELEASE = register("item.qilin_staff.spirit");
 
+    /** 던진 궁니르: 던질 때·맞을 때·돌아올 때 (전용 소리를 넣기 전에는 삼지창 소리, sounds.json). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> GUNGNIR_THROW = register("item.gungnir.throw"),
+            GUNGNIR_HIT = register("item.gungnir.hit"), GUNGNIR_RETURN = register("item.gungnir.return");
+
     /** 청룡 스테프: 번개가 터질 때 짧은 전기 방전 소리 (사용자가 준 녹음, 모노·음량 다듬음). */
     public static final DeferredHolder<SoundEvent, SoundEvent> AZURE_STAFF_ZAP = register("item.azure_dragon_staff.zap");
 

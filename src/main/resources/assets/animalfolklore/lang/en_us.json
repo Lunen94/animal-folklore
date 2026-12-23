@@ -2209,5 +2209,8 @@
   "tooltip.animalfolklore.damage.gold": "Gold elemental damage +%s",
   "entity.animalfolklore.gungnir_thrown": "Gungnir",
   "death.attack.animalfolklore.gungnir_throw": "%1$s was impaled by Gungnir",
-  "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s"
+  "death.attack.animalfolklore.gungnir_throw.player": "%1$s was impaled by Gungnir thrown by %2$s",
+  "subtitles.animalfolklore.gungnir.throw": "Gungnir thrown",
+  "subtitles.animalfolklore.gungnir.hit": "Gungnir pierces",
+  "subtitles.animalfolklore.gungnir.return": "Gungnir returns"
 }
