@@ -85,7 +85,7 @@ public final class BeastGear {
                 p -> p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(damage, speed, reach)).fireResistant().rarity(Rarity.EPIC));
     }
 
-    /** 기린 지팡이: 마법 피해 22 (기운) + 황금 8, 공격 속도 1.6. 적힌 공격 피해도 22 으로 맞춘다. */
+    /** 기린 지팡이: 마법 피해 22 (기운) + 황금 18, 공격 속도 1.6. 적힌 공격 피해도 22 으로 맞춘다. */
     public static final DeferredItem<QilinStaffItem> QILIN_STAFF = ModItems.ITEMS.registerItem("qilin_staff", QilinStaffItem::new,
             p -> p.sword(GearRegistry.QILIN_TOOL, (float) (22.0 - 1.0 - GearRegistry.QILIN_TOOL.attackDamageBonus()), (float) (1.6 - 4.0))
                     .attributes(melee(22.0, 1.6, 0.0)).fireResistant().rarity(Rarity.EPIC)

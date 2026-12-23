@@ -177,11 +177,9 @@ public final class DamageRules {
         grade(10, 0, "dead_captain", "gu", "nure_onna", "dokkaebi", "krampus", "wanyudo", "aswang", "bunyip", "cheonha_daejanggun", "jiha_yeojanggun", "curupira", "kui", "skoll", "hati",
                 "black_shuck", "centaur", "ningen", "kelpie", "nue", "troll", "werewolf", "wendigo", "qalupalik", "cockatrice", "fire_rat", "water_ghost", "salamander",
                 "svadilfari", "hel_warrior", "ganglot", "ganglati");
-        // 상급 엘리트
-        grade(20, 10, "amarok", "minotaur", "olgoi_khorkhoi", "garm", "utturi", "baekdaek", "jeoseung_saja", "shun", "garuda", "mokele_mbembe", "roc", "wyvern", "basilisk", "umibozu",
+        // 상급 엘리트 (하위신수도 여기: 사용자 결정 2026-12-23)
+        grade(20, 10, "haetae", "kraken", "aspidochelone", "amarok", "minotaur", "olgoi_khorkhoi", "garm", "utturi", "baekdaek", "jeoseung_saja", "shun", "garuda", "mokele_mbembe", "roc", "wyvern", "basilisk", "umibozu",
                 "hrymr", "modgudr", "harpy", "bulgasari", "jangsanbeom", "draugr", "gumiho", "sleipnir");
-        // 하위신수
-        grade(30, 15, "haetae", "kraken", "aspidochelone");
         // 중간보스
         grade(40, 20, "bifang", "luwu", "raiju", "humbaba", "hundun", "taowu", "taotie", "qiongqi", "surtr", "fenrir", "hel", "jormungandr", "fafnir", "loki");
         // 사신수급
@@ -231,17 +229,17 @@ public final class DamageRules {
     private static final Map<String, Infusion> INFUSED = new HashMap<>();
 
     static {
-        INFUSED.put("qilin_staff", new Infusion(Element.GOLD, 8.0f, QilinStaff.BOLT_DAMAGE));
-        INFUSED.put("qilin_sword", new Infusion(Element.GOLD, 8.0f, 0.0f));
-        INFUSED.put("black_tortoise_hammer", new Infusion(Element.WATER, 5.0f, 0.0f));
-        INFUSED.put("imugi_spear", new Infusion(Element.WATER, 3.0f, 0.0f));
-        INFUSED.put("white_tiger_claws", new Infusion(Element.METAL, 3.0f, 0.0f));
-        INFUSED.put("luwu_claw_battleaxe", new Infusion(Element.METAL, 3.0f, 0.0f));
-        INFUSED.put("azure_dragon_staff", new Infusion(Element.WIND, 4.0f, AzureStaff.STRIKE_DAMAGE));
-        INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 3.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
-        INFUSED.put("mjolnir", new Infusion(Element.WIND, 3.0f, 0.0f));
-        INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 4.0f, 9.0f));
-        INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 2.0f, 0.0f));
+        INFUSED.put("qilin_staff", new Infusion(Element.GOLD, 18.0f, QilinStaff.BOLT_DAMAGE));
+        INFUSED.put("qilin_sword", new Infusion(Element.GOLD, 15.0f, 0.0f));
+        INFUSED.put("black_tortoise_hammer", new Infusion(Element.WATER, 10.0f, 0.0f));
+        INFUSED.put("imugi_spear", new Infusion(Element.WATER, 6.0f, 0.0f));
+        INFUSED.put("white_tiger_claws", new Infusion(Element.METAL, 5.0f, 0.0f));
+        INFUSED.put("luwu_claw_battleaxe", new Infusion(Element.METAL, 6.0f, 0.0f));
+        INFUSED.put("azure_dragon_staff", new Infusion(Element.WIND, 8.0f, AzureStaff.STRIKE_DAMAGE));
+        INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 5.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
+        INFUSED.put("mjolnir", new Infusion(Element.WIND, 6.0f, 0.0f));
+        INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 7.0f, 9.0f));
+        INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 4.0f, 0.0f));
     }
 
     private static @Nullable Infusion infusion(ItemStack weapon) {
@@ -405,7 +403,7 @@ public final class DamageRules {
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
         Infusion in = infusion(stack);
         if (in == null && "frozen_war_mace".equals(p)) in = new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
-        if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 2.0f, 0.0f);
+        if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 4.0f, 0.0f);
         if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));
         Ward w = ward(stack);
         if (w == null) return;

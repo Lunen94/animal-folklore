@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** 레바테인: 때리면 불 2초 + 불(마법) 피해 2. 우클릭: 10초 동안 피해 +2, 불 피해 +5 (60초마다). */
+/** 레바테인: 때리면 불 2초 + 불 피해 4. 우클릭: 10초 동안 피해 +2, 불 피해 +5 (60초마다). */
 public class LaevateinnItem extends TooltipItem {
     public static final int BLAZE_TICKS = 200, COOLDOWN = 1200;
 

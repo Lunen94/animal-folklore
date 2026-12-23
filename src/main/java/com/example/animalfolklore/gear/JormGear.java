@@ -85,12 +85,12 @@ public final class JormGear {
 
     public static final DeferredHolder<MobEffect, LaevateinnBlazeEffect> LAEVATEINN_BLAZE = ModEffects.EFFECTS.register("laevateinn_blaze", LaevateinnBlazeEffect::new);
     public static final ToolMaterial SURTR_TOOL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2640, 9.0f, 4.0f, 15, tag("repairs_laevateinn"));
-    /** 레바테인: 물리 10 + 불(마법) 2, 공격 속도 1.6. 중간보스 단계라 사방신 검보다 조금 약하다. */
+    /** 레바테인: 물리 10 + 불 4, 공격 속도 1.6. 중간보스 단계라 사방신 검보다 조금 약하다. */
     public static final DeferredItem<LaevateinnItem> LAEVATEINN = ModItems.ITEMS.registerItem("laevateinn", LaevateinnItem::new,
             p -> p.sword(SURTR_TOOL, 5.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
 
     private static final ResourceKey<DamageType> LAEVATEINN_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("laevateinn_fire"));
-    private static final float FIRE = 2.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.8f;
+    private static final float FIRE = 4.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.8f;
     private static final int VENOM_TICKS = 200;
     /** 이번에 휘두른 힘이 얼마나 찼는지. */
     private static final Map<UUID, Float> CHARGE = new HashMap<>();

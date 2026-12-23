@@ -99,19 +99,23 @@ en = {
  "tooltip.animalfolklore.imugi_chestplate.0": "Full set: immune to poison",
 }
 NUM = [((k, a), b) for k, a, b in (
- ("tooltip.animalfolklore.black_tortoise_hammer.0", "피해 16", "피해 14 + 물 5"), ("tooltip.animalfolklore.white_tiger_claws.0", "피해 9", "피해 7 + 쇠 3"),
- ("tooltip.animalfolklore.azure_dragon_staff.1", "번개 피해 12", "마법 피해 9 + 바람 4"), ("tooltip.animalfolklore.azure_dragon_staff.2", "0.5초마다 피해 6", "0.5초마다 마법 4.5 + 바람 2"),
- ("tooltip.animalfolklore.thunder_orb_wand.0", "피해 9", "마법 6 + 바람 3"), ("tooltip.animalfolklore.thunder_orb_wand.1", "피해 6", "마법 4 + 바람 2"),
- ("tooltip.animalfolklore.imugi_spear.0", "피해 12", "피해 10 + 물 3"), ("jei.animalfolklore.info.imugi_spear.0", "피해 12", "피해 10 + 물 3"), ("tooltip.animalfolklore.qilin_staff.2", "피해 50", "마법 42 + 황금 8"))]
+ ("tooltip.animalfolklore.black_tortoise_hammer.0", "피해 16", "피해 14 + 물 10"), ("tooltip.animalfolklore.white_tiger_claws.0", "피해 9", "피해 7 + 쇠 5"),
+ ("tooltip.animalfolklore.azure_dragon_staff.1", "번개 피해 12", "마법 피해 9 + 바람 8"), ("tooltip.animalfolklore.azure_dragon_staff.2", "0.5초마다 피해 6", "0.5초마다 마법 4.5 + 바람 4"),
+ ("tooltip.animalfolklore.thunder_orb_wand.0", "피해 9", "마법 6 + 바람 5"), ("tooltip.animalfolklore.thunder_orb_wand.1", "피해 6", "마법 4 + 바람 3"),
+ ("tooltip.animalfolklore.imugi_spear.0", "피해 12", "피해 10 + 물 6"), ("jei.animalfolklore.info.imugi_spear.0", "피해 12", "피해 10 + 물 6"), ("tooltip.animalfolklore.qilin_staff.2", "피해 50", "마법 42 + 황금 18"))]
 NUM_EN = [((k, a), b) for k, a, b in (
- ("tooltip.animalfolklore.black_tortoise_hammer.0", "16 damage", "14 + 5 water damage"), ("tooltip.animalfolklore.white_tiger_claws.0", "9 damage", "7 + 3 metal damage"),
- ("tooltip.animalfolklore.azure_dragon_staff.1", "12 lightning damage", "9 magic + 4 wind damage"), ("tooltip.animalfolklore.azure_dragon_staff.2", "6 damage every", "4.5 magic + 2 wind damage every"),
- ("tooltip.animalfolklore.thunder_orb_wand.0", "(9 damage)", "(6 magic + 3 wind damage)"), ("tooltip.animalfolklore.thunder_orb_wand.1", "(6 damage", "(4 magic + 2 wind damage"),
- ("tooltip.animalfolklore.imugi_spear.0", "12 damage", "10 + 3 water damage"), ("jei.animalfolklore.info.imugi_spear.0", "12 damage", "10 + 3 water damage"), ("tooltip.animalfolklore.qilin_staff.2", "50 damage", "42 magic + 8 gold damage"))]
+ ("tooltip.animalfolklore.black_tortoise_hammer.0", "16 damage", "14 + 10 water damage"), ("tooltip.animalfolklore.white_tiger_claws.0", "9 damage", "7 + 5 metal damage"),
+ ("tooltip.animalfolklore.azure_dragon_staff.1", "12 lightning damage", "9 magic + 8 wind damage"), ("tooltip.animalfolklore.azure_dragon_staff.2", "6 damage every", "4.5 magic + 4 wind damage every"),
+ ("tooltip.animalfolklore.thunder_orb_wand.0", "(9 damage)", "(6 magic + 5 wind damage)"), ("tooltip.animalfolklore.thunder_orb_wand.1", "(6 damage", "(4 magic + 3 wind damage"),
+ ("tooltip.animalfolklore.imugi_spear.0", "12 damage", "10 + 6 water damage"), ("jei.animalfolklore.info.imugi_spear.0", "12 damage", "10 + 6 water damage"), ("tooltip.animalfolklore.qilin_staff.2", "50 damage", "42 magic + 18 gold damage"))]
+STEP2 = {'14 + 물 5': '14 + 물 10', '7 + 쇠 3': '7 + 쇠 5', '9 + 바람 4': '9 + 바람 8', '4.5 + 바람 2': '4.5 + 바람 4', '6 + 바람 3': '6 + 바람 5', '4 + 바람 2': '4 + 바람 3', '10 + 물 3': '10 + 물 6', '42 + 황금 8': '42 + 황금 18', '14 + 5 water': '14 + 10 water', '7 + 3 metal': '7 + 5 metal', '9 magic + 4 wind': '9 magic + 8 wind', '4.5 magic + 2 wind': '4.5 magic + 4 wind', '(6 magic + 3 wind': '(6 magic + 5 wind', '(4 magic + 2 wind': '(4 magic + 3 wind', '10 + 3 water': '10 + 6 water', '42 magic + 8 gold': '42 magic + 18 gold'}
 for lang, d in (("ko_kr", ko), ("en_us", en)):
     f = R + f"/assets/animalfolklore/lang/{lang}.json"; L = json.load(open(f, encoding="utf-8")); K = lang == "ko_kr"
     L.update(d)
     for old in ("tooltip.animalfolklore.element.weapon", "tooltip.animalfolklore.damage.gold"): L.pop(old, None)
+    for a, b in ((x, y) for x, y in STEP2.items()):   # 2차: 속성 피해 올림
+        for k, v in L.items():
+            if k.startswith(("tooltip.", "jei.")) and a in v: L[k] = v = v.replace(a, b)
     for a, b in (NUM if K else NUM_EN):   # 무기 수치가 적힌 설명
         for k, v in L.items():
             if k.startswith(a[0]) and a[1] in v: L[k] = v.replace(a[1], b)
