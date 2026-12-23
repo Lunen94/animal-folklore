@@ -1,2 +1,0 @@
-net/neoforged/neoforge/client/.*ArmPose
-net/neoforged/fml/common/asm/enumextension/

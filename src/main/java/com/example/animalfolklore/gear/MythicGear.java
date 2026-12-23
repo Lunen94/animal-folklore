@@ -124,6 +124,7 @@ public final class MythicGear {
 
     public static void init() {
         JormGear.init();
+        com.example.animalfolklore.combat.Cue.init();
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, DamageRules::onDamage);
         NeoForge.EVENT_BUS.addListener(MythicEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(MythicEvents::onDamaged);
