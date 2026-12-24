@@ -20,11 +20,11 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 육오의 옥 정원 (사방신 신전 밖 육오 전용 자리): 높은 봉우리 꼭대기를 깎아 구름 위에 얹은 둥근 옥 정원.
- * 옥빛 돌(프리즈머린 벽돌·방해석) 바닥에 동심원 무늬, 둘레에 복숭아꽃(벚나무) 여섯 그루와 옥 난간, 정원 아래로 구름 고리.
+ * 옥빛 돌(프리즈머린 벽돌·방해석) 바닥에 동심원 무늬, 둘레에 복숭아꽃(벚나무) 여덟 그루와 옥 난간, 정원 아래로 구름 고리.
  * 한가운데 둥지 돌({@link com.example.animalfolklore.block.MidbossNestBlock}, 종류 1)이 육오를 부른다.
  */
 public class LuwuNestPiece extends StructurePiece {
-    static final int R = 17, CLOUD_R = 26;
+    static final int R = 21, CLOUD_R = 31;
 
     private final BlockPos center;   // 정원 바닥 한가운데
 
@@ -90,7 +90,7 @@ public class LuwuNestPiece extends StructurePiece {
             if (dx == 0 && dz == 0) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 1);
             int ring = (int) Math.floor(r);
             if (r >= R - 0.5) return Blocks.PRISMARINE_BRICKS.defaultBlockState();
-            if (ring == 3 || ring == 8 || ring == 13) return Blocks.PRISMARINE_BRICKS.defaultBlockState();
+            if (ring == 3 || ring == 9 || ring == 15) return Blocks.PRISMARINE_BRICKS.defaultBlockState();
             if (ring < 3) return Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState();
             return this.noise(dx, dz, 5) < 0.85 ? Blocks.CALCITE.defaultBlockState() : Blocks.DARK_PRISMARINE.defaultBlockState();
         }
@@ -100,10 +100,10 @@ public class LuwuNestPiece extends StructurePiece {
             if (gate) return Blocks.AIR.defaultBlockState();
             return Math.floorMod(dx + dz, 6) == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : Blocks.PRISMARINE_WALL.defaultBlockState();
         }
-        // 복숭아꽃 나무 여섯 그루 (반지름 11)
-        for (int i = 0; i < 6; i++) {
-            double a = i * Math.PI / 3 + Math.PI / 6;
-            int tx = (int) Math.round(Math.cos(a) * 11), tz = (int) Math.round(Math.sin(a) * 11);
+        // 복숭아꽃 나무 여섯 그루 (반지름 17, 가장자리)
+        for (int i = 0; i < 8; i++) {
+            double a = i * Math.PI / 4 + Math.PI / 8;
+            int tx = (int) Math.round(Math.cos(a) * 17), tz = (int) Math.round(Math.sin(a) * 17);
             int ddx = dx - tx, ddz = dz - tz;
             if (ddx == 0 && ddz == 0 && dy >= 1 && dy <= 4) return Blocks.CHERRY_LOG.defaultBlockState();
             if (dy >= 4 && dy <= 7) {
@@ -113,7 +113,7 @@ public class LuwuNestPiece extends StructurePiece {
             if (dy == 1 && ddx * ddx + ddz * ddz <= 4 && (ddx != 0 || ddz != 0) && this.noise(dx, dz, 7) < 0.35) return Blocks.PINK_PETALS.defaultBlockState();
         }
         // 가운데 둘레 네 석등
-        if ((Math.abs(dx) == 5 && dz == 0 || Math.abs(dz) == 5 && dx == 0) && dy >= 1 && dy <= 3) {
+        if ((Math.abs(dx) == 13 && dz == 0 || Math.abs(dz) == 13 && dx == 0) && dy >= 1 && dy <= 3) {
             if (dy <= 2) return Blocks.QUARTZ_PILLAR.defaultBlockState();
             return Blocks.LANTERN.defaultBlockState();
         }

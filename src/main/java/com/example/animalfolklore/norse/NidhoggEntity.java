@@ -55,8 +55,17 @@ public class NidhoggEntity extends NorseBoss {
     // 기본 공격 36: 약패턴 = 18, 돌진 물기 = 큰 패턴 ×1.4, 세계수 뿌리 갉기 = ×1.3
     private static final float WEAK = 18.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
+    /** 뿌리 방 바닥 한가운데 (제단이 알려 준다). */
+    private net.minecraft.core.@org.jspecify.annotations.Nullable BlockPos arena;
+
+    public void setArena(net.minecraft.core.BlockPos arena) {
+        this.arena = arena.immutable();
+    }
+
     /** 발악 1: 라그나로크의 독 — 세계수의 비명 (체력 60%, 8초, 반칸형). 독이 닿지 않는 높은 곳(10칸 위) */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.nidhogg.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 40)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.HIGH)
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(Vec3.ZERO);
                 if (left % 3 == 0) l.sendParticles(ParticleTypes.SNEEZE, b.getX(), b.getY() - 4, b.getZ(), 120, 20, 2, 20, 0.01);
@@ -69,7 +78,7 @@ public class NidhoggEntity extends NorseBoss {
                 if (left % 4 == 0) l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.ROOTED_DIRT.defaultBlockState()), b.getX(), b.getY() - 6, b.getZ(), 80, 20, 1, 20, 0.2);
             });
     {
-        this.desp0.safe(com.example.animalfolklore.combat.Desperation.high(this.desp0, 10));
+        this.desp0.safe(com.example.animalfolklore.combat.Desperation.high(this.desp0, 10).or(this.devices.towerTop()));
         this.desp1.safe(com.example.animalfolklore.combat.Desperation.inSpots(this.desp1).or((l, b, e) -> e.isFallFlying()));
     }
 
@@ -98,6 +107,7 @@ public class NidhoggEntity extends NorseBoss {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.level() instanceof ServerLevel sl) this.devices.tick(sl, this, com.example.animalfolklore.arena.ArenaDevices.Layout.ROOT, this.arena);
         if (!(this.level() instanceof ServerLevel level)) return;
         LivingEntity t = this.getTarget();
         if (t == null || !t.isAlive()) {
@@ -233,12 +243,14 @@ public class NidhoggEntity extends NorseBoss {
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putBoolean("Summoned", this.summoned);
+        if (this.arena != null) out.putLong("Arena", this.arena.asLong());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         this.summoned = in.getBooleanOr("Summoned", false);
+        in.getLong("Arena").ifPresent(l -> this.arena = net.minecraft.core.BlockPos.of(l));
     }
 
     @Override

@@ -47,8 +47,10 @@ public class SurtrEntity extends NorseBoss {
     // 기본 공격 25: 약패턴 = 12.5, 화염 내려찍기 = 큰 패턴 ×1.5
     private static final float WEAK = 12.5f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 라그나로크의 불 — 세계를 태우는 검 (체력 30%, 9초, 전멸형). 땅속(머리 위 세 칸)이나 깊은 물속이면 무사 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.surtr.0", 0.3f, 9, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.SHELTER)
             .safe(com.example.animalfolklore.combat.Desperation.covered(3).or(com.example.animalfolklore.combat.Desperation.underwater(3)))
             .onTick((l, b, left, total) -> {
                 if (left % 2 == 0) l.sendParticles(ParticleTypes.FLAME, b.getX(), b.getY() + 6, b.getZ(), 6, 0.3, 2.5, 0.3, 0.05);
@@ -95,6 +97,7 @@ public class SurtrEntity extends NorseBoss {
             this.burnFx();
             return;
         }
+        if (this.level() instanceof ServerLevel sl && this.lair() != null) this.devices.tick(sl, this, com.example.animalfolklore.arena.ArenaDevices.Layout.MUSPEL, this.lair().above());
         if (!(this.level() instanceof ServerLevel level)) return;
         this.setAct(this.smashWind > 0);
         LivingEntity t = this.getTarget();

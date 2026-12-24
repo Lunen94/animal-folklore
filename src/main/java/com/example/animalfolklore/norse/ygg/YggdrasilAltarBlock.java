@@ -95,6 +95,7 @@ public class YggdrasilAltarBlock extends Block {
             BlockPos at = c.offset(0, YggdrasilPiece.CH_CY - 6, -26);   // 뿌리목을 피해 방 앞쪽 허공
             mob.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180.0f, 0.0f);
             mob.setPersistenceRequired();
+            if (mob instanceof com.example.animalfolklore.norse.NidhoggEntity nid) nid.setArena(c.offset(0, YggdrasilPiece.CH_FLOOR + 1, 0));
             server.addFreshEntity(mob);
         }
         for (ServerPlayer p : server.getEntitiesOfClass(ServerPlayer.class, new AABB(c).inflate(96))) {

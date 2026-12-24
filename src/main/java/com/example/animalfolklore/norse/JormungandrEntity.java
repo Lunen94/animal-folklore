@@ -62,8 +62,10 @@ public class JormungandrEntity extends NorseBoss {
     // 기본 공격 22: 약패턴 = 11, 용암 해일 = 큰 패턴 ×1.4
     private static final float WEAK = 11.0f, FLOOD = 30.8f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 세계를 감은 고리 — 요르문간드의 포옹 (체력 25%, 8초, 전멸형). 고리 밖(36블록)으로 빠져나가거나 물속 깊이(4칸) 잠수 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.jormungandr.0", 0.25f, 8, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 36)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.WATER)
             .safe(com.example.animalfolklore.combat.Desperation.underwater(4))
             .onTick((l, b, left, total) -> {
                 if (left % 3 != 0) return;
@@ -113,6 +115,7 @@ public class JormungandrEntity extends NorseBoss {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.level() instanceof ServerLevel sl && this.lair() != null) this.devices.tick(sl, this, com.example.animalfolklore.arena.ArenaDevices.Layout.VENOM, this.lair().above());
         if (!(this.level() instanceof ServerLevel level)) return;
         int p = this.jPose();
         if (this.poseTicks > 0 && --this.poseTicks == 0) this.poseEnd(level, p);

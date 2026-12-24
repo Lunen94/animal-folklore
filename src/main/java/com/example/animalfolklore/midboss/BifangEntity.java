@@ -253,7 +253,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
         boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 64 * 64 * this.reach() * this.reach()
                 && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
         this.bossBar.tick(level, this, fighting && this.getState() != SIT);
-        if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.VERMILION_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.VOLCANO : com.example.animalfolklore.arena.ArenaDevices.Layout.NEST, this.lair);
+        if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.VERMILION_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.VOLCANO : level.getBlockState(this.lair.offset(9, -1, 3)).isAir() ? com.example.animalfolklore.arena.ArenaDevices.Layout.NEST_OLD : com.example.animalfolklore.arena.ArenaDevices.Layout.NEST, this.lair);
         this.tickAlone(level);
         // 제단을 감싸고 앉아 기다린다
         if (this.getState() == SIT) {

@@ -43,8 +43,10 @@ public class QiongqiEntity extends PerilBoss {
     // 기본 공격 22: 약패턴 = 11, 날아올라 덮치기 = 큰 패턴 ×1.5
     private static final float WEAK = 11.0f, POUNCE = 33.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 악을 부르는 폭풍 (체력 40%, 6초, 반칸형). 블록 뒤에 숨으면 무사 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.qiongqi.0", 0.4f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 28)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROCK)
             .safe(com.example.animalfolklore.combat.Desperation.hidden())
             .onTick((l, b, left, total) -> {
                 b.setNoGravity(true);
@@ -88,6 +90,7 @@ public class QiongqiEntity extends PerilBoss {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.level() instanceof ServerLevel sl && this.lair() != null && !this.isSealed()) this.devices.tick(sl, this, com.example.animalfolklore.arena.ArenaDevices.Layout.PEAK, this.lair().above());
         if (!(this.level() instanceof ServerLevel level)) return;
         if (this.isSealed()) return;   // 사슬에 묶인 동안엔 기술을 못 쓴다
         LivingEntity t = this.getTarget();

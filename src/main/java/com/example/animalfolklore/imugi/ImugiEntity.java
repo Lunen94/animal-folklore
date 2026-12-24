@@ -83,6 +83,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
     private static final float WEAK = 15.0f, FANG_DMG = 39.0f, TAIL_DMG = 45.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final java.util.List<Vec3> standMarks = new java.util.ArrayList<>();
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 승천 시도 — 하늘로 솟구침 (체력 50%, 7초, 반칸형). 서 있던 자리의 낙뢰 표식을 벗어나거나 건물 안 */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.imugi.0", 0.5f, 7, com.example.animalfolklore.combat.Desperation.Kind.HALF, 40)
             .onStart((l, b, left, total) -> {
@@ -95,6 +96,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             });
     /** 발악 2: 대홍수 (체력 20%, 10초, 전멸형). 12칸 위로 오르거나 배 위에 서라 */
     private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.imugi.1", 0.2f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 44)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.HIGH)
             .onTick((l, b, left, total) -> {
                 if (left % 2 == 0) l.sendParticles(ParticleTypes.FALLING_WATER, b.getX(), b.getY() + 16, b.getZ(), 120, 24, 2, 24, 0);
                 if (left % 4 == 0) l.sendParticles(ParticleTypes.SPLASH, b.getX(), b.getY() + 1, b.getZ(), 80, 20, 1, 20, 0.2);
@@ -104,7 +106,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             for (Vec3 m : this.standMarks) if (Math.hypot(e.getX() - m.x, e.getZ() - m.z) < 3) return false;
             return true;
         }).or(com.example.animalfolklore.combat.Desperation.covered(2)));
-        this.desp1.safe(com.example.animalfolklore.combat.Desperation.high(this.desp1, 12).or(com.example.animalfolklore.combat.Desperation.riding()));
+        this.desp1.safe(com.example.animalfolklore.combat.Desperation.high(this.desp1, 12).or(this.devices.towerTop()).or(com.example.animalfolklore.combat.Desperation.riding()));
     }
     static final String WAVE_TAG = "animalfolklore_ascension";
     private static final Set<ResourceKey<MobEffect>> POISON = Set.of(MobEffects.POISON.unwrapKey().orElseThrow());
@@ -652,6 +654,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
             this.swimTo(Vec3.atBottomCenterOf(this.home), 0.08);
             return;
         }
+        this.devices.tick(level, this, com.example.animalfolklore.arena.ArenaDevices.Layout.SHORE, this.home);
         if (this.desp0.tick(level, this) || this.desp1.tick(level, this)) return;
         Vec3 to = f.position().subtract(this.position());
         Vec3 flat = new Vec3(to.x, 0, to.z);

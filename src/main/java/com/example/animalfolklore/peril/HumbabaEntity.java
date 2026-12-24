@@ -64,8 +64,10 @@ public class HumbabaEntity extends PerilBoss {
     // 기본 공격 20: 약패턴 = 10, 홍수 같은 외침 = 큰 패턴 ×1.3
     private static final float WEAK = 10.0f, ROAR = 26.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 삼나무 숲의 분노 — 쓰러지는 숲 (체력 30%, 6초, 반칸형). 4칸 안에 나무(통나무)가 없는 빈터나 땅속(머리 위 두 칸)이면 무사 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.humbaba.0", 0.3f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 24)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.SHELTER)
             .safe(((com.example.animalfolklore.combat.Desperation.Safe) (l, b, e) -> {
                 BlockPos c = e.blockPosition();
                 for (BlockPos p : BlockPos.betweenClosed(c.offset(-4, -1, -4), c.offset(4, 6, 4))) if (l.getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS)) return false;

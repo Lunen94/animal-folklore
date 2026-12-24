@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * 상자처럼 내용물이 있는 블록이나 플레이어가 지어 놓은 것이 있는 자리는 옆으로 비켜 세운다.
  */
 public final class ArenaDevices {
-    enum Shape { POOL, PUDDLE, SHELTER, BRAZIER, TOWER, ROD, ROD_PADS, ROCK, PIT }
+    enum Shape { POOL, PUDDLE, SHELTER, BRAZIER, TOWER, ROD, ROD_PADS, ROCK, PIT, WELL }
 
     /** 각도(도), 거리, 모양. exact = 바닥 높이를 기준점에서 그대로 쓴다. */
     record Site(double angle, double radius, Shape shape) {}
@@ -46,9 +46,24 @@ public final class ArenaDevices {
         COLOSSEUM(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 9.9, Shape.ROD_PADS), new Site(135, 9.9, Shape.ROD_PADS), new Site(225, 9.9, Shape.ROD_PADS), new Site(315, 9.9, Shape.ROD_PADS),
                 new Site(0, 8, Shape.PIT), new Site(90, 8, Shape.PIT), new Site(180, 8, Shape.PIT), new Site(270, 8, Shape.PIT)),
         /** 신전 밖 필방 둥지. */
-        NEST(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(0, 3, Shape.PUDDLE), new Site(90, 3, Shape.PUDDLE), new Site(180, 3, Shape.PUDDLE), new Site(270, 3, Shape.PUDDLE)),
+        NEST(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 6.6, Shape.POOL), new Site(135, 6.6, Shape.POOL), new Site(225, 6.6, Shape.POOL), new Site(315, 6.6, Shape.POOL)),
+        /** 예전의 작은 섬 둥지. */
+        NEST_OLD(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(0, 3, Shape.PUDDLE), new Site(90, 3, Shape.PUDDLE), new Site(180, 3, Shape.PUDDLE), new Site(270, 3, Shape.PUDDLE)),
         /** 라이주의 뇌신 신사: 피뢰침 기둥은 이미 있다. */
-        SHRINE(Blocks.STONE_BRICKS, new Site(36.03, 13.6, Shape.ROD_PADS), new Site(143.97, 13.6, Shape.ROD_PADS), new Site(216.03, 13.6, Shape.ROD_PADS), new Site(323.97, 13.6, Shape.ROD_PADS));
+        SHRINE(Blocks.STONE_BRICKS, new Site(36.03, 13.6, Shape.ROD_PADS), new Site(143.97, 13.6, Shape.ROD_PADS), new Site(216.03, 13.6, Shape.ROD_PADS), new Site(323.97, 13.6, Shape.ROD_PADS)),
+
+        /** 궁기의 동굴. */
+        PEAK(Blocks.TUFF, new Site(45, 13, Shape.ROCK), new Site(135, 13, Shape.ROCK), new Site(225, 13, Shape.ROCK), new Site(315, 13, Shape.ROCK)),
+        /** 위그드라실 서쪽 홀 (수르트). */
+        MUSPEL(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(90, 9, Shape.PIT), new Site(270, 9, Shape.PIT), new Site(180, 9, Shape.PIT)),
+        /** 위그드라실 동쪽 홀 (요르문간드). */
+        VENOM(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(90, 9, Shape.WELL), new Site(270, 9, Shape.WELL), new Site(180, 8, Shape.WELL)),
+        /** 위그드라실 뿌리 방 (니드호그). */
+        ROOT(Blocks.MOSSY_STONE_BRICKS, new Site(45, 20, Shape.TOWER), new Site(135, 20, Shape.TOWER), new Site(225, 20, Shape.TOWER), new Site(315, 20, Shape.TOWER)),
+        /** 이무기의 소 물가. */
+        SHORE(Blocks.MOSSY_COBBLESTONE, new Site(45, 20, Shape.TOWER), new Site(135, 20, Shape.TOWER), new Site(225, 20, Shape.TOWER), new Site(315, 20, Shape.TOWER)),
+        /** 훔바바: 정해진 싸움터가 없으므로 발악 때 둘레에 솟았다가 사라진다. */
+        FOREST(Blocks.MOSSY_COBBLESTONE, new Site(20, 9, Shape.SHELTER), new Site(110, 9, Shape.SHELTER), new Site(200, 9, Shape.SHELTER), new Site(290, 9, Shape.SHELTER));
 
         final BlockState stone;
         final Site[] sites;
@@ -69,10 +84,12 @@ public final class ArenaDevices {
     private boolean @Nullable [] done;
     private int tries;
     private final List<BlockPos> raised = new ArrayList<>();
+    /** 잠깐 솟는 장치: 바꾼 칸과 원래 블록 (끝나면 되돌린다). */
+    private java.util.@Nullable LinkedHashMap<BlockPos, BlockState> undo;
 
     private static Kind kind(Shape s) {
         return switch (s) {
-            case POOL, PUDDLE -> Kind.WATER;
+            case POOL, PUDDLE, WELL -> Kind.WATER;
             case SHELTER, PIT -> Kind.SHELTER;
             case BRAZIER -> Kind.FIRE;
             case TOWER -> Kind.HIGH;
@@ -109,7 +126,7 @@ public final class ArenaDevices {
     }
 
     private @Nullable Built place(ServerLevel level, @Nullable Mob boss, Site site) {
-        double[][] shifts = site.shape == Shape.ROD_PADS ? new double[][]{{0, 0}} : new double[][]{{0, 0}, {0, -3}, {12, 0}, {-12, 0}, {0, 3}, {20, 0}, {-20, 0}, {12, -4}, {-12, -4}};
+        double[][] shifts = site.shape == Shape.ROD_PADS ? new double[][]{{0, 0}} : new double[][]{{0, 0}, {0, -3}, {12, 0}, {-12, 0}, {0, 3}, {20, 0}, {-20, 0}, {12, -4}, {-12, -4}, {24, -3}, {-24, -3}, {36, 0}, {-36, 0}, {30, 4}, {-30, 4}};
         for (int pass = 0; pass < 2; pass++) {
             for (double[] sh : shifts) {
                 double a = Math.toRadians(site.angle + sh[0]), r = Math.max(3, site.radius + sh[1]);
@@ -180,19 +197,28 @@ public final class ArenaDevices {
         return s.isAir() || s.canBeReplaced() && s.getFluidState().isEmpty();
     }
 
+    private boolean clear(ServerLevel level, BlockPos p) {
+        return free(level, p) || this.layout == Layout.FOREST && level.getBlockState(p).is(net.minecraft.tags.BlockTags.LEAVES);
+    }
+
+    /** 홀 바닥의 얕은 용암은 돌로 메운다. */
+    private boolean lava(ServerLevel level, BlockPos p) {
+        return (this.layout == Layout.MUSPEL || this.layout == Layout.VENOM) && level.getBlockState(p).is(Blocks.LAVA) && free(level, p.above());
+    }
+
     /** 평평하고 비어 있는 자리의 바닥 블록. */
     private @Nullable BlockPos ground(ServerLevel level, int x, int z, Shape shape) {
         int w = rad(shape), height = switch (shape) { case SHELTER -> 7; case TOWER -> 11; case ROCK -> 5; default -> 4; };
         for (int y = this.anchor.getY() + 3; y >= this.anchor.getY() - 5; y--) {
             BlockPos g = new BlockPos(x, y, z);
-            if (!solid(level, g) || !free(level, g.above())) continue;
+            if (!(solid(level, g) && this.clear(level, g.above()) || this.lava(level, g))) continue;
             int bad = 0;
             for (int dx = -w; dx <= w; dx++) for (int dz = -w; dz <= w; dz++) {
                 BlockPos c = g.offset(dx, 0, dz);
-                boolean here = solid(level, c) && free(level, c.above()), up = solid(level, c.above()) && free(level, c.above(2)), down = free(level, c) && solid(level, c.below());
+                boolean here = solid(level, c) && this.clear(level, c.above()) || this.lava(level, c), up = solid(level, c.above()) && free(level, c.above(2)), down = free(level, c) && solid(level, c.below());
                 if (!here && !up && !down) return null;       // 물·용암·벼랑·건물
                 if (!here) bad++;
-                for (int k = 2; k <= height; k++) if (!free(level, c.above(k))) return null;
+                for (int k = 2; k <= height; k++) if (!this.clear(level, c.above(k))) return null;
                 if (level.getBlockState(c).hasBlockEntity() || level.getBlockState(c.above()).hasBlockEntity()) return null;
             }
             return bad <= 12 ? g : null;
@@ -200,7 +226,8 @@ public final class ArenaDevices {
         return null;
     }
 
-    private static void set(ServerLevel level, BlockPos p, BlockState s) {
+    private void set(ServerLevel level, BlockPos p, BlockState s) {
+        if (this.undo != null) this.undo.putIfAbsent(p.immutable(), level.getBlockState(p));
         if (!level.getBlockState(p).hasBlockEntity()) level.setBlock(p, s, Block.UPDATE_ALL);
     }
 
@@ -208,8 +235,8 @@ public final class ArenaDevices {
         return ModBlocks.GIMMICK_PAD.get().defaultBlockState().setValue(GimmickPadBlock.KIND, k);
     }
 
-    private static void layPad(ServerLevel level, BlockPos p, Kind k) {
-        if (free(level, p) && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) level.setBlock(p, pad(k), Block.UPDATE_ALL);
+    private void layPad(ServerLevel level, BlockPos p, Kind k) {
+        if (free(level, p) && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) this.set(level, p, pad(k));
     }
 
     private void construct(ServerLevel level, Built b) {
@@ -257,6 +284,12 @@ public final class ArenaDevices {
                 set(level, g.above(3), Blocks.LIGHTNING_ROD.defaultBlockState());
             }
             case PIT -> this.pit(level, b);
+            case WELL -> {   // 여섯 칸 깊은 물 우물
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) for (int y = 0; y <= 6; y++) {
+                    boolean in = Math.max(Math.abs(dx), Math.abs(dz)) < 2 && y < 6;
+                    set(level, g.offset(dx, -y, dz), in ? Blocks.WATER.defaultBlockState() : stone);
+                }
+            }
             default -> { }
         }
         for (int dx = -w; dx <= w; dx++) for (int dz = -w; dz <= w; dz++) {
@@ -280,6 +313,7 @@ public final class ArenaDevices {
 
     /** 써야 할 장치를 부른다: 발판이 초록으로 빛나고, 바위가 솟는다. 초록 원 표시를 marks 에 넣는다. */
     public void call(ServerLevel level, Mob boss, int time, List<AttackMark> marks, Kind... kinds) {
+        if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.SHELTER) && boss instanceof com.example.animalfolklore.peril.HumbabaEntity) this.spring(level, boss.blockPosition());
         for (Built b : this.built) {
             if (!java.util.Arrays.asList(kinds).contains(b.kind)) continue;
             this.pads(level, b, p -> {
@@ -295,11 +329,35 @@ public final class ArenaDevices {
         }
     }
 
+    /** 싸움터가 없는 보스: 지금 자리 둘레에 돌 지붕을 잠깐 세운다. */
+    private void spring(ServerLevel level, BlockPos at) {
+        this.layout = Layout.FOREST;
+        this.anchor = at.immutable();
+        this.done = new boolean[this.layout.sites.length];
+        this.undo = new java.util.LinkedHashMap<>();
+        this.build(level, null);
+    }
+
+    /** 돌단 꼭대기의 빛나는 발판 위 (높이와 상관없이 안전). */
+    public com.example.animalfolklore.combat.Desperation.Safe towerTop() {
+        return (l, b, e) -> {
+            for (Built t : this.built) if (t.shape == Shape.TOWER && e.getY() >= t.ground.getY() + 8.5 && Math.hypot(e.getX() - t.ground.getX() - 0.5, e.getZ() - t.ground.getZ() - 0.5) <= 2.4) return true;
+            return false;
+        };
+    }
+
     /** 끝났다: 빛을 끄고 바위를 가라앉힌다. */
     public void quiet(ServerLevel level) {
         for (Built b : this.built) this.pads(level, b, p -> level.setBlock(p, level.getBlockState(p).setValue(GimmickPadBlock.GLOW, GimmickPadBlock.OFF), Block.UPDATE_CLIENTS));
         for (BlockPos g : this.raised) this.sink(level, g);
         this.raised.clear();
+        if (this.undo != null) {
+            List<BlockPos> order = new ArrayList<>(this.undo.keySet());
+            for (BlockPos p : order.reversed()) level.setBlock(p, this.undo.get(p), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            this.undo = null;
+            this.built.clear();
+            this.layout = null;
+        }
     }
 
     /** 밟아서 금빛으로 켠 피뢰침의 수. */
@@ -388,6 +446,7 @@ public final class ArenaDevices {
                 Direction away = b.toCenter.getOpposite();
                 at = switch (b.shape) {
                     case POOL, PUDDLE -> at.add(0, -1, 0);
+                    case WELL -> at.add(0, -5.9, 0);
                     case BRAZIER, ROD, ROD_PADS, ROCK -> at.add(away.getStepX() * 2, 0.07, away.getStepZ() * 2);
                     case TOWER -> at.add(0, 8.07, 0);
                     case PIT -> at.add(away.getStepX() * 2, -5 + 0.07, away.getStepZ() * 2);
@@ -397,10 +456,10 @@ public final class ArenaDevices {
                 var test = new com.example.animalfolklore.combat.Desperation("x", 0.5f, 1, com.example.animalfolklore.combat.Desperation.Kind.HALF, 30);
                 test.origin = boss.position();
                 var safe = switch (b.kind) {
-                    case WATER -> com.example.animalfolklore.combat.Desperation.inWater();
+                    case WATER -> b.shape == Shape.WELL ? com.example.animalfolklore.combat.Desperation.underwater(4) : com.example.animalfolklore.combat.Desperation.inWater();
                     case SHELTER -> com.example.animalfolklore.combat.Desperation.covered(3);
                     case FIRE -> com.example.animalfolklore.combat.Desperation.nearHeat(3);
-                    case HIGH -> com.example.animalfolklore.combat.Desperation.high(test, 6);
+                    case HIGH -> d.towerTop();
                     case ROD -> com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3);
                     case ROCK -> com.example.animalfolklore.combat.Desperation.hidden();
                 };
@@ -424,7 +483,8 @@ public final class ArenaDevices {
     public static void selfTestReal(ServerLevel end) {
         int n = 0;
         for (Layout l : Layout.values()) {
-            BlockPos c = new BlockPos(-600, 70, -900 + 300 * n++);
+            if (l == Layout.NEST_OLD || l == Layout.FOREST) continue;
+            BlockPos c = new BlockPos(-600, 70, -1800 + 300 * n++);
             var piece = switch (l) {
                 case VOLCANO -> new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(c, 7L);
                 case DOME -> new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(c, c.getY() + com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.SINK);
@@ -432,17 +492,22 @@ public final class ArenaDevices {
                 case CAVERN -> new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(c);
                 case COLOSSEUM -> new com.example.animalfolklore.norse.NorseSitePiece(com.example.animalfolklore.norse.NorseSitePiece.COLOSSEUM, c);
                 case NEST -> new com.example.animalfolklore.worldgen.BifangNestPiece(c, 7L);
+                case PEAK -> new com.example.animalfolklore.midboss.DenPiece(1, c);
+                case MUSPEL, VENOM, ROOT -> new com.example.animalfolklore.norse.ygg.YggdrasilPiece(c);
+                case SHORE -> new com.example.animalfolklore.imugi.ImugiPoolPiece(c);
                 case SHRINE -> new com.example.animalfolklore.worldgen.RaijuNestPiece(c);
+                default -> throw new IllegalStateException();
             };
             var box = piece.getBoundingBox();
             var fill = Blocks.STONE.defaultBlockState();
             for (int cx = c.getX() - 48 >> 4; cx <= c.getX() + 48 >> 4; cx++) for (int cz = c.getZ() - 48 >> 4; cz <= c.getZ() + 48 >> 4; cz++) {
                 end.getChunk(cx, cz);
-                if (l == Layout.COLOSSEUM || l == Layout.SHRINE) for (BlockPos p : BlockPos.betweenClosed(cx << 4, c.getY() - 6, cz << 4, (cx << 4) + 15, c.getY(), (cz << 4) + 15)) end.setBlock(p, fill, 2 | 16);
+                if (l == Layout.COLOSSEUM || l == Layout.SHRINE || l == Layout.SHORE) for (BlockPos p : BlockPos.betweenClosed(cx << 4, c.getY() - 6, cz << 4, (cx << 4) + 15, c.getY(), (cz << 4) + 15)) end.setBlock(p, fill, 2 | 16);
                 var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, end.getMinY(), cz << 4, (cx << 4) + 15, end.getMaxY(), (cz << 4) + 15);
                 if (box.intersects(cb)) piece.postProcess(end, end.structureManager(), end.getChunkSource().getGenerator(), end.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), c);
             }
-            BlockPos anchor = l == Layout.COLOSSEUM ? c.above() : null;
+            BlockPos anchor = l == Layout.COLOSSEUM ? c.above() : l == Layout.PEAK ? com.example.animalfolklore.midboss.DenPiece.denStone(c).above() : l == Layout.MUSPEL ? c.offset(-30, 1, 0) : l == Layout.VENOM ? c.offset(30, 1, 0)
+                    : l == Layout.ROOT ? c.offset(0, com.example.animalfolklore.norse.ygg.YggdrasilPiece.CH_FLOOR + 1, 0) : l == Layout.SHORE ? c : null;
             Block altar = switch (l) {
                 case VOLCANO -> ModBlocks.VERMILION_ALTAR.get();
                 case DOME -> ModBlocks.BLACK_TORTOISE_ALTAR.get();
@@ -472,10 +537,47 @@ public final class ArenaDevices {
             golem.setPos(Vec3.atBottomCenterOf(anchor));
             d.call(end, golem, 40, new ArrayList<>(), Kind.values());
             try {
-                com.example.animalfolklore.dev.DevSection.dumpBlocks(end, anchor.offset(-34, -8, -34), anchor.offset(34, 14, l == Layout.VOLCANO ? 48 : 34), "arena_" + l.name().toLowerCase(java.util.Locale.ROOT));
+                com.example.animalfolklore.dev.DevSection.dumpBlocks(end, anchor.offset(-34, l == Layout.NEST ? -22 : -8, -34), anchor.offset(34, 14, l == Layout.VOLCANO ? 48 : 34), "arena_" + l.name().toLowerCase(java.util.Locale.ROOT));
             } catch (Exception e) {
                 System.out.println("SMOKE arena dump failed " + e);
             }
         }
+        BlockPos c = new BlockPos(-600, 150, -2200);
+        for (int dy = -40; dy <= 6; dy++) for (int dx = -46; dx <= 46; dx++) for (int dz = -46; dz <= 46; dz++)
+            if (Math.sqrt(dx * dx + dz * dz) < 8 - dy * 0.95) end.setBlock(c.offset(dx, dy, dz), Blocks.STONE.defaultBlockState(), 2 | 16);
+        var garden = new com.example.animalfolklore.worldgen.LuwuNestPiece(c);
+        for (int cx = c.getX() - 48 >> 4; cx <= c.getX() + 48 >> 4; cx++) for (int cz = c.getZ() - 48 >> 4; cz <= c.getZ() + 48 >> 4; cz++)
+            garden.postProcess(end, end.structureManager(), end.getChunkSource().getGenerator(), end.getRandom(), new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, end.getMinY(), cz << 4, (cx << 4) + 15, end.getMaxY(), (cz << 4) + 15), new net.minecraft.world.level.ChunkPos(cx, cz), c);
+        try {
+            com.example.animalfolklore.dev.DevSection.dumpBlocks(end, c.offset(-36, -20, -36), c.offset(36, 12, 36), "arena_luwu");
+        } catch (Exception e) {
+            System.out.println("SMOKE arena dump failed " + e);
+        }
+        springTest(end, c.offset(0, 60, 0));
+    }
+
+    /** 훔바바의 돌 지붕: 솟았다가 원래대로 돌아가는가. */
+    private static void springTest(ServerLevel end, BlockPos c) {
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-16, -4, -16), c.offset(16, 9, 16))) {
+            BlockState s = p.getY() < c.getY() ? Blocks.DIRT.defaultBlockState() : p.getY() == c.getY() + 6 && (p.getX() + p.getZ()) % 3 == 0 ? Blocks.SPRUCE_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true) : Blocks.AIR.defaultBlockState();
+            end.setBlock(p, s, 2 | 16);
+        }
+        java.util.function.Supplier<List<BlockState>> look = () -> {
+            List<BlockState> l = new ArrayList<>();
+            for (BlockPos p : BlockPos.betweenClosed(c.offset(-16, -6, -16), c.offset(16, 9, 16))) l.add(end.getBlockState(p));
+            return l;
+        };
+        List<BlockState> before = look.get();
+        ArenaDevices d = new ArenaDevices();
+        d.spring(end, c);
+        int n = d.built.size();
+        var who = net.minecraft.world.entity.EntityType.VILLAGER.create(end, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        int safe = 0;
+        for (Built b : d.built) {
+            who.setPos(Vec3.atBottomCenterOf(b.ground.above()));
+            if (com.example.animalfolklore.combat.Desperation.covered(2).test(end, who, who)) safe++;
+        }
+        d.quiet(end);
+        System.out.println("SMOKE devices FOREST spring " + n + " safe " + safe + " restored " + before.equals(look.get()));
     }
 }

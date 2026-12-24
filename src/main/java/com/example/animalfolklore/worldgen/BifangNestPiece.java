@@ -22,14 +22,14 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
  * <pre>
  *   바깥 비탈 (반경 24~56): 붉은 테라코타 -> 현무암·흑암 -> 꼭대기 테두리는 마그마
  *   분화구 (반경 24 안): 가파른 안벽, 바닥은 용암 호수
- *   가운데 섬 (반경 7): 흑암 기둥 위 광택 흑암 벽돌 단, 한가운데 필방의 둥지 돌, 네 귀퉁이에 꺼지지 않는 불기둥
+ *   가운데 섬 (반경 13): 숯이 된 나무와 뼈로 엮은 큰 새 둥지, 한가운데 필방의 둥지 돌, 테두리 네 곳에 꺼지지 않는 불기둥
  *   북쪽 다리: 북쪽 테두리에서 섬까지 이어지는 흑암 다리 
  * </pre>
  */
 public class BifangNestPiece extends StructurePiece {
     static final int R_OUT = 56;
     static final int R_RIM = 24;
-    static final int R_ISLAND = 7;
+    static final int R_ISLAND = 13;
     static final int H_RIM = 28;
     static final int LAVA = 12;       // 용암 호수 높이 (바닥 기준)
     static final int H_ISLAND = 20;   // 섬 꼭대기 높이
@@ -89,7 +89,7 @@ public class BifangNestPiece extends StructurePiece {
                 if (d > R_OUT) {
                     continue;
                 }
-                boolean bridge = Math.abs(dx) <= 1 && -dz > R_ISLAND - 1 && -dz < R_RIM + 2; // 북쪽(-Z)
+                boolean bridge = Math.abs(dx) <= 2 && -dz > R_ISLAND - 2 && -dz < R_RIM + 2; // 북쪽(-Z)
                 if (d >= R_RIM) {
                     this.slope(level, pos, x, z, d, cy, top);
                 } else {
@@ -99,15 +99,37 @@ public class BifangNestPiece extends StructurePiece {
         }
         // 섬 위의 제단과 불기둥
         this.placeIfInside(level, chunkBox, pos.set(cx, cy + H_ISLAND + 1, cz), ModBlocks.MIDBOSS_NEST.get().defaultBlockState());
+        // 둥지: 숯이 된 통나무와 뼈로 엮은 테두리 (네 방위는 트임), 안쪽엔 재와 깃털
+        for (int dx = -12; dx <= 12; dx++) for (int dz = -12; dz <= 12; dz++) {
+            double r = Math.sqrt(dx * dx + dz * dz), h = this.noise(cx + dx, cz + dz, 11);
+            int y = cy + H_ISLAND;
+            if (r > 1.5 && r < 9.7) this.placeIfInside(level, chunkBox, pos.set(cx + dx, y, cz + dz), (h < 0.1 ? Blocks.MAGMA_BLOCK : h < 0.32 ? Blocks.SOUL_SOIL : h < 0.6 ? Blocks.BASALT : h < 0.8 ? Blocks.SMOOTH_BASALT : Blocks.BLACKSTONE).defaultBlockState());
+            if (r >= 9.5 && r <= 11.8 && Math.abs(dx) > 1 && Math.abs(dz) > 1) {
+                var axis = h < 0.5 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z;
+                int high = r > 10.2 && r < 11.2 ? 2 + (this.noise(cx + dx, cz + dz, 12) < 0.35 ? 1 : 0) : 1;
+                for (int k = 1; k <= high; k++) {
+                    double g = this.noise(cx + dx + k * 7, cz + dz, 13);
+                    this.placeIfInside(level, chunkBox, pos.set(cx + dx, y + k, cz + dz), (g < 0.22 ? Blocks.BONE_BLOCK : g < 0.6 ? Blocks.DARK_OAK_LOG : Blocks.STRIPPED_DARK_OAK_LOG).defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, axis));
+                }
+            } else if (r > 7.6 && r < 9.5 && h > 0.9) {
+                this.placeIfInside(level, chunkBox, pos.set(cx + dx, y + 1, cz + dz), (h > 0.95 ? Blocks.RED_CARPET : Blocks.BLUE_CARPET).defaultBlockState());   // 떨어진 깃털
+            }
+        }
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
-                int px = cx + sx * 4, pz = cz + sz * 4;
-                for (int h = 1; h <= 3; h++) {
-                    this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + h, pz), Blocks.RED_NETHER_BRICKS.defaultBlockState());
+                int px = cx + sx * 8, pz = cz + sz * 8;
+                for (int h = 0; h <= 5; h++) {
+                    this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + h, pz), (h == 4 ? Blocks.CHISELED_NETHER_BRICKS : Blocks.RED_NETHER_BRICKS).defaultBlockState());
+                    if (h <= 1) for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) this.placeIfInside(level, chunkBox, pos.set(px + o[0], cy + H_ISLAND + h, pz + o[1]), Blocks.BLACKSTONE.defaultBlockState());
                 }
-                this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + 4, pz), Blocks.NETHERRACK.defaultBlockState());
-                this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + 5, pz), Blocks.FIRE.defaultBlockState());
+                this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + 6, pz), Blocks.NETHERRACK.defaultBlockState());
+                this.placeIfInside(level, chunkBox, pos.set(px, cy + H_ISLAND + 7, pz), Blocks.FIRE.defaultBlockState());
             }
+        }
+        for (int dz = -R_RIM - 1; dz <= -R_ISLAND; dz += 3) for (int sx = -1; sx <= 1; sx += 2) {   // 다리 난간 기둥
+            double t = Mth.clamp((-dz - R_ISLAND) / (double) (R_RIM - R_ISLAND), 0.0, 1.0);
+            this.placeIfInside(level, chunkBox, pos.set(cx + sx * 2, cy + H_ISLAND + (int) Math.round((H_RIM - H_ISLAND) * t) + 1, cz + dz), Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState());
         }
     }
 
