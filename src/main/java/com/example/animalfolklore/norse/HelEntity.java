@@ -82,6 +82,7 @@ public class HelEntity extends NorseBoss {
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
+        this.setAct(this.curseWind > 0);
         if (this.tickCount % 4 == 0) level.sendParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0.4, 0.8, 0.4, 0.01);
         LivingEntity t = this.getTarget();
         if (t == null) return;

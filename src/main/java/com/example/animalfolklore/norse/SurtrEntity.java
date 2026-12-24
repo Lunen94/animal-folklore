@@ -96,6 +96,7 @@ public class SurtrEntity extends NorseBoss {
             return;
         }
         if (!(this.level() instanceof ServerLevel level)) return;
+        this.setAct(this.smashWind > 0);
         LivingEntity t = this.getTarget();
         if (t == null) return;
         if (this.desperation.tick(level, this)) return;

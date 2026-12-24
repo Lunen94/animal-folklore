@@ -6,6 +6,11 @@ public interface EliteVisual {
         return 0;
     }
 
+    /** 큰 기술을 준비하는 자세의 정도 0~1 (부드럽게 바뀐다). */
+    default float visualAct(float partial) {
+        return 0.0f;
+    }
+
     default boolean visualFlag() {
         return false;
     }

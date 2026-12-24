@@ -56,6 +56,7 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
                 s.barding = "sapsal_armor";
             }
         }
+        s.act = e instanceof EliteVisual v0 ? v0.visualAct(partial) : 0.0f;
         if (e instanceof EliteVisual v) {
             s.form = v.visualForm();
             s.role = s.form;
@@ -67,6 +68,12 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
     @SuppressWarnings("unchecked")
     public EliteRenderer<T> withBarding(EntityModel<EliteRenderState> armor) {
         this.addLayer(new BardingLayer((net.minecraft.client.renderer.entity.RenderLayerParent<EliteRenderState, EntityModel<? super EliteRenderState>>) (Object) this, armor));
+        return this;
+    }
+
+    /** 스스로 빛나는 부분을 덧그린다 (textures/entity/<이름>_glow.png). */
+    public EliteRenderer<T> withGlow(String name) {
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));
         return this;
     }
 

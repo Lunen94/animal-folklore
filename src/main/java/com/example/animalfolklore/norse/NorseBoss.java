@@ -38,7 +38,36 @@ import com.example.animalfolklore.peril.PerilBoss;
 import net.minecraft.world.BossEvent;
 
 /** 네더 북유럽 보스 공통 (체력바·낙하 피해 없음·불에 타지 않음은 등록에서). 쿨타임 도우미. */
-public abstract class NorseBoss extends PerilBoss {
+public abstract class NorseBoss extends PerilBoss implements com.example.animalfolklore.kelite.EliteVisual {
+    /** 큰 기술을 준비하는 중 (모델이 자세를 잡는다). */
+    private static final EntityDataAccessor<Boolean> DATA_ACT = SynchedEntityData.defineId(NorseBoss.class, EntityDataSerializers.BOOLEAN);
+    private float act, actO;
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ACT, false);
+    }
+
+    protected void setAct(boolean on) {
+        if (this.entityData.get(DATA_ACT) != on) this.entityData.set(DATA_ACT, on);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide()) return;
+        this.actO = this.act;
+        boolean on = this.entityData.get(DATA_ACT);
+        this.act = on ? Math.min(1.0f, this.act + 0.12f) : Math.max(0.0f, this.act - 0.3f);   // 천천히 들고 빠르게 내리친다
+    }
+
+    @Override
+    public float visualAct(float partial) {
+        float a = net.minecraft.util.Mth.lerp(partial, this.actO, this.act);
+        return a * a * (3.0f - 2.0f * a);
+    }
+
     protected NorseBoss(EntityType<? extends Monster> type, Level level, BossEvent.BossBarColor color) {
         super(type, level, color);
         this.xpReward = 200;

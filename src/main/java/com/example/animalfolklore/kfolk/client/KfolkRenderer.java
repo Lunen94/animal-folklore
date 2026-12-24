@@ -27,6 +27,17 @@ public class KfolkRenderer<T extends Mob> extends MobRenderer<T, KfolkRenderStat
         this.scale = scale;
     }
 
+    /** 스스로 빛나는 부분을 덧그린다. */
+    public KfolkRenderer<T> withGlow(String name) {
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));
+        return this;
+    }
+
+    @Override
+    protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T e) {
+        return e.getBoundingBox().inflate(e.getBbWidth());   // 날개가 판정 상자 밖까지 뻗어도 잘리지 않게
+    }
+
     @Override
     protected void scale(KfolkRenderState s, com.mojang.blaze3d.vertex.PoseStack pose) {
         if (this.scale != 1.0f) pose.scale(this.scale, this.scale, this.scale);
