@@ -38,22 +38,16 @@ import java.util.UUID;
  * <ul>
  *   <li>현무(기린) 투구: 숨이 줄지 않는다.</li>
  *   <li>주작(기린) 갑옷: 쓰러지면 체력 40%로 불꽃 속에서 다시 일어난다 (5분에 한 번). 날개 돋친 것은 겉날개처럼 난다.</li>
- *   <li>청룡(기린) 각반: 공중에서 스페이스로 한 번 더 뛴다(구름 밟기), 비·뇌우를 맞으면 이동 +25%·공격 속도 +20%, 번개 피해·마비·기절 면역
- *       (기린의 번개는 30% 들어온다).</li>
- *   <li>백호(기린) 신발: 달리면 +30%, 한 칸 반 오르기, 낙하 피해 없음, 출혈 면역(기린의 칼바람은 30% 확률로 뚫는다), 근접 공격에 25% 출혈 3초.</li>
- *   <li>기린 네 벌 (오행 조화): 주작의 열기·백호의 칼바람·현무의 혹한·청룡의 번개 두르기를 모두 막는다 ({@link com.example.animalfolklore.item.ElementWard}).</li>
+ *   <li>청룡(기린) 각반: 공중에서 스페이스로 한 번 더 뛴다(구름 밟기).</li>
+ *   <li>백호(기린) 신발: 한 칸 반 오르기, 낙하 피해 없음, 근접 공격에 25% 출혈 3초.</li>
+ *   <li>상태 면역·속성 피해 감소·조건부 속도는 {@link GuardianArmor}.</li>
  * </ul>
  * 피해 종류와 속성 상성은 {@link DamageRules}, {@link ElementCycle}.
  */
 public final class DivineGearEvents {
     private DivineGearEvents() {}
 
-    private static final Identifier STORM_SPEED = AnimalFolklore.id("azure_storm_speed");
-    private static final Identifier STORM_ATTACK = AnimalFolklore.id("azure_storm_attack");
-    private static final Identifier TIGER_SPRINT = AnimalFolklore.id("white_tiger_sprint");
     private static final String REBIRTH_READY = "animalfolklore_rebirth_ready";
-    /** 기린의 번개가 이 틱에 마비를 걸려 한다 (청룡 각반의 면역을 30% 확률로 뚫는다). */
-    public static final String PARALYSIS_PIERCE_TICK = "animalfolklore_paralysis_pierce_tick";
     public static final int REBIRTH_COOLDOWN = 6000;
 
     private static final Set<UUID> JUMP_HELD = new HashSet<>();
@@ -83,27 +77,15 @@ public final class DivineGearEvents {
             level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(), 14, 0.4, 0.05, 0.4, 0.02);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 0.8f, 1.3f);
         }
-        if (player.tickCount % 10 == 0) {
-            boolean storm = legs && level.isRainingAt(player.blockPosition().above());
-            toggle(player.getAttribute(Attributes.MOVEMENT_SPEED), STORM_SPEED, storm, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-            toggle(player.getAttribute(Attributes.ATTACK_SPEED), STORM_ATTACK, storm, 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-            if (storm && player.isSprinting()) {
-                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.3, player.getZ(), 3, 0.3, 0.1, 0.3, 0.05);
-            }
+        GuardianArmor.tick(player, level);
+        if (legs && player.tickCount % 10 == 0 && player.isSprinting() && level.isRainingAt(player.blockPosition().above())) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.3, player.getZ(), 3, 0.3, 0.1, 0.3, 0.05);
         }
-        // 백호: 질주
-        toggle(player.getAttribute(Attributes.MOVEMENT_SPEED), TIGER_SPRINT, GearRegistry.tigerBoots(player) && player.isSprinting(), 0.3,
-                AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         // 날개 돋친 갑옷: 불사조 날개처럼 (RelicEvents 가 날갯짓 가속까지 맡는다)
     }
 
-    private static void toggle(AttributeInstance attr, Identifier id, boolean on, double amount, AttributeModifier.Operation op) {
-        if (attr == null) return;
-        if (on && !attr.hasModifier(id)) attr.addTransientModifier(new AttributeModifier(id, amount, op));
-        else if (!on && attr.hasModifier(id)) attr.removeModifier(id);
-    }
-
     public static void forget(UUID id) {
+        GuardianArmor.forget(id);
         JUMP_HELD.remove(id);
         AIR_JUMPED.remove(id);
     }
@@ -114,15 +96,6 @@ public final class DivineGearEvents {
         LivingEntity victim = event.getEntity();
         if (!(victim.level() instanceof ServerLevel level)) return;
         var source = event.getSource();
-        // 청룡 각반: 번개 면역 (기린의 번개는 30%)
-        if (source.is(DamageTypeTags.IS_LIGHTNING) && GearRegistry.dragonLegs(victim)) {
-            if (source.is(QilinEntity.THUNDER_DAMAGE)) {
-                event.setAmount(event.getAmount() * QilinEntity.PIERCE);
-            } else {
-                event.setCanceled(true);
-                return;
-            }
-        }
         Entity attacker = source.getEntity();
         ItemStack weapon = source.getWeaponItem();
         // 피해 종류(물리·마법·고정), 속성, 갑옷 꿰뚫기
@@ -144,23 +117,12 @@ public final class DivineGearEvents {
         LivingEntity e = event.getEntity();
         MobEffectInstance in = event.getEffectInstance();
         if (in == null || e.level().isClientSide()) return;
-        var effect = in.getEffect();
-        boolean bleeding = effect.is(ModEffects.BLEEDING.getKey()) || effect.is(BleedingEvents.SCRAPFIRE_BLEEDING) || effect.is(BleedingEvents.SIMPLEGUNMOD_BLEEDING);
-        boolean paralysis = effect.is(ModEffects.PARALYSIS.getKey());
-        boolean stun = effect.is(ModEffects.STUN.getKey());
-        boolean deny = false;
-        if ((paralysis || stun) && GearRegistry.dragonLegs(e)) {
-            if (!BleedingEvents.isDirect() && paralysis) return;      // 출혈 이벤트가 다시 거는 길에서 판단한다
-            long now = e.level().getGameTime();
-            boolean pierce = e.getPersistentData().getLongOr(PARALYSIS_PIERCE_TICK, -1L) == now && e.getRandom().nextFloat() < QilinEntity.PIERCE;
-            deny = !pierce;
-        } else if (bleeding && GearRegistry.tigerBoots(e)) {
-            if (!BleedingEvents.isDirect()) return;
-            boolean pierce = e.getPersistentData().getLongOr(BleedingEffect.PIERCE_UNTIL, 0L) >= e.level().getGameTime()
-                    && e.getRandom().nextFloat() < QilinEntity.PIERCE;
-            deny = !pierce;
-        }
-        if (deny) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        GuardianArmor.Line line = GuardianArmor.lineOf(in.getEffect());
+        if (line == null) return;
+        boolean bleeding = line == GuardianArmor.Line.METAL && !in.getEffect().is(ModEffects.BINDING.getKey());
+        if (bleeding && !BleedingEvents.isDirect()) return;      // 출혈 이벤트가 다시 거는 길에서 판단한다
+        boolean pierce = bleeding && e.getPersistentData().getLongOr(BleedingEffect.PIERCE_UNTIL, 0L) >= e.level().getGameTime();
+        if (GuardianArmor.resists(e, line, pierce)) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
     // ------------------------------------------------------------------ 주작: 다시 일어나기

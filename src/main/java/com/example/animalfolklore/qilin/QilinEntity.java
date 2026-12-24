@@ -5,7 +5,6 @@ import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.effect.BleedingEffect;
 import com.example.animalfolklore.effect.ParalysisEffect;
 import com.example.animalfolklore.entity.BossEffects;
-import com.example.animalfolklore.item.ElementWard;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -529,10 +528,7 @@ public class QilinEntity extends PathfinderMob {
             boolean ring = Math.hypot(rel.x, rel.z) <= 5.0;
             boolean line = along > 0 && along <= 30 && across <= 2.0;
             if (!ring && !line) continue;
-            // 번개를 두른 깃털 갑옷·바지 (하나마다 -50%) 를 30% 무시
-            float ward = Math.min(1.0f, 0.5f * ElementWard.storm(hit)) * (1.0f - PIERCE);
-            if (hit.hurtServer(level, src, THUNDER_AMOUNT * (1.0f - ward))) {
-                hit.getPersistentData().putLong(com.example.animalfolklore.gear.DivineGearEvents.PARALYSIS_PIERCE_TICK, level.getGameTime());
+            if (hit.hurtServer(level, src, THUNDER_AMOUNT)) {
                 ParalysisEffect.addStack(level, hit, true);
             }
         }
@@ -622,9 +618,7 @@ public class QilinEntity extends PathfinderMob {
             if (dist > 22 || dist < 0.1 || rel.normalize().dot(this.aim) < Math.cos(Math.toRadians(35))) continue;
             if (hit.hurtServer(level, this.damageSources().mobAttack(this), GALE_DAMAGE)) {
                 hit.knockback(0.8, -this.aim.x, -this.aim.z);
-                // 쇠바늘 흰털 (부위마다 -25%) 을 30% 무시: 걸릴 확률도, 흐르는 피도
-                float ward = Math.min(1.0f, 0.25f * ElementWard.metal(hit)) * (1.0f - PIERCE);
-                if (this.random.nextFloat() < 0.4f * (1.0f - ward)) {
+                if (this.random.nextFloat() < 0.4f) {
                     hit.getPersistentData().putLong(BleedingEffect.PIERCE_UNTIL, level.getGameTime() + 105);
                     BleedingEffect.apply(hit, 100, this);
                 }

@@ -3,7 +3,6 @@ package com.example.animalfolklore.gear;
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.item.TooltipItem;
 import com.example.animalfolklore.registry.ModItems;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -12,16 +11,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -140,8 +134,10 @@ public final class GearRegistry {
     public static final TagKey<Item> TIER_DIVINE = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/divine"));
     public static final TagKey<Item> TIER_QILIN = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/qilin"));
 
-    /** 하위 +1, 사방신 +2, 기린 +3, 그 밖 0. */
+    /** 무기: 하위 +1, 사방신 +2, 기린 +3. 진화 갑옷은 +1·+2·+3·+5 ({@link GuardianArmor}). 그 밖 0. */
     public static int tierBonus(ItemStack s) {
+        int armor = GuardianArmor.enchant(s);
+        if (armor >= 0) return armor;
         return s.is(TIER_QILIN) ? 3 : s.is(TIER_DIVINE) ? 2 : s.is(TIER_LESSER) ? 1 : 0;
     }
 
@@ -150,8 +146,8 @@ public final class GearRegistry {
     public static final ResourceKey<Enchantment> ARMOR_PIERCE = ResourceKey.create(Registries.ENCHANTMENT, AnimalFolklore.id("armor_pierce"));
 
     private static DeferredItem<TooltipItem> piece(String name, ArmorMaterial m, ArmorType type, boolean winged, Rarity rarity) {
-        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 3), p -> {
-            Item.Properties q = p.humanoidArmor(m, type).rarity(rarity).fireResistant().attributes(attrs(name, m, type));
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, winged || type == ArmorType.BOOTS ? 2 : 1), p -> {
+            Item.Properties q = p.humanoidArmor(m, type).rarity(rarity).fireResistant().attributes(GuardianArmor.attributes(name, m, type));
             if (winged) {
                 q = q.component(DataComponents.GLIDER, Unit.INSTANCE)
                         .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
@@ -161,23 +157,6 @@ public final class GearRegistry {
             }
             return q;
         });
-    }
-
-    /** 방어·강도·밀치기 + 부위마다 붙는 것 (백호·기린 신발: 한 칸 반 오르기, 낙하 피해 없음). */
-    private static ItemAttributeModifiers attrs(String name, ArmorMaterial m, ArmorType type) {
-        EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.getSlot());
-        Identifier id = Identifier.withDefaultNamespace("armor." + type.getName());
-        var add = AttributeModifier.Operation.ADD_VALUE;
-        ItemAttributeModifiers.Builder b = ItemAttributeModifiers.builder()
-                .add(Attributes.ARMOR, new AttributeModifier(id, m.defense().get(type), add), group)
-                .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, m.toughness(), add), group)
-                .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, m.knockbackResistance(), add), group);
-        if (type == ArmorType.BOOTS) {
-            b.add(Attributes.STEP_HEIGHT, new AttributeModifier(AnimalFolklore.id(name + "_step"), 0.5, add), group);
-            b.add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(AnimalFolklore.id(name + "_fall"), -1.0,
-                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), group);
-        }
-        return b.build();
     }
 
     // ---- 입고 있는지 ----
@@ -204,13 +183,6 @@ public final class GearRegistry {
     public static boolean tigerBoots(LivingEntity e) {
         ItemStack s = e.getItemBySlot(EquipmentSlot.FEET);
         return s.is(WHITE_TIGER_BOOTS.get()) || s.is(QILIN_BOOTS.get());
-    }
-
-    /** 기린 장비 네 벌 (가슴은 날개 돋친 것도 친다). */
-    public static boolean fullQilin(LivingEntity e) {
-        ItemStack c = e.getItemBySlot(EquipmentSlot.CHEST);
-        return e.getItemBySlot(EquipmentSlot.HEAD).is(QILIN_HELMET.get()) && (c.is(QILIN_CHESTPLATE.get()) || c.is(QILIN_WINGED_CHESTPLATE.get()))
-                && e.getItemBySlot(EquipmentSlot.LEGS).is(QILIN_LEGGINGS.get()) && e.getItemBySlot(EquipmentSlot.FEET).is(QILIN_BOOTS.get());
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {

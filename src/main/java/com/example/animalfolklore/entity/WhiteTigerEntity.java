@@ -1,7 +1,6 @@
 package com.example.animalfolklore.entity;
 
 import com.example.animalfolklore.combat.Cue;
-import com.example.animalfolklore.item.ElementWard;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.registry.ModEffects;
 import com.example.animalfolklore.worldgen.WhiteTigerShrinePiece;
@@ -855,12 +854,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         }
         DamageSource gale = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(GALE_DAMAGE), this);
         for (LivingEntity hit : this.arenaVictims(level)) {
-            int ward = ElementWard.metal(hit);
-            if (ward >= ElementWard.FULL) {
-                level.sendParticles(ParticleTypes.CLOUD, hit.getX(), hit.getY() + 1.0, hit.getZ(), 2, 0.3, 0.3, 0.3, 0.0);
-                continue;
-            }
-            if (hit.hurtServer(level, gale, GALE_AMOUNT * ElementWard.auraFactor(ward))) {
+            if (hit.hurtServer(level, gale, GALE_AMOUNT)) {
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(), 1, 0.2, 0.3, 0.2, 0.0);
                 level.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(), 6, 0.4, 0.4, 0.4, 0.2);
             }

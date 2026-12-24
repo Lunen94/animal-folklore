@@ -74,12 +74,7 @@ public class BleedingEffect extends MobEffect {
         }
         var type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(BLEEDING_DAMAGE);
         DamageSource source = owner == null || owner == entity ? new DamageSource(type) : new DamageSource(type, owner, owner);
-        // 쇠바늘 흰털 방어구: 부위마다 25% 덜 흐르고, 네 부위면 피가 흐르지 않는다
-        float factor = com.example.animalfolklore.item.ElementWard.auraFactor(com.example.animalfolklore.item.ElementWard.metal(entity));
-        if (entity.getPersistentData().getLongOr(PIERCE_UNTIL, 0L) >= level.getGameTime()) {
-            factor = 1.0f - (1.0f - factor) * (1.0f - com.example.animalfolklore.qilin.QilinEntity.PIERCE);   // 기린의 출혈: 막이 30% 무시
-        }
-        float amount = (1.0f + amplifier) * factor;
+        float amount = 1.0f + amplifier;
         if (amount > 0.0f) {
             entity.hurtServer(level, source, amount);
         }

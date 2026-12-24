@@ -105,20 +105,20 @@ public final class DamageRules {
         set("azure_dragon_guard", Element.WIND, 10, 5, false);
         set("white_tiger_guard", Element.METAL, 10, 3, false);
         set("qilin_guard", Element.GOLD, 7, 5, false);
-        set("qilin", Element.GOLD, 7, 5, false);
-        one(Element.GOLD, 7, 5, "qilin_winged_chestplate");
-        one(Element.FIRE, 4, 0, "heatproof_scale_chestplate");
-        one(Element.WATER, 4, 0, "flowing_frost_helmet");
-        one(Element.WIND, 4, 0, "storm_feather_leggings");
-        one(Element.METAL, 4, 0, "bristle_fur_boots");
-        one(Element.FIRE, 6, 2, "blazing_heatproof_scale_chestplate");
-        one(Element.WATER, 6, 2, "earth_turtle_flowing_frost_helmet");
-        one(Element.WIND, 6, 2, "thunder_storm_feather_leggings");
-        one(Element.METAL, 6, 2, "luwu_bristle_fur_boots");
-        one(Element.FIRE, 10, 3, "vermilion_chestplate", "vermilion_winged_chestplate");
-        one(Element.WATER, 10, 3, "black_tortoise_helmet");
-        one(Element.WIND, 10, 5, "azure_dragon_leggings");
-        one(Element.METAL, 10, 3, "white_tiger_boots");
+        set("qilin", Element.GOLD, 15, 15, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 18/5 → 26/10 → 32/15 → 황금 15/15
+        one(Element.GOLD, 15, 15, "qilin_winged_chestplate");
+        one(Element.FIRE, 18, 5, "heatproof_scale_chestplate");
+        one(Element.WATER, 18, 5, "flowing_frost_helmet");
+        one(Element.WIND, 18, 5, "storm_feather_leggings");
+        one(Element.METAL, 18, 5, "bristle_fur_boots");
+        one(Element.FIRE, 26, 10, "blazing_heatproof_scale_chestplate");
+        one(Element.WATER, 26, 10, "earth_turtle_flowing_frost_helmet");
+        one(Element.WIND, 26, 10, "thunder_storm_feather_leggings");
+        one(Element.METAL, 26, 10, "luwu_bristle_fur_boots");
+        one(Element.FIRE, 32, 15, "vermilion_chestplate", "vermilion_winged_chestplate");
+        one(Element.WATER, 32, 15, "black_tortoise_helmet");
+        one(Element.WIND, 32, 15, "azure_dragon_leggings");
+        one(Element.METAL, 32, 15, "white_tiger_boots");
     }
 
     private static @Nullable String path(@Nullable Identifier id) {
@@ -449,10 +449,12 @@ public final class DamageRules {
         if (in == null && "frozen_war_mace".equals(p)) in = new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
         if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 4.0f, 0.0f);
         if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));
+        GuardianArmor.tooltip(stack, out);
         Ward w = ward(stack);
         if (w == null) return;
         if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));
         if (w.magic() > 0) out.accept(Component.translatable("tooltip.animalfolklore.magic_defense", w.magic()).withStyle(ChatFormatting.LIGHT_PURPLE));
         if (w.poison() > 0) out.accept(Component.translatable("tooltip.animalfolklore.poison_resistance", w.poison()).withStyle(ChatFormatting.DARK_GREEN));
+        GuardianArmor.tooltipEnd(stack, out);
     }
 }

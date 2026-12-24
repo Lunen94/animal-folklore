@@ -112,7 +112,7 @@ public class AnimalFolklore {
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.village.PeachTrades::onVillagerTrades);
         NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.village.PeachTrades::onWandererTrades);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) ->
-                RelicEvents.forget(e.getEntity().getUUID()));
+                { RelicEvents.forget(e.getEntity().getUUID()); com.example.animalfolklore.gear.DivineGearEvents.forget(e.getEntity().getUUID()); });
     }
 
     public static Identifier id(String path) {

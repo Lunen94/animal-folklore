@@ -2,7 +2,6 @@ package com.example.animalfolklore.ship;
 
 import com.example.animalfolklore.caleuche.CaleucheRegistry;
 import com.example.animalfolklore.caleuche.GhostSailorEntity;
-import com.example.animalfolklore.item.ElementWard;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -379,10 +378,7 @@ public class CaleucheEntity extends ShipEntity {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(8, 6, 8),
                 e -> e.isAlive() && !(e instanceof GhostSailorEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
             if (e.distanceToSqr(this.getX(), e.getY(), this.getZ()) > r * r) continue;
-            int ward = ElementWard.cold(e);
-            if (ward >= 2) continue;
-            float dmg = 2.0f * (1.0f - 0.5f * ward);
-            e.hurtServer(level, this.damageSources().freeze(), dmg);
+            e.hurtServer(level, this.damageSources().freeze(), 2.0f);
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), null);
             e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze() + 40, e.getTicksFrozen() + 30));
         }

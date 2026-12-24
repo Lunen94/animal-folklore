@@ -30,13 +30,12 @@ public class ParalysisEffect extends MobEffect {
         addStack(level, entity, false);
     }
 
-    /** @param pierce 기린의 번개: 번개를 두른 깃털 투구를 30% 무시한다. */
+    /** @param pierce 기린의 번개: 마비 면역 확률을 30% 무시한다. */
     public static void addStack(ServerLevel level, LivingEntity entity, boolean pierce) {
-        if (com.example.animalfolklore.item.ElementWard.resistsParalysis(entity)
-                && !(pierce && entity.getRandom().nextFloat() < com.example.animalfolklore.qilin.QilinEntity.PIERCE)) {
+        if (com.example.animalfolklore.gear.GuardianArmor.resists(entity, com.example.animalfolklore.gear.GuardianArmor.Line.WIND, pierce)) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5, entity.getZ(),
                     3, 0.3, 0.4, 0.3, 0.05);
-            return; // 번개를 두른 깃털 투구가 흘려보냈다
+            return; // 바지의 마비 면역이 흘려보냈다
         }
         MobEffectInstance current = entity.getEffect(ModEffects.PARALYSIS);
         int stacks = current == null ? 1 : current.getAmplifier() + 2;

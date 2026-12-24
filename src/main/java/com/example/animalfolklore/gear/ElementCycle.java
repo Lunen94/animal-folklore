@@ -52,7 +52,7 @@ public final class ElementCycle {
     }
 
     /** 이 피해가 속성 피해이면 그 속성. 마법으로 정한 피해는 속성이 없다. */
-    static @Nullable Element of(DamageSource source) {
+    public static @Nullable Element of(DamageSource source) {
         if (source.is(DamageRules.MAGIC)) return null;
         for (Element e : Element.values()) if (source.is(e.damage)) return e;
         return null;

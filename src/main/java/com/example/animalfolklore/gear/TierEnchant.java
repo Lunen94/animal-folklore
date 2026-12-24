@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 
 /**
- * 진화한 장비의 마법부여 최대 단계: 하위 +1, 사방신 +2, 기린 +3 ({@link GearRegistry#tierBonus}).
+ * 진화한 장비의 마법부여 최대 단계: 하위 +1, 사방신 +2, 기린 +3, 진화 갑옷은 +1·+2·+3·+5 ({@link GearRegistry#tierBonus}).
  * 모루에서 상한에 닿은(또는 넘은) 마법부여에 그 마법부여의 <b>최고 단계</b>(책이나 장비)를 합치면 한 단씩 오른다.
  * 그 밖에 합칠 때도 바닐라가 상한으로 깎아 버리는 일이 없게 넘은 단계를 지켜 준다.
  * 단계가 하나뿐인 것(수선·화염 등), 저주, 갑옷 꿰뚫기(이미 X 까지)는 오르지 않는다.

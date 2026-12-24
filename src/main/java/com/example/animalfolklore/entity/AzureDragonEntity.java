@@ -2,7 +2,6 @@ package com.example.animalfolklore.entity;
 
 import com.example.animalfolklore.combat.Cue;
 import com.example.animalfolklore.effect.ParalysisEffect;
-import com.example.animalfolklore.item.ElementWard;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.worldgen.AzureDragonIslandPiece;
 import java.util.ArrayList;
@@ -672,7 +671,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         Vec3 end = mouth.add(this.aim.scale(range));
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, end).inflate(2.0), e -> e != this && e.isAlive())) {
             if (distanceToSegment(hit.getBoundingBox().getCenter(), mouth, end) < 1.6 + hit.getBbWidth() * 0.5
-                    && hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE * (1.0f - 0.5f * ElementWard.storm(hit)))) {
+                    && hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE * com.example.animalfolklore.gear.GuardianArmor.damageFactor(hit, com.example.animalfolklore.gear.ElementCycle.Element.WIND))) {
                 ParalysisEffect.addStack(level, hit);
             }
         }
@@ -815,13 +814,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         boolean stack = this.tickCount % 60 == 0;
         DamageSource storm = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(STORM_DAMAGE), this);
         for (LivingEntity hit : this.arenaVictims(level)) {
-            int ward = ElementWard.storm(hit);
-            if (ward >= 2) {
-                continue;
-            }
-            if (hit.hurtServer(level, storm, ward == 1 ? STORM_AMOUNT * 0.5f : STORM_AMOUNT)) {
+            if (hit.hurtServer(level, storm, STORM_AMOUNT)) {
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(), 6, 0.3, 0.5, 0.3, 0.1);
-                if (stack && ward == 0) {
+                if (stack) {
                     ParalysisEffect.addStack(level, hit);
                 }
             }

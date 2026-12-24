@@ -1,7 +1,6 @@
 package com.example.animalfolklore.entity;
 
 import com.example.animalfolklore.combat.Cue;
-import com.example.animalfolklore.item.ElementWard;
 import com.example.animalfolklore.registry.ModBlocks;
 import com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece;
 import java.util.ArrayList;
@@ -837,7 +836,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             if (off > 1.2 + along * 0.12 + hit.getBbWidth() * 0.5) {
                 continue; // 원뿔 밖
             }
-            float amount = BREATH_DAMAGE * (1.0f - 0.5f * ElementWard.cold(hit)); // 냉기 갑옷·바지 하나마다 -50%
+            float amount = BREATH_DAMAGE * com.example.animalfolklore.gear.GuardianArmor.damageFactor(hit, com.example.animalfolklore.gear.ElementCycle.Element.WATER);
             if (amount > 0.0f && hit.hurtServer(level, this.damageSources().mobAttack(this), amount)) {
                 hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
                 if (!hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
@@ -1134,12 +1133,11 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         DamageSource frost = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(FROST_DAMAGE), this);
         for (LivingEntity hit : this.arenaVictims(level)) {
-            int ward = ElementWard.cold(hit);
-            if (ward >= 2 || hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
+            if (hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
                 level.sendParticles(ParticleTypes.CLOUD, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(), 2, 0.3, 0.3, 0.3, 0.0);
                 continue;
             }
-            if (hit.hurtServer(level, frost, ward == 1 ? FROST_AMOUNT * 0.5f : FROST_AMOUNT)) {
+            if (hit.hurtServer(level, frost, FROST_AMOUNT)) {
                 hit.setTicksFrozen(Math.max(hit.getTicksFrozen(), 110));
                 level.sendParticles(ParticleTypes.SNOWFLAKE, hit.getX(), hit.getY() + hit.getBbHeight() * 0.5, hit.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
             }

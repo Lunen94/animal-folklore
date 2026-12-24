@@ -186,8 +186,8 @@ public final class ModItems {
     public static final ArmorMaterial BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 35, 3, 2.5f, 20);
     public static final ArmorMaterial LUWU_BRISTLE_FUR_MATERIAL = pieceArmor("bristle_fur", BRISTLE_FUR_REPAIR, 48, 4, 3.25f, 15);
 
-    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_CHESTPLATE = wardPiece("heatproof_scale_chestplate", HEATPROOF_MATERIAL, ArmorType.CHESTPLATE, true);
-    public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = wardPiece("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS, false);
+    public static final DeferredItem<TooltipItem> HEATPROOF_SCALE_CHESTPLATE = lowWard("heatproof_scale_chestplate", HEATPROOF_MATERIAL, ArmorType.CHESTPLATE);
+    public static final DeferredItem<TooltipItem> BRISTLE_FUR_BOOTS = lowWard("bristle_fur_boots", BRISTLE_FUR_MATERIAL, ArmorType.BOOTS);
     /** 중간 단계 (번개폭풍 바지와 같은 자리): 하위 + 중간보스 재료 (대장장이 작업대). */
     public static final DeferredItem<TooltipItem> BLAZING_HEATPROOF_SCALE_CHESTPLATE = midWard("blazing_heatproof_scale_chestplate", BLAZING_HEATPROOF_MATERIAL, ArmorType.CHESTPLATE);
     public static final DeferredItem<TooltipItem> LUWU_BRISTLE_FUR_BOOTS = midWard("luwu_bristle_fur_boots", LUWU_BRISTLE_FUR_MATERIAL, ArmorType.BOOTS);
@@ -197,11 +197,11 @@ public final class ModItems {
     public static final TagKey<Item> FLOWING_FROST_REPAIR = TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_flowing_frost_armor"));
     public static final ArmorMaterial FLOWING_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 35, 3, 2.5f, 20);
     public static final ArmorMaterial EARTH_FROST_MATERIAL = pieceArmor("flowing_frost", FLOWING_FROST_REPAIR, 48, 4, 3.25f, 15);
-    public static final DeferredItem<TooltipItem> FLOWING_FROST_HELMET = frostPiece("flowing_frost_helmet", ArmorType.HELMET);
+    public static final DeferredItem<TooltipItem> FLOWING_FROST_HELMET = lowWard("flowing_frost_helmet", FLOWING_FROST_MATERIAL, ArmorType.HELMET);
     public static final DeferredItem<TooltipItem> EARTH_FROST_HELMET = midWard("earth_turtle_flowing_frost_helmet", EARTH_FROST_MATERIAL, ArmorType.HELMET);
 
     private static DeferredItem<TooltipItem> midWard(String name, ArmorMaterial material, ArmorType type) {
-        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> props.humanoidArmor(material, type).rarity(Rarity.EPIC).fireResistant());
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, type == ArmorType.HELMET ? 1 : 0), props -> props.humanoidArmor(material, type).rarity(Rarity.EPIC).fireResistant().attributes(com.example.animalfolklore.gear.GuardianArmor.attributes(name, material, type)));
     }
 
     /** 한 부위만 쓰는 재질: 모든 칸 방어 def (실제로 쓰는 칸은 하나). */
@@ -212,25 +212,9 @@ public final class ModItems {
                 ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
     }
 
-    private static DeferredItem<TooltipItem> frostPiece(String name, ArmorType type) {
-        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
-            Item.Properties p = props.humanoidArmor(FLOWING_FROST_MATERIAL, type).rarity(Rarity.RARE).fireResistant();
-            if (type == ArmorType.BOOTS) {
-                // 신발: 물갈퀴 III만큼 물속에서 빠르다 (기본 방어 능력치는 그대로 두고 덧붙인다)
-                net.minecraft.world.entity.EquipmentSlotGroup feet = net.minecraft.world.entity.EquipmentSlotGroup.FEET;
-                p = p.attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
-                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
-                        .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 3.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
-                        .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                                net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots"), 0.1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
-                        .add(net.minecraft.world.entity.ai.attributes.Attributes.WATER_MOVEMENT_EFFICIENCY, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                                AnimalFolklore.id("flowing_frost_boots"), 1.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), feet)
-                        .build());
-            }
-            return p;
-        });
+    private static DeferredItem<TooltipItem> lowWard(String name, ArmorMaterial material, ArmorType type) {
+        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, type == ArmorType.HELMET ? 1 : 0),
+                props -> props.humanoidArmor(material, type).rarity(Rarity.RARE).fireResistant().attributes(com.example.animalfolklore.gear.GuardianArmor.attributes(name, material, type)));
     }
 
     // ---- 현무 쪽 상급 엘리트 재료 ----
@@ -252,11 +236,9 @@ public final class ModItems {
     /** 하위신수 바지 6·강도 2.5, 중간보스 바지 7·강도 3.25 (위 진화 갑옷과 한 묶음). */
     public static final ArmorMaterial STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 35, 6, 2.5f, 20);
     public static final ArmorMaterial THUNDER_STORM_FEATHER_MATERIAL = legsArmor("storm_feather", STORM_FEATHER_REPAIR, 48, 7, 3.25f, 15);
-    public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = stormPiece("storm_feather_leggings", ArmorType.LEGGINGS);
+    public static final DeferredItem<TooltipItem> STORM_FEATHER_LEGGINGS = lowWard("storm_feather_leggings", STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS);
     /** 번개폭풍의 하늘깃털바지: 폭풍의 하늘깃털바지 + 뇌수의 번개 구슬 (대장장이 작업대). 번개 막기는 같다. */
-    public static final DeferredItem<TooltipItem> THUNDER_STORM_FEATHER_LEGGINGS = ITEMS.registerItem("thunder_storm_feather_leggings",
-            props -> new TooltipItem(props, "thunder_storm_feather_leggings", 2),
-            props -> props.humanoidArmor(THUNDER_STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS).rarity(Rarity.EPIC).fireResistant());
+    public static final DeferredItem<TooltipItem> THUNDER_STORM_FEATHER_LEGGINGS = midWard("thunder_storm_feather_leggings", THUNDER_STORM_FEATHER_MATERIAL, ArmorType.LEGGINGS);
 
     /** 바지 하나만 쓰는 재질: 바지 방어 legs, 나머지 칸은 비슷한 비율로. */
     private static ArmorMaterial legsArmor(String asset, TagKey<Item> repair, int durability, int legs, float tough, int enchant) {
@@ -268,39 +250,6 @@ public final class ModItems {
         defense.put(ArmorType.BODY, legs + 3);
         return new ArmorMaterial(durability, defense, enchant, SoundEvents.ARMOR_EQUIP_ELYTRA, tough, 0.0f, repair,
                 ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
-    }
-
-    private static DeferredItem<TooltipItem> stormPiece(String name, ArmorType type) {
-        return ITEMS.registerItem(name, props -> new TooltipItem(props, name, 2), props -> {
-            Item.Properties p = props.humanoidArmor(STORM_FEATHER_MATERIAL, type).rarity(Rarity.RARE).fireResistant();
-            if (type == ArmorType.BOOTS) {
-                // 신발: 가벼운 착지 (안전한 낙하 거리 +6, 낙하 피해 절반). 느린 낙하는 RelicEvents에서.
-                p = p.attributes(bootsWith(
-                        net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE, AnimalFolklore.id("storm_feather_boots_fall"), 6.0,
-                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE,
-                        net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER, AnimalFolklore.id("storm_feather_boots_landing"), -0.5,
-                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-            }
-            return p;
-        });
-    }
-
-    /** 네더라이트급 신발 기본 능력치에 두 가지를 덧붙인다. */
-    private static net.minecraft.world.item.component.ItemAttributeModifiers bootsWith(
-            net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a1, net.minecraft.resources.Identifier id1, double v1,
-            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation o1,
-            net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a2, net.minecraft.resources.Identifier id2, double v2,
-            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation o2) {
-        net.minecraft.world.entity.EquipmentSlotGroup feet = net.minecraft.world.entity.EquipmentSlotGroup.FEET;
-        net.minecraft.resources.Identifier armor = net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots");
-        var add = net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
-        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.0, add), feet)
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 3.5, add), feet)
-                .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(armor, 0.1, add), feet)
-                .add(a1, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id1, v1, o1), feet)
-                .add(a2, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id2, v2, o2), feet)
-                .build();
     }
 
     // ---- 청룡 쪽 상급 엘리트 재료 ----
@@ -322,25 +271,6 @@ public final class ModItems {
             com.example.animalfolklore.item.BloodySickleItem::new, props -> props.sword(net.minecraft.world.item.ToolMaterial.IRON, 1.5f, -1.9f));
     public static final DeferredItem<SpawnEggItem> POLUDNITSA_SPAWN_EGG =
             ITEMS.registerItem("poludnitsa_spawn_egg", props -> new SpawnEggItem(props.spawnEgg(ModEntities.POLUDNITSA.get())));
-
-    /** 하위 신수 방어구: 네더라이트 + 하위 신수의 혼. 방어는 네더라이트와 같고(3·8·6·3) 강도 3.5, 내구도 40배, 마법부여 16. */
-    private static ArmorMaterial wardArmor(String asset, TagKey<Item> repair) {
-        java.util.Map<ArmorType, Integer> defense = new java.util.EnumMap<>(ArmorType.class);
-        defense.put(ArmorType.BOOTS, 3);
-        defense.put(ArmorType.LEGGINGS, 6);
-        defense.put(ArmorType.CHESTPLATE, 8);
-        defense.put(ArmorType.HELMET, 3);
-        defense.put(ArmorType.BODY, 11);
-        return new ArmorMaterial(40, defense, 16, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.5f, 0.1f, repair,
-                ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id(asset)));
-    }
-
-    private static DeferredItem<TooltipItem> wardPiece(String name, ArmorMaterial material, ArmorType type, boolean fireproof) {
-        return ITEMS.registerItem(name, props -> new TooltipItem(props, name.startsWith("heatproof") ? "heatproof_scale_armor" : "bristle_fur_armor", 3),
-                props -> {
-                    return props.humanoidArmor(material, type).rarity(Rarity.RARE).fireResistant();   // 네더라이트에서 진화
-                });
-    }
 
     /** 행운의 뿔 부적: 장신구 부적 칸. 늘 행운 I. */
     public static final DeferredItem<TooltipItem> LUCKY_ANTLER_CHARM = ITEMS.registerItem("lucky_antler_charm",

@@ -42,6 +42,7 @@ public final class MythicSelfTest {
     }
 
     public static void run(ServerLevel level) {
+        GuardianArmor.selfTest(level);
         try {
             String[][] want = {{"imugi_metalhide", "HA"}, {"imugi_helmet", "MMM", "MOM"}, {"imugi_chestplate", "O.O", "MOM", "MMM"}, {"imugi_leggings", "MMM", "M.M", "O.O"},
                     {"imugi_boots", "M.M", "O.O"}, {"imugi_spear", ".FF", "MOF", "AM."}, {"frozen_orichalcum_helmet", "SSS", "O.O"}, {"frozen_orichalcum_chestplate", "S.O", "SOS", "OSS"},
