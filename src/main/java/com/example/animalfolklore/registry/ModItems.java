@@ -156,9 +156,9 @@ public final class ModItems {
     public static final DeferredItem<TooltipItem> REDCAP_BOOTS = ITEMS.registerItem("redcap_boots",
             props -> new TooltipItem(props, "redcap_boots", 3), props -> props.stacksTo(1));
 
-    /** 갓파의 접시: 장신구 부적 칸. 물속에서 숨 쉬고 빠르게 헤엄친다. */
+    /** 갓파의 접시: 그릇 대신 쓰는 접시. 장신구가 아니다 (사용자 결정 2026-12-24). */
     public static final DeferredItem<TooltipItem> KAPPA_DISH = ITEMS.registerItem("kappa_dish",
-            props -> new TooltipItem(props, "kappa_dish", 3), props -> props.stacksTo(1));
+            props -> new TooltipItem(props, "kappa_dish", 2), props -> props.stacksTo(1));
 
     /** 그림자 망토: 장신구 등 칸. 밤이나 어두운 곳에서 몬스터에게 잘 들키지 않는다. */
     public static final DeferredItem<TooltipItem> SHADOW_CLOAK = ITEMS.registerItem("shadow_cloak",

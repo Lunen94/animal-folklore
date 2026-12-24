@@ -129,11 +129,6 @@ public final class RelicEvents {
                 && !player.getAbilities().instabuild && player.getHealth() > 1.0f) {
             player.setHealth(player.getHealth() - 1.0f);
         }
-        // 갓파의 접시: 호흡 I과 같다 (물속에서 숨이 줄어드는 틱을 절반쯤 되돌린다)
-        if (player.isUnderWater() && player.getAirSupply() < player.getMaxAirSupply() && player.getRandom().nextBoolean()
-                && Accessories.isWearing(player, "charm", ModItems.KAPPA_DISH.get())) {
-            player.setAirSupply(player.getAirSupply() + 1);
-        }
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean jumping = player instanceof ServerPlayer sp && sp.getLastClientInput().jump();
         boolean wasJumping = JUMP_HELD.contains(player.getUUID());

@@ -146,8 +146,6 @@ TEXT = {
     "tooltip.animalfolklore.fungal_hat.0": ("장신구 머리 칸 (Curios가 없으면 왼손)", "Accessory head slot (off hand without Curios)"),
     "tooltip.animalfolklore.fungal_hat.1": ("주변의 버섯 백성이 공격하지 않는다", "Mushroom folk nearby will not attack you"),
     "tooltip.animalfolklore.fungal_hat.2": ("30초마다 10초 동안 재생 II · 힘 I · 신속 I", "Every 30 s: Regeneration II, Strength I, Speed I for 10 s"),
-    "tooltip.animalfolklore.kappa_dish.1": ("물속에서 호흡 I (숨이 천천히 준다). 그릇 대신 버섯 스튜·비트 수프·토끼 스튜를 만들 수 있다", "Underwater: like Respiration I. Can stand in for a bowl in mushroom stew, beetroot soup and rabbit stew"),
-    "jei.animalfolklore.info.kappa_dish.1": ("장신구 부적 칸(Curios): 물속에서 호흡 I처럼 숨이 천천히 준다. Curios가 없으면 왼손에 들고 있을 때. 버섯 스튜·비트 수프·토끼 스튜를 만들 때 그릇 대신 쓸 수 있다.", "Charm slot (Curios): underwater your air runs out slowly, like Respiration I. Without Curios, hold it in the off hand. Can replace the bowl in mushroom stew, beetroot soup and rabbit stew."),
 }
 for f, i in (("ko_kr", 0), ("en_us", 1)):
     p = os.path.join(A, "lang", f + ".json")
