@@ -37,7 +37,7 @@ public final class ArenaDevices {
     public enum Layout {
         VOLCANO(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 25, Shape.POOL), new Site(135, 25, Shape.POOL), new Site(225, 25, Shape.POOL), new Site(315, 25, Shape.POOL),
                 new Site(0, 26, Shape.SHELTER), new Site(180, 26, Shape.SHELTER), new Site(270, 26, Shape.SHELTER),
-                new Site(81.3, 39.5, Shape.POOL), new Site(98.7, 39.5, Shape.POOL)),   // 필방의 문 마당
+                new Site(90, 35, Shape.POOL), new Site(90, 44, Shape.PUDDLE)),   // 필방의 문 마당
         DOME(Blocks.PRISMARINE_BRICKS, new Site(40, 21, Shape.BRAZIER), new Site(140, 21, Shape.BRAZIER), new Site(5, 20, Shape.BRAZIER), new Site(175, 20, Shape.BRAZIER),
                 new Site(22, 27, Shape.TOWER), new Site(158, 27, Shape.TOWER), new Site(62, 25, Shape.SHELTER), new Site(118, 25, Shape.SHELTER)),
         PLATEAU(Blocks.CHISELED_STONE_BRICKS, new Site(45, 11, Shape.ROD), new Site(135, 11, Shape.ROD), new Site(225, 11, Shape.ROD), new Site(315, 11, Shape.ROD),
@@ -117,7 +117,7 @@ public final class ArenaDevices {
                 if (!level.isLoaded(new BlockPos(x, this.anchor.getY(), z))) return null;
                 Direction to = Direction.getApproximateNearest(this.anchor.getX() - x, 0, this.anchor.getZ() - z);
                 if (pass == 0) {   // 이미 세운 것이 있는가
-                    BlockPos g = this.existing(level, x, z, kind(site.shape), rad(site.shape));
+                    BlockPos g = this.existing(level, x, z, site.shape);
                     if (g != null) {
                         Built b = new Built(site.shape, kind(site.shape), g, to);
                         if (site.shape == Shape.ROCK) this.sink(level, g);
@@ -141,14 +141,17 @@ public final class ArenaDevices {
     }
 
     /** 이 자리(가운데 칸)에 같은 종류의 발판 고리가 있으면 바닥 블록 자리. */
-    private @Nullable BlockPos existing(ServerLevel level, int x, int z, Kind kind, int rad) {
+    private @Nullable BlockPos existing(ServerLevel level, int x, int z, Shape shape) {
+        Kind kind = kind(shape);
+        int need = shape == Shape.SHELTER ? 3 : shape == Shape.PUDDLE ? 5 : 10;   // 옆 장치의 발판 몇 칸이 걸친 것은 내 것이 아니다
         for (int y = this.anchor.getY() + 4; y >= this.anchor.getY() - 6; y--) {
             int n = 0;
-            for (int[] c : rad == 1 ? RING1 : RING) {
+            for (int[] c : rad(shape) == 1 ? RING1 : RING) {
                 BlockState s = level.getBlockState(new BlockPos(x + c[0], y, z + c[1]));
                 if (s.is(ModBlocks.GIMMICK_PAD.get()) && s.getValue(GimmickPadBlock.KIND) == kind) n++;
             }
-            if (n >= 2) return new BlockPos(x, y - 1, z);
+            BlockPos g = new BlockPos(x, y - 1, z);
+            if (n >= need && this.built.stream().noneMatch(b -> b.ground.equals(g))) return g;
         }
         return null;
     }
