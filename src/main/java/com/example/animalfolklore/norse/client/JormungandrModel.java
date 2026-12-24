@@ -98,14 +98,14 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
     public void setupAnim(PerilRenderState s) {
         super.setupAnim(s);
         float[][] p = points(s);
-        float prev = Float.NaN;
+        float facing = Float.NaN;
         for (int i = SEGS - 1; i >= 0; i--) {
             aim(this.segs[i], p[i], p[i + 1], true);
-            if (!Float.isNaN(prev) && Mth.cos(this.segs[i].yRot - prev) < 0.0f) {   // 목이 뒤로 넘어가도 등과 배가 뒤집히지 않게
+            if (!Float.isNaN(facing) && Mth.cos(this.segs[i].yRot - facing) < 0.0f) {   // 목이 뒤로 넘어가도 등과 배가 뒤집히지 않게
                 this.segs[i].yRot += Mth.PI;
                 this.segs[i].xRot = Mth.PI - this.segs[i].xRot;
             }
-            prev = this.segs[i].yRot;
+            facing = this.segs[i].yRot;
             float g = (girth(i) + girth(i + 1)) / 2;
             this.segs[i].xScale = this.segs[i].yScale = g;
         }
