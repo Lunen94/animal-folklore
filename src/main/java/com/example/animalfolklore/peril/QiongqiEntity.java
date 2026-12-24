@@ -119,6 +119,7 @@ public class QiongqiEntity extends PerilBoss {
             this.bigGate.bigUsed(this.tickCount);
             this.flyTicks = 50;
             Cue.circle(level, t, 3.0, 30, Cue.DANGER);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.SLAM, 30);
             Cue.warn(level, this, true);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 2.0f, 0.9f);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 2.5f, 1.1f);

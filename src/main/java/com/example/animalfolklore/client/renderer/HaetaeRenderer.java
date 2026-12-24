@@ -13,6 +13,7 @@ public class HaetaeRenderer extends MobRenderer<HaetaeEntity, HaetaeRenderState,
 
     public HaetaeRenderer(EntityRendererProvider.Context context) {
         super(context, new HaetaeModel(context.bakeLayer(HaetaeModel.LAYER)), 0.9f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.statue ? null : "haetae"));
     }
 
     @Override

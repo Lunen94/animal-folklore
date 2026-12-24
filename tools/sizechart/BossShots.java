@@ -1,51 +1,67 @@
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.model.*;
+import com.example.animalfolklore.client.renderer.*;
 import com.example.animalfolklore.kelite.client.EliteRenderState;
-import com.example.animalfolklore.kfolk.client.KfolkRenderState;
+import com.example.animalfolklore.midboss.client.*;
 import com.example.animalfolklore.norse.client.*;
-import com.example.animalfolklore.peril.client.PerilRenderState;
+import com.example.animalfolklore.peril.client.*;
+import com.example.animalfolklore.qilin.client.*;
 import java.io.File;
-import java.util.function.Supplier;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-/** 새 보스 모델을 진짜 모델 클래스와 움직임 코드로 그린다 (게임 화면 아님). java BossShots <텍스처 폴더> <출력 폴더> */
+/** 새 보스 모델을 진짜 모델 클래스와 움직임 코드로 그린다 (게임 화면 아님). java BossShots <텍스처 폴더> <출력 폴더> [이름…] */
 public final class BossShots {
     static File out;
+    static java.util.Set<String> only;
 
-    static <S extends LivingEntityRenderState> void shot(String id, String tex, float scale, LayerDefinition l, java.util.function.Function<ModelPart, ? extends EntityModel<? super S>> f, S s, float age, float walk) throws Exception {
-        s.ageInTicks = age;
-        s.walkAnimationPos = walk * 7.0f;
-        s.walkAnimationSpeed = walk > 0 ? 0.6f : 0.0f;
-        EntityModel<? super S> m = f.apply(l.bakeRoot());
-        m.setupAnim(s);
-        SizeChart.render(new SizeChart.Entry(id, tex, scale, () -> m.root()), new File(out, id + ".png"));
-        System.out.println("OK " + id);
+    interface Setup<S> { void at(S s, int i); }
+
+    /** 이름, 그림, 크기, 모델, 상태 여섯 가지. walk[i] = 걷는 정도. */
+    static <S extends LivingEntityRenderState> void boss(String id, float scale, LayerDefinition l, java.util.function.Function<ModelPart, ? extends EntityModel<? super S>> f, java.util.function.Supplier<S> state, int n, Setup<S> set) {
+        if (!only.isEmpty() && !only.contains(id)) return;
+        for (int i = 0; i < n; i++) {
+            try {
+                S s = state.get();
+                s.ageInTicks = 20 + i * 11;
+                if (i == 1) {
+                    s.walkAnimationPos = 6.2f;
+                    s.walkAnimationSpeed = 0.8f;
+                }
+                set.at(s, i);
+                EntityModel<? super S> m = f.apply(l.bakeRoot());
+                m.setupAnim(s);
+                SizeChart.render(new SizeChart.Entry(id + i, id, scale, () -> m.root()), new File(out, id + "_" + i + ".png"));
+                System.out.println("OK " + id + i);
+            } catch (Throwable t) {
+                System.out.println("FAILED " + id + i + " " + t);
+                t.printStackTrace(System.out);
+            }
+        }
     }
+
+    static BossPose wind(int kind) { return new BossPose(kind, 1, 0); }
+    static BossPose hit(int kind) { return new BossPose(kind, 0.35f, 0.3f); }
 
     public static void main(String[] a) throws Exception {
         SizeChart.texDir = a[0];
         out = new File(a[1]);
         out.mkdirs();
-        for (int i = 0; i < 4; i++) {
-            EliteRenderState s = new EliteRenderState();
-            s.act = i == 2 ? 1 : 0;
-            s.attackTime = i == 3 ? 0.4f : 0;
-            shot("surtr" + i, "surtr", 6, SurtrModel.createBodyLayer(), SurtrModel::new, s, 20 + i * 9, i == 1 ? 0.6f : 0);
-            EliteRenderState h = new EliteRenderState();
-            h.act = s.act;
-            h.attackTime = s.attackTime;
-            shot("hel" + i, "hel", 6, HelModel.createBodyLayer(), HelModel::new, h, 20 + i * 9, i == 1 ? 0.6f : 0);
-            PerilRenderState p = new PerilRenderState();
-            p.mode = i == 2 ? 3 : i == 1 ? 1 : 0;
-            p.hunting = i > 0;
-            p.yRot = i == 3 ? 40 : 0;
-            shot("jorm" + i, "jormungandr", 1.6f, JormungandrModel.createBodyLayer(), JormungandrModel::new, p, 20 + i * 30, 0);
-            KfolkRenderState n = new KfolkRenderState();
-            n.hunting = i > 0;
-            n.attackTime = i == 3 ? 0.5f : 0;
-            n.yRot = i == 2 ? 45 : 0;
-            shot("nid" + i, "nidhogg", 2.6f, NidhoggModel.createBodyLayer(), NidhoggModel::new, n, 5 + i * 12, 0);
-        }
+        only = new java.util.HashSet<>(java.util.Arrays.asList(a).subList(2, a.length));
+        int[] tiger = {com.example.animalfolklore.entity.WhiteTigerEntity.PROWL, com.example.animalfolklore.entity.WhiteTigerEntity.PROWL, com.example.animalfolklore.entity.WhiteTigerEntity.POUNCE, com.example.animalfolklore.entity.WhiteTigerEntity.POUNCE,
+                com.example.animalfolklore.entity.WhiteTigerEntity.CLAWS, com.example.animalfolklore.entity.WhiteTigerEntity.ROAR, com.example.animalfolklore.entity.WhiteTigerEntity.SPIKES, com.example.animalfolklore.entity.WhiteTigerEntity.RESTING};
+        float[] tigerAge = {0, 0, 12, 26, 13, 28, 13, 60};
+        BossShots.<WhiteTigerRenderState>boss("white_tiger", 3, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new, 8, (s, i) -> { s.bossState = tiger[i]; s.stateAge = tigerAge[i]; });
+        int[] luwu = {2, 2, 0, 3, 4, 5, 6, 9};
+        BossShots.<LuwuRenderState>boss("luwu", 3, LuwuModel.createBodyLayer(), LuwuModel::new, LuwuRenderState::new, 8, (s, i) -> { s.state = luwu[i]; s.stateAge = i == 6 ? 3 : 14; });
+        BossShots.<PerilRenderState>boss("taowu", 3, TaowuModel.createBodyLayer(), TaowuModel::new, PerilRenderState::new, 8, (s, i) -> { s.mode = i == 2 ? 1 : i == 3 ? 2 : 0; s.modeAge = 30; if (i == 4) s.pose = wind(1); if (i == 5) s.pose = wind(7); if (i == 6) s.pose = wind(10); if (i == 7) s.attackTime = 0.35f; });
+        BossShots.<PerilRenderState>boss("qiongqi", 3, QiongqiModel.createBodyLayer(), QiongqiModel::new, PerilRenderState::new, 7, (s, i) -> { s.flying = i == 2 || i == 3; if (i == 3) s.pose = wind(2); if (i == 4) s.pose = wind(4); if (i == 5) s.pose = hit(4); if (i == 6) s.attackTime = 0.35f; });
+        BossShots.<PerilRenderState>boss("taotie", 3, TaotieModel.createBodyLayer(), TaotieModel::new, PerilRenderState::new, 6, (s, i) -> { s.mode = i < 2 ? 0 : i - 1; s.modeAge = 30; if (i == 5) { s.mode = 0; s.pose = wind(1); } });
+        BossShots.<EliteRenderState>boss("fenrir", 3, FenrirModel.createBodyLayer(), FenrirModel::new, EliteRenderState::new, 8, (s, i) -> { s.hunting = i > 0; if (i == 2) s.pose = wind(1); if (i == 3) s.airborne = true; if (i == 4) s.pose = wind(5); if (i == 5) s.pose = hit(5); if (i == 6) s.attackTime = 0.3f; if (i == 7) s.sitting = true; });
+        BossShots.<HaetaeRenderState>boss("haetae", 3, HaetaeModel.createBodyLayer(), HaetaeModel::new, HaetaeRenderState::new, 6, (s, i) -> { s.statue = i == 2; s.charging = i == 3; s.pinning = i == 4; if (i == 5) s.biteProgress = 0.3f; });
+        BossShots.<QilinRenderState>boss("qilin", 3, QilinModel.createBodyLayer(), QilinModel::new, QilinRenderState::new, 8, (s, i) -> { int[] c = {0, 0, 1, 2, 3, 5, 8, 6}; s.cast = c[i]; s.castAge = i == 2 ? 7 : 20; });
+        BossShots.<RaijuRenderState>boss("raiju", 5, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new, 8, (s, i) -> { s.wolf = i < 5; int[] c = {0, 0, 1, 2, 5, 0, 1, 2}; s.state = c[i]; s.stateAge = 20; });
     }
 }

@@ -19,6 +19,7 @@ public final class ByeoljubuClient {
 
     @SubscribeEvent
     static void payloads(RegisterClientPayloadHandlersEvent event) {
+        event.register(com.example.animalfolklore.combat.BossPosePayload.TYPE, (payload, ctx) -> ctx.enqueueWork(() -> com.example.animalfolklore.client.geo.BossPose.receive(payload)));
         event.register(ByeoljubuInvitePayload.TYPE, (payload, ctx) -> ctx.enqueueWork(ByeoljubuClient::open));
     }
 

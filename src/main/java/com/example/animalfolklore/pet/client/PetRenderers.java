@@ -101,6 +101,7 @@ public final class PetRenderers {
 
         public Tiger(EntityRendererProvider.Context ctx) {
             super(ctx, new WhiteTigerModel(ctx.bakeLayer(WhiteTigerModel.LAYER)), 0.5f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "white_tiger"));
         }
 
         @Override
@@ -176,6 +177,7 @@ public final class PetRenderers {
 
         public Qilin(EntityRendererProvider.Context ctx) {
             super(ctx, new QilinModel(ctx.bakeLayer(QilinModel.LAYER)), 0.6f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "qilin"));
         }
 
         @Override
@@ -187,6 +189,7 @@ public final class PetRenderers {
         public void extractRenderState(SpiritPetEntity e, QilinRenderState s, float partial) {
             super.extractRenderState(e, s, partial);
             s.cast = e.isCasting() ? com.example.animalfolklore.qilin.QilinEntity.KICK : 0;
+            s.castAge = com.example.animalfolklore.client.geo.BossPose.age(e, s.cast, partial);
         }
 
         @Override
@@ -237,6 +240,7 @@ public final class PetRenderers {
 
         public Luwu(EntityRendererProvider.Context ctx) {
             super(ctx, new com.example.animalfolklore.midboss.client.LuwuModel(ctx.bakeLayer(com.example.animalfolklore.midboss.client.LuwuModel.LAYER)), 0.5f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "luwu"));
         }
 
         @Override
@@ -295,6 +299,7 @@ public final class PetRenderers {
 
         public Raiju(EntityRendererProvider.Context ctx) {
             super(ctx, new com.example.animalfolklore.client.model.RaijuModel(ctx.bakeLayer(com.example.animalfolklore.client.model.RaijuModel.LAYER)), 0.3f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "raiju"));
         }
 
         @Override
@@ -314,6 +319,7 @@ public final class PetRenderers {
 
         public Haetae(EntityRendererProvider.Context ctx) {
             super(ctx, new com.example.animalfolklore.client.model.HaetaeModel(ctx.bakeLayer(com.example.animalfolklore.client.model.HaetaeModel.LAYER)), 0.6f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "haetae"));
         }
 
         @Override

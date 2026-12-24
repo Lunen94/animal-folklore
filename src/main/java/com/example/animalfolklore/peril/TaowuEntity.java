@@ -220,6 +220,7 @@ public class TaowuEntity extends PerilBoss {
         if (--this.stompCooldown <= 0 && d < 5 * 5 * this.reach() * this.reach()) {
             this.stompCooldown = 160;
             Cue.circle(level, this, 4.0 * this.reach() + this.getBbWidth() * 0.5, 16, Cue.EARTH);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.STOMP, 40);
             Cue.warn(level, this, false);
             Cue.after(level, this, 16, true, () -> this.stompLeft = 4);
             this.bigGate.weakUsed();
@@ -227,7 +228,7 @@ public class TaowuEntity extends PerilBoss {
         }
         if (--this.tuskCooldown <= 0 && d < 3.5 * 3.5 * this.reach() * this.reach()) {
             this.tuskCooldown = 120;
-            this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.TOSS, 3);
             this.bigGate.weakUsed();
             if (t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
                 t.setDeltaMovement(t.getDeltaMovement().add(0, 1.0, 0));
@@ -254,6 +255,7 @@ public class TaowuEntity extends PerilBoss {
             this.tailCooldown = 100;
             this.bigGate.weakUsed();
             Cue.circle(level, this, 8.0 * this.reach(), 16, Cue.DANGER);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.SPIN, 16);
             Cue.after(level, this, 16, true, () -> {
                         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.5f, 0.4f);
             for (int i = 0; i < 16; i++) {

@@ -53,7 +53,16 @@ public final class Cue {
         m.set(shape, (float) a, (float) b, time, color, shake).owner(owner, follow, hold);
         m.snapTo(at.x, at.y, at.z, Mth.wrapDegrees(yaw), 0.0f);
         level.addFreshEntity(m);
+        if (owner instanceof Mob mob && time >= 6 && shape != AttackMark.WAVE && shape != AttackMark.POOL) {   // 그림에 맞는 준비 자세
+            BossPosePayload.send(mob, shape == AttackMark.LINE ? BossPosePayload.CHARGE : shape == AttackMark.CONE ? BossPosePayload.BREATH
+                    : follow == 1 || at.distanceToSqr(owner.position()) < 4.0 ? BossPosePayload.SLAM : BossPosePayload.CAST, time);
+        }
         return m;
+    }
+
+    /** 준비 자세를 직접 고른다 (예고를 그린 다음에 부른다). kind 는 {@link BossPosePayload}. */
+    public static void pose(Mob mob, int kind, int time) {
+        BossPosePayload.send(mob, kind, time);
     }
 
     /** 그 자리의 원. */

@@ -286,6 +286,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
                 if (fwd.dot(to) < 0.3) {   // 옆이나 뒤
                     this.tailCooldown = 100 + this.random.nextInt(30);
                     Cue.cone(level, this, this.position(), fwd.scale(-1.0), 7.0, 107.0, 14, Cue.WIND);
+                    Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.SPIN, 14);
                     Cue.after(level, this, 14, true, () -> this.tailLash(level, fwd));
                     this.bigGate.weakUsed();
                     return;

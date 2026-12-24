@@ -16,6 +16,7 @@ public class WhiteTigerRenderer extends MobRenderer<WhiteTigerEntity, WhiteTiger
 
     public WhiteTigerRenderer(EntityRendererProvider.Context context) {
         super(context, new WhiteTigerModel(context.bakeLayer(WhiteTigerModel.LAYER)), 3.5f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "white_tiger"));
     }
 
     @Override

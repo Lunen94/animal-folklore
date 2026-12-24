@@ -12,6 +12,7 @@ public class RaijuRenderer extends MobRenderer<RaijuEntity, RaijuRenderState, Ra
 
     public RaijuRenderer(EntityRendererProvider.Context context) {
         super(context, new RaijuModel(context.bakeLayer(RaijuModel.LAYER)), 0.4f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "raiju"));
     }
 
     @Override
@@ -24,6 +25,9 @@ public class RaijuRenderer extends MobRenderer<RaijuEntity, RaijuRenderState, Ra
         super.extractRenderState(entity, state, partialTick);
         state.state = entity.getState();
         state.wolf = entity.isWolf();
+        state.stateAge = com.example.animalfolklore.client.geo.BossPose.age(entity, state.state, partialTick);
+        state.attackTime = entity.getAttackAnim(partialTick);
+        state.pose = com.example.animalfolklore.client.geo.BossPose.of(entity, partialTick);
     }
 
     @Override

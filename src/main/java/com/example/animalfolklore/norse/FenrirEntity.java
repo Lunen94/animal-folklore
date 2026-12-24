@@ -105,6 +105,7 @@ public class FenrirEntity extends NorseBoss {
             this.howl = 200;
             this.bigGate.weakUsed();
             Cue.circle(level, this, 16.0 * this.reach(), 20, Cue.WATER);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.ROAR, 20);
             Cue.after(level, this, 20, true, () -> {
                         level.playSound(null, this.getX(), this.getY(), this.getZ(), com.example.animalfolklore.legend.LegendRegistry.WEREWOLF_HOWL.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()))) {

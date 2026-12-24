@@ -1,133 +1,125 @@
 package com.example.animalfolklore.qilin.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Beast;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.QilinGeo;
 import com.example.animalfolklore.qilin.QilinEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 기린 (텍스처 128x128): 사슴의 몸, 말의 발굽, 소의 꼬리, 용의 머리(주둥이·아래턱·수염·턱수염)에 외뿔, 목덜미의 불꽃 갈기, 등의 비늘 지느러미.
- * 렌더러가 2배로 키운다.
- */
+/** 기린: 사슴 몸에 용의 머리, 오색 비늘과 불꽃 갈기. 모양은 tools/boss3d 에서 만든다. */
 public class QilinModel extends EntityModel<QilinRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("qilin"), "main");
-    private static final float NECK_TILT = 0.45f;
-    private final ModelPart body, neck, head, jaw, mane, tail, frontR, frontL, backR, backL, whiskerR, whiskerL;
+    private final Beast b;
+    private final ModelPart[] mane, wisk = new ModelPart[2], fire = new ModelPart[4];
+    private final ModelPart beard;
 
     public QilinModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.neck = root.getChild("neck");
-        this.head = this.neck.getChild("head");
-        this.jaw = this.head.getChild("jaw");
-        this.whiskerR = this.head.getChild("whisker_r");
-        this.whiskerL = this.head.getChild("whisker_l");
-        this.mane = this.neck.getChild("mane");
-        this.tail = root.getChild("tail");
-        this.frontR = root.getChild("front_r");
-        this.frontL = root.getChild("front_l");
-        this.backR = root.getChild("back_r");
-        this.backL = root.getChild("back_l");
+        this.b = new Beast(root, QilinGeo.PATHS, QilinGeo.RIG, "", root);
+        this.mane = Parts.chain(root, QilinGeo.PATHS, "mane");
+        this.beard = Parts.find(root, QilinGeo.PATHS, "beard0");
+        String[] w = {"whisker_r", "whisker_l"}, f = {"cloud_r", "cloud_l", "cloudb_r", "cloudb_l"};
+        for (int i = 0; i < 2; i++) this.wisk[i] = Parts.find(root, QilinGeo.PATHS, w[i]);
+        for (int i = 0; i < 4; i++) this.fire[i] = Parts.find(root, QilinGeo.PATHS, f[i]);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-6, -6, -15, 12, 10, 30), PartPose.offset(0, 11, 0));
-        body.addOrReplaceChild("ridge", CubeListBuilder.create().texOffs(40, 64).addBox(-1, -2, -14, 2, 2, 28), PartPose.offset(0, -6, 0));
-        PartDefinition neck = root.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(0, 40).addBox(-3, -16, -3, 6, 16, 6),
-                PartPose.offsetAndRotation(0, 8, -12, NECK_TILT, 0, 0));
-        neck.addOrReplaceChild("mane", CubeListBuilder.create().texOffs(96, 0).addBox(0, 0, 0, 0, 16, 5), PartPose.offset(0, -16, 2.5f));
-        PartDefinition head = neck.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(24, 40).addBox(-4, -6, -5, 8, 7, 9)
-                .texOffs(58, 40).addBox(-3, -4, -12, 6, 5, 7), PartPose.offsetAndRotation(0, -16, 0, -NECK_TILT, 0, 0));
-        head.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(84, 40).addBox(-2.5f, 0, -6, 5, 2, 6), PartPose.offset(0, 1, -5.5f));
-        head.addOrReplaceChild("horn", CubeListBuilder.create().texOffs(88, 0).addBox(-1, -9, -1, 2, 9, 2),
-                PartPose.offsetAndRotation(0, -6, -2, -0.55f, 0, 0));
-        head.addOrReplaceChild("ear_r", CubeListBuilder.create().texOffs(108, 0).addBox(-1, -3, 0, 2, 3, 1),
-                PartPose.offsetAndRotation(-3.5f, -5, 1, 0, 0, -0.7f));
-        head.addOrReplaceChild("ear_l", CubeListBuilder.create().texOffs(108, 0).mirror().addBox(-1, -3, 0, 2, 3, 1),
-                PartPose.offsetAndRotation(3.5f, -5, 1, 0, 0, 0.7f));
-        head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(108, 8).addBox(-2, 0, 0, 4, 5, 0), PartPose.offset(0, 1, -9));
-        head.addOrReplaceChild("whisker_r", CubeListBuilder.create().texOffs(0, 124).addBox(-8, -0.5f, 0, 8, 1, 0),
-                PartPose.offsetAndRotation(-3, -2, -11, 0, 0.5f, 0.3f));
-        head.addOrReplaceChild("whisker_l", CubeListBuilder.create().texOffs(0, 124).mirror().addBox(0, -0.5f, 0, 8, 1, 0),
-                PartPose.offsetAndRotation(3, -2, -11, 0, -0.5f, -0.3f));
-        PartDefinition tail = root.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(16, 64).addBox(-1, 0, -1, 2, 12, 2),
-                PartPose.offsetAndRotation(0, 7, 15, 0.5f, 0, 0));
-        tail.addOrReplaceChild("tuft", CubeListBuilder.create().texOffs(24, 64).addBox(-2, 0, -2, 4, 6, 4), PartPose.offset(0, 11, 0));
-        // 다리 바깥면이 몸통 옆면(x = ±6)과 겹치면 깜빡이므로 0.2만큼 안으로 넣는다
-        root.addOrReplaceChild("front_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-3.8f, 11, -11));
-        root.addOrReplaceChild("front_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(3.8f, 11, -11));
-        root.addOrReplaceChild("back_r", CubeListBuilder.create().texOffs(0, 64).addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(-3.8f, 11, 11));
-        root.addOrReplaceChild("back_l", CubeListBuilder.create().texOffs(0, 64).mirror().addBox(-2, 0, -2, 4, 13, 4), PartPose.offset(3.8f, 11, 11));
-        return LayerDefinition.create(mesh, 128, 128);
+        return QilinGeo.layer();
     }
 
     @Override
     public void setupAnim(QilinRenderState s) {
         super.setupAnim(s);
+        Beast b = this.b;
         float t = s.ageInTicks;
-        float walk = s.walkAnimationPos, amt = Math.min(1.0f, s.walkAnimationSpeed);
-        this.neck.yRot = Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD * 0.6f;
-        this.head.yRot = Mth.clamp(s.yRot, -40, 40) * Mth.DEG_TO_RAD * 0.4f;
-        this.neck.xRot = NECK_TILT + s.xRot * Mth.DEG_TO_RAD * 0.5f + Mth.sin(t * 0.06f) * 0.03f;
-        this.jaw.xRot = 0.05f + Mth.sin(t * 0.08f) * 0.04f;
-        this.mane.yRot = Mth.sin(t * 0.12f) * 0.15f;
-        this.whiskerR.yRot = 0.5f + Mth.sin(t * 0.09f) * 0.15f;
-        this.whiskerL.yRot = -0.5f - Mth.sin(t * 0.09f + 1.0f) * 0.15f;
-        this.tail.xRot = 0.5f + Mth.sin(t * 0.1f) * 0.1f + amt * 0.3f;
-        this.tail.zRot = Mth.sin(t * 0.07f) * 0.15f;
-        float stride = 0.9f;
-        this.frontR.xRot = Mth.cos(walk * 0.6662f) * stride * amt;
-        this.frontL.xRot = Mth.cos(walk * 0.6662f + Mth.PI) * stride * amt;
-        this.backR.xRot = Mth.cos(walk * 0.6662f + Mth.PI) * stride * amt;
-        this.backL.xRot = Mth.cos(walk * 0.6662f) * stride * amt;
+        b.reset();
+        b.idle(t);
+        b.look(s.yRot, s.xRot);
+        b.tailCurl += Mth.sin(t * 0.08f) * 0.02f;
+        float age = s.castAge, k = BossPose.ease(age / 10.0f), shake = 0.0f, blaze = 0.0f;
         switch (s.cast) {
-            case QilinEntity.KICK -> {          // 앞발을 치켜들어 내려찬다
-                this.body.xRot = -0.25f;
-                this.frontR.xRot = -1.5f + Mth.sin(t * 0.8f) * 0.4f;
-                this.frontL.xRot = -1.2f - Mth.sin(t * 0.8f) * 0.4f;
-                this.frontR.y = 8; this.frontL.y = 8;
-                this.neck.xRot -= 0.3f;
+            case QilinEntity.KICK -> {                // 일어서서 앞발로 내려찬다
+                float up = BossPose.ease(age / 7.0f), hit = Mth.clamp((age - 8.0f) / 4.0f, 0, 1), end = 1.0f - BossPose.ease((age - 13.0f) / 8.0f);
+                b.rear(up * (1 - hit), 0.7f, 6.0f);
+                b.hangY[0] += Mth.sin(t * 0.7f) * 2.0f;
+                b.hangY[1] -= Mth.sin(t * 0.7f) * 2.0f;
+                b.crouch(hit * end, 2.6f);
+                b.neckX += 0.25f * hit * end;
+                b.open += 0.4f * up * end;
             }
-            case QilinEntity.DASH, QilinEntity.SCALES -> {      // 질주 · 허공 달리기
-                float g = t * 0.9f;
-                this.frontR.xRot = Mth.cos(g) * 1.2f;
-                this.frontL.xRot = Mth.cos(g + 0.6f) * 1.2f;
-                this.backR.xRot = Mth.cos(g + Mth.PI) * 1.2f;
-                this.backL.xRot = Mth.cos(g + Mth.PI + 0.6f) * 1.2f;
-                this.neck.xRot += 0.35f;
-                this.tail.xRot = 1.3f;
+            case QilinEntity.DASH, QilinEntity.SCALES -> {
+                b.gallop(t, 0.62f, 6.5f, 4.6f, k);
+                b.neckX += 0.55f * k;
+                b.headX -= 0.2f * k;
+                b.tailX += 0.3f * k;
+                blaze = k;
             }
-            case QilinEntity.THUNDER -> {       // 고개를 숙여 뿔을 앞으로
-                this.neck.xRot += 0.8f;
-                this.head.xRot = -NECK_TILT + 0.4f;
+            case QilinEntity.THUNDER -> {             // 뿔을 앞으로 겨눠 벼락을 모은다
+                b.crouch(k, 2.4f);
+                b.neckX += 0.75f * k;
+                b.headX += 0.35f * k;
+                b.dz += 1.5f * k;
+                b.roll += Mth.sin(t * 2.6f) * 0.02f * k;
+                blaze = k;
             }
-            case QilinEntity.GALE -> {          // 고개를 쳐들고 크게 울부짖는다
-                this.neck.xRot -= 0.45f;
-                this.head.xRot = -NECK_TILT - 0.35f;
-                this.jaw.xRot = 0.7f;
+            case QilinEntity.GALE -> {                // 숨을 들이켰다가 길게 울부짖는다
+                float o = BossPose.ease((age - 14.0f) / 4.0f);
+                b.dz += 2.0f * k * (1 - o) - 1.5f * o;
+                b.pitch -= 0.14f * k;
+                b.neckX -= 0.4f * k * (1 - o) - 0.35f * o;
+                b.headX -= 0.25f * k * (1 - o);
+                b.open += 0.15f * k + 0.95f * o;
+                b.headZ += Mth.sin(t * 2.4f) * 0.05f * o;
             }
-            case QilinEntity.MIASMA -> {        // 몸을 떨며 독기를 뿜는다
-                this.body.zRot = Mth.sin(t * 2.5f) * 0.06f;
-                this.neck.xRot += 0.2f;
+            case QilinEntity.MIASMA -> {              // 땅을 굴러 독기를 터뜨린다
+                float hit = Mth.clamp((age - 18.0f) / 3.0f, 0, 1);
+                b.rear(k * (1 - hit), 0.45f, 4.5f);
+                b.crouch(hit * (1.0f - BossPose.ease((age - 28.0f) / 10.0f)), 2.6f);
+                b.roll += Mth.sin(t * 2.5f) * 0.05f * k * (1 - hit);
+                b.open += 0.6f * hit;
+                shake = 0.3f * k;
             }
-            case QilinEntity.FROST -> {         // 갈기를 턴다
-                this.neck.zRot = Mth.sin(t * 1.6f) * 0.35f;
-                this.mane.yRot = Mth.sin(t * 1.6f) * 0.6f;
+            case QilinEntity.FROST -> {               // 갈기를 세차게 턴다
+                b.neckZ += Mth.sin(t * 0.9f) * 0.3f * k;
+                b.headZ += Mth.sin(t * 0.9f - 0.7f) * 0.35f * k;
+                b.neckX += 0.2f * k;
+                shake = k;
             }
-            case QilinEntity.GOLDEN -> {        // 앞발로 땅을 구른다
-                this.frontR.xRot = -0.8f + Mth.sin(t * 0.9f) * 0.8f;
+            case QilinEntity.GOLDEN -> {              // 우뚝 서서 앞발로 땅을 구른다
+                float p = Mth.sin(t * 0.45f);
+                b.lift[0] += Math.max(0.0f, p) * 5.5f * k;
+                b.tz[0] -= 2.0f * k;
+                b.dy -= 0.8f * k;
+                b.neckX -= 0.3f * k;
+                b.headX += 0.15f * k;
+                blaze = k;
             }
-            default -> { }
+            default -> {
+                b.gait(s.walkAnimationPos, s.walkAnimationSpeed, 4.6f, 3.4f);
+                b.neckX += 0.18f * Math.min(1.0f, s.walkAnimationSpeed);
+                b.pose(s.pose, t);
+            }
         }
+        for (int i = 0; i < this.mane.length; i++) {
+            this.mane[i].yRot += Mth.sin(t * 0.16f - i * 0.7f) * 0.16f + Mth.sin(t * 0.9f - i * 0.5f) * 0.6f * shake;
+            this.mane[i].xRot += Mth.sin(t * 0.13f - i * 0.5f) * 0.08f + 0.3f * blaze;
+            this.mane[i].zScale = 1.0f + 0.1f * Mth.sin(t * 0.21f - i) + 0.45f * blaze;
+        }
+        for (int i = 0; i < 4; i++) {
+            this.fire[i].zScale = 1.0f + 0.14f * Mth.sin(t * 0.25f + i * 1.6f) + 0.5f * blaze;
+            this.fire[i].yRot += Mth.sin(t * 0.18f + i) * 0.08f;
+        }
+        this.wisk[0].yRot += Mth.sin(t * 0.09f) * 0.2f;
+        this.wisk[1].yRot -= Mth.sin(t * 0.09f + 1.0f) * 0.2f;
+        this.wisk[0].zRot += Mth.sin(t * 0.12f) * 0.1f;
+        this.wisk[1].zRot -= Mth.sin(t * 0.12f + 0.6f) * 0.1f;
+        this.beard.xRot += Mth.sin(t * 0.11f) * 0.12f - b.headX * 0.5f;
+        b.apply(t);
     }
 }

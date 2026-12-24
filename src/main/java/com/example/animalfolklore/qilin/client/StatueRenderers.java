@@ -73,6 +73,7 @@ public final class StatueRenderers {
 
         public Tiger(EntityRendererProvider.Context ctx) {
             super(ctx, new WhiteTigerModel(ctx.bakeLayer(WhiteTigerModel.LAYER)), 0.0f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "white_tiger"));
         }
 
         @Override

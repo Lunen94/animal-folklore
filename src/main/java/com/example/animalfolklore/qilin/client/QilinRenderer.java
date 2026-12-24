@@ -15,6 +15,7 @@ public class QilinRenderer extends MobRenderer<QilinEntity, QilinRenderState, Qi
 
     public QilinRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new QilinModel(ctx.bakeLayer(QilinModel.LAYER)), 3.6f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.golden ? "qilin_golden" : s.frost ? "qilin_frost" : "qilin"));
     }
 
     @Override
@@ -26,6 +27,9 @@ public class QilinRenderer extends MobRenderer<QilinEntity, QilinRenderState, Qi
     public void extractRenderState(QilinEntity e, QilinRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
         s.cast = e.cast();
+        s.castAge = com.example.animalfolklore.client.geo.BossPose.age(e, s.cast, partial);
+        s.pose = com.example.animalfolklore.client.geo.BossPose.of(e, partial);
+        s.left = com.example.animalfolklore.client.geo.BossPose.left(e, partial);
         s.golden = e.isGolden();
         s.frost = e.isFrostMane();
     }

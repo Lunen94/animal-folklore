@@ -1,158 +1,132 @@
 package com.example.animalfolklore.midboss.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Beast;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.LuwuGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import com.example.animalfolklore.midboss.LuwuEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 육오 모델 (텍스처 128x128): 범의 몸, 사람의 얼굴(검은 머리칼과 수염), 부채처럼 펼친 아홉 꼬리.
- * 좌표계: Y가 아래로 증가하고 Y=24가 지면, 앞쪽은 -Z. 렌더러가 2.4배로 키운다 (몸 높이 약 3블록, 꼬리 끝 약 5블록).
- */
+/** 육오: 사람 얼굴에 범의 몸, 부채처럼 펼친 아홉 꼬리. 모양은 tools/boss3d 에서 만든다. */
 public class LuwuModel extends EntityModel<LuwuRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("luwu"), "main");
+    private final Beast b;
     private static final int TAILS = 9;
-    private static final String[] LEGS = {"front_right", "front_left", "back_right", "back_left"};
-
-    private final ModelPart body;
-    private final ModelPart head;
-    private final ModelPart tailRoot;
-    private final ModelPart[] tails = new ModelPart[TAILS];
-    private final ModelPart[] tips = new ModelPart[TAILS];
-    private final ModelPart[] legs = new ModelPart[4];
+    private final ModelPart tails;
+    private final ModelPart[][] tail = new ModelPart[TAILS][];
 
     public LuwuModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.head = this.body.getChild("head");
-        this.tailRoot = this.body.getChild("tails");
-        for (int i = 0; i < TAILS; i++) {
-            this.tails[i] = this.tailRoot.getChild("tail" + i);
-            this.tips[i] = this.tails[i].getChild("tip");
-        }
-        for (int i = 0; i < 4; i++) {
-            this.legs[i] = root.getChild(LEGS[i]);
-        }
+        this.b = new Beast(root, LuwuGeo.PATHS, LuwuGeo.RIG, "", root);
+        this.tails = Parts.find(root, LuwuGeo.PATHS, "tails");
+        for (int i = 0; i < TAILS; i++) this.tail[i] = Parts.chain(root, LuwuGeo.PATHS, "tail" + i + "_");
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-5.0f, -5.0f, -11.0f, 10.0f, 10.0f, 22.0f),
-                PartPose.offset(0.0f, 9.0f, 0.0f));
-        // 목갈기(검은 머리칼이 어깨까지)
-        body.addOrReplaceChild("mane",
-                CubeListBuilder.create().texOffs(0, 32).addBox(-6.0f, -6.0f, -3.0f, 12.0f, 12.0f, 6.0f),
-                PartPose.offset(0.0f, -1.0f, -10.0f));
-        // 사람 얼굴의 머리 + 머리칼
-        PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create()
-                        .texOffs(40, 32).addBox(-4.0f, -5.0f, -7.0f, 8.0f, 9.0f, 7.0f)
-                        .texOffs(72, 32).addBox(-4.5f, -6.0f, -6.5f, 9.0f, 2.0f, 7.0f),
-                PartPose.offset(0.0f, -2.0f, -12.0f));
-        head.addOrReplaceChild("beard",
-                CubeListBuilder.create().texOffs(106, 32).addBox(-2.0f, 0.0f, -1.0f, 4.0f, 4.0f, 2.0f),
-                PartPose.offsetAndRotation(0.0f, 4.0f, -6.0f, 0.2f, 0.0f, 0.0f));
-        // 아홉 꼬리
-        PartDefinition tails = body.addOrReplaceChild("tails", CubeListBuilder.create(), PartPose.offset(0.0f, -3.0f, 10.5f));
-        for (int i = 0; i < TAILS; i++) {
-            PartDefinition t = tails.addOrReplaceChild("tail" + i,
-                    CubeListBuilder.create().texOffs(0, 52).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 14.0f),
-                    PartPose.ZERO);
-            t.addOrReplaceChild("tip",
-                    CubeListBuilder.create().texOffs(34, 52).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 10.0f),
-                    PartPose.offset(0.0f, 0.0f, 13.5f));
-        }
-        float[][] lp = {{-3.5f, -7.5f}, {3.5f, -7.5f}, {-3.5f, 7.5f}, {3.5f, 7.5f}};
-        for (int i = 0; i < 4; i++) {
-            root.addOrReplaceChild(LEGS[i],
-                    CubeListBuilder.create().texOffs(64, 0).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 10.0f, 4.0f),
-                    PartPose.offset(lp[i][0], 14.0f, lp[i][1]));
-        }
-        return LayerDefinition.create(mesh, 128, 128);
+        return LuwuGeo.layer();
     }
 
     @Override
     public void setupAnim(LuwuRenderState s) {
         super.setupAnim(s);
+        Beast b = this.b;
         float t = s.ageInTicks;
-        float pos = s.walkAnimationPos, speed = s.walkAnimationSpeed;
-        float swing = Mth.cos(pos * 0.6f) * 0.9f * speed;
-        this.legs[0].xRot = swing;
-        this.legs[1].xRot = -swing;
-        this.legs[2].xRot = -swing;
-        this.legs[3].xRot = swing;
-        this.head.yRot = s.yRot * Mth.DEG_TO_RAD * 0.7f;
-        this.head.xRot = s.xRot * Mth.DEG_TO_RAD * 0.5f;
-
-        // 꼬리: 기본은 부채처럼 비스듬히 치켜세움
-        float raise = 0.75f, spread = 0.2f, curl = 0.35f;   // raise 양수 = 꼬리를 치켜세움
-        float sweep = 0.0f;
+        b.reset();
+        b.idle(t);
+        b.look(s.yRot, s.xRot);
+        float raise = 0.0f, fan = 0.0f, curl = 0.0f, sweep = 0.0f, wild = 1.0f, age = s.stateAge, k = BossPose.ease(age / 10.0f);
         switch (s.state) {
-            case LuwuEntity.SIT -> {
-                // 앞다리를 내밀고 엎드린 스핑크스 자세, 꼬리는 몸 둘레로 늘어뜨림
-                this.body.y += 6.0f;
-                this.legs[0].xRot = this.legs[1].xRot = -1.5f;
-                this.legs[0].y += 6.0f;
-                this.legs[1].y += 6.0f;
-                this.legs[2].xRot = this.legs[3].xRot = 1.5f;
-                this.legs[2].y += 6.0f;
-                this.legs[3].y += 6.0f;
-                this.head.xRot = -0.1f;
-                raise = -0.1f;
-                spread = 0.12f;
-                curl = 0.2f + Mth.sin(t * 0.05f) * 0.05f;
+            case LuwuEntity.SIT -> {                  // 엎드린 스핑크스
+                b.lie(1.0f, 7.0f);
+                raise = -0.95f;
+                fan = -0.06f;
+                wild = 0.5f;
             }
-            case LuwuEntity.WAKE, LuwuEntity.ROAR -> {
-                this.head.xRot = -0.5f;
-                raise = 1.25f;
-                spread = 0.28f;
+            case LuwuEntity.WAKE -> {
+                float up = BossPose.ease(age / 12.0f), roar = up * (1.0f - BossPose.ease((age - 26.0f) / 12.0f));
+                b.lie(1.0f - up, 7.0f);
+                b.headX -= 0.5f * roar;
+                b.open += 0.8f * roar;
+                b.pitch -= 0.15f * roar;
+                raise = Mth.lerp(up, -0.95f, 0.45f);
+                fan = 0.1f * roar;
+            }
+            case LuwuEntity.ROAR -> {
+                float o = BossPose.ease((age - 16.0f) / 3.0f);
+                b.dz += 1.8f * k * (1 - o) - 1.4f * o;
+                b.pitch -= 0.16f * k;
+                b.headX -= 0.55f * k * (1 - o) + 0.15f * o;
+                b.open += 0.1f * k + 0.8f * o;
+                b.headZ += Mth.sin(t * 2.6f) * 0.05f * o;
+                raise = 0.45f * k;
+                fan = 0.1f * k;
+                wild = 2.0f;
             }
             case LuwuEntity.POUNCE_WIND -> {
-                this.body.y += 3.0f;
-                for (ModelPart l : this.legs) l.y += 3.0f;
-                this.legs[0].xRot = this.legs[1].xRot = -0.6f;
-                this.legs[2].xRot = this.legs[3].xRot = 0.6f;
-                raise = 0.3f;
+                b.crouch(k, 3.6f);
+                b.dz += 2.0f * k;
+                b.yaw += Mth.sin(t * 0.9f) * 0.06f * k;
+                raise = -0.35f * k;
+                wild = 2.5f;
             }
             case LuwuEntity.POUNCE -> {
-                this.legs[0].xRot = this.legs[1].xRot = -1.2f;
-                this.legs[2].xRot = this.legs[3].xRot = 1.1f;
-                raise = -0.2f;
-                spread = 0.1f;
+                b.leap(BossPose.ease(age / 4.0f), 8.5f, 9.0f);
+                b.pitch += Mth.lerp(Mth.clamp(age / 16.0f, 0, 1), -0.35f, 0.3f);
+                b.open += 0.5f;
+                raise = -0.7f;
+                fan = -0.08f;
             }
             case LuwuEntity.TAIL_WIND -> {
-                raise = 1.45f;
-                spread = 0.32f;
-                curl = 0.6f;
+                b.crouch(k, 2.2f);
+                b.yaw += 0.4f * k;
+                b.headY -= 0.5f * k;
+                raise = 0.65f * k;
+                fan = 0.12f * k;
+                curl = 0.12f * k;
             }
             case LuwuEntity.TAIL_SWEEP -> {
-                raise = 0.2f;
-                spread = 0.3f;
-                sweep = t * 1.6f;   // 한 바퀴 휘두른다
+                float r = Mth.clamp(age / 8.0f, 0, 1);
+                b.spin += BossPose.ease(r) * Mth.TWO_PI;
+                b.crouch(1 - r, 2.2f);
+                raise = -0.6f;
+                fan = 0.05f;
+                curl = -0.05f;
             }
-            case LuwuEntity.BOUNDARY -> {
-                this.head.xRot = -0.35f;
-                raise = 1.35f;
-                spread = 0.34f + Mth.sin(t * 0.6f) * 0.03f;
+            case LuwuEntity.BOUNDARY, LuwuEntity.KUNLUN -> {      // 꼬리를 활짝 펴고 기운을 부른다
+                b.rear(k * (s.state == LuwuEntity.KUNLUN ? 0.9f : 0.35f), 0.5f, 5.0f);
+                b.headX -= 0.25f * k;
+                b.open += 0.35f * k;
+                raise = 0.6f * k;
+                fan = 0.14f * k + 0.02f * Mth.sin(t * 0.6f);
+                curl = 0.05f * k;
+                wild = 2.5f;
             }
-            default -> { }
+            default -> {
+                b.gait(s.walkAnimationPos, s.walkAnimationSpeed, 3.4f, 2.6f);
+                b.pose(s.pose, t);
+                b.swipe(s.attackTime, s.left, 1.0f);
+                raise = -0.2f * Math.min(1.0f, s.walkAnimationSpeed);
+            }
         }
-        this.tailRoot.yRot = sweep;
+        this.tails.yRot += sweep;
+        this.tails.xRot -= b.pitch * 0.7f;
         for (int i = 0; i < TAILS; i++) {
-            float k = i - (TAILS - 1) / 2.0f;
-            float sway = Mth.sin(t * 0.12f + i * 0.7f) * 0.08f;
-            this.tails[i].yRot = k * spread + sway;
-            this.tails[i].xRot = raise - Math.abs(k) * 0.06f;
-            this.tips[i].xRot = curl + Mth.sin(t * 0.15f + i) * 0.06f;
+            float c = i - 4;
+            for (int j = 0; j < this.tail[i].length; j++) {
+                ModelPart p = this.tail[i][j];
+                if (j == 0) {
+                    p.xRot += raise;
+                    p.yRot += c * fan;
+                }
+                p.xRot += curl + Mth.sin(t * 0.09f * wild - j * 0.7f + i * 0.9f) * 0.05f * wild;
+                p.yRot += Mth.sin(t * 0.07f * wild - j * 0.6f + i * 0.7f) * 0.06f * wild;
+            }
         }
+        b.apply(t);
     }
 }

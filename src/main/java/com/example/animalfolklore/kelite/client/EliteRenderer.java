@@ -56,6 +56,8 @@ public class EliteRenderer<T extends Mob> extends MobRenderer<T, EliteRenderStat
                 s.barding = "sapsal_armor";
             }
         }
+        s.pose = com.example.animalfolklore.client.geo.BossPose.of(e, partial);
+        s.left = com.example.animalfolklore.client.geo.BossPose.left(e, partial);
         s.act = e instanceof EliteVisual v0 ? v0.visualAct(partial) : 0.0f;
         if (e instanceof EliteVisual v) {
             s.form = v.visualForm();
