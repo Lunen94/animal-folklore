@@ -8,7 +8,7 @@
   ],
   "spawners": {
     "type": "animalfolklore:yongma",
-    "weight": 2,
+    "weight": 4,
     "minCount": 1,
     "maxCount": 1
   }
