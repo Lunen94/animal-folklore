@@ -22,13 +22,12 @@ for _id, _g in json.load(open(os.path.join(ROOT, "tools/sheet/grades.json"), enc
     TIER[_id] = _KO[_g]   # 정리표 등급이 기준
 TIER["raiju_wolf"] = TIER.get("raiju")   # 변신한 라이주
 TIER["ghoul_revealed"] = TIER.get("ghoul")   # 정체를 드러낸 구울
-TIER["thor_armored"] = TIER.get("thor")
 TIER["gumiho_fox"] = TIER.get("gumiho")
 TK = {"GOD": ("신급", (200, 90, 220)), "GUARDIAN": ("사방신급", (190, 40, 40)), "MIDBOSS": ("중간보스", (215, 140, 20)),
       "UPPER_ELITE": ("상급 엘리트", (190, 170, 20)), "ELITE": ("엘리트", (30, 160, 190)), "NORMAL": ("일반", (90, 90, 90)), None: ("생물", (90, 120, 90))}
 
 def name(i):
-    return {"steve": "스티브", "raiju": "라이주 (족제비)", "raiju_wolf": "라이주 (늑대)", "ghoul": "구울 (하이에나 둔갑)", "ghoul_revealed": "구울 (정체)", "thor_armored": "토르 (갑옷)", "gumiho_fox": "구미호 (여우)"}.get(i) or lang.get("entity.animalfolklore." + i, i)
+    return {"steve": "스티브", "raiju": "라이주 (족제비)", "raiju_wolf": "라이주 (늑대)", "ghoul": "구울 (하이에나 둔갑)", "ghoul_revealed": "구울 (정체)", "gumiho_fox": "구미호 (여우)"}.get(i) or lang.get("entity.animalfolklore." + i, i)
 
 def load(i, scale):
     im = Image.open(os.path.join(SRC, i + ".png")).convert("RGBA")
