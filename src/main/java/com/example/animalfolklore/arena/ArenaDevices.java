@@ -427,7 +427,7 @@ public final class ArenaDevices {
                 case DOME -> new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(c, c.getY() + com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.SINK);
                 case PLATEAU -> new com.example.animalfolklore.worldgen.AzureDragonIslandPiece(c.above(60), c.getY());
                 case CAVERN -> new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(c);
-                case COLOSSEUM -> new com.example.animalfolklore.norse.NorseSitePiece(COLOSSEUM, c);
+                case COLOSSEUM -> new com.example.animalfolklore.norse.NorseSitePiece(com.example.animalfolklore.norse.NorseSitePiece.COLOSSEUM, c);
                 case NEST -> new com.example.animalfolklore.worldgen.BifangNestPiece(c, 7L);
                 case SHRINE -> new com.example.animalfolklore.worldgen.RaijuNestPiece(c);
             };
