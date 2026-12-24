@@ -168,7 +168,7 @@ public final class ArenaDevices {
                 if (s.is(ModBlocks.GIMMICK_PAD.get()) && s.getValue(GimmickPadBlock.KIND) == kind) n++;
             }
             BlockPos g = new BlockPos(x, y - 1, z);
-            if (n >= need && this.built.stream().noneMatch(b -> Math.max(Math.abs(b.ground.getX() - g.getX()), Math.abs(b.ground.getZ() - g.getZ())) < 5)) return g;
+            if (n >= need && this.built.stream().noneMatch(b -> Math.max(Math.abs(b.ground.getX() - g.getX()), Math.abs(b.ground.getZ() - g.getZ())) < 2 * rad(shape) + 1)) return g;
         }
         return null;
     }
