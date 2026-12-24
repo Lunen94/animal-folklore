@@ -5,7 +5,6 @@ import com.example.animalfolklore.ancient.client.AncientModel;
 import com.example.animalfolklore.kelite.client.EliteRenderState;
 import com.example.animalfolklore.kelite.client.EliteRenderer;
 import com.example.animalfolklore.norse.LokiEntity;
-import com.example.animalfolklore.wfolk.client.WHumanoidModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +23,7 @@ public class LokiRenderer extends EliteRenderer<LokiEntity> {
 
     public LokiRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, Multi.create(ctx), "loki", 0.5f, 1.0f, false);
+        this.addLayer(new GlowLayer<>(this, s -> Math.floorMod(s.form, TEX.length) == 0 ? "loki" : null));
         for (int i = 0; i < TEX.length; i++) this.textures[i] = AnimalFolklore.id("textures/entity/" + TEX[i] + ".png");
     }
 
@@ -49,10 +49,9 @@ public class LokiRenderer extends EliteRenderer<LokiEntity> {
             this.roots = roots;
         }
 
-        @SuppressWarnings("unchecked")
         static Multi create(EntityRendererProvider.Context ctx) {
-            var human = new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(WHumanoidModel.Kind.LOKI)), WHumanoidModel.Kind.LOKI);
-            List<EntityModel<EliteRenderState>> forms = List.of((EntityModel<EliteRenderState>) (EntityModel<?>) human,
+            var human = new LokiModel(ctx.bakeLayer(LokiModel.LAYER));
+            List<EntityModel<EliteRenderState>> forms = List.of(human,
                     new AncientModel(ctx.bakeLayer(AncientModel.layer("loki_mare")), "loki_mare"),
                     new AncientModel(ctx.bakeLayer(AncientModel.layer("loki_hawk")), "loki_hawk"),
                     new AncientModel(ctx.bakeLayer(AncientModel.layer("loki_seal")), "loki_seal"),

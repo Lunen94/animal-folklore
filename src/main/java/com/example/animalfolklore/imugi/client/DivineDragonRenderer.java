@@ -18,6 +18,7 @@ public class DivineDragonRenderer extends MobRenderer<DivineDragonEntity, AzureD
 
     public DivineDragonRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new AzureDragonModel(ctx.bakeLayer(AzureDragonModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "divine_dragon"));
     }
 
     @Override

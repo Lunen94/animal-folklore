@@ -16,6 +16,7 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Verm
 
     public VermilionBirdRenderer(EntityRendererProvider.Context context) {
         super(context, new VermilionBirdModel(context.bakeLayer(VermilionBirdModel.LAYER)), 3.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "vermilion_bird"));
     }
 
     @Override
@@ -30,6 +31,8 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Verm
         state.attacking = s == VermilionBirdEntity.BREATH || s == VermilionBirdEntity.DIVE;
         state.scattering = s == VermilionBirdEntity.FEATHERS;
         state.perched = entity.isPerched();
+        state.bossState = s;
+        state.stateAge = com.example.animalfolklore.client.geo.BossPose.age(entity, s, partialTick);
     }
 
     /** 6배로 키우고, 몸통이 히트박스(높이 3) 안에 오도록 조금 내린다. */

@@ -1,7 +1,12 @@
 import com.example.animalfolklore.client.geo.BossPose;
 import com.example.animalfolklore.client.model.*;
 import com.example.animalfolklore.client.renderer.*;
+import com.example.animalfolklore.aspido.client.*;
+import com.example.animalfolklore.imugi.client.*;
 import com.example.animalfolklore.kelite.client.EliteRenderState;
+import com.example.animalfolklore.kfolk.client.KfolkRenderState;
+import com.example.animalfolklore.kraken.client.*;
+import com.example.animalfolklore.palace.client.*;
 import com.example.animalfolklore.midboss.client.*;
 import com.example.animalfolklore.norse.client.*;
 import com.example.animalfolklore.peril.client.*;
@@ -63,5 +68,25 @@ public final class BossShots {
         BossShots.<HaetaeRenderState>boss("haetae", 3, HaetaeModel.createBodyLayer(), HaetaeModel::new, HaetaeRenderState::new, 6, (s, i) -> { s.statue = i == 2; s.charging = i == 3; s.pinning = i == 4; if (i == 5) s.biteProgress = 0.3f; });
         BossShots.<QilinRenderState>boss("qilin", 3, QilinModel.createBodyLayer(), QilinModel::new, QilinRenderState::new, 8, (s, i) -> { int[] c = {0, 0, 1, 2, 3, 5, 8, 6}; s.cast = c[i]; s.castAge = i == 2 ? 7 : 20; });
         BossShots.<RaijuRenderState>boss("raiju", 5, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new, 8, (s, i) -> { s.wolf = i < 5; int[] c = {0, 0, 1, 2, 5, 0, 1, 2}; s.state = c[i]; s.stateAge = 20; });
+        int[] az = {2, 2, 3, 3, 5, 4, 6, 2};
+        BossShots.<AzureDragonRenderState>boss("azure_dragon", 3, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new, 8, (s, i) -> { s.bossState = az[i]; s.stateAge = i == 2 ? com.example.animalfolklore.entity.AzureDragonEntity.BREATH_WINDUP - 3 : 60; s.waveTime = i * 23; s.waveSpeed = s.waveCoil = 1; s.storm = i > 3; s.coiled = i == 7; });
+        int[] im = {0, 1, 2, 3, 3, 4, 7, 8};
+        BossShots.<ImugiRenderState>boss("imugi", 3, ImugiModel.createBodyLayer(), ImugiModel::new, ImugiRenderState::new, 8, (s, i) -> { s.bossState = im[i]; s.stateAge = i == 3 ? com.example.animalfolklore.imugi.ImugiEntity.FANG_WINDUP - 2 : i == 4 ? com.example.animalfolklore.imugi.ImugiEntity.FANG_WINDUP + 4 : 40; s.waveTime = i * 23; });
+        int[] vb = {1, 1, 2, 2, 3, 3, 4, 7};
+        BossShots.<VermilionBirdRenderState>boss("vermilion_bird", 3, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, VermilionBirdRenderState::new, 8, (s, i) -> { s.bossState = vb[i]; s.stateAge = i == 2 ? 16 : i == 4 ? 22 : 36; s.perched = i == 7; });
+        int[] bf = {0, 0, 1, 4, 3, 6, 8, 9};
+        BossShots.<BifangRenderState>boss("bifang", 3, BifangModel.createBodyLayer(), BifangModel::new, BifangRenderState::new, 8, (s, i) -> { s.state = bf[i]; s.flying = i > 1 && i < 6; s.stateAge = 22; });
+        int[] bt = {1, 1, 2, 3, 3, 5, 5, 11};
+        BossShots.<BlackTortoiseRenderState>boss("black_tortoise", 3, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new, 8, (s, i) -> { s.bossState = bt[i]; s.stateAge = i == 3 ? 18 : i == 5 ? 17 : i == 6 ? 20.5f : 26; });
+        int[] kr = {0, 0, 0, 4, 4, 1, 2, 3};
+        BossShots.<KrakenRenderState>boss("kraken", 3, KrakenModel.createBodyLayer(), KrakenModel::new, KrakenRenderState::new, 8, (s, i) -> { s.cast = kr[i]; s.castAge = i == 4 ? 12 : 6; s.holding = i > 1; });
+        BossShots.<AspidoRenderState>boss("aspidochelone", 3, AspidoModel.createBodyLayer(), AspidoModel::new, AspidoRenderState::new, 8, (s, i) -> { s.cast = i < 2 ? 0 : i - 1; s.castAge = i == 7 ? 6 : 15; });
+        BossShots.<KfolkRenderState>boss("fafnir", 3, FafnirModel.createBodyLayer(), FafnirModel::new, KfolkRenderState::new, 8, (s, i) -> { s.hunting = i > 0; if (i == 2) s.pose = wind(1); if (i == 3) s.pose = wind(4); if (i == 4) s.pose = hit(4); if (i == 5) s.pose = wind(6); if (i == 6) s.pose = hit(6); if (i == 7) s.attackTime = 0.35f; });
+        BossShots.<EliteRenderState>boss("thor", 3, ThorModel.createBodyLayer(), ThorModel::new, EliteRenderState::new, 8, (s, i) -> { s.flag = i > 2; if (i == 2) s.attackTime = 0.3f; if (i == 3) s.pose = wind(2); if (i == 4) s.pose = hit(2); if (i == 5) s.pose = wind(3); if (i == 6) s.pose = wind(1); if (i == 7) s.pose = hit(1); });
+        BossShots.<EliteRenderState>boss("odin", 3, OdinModel.createBodyLayer(), OdinModel::new, EliteRenderState::new, 8, (s, i) -> { if (i == 2) s.attackTime = 0.6f; if (i == 3) s.pose = wind(1); if (i == 4) s.pose = hit(1); if (i == 5) s.pose = wind(2); if (i == 6) s.pose = hit(2); s.riding = i == 7; });
+        BossShots.<EliteRenderState>boss("loki", 3, LokiModel.createBodyLayer(), LokiModel::new, EliteRenderState::new, 6, (s, i) -> { if (i == 2) s.attackTime = 0.35f; if (i == 3) s.pose = wind(1); if (i == 4) s.pose = hit(1); if (i == 5) s.pose = wind(3); });
+        BossShots.<PerilRenderState>boss("shun", 3, ShunModel.createBodyLayer(), ShunModel::new, PerilRenderState::new, 6, (s, i) -> { s.mode = i == 2 ? 1 : i == 3 ? 2 : 0; s.modeAge = 30; if (i == 4) s.pose = wind(3); if (i == 5) s.attackTime = 0.6f; });
+        BossShots.<PalaceRenderState>boss("dragon_king", 3, DragonKingModel.createBodyLayer(), DragonKingModel::new, PalaceRenderState::new, 8, (s, i) -> { s.cast = i < 2 ? 0 : i < 4 ? 1 : i < 7 ? i - 2 : 0; s.castAge = i == 2 ? 13 : 24; s.angry = i > 1; if (i == 7) s.attackTime = 0.6f; });
+        BossShots.<PerilRenderState>boss("humbaba", 3, HumbabaModel.createBodyLayer(), HumbabaModel::new, PerilRenderState::new, 8, (s, i) -> { s.count = 7 - i / 2; s.hunting = i > 0; s.mode = i == 2 ? 1 : i == 3 ? 2 : 0; s.modeAge = 20; if (i == 4) s.pose = wind(2); if (i == 5) s.pose = hit(2); if (i == 6) s.pose = hit(10); if (i == 7) s.attackTime = 0.35f; });
     }
 }

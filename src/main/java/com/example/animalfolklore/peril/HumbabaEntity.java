@@ -276,6 +276,7 @@ public class HumbabaEntity extends PerilBoss {
             if (!back.isEmpty()) {
                 this.kickCooldown = 120;
                 Cue.cone(level, this, this.position(), Vec3.directionFromRotation(0, this.yBodyRot).scale(-1.0), 4.0, 78.0, 13, Cue.DANGER);
+                Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.TOSS, 13);
                 Cue.after(level, this, 13, true, () -> {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 2.0f, 0.8f);
                 for (LivingEntity e : this.behind(level, 4.0)) {

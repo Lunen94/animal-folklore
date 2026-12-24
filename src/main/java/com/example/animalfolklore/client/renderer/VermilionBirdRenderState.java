@@ -9,4 +9,7 @@ public class VermilionBirdRenderState extends LivingEntityRenderState {
     public boolean scattering;
     /** 둥지에 내려앉아 날개를 접고 쉬는 중. */
     public boolean perched;
+    /** VermilionBirdEntity 의 상태와 그 상태가 된 뒤 지난 시간. */
+    public int bossState;
+    public float stateAge;
 }

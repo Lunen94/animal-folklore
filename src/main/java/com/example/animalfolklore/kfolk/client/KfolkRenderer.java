@@ -53,6 +53,7 @@ public class KfolkRenderer<T extends Mob> extends MobRenderer<T, KfolkRenderStat
         super.extractRenderState(e, s, partial);
         s.attackTime = e.getAttackAnim(partial);
         s.hunting = e.isAggressive();
+        s.pose = com.example.animalfolklore.client.geo.BossPose.of(e, partial);
         s.lying = e instanceof BroomDokkaebiEntity b && b.isLying();
         s.counting = e instanceof AmpaengiEntity a && a.isCounting();
         s.shell = e instanceof ByeoljubuEntity t && t.inShell();

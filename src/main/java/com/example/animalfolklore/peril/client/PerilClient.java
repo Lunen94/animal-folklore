@@ -28,8 +28,8 @@ public final class PerilClient {
         event.registerEntityRenderer(PerilRegistry.QIONGQI.get(), ctx -> new PerilRenderer<com.example.animalfolklore.peril.QiongqiEntity>(ctx, new QiongqiModel(ctx.bakeLayer(QiongqiModel.LAYER)), "qiongqi", 1.3f, 1.7f).withGlow("qiongqi"));
         event.registerEntityRenderer(PerilRegistry.TAOWU.get(), ctx -> new PerilRenderer<com.example.animalfolklore.peril.TaowuEntity>(ctx, new TaowuModel(ctx.bakeLayer(TaowuModel.LAYER)), "taowu", 1.3f, 1.7f).withGlow("taowu"));
         event.registerEntityRenderer(PerilRegistry.TAOTIE.get(), ctx -> new PerilRenderer<com.example.animalfolklore.peril.TaotieEntity>(ctx, new TaotieModel(ctx.bakeLayer(TaotieModel.LAYER)), "taotie", 1.5f, 2.2f).withGlow("taotie"));
-        event.registerEntityRenderer(PerilRegistry.HUMBABA.get(), ctx -> new PerilRenderer<>(ctx, new HumbabaModel(ctx.bakeLayer(HumbabaModel.LAYER)), "humbaba", 1.2f, 1.8f));
+        event.registerEntityRenderer(PerilRegistry.HUMBABA.get(), ctx -> new PerilRenderer<com.example.animalfolklore.peril.HumbabaEntity>(ctx, new HumbabaModel(ctx.bakeLayer(HumbabaModel.LAYER)), "humbaba", 1.2f, 1.8f).withGlow("humbaba"));
         event.registerEntityRenderer(PerilRegistry.GARUDA.get(), ctx -> new PerilRenderer<>(ctx, new GarudaModel(ctx.bakeLayer(GarudaModel.LAYER)), "garuda", 1.0f, 1.6f));
-        event.registerEntityRenderer(PerilRegistry.SHUN.get(), ctx -> new PerilRenderer<>(ctx, new ShunModel(ctx.bakeLayer(ShunModel.LAYER)), "shun", 1.4f, 2.6f));
+        event.registerEntityRenderer(PerilRegistry.SHUN.get(), ctx -> new PerilRenderer<com.example.animalfolklore.peril.ShunEntity>(ctx, new ShunModel(ctx.bakeLayer(ShunModel.LAYER)), "shun", 1.4f, 2.6f).withGlow("shun"));
     }
 }

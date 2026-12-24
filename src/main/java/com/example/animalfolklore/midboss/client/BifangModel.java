@@ -1,232 +1,186 @@
 package com.example.animalfolklore.midboss.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.BifangGeo;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.Parts;
 import com.example.animalfolklore.midboss.BifangEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 필방 모델 (텍스처 128x64): 학처럼 긴 목과 긴 흰 부리, 푸른 몸에 붉은 무늬, <b>다리는 하나</b>.
- * 서 있을 때는 날개를 접고 한 발로 서며, 날 때는 목을 앞으로 곧게 뻗고 다리를 뒤로 접는다. 꼬리는 불꽃.
- * 좌표계: Y가 아래로 증가하고 Y=24가 지면, 앞쪽은 -Z. 렌더러가 1.6배로 키운다.
- */
+/** 필방: 푸른 몸에 붉은 무늬, 흰 부리, 다리는 하나. 모양은 tools/boss3d 에서 만든다. */
 public class BifangModel extends EntityModel<BifangRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("bifang"), "main");
-
-    private final ModelPart body;
-    private final ModelPart neck1;
-    private final ModelPart neck2;
-    private final ModelPart head;
-    private final ModelPart jaw;
-    private final ModelPart tail;
-    private final ModelPart rightFolded;
-    private final ModelPart leftFolded;
-    private final ModelPart rightWing;
-    private final ModelPart leftWing;
-    private final ModelPart rightOuter;
-    private final ModelPart leftOuter;
-    private final ModelPart leg;
-    private final ModelPart shin;
+    private final ModelPart[] wing = new ModelPart[2], outer = new ModelPart[2];   // 오른쪽, 왼쪽
+    private final ModelPart[][] prim = new ModelPart[2][6];
+    private final ModelPart body, head, jaw, tail, flame, flame1, leg, low, foot;
+    private final ModelPart[] neck, crest, fan;
+    private final float bodyY, legY;
 
     public BifangModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.neck1 = this.body.getChild("neck1");
-        this.neck2 = this.neck1.getChild("neck2");
-        this.head = this.neck2.getChild("head");
-        this.jaw = this.head.getChild("jaw");
-        this.tail = this.body.getChild("tail");
-        this.rightFolded = this.body.getChild("right_folded_wing");
-        this.leftFolded = this.body.getChild("left_folded_wing");
-        this.rightWing = this.body.getChild("right_wing");
-        this.leftWing = this.body.getChild("left_wing");
-        this.rightOuter = this.rightWing.getChild("outer");
-        this.leftOuter = this.leftWing.getChild("outer");
-        this.leg = root.getChild("leg");
-        this.shin = this.leg.getChild("shin");
+        String[] sd = {"r", "l"};
+        for (int i = 0; i < 2; i++) {
+            this.wing[i] = p("wing_" + sd[i]);
+            this.outer[i] = p("outer_" + sd[i]);
+            for (int k = 0; k < 6; k++) this.prim[i][k] = p("prim" + k + "_" + sd[i]);
+        }
+        this.body = p("body");
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.tail = p("tail");
+        this.flame = p("flame");
+        this.flame1 = p("flame1");
+        this.leg = p("leg0");
+        this.low = p("low0");
+        this.foot = p("foot0");
+        this.neck = Parts.chain(root, BifangGeo.PATHS, "neck");
+        this.crest = Parts.chain(root, BifangGeo.PATHS, "crest");
+        this.fan = Parts.chain(root, BifangGeo.PATHS, "fan");
+        this.bodyY = this.body.y;
+        this.legY = this.leg.y;
+    }
+
+    /** 날개 한 쌍. up·outer 양수 = 끝이 위로, sweep = 뒤로 젖힘, fold 0→1 = 몸에 접는다. */
+    private void wings(float up, float outer, float sweep, float tip, float fold) {
+        for (int i = 0; i < 2; i++) {
+            float sd = i == 0 ? 1.0f : -1.0f;
+            this.wing[i].zRot = sd * up * (1 - fold);
+            this.wing[i].yRot = sd * Mth.lerp(fold, sweep, 1.5f);
+            this.wing[i].xRot = -1.45f * fold;
+            this.outer[i].zRot = sd * outer * (1 - fold);
+            this.outer[i].yRot = sd * Mth.lerp(fold, sweep * 0.4f, 0.12f);
+            this.outer[i].xScale = 1.0f - 0.38f * fold;
+            for (int k = 0; k < 6; k++) {
+                this.prim[i][k].zRot += sd * (tip + k * 0.025f) * (1 - fold);
+                this.prim[i][k].yRot *= 1.0f - 0.55f * fold;
+            }
+        }
+    }
+
+    /** 목: 첫 마디 base, 나머지 세 마디가 bend 씩 굽고, 머리는 head. */
+    private void neckCurve(float base, float bend, float head) {
+        this.neck[0].xRot += base;
+        for (int i = 1; i < this.neck.length; i++) this.neck[i].xRot += bend;
+        this.head.xRot += head;
+    }
+
+    /** 외다리로 선다: 엉덩이 높이 hip 에서 발이 땅에 닿게 무릎을 굽힌다. */
+    private void standOn(float hip, float hop) {
+        float a = this.low.y, b = this.foot.y, dy = Mth.clamp(24.0f - 1.2f - hip - 1.5f * hop, 1.5f, a + b - 0.02f);
+        float up = -(float) Math.acos(Mth.clamp((a * a + dy * dy - b * b) / (2 * a * dy), -1, 1)), knee = Mth.PI - (float) Math.acos(Mth.clamp((a * a + b * b - dy * dy) / (2 * a * b), -1, 1));
+        this.leg.y = hip;
+        this.leg.xRot += -up;                         // 새의 무릎은 뒤로 꺾인다
+        this.low.xRot += -knee;
+        this.foot.xRot += up + knee;
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), BifangGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.5f, -3.5f, -6.0f, 7.0f, 7.0f, 12.0f),
-                PartPose.offset(0.0f, 9.0f, 0.0f));
-
-        // 꼬리: 짧은 꼬리 부채 + 불꽃 꼬리
-        PartDefinition tail = body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(40, 0).addBox(-3.0f, 0.0f, 0.0f, 6.0f, 1.0f, 7.0f),
-                PartPose.offsetAndRotation(0.0f, -1.5f, 5.5f, 0.35f, 0.0f, 0.0f));
-        tail.addOrReplaceChild("flame",
-                CubeListBuilder.create().texOffs(40, 10).addBox(-1.5f, -1.0f, 0.0f, 3.0f, 2.0f, 6.0f),
-                PartPose.offsetAndRotation(0.0f, 0.0f, 5.0f, -0.25f, 0.0f, 0.0f));
-
-        // 긴 목 두 마디 + 머리 + 긴 부리 + 아래 부리 + 불꽃 볏
-        PartDefinition neck1 = body.addOrReplaceChild("neck1",
-                CubeListBuilder.create().texOffs(0, 20).addBox(-1.5f, -8.0f, -1.5f, 3.0f, 8.0f, 3.0f),
-                PartPose.offset(0.0f, -2.0f, -5.0f));
-        PartDefinition neck2 = neck1.addOrReplaceChild("neck2",
-                CubeListBuilder.create().texOffs(14, 20).addBox(-1.0f, -7.0f, -1.0f, 2.0f, 7.0f, 2.0f),
-                PartPose.offset(0.0f, -7.5f, 0.0f));
-        PartDefinition head = neck2.addOrReplaceChild("head",
-                CubeListBuilder.create()
-                        .texOffs(24, 20).addBox(-2.0f, -3.0f, -3.0f, 4.0f, 3.0f, 5.0f)
-                        .texOffs(44, 20).addBox(-0.5f, -2.0f, -10.0f, 1.0f, 2.0f, 7.0f),
-                PartPose.offset(0.0f, -6.5f, 0.0f));
-        head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(62, 20).addBox(-0.5f, 0.0f, -6.0f, 1.0f, 1.0f, 6.0f),
-                PartPose.offset(0.0f, -0.5f, -3.0f));
-        head.addOrReplaceChild("crest",
-                CubeListBuilder.create().texOffs(78, 20).addBox(-0.5f, -3.0f, -1.0f, 1.0f, 3.0f, 3.0f),
-                PartPose.offsetAndRotation(0.0f, -3.0f, 0.0f, -0.4f, 0.0f, 0.0f));
-
-        // 접은 날개
-        body.addOrReplaceChild("right_folded_wing",
-                CubeListBuilder.create().texOffs(0, 32).addBox(-1.0f, 0.0f, 0.0f, 1.0f, 6.0f, 13.0f),
-                PartPose.offsetAndRotation(-3.5f, -3.0f, -5.0f, 0.0f, 0.0f, 0.06f));
-        body.addOrReplaceChild("left_folded_wing",
-                CubeListBuilder.create().texOffs(0, 32).mirror().addBox(0.0f, 0.0f, 0.0f, 1.0f, 6.0f, 13.0f),
-                PartPose.offsetAndRotation(3.5f, -3.0f, -5.0f, 0.0f, 0.0f, -0.06f));
-
-        // 펼친 날개: 안쪽 13 + 바깥쪽 12
-        for (int side = -1; side <= 1; side += 2) {
-            boolean right = side < 0;
-            CubeListBuilder inner = CubeListBuilder.create().texOffs(30, 32);
-            CubeListBuilder outer = CubeListBuilder.create().texOffs(30, 44);
-            if (!right) {
-                inner.mirror();
-                outer.mirror();
-            }
-            PartDefinition wing = body.addOrReplaceChild(right ? "right_wing" : "left_wing",
-                    inner.addBox(right ? -13.0f : 0.0f, -0.5f, 0.0f, 13.0f, 1.0f, 9.0f),
-                    PartPose.offset(side * 3.5f, -2.5f, -4.0f));
-            wing.addOrReplaceChild("outer",
-                    outer.addBox(right ? -12.0f : 0.0f, -0.5f, 0.0f, 12.0f, 1.0f, 8.0f),
-                    PartPose.offset(side * 13.0f, 0.0f, 0.5f));
-        }
-
-        // 하나뿐인 다리: 허벅지 + 정강이 + 발
-        PartDefinition leg = root.addOrReplaceChild("leg",
-                CubeListBuilder.create().texOffs(76, 32).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 4.0f, 2.0f),
-                PartPose.offset(0.0f, 12.0f, 1.0f));
-        leg.addOrReplaceChild("shin",
-                CubeListBuilder.create()
-                        .texOffs(86, 32).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 8.0f, 1.0f)
-                        .texOffs(92, 32).addBox(-1.5f, 7.0f, -3.0f, 3.0f, 1.0f, 4.0f),
-                PartPose.offset(0.0f, 4.0f, 0.0f));
-
-        return LayerDefinition.create(mesh, 128, 64);
+        return BifangGeo.layer();
     }
 
     @Override
     public void setupAnim(BifangRenderState s) {
         super.setupAnim(s);
         float t = s.ageInTicks;
-        if (s.state == BifangEntity.SIT || s.state == BifangEntity.WAKE) {
-            this.seated(s, t);
-            return;
-        }
-        boolean landed = s.state == BifangEntity.LANDED;
-        boolean flying = s.flying && !landed;
-
-        if (!flying) {
-            // 한 발로 서서 몸 앞을 들고, 목을 S자로 굽힌다
-            this.body.xRot = -0.25f;
-            this.neck1.xRot = 0.35f + Mth.sin(t * 0.06f) * 0.05f;
-            this.neck2.xRot = -0.55f;
-            this.head.xRot = 0.45f;
-            this.head.yRot = s.yRot * Mth.DEG_TO_RAD * 0.6f;
-            this.tail.xRot = 0.35f + Mth.sin(t * 0.1f) * 0.06f;
-            boolean spread = landed;
-            this.rightFolded.visible = !spread;
-            this.leftFolded.visible = !spread;
-            this.rightWing.visible = spread;
-            this.leftWing.visible = spread;
-            if (spread) {
-                // 내려앉은 자세: 날개를 아래로 펼쳐 버틴다
-                this.setWings(-0.55f, -0.35f, 0.1f);
+        float age = s.stateAge, yaw = Mth.clamp(s.yRot, -60, 60) * Mth.DEG_TO_RAD, open = 0.0f, hot = 0.0f;
+        int st = s.state;
+        boolean seat = st == BifangEntity.SIT || st == BifangEntity.WAKE, landed = st == BifangEntity.LANDED, fly = s.flying && !landed && !seat;
+        if (seat) {                                   // 제단을 감싸고 앉음 → 깨어나며 날개를 하늘로 편다
+            float k = st == BifangEntity.WAKE ? BossPose.ease(age / 20.0f) : 0.0f;
+            this.body.y += 10.0f - 1.5f * k;
+            this.body.xRot += -0.1f - 0.4f * k;
+            this.leg.visible = false;
+            this.neckCurve(0.55f, -0.35f - 0.1f * k, 0.25f - 0.9f * k);
+            this.head.yRot += yaw * 0.4f;
+            this.wings(Mth.lerp(k, -0.75f, 0.95f), Mth.lerp(k, -0.9f, 0.35f), Mth.lerp(k, -0.85f, 0.1f), 0.1f * k + Mth.sin(t * 0.9f) * 0.05f * k, 0.0f);
+            open = 0.6f * k;
+            hot = k;
+            this.tail.xRot += 0.15f + Mth.sin(t * 0.05f) * 0.04f + 0.4f * k;
+        } else if (!fly) {                            // 한 발로 선다. 걸을 때는 콩콩 뛴다
+            float hop = Math.max(0.0f, Mth.sin(s.walkAnimationPos * 0.66f)) * Math.min(1.0f, s.walkAnimationSpeed * 1.5f), crouch = landed ? 1.0f - BossPose.ease((age - 6.0f) / 18.0f) : 0.0f;
+            this.body.y += -2.2f * hop + 4.5f * crouch;
+            this.body.xRot += -0.25f + 0.1f * hop + 0.2f * crouch;
+            this.neckCurve(0.8f + Mth.sin(t * 0.06f) * 0.04f + 0.3f * crouch, -0.27f, 0.3f - 0.2f * crouch);
+            this.head.yRot += yaw * 0.7f;
+            this.standOn(this.body.y + 3.0f - this.bodyY + this.legY, hop);
+            if (landed) this.wings(-0.45f - 0.25f * crouch, -0.3f, 0.1f, -0.1f, 0.0f);
+            else this.wings(0, 0, 0, 0, 1.0f - 0.25f * hop);
+            this.tail.xRot += Mth.sin(t * 0.1f) * 0.06f;
+            hot = crouch;
+        } else {                                      // 날기
+            float speed = st == BifangEntity.EMBERS ? 0.8f : 0.4f, flap = Mth.sin(t * speed), lag = Mth.sin(t * speed - 0.9f), lag2 = Mth.sin(t * speed - 1.6f);
+            float n0 = 1.15f, n1 = 0.1f, h = -1.45f, legx = 1.35f, body = 0.05f;
+            float up = 0.1f + flap * 0.55f, out = lag * 0.45f, sweep = 0.12f;
+            switch (st) {
+                case BifangEntity.DIVE -> {           // 외발을 앞으로 내뻗고 내리꽂는다
+                    float k = BossPose.ease(age / 10.0f);
+                    body = -0.55f * k;
+                    sweep = 0.12f + 0.55f * k;
+                    up = Mth.lerp(k, up, 0.6f);
+                    out = Mth.lerp(k, out, 0.15f);
+                    legx = Mth.lerp(k, 1.35f, 0.25f);
+                    n0 = 0.9f;
+                    hot = k;
+                }
+                case BifangEntity.BREATH -> {         // 목을 당겼다가 뻗어 불바람을 분다
+                    float in = BossPose.ease(age / 12.0f), o = BossPose.ease((age - 16.0f) / 4.0f);
+                    n0 += -0.75f * in * (1 - o) + 0.15f * o;
+                    n1 += -0.3f * in * (1 - o);
+                    h += 0.95f * in * (1 - o) - 0.05f * o;
+                    open = 0.15f * in + 0.5f * o;
+                    body = -0.3f * in;
+                    hot = in;
+                }
+                case BifangEntity.CRY, BifangEntity.PILLAR -> {   // 고개를 쳐들고 운다
+                    float k = BossPose.ease(age / 8.0f);
+                    body = -0.55f * k;
+                    n0 -= 0.75f * k;
+                    n1 -= 0.15f * k;
+                    h += 0.1f * k;
+                    open = 0.65f * k;
+                    up += 0.35f * k;
+                    hot = k;
+                }
+                case BifangEntity.GLIDE -> {          // 날개를 곧게 펴고 스쳐 난다
+                    up = 0.08f + 0.05f * Mth.sin(t * 0.3f);
+                    out = 0.06f;
+                    this.body.zRot += Mth.sin(t * 0.12f) * 0.15f;
+                    hot = 0.6f;
+                }
+                case BifangEntity.EMBERS -> {
+                    body = -0.35f;
+                    up += 0.3f;
+                    hot = 0.7f;
+                }
+                default -> { }
             }
-            float walk = Mth.cos(s.walkAnimationPos * 0.6662f) * 0.6f * s.walkAnimationSpeed;
-            this.leg.xRot = walk;
-        } else {
-            // 날기: 몸을 눕히고 목을 앞으로 곧게, 다리는 뒤로 접는다
-            this.body.xRot = 0.05f;
-            this.neck1.xRot = 1.25f;
-            this.neck2.xRot = 0.2f;
-            this.head.xRot = -1.4f;
-            this.tail.xRot = 0.05f + Mth.sin(t * 0.25f) * 0.08f;
-            this.rightFolded.visible = false;
-            this.leftFolded.visible = false;
-            this.rightWing.visible = true;
-            this.leftWing.visible = true;
-            float speed = s.state == BifangEntity.EMBERS ? 0.8f : 0.4f;
-            float flap = Mth.sin(t * speed);
-            float lag = Mth.sin(t * speed - 0.9f);
-            if (s.state == BifangEntity.DIVE) {
-                this.setWings(0.25f, 0.1f, 0.65f);   // 뒤로 젖혀 내리꽂는다
-            } else {
-                this.setWings(flap * 0.55f + 0.1f, lag * 0.45f, 0.12f);
-            }
-            this.leg.xRot = 1.35f;
-            this.leg.y -= 1.0f;
-            this.shin.xRot = 0.2f;
+            this.body.xRot += body;
+            this.body.y += -flap * 0.8f;
+            this.neckCurve(n0 - body * 0.6f, n1 / 2, h + n0 * 0.0f);
+            this.head.yRot += yaw * 0.3f;
+            this.wings(up, out, sweep, lag2 * 0.3f, 0.0f);
+            this.leg.y = this.legY - 1.0f;
+            this.leg.xRot += legx;
+            this.low.xRot += 0.3f;
+            this.foot.xRot += 0.9f;
+            this.tail.xRot += -0.3f + Mth.sin(t * 0.25f) * 0.08f;
         }
-
-        // 불바람·울음: 부리를 벌린다
-        if (s.state == BifangEntity.BREATH || s.state == BifangEntity.CRY) {
-            this.jaw.xRot = 0.45f + Mth.sin(t * 0.8f) * 0.05f;
+        this.jaw.xRot += open;
+        for (int i = 0; i < this.crest.length; i++) {
+            this.crest[i].yScale = 1.0f + 0.14f * Mth.sin(t * 0.37f + i * 1.7f) + 0.5f * hot;
+            this.crest[i].xRot += Mth.sin(t * 0.23f + i) * 0.08f;
         }
-        if (s.state == BifangEntity.CRY) {
-            this.head.xRot -= 0.8f;
-            this.neck1.xRot -= 0.3f;
-        }
-    }
-
-    /**
-     * 제단을 감싸고 앉은 자세(SIT): 배를 제단에 대고, 날개를 늘어뜨려 앞으로 감싸며, 목을 S자로 세운다.
-     * 깨어날 때(WAKE): 1.5초에 걸쳐 날개를 하늘로 활짝 펴고 고개를 쳐들어 운다.
-     */
-    private void seated(BifangRenderState s, float t) {
-        this.rightFolded.visible = false;
-        this.leftFolded.visible = false;
-        this.rightWing.visible = true;
-        this.leftWing.visible = true;
-        this.body.y += 10.0f;
-        this.leg.visible = false;
-        this.tail.xRot = 0.5f + Mth.sin(t * 0.05f) * 0.04f;
-        if (s.state == BifangEntity.SIT) {
-            this.body.xRot = -0.1f;
-            this.neck1.xRot = 0.2f + Mth.sin(t * 0.04f) * 0.04f;
-            this.neck2.xRot = -0.45f;
-            this.head.xRot = 0.5f;
-            // 날개를 아래로 늘어뜨리고 앞으로 둘러 제단을 감싼다
-            this.setWings(-0.75f, -0.9f, -0.85f);
-            return;
-        }
-        float k = Mth.clamp(s.stateAge / 20.0f, 0.0f, 1.0f);
-        this.body.xRot = -0.35f * k;
-        this.neck1.xRot = 0.2f - 0.3f * k;
-        this.neck2.xRot = -0.45f;
-        this.head.xRot = 0.5f - 1.1f * k;
-        this.jaw.xRot = 0.5f * k;
-        this.setWings(-0.75f + 1.6f * k, -0.9f + 1.3f * k, -0.85f + 0.95f * k);
-    }
-
-    /** 오른쪽 기준으로 양쪽 날개를 대칭으로 둔다 (양수 = 날개 끝이 위로, sweep = 뒤로 젖힘). */
-    private void setWings(float inner, float outer, float sweep) {
-        this.rightWing.zRot = inner;
-        this.leftWing.zRot = -inner;
-        this.rightOuter.zRot = outer;
-        this.leftOuter.zRot = -outer;
-        this.rightWing.yRot = sweep;
-        this.leftWing.yRot = -sweep;
+        this.flame.zScale = 1.0f + 0.15f * Mth.sin(t * 0.33f) + 0.6f * hot;
+        this.flame1.zScale = 1.0f + 0.2f * Mth.sin(t * 0.41f + 1.0f) + 0.5f * hot;
+        this.flame.yRot += Mth.sin(t * 0.2f) * 0.12f;
+        for (int i = 0; i < this.fan.length; i++) this.fan[i].yRot *= 1.0f + 0.8f * hot;
     }
 }

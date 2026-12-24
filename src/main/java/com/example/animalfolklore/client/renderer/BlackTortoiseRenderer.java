@@ -17,6 +17,7 @@ public class BlackTortoiseRenderer extends MobRenderer<BlackTortoiseEntity, Blac
 
     public BlackTortoiseRenderer(EntityRendererProvider.Context context) {
         super(context, new BlackTortoiseModel(context.bakeLayer(BlackTortoiseModel.LAYER)), 4.5f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "black_tortoise"));
     }
 
     @Override

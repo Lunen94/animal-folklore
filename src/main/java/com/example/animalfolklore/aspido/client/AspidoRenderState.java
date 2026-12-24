@@ -8,5 +8,6 @@ import java.util.Map;
 
 public class AspidoRenderState extends LivingEntityRenderState {
     public int cast;
+    public float castAge;
     public Map<BlockPos, BlockState> island = Map.of();
 }

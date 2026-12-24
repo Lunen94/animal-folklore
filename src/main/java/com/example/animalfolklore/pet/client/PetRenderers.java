@@ -33,6 +33,7 @@ public final class PetRenderers {
 
         public Vermilion(EntityRendererProvider.Context ctx) {
             super(ctx, new VermilionBirdModel(ctx.bakeLayer(VermilionBirdModel.LAYER)), 0.4f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "vermilion_bird"));
         }
 
         @Override
@@ -70,6 +71,7 @@ public final class PetRenderers {
 
         public Tortoise(EntityRendererProvider.Context ctx) {
             super(ctx, new BlackTortoiseModel(ctx.bakeLayer(BlackTortoiseModel.LAYER)), 0.6f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "black_tortoise"));
         }
 
         @Override
@@ -132,6 +134,7 @@ public final class PetRenderers {
 
         public Dragon(EntityRendererProvider.Context ctx) {
             super(ctx, new AzureDragonModel(ctx.bakeLayer(AzureDragonModel.LAYER)), 0.0f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.storm ? "azure_dragon_storm" : "azure_dragon"));
         }
 
         @Override
@@ -209,6 +212,7 @@ public final class PetRenderers {
 
         public Bifang(EntityRendererProvider.Context ctx) {
             super(ctx, new com.example.animalfolklore.midboss.client.BifangModel(ctx.bakeLayer(com.example.animalfolklore.midboss.client.BifangModel.LAYER)), 0.35f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "bifang"));
         }
 
         @Override
@@ -220,7 +224,7 @@ public final class PetRenderers {
         public void extractRenderState(SpiritPetEntity e, com.example.animalfolklore.midboss.client.BifangRenderState s, float partial) {
             super.extractRenderState(e, s, partial);
             s.flying = !e.onGround();
-            s.state = s.flying ? com.example.animalfolklore.midboss.BifangEntity.CIRCLE : com.example.animalfolklore.midboss.BifangEntity.LANDED;
+            s.state = s.flying ? com.example.animalfolklore.midboss.BifangEntity.CIRCLE : com.example.animalfolklore.midboss.BifangEntity.PERCH;
             s.stateAge = 100;
         }
 
@@ -271,6 +275,7 @@ public final class PetRenderers {
 
         public EarthTurtle(EntityRendererProvider.Context ctx) {
             super(ctx, new com.example.animalfolklore.aspido.client.AspidoModel(ctx.bakeLayer(com.example.animalfolklore.aspido.client.AspidoModel.LAYER)), 0.6f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "aspidochelone"));
         }
 
         @Override

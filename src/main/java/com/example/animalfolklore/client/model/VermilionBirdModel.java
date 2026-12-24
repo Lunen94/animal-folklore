@@ -1,226 +1,138 @@
 package com.example.animalfolklore.client.model;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.VermilionBirdGeo;
 import com.example.animalfolklore.client.renderer.VermilionBirdRenderState;
+import com.example.animalfolklore.entity.VermilionBirdEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 주작 모델 (텍스처 128x64) — 고구려 사신도의 주작처럼:
- * S자로 휜 긴 목, 뒤로 휘어 넘어간 볏, 갈고리 부리에 문 구슬, 손가락처럼 갈라진 날개깃 넷,
- * 넓은 꼬리 부채와 위로 말려 올라가는 긴 꼬리 리본 둘, 늘어뜨린 발톱. 렌더러가 6배로 키운다.
- */
+/** 주작: 오색 깃과 공작 꼬리의 붉은 신조. 날갯짓 식은 서버 히트박스(VermilionBirdEntity.tickParts)와 같다. 모양은 tools/boss3d 에서 만든다. */
 public class VermilionBirdModel extends EntityModel<VermilionBirdRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("vermilion_bird"), "main");
-
-    private final ModelPart body;
-    private final ModelPart neck1, neck2, neck3, head, lowerBeak;
-    private final ModelPart[] crest = new ModelPart[3];
-    private final ModelPart rightWing, leftWing, rightOuter, leftOuter;
-    private final ModelPart[] rightPrimaries = new ModelPart[4];
-    private final ModelPart[] leftPrimaries = new ModelPart[4];
-    private final ModelPart tail;
-    private final ModelPart[][] streamers = new ModelPart[2][3];
-    private final ModelPart rightLeg, leftLeg;
+    private final ModelPart[] wing = new ModelPart[2], outer = new ModelPart[2];   // 오른쪽, 왼쪽
+    private final ModelPart[][] prim = new ModelPart[2][6];
+    private final ModelPart body, head, jaw, tail, legR, legL;
+    private final ModelPart[] neck, crest, crestB, fan;
+    private final ModelPart[][] ribbon = new ModelPart[4][];
 
     public VermilionBirdModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.neck1 = this.body.getChild("neck1");
-        this.neck2 = this.neck1.getChild("neck2");
-        this.neck3 = this.neck2.getChild("neck3");
-        this.head = this.neck3.getChild("head");
-        this.lowerBeak = this.head.getChild("lower_beak");
-        for (int i = 0; i < 3; i++) {
-            this.crest[i] = this.head.getChild("crest_" + i);
+        String[] sd = {"r", "l"};
+        for (int i = 0; i < 2; i++) {
+            this.wing[i] = p("wing_" + sd[i]);
+            this.outer[i] = p("outer_" + sd[i]);
+            for (int k = 0; k < 6; k++) this.prim[i][k] = p("prim" + k + "_" + sd[i]);
         }
-        this.rightWing = this.body.getChild("right_wing");
-        this.leftWing = this.body.getChild("left_wing");
-        this.rightOuter = this.rightWing.getChild("outer");
-        this.leftOuter = this.leftWing.getChild("outer");
-        for (int i = 0; i < 4; i++) {
-            this.rightPrimaries[i] = this.rightOuter.getChild("primary_" + i);
-            this.leftPrimaries[i] = this.leftOuter.getChild("primary_" + i);
-        }
-        this.tail = this.body.getChild("tail");
-        for (int s = 0; s < 2; s++) {
-            ModelPart seg = this.tail.getChild("streamer_" + s);
-            for (int i = 0; i < 3; i++) {
-                this.streamers[s][i] = seg;
-                if (i < 2) {
-                    seg = seg.getChild("seg");
-                }
+        this.body = p("body");
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.tail = p("tail");
+        this.legR = p("leg_r");
+        this.legL = p("leg_l");
+        this.neck = Parts.chain(root, VermilionBirdGeo.PATHS, "neck");
+        this.crest = Parts.chain(root, VermilionBirdGeo.PATHS, "crest");
+        this.crestB = Parts.chain(root, VermilionBirdGeo.PATHS, "crestb");
+        this.fan = Parts.chain(root, VermilionBirdGeo.PATHS, "fan");
+        for (int i = 0; i < 4; i++) this.ribbon[i] = Parts.chain(root, VermilionBirdGeo.PATHS, "ribbon" + i + "_");
+    }
+
+    /** 날개 한 쌍. up·outer 양수 = 끝이 위로, sweep = 뒤로 젖힘, fold 0→1 = 몸에 접는다. */
+    private void wings(float up, float outer, float sweep, float tip, float fold) {
+        for (int i = 0; i < 2; i++) {
+            float sd = i == 0 ? 1.0f : -1.0f;
+            this.wing[i].zRot = sd * up * (1 - fold);
+            this.wing[i].yRot = sd * Mth.lerp(fold, sweep, 1.5f);
+            this.wing[i].xRot = -1.45f * fold;
+            this.outer[i].zRot = sd * outer * (1 - fold);
+            this.outer[i].yRot = sd * Mth.lerp(fold, sweep * 0.4f, 0.12f);
+            this.outer[i].xScale = 1.0f - 0.38f * fold;
+            for (int k = 0; k < 6; k++) {
+                this.prim[i][k].zRot += sd * (tip + k * 0.025f) * (1 - fold);
+                this.prim[i][k].yRot *= 1.0f - 0.55f * fold;
             }
         }
-        this.rightLeg = this.body.getChild("right_leg");
-        this.leftLeg = this.body.getChild("left_leg");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), VermilionBirdGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-3.0f, -3.0f, -6.0f, 6.0f, 6.0f, 12.0f),
-                PartPose.offset(0.0f, 16.0f, 0.0f));
-
-        // S자 목 -> 머리
-        PartDefinition neck1 = body.addOrReplaceChild("neck1",
-                CubeListBuilder.create().texOffs(36, 0).addBox(-1.5f, -1.5f, -4.0f, 3.0f, 3.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, -1.5f, -6.0f, -0.6f, 0.0f, 0.0f));
-        PartDefinition neck2 = neck1.addOrReplaceChild("neck2",
-                CubeListBuilder.create().texOffs(36, 0).addBox(-1.5f, -1.5f, -4.0f, 3.0f, 3.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, 0.0f, -3.5f, -0.3f, 0.0f, 0.0f));
-        PartDefinition neck3 = neck2.addOrReplaceChild("neck3",
-                CubeListBuilder.create().texOffs(36, 0).addBox(-1.5f, -1.5f, -4.0f, 3.0f, 3.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, 0.0f, -3.5f, 0.7f, 0.0f, 0.0f));
-        PartDefinition head = neck3.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(50, 0).addBox(-2.0f, -2.5f, -5.0f, 4.0f, 4.0f, 5.0f)
-                        .texOffs(68, 0).addBox(-1.0f, -1.0f, -9.0f, 2.0f, 1.0f, 4.0f),          // 윗부리
-                PartPose.offsetAndRotation(0.0f, 0.0f, -3.5f, 0.2f, 0.0f, 0.0f));
-        PartDefinition lowerBeak = head.addOrReplaceChild("lower_beak",
-                CubeListBuilder.create().texOffs(80, 0).addBox(-1.0f, 0.0f, -3.0f, 2.0f, 1.0f, 3.0f),
-                PartPose.offset(0.0f, 0.0f, -5.0f));
-        lowerBeak.addOrReplaceChild("pearl",                                                    // 부리에 문 구슬
-                CubeListBuilder.create().texOffs(90, 0).addBox(-1.0f, -1.0f, -1.0f, 2.0f, 2.0f, 2.0f),
-                PartPose.offset(0.0f, 0.0f, -3.5f));
-        for (int i = 0; i < 3; i++) {                                                           // 뒤로 휘어 넘어간 볏
-            PartDefinition c = head.addOrReplaceChild("crest_" + i,
-                    CubeListBuilder.create().texOffs(98, 0).addBox(-0.5f, -6.0f, -0.5f, 1.0f, 6.0f, 1.0f),
-                    PartPose.offsetAndRotation((i - 1) * 0.8f, -2.5f, -3.5f + i * 1.2f, -0.5f - i * 0.2f, 0.0f, (i - 1) * 0.25f));
-            c.addOrReplaceChild("tip",
-                    CubeListBuilder.create().texOffs(98, 0).addBox(-0.5f, -6.0f, -0.5f, 1.0f, 6.0f, 1.0f),
-                    PartPose.offsetAndRotation(0.0f, -6.0f, 0.0f, -0.7f, 0.0f, 0.0f));
-        }
-
-        // 날개: 안쪽 + 바깥쪽 + 손가락처럼 갈라진 날개깃 넷
-        for (int side = -1; side <= 1; side += 2) {
-            boolean right = side < 0;
-            CubeListBuilder inner = CubeListBuilder.create().texOffs(0, 18);
-            CubeListBuilder outer = CubeListBuilder.create().texOffs(44, 18);
-            if (!right) {
-                inner.mirror();
-                outer.mirror();
-            }
-            PartDefinition wing = body.addOrReplaceChild(right ? "right_wing" : "left_wing",
-                    inner.addBox(right ? -12.0f : 0.0f, -0.5f, 0.0f, 12.0f, 1.0f, 10.0f),
-                    PartPose.offset(side * 3.0f, -2.5f, -3.0f));
-            PartDefinition outerPart = wing.addOrReplaceChild("outer",
-                    outer.addBox(right ? -12.0f : 0.0f, -0.5f, 0.0f, 12.0f, 1.0f, 8.0f),
-                    PartPose.offset(side * 12.0f, 0.0f, 0.5f));
-            for (int i = 0; i < 4; i++) {
-                CubeListBuilder primary = CubeListBuilder.create().texOffs(84, 18);
-                if (!right) {
-                    primary.mirror();
-                }
-                float sweep = 0.05f + i * 0.17f;
-                outerPart.addOrReplaceChild("primary_" + i,
-                        primary.addBox(right ? -9.0f : 0.0f, -0.5f, -1.0f, 9.0f, 1.0f, 2.0f),
-                        PartPose.offsetAndRotation(side * 12.0f, 0.0f, 1.0f + i * 2.0f, 0.0f, right ? sweep : -sweep, 0.0f));
-            }
-        }
-
-        // 꼬리: 넓은 부채 + 위로 말려 올라가는 긴 리본 둘(세 마디)
-        PartDefinition tail = body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(0, 29).addBox(-4.0f, 0.0f, 0.0f, 8.0f, 1.0f, 10.0f),
-                PartPose.offsetAndRotation(0.0f, -1.0f, 6.0f, 0.1f, 0.0f, 0.0f));
-        for (int s = 0; s < 2; s++) {
-            float side = s == 0 ? -1.0f : 1.0f;
-            PartDefinition seg = tail.addOrReplaceChild("streamer_" + s,
-                    CubeListBuilder.create().texOffs(36, 29).addBox(-1.0f, -0.5f, 0.0f, 2.0f, 1.0f, 10.0f),
-                    PartPose.offsetAndRotation(side * 2.0f, 0.0f, 2.0f, 0.0f, side * 0.3f, 0.0f));
-            for (int i = 0; i < 2; i++) {
-                seg = seg.addOrReplaceChild("seg",
-                        CubeListBuilder.create().texOffs(36, 29).addBox(-1.0f, -0.5f, 0.0f, 2.0f, 1.0f, 10.0f),
-                        PartPose.offsetAndRotation(0.0f, 0.0f, 9.5f, 0.2f, side * 0.1f, 0.0f));
-            }
-        }
-
-        // 늘어뜨린 다리와 발톱
-        for (int side = -1; side <= 1; side += 2) {
-            PartDefinition leg = body.addOrReplaceChild(side < 0 ? "right_leg" : "left_leg",
-                    CubeListBuilder.create().texOffs(60, 29).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 5.0f, 2.0f),
-                    PartPose.offsetAndRotation(side * 1.5f, 3.0f, 2.0f, 0.9f, 0.0f, 0.0f));
-            leg.addOrReplaceChild("talon",
-                    CubeListBuilder.create().texOffs(68, 29).addBox(-1.5f, 0.0f, -2.0f, 3.0f, 1.0f, 3.0f),
-                    PartPose.offset(0.0f, 5.0f, 0.0f));
-        }
-        return LayerDefinition.create(mesh, 128, 64);
+        return VermilionBirdGeo.layer();
     }
 
     @Override
-    public void setupAnim(VermilionBirdRenderState state) {
-        super.setupAnim(state);
-        float t = state.ageInTicks;
-        // 위엄 있게 느린 날갯짓 (바깥 마디와 날개깃이 늦게 따라온다)
-        float speed = state.scattering ? 0.6f : 0.22f;
-        float flap = Mth.sin(t * speed);
-        float lag = Mth.sin(t * speed - 0.8f);
-        float lag2 = Mth.sin(t * speed - 1.5f);
-        float inner = state.scattering ? 0.9f + flap * 0.25f : 0.15f + flap * 0.55f;
-        float outer = state.scattering ? -0.3f + lag * 0.3f : lag * 0.4f;
-        this.rightWing.zRot = inner;
-        this.leftWing.zRot = -inner;
-        this.rightOuter.zRot = outer;
-        this.leftOuter.zRot = -outer;
-        for (int i = 0; i < 4; i++) {
-            float p = lag2 * 0.25f + i * 0.04f;
-            this.rightPrimaries[i].zRot = p;
-            this.leftPrimaries[i].zRot = -p;
-        }
-        // 목은 숨 쉬듯, 머리는 상대를 본다
-        float breathe = Mth.sin(t * 0.08f) * 0.06f;
-        this.neck1.xRot = -0.6f + breathe;
-        this.neck1.yRot = state.yRot * Mth.DEG_TO_RAD * 0.3f;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD * 0.4f;
-        this.lowerBeak.xRot = 0.0f;
-        if (state.attacking) {
-            // 목을 앞으로 곧게 뻗고 부리를 크게 벌린다
-            this.neck1.xRot = -0.25f;
-            this.neck2.xRot = -0.05f;
-            this.neck3.xRot = 0.25f;
-            this.lowerBeak.xRot = 0.5f;
-        }
-        for (int i = 0; i < 3; i++) {
-            this.crest[i].xRot = -0.5f - i * 0.2f + Mth.sin(t * 0.2f + i) * 0.06f;
-        }
-        // 꼬리 리본이 물결치며 위로 말린다
-        for (int s = 0; s < 2; s++) {
-            for (int i = 0; i < 3; i++) {
-                this.streamers[s][i].xRot = (i == 0 ? 0.0f : 0.2f) + Mth.sin(t * 0.15f + i * 0.9f + s * 1.6f) * 0.12f;
+    public void setupAnim(VermilionBirdRenderState s) {
+        super.setupAnim(s);
+        float t = s.ageInTicks;
+        float age = s.stateAge, speed = s.scattering ? 0.6f : 0.22f;
+        float flap = Mth.sin(t * speed), lag = Mth.sin(t * speed - 0.8f), lag2 = Mth.sin(t * speed - 1.5f);
+        float inner = s.scattering ? 0.9f + flap * 0.25f : 0.15f + flap * 0.55f, outer = s.scattering ? -0.3f + lag * 0.3f : lag * 0.4f;
+        float yaw = Mth.clamp(s.yRot, -60, 60) * Mth.DEG_TO_RAD, open = 0.0f, sweep = 0.0f, legs = 0.0f, fanOut = 0.0f, stream = 0.0f, crest = 0.0f;
+        this.body.y += s.perched ? 0.0f : -flap * 0.5f;
+        this.neck[0].xRot += Mth.sin(t * 0.08f) * 0.06f;
+        for (int i = 0; i < 3; i++) this.neck[i].yRot += yaw * 0.2f;
+        this.head.yRot += yaw * 0.3f;
+        if (!s.perched) switch (s.bossState) {
+            case VermilionBirdEntity.BREATH -> {      // 목을 뒤로 S자로 당겼다가 곧게 뻗어 뿜는다
+                float in = BossPose.ease(age / 16.0f), o = BossPose.ease((age - 20.0f) / 5.0f);
+                this.neck[0].xRot += -0.45f * in * (1 - o) + 0.35f * o;
+                this.neck[1].xRot += -0.35f * in * (1 - o) + 0.25f * o;
+                this.neck[2].xRot += 0.35f * in * (1 - o) - 0.45f * o;
+                this.head.xRot += 0.35f * in * (1 - o);
+                open = 0.2f * in + 0.5f * o;
+                crest = 0.5f * in;
+                fanOut = 0.5f * in;
+            }
+            case VermilionBirdEntity.DIVE -> {        // 발톱을 앞으로 내밀고 날개를 뒤로 젖혀 내리꽂는다
+                float up = BossPose.ease(age / 20.0f) * (1.0f - BossPose.ease((age - 30.0f) / 4.0f)), go = BossPose.ease((age - 30.0f) / 5.0f);
+                this.body.xRot += -0.45f * up + 0.5f * go;
+                this.neck[0].xRot += 0.35f * go;
+                this.neck[2].xRot -= 0.35f * go;
+                this.head.xRot += 0.3f * up - 0.3f * go;
+                sweep = 0.75f * go;
+                legs = -1.5f * up - 1.7f * go;
+                open = 0.5f * go;
+                stream = -0.12f * go;
+            }
+            case VermilionBirdEntity.METEOR, VermilionBirdEntity.FEATHERS -> {   // 몸을 세워 꼬리를 펼치고 운다
+                float k = BossPose.ease(age / 10.0f) * (1.0f - BossPose.ease((age - 48.0f) / 10.0f));
+                this.body.xRot -= 0.4f * k;
+                this.head.xRot -= (s.bossState == VermilionBirdEntity.METEOR ? 0.65f : 0.2f) * k;
+                open = 0.45f * k;
+                fanOut = k;
+                crest = k;
+                stream = 0.1f * k;
+                legs = -0.6f * k;
+            }
+            default -> {
+                if (s.attacking) open = 0.45f;
             }
         }
-        this.tail.xRot = 0.1f + Mth.sin(t * 0.1f) * 0.05f;
-        this.rightLeg.xRot = 0.9f + Mth.sin(t * 0.1f) * 0.05f;
-        this.leftLeg.xRot = this.rightLeg.xRot;
-        if (state.perched) {
-            // 날개를 등 뒤로 접고, 다리로 서고, 꼬리 리본을 늘어뜨린다
-            this.rightWing.zRot = -0.25f;
-            this.leftWing.zRot = 0.25f;
-            this.rightWing.yRot = 1.3f;
-            this.leftWing.yRot = -1.3f;
-            this.rightOuter.zRot = 0.0f;
-            this.leftOuter.zRot = 0.0f;
-            this.rightOuter.yRot = 0.2f;
-            this.leftOuter.yRot = -0.2f;
-            for (int i = 0; i < 4; i++) {
-                this.rightPrimaries[i].zRot = 0.0f;
-                this.leftPrimaries[i].zRot = 0.0f;
-            }
-            this.rightLeg.xRot = 0.0f;
-            this.leftLeg.xRot = 0.0f;
-            this.tail.xRot = -0.15f;
-            for (int s = 0; s < 2; s++) {
-                for (int i = 0; i < 3; i++) {
-                    this.streamers[s][i].xRot = (i == 0 ? -0.2f : 0.05f) + Mth.sin(t * 0.08f + i * 0.9f + s * 1.6f) * 0.06f;
-                }
-            }
+        this.wings(inner, outer, sweep, lag2 * 0.25f, s.perched ? 1.0f : 0.0f);
+        this.jaw.xRot += open;
+        for (int i = 0; i < this.crest.length; i++) {
+            this.crest[i].xRot += Mth.sin(t * 0.2f + i) * 0.06f + 0.55f * crest;
+            this.crestB[i].xRot += Mth.sin(t * 0.2f + i - 0.8f) * 0.1f - 0.3f * crest;
         }
+        this.tail.xRot += Mth.sin(t * 0.1f) * 0.05f - (s.perched ? 0.25f : 0.0f) + 0.35f * fanOut;
+        for (int i = 0; i < this.fan.length; i++) {
+            this.fan[i].yRot *= 1.0f + 1.1f * fanOut;
+            this.fan[i].xRot += Math.abs(i - 3) * 0.05f * fanOut + Mth.sin(t * 0.12f + i * 0.5f) * 0.03f;
+        }
+        for (int j = 0; j < 4; j++) for (int i = 0; i < 3; i++) {
+            float ph = t * (s.perched ? 0.08f : 0.15f) - i * 0.9f + j * 1.6f;
+            this.ribbon[j][i].xRot += Mth.sin(ph) * (s.perched ? 0.06f : 0.12f) + stream + (s.perched ? -0.17f : 0.0f);
+            this.ribbon[j][i].yRot += Mth.sin(ph * 0.7f) * 0.06f + this.ribbon[j][i].yRot * 0.6f * fanOut;
+        }
+        float leg = s.perched ? -0.9f : Mth.sin(t * 0.1f) * 0.05f + legs;
+        this.legR.xRot += leg;
+        this.legL.xRot += leg;
     }
 }

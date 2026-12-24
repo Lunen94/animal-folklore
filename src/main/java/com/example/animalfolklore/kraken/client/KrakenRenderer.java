@@ -12,6 +12,7 @@ public class KrakenRenderer extends MobRenderer<KrakenEntity, KrakenRenderState,
 
     public KrakenRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new KrakenModel(ctx.bakeLayer(KrakenModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "kraken"));
     }
 
     @Override
@@ -23,6 +24,7 @@ public class KrakenRenderer extends MobRenderer<KrakenEntity, KrakenRenderState,
     public void extractRenderState(KrakenEntity e, KrakenRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
         s.cast = e.cast();
+        s.castAge = com.example.animalfolklore.client.geo.BossPose.age(e, s.cast, partial);
         s.holding = e.isHolding();
     }
 

@@ -1,154 +1,101 @@
 package com.example.animalfolklore.client.model;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.AzureDragonGeo;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.Serpent;
 import com.example.animalfolklore.client.renderer.AzureDragonRenderState;
 import com.example.animalfolklore.entity.AzureDragonBody;
 import com.example.animalfolklore.entity.AzureDragonEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 청룡 모델 (텍스처 128x64) — 푸른 비늘, 흰 배 비늘, 등지느러미, 뿔과 수염, 갈기, 네 다리, 오른 앞발의 여의주, 꼬리 끝 술.
- * 몸 마디는 {@link AzureDragonBody#points}의 점을 이어 매 프레임 각도와 길이를 맞춘다 (서버 히트박스와 같은 모양).
- */
+/** 청룡·신룡: 긴 몸은 AzureDragonBody 의 점(서버 히트박스와 같다)을 부드럽게 이어 놓는다. 모양은 tools/boss3d 에서 만든다. */
 public class AzureDragonModel extends EntityModel<AzureDragonRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("azure_dragon"), "main");
-    private static final int SEGS = AzureDragonBody.N - 1;
-
-    private final ModelPart[] segs = new ModelPart[SEGS];
-    private final ModelPart head, jaw, tuft;
-    private final ModelPart[] whiskers = new ModelPart[2];
-    private final ModelPart[] legs = new ModelPart[4];   // 오른앞, 왼앞, 오른뒤, 왼뒤
+    private final ModelPart[] segs, mane;
+    private final ModelPart[] leg = new ModelPart[4], low = new ModelPart[4], foot = new ModelPart[4];
+    private final ModelPart[][] wisk = new ModelPart[2][];
+    private final ModelPart head, jaw, beard, tuft, pearl;
 
     public AzureDragonModel(ModelPart root) {
         super(root);
-        for (int i = 0; i < SEGS; i++) {
-            this.segs[i] = root.getChild("seg_" + i);
+        this.segs = Parts.chain(root, AzureDragonGeo.PATHS, "seg");
+        this.mane = Parts.chain(root, AzureDragonGeo.PATHS, "mane");
+        for (int i = 0; i < 4; i++) {
+            this.leg[i] = p("leg" + i);
+            this.low[i] = p("low" + i);
+            this.foot[i] = p("foot" + i);
         }
-        this.head = root.getChild("head");
-        this.jaw = this.head.getChild("jaw");
-        this.whiskers[0] = this.head.getChild("whisker_0");
-        this.whiskers[1] = this.head.getChild("whisker_1");
-        this.tuft = root.getChild("tuft");
-        this.legs[0] = this.segs[1].getChild("leg_0");
-        this.legs[1] = this.segs[1].getChild("leg_1");
-        this.legs[2] = this.segs[5].getChild("leg_2");
-        this.legs[3] = this.segs[5].getChild("leg_3");
+        this.wisk[0] = Parts.chain(root, AzureDragonGeo.PATHS, "wiskr");
+        this.wisk[1] = Parts.chain(root, AzureDragonGeo.PATHS, "wiskl");
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.beard = p("beard0");
+        this.tuft = p("tuft");
+        this.pearl = p("pearl");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), AzureDragonGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        for (int i = 0; i < SEGS; i++) {
-            PartDefinition seg = root.addOrReplaceChild("seg_" + i,
-                    CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -4.0f, 0.0f, 8.0f, 8.0f, AzureDragonBody.SEG),
-                    PartPose.ZERO);
-            seg.addOrReplaceChild("fin",
-                    CubeListBuilder.create().texOffs(74, 21).addBox(-0.5f, -5.0f, -2.5f, 1.0f, 5.0f, 5.0f),
-                    PartPose.offsetAndRotation(0.0f, -4.0f, 6.0f, -0.3f, 0.0f, 0.0f));
-        }
-        // 다리: 둘째 마디(앞다리)·여섯째 마디(뒷다리) 아래. 오른 앞발에 여의주.
-        for (int i = 0; i < 4; i++) {
-            int side = (i % 2 == 0) ? -1 : 1;
-            PartDefinition seg = root.getChild("seg_" + (i < 2 ? 1 : 5));
-            PartDefinition leg = seg.addOrReplaceChild("leg_" + i,
-                    CubeListBuilder.create().texOffs(26, 21).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 7.0f, 3.0f),
-                    PartPose.offsetAndRotation(side * 3.5f, 3.0f, 4.0f, 0.6f, 0.0f, side * 0.5f));
-            PartDefinition claw = leg.addOrReplaceChild("claw",
-                    CubeListBuilder.create().texOffs(38, 21).addBox(-2.5f, 0.0f, -2.5f, 5.0f, 1.0f, 5.0f),
-                    PartPose.offset(0.0f, 7.0f, 0.0f));
-            if (i == 0) {
-                claw.addOrReplaceChild("pearl",
-                        CubeListBuilder.create().texOffs(58, 21).addBox(-2.0f, -2.0f, -2.0f, 4.0f, 4.0f, 4.0f),
-                        PartPose.offset(0.0f, 2.5f, -1.0f));
-            }
-        }
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(40, 0).addBox(-5.0f, -4.5f, -12.0f, 10.0f, 9.0f, 12.0f)
-                        .texOffs(84, 0).addBox(-3.0f, -1.5f, -19.0f, 6.0f, 5.0f, 7.0f),          // 주둥이
-                PartPose.ZERO);
-        head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(84, 12).addBox(-3.0f, 0.0f, -7.0f, 6.0f, 2.0f, 7.0f),
-                PartPose.offset(0.0f, 3.5f, -12.0f));
-        for (int side = -1; side <= 1; side += 2) {
-            head.addOrReplaceChild(side < 0 ? "horn_r" : "horn_l",
-                    CubeListBuilder.create().texOffs(110, 0).addBox(-0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 7.0f),
-                    PartPose.offsetAndRotation(side * 3.0f, -4.5f, -4.0f, 0.7f, side * 0.35f, 0.0f));
-            head.addOrReplaceChild(side < 0 ? "whisker_0" : "whisker_1",
-                    CubeListBuilder.create().texOffs(0, 21).addBox(-0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 12.0f),
-                    PartPose.offsetAndRotation(side * 3.0f, 1.0f, -17.0f, 0.1f, side * 0.45f, 0.0f));
-        }
-        head.addOrReplaceChild("mane",
-                CubeListBuilder.create().texOffs(0, 34).addBox(-5.0f, -1.5f, 0.0f, 10.0f, 3.0f, 7.0f),
-                PartPose.offsetAndRotation(0.0f, -3.0f, -1.0f, 0.35f, 0.0f, 0.0f));
-        root.addOrReplaceChild("tuft",
-                CubeListBuilder.create().texOffs(86, 21).addBox(-4.0f, -0.5f, 0.0f, 8.0f, 1.0f, 10.0f),
-                PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 64);
+        return AzureDragonGeo.layer();
     }
 
     @Override
-    public void setupAnim(AzureDragonRenderState state) {
-        super.setupAnim(state);
-        float t = state.ageInTicks;
-        float[][] p = state.coiled ? AzureDragonBody.coilPoints(state.waveTime) : AzureDragonBody.points(state.waveTime, state.waveSpeed, state.waveCoil);
-        for (int i = 0; i < SEGS; i++) {
-            aim(this.segs[i], p[i], p[i + 1], true);
+    public void setupAnim(AzureDragonRenderState s) {
+        super.setupAnim(s);
+        float t = s.ageInTicks;
+        float[][] p = s.coiled ? AzureDragonBody.coilPoints(s.waveTime) : AzureDragonBody.points(s.waveTime, s.waveSpeed, s.waveCoil);
+        float[][] end = Serpent.place(this.segs, Serpent.smooth(p, 2), AzureDragonBody.SEG / 2, this.tuft);
+        float[] d = end[0], belly = end[1];
+        Serpent.head(this.head, p[0], new float[]{-d[0], -d[1], -d[2]}, belly);
+        int st = s.bossState;
+        float age = s.stateAge, open = 0.1f + Mth.sin(t * 0.05f) * 0.05f, nod = 0.0f, blaze = s.storm ? 0.5f : 0.0f, reach = 0.0f;
+        if (st == AzureDragonEntity.BREATH) {         // 고개를 뒤로 젖혀 번개를 머금었다가 뿜는다
+            float in = BossPose.ease(age / (AzureDragonEntity.BREATH_WINDUP - 4.0f)), o = BossPose.ease((age - AzureDragonEntity.BREATH_WINDUP) / 3.0f);
+            nod = -0.5f * in * (1 - o) + 0.05f * o + Mth.sin(t * 2.5f) * 0.02f * o;
+            open = 0.15f + 0.25f * in * (1 - o) + 0.75f * o;
+            blaze = Math.max(blaze, in);
+        } else if (st == AzureDragonEntity.THUNDER || st == AzureDragonEntity.STORM_SHIFT || st == AzureDragonEntity.GATHERING) {
+            float k = BossPose.ease(age / 10.0f);     // 하늘을 보고 울부짖어 벼락을 부른다
+            nod = -0.55f * k;
+            open = 0.1f + 0.75f * k;
+            blaze = 1.0f;
+        } else if (st == AzureDragonEntity.BLADES) {
+            reach = BossPose.ease(age / 8.0f);
+            nod = -0.1f * reach;
+            open = 0.3f;
         }
-        // 머리: 첫 점에서 목 방향 그대로 앞을 본다
-        float[] neckDir = {p[0][0] - p[1][0], p[0][1] - p[1][1], p[0][2] - p[1][2]};
-        float[] ahead = {p[0][0] + neckDir[0], p[0][1] + neckDir[1], p[0][2] + neckDir[2]};
-        aim(this.head, p[0], ahead, false);
-        this.head.yRot += Mth.PI;   // 머리 상자는 -z 로 뻗어 있다
-        this.head.xRot = -this.head.xRot;
-        int s = state.bossState;
-        float open = 0.1f + Mth.sin(t * 0.05f) * 0.05f;
-        if (s == AzureDragonEntity.BREATH) {
-            open = state.stateAge < AzureDragonEntity.BREATH_WINDUP ? 0.3f : 0.7f;
-        } else if (s == AzureDragonEntity.THUNDER || s == AzureDragonEntity.STORM_SHIFT || s == AzureDragonEntity.GATHERING) {
-            open = 0.6f;
-            this.head.xRot -= 0.3f;
+        this.head.xRot += nod;
+        this.head.zRot += Mth.sin(t * 0.07f) * 0.04f;
+        this.jaw.xRot += open;
+        for (int i = 0; i < 2; i++) for (int k = 0; k < this.wisk[i].length; k++) {
+            this.wisk[i][k].xRot += Mth.sin(t * 0.13f - k * 0.8f + i * 1.3f) * 0.22f;
+            this.wisk[i][k].yRot += Mth.sin(t * 0.1f - k * 0.7f + i) * 0.12f;
         }
-        this.jaw.xRot = open;
-        for (int i = 0; i < 2; i++) {
-            this.whiskers[i].xRot = 0.1f + Mth.sin(t * 0.15f + i * 1.3f) * 0.25f;
+        this.beard.xRot += Mth.sin(t * 0.12f) * 0.15f - nod;
+        for (int i = 0; i < this.mane.length; i++) {
+            this.mane[i].xRot += Mth.sin(t * 0.17f - i * 0.8f) * 0.08f + 0.2f * blaze;
+            this.mane[i].zScale = 1.0f + 0.12f * Mth.sin(t * 0.24f + i) + 0.35f * blaze;
         }
-        // 꼬리 끝 술
-        int n = AzureDragonBody.N;
-        float[] last = p[n - 1], prev = p[n - 2];
-        float[] beyond = {last[0] + (last[0] - prev[0]), last[1] + (last[1] - prev[1]), last[2] + (last[2] - prev[2])};
-        aim(this.tuft, last, beyond, false);
-        this.tuft.zRot = Mth.sin(t * 0.2f) * 0.3f;
-        // 다리: 헤엄치듯 젓는다. 여의주를 쥔 오른 앞발은 앞으로 내민다.
+        this.tuft.zRot += Mth.sin(t * 0.2f) * 0.3f;
+        this.tuft.zScale = 1.0f + 0.1f * Mth.sin(t * 0.3f);
+        // 다리: 헤엄치듯 젓는다. 여의주를 쥔 오른 앞발은 칼날을 날릴 때 앞으로 내민다
         for (int i = 0; i < 4; i++) {
-            int side = (i % 2 == 0) ? -1 : 1;
-            this.legs[i].xRot = 0.6f + Mth.sin(t * 0.12f + i * 1.6f) * 0.35f;
-            this.legs[i].zRot = side * 0.5f;
+            float w = Mth.sin(t * 0.12f + i * 1.6f), w2 = Mth.sin(t * 0.12f + i * 1.6f - 0.9f), g = i == 0 ? reach : 0.0f;
+            this.leg[i].xRot += Mth.lerp(g, 0.65f + w * 0.35f, -1.35f);
+            this.leg[i].zRot += (i % 2 == 0 ? 1.0f : -1.0f) * 0.55f;
+            this.low[i].xRot += Mth.lerp(g, -0.85f + w2 * 0.35f, -0.15f);
+            this.foot[i].xRot += Mth.lerp(g, 0.45f + w2 * 0.25f, 0.5f);
         }
-        if (s == AzureDragonEntity.BLADES) {
-            this.legs[0].xRot = -1.1f;    // 여의주를 앞으로 내민다
-        }
-    }
-
-    /** 마디를 a에 두고 b를 향하게 돌린다 (stretch면 길이도 맞춘다). */
-    private static void aim(ModelPart part, float[] a, float[] b, boolean stretch) {
-        float dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
-        float len = Mth.sqrt(dx * dx + dy * dy + dz * dz);
-        part.x = a[0];
-        part.y = a[1];
-        part.z = a[2];
-        part.xRot = (float) Math.asin(Mth.clamp(-dy / Math.max(1.0e-4f, len), -1.0f, 1.0f));
-        part.yRot = (float) Mth.atan2(dx, dz);
-        part.zRot = 0.0f;
-        if (stretch) {
-            part.zScale = len / AzureDragonBody.SEG;
-        }
+        float beat = 1.0f + 0.06f * Mth.sin(t * 0.2f) + 0.35f * reach;
+        this.pearl.xScale = this.pearl.yScale = this.pearl.zScale = beat;
     }
 }

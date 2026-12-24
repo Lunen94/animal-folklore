@@ -192,6 +192,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             this.slamPhase = 1;
             this.slamTicks = 20;
             Cue.circle(level, this, this.position(), 40.0, 42, Cue.WIND);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.CAST, 42);
             Cue.warn(level, this, true);
             this.setNoGravity(true);
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);

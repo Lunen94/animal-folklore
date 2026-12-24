@@ -174,6 +174,7 @@ public class FafnirEntity extends NorseBoss {
             this.sweep = 160;
             this.bigGate.weakUsed();
             Cue.circle(level, this, 5.0 + this.getBbWidth() * 0.5, 16, Cue.DANGER);
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.SPIN, 16);
             Cue.after(level, this, 16, true, () -> {
                         this.swing(InteractionHand.MAIN_HAND);
             for (int i = 0; i < 24; i++) level.sendParticles(ParticleTypes.CLOUD, this.getX() + Math.cos(i * Math.PI / 12) * 6, this.getY() + 0.4, this.getZ() + Math.sin(i * Math.PI / 12) * 6, 1, 0.1, 0.1, 0.1, 0.02);

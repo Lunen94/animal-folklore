@@ -15,6 +15,7 @@ public class BifangRenderer extends MobRenderer<BifangEntity, BifangRenderState,
 
     public BifangRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new BifangModel(ctx.bakeLayer(BifangModel.LAYER)), 1.6f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "bifang"));
     }
 
     @Override
@@ -27,7 +28,7 @@ public class BifangRenderer extends MobRenderer<BifangEntity, BifangRenderState,
         super.extractRenderState(e, s, partial);
         s.state = e.getState();
         s.flying = !e.onGround();
-        s.stateAge = e.getStateAge();
+        s.stateAge = e.getStateAge() + partial;
     }
 
     @Override

@@ -17,6 +17,7 @@ public class AzureDragonRenderer extends MobRenderer<AzureDragonEntity, AzureDra
 
     public AzureDragonRenderer(EntityRendererProvider.Context context) {
         super(context, new AzureDragonModel(context.bakeLayer(AzureDragonModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.storm ? "azure_dragon_storm" : "azure_dragon"));
     }
 
     @Override

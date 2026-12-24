@@ -1,101 +1,84 @@
 package com.example.animalfolklore.peril.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.BossPose;
+import com.example.animalfolklore.client.geo.Human;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.ShunGeo;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 순임금 모델 (텍스처 128x64, 렌더 1.9배 → 키 약 4.3블록): 면류관(평평한 판에 앞뒤로 구슬 줄)을 쓰고 긴 수염을 기른 임금.
- * 누런 곤룡포에 넓은 소매, 바닥까지 끌리는 치맛자락, 오른손에 옥홀을 단 홀. 증표를 받으면 두 팔을 앞으로 모아 오현금을 타고,
- * 보상을 내릴 땐 두 팔을 넓게 벌린다. 좌표계: Y=24 지면, 앞 -Z.
- */
+/** 순임금: 면류관과 곤룡포의 성군. 증표를 받으면 오현금을 타고(mode 1), 보상을 내릴 땐 두 팔을 벌린다(mode 2). 모양은 tools/boss3d 에서 만든다. */
 public class ShunModel extends EntityModel<PerilRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("shun"), "main");
-
-    private final ModelPart body, head, skirt, rightArm, leftArm, scepter;
+    private final Human h;
+    private final ModelPart beard, zither, apron, scepter;
+    private final ModelPart[] skirt, orb;
 
     public ShunModel(ModelPart root) {
         super(root);
-        this.skirt = root.getChild("skirt");
-        this.body = root.getChild("body");
-        this.head = this.body.getChild("head");
-        this.rightArm = this.body.getChild("right_arm");
-        this.leftArm = this.body.getChild("left_arm");
-        this.scepter = this.rightArm.getChild("scepter");
+        this.h = new Human(root, ShunGeo.PATHS, "scepter");
+        this.beard = p("beard0");
+        this.zither = p("zither");
+        this.apron = p("apron");
+        this.scepter = p("scepter");
+        this.skirt = Parts.chain(root, ShunGeo.PATHS, "skirt");
+        this.orb = Parts.chain(root, ShunGeo.PATHS, "orb");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), ShunGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(32, 16).addBox(-6.0f, 0.0f, -4.0f, 12.0f, 12.0f, 8.0f), PartPose.offset(0.0f, 12.0f, 0.0f));
-        root.addOrReplaceChild("right_foot", CubeListBuilder.create().texOffs(88, 28).addBox(-2.0f, 0.0f, -4.0f, 4.0f, 2.0f, 5.0f), PartPose.offset(-3.0f, 22.0f, -1.0f));
-        root.addOrReplaceChild("left_foot", CubeListBuilder.create().texOffs(88, 28).mirror().addBox(-2.0f, 0.0f, -4.0f, 4.0f, 2.0f, 5.0f), PartPose.offset(3.0f, 22.0f, -1.0f));
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 16).addBox(-5.0f, -12.0f, -3.0f, 10.0f, 12.0f, 6.0f),
-                PartPose.offset(0.0f, 12.0f, 0.0f));
-        PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f),
-                PartPose.offset(0.0f, -12.0f, 0.0f));
-        head.addOrReplaceChild("beard", CubeListBuilder.create().texOffs(112, 0).addBox(-2.0f, 0.0f, -0.5f, 4.0f, 5.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, -2.0f, -4.2f, 0.12f, 0.0f, 0.0f));
-        head.addOrReplaceChild("cap", CubeListBuilder.create().texOffs(84, 0).addBox(-3.0f, -4.0f, -3.0f, 6.0f, 4.0f, 6.0f), PartPose.offset(0.0f, -8.0f, 0.0f));
-        PartDefinition board = head.addOrReplaceChild("board", CubeListBuilder.create().texOffs(32, 0).addBox(-6.0f, -1.0f, -7.0f, 12.0f, 1.0f, 14.0f),
-                PartPose.offsetAndRotation(0.0f, -12.0f, 0.0f, 0.06f, 0.0f, 0.0f));
-        for (int i = 0; i < 4; i++) {
-            float x = -4.5f + i * 3.0f;
-            board.addOrReplaceChild("bead_f" + i, CubeListBuilder.create().texOffs(108, 0).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 5.0f, 1.0f), PartPose.offset(x, 0.0f, -6.5f));
-            board.addOrReplaceChild("bead_b" + i, CubeListBuilder.create().texOffs(108, 0).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 5.0f, 1.0f), PartPose.offset(x, 0.0f, 6.5f));
-        }
-        PartDefinition ra = body.addOrReplaceChild("right_arm", CubeListBuilder.create()
-                        .texOffs(72, 16).addBox(-2.0f, -1.0f, -2.0f, 4.0f, 12.0f, 4.0f)
-                        .texOffs(88, 16).addBox(-3.0f, 6.0f, -3.0f, 6.0f, 6.0f, 6.0f),
-                PartPose.offset(-7.0f, -11.0f, 0.0f));
-        PartDefinition scepter = ra.addOrReplaceChild("scepter", CubeListBuilder.create().texOffs(0, 36).addBox(-1.0f, -14.0f, -1.0f, 2.0f, 24.0f, 2.0f),
-                PartPose.offsetAndRotation(0.0f, 11.0f, -3.0f, 0.3f, 0.0f, 0.0f));
-        scepter.addOrReplaceChild("tablet", CubeListBuilder.create().texOffs(8, 36).addBox(-2.0f, -6.0f, -0.5f, 4.0f, 6.0f, 1.0f), PartPose.offset(0.0f, -14.0f, 0.0f));
-        body.addOrReplaceChild("left_arm", CubeListBuilder.create()
-                        .texOffs(72, 16).mirror().addBox(-2.0f, -1.0f, -2.0f, 4.0f, 12.0f, 4.0f)
-                        .texOffs(88, 16).mirror().addBox(-3.0f, 6.0f, -3.0f, 6.0f, 6.0f, 6.0f),
-                PartPose.offset(7.0f, -11.0f, 0.0f));
-        return LayerDefinition.create(mesh, 128, 64);
+        return ShunGeo.layer();
     }
 
     @Override
     public void setupAnim(PerilRenderState s) {
         super.setupAnim(s);
-        float pos = s.walkAnimationPos, spd = s.walkAnimationSpeed, age = s.ageInTicks;
-        this.head.yRot = s.yRot * Mth.DEG_TO_RAD;
-        this.head.xRot = s.xRot * Mth.DEG_TO_RAD;
-        this.skirt.zRot = Mth.cos(pos * 0.6f) * 0.04f * spd;
-        this.body.y = 12.0f + Mth.sin(age * 0.06f) * 0.3f;
-        float swing = Mth.cos(pos * 0.6f) * 0.35f * spd;
-        this.rightArm.xRot = -0.35f + swing;
-        this.leftArm.xRot = -swing * 0.8f;
-        this.rightArm.zRot = 0.08f;
-        this.leftArm.zRot = -0.08f;
-        this.scepter.xRot = 0.3f + 0.35f;
-        if (s.mode == 1) {
-            // 증표를 받고 오현금을 탄다
-            float pluck = Mth.sin(age * 0.9f) * 0.12f;
-            this.rightArm.xRot = -1.2f + pluck;
-            this.leftArm.xRot = -1.2f - pluck;
-            this.rightArm.zRot = -0.35f;
-            this.leftArm.zRot = 0.35f;
-        } else if (s.mode == 2) {
-            // 보상을 내리며 두 팔을 넓게 벌린다
-            this.rightArm.xRot = -0.4f;
-            this.leftArm.xRot = -0.4f;
-            this.rightArm.zRot = 1.3f;
-            this.leftArm.zRot = -1.3f;
+        float t = s.ageInTicks;
+        Human h = this.h;
+        float k = BossPose.ease(s.modeAge / 14.0f), play = s.mode == 1 ? k : 0.0f, give = s.mode == 2 ? k : 0.0f;
+        h.reset(t);
+        h.look(s.yRot * (1 - play), s.xRot);
+        Human.set(h.r, -0.55f, 0.3f, 0, -0.8f);
+        Human.set(h.l, -0.35f, 0.2f, 0.2f, -0.9f);
+        h.walk(s.walkAnimationPos, s.walkAnimationSpeed, 2.2f, 0.2f);
+        if (play > 0) {                               // 오현금: 오른손은 뜯고 왼손은 누른다
+            float pluck = Mth.sin(t * 0.55f);
+            Human.set(h.r, Mth.lerp(play, h.r[0], -0.75f + 0.1f * Math.max(0.0f, pluck)), 0.12f + 0.2f * Mth.sin(t * 0.13f), 0, Mth.lerp(play, h.r[3], -0.7f - 0.25f * Math.max(0.0f, pluck)));
+            Human.set(h.l, Mth.lerp(play, h.l[0], -0.8f), 0.15f + 0.25f * Mth.sin(t * 0.09f + 1.0f), 0, Mth.lerp(play, h.l[3], -0.75f));
+            h.headX += 0.3f * play + 0.04f * Mth.sin(t * 0.14f);
         }
-        float a = Mth.sin(s.attackTime * Mth.PI);
-        if (a > 0.0f) {
-            this.rightArm.xRot = -0.35f - a * 2.2f;
+        if (give > 0) {
+            Human.set(h.r, -0.9f * give, 0.3f + 0.85f * give, 0, -0.25f);
+            Human.set(h.l, -0.9f * give, 0.3f + 0.85f * give, 0, -0.25f);
+            h.headX -= 0.12f * give;
         }
+        h.pose(s.pose, t, true);
+        h.attack(s.attackTime, false);
+        h.apply(t);
+        this.zither.visible = play > 0.02f;
+        this.zither.xRot -= h.lean;
+        this.scepter.visible = play < 0.5f;
+        for (int i = 0; i < this.orb.length; i++) {   // 오현금의 다섯 소리 · 다섯 상서로운 빛
+            float show = Math.max(play, give), a = t * 0.05f + i * Mth.TWO_PI / 5, r = 9.0f + 3.0f * give;
+            this.orb[i].visible = show > 0.05f;
+            this.orb[i].x = Mth.cos(a) * r * show;
+            this.orb[i].z = Mth.sin(a) * r * show;
+            this.orb[i].y = -6.0f - 6.0f * give + 2.0f * Mth.sin(t * 0.11f + i * 1.9f);
+            this.orb[i].yRot = a * 2;
+        }
+        float w = s.walkAnimationPos * 0.55f, sp = Math.min(1.0f, s.walkAnimationSpeed);
+        for (int i = 0; i < this.skirt.length; i++) {
+            this.skirt[i].zRot += Mth.sin(w - i * 0.7f) * 0.03f * sp;
+            this.skirt[i].xRot += Mth.sin(t * 0.05f - i * 0.6f) * 0.008f + 0.03f * sp;
+        }
+        this.apron.xRot -= 0.08f * sp * Math.abs(Mth.sin(w));
+        Human.sway(this.beard, t, 0.0f, 0.03f, -h.headX * 0.7f);
     }
 }

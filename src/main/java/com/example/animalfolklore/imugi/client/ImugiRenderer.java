@@ -15,6 +15,7 @@ public class ImugiRenderer extends MobRenderer<ImugiEntity, ImugiRenderState, Im
 
     public ImugiRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new ImugiModel(ctx.bakeLayer(ImugiModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "imugi"));
     }
 
     @Override

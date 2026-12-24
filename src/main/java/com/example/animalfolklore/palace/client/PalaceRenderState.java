@@ -7,4 +7,7 @@ public class PalaceRenderState extends LivingEntityRenderState {
     public float attackTime;
     public int cast;          // 용왕 기술 (DragonKingEntity.CAST_*)
     public boolean angry;
+    public float castAge;
+    /** 예고된 기술의 준비 자세. */
+    public com.example.animalfolklore.client.geo.BossPose pose = com.example.animalfolklore.client.geo.BossPose.NONE;
 }

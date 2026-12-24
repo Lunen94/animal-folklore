@@ -20,6 +20,12 @@ public class PalaceRenderer<T extends Mob> extends MobRenderer<T, PalaceRenderSt
         this.scale = scale;
     }
 
+    /** 스스로 빛나는 부분을 덧그린다. */
+    public PalaceRenderer<T> withGlow(String name) {
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));
+        return this;
+    }
+
     @Override
     public PalaceRenderState createRenderState() {
         return new PalaceRenderState();
@@ -29,9 +35,11 @@ public class PalaceRenderer<T extends Mob> extends MobRenderer<T, PalaceRenderSt
     public void extractRenderState(T e, PalaceRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
         s.attackTime = e.getAttackAnim(partial);
+        s.pose = com.example.animalfolklore.client.geo.BossPose.of(e, partial);
         if (e instanceof DragonKingEntity king) {
             s.cast = king.cast();
             s.angry = king.isAngry();
+            s.castAge = com.example.animalfolklore.client.geo.BossPose.age(e, s.cast, partial);
         } else {
             s.cast = 0;
             s.angry = false;

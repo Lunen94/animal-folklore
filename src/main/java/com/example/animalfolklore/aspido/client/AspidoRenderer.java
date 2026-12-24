@@ -22,6 +22,7 @@ public class AspidoRenderer extends MobRenderer<AspidochelonEntity, AspidoRender
 
     public AspidoRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new AspidoModel(ctx.bakeLayer(AspidoModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "aspidochelone"));
     }
 
     @Override
@@ -33,6 +34,7 @@ public class AspidoRenderer extends MobRenderer<AspidochelonEntity, AspidoRender
     public void extractRenderState(AspidochelonEntity e, AspidoRenderState s, float partial) {
         super.extractRenderState(e, s, partial);
         s.cast = e.cast();
+        s.castAge = com.example.animalfolklore.client.geo.BossPose.age(e, s.cast, partial);
         s.island = e.island();
     }
 

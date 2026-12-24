@@ -32,6 +32,7 @@ public final class StatueRenderers {
 
         public Tortoise(EntityRendererProvider.Context ctx) {
             super(ctx, new BlackTortoiseModel(ctx.bakeLayer(BlackTortoiseModel.LAYER)), 0.0f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "black_tortoise"));
         }
 
         @Override
@@ -115,6 +116,7 @@ public final class StatueRenderers {
 
         public Vermilion(EntityRendererProvider.Context ctx) {
             super(ctx, new VermilionBirdModel(ctx.bakeLayer(VermilionBirdModel.LAYER)), 0.0f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "vermilion_bird"));
         }
 
         @Override
@@ -157,6 +159,7 @@ public final class StatueRenderers {
 
         public Dragon(EntityRendererProvider.Context ctx) {
             super(ctx, new AzureDragonModel(ctx.bakeLayer(AzureDragonModel.LAYER)), 0.0f);
+            this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.storm ? "azure_dragon_storm" : "azure_dragon"));
         }
 
         @Override

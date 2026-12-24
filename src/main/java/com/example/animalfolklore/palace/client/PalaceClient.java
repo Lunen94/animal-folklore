@@ -21,7 +21,7 @@ public final class PalaceClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PalaceRegistry.DRAGON_KING.get(),
-                ctx -> new PalaceRenderer<>(ctx, new DragonKingModel(ctx.bakeLayer(DragonKingModel.LAYER)), "dragon_king", 1.2f, 2.6f));
+                ctx -> new PalaceRenderer<com.example.animalfolklore.palace.DragonKingEntity>(ctx, new DragonKingModel(ctx.bakeLayer(DragonKingModel.LAYER)), "dragon_king", 1.2f, 2.6f).withGlow("dragon_king"));
         event.registerEntityRenderer(PalaceRegistry.CATFISH_MINISTER.get(),
                 ctx -> new PalaceRenderer<>(ctx, new CatfishMinisterModel(ctx.bakeLayer(CatfishMinisterModel.LAYER)), "catfish_minister", 0.45f, 0.86f));
     }
