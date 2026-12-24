@@ -98,7 +98,7 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
         float look = Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD * 0.6f;
         float sway = Mth.sin(t * 0.06f);
         float[] top = {sway * 3.0f, -18.0f - lift, -18.0f - lift * 0.3f};
-        float[] c1 = {sway * 1.5f, -4.0f - lift * 0.5f, -6.0f};
+        float[] c1 = {sway * 1.5f, -20.0f - lift, -3.0f};   // 머리 밑에서는 목이 뒤로 눕는다
         float[] c2 = {0.0f, 18.0f, -16.0f};
         float[] base = {0.0f, 24.0f - W / 2, 2.0f};
         for (int i = 0; i <= NECK; i++) {
@@ -131,12 +131,16 @@ public class JormungandrModel extends EntityModel<PerilRenderState> {
             float g = (girth(i) + girth(i + 1)) / 2;
             this.segs[i].xScale = this.segs[i].yScale = g;
         }
-        float[] dir = {p[0][0] - p[1][0], p[0][1] - p[1][1], p[0][2] - p[1][2]};
-        aim(this.head, p[0], new float[]{p[0][0] + dir[0], p[0][1] + dir[1], p[0][2] + dir[2]}, false);
-        this.head.yRot += Mth.PI;
-        this.head.xRot = -this.head.xRot;
-        this.head.y += 4.0f;   // 머리뼈 가운데가 목 중심선에 오게 (머리 상자는 밑동에서 위로 8)
-        if (s.mode != 3) this.head.xRot += 0.35f + s.xRot * Mth.DEG_TO_RAD * 0.4f;   // 고개를 숙여 앞을 내려다본다
+        this.head.x = p[0][0];
+        this.head.y = p[0][1] + 4.0f;   // 머리뼈 가운데가 목 중심선에 오게 (머리 상자는 밑동에서 위로 8)
+        this.head.z = p[0][2];
+        if (s.mode == 3) {   // 제 꼬리를 문 고리: 목이 뻗은 쪽 그대로
+            this.head.yRot = (float) Mth.atan2(p[1][0] - p[0][0], p[1][2] - p[0][2]);
+            this.head.xRot = 0.0f;
+        } else {             // 목이 어떻게 휘었든 머리는 상대를 바라본다 (목 방향을 따라가면 하늘을 본다)
+            this.head.yRot = Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD;
+            this.head.xRot = Mth.clamp(s.xRot, -30.0f, 60.0f) * Mth.DEG_TO_RAD + (s.mode == 1 ? 0.1f : 0.15f);
+        }
         this.jaw.xRot = 0.15f + Mth.sin(s.attackTime * Mth.PI) * 0.8f + (s.hunting ? 0.25f : 0.0f);
         if (s.mode == 1) this.jaw.xRot = 1.0f;
         if (s.mode == 3) this.jaw.xRot = 0.6f;
