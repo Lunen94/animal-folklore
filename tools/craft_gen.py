@@ -654,7 +654,7 @@ def recipes():
     af = lambda n: f"{NS}:{n}"
     shaped("qilin_staff", ["H#H", "SHS", " H "], {"H": af("qilin_horn"), "#": af("qilin_spirit"), "S": af("qilin_scale")}, af("qilin_staff"))
     recipe("crimson_white_fur_coat", {"type": "minecraft:crafting_shapeless", "category": "equipment", "ingredients":
-           [af("jangsanbeom_fur")] * 4 + [af("upir_blood")] * 3 + [af("werewolf_pelt")] * 2,
+           [af("jangsanbeom_fur")] * 4 + [af("upir_blood")] * 3 + ["minecraft:leather"] * 2,
            "result": {"id": af("crimson_white_fur_coat"), "count": 1}})
     shaped("mammoth_bone_armor", ["H H", "HTH", "HTH"], {"H": af("mammoth_wool"), "T": af("mammoth_tusk")}, af("mammoth_bone_armor"))
     shaped("troll_tusk_sword", ["TI ", "TW ", " | "], {"T": af("troll_tusk"), "I": "minecraft:iron_ingot", "W": "minecraft:iron_sword", "|": "minecraft:stick"}, af("troll_tusk_sword"))
