@@ -22,23 +22,23 @@ public final class BifangGeo {
         PartDefinition p1 = p0.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(54, 49).addBox(-1.4f, -0.8f, -0.8f, 2.8f, 1.6f, 2.4f),
                 PartPose.offsetAndRotation(0.0f, -1.5f, 5.5f, 0.35f, 0.0f, 0.0f));
         p1.addOrReplaceChild("fan0", CubeListBuilder.create().texOffs(21, 36).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 7.2f),
-                PartPose.offsetAndRotation(-1.53f, 0.0f, 0.4f, 0.0f, -0.51f, 0.0f));
+                PartPose.offsetAndRotation(-1.53f, 0.0f, 0.4f, 0.0f, -0.51f, -0.72f));
         p1.addOrReplaceChild("fan1", CubeListBuilder.create().texOffs(41, 36).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 7.6f),
-                PartPose.offsetAndRotation(-1.02f, 0.04f, 0.4f, 0.0f, -0.34f, 0.0f));
+                PartPose.offsetAndRotation(-1.02f, 0.04f, 0.4f, 0.0f, -0.34f, -0.48f));
         p1.addOrReplaceChild("fan2", CubeListBuilder.create().texOffs(145, 27).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 8.0f),
-                PartPose.offsetAndRotation(-0.51f, 0.08f, 0.4f, 0.0f, -0.17f, 0.0f));
+                PartPose.offsetAndRotation(-0.51f, 0.08f, 0.4f, 0.0f, -0.17f, -0.24f));
         p1.addOrReplaceChild("fan3", CubeListBuilder.create().texOffs(0, 27).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 8.4f),
                 PartPose.offset(0.0f, 0.12f, 0.4f));
         p1.addOrReplaceChild("fan4", CubeListBuilder.create().texOffs(166, 27).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 8.0f),
-                PartPose.offsetAndRotation(0.51f, 0.08f, 0.4f, 0.0f, 0.17f, 0.0f));
+                PartPose.offsetAndRotation(0.51f, 0.08f, 0.4f, 0.0f, 0.17f, 0.24f));
         p1.addOrReplaceChild("fan5", CubeListBuilder.create().texOffs(61, 36).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 7.6f),
-                PartPose.offsetAndRotation(1.02f, 0.04f, 0.4f, 0.0f, 0.34f, 0.0f));
+                PartPose.offsetAndRotation(1.02f, 0.04f, 0.4f, 0.0f, 0.34f, 0.48f));
         p1.addOrReplaceChild("fan6", CubeListBuilder.create().texOffs(81, 36).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 0.0f, 7.2f),
-                PartPose.offsetAndRotation(1.53f, 0.0f, 0.4f, 0.0f, 0.51f, 0.0f));
+                PartPose.offsetAndRotation(1.53f, 0.0f, 0.4f, 0.0f, 0.51f, 0.72f));
         p1.addOrReplaceChild("flame", CubeListBuilder.create().texOffs(0, 0).addBox(0.0f, -3.4f, 0.0f, 0.0f, 6.8f, 11.0f).texOffs(67, 0).addBox(-3.4f, 0.0f, 0.0f, 6.8f, 0.0f, 11.0f),
-                PartPose.offsetAndRotation(0.0f, 0.0f, 5.0f, -0.2f, 0.0f, 0.0f));
+                PartPose.offsetAndRotation(0.0f, 0.0f, 2.2f, -0.2f, 0.0f, 0.0f));
         p1.addOrReplaceChild("flame1", CubeListBuilder.create().texOffs(49, 0).addBox(0.0f, -2.4f, 0.0f, 0.0f, 4.8f, 9.0f),
-                PartPose.offsetAndRotation(0.0f, -0.4f, 3.0f, 0.15f, 0.0f, 0.0f));
+                PartPose.offsetAndRotation(0.0f, -0.4f, 1.0f, 0.15f, 0.0f, 0.0f));
         PartDefinition p11 = p0.addOrReplaceChild("neck0", CubeListBuilder.create().texOffs(58, 27).addBox(-1.7f, -4.6f, -1.7f, 3.4f, 5.2f, 3.4f),
                 PartPose.offset(0.0f, -2.0f, -5.0f));
         p11.addOrReplaceChild("ruf0", CubeListBuilder.create().texOffs(79, 49).addBox(-1.2f, 0.0f, 0.0f, 2.4f, 3.6f, 0.0f).texOffs(180, 36).addBox(0.0f, 0.0f, -0.6f, 0.0f, 3.4f, 2.6f),

@@ -55,7 +55,7 @@ public class AzureDragonModel extends EntityModel<AzureDragonRenderState> {
         float[][] p = s.coiled ? AzureDragonBody.coilPoints(s.waveTime) : AzureDragonBody.points(s.waveTime, s.waveSpeed, s.waveCoil);
         float[][] end = Serpent.place(this.segs, Serpent.smooth(p, 2), AzureDragonBody.SEG / 2, this.tuft);
         float[] d = end[0], belly = end[1];
-        Serpent.head(this.head, p[0], new float[]{-d[0], -d[1], -d[2]}, belly);
+        Serpent.head(this.head, p[0], new float[]{-d[0], s.coiled ? -d[1] * 0.15f : -d[1], -d[2]}, belly);
         int st = s.bossState;
         float age = s.stateAge, open = 0.1f + Mth.sin(t * 0.05f) * 0.05f, nod = 0.0f, blaze = s.storm ? 0.5f : 0.0f, reach = 0.0f;
         if (st == AzureDragonEntity.BREATH) {         // 고개를 뒤로 젖혀 번개를 머금었다가 뿜는다
@@ -90,6 +90,13 @@ public class AzureDragonModel extends EntityModel<AzureDragonRenderState> {
         // 다리: 헤엄치듯 젓는다. 여의주를 쥔 오른 앞발은 칼날을 날릴 때 앞으로 내민다
         for (int i = 0; i < 4; i++) {
             float w = Mth.sin(t * 0.12f + i * 1.6f), w2 = Mth.sin(t * 0.12f + i * 1.6f - 0.9f), g = i == 0 ? reach : 0.0f;
+            if (s.coiled) {                           // 똬리: 다리를 몸에 붙인다
+                this.leg[i].xRot += 1.35f;
+                this.leg[i].zRot += (i % 2 == 0 ? 1.0f : -1.0f) * 0.35f;
+                this.low[i].xRot -= 0.25f;
+                this.foot[i].xRot += 0.5f;
+                continue;
+            }
             this.leg[i].xRot += Mth.lerp(g, 0.65f + w * 0.35f, -1.35f);
             this.leg[i].zRot += (i % 2 == 0 ? 1.0f : -1.0f) * 0.55f;
             this.low[i].xRot += Mth.lerp(g, -0.85f + w2 * 0.35f, -0.15f);

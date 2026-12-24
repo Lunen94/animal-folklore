@@ -79,8 +79,8 @@ def bifang():
         return f
     m.add("body", None, (0, 9, 0), (0, 0, 0), (-3.6, -3.7, -6, 7.2, 7.4, 6, blaze(1)), (-3.2, -3.3, -.4, 6.4, 6.6, 4, blaze(2)), (-2.4, -2.8, 3.2, 4.8, 5, 3.4, blaze(3)), (-2.6, 2.6, -5, 5.2, 1.6, 8, plume(R, RL, RH, 4, O_(FL))))
     m.add("tail", "body", (0, -1.5, 5.5), (.35, 0, 0), (-1.4, -.8, -.8, 2.8, 1.6, 2.4, blaze(5)))
-    for k in range(7): a = (k - 3) * .17; m.add("fan%d" % k, "tail", (a * 3, .04 * (3 - abs(k - 3)), .4), (0, a, 0), (-1.2, 0, 0, 2.4, 0, 8.4 - .4 * abs(k - 3), feath(BL, B, R, "z", 1, None, None, k)))
-    m.add("flame", "tail", (0, 0, 5), (-.2, 0, 0), (0, -3.4, 0, 0, 6.8, 11, sideflame(*FL, 3, .9)), (-3.4, 0, 0, 6.8, 0, 11, flatflame(*FL, 4))); m.add("flame1", "tail", (0, -.4, 3), (.15, 0, 0), (0, -2.4, 0, 0, 4.8, 9, sideflame(*FL, 6, .9)))
+    for k in range(7): a = (k - 3) * .17; m.add("fan%d" % k, "tail", (a * 3, .04 * (3 - abs(k - 3)), .4), (0, a, (k - 3) * .24), (-1.2, 0, 0, 2.4, 0, 8.4 - .4 * abs(k - 3), feath(BL, B, R, "z", 1, None, None, k)))
+    m.add("flame", "tail", (0, 0, 2.2), (-.2, 0, 0), (0, -3.4, 0, 0, 6.8, 11, sideflame(*FL, 3, .9)), (-3.4, 0, 0, 6.8, 0, 11, flatflame(*FL, 4))); m.add("flame1", "tail", (0, -.4, 1), (.15, 0, 0), (0, -2.4, 0, 0, 4.8, 9, sideflame(*FL, 6, .9)))
     pr = "body"; NK = ((-2, -5, 3.4, 4.6), (0, 0, 2.9, 4.2), (0, 0, 2.5, 4), (0, 0, 2.2, 3.8))
     for i in range(4):
         w, l = NK[i][2], NK[i][3]; m.part("neck%d" % i, pr, (0, -2, -5) if i == 0 else (0, -NK[i - 1][3] + .35, 0), (0, 0, 0)); m.box("neck%d" % i, -w / 2, -l, -w / 2, w, l + .6, w, blaze(6 + i) if i < 3 else plume(R, RL, RH, 9)); m.add("ruf%d" % i, "neck%d" % i, (0, -l * .5, w * .45), (.5, 0, 0), (-1.2, 0, 0, 2.4, 3.6, 0, firehair(*FL, i, False, .6)), (0, 0, -.6, 0, 3.4, 2.6, sideflame(*FL, i + 4, .6))); pr = "neck%d" % i

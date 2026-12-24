@@ -98,7 +98,7 @@ public class BifangModel extends EntityModel<BifangRenderState> {
             this.body.y += 10.0f - 1.5f * k;
             this.body.xRot += -0.1f - 0.4f * k;
             this.leg.visible = false;
-            this.neckCurve(0.55f, -0.35f - 0.1f * k, 0.25f - 0.9f * k);
+            this.neckCurve(0.55f, -0.35f - 0.1f * k, 0.65f - 0.05f * k);
             this.head.yRot += yaw * 0.4f;
             this.wings(Mth.lerp(k, -0.75f, 0.95f), Mth.lerp(k, -0.9f, 0.35f), Mth.lerp(k, -0.85f, 0.1f), 0.1f * k + Mth.sin(t * 0.9f) * 0.05f * k, 0.0f);
             open = 0.6f * k;
@@ -128,13 +128,14 @@ public class BifangModel extends EntityModel<BifangRenderState> {
                     out = Mth.lerp(k, out, 0.15f);
                     legx = Mth.lerp(k, 1.35f, 0.25f);
                     n0 = 0.9f;
+                    h = Mth.lerp(k, h, -0.65f);
                     hot = k;
                 }
                 case BifangEntity.BREATH -> {         // 목을 당겼다가 뻗어 불바람을 분다
                     float in = BossPose.ease(age / 12.0f), o = BossPose.ease((age - 16.0f) / 4.0f);
                     n0 += -0.75f * in * (1 - o) + 0.15f * o;
                     n1 += -0.3f * in * (1 - o);
-                    h += 0.95f * in * (1 - o) - 0.05f * o;
+                    h += 0.95f * in * (1 - o) + 0.4f * o;
                     open = 0.15f * in + 0.5f * o;
                     body = -0.3f * in;
                     hot = in;
@@ -164,7 +165,7 @@ public class BifangModel extends EntityModel<BifangRenderState> {
             }
             this.body.xRot += body;
             this.body.y += -flap * 0.8f;
-            this.neckCurve(n0 - body * 0.6f, n1 / 2, h + n0 * 0.0f);
+            this.neckCurve(n0 - body * 0.6f, n1 / 2, h);
             this.head.yRot += yaw * 0.3f;
             this.wings(up, out, sweep, lag2 * 0.3f, 0.0f);
             this.leg.y = this.legY - 1.0f;
