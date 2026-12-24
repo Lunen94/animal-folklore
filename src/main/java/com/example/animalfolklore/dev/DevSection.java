@@ -221,6 +221,7 @@ public final class DevSection {
                         dumpBlocks(level, at.offset(-50, -9, -18), at.offset(50, 37, 82), "naglfar_open");
                         com.example.animalfolklore.gear.MythicSelfTest.run(level);
                         com.example.animalfolklore.norse.dvergr.DvergrSelfTest.run(level);
+                        com.example.animalfolklore.entity.FriendRespawn.selfTest(level.getServer().overworld());
                     } catch (Exception e) {
                         System.out.println("SMOKE naglfar failed " + e);
                     }
