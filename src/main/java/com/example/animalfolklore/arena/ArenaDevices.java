@@ -356,7 +356,7 @@ public final class ArenaDevices {
         var who = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         BlockPos anchor = new BlockPos(ox, y + 1, oz);
         for (Layout l : Layout.values()) {
-            for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 34)) {
+            for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 44)) {
                 BlockState want = (p.getY() <= y ? Blocks.STONE : Blocks.AIR).defaultBlockState();
                 if (level.getBlockState(p) != want) level.setBlock(p, want, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
@@ -403,7 +403,7 @@ public final class ArenaDevices {
                 };
                 int[] pads = {0}, lit = {0};
                 d.pads(level, b, p -> { pads[0]++; if (level.getBlockState(p).getValue(GimmickPadBlock.GLOW) == GimmickPadBlock.CALLED) lit[0]++; });
-                boolean fits = level.noCollision(who, who.getBoundingBox());
+                boolean fits = level.noCollision(who, AABB.ofSize(who.position().add(0, 0.9, 0), 0.6, 1.8, 0.6));   // 플레이어 몸집
                 out.append(' ').append(b.shape).append(safe.test(level, boss, who) && fits && pads[0] == lit[0] && pads[0] > 0 ? "=ok" : "=BAD").append('(').append(pads[0]).append(')');
             }
             int before = d.charged(level);
@@ -414,6 +414,65 @@ public final class ArenaDevices {
             for (Built b : d.built) d.pads(level, b, p -> { if (level.getBlockState(p).getValue(GimmickPadBlock.GLOW) != 0) left[0]++; });
             System.out.println("SMOKE devices " + l + " " + d.built.size() + "/" + l.sites.length + " same=" + same + " charged " + before + "->" + after + " leftover " + left[0] + out);
         }
-        for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 34)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 44)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    /** 진짜 구조물을 엔드의 빈 하늘에 짓고, 장치가 제 수만큼 서는지 본다. */
+    public static void selfTestReal(ServerLevel end) {
+        int n = 0;
+        for (Layout l : Layout.values()) {
+            BlockPos c = new BlockPos(-600, 70, -900 + 300 * n++);
+            var piece = switch (l) {
+                case VOLCANO -> new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(c, 7L);
+                case DOME -> new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(c, c.getY() + com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece.SINK);
+                case PLATEAU -> new com.example.animalfolklore.worldgen.AzureDragonIslandPiece(c.above(60), c.getY());
+                case CAVERN -> new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(c);
+                case COLOSSEUM -> new com.example.animalfolklore.norse.NorseSitePiece(COLOSSEUM, c);
+                case NEST -> new com.example.animalfolklore.worldgen.BifangNestPiece(c, 7L);
+                case SHRINE -> new com.example.animalfolklore.worldgen.RaijuNestPiece(c);
+            };
+            var box = piece.getBoundingBox();
+            var fill = Blocks.STONE.defaultBlockState();
+            for (int cx = c.getX() - 48 >> 4; cx <= c.getX() + 48 >> 4; cx++) for (int cz = c.getZ() - 48 >> 4; cz <= c.getZ() + 48 >> 4; cz++) {
+                end.getChunk(cx, cz);
+                if (l == Layout.COLOSSEUM || l == Layout.SHRINE) for (BlockPos p : BlockPos.betweenClosed(cx << 4, c.getY() - 6, cz << 4, (cx << 4) + 15, c.getY(), (cz << 4) + 15)) end.setBlock(p, fill, 2 | 16);
+                var cb = new net.minecraft.world.level.levelgen.structure.BoundingBox(cx << 4, end.getMinY(), cz << 4, (cx << 4) + 15, end.getMaxY(), (cz << 4) + 15);
+                if (box.intersects(cb)) piece.postProcess(end, end.structureManager(), end.getChunkSource().getGenerator(), end.getRandom(), cb, new net.minecraft.world.level.ChunkPos(cx, cz), c);
+            }
+            BlockPos anchor = l == Layout.COLOSSEUM ? c.above() : null;
+            Block altar = switch (l) {
+                case VOLCANO -> ModBlocks.VERMILION_ALTAR.get();
+                case DOME -> ModBlocks.BLACK_TORTOISE_ALTAR.get();
+                case PLATEAU -> ModBlocks.AZURE_DRAGON_ALTAR.get();
+                case CAVERN -> ModBlocks.WHITE_TIGER_ALTAR.get();
+                default -> ModBlocks.MIDBOSS_NEST.get();
+            };
+            if (anchor == null) for (BlockPos p : BlockPos.betweenClosed(c.offset(-30, -60, -30), c.offset(30, 75, 30))) if (end.getBlockState(p).is(altar)) anchor = p.immutable();
+            if (anchor == null) {
+                System.out.println("SMOKE arena " + l + " altar MISSING");
+                continue;
+            }
+            if (l == Layout.CAVERN) anchor = anchor.offset(0, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.ARENA_DY, com.example.animalfolklore.worldgen.WhiteTigerShrinePiece.ARENA_DZ);
+            if (l == Layout.DOME) for (BlockPos p : BlockPos.betweenClosed(anchor.offset(-34, 0, -34), anchor.offset(34, 16, 34)))
+                if (end.getBlockState(p).is(Blocks.WATER) && p.distSqr(anchor.atY(p.getY())) < 34 * 34) end.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
+            for (net.minecraft.world.entity.Entity e : end.getEntitiesOfClass(Mob.class, new AABB(anchor).inflate(70))) e.discard();
+            ArenaDevices d = new ArenaDevices();
+            d.layout = l;
+            d.anchor = anchor;
+            d.done = new boolean[l.sites.length];
+            d.build(end, null);
+            StringBuilder out = new StringBuilder();
+            for (int i = 0; i < d.done.length; i++) out.append(' ').append(l.sites[i].shape).append(d.done[i] ? "" : "-NONE");
+            for (Built b : d.built) out.append(" [").append(b.ground.subtract(anchor).toShortString()).append(']');
+            System.out.println("SMOKE arena " + l + " " + d.built.size() + "/" + l.sites.length + out);
+            var golem = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(end, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            golem.setPos(Vec3.atBottomCenterOf(anchor));
+            d.call(end, golem, 40, new ArrayList<>(), Kind.values());
+            try {
+                com.example.animalfolklore.dev.DevSection.dumpBlocks(end, anchor.offset(-34, -8, -34), anchor.offset(34, 14, l == Layout.VOLCANO ? 48 : 34), "arena_" + l.name().toLowerCase(java.util.Locale.ROOT));
+            } catch (Exception e) {
+                System.out.println("SMOKE arena dump failed " + e);
+            }
+        }
     }
 }

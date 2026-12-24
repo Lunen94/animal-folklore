@@ -222,7 +222,7 @@ public final class DevSection {
                         com.example.animalfolklore.gear.MythicSelfTest.run(level);
                         com.example.animalfolklore.norse.dvergr.DvergrSelfTest.run(level);
                         com.example.animalfolklore.entity.FriendRespawn.selfTest(level.getServer().overworld());
-                        try { com.example.animalfolklore.arena.ArenaDevices.selfTest(level.getServer().overworld()); } catch (Throwable t) { System.out.println("SMOKE devices FAILED " + t); t.printStackTrace(System.out); }
+                        try { com.example.animalfolklore.arena.ArenaDevices.selfTest(level.getServer().overworld()); com.example.animalfolklore.arena.ArenaDevices.selfTestReal(level.getServer().getLevel(net.minecraft.world.level.Level.END)); } catch (Throwable t) { System.out.println("SMOKE devices FAILED " + t); t.printStackTrace(System.out); }
                     } catch (Exception e) {
                         System.out.println("SMOKE naglfar failed " + e);
                     }
@@ -443,6 +443,7 @@ public final class DevSection {
             BlockState st = level.getBlockState(p.set(a.getX() + x, a.getY() + y, a.getZ() + z));
             String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
             if (st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)) id += "|axis=" + st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS).getSerializedName();
+            if (st.is(com.example.animalfolklore.registry.ModBlocks.GIMMICK_PAD.get())) id += "_" + st.getValue(com.example.animalfolklore.arena.GimmickPadBlock.KIND).getSerializedName() + (st.getValue(com.example.animalfolklore.arena.GimmickPadBlock.GLOW) == 2 ? "_call" : "_off");
             data[i++] = pal.computeIfAbsent(id, k -> pal.size());
         }
         try (var w = new java.io.PrintWriter(new java.io.BufferedWriter(new java.io.FileWriter("sections/" + name + ".blocks")))) {
