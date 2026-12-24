@@ -12,7 +12,7 @@ import net.minecraft.world.phys.AABB;
 /** 백호: 모델을 6배로 키워 그린다 (몸길이 약 20블록, 어깨높이 약 7블록). */
 public class WhiteTigerRenderer extends MobRenderer<WhiteTigerEntity, WhiteTigerRenderState, WhiteTigerModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/white_tiger.png");
-    private static final float SCALE = 6.0f * com.example.animalfolklore.entity.BossScale.S;
+    private static final float SCALE = 6.0f * com.example.animalfolklore.entity.BossScale.TIGER;
 
     public WhiteTigerRenderer(EntityRendererProvider.Context context) {
         super(context, new WhiteTigerModel(context.bakeLayer(WhiteTigerModel.LAYER)), 3.5f);

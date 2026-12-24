@@ -94,7 +94,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
 
     /** 몸이 커진 만큼 기술 거리를 늘리는 배수. */
     private double reach() {
-        return Math.max(1.0, this.getScale() * 0.6);
+        return Math.max(1.0, this.getScale() * 0.9);
     }
 
     public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
@@ -140,7 +140,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
-                .add(Attributes.SCALE, 3.5);   // 배만 한 거인
+                .add(Attributes.SCALE, 1.4);   // 온몸이 보이는 크기 (2026-12-24, 예전 3.5)
     }
 
     @Override

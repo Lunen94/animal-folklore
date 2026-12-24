@@ -342,7 +342,7 @@ public class QilinEntity extends PathfinderMob {
                 Collections.shuffle(this.dashOrder, new java.util.Random(this.random.nextLong()));
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_ANGRY, SoundSource.HOSTILE, 4.0f, 0.5f);
             }
-            case KICK -> Cue.circle(level, this, this.position().add(this.aim.scale(5.4)), 4.4, 9, Cue.GOLD);
+            case KICK -> Cue.circle(level, this, this.position().add(this.aim.scale(4.0)), 4.0, 9, Cue.GOLD);
             case THUNDER -> {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 2.0f, 1.5f);
                 Cue.circle(level, this, this.position(), 5.0, 22, Cue.WIND);
@@ -399,7 +399,7 @@ public class QilinEntity extends PathfinderMob {
     private void tickKick(ServerLevel level) {
         if (this.castAge != 9) return;
         Vec3 fwd = this.getLookAngle().multiply(1, 0, 1).normalize();
-        Vec3 at = this.position().add(fwd.scale(5.4));   // 커진 몸 (렌더 3.6배) 앞발 끝
+        Vec3 at = this.position().add(fwd.scale(4.0));   // 앞발 끝
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, this.getY() + 1.5, at.z, 2, 0.6, 0.3, 0.6, 0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.HORSE_STEP_WOOD, SoundSource.HOSTILE, 3.0f, 0.5f);
         for (LivingEntity hit : this.foesIn(level, new AABB(at, at).inflate(4.0, 4.0, 4.0))) {

@@ -75,7 +75,7 @@ public class HelEntity extends NorseBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return base(800, 16, 20, 0.24).add(Attributes.ARMOR_TOUGHNESS, 8.0)
-                .add(Attributes.SCALE, 5.2);   // 배만 한 거인
+                .add(Attributes.SCALE, 2.9);   // 온몸이 보이는 크기 (2026-12-24, 예전 5.2)
     }
 
     @Override
@@ -197,5 +197,11 @@ public class HelEntity extends NorseBoss {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.WITCH_DEATH;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }

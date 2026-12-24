@@ -59,7 +59,11 @@ public abstract class PerilBoss extends Monster implements com.example.animalfol
 
     /** 몸이 커진 만큼 기술 거리를 늘리는 배수 (1 = 그대로). */
     protected double reach() {
-        return Math.max(1.0, this.getScale() * 0.6);
+        return Math.max(1.0, this.getScale() * this.reachFactor());
+    }
+
+    protected double reachFactor() {
+        return 0.6;
     }
 
     @Override

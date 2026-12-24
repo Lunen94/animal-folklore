@@ -82,8 +82,10 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     // 기본 공격 20: 약패턴 = 10, 번개 박치기 = 큰 패턴 ×1.5
     private static final float BOLT_DAMAGE = 10.0f, WEAK = 10.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 천둥 폭풍 — 뇌운 총공격 (체력 30%, 6초, 반칸형). 구리 피뢰침 3칸 안이면 낙뢰가 그리로 빨려 감 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.raiju.0", 0.3f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 32)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROD)
             .safe(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3))
             .onTick((l, b, left, total) -> {
                 if (left % Math.max(2, left / 8) == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY() + 10, b.getZ(), 40, 16, 1, 16, 0.2);
@@ -305,6 +307,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         if (this.dashCooldown > 0) {
             this.dashCooldown--;
         }
+        if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.AZURE_DRAGON_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.PLATEAU
+                : level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.MIDBOSS_NEST.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.SHRINE : null, this.lair);
         if (fighting && this.desperation.tick(level, this)) return;
         this.stateTicks++;
         switch (this.getState()) {

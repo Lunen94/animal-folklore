@@ -35,7 +35,7 @@ public final class QilinRegistry {
 
     public static final DeferredHolder<EntityType<?>, EntityType<QilinEntity>> QILIN =
             ModEntities.ENTITY_TYPES.registerEntityType("qilin", QilinEntity::new, MobCategory.MISC,
-                    b -> b.sized(5.4f, 8.3f).eyeHeight(7.6f).clientTrackingRange(16).fireImmune());
+                    b -> b.sized(3.8f, 5.8f).eyeHeight(5.3f).clientTrackingRange(16).fireImmune());
 
     /** 기린 신전의 사방신 조각 (보스와 같은 모델을 그리는 움직이지 않는 모형). */
     public static final DeferredHolder<EntityType<?>, EntityType<SacredStatueEntity>> STATUE_BLACK_TORTOISE = statue("statue_black_tortoise");

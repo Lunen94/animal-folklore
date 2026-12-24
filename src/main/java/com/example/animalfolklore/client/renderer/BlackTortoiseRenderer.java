@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
 /** 현무: 모델을 10배로 키워 그린다 (몸길이 약 20블록, 뱀까지 높이 약 13블록). 등딱지 실금이 은은하게 빛난다. */
 public class BlackTortoiseRenderer extends MobRenderer<BlackTortoiseEntity, BlackTortoiseRenderState, BlackTortoiseModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/black_tortoise.png");
-    private static final float SCALE = 10.0f * com.example.animalfolklore.entity.BossScale.S;
+    private static final float SCALE = 10.0f * com.example.animalfolklore.entity.BossScale.TORTOISE;
 
     public BlackTortoiseRenderer(EntityRendererProvider.Context context) {
         super(context, new BlackTortoiseModel(context.bakeLayer(BlackTortoiseModel.LAYER)), 4.5f);

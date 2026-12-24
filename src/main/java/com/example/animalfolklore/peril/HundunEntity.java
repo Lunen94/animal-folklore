@@ -90,7 +90,7 @@ public class HundunEntity extends PerilBoss {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
-                .add(Attributes.SCALE, 6.5);   // 배만 한 거인
+                .add(Attributes.SCALE, 3.7);   // 온몸이 보이는 크기 (2026-12-24, 예전 6.5)
     }
 
     @Override
@@ -303,5 +303,11 @@ public class HundunEntity extends PerilBoss {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.SLIME_DEATH;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }

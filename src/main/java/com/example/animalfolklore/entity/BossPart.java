@@ -32,7 +32,7 @@ public class BossPart extends PartEntity<Mob> {
         super(parent);
         this.name = name;
         this.damageMultiplier = damageMultiplier;
-        this.size = EntityDimensions.scalable(width * BossScale.S, height * BossScale.S);
+        this.size = EntityDimensions.scalable(width * BossScale.part(parent), height * BossScale.part(parent));
         this.refreshDimensions();
     }
 

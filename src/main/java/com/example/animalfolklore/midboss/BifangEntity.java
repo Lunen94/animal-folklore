@@ -95,15 +95,17 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
 
     /** 몸이 커진 만큼 기술 거리를 늘리는 배수. */
     private double reach() {
-        return Math.max(1.0, this.getScale() * 0.6);
+        return Math.max(1.0, this.getScale() * 0.9);
     }
 
     public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
     // 기본 공격 18: 약패턴 = 9, 외발 내려찍기 = 큰 패턴 ×1.5
     private static final float PATCH_DAMAGE = 9.0f, BREATH_DAMAGE = 9.0f, STOMP_DAMAGE = 27.0f, WEAK_FIRE = 9.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 6);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 화재 징조 — 불새의 대화재 (체력 40%, 7초, 전멸형). 물 칸에 서거나 화염 저항이면 무사 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.bifang.0", 0.4f, 7, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.WATER)
             .safe(com.example.animalfolklore.combat.Desperation.inWater().or(com.example.animalfolklore.combat.Desperation.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)))
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(0, left > total - 30 ? 0.3 : 0, 0);
@@ -148,7 +150,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                 .add(Attributes.ATTACK_DAMAGE, 18.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 48.0)
-                .add(Attributes.SCALE, 2.1);   // 배만 한 거인
+                .add(Attributes.SCALE, 1.05);   // 온몸이 보이는 크기 (2026-12-24, 예전 2.1)
     }
 
     @Override
@@ -251,6 +253,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
         boolean fighting = target != null && target.isAlive() && this.distanceToSqr(target) < 64 * 64 * this.reach() * this.reach()
                 && !(target instanceof Player p && (p.isCreative() || p.isSpectator()));
         this.bossBar.tick(level, this, fighting && this.getState() != SIT);
+        if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.VERMILION_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.VOLCANO : com.example.animalfolklore.arena.ArenaDevices.Layout.NEST, this.lair);
         this.tickAlone(level);
         // 제단을 감싸고 앉아 기다린다
         if (this.getState() == SIT) {

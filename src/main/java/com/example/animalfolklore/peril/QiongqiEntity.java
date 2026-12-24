@@ -69,7 +69,7 @@ public class QiongqiEntity extends PerilBoss {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
-                .add(Attributes.SCALE, 7.0);   // 배만 한 거인
+                .add(Attributes.SCALE, 2.8);   // 온몸이 보이는 크기 (2026-12-24, 예전 7.0)
     }
 
     @Override
@@ -212,5 +212,11 @@ public class QiongqiEntity extends PerilBoss {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.RAVAGER_DEATH;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }

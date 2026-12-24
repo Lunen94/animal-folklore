@@ -14,7 +14,7 @@ public class QilinRenderer extends MobRenderer<QilinEntity, QilinRenderState, Qi
     private static final Identifier FROST = AnimalFolklore.id("textures/entity/qilin_frost.png");
 
     public QilinRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new QilinModel(ctx.bakeLayer(QilinModel.LAYER)), 3.6f);
+        super(ctx, new QilinModel(ctx.bakeLayer(QilinModel.LAYER)), 2.5f);
         this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.golden ? "qilin_golden" : s.frost ? "qilin_frost" : "qilin"));
     }
 
@@ -36,7 +36,7 @@ public class QilinRenderer extends MobRenderer<QilinEntity, QilinRenderState, Qi
 
     @Override
     protected void scale(QilinRenderState s, PoseStack pose) {
-        pose.scale(3.6f, 3.6f, 3.6f);   // 사방신만 한 크기
+        pose.scale(2.52f, 2.52f, 2.52f);   // 키 약 7블록
     }
 
     @Override

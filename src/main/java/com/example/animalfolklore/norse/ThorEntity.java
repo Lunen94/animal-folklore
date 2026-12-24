@@ -60,8 +60,10 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private boolean burstNext;
     private final java.util.List<Vec3> marks = new java.util.ArrayList<>();
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 묠니르 낙뢰 — 천둥신의 분노 (체력 40%, 7초, 반칸형). 번개 표식 밖에 서거나 피뢰침 곁 */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.thor.0", 0.4f, 7, com.example.animalfolklore.combat.Desperation.Kind.HALF, 36)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROD)
             .onStart((l, b, left, total) -> {
                 this.marks.clear();
                 for (int i = 0; i < 20; i++) {
@@ -80,6 +82,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             }).or(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3)));
     /** 발악 2: 세계뱀과의 마지막 일격 (체력 25%, 10초, 전멸형). 땅속 방공호(머리 위 세 칸)나 40블록 밖 */
     private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.thor.1", 0.25f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 40)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.SHELTER)
             .safe(com.example.animalfolklore.combat.Desperation.covered(3))
             .onTick((l, b, left, total) -> {
                 b.setNoGravity(true);
@@ -139,9 +142,21 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         this.setNoGravity(false);
     }
 
+    /** 콜로세움 한가운데 (번개 기둥 넷의 가운데, 선 발 높이). 콜로세움이 아니면 null. */
+    private net.minecraft.core.@org.jspecify.annotations.Nullable BlockPos colosseum(ServerLevel level) {
+        if ((this.tickCount + 7) % 10 != 0 || this.tickCount > 1300) return null;
+        net.minecraft.core.BlockPos c = this.blockPosition();
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-20, -2, -20), c.offset(6, 8, 6))) {
+            if (level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) && level.getBlockState(p.offset(14, 0, 0)).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)
+                    && level.getBlockState(p.offset(0, 0, 14)).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) && level.getBlockState(p.offset(14, 0, 14)).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)) return p.offset(7, -5, 7).immutable();
+        }
+        return null;
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
+        if (this.level() instanceof ServerLevel sl) this.devices.tick(sl, this, com.example.animalfolklore.arena.ArenaDevices.Layout.COLOSSEUM, this.colosseum(sl));
         if (!(this.level() instanceof ServerLevel level) || !this.dueling()) return;
         LivingEntity t = this.getTarget();
         if (t == null) return;

@@ -82,19 +82,22 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     private static final float BLADE_DAMAGE = 16.0f;
     private static final float BOLT_DAMAGE = 41.6f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 대홍수 번개 — 날씨 재앙 (체력 60%, 8초, 반칸형). 구리 피뢰침 곁(3칸)이나 건물 안 */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.azure_dragon.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 56)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROD)
             .safe(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3).or(com.example.animalfolklore.combat.Desperation.covered(2)))
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(Vec3.ZERO);
                 if (left % Math.max(2, left / 10) == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY() - 10, b.getZ(), 60, 28, 6, 28, 0.2);
             });
-    /** 발악 2: 천둥 용 — 하늘로 솟구침 (체력 20%, 10초, 전멸형). 청룡 아래(16칸 안)에 피뢰침 셋 이상이면 흡수, 아니면 직격 범위(24칸) 밖으로 */
+    /** 발악 2: 천둥 용 — 하늘로 솟구침 (체력 20%, 10초, 전멸형). 청룡 아래(16칸 안)에 피뢰침 셋 이상이거나 피뢰침 발판 셋을 밟아 켜면 흡수, 아니면 직격 범위(24칸) 밖으로 */
     private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.azure_dragon.1", 0.2f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 24)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROD)
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(0, left > total - 40 ? 0.4 : 0, 0);
                 if (left % 2 == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY(), b.getZ(), 30, 3, 3, 3, 0.3);
-                if (left == 2 && this.rodsBelow(l) >= 3) this.desp1.cancel(l, this);
+                if (left % 5 == 0 && this.devices.charged(l) >= 3 || left == 2 && this.rodsBelow(l) >= 3) this.desp1.cancel(l, this);
             });
 
     private int rodsBelow(ServerLevel l) {
@@ -396,6 +399,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         if (this.attackCooldown > 0) {
             this.attackCooldown--;
         }
+        this.devices.tick(level, this, com.example.animalfolklore.arena.ArenaDevices.Layout.PLATEAU, this.home);
         this.updateBossBar(level);
         this.updateTarget(level);
         this.tickBlades(level);

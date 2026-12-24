@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 /** 주작: 주작 모델을 6배로 키워 그린다 (날개 폭 약 26블록, 몸길이 약 26블록). 스스로 빛난다. */
 public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, VermilionBirdRenderState, VermilionBirdModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/vermilion_bird.png");
-    private static final float SCALE = 6.0f * com.example.animalfolklore.entity.BossScale.S;
+    private static final float SCALE = 6.0f * com.example.animalfolklore.entity.BossScale.VERMILION;
 
     public VermilionBirdRenderer(EntityRendererProvider.Context context) {
         super(context, new VermilionBirdModel(context.bakeLayer(VermilionBirdModel.LAYER)), 3.0f);

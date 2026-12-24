@@ -58,6 +58,8 @@ public final class Desperation {
     private Hook onTick = (l, b, left, total) -> {};
     private Hook onStart = (l, b, left, total) -> {};
     private Hook onEnd = (l, b, left, total) -> {};
+    private com.example.animalfolklore.arena.@org.jspecify.annotations.Nullable ArenaDevices devices;
+    private com.example.animalfolklore.arena.GimmickPadBlock.Kind[] deviceKinds = {};
     private boolean fired, cancelled, seen;
     private int left;
     /** 땅에 그린 예고 (취소되면 지운다). */
@@ -79,6 +81,13 @@ public final class Desperation {
         this.radius = radius;
     }
 
+    /** 싸움터 장치: 발악이 시작되면 이 종류의 발판이 빛난다. */
+    public Desperation devices(com.example.animalfolklore.arena.ArenaDevices d, com.example.animalfolklore.arena.GimmickPadBlock.Kind... kinds) {
+        this.devices = d;
+        this.deviceKinds = kinds;
+        return this;
+    }
+
     public Desperation safe(Safe s) { this.safe = s; return this; }
     public Desperation onTick(Hook h) { this.onTick = h; return this; }
     public Desperation onStart(Hook h) { this.onStart = h; return this; }
@@ -96,6 +105,7 @@ public final class Desperation {
         for (AttackMark m : this.marks) m.discard();
         this.marks.clear();
         this.left = 0;
+        if (this.devices != null) this.devices.quiet(level);
         level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0f, 0.8f);
         for (ServerPlayer p : this.players(level, boss)) {
             p.displayClientMessage(Component.translatable("message.animalfolklore.desperation.cancel", Component.translatable(this.key)).withStyle(ChatFormatting.GREEN), true);
@@ -130,7 +140,10 @@ public final class Desperation {
             }
             level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.HOSTILE, 3.0f, 0.5f + 0.1f * Math.max(0, 6 - s));
         }
-        if (--this.left == 0 && !this.cancelled) this.resolve(level, boss);
+        if (--this.left == 0 && !this.cancelled) {
+            this.resolve(level, boss);
+            if (this.devices != null) this.devices.quiet(level);
+        }
         return true;
     }
 
@@ -146,6 +159,7 @@ public final class Desperation {
             AttackMark safeMark = Cue.pool(level, boss, s, this.safeSpotRadius, this.telegraph, Cue.SAFE);
             if (safeMark != null) this.marks.add(safeMark);
         }
+        if (this.devices != null) this.devices.call(level, boss, this.telegraph, this.marks, this.deviceKinds);
         Cue.warn(level, boss, true);
     }
 
@@ -246,11 +260,11 @@ public final class Desperation {
         };
     }
 
-    /** 근처 r 칸 안에 이름에 word 가 든 블록 (예: lightning_rod — 녹슨·밀랍 칠한 것까지) */
+    /** 옆으로 r 칸 안에 이름에 word 가 든 블록 (예: lightning_rod — 녹슨·밀랍 칠한 것까지). 기둥 꼭대기에 달린 것도 되게 위로는 8칸까지 */
     public static Safe nearNamed(String word, int r) {
         return (l, b, e) -> {
             BlockPos c = e.blockPosition();
-            for (BlockPos p : BlockPos.betweenClosed(c.offset(-r, -r, -r), c.offset(r, r, r))) {
+            for (BlockPos p : BlockPos.betweenClosed(c.offset(-r, -r, -r), c.offset(r, Math.max(r, 8), r))) {
                 if (!l.getBlockState(p).isAir() && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).getPath().contains(word)) return true;
             }
             return false;

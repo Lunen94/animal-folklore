@@ -85,11 +85,14 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final float BITE_DAMAGE = 31.2f;
     private static final float CHARGE_DAMAGE = 36.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 얼음 감옥 — 북쪽의 겨울 (체력 60%, 8초, 반칸형). 불·용암 3칸 안이나 높은 곳(6칸 위) */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.black_tortoise.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 52)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.FIRE, com.example.animalfolklore.arena.GimmickPadBlock.Kind.HIGH)
             .onTick((l, b, left, total) -> { if (left % 3 == 0) l.sendParticles(ParticleTypes.SNOWFLAKE, b.getX(), b.getY() + 2, b.getZ(), 120, 26, 2, 26, 0.02); });
     /** 발악 2: 등딱지 대폭발 (체력 25%, 10초, 전멸형). 등딱지 위(12칸 위)나 땅속 방공호 */
     private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.black_tortoise.1", 0.25f, 10, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 52)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.SHELTER)
             .onTick((l, b, left, total) -> { if (left % 4 == 0) l.sendParticles(ParticleTypes.CLOUD, b.getX(), b.getY() + 4, b.getZ(), 40, 8, 4, 8, 0.05); })
             .onEnd((l, b, left, total) -> l.sendParticles(ParticleTypes.EXPLOSION_EMITTER, b.getX(), b.getY(), b.getZ(), 10, 16, 2, 16, 0));
     {
@@ -129,7 +132,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final float[][] SNAKE_POINTS = {
             {3, 16, 13}, {7, 14, 10}, {7.5f, 13, 4}, {5, 11, -1}, {0, 9.5f, -3}, {-5, 11, -4},
             {-7.5f, 13, -7}, {-7, 10, -11}, {-5, 6, -14}, {-2, 3.5f, -18}, {0, 4.5f, -22}};
-    private static final float MODEL_UNIT = 10.0f * BossScale.S / 16.0f;   // 렌더러가 10×1.3배로 키운다
+    private static final float MODEL_UNIT = 10.0f * BossScale.TORTOISE / 16.0f;   // 렌더러가 10×1.3배로 키운다
     private final BossPart head;
     private final BossPart neck;
     private final BossPart shellTop;
@@ -415,6 +418,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             this.attackCooldown--;
         }
         this.entityData.set(DATA_SWIMMING, this.flooded && this.isInWater());
+        if (this.floodLayer == 0 && !this.flooded && this.hasTemple(level)) this.devices.tick(level, this, com.example.animalfolklore.arena.ArenaDevices.Layout.DOME, this.home);
         this.updateBossBar(level);
         this.updateTarget(level);
         this.tickSpikes(level);
@@ -633,7 +637,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             return;
         }
         double dist = this.distanceTo(target);
-        if (dist > 11.0 * BossScale.S) {
+        if (dist > 11.0 * BossScale.TORTOISE) {
             this.walkTowards(this.clampArena(target.position()), this.swimming() ? 0.35 : 0.18);
         } else {
             this.hold();

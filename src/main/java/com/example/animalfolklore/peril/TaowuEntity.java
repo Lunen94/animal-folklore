@@ -104,7 +104,7 @@ public class TaowuEntity extends PerilBoss {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.STEP_HEIGHT, 1.5)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
-                .add(Attributes.SCALE, 4.9);   // 배만 한 거인
+                .add(Attributes.SCALE, 2.45);   // 온몸이 보이는 크기 (2026-12-24, 예전 4.9)
     }
 
     @Override
@@ -307,5 +307,11 @@ public class TaowuEntity extends PerilBoss {
     @Override
     public float getVoicePitch() {
         return super.getVoicePitch() * 0.7f;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }

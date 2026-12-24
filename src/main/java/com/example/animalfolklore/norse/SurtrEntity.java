@@ -62,7 +62,7 @@ public class SurtrEntity extends NorseBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return base(900, 16, 25, 0.25).add(Attributes.ARMOR_TOUGHNESS, 6.0)
-                .add(Attributes.SCALE, 2.6);   // 배만 한 거인
+                .add(Attributes.SCALE, 1.45);   // 온몸이 보이는 크기 (2026-12-24, 예전 2.6)
     }
 
     /** 몸이 타오른다: 온몸 곳곳에서 불꽃이 솟고, 어깨·머리 위로 불길과 연기, 가끔 용암 방울이 떨어진다 (보는 쪽에서만 그림). */
@@ -179,5 +179,11 @@ public class SurtrEntity extends NorseBoss {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.BLAZE_DEATH;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }

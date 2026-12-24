@@ -59,6 +59,12 @@ public final class ModBlocks {
             BLOCKS.registerBlock("midboss_nest", com.example.animalfolklore.block.MidbossNestBlock::new,
                     p -> p.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).lightLevel(state -> 10).sound(SoundType.POLISHED_DEEPSLATE));
 
+    /** 문양 발판 (보스 싸움터의 파훼 장치 자리). 아이템 없음. */
+    public static final DeferredBlock<com.example.animalfolklore.arena.GimmickPadBlock> GIMMICK_PAD =
+            BLOCKS.registerBlock("gimmick_pad", com.example.animalfolklore.arena.GimmickPadBlock::new,
+                    p -> p.mapColor(MapColor.STONE).strength(3.0f, 3600000.0f).noLootTable().forceSolidOn().pushReaction(PushReaction.BLOCK).sound(SoundType.POLISHED_DEEPSLATE)
+                            .lightLevel(s -> s.getValue(com.example.animalfolklore.arena.GimmickPadBlock.GLOW) == 0 ? 2 : s.getValue(com.example.animalfolklore.arena.GimmickPadBlock.GLOW) == 1 ? 10 : 15));
+
     public static final DeferredBlock<com.example.animalfolklore.block.VermilionAltarBlock> VERMILION_ALTAR =
             BLOCKS.registerBlock("vermilion_altar", com.example.animalfolklore.block.VermilionAltarBlock::new,
                     p -> p.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(50.0f, 1200.0f)

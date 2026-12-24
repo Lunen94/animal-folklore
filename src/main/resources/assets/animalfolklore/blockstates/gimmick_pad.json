@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "glow=0,kind=water": {
+   "model": "animalfolklore:block/gimmick_pad_water_off"
+  },
+  "glow=1,kind=water": {
+   "model": "animalfolklore:block/gimmick_pad_water_step"
+  },
+  "glow=2,kind=water": {
+   "model": "animalfolklore:block/gimmick_pad_water_call"
+  },
+  "glow=3,kind=water": {
+   "model": "animalfolklore:block/gimmick_pad_water_call"
+  },
+  "glow=0,kind=shelter": {
+   "model": "animalfolklore:block/gimmick_pad_shelter_off"
+  },
+  "glow=1,kind=shelter": {
+   "model": "animalfolklore:block/gimmick_pad_shelter_step"
+  },
+  "glow=2,kind=shelter": {
+   "model": "animalfolklore:block/gimmick_pad_shelter_call"
+  },
+  "glow=3,kind=shelter": {
+   "model": "animalfolklore:block/gimmick_pad_shelter_call"
+  },
+  "glow=0,kind=fire": {
+   "model": "animalfolklore:block/gimmick_pad_fire_off"
+  },
+  "glow=1,kind=fire": {
+   "model": "animalfolklore:block/gimmick_pad_fire_step"
+  },
+  "glow=2,kind=fire": {
+   "model": "animalfolklore:block/gimmick_pad_fire_call"
+  },
+  "glow=3,kind=fire": {
+   "model": "animalfolklore:block/gimmick_pad_fire_call"
+  },
+  "glow=0,kind=high": {
+   "model": "animalfolklore:block/gimmick_pad_high_off"
+  },
+  "glow=1,kind=high": {
+   "model": "animalfolklore:block/gimmick_pad_high_step"
+  },
+  "glow=2,kind=high": {
+   "model": "animalfolklore:block/gimmick_pad_high_call"
+  },
+  "glow=3,kind=high": {
+   "model": "animalfolklore:block/gimmick_pad_high_call"
+  },
+  "glow=0,kind=rod": {
+   "model": "animalfolklore:block/gimmick_pad_rod_off"
+  },
+  "glow=1,kind=rod": {
+   "model": "animalfolklore:block/gimmick_pad_rod_step"
+  },
+  "glow=2,kind=rod": {
+   "model": "animalfolklore:block/gimmick_pad_rod_call"
+  },
+  "glow=3,kind=rod": {
+   "model": "animalfolklore:block/gimmick_pad_rod_charge"
+  },
+  "glow=0,kind=rock": {
+   "model": "animalfolklore:block/gimmick_pad_rock_off"
+  },
+  "glow=1,kind=rock": {
+   "model": "animalfolklore:block/gimmick_pad_rock_step"
+  },
+  "glow=2,kind=rock": {
+   "model": "animalfolklore:block/gimmick_pad_rock_call"
+  },
+  "glow=3,kind=rock": {
+   "model": "animalfolklore:block/gimmick_pad_rock_call"
+  }
+ }
+}

@@ -65,8 +65,10 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final float CONTACT_DAMAGE = 15.0f;
     private static final float FEATHER_DAMAGE = 15.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
+    private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 불의 심판 — 붉은 하늘 (체력 60%, 8초, 반칸형). 물 칸에 서거나 화염 저항 */
     private final com.example.animalfolklore.combat.Desperation desp0 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.vermilion_bird.0", 0.6f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 56)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.WATER)
             .safe(com.example.animalfolklore.combat.Desperation.inWater().or(com.example.animalfolklore.combat.Desperation.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)))
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(Vec3.ZERO);
@@ -74,6 +76,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             });
     /** 발악 2: 불사조의 폭발 낙하 (체력 25%, 9초, 전멸형). 땅속 방공호(머리 위 세 칸)에 숨어라 */
     private final com.example.animalfolklore.combat.Desperation desp1 = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.vermilion_bird.1", 0.25f, 9, com.example.animalfolklore.combat.Desperation.Kind.WIPE, 56)
+            .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.SHELTER)
             .safe(com.example.animalfolklore.combat.Desperation.covered(3))
             .onTick((l, b, left, total) -> {
                 b.setDeltaMovement(0, left > total - 40 ? 0.4 : 0, 0);
@@ -107,8 +110,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private record Feather(Vec3 pos, Vec3 vel, boolean landed, int fuse, int age) {}
 
     // ---- 부위 히트박스 (모델 좌표: x 왼쪽+, y 아래+ (발 = 24), z 앞-) ----
-    private static final float MODEL_UNIT = 6.0f * BossScale.S / 16.0f;   // 렌더러가 6×1.3배로 키운다
-    private static final float MODEL_DROP = 1.5f * BossScale.S;           // 렌더러가 1.5블록 내려 그린다
+    private static final float MODEL_UNIT = 6.0f * BossScale.VERMILION / 16.0f;   // 렌더러가 6×1.3배로 키운다
+    private static final float MODEL_DROP = 1.5f * BossScale.VERMILION;           // 렌더러가 1.5블록 내려 그린다
     private final BossPart headPart;
     private final BossPart neckPart;
     private final BossPart[] wingParts = new BossPart[6];   // 오른쪽 안·바깥·깃끝, 왼쪽 안·바깥·깃끝
@@ -333,6 +336,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         if (this.attackCooldown > 0) {
             this.attackCooldown--;
         }
+        this.devices.tick(level, this, com.example.animalfolklore.arena.ArenaDevices.Layout.VOLCANO, this.home);
         this.updateBossBar(level);
         this.updateTarget(level);
         this.tickStrikes(level);

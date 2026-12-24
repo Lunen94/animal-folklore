@@ -70,7 +70,7 @@ public class FenrirEntity extends NorseBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return base(850, 14, 24, 0.33).add(Attributes.ARMOR_TOUGHNESS, 5.0)
-                .add(Attributes.SCALE, 4.2);   // 거대한 늑대 (예전 6배의 0.7)
+                .add(Attributes.SCALE, 2.1);   // 온몸이 보이는 크기 (2026-12-24, 예전 4.2)
     }
 
     @Override
@@ -145,5 +145,11 @@ public class FenrirEntity extends NorseBoss {
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.RAVAGER_DEATH;
+    }
+
+    /** 몸은 줄었지만 기술 범위는 덜 줄인다. */
+    @Override
+    protected double reachFactor() {
+        return 0.9;
     }
 }
