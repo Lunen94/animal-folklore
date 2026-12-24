@@ -319,7 +319,7 @@ def data():
     spawn("sapsal", b("plains", "meadow", "sunflower_plains", "cherry_grove"), 2)
     spawn("dokkaebi", b("plains", "forest", "birch_forest", "dark_forest", "meadow", "taiga"), 3)
     spawn("cheonha_daejanggun", b("plains", "meadow", "windswept_hills", "cherry_grove", "savanna"), 1)   # 지하여장군은 짝으로 같이 나온다
-    spawn("yongma", b("river", "beach", "plains", "meadow"), 2)
+    spawn("yongma", b("river", "beach", "plains", "meadow"), 4)
     spawn("wanyudo", b("badlands", "wooded_badlands", "eroded_badlands", "savanna", "plains"), 3)
     spawn("kui", b("forest", "taiga", "windswept_hills", "windswept_forest", "jagged_peaks", "stony_peaks", "dark_forest"), 4)
     spawn("nure_onna", b("river", "beach", "swamp", "mangrove_swamp", "stony_shore"), 3)
