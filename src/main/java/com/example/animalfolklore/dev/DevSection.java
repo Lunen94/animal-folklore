@@ -222,7 +222,7 @@ public final class DevSection {
                         com.example.animalfolklore.gear.MythicSelfTest.run(level);
                         com.example.animalfolklore.norse.dvergr.DvergrSelfTest.run(level);
                         com.example.animalfolklore.entity.FriendRespawn.selfTest(level.getServer().overworld());
-                        try { com.example.animalfolklore.arena.ArenaDevices.selfTest(level.getServer().overworld()); com.example.animalfolklore.arena.ArenaDevices.selfTestReal(level.getServer().getLevel(net.minecraft.world.level.Level.END)); } catch (Throwable t) { System.out.println("SMOKE devices FAILED " + t); t.printStackTrace(System.out); }
+                        try { com.example.animalfolklore.combat.BossDrops.selfTest(level.getServer().overworld()); com.example.animalfolklore.arena.ArenaDevices.selfTest(level.getServer().overworld()); com.example.animalfolklore.arena.ArenaDevices.selfTestReal(level.getServer().getLevel(net.minecraft.world.level.Level.END)); } catch (Throwable t) { System.out.println("SMOKE devices FAILED " + t); t.printStackTrace(System.out); }
                     } catch (Exception e) {
                         System.out.println("SMOKE naglfar failed " + e);
                     }

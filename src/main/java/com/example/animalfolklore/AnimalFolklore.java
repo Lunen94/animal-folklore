@@ -30,6 +30,7 @@ public class AnimalFolklore {
         // 바다 설화 몹 · 용궁 (다른 레지스트리보다 먼저 불러 등록 목록에 넣는다)
         com.example.animalfolklore.combat.HealthCap.init(modEventBus);
         com.example.animalfolklore.entity.BossScale.init();
+        com.example.animalfolklore.combat.BossDrops.init();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.FriendRespawn::onTick);
         com.example.animalfolklore.sea.SeaMobs.init(modEventBus);
         com.example.animalfolklore.palace.PalaceRegistry.init(modEventBus);
