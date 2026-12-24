@@ -46,7 +46,7 @@ public final class ArenaDevices {
         COLOSSEUM(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 9.9, Shape.ROD_PADS), new Site(135, 9.9, Shape.ROD_PADS), new Site(225, 9.9, Shape.ROD_PADS), new Site(315, 9.9, Shape.ROD_PADS),
                 new Site(0, 8, Shape.PIT), new Site(90, 8, Shape.PIT), new Site(180, 8, Shape.PIT), new Site(270, 8, Shape.PIT)),
         /** 신전 밖 필방 둥지. */
-        NEST(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 6.6, Shape.POOL), new Site(135, 6.6, Shape.POOL), new Site(225, 6.6, Shape.POOL), new Site(315, 6.6, Shape.POOL)),
+        NEST(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(45, 5.7, Shape.POOL), new Site(135, 5.7, Shape.POOL), new Site(225, 5.7, Shape.POOL), new Site(315, 5.7, Shape.POOL)),
         /** 예전의 작은 섬 둥지. */
         NEST_OLD(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(0, 3, Shape.PUDDLE), new Site(90, 3, Shape.PUDDLE), new Site(180, 3, Shape.PUDDLE), new Site(270, 3, Shape.PUDDLE)),
         /** 라이주의 뇌신 신사: 피뢰침 기둥은 이미 있다. */
@@ -161,14 +161,14 @@ public final class ArenaDevices {
     private @Nullable BlockPos existing(ServerLevel level, int x, int z, Shape shape) {
         Kind kind = kind(shape);
         int need = shape == Shape.SHELTER ? 3 : shape == Shape.PUDDLE ? 5 : 10;   // 옆 장치의 발판 몇 칸이 걸친 것은 내 것이 아니다
-        for (int y = this.anchor.getY() + 4; y >= this.anchor.getY() - 6; y--) {
+        for (int y = this.anchor.getY() + 11; y >= this.anchor.getY() - 6; y--) {
             int n = 0;
             for (int[] c : rad(shape) == 1 ? RING1 : RING) {
                 BlockState s = level.getBlockState(new BlockPos(x + c[0], y, z + c[1]));
                 if (s.is(ModBlocks.GIMMICK_PAD.get()) && s.getValue(GimmickPadBlock.KIND) == kind) n++;
             }
             BlockPos g = new BlockPos(x, y - 1, z);
-            if (n >= need && this.built.stream().noneMatch(b -> b.ground.equals(g))) return g;
+            if (n >= need && this.built.stream().noneMatch(b -> Math.max(Math.abs(b.ground.getX() - g.getX()), Math.abs(b.ground.getZ() - g.getZ())) < 5)) return g;
         }
         return null;
     }
@@ -209,7 +209,7 @@ public final class ArenaDevices {
     /** 평평하고 비어 있는 자리의 바닥 블록. */
     private @Nullable BlockPos ground(ServerLevel level, int x, int z, Shape shape) {
         int w = rad(shape), height = switch (shape) { case SHELTER -> 7; case TOWER -> 11; case ROCK -> 5; default -> 4; };
-        for (int y = this.anchor.getY() + 3; y >= this.anchor.getY() - 5; y--) {
+        for (int y = this.anchor.getY() + (this.layout == Layout.ROOT ? 9 : 3); y >= this.anchor.getY() - 5; y--) {   // 예전 뿌리 방은 바닥이 여섯 칸 높다
             BlockPos g = new BlockPos(x, y, z);
             if (!(solid(level, g) && this.clear(level, g.above()) || this.lava(level, g))) continue;
             int bad = 0;
@@ -417,7 +417,7 @@ public final class ArenaDevices {
         var who = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         BlockPos anchor = new BlockPos(ox, y + 1, oz);
         for (Layout l : Layout.values()) {
-            for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 44)) {
+            for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 8, oz - 34, ox + 34, y + 14, oz + 44)) {
                 BlockState want = (p.getY() <= y ? Blocks.STONE : Blocks.AIR).defaultBlockState();
                 if (level.getBlockState(p) != want) level.setBlock(p, want, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
@@ -476,7 +476,7 @@ public final class ArenaDevices {
             for (Built b : d.built) d.pads(level, b, p -> { if (level.getBlockState(p).getValue(GimmickPadBlock.GLOW) != 0) left[0]++; });
             System.out.println("SMOKE devices " + l + " " + d.built.size() + "/" + l.sites.length + " same=" + same + " charged " + before + "->" + after + " leftover " + left[0] + out);
         }
-        for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 6, oz - 34, ox + 34, y + 14, oz + 44)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        for (BlockPos p : BlockPos.betweenClosed(ox - 34, y - 8, oz - 34, ox + 34, y + 14, oz + 44)) if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     /** 진짜 구조물을 엔드의 빈 하늘에 짓고, 장치가 제 수만큼 서는지 본다. */

@@ -112,8 +112,8 @@ public class BifangNestPiece extends StructurePiece {
                     this.placeIfInside(level, chunkBox, pos.set(cx + dx, y + k, cz + dz), (g < 0.22 ? Blocks.BONE_BLOCK : g < 0.6 ? Blocks.DARK_OAK_LOG : Blocks.STRIPPED_DARK_OAK_LOG).defaultBlockState()
                             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, axis));
                 }
-            } else if (r > 7.6 && r < 9.5 && h > 0.9) {
-                this.placeIfInside(level, chunkBox, pos.set(cx + dx, y + 1, cz + dz), (h > 0.95 ? Blocks.RED_CARPET : Blocks.BLUE_CARPET).defaultBlockState());   // 떨어진 깃털
+            } else if (r > 8.7 && r < 9.5 && h > 0.6) {
+                this.placeIfInside(level, chunkBox, pos.set(cx + dx, y + 1, cz + dz), (h > 0.8 ? Blocks.RED_CARPET : Blocks.BLUE_CARPET).defaultBlockState());   // 떨어진 깃털
             }
         }
         for (int sx = -1; sx <= 1; sx += 2) {

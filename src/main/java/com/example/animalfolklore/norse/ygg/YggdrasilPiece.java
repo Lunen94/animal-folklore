@@ -193,7 +193,7 @@ public class YggdrasilPiece extends StructurePiece {
                     }
                     continue;
                 }
-                for (int wy = Math.max(chunk.minY(), F - 44); wy <= Math.min(chunk.maxY(), 121); wy++) {
+                for (int wy = Math.max(chunk.minY(), F + CH_FLOOR - 4); wy <= Math.min(chunk.maxY(), 121); wy++) {
                     p.set(wx, wy, wz);
                     BlockState st = this.block(dx, wy - F, dz, r, ang, level, p);
                     if (st != null) this.set(level, chunk, p, st);
