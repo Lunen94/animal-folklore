@@ -7,7 +7,6 @@ import com.example.animalfolklore.entity.BulgasariEntity;
 import com.example.animalfolklore.entity.DraugrEntity;
 import com.example.animalfolklore.entity.FireRatEntity;
 import com.example.animalfolklore.entity.HaetaeEntity;
-import com.example.animalfolklore.entity.JiangshiEntity;
 import com.example.animalfolklore.entity.KappaEntity;
 import com.example.animalfolklore.entity.PhoenixEntity;
 import com.example.animalfolklore.entity.PoludnitsaEntity;
@@ -257,8 +256,6 @@ public enum MobInfoProvider implements IEntityComponentProvider, IServerDataProv
             if (left >= 0) {
                 tooltip.add(Component.translatable("jade.animalfolklore.vanish", StatusProvider.seconds(left)).withStyle(ChatFormatting.GRAY));
             }
-        } else if (e instanceof JiangshiEntity j && j.isSealed()) {
-            line(tooltip, "sealed", ChatFormatting.GOLD);
         } else if (e instanceof KappaEntity k && k.isDishEmpty()) {
             line(tooltip, "dish_empty", ChatFormatting.AQUA);
         } else if (e instanceof RedcapEntity r && r.isCapDry()) {

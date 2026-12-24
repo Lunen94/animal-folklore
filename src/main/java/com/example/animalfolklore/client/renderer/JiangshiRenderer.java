@@ -23,7 +23,6 @@ public class JiangshiRenderer extends MobRenderer<JiangshiEntity, JiangshiRender
     public void extractRenderState(JiangshiEntity entity, JiangshiRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.hopping = !entity.onGround();
-        state.sealed = entity.isSealed();
         state.attackProgress = entity.getAttackAnim(partialTick);
     }
 

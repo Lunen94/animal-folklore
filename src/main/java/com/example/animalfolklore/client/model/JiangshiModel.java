@@ -24,7 +24,6 @@ public class JiangshiModel extends EntityModel<JiangshiRenderState> {
     private static final float ARMS_FORWARD = -Mth.HALF_PI;
 
     private final ModelPart head;
-    private final ModelPart talisman;
     private final ModelPart skirt;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
@@ -34,7 +33,6 @@ public class JiangshiModel extends EntityModel<JiangshiRenderState> {
     public JiangshiModel(ModelPart root) {
         super(root);
         this.head = root.getChild("head");
-        this.talisman = this.head.getChild("talisman");
         this.skirt = root.getChild("skirt");
         this.rightArm = root.getChild("right_arm");
         this.leftArm = root.getChild("left_arm");
@@ -46,17 +44,14 @@ public class JiangshiModel extends EntityModel<JiangshiRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // 머리 + 관모(챙, 붉은 술 덮인 정수리, 꼭대기 구슬) + 부적
-        PartDefinition head = root.addOrReplaceChild("head",
+        // 머리 + 관모(챙, 붉은 술 덮인 정수리, 꼭대기 구슬)
+        root.addOrReplaceChild("head",
                 CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f)
                         .texOffs(0, 16).addBox(-5.0f, -9.0f, -5.0f, 10.0f, 1.0f, 10.0f)
                         .texOffs(32, 0).addBox(-3.5f, -12.0f, -3.5f, 7.0f, 3.0f, 7.0f)
                         .texOffs(40, 16).addBox(-1.0f, -14.0f, -1.0f, 2.0f, 2.0f, 2.0f),
                 PartPose.ZERO);
-        head.addOrReplaceChild("talisman",
-                CubeListBuilder.create().texOffs(48, 16).addBox(-2.0f, 0.0f, 0.0f, 4.0f, 9.0f, 0.0f),
-                PartPose.offsetAndRotation(0.0f, -9.0f, -5.1f, -0.06f, 0.0f, 0.0f));
 
         root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(0, 28).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f),
@@ -87,13 +82,6 @@ public class JiangshiModel extends EntityModel<JiangshiRenderState> {
     public void setupAnim(JiangshiRenderState state) {
         super.setupAnim(state); // 기본 자세로 되돌림
         float t = state.ageInTicks;
-        this.talisman.visible = state.sealed;
-
-        if (state.sealed) {
-            // 굳어서 꼼짝 못 한다: 부적만 바람에 살랑
-            this.talisman.xRot = -0.06f - Mth.sin(t * 0.15f) * 0.05f;
-            return;
-        }
 
         // 목이 굳어 고개를 조금만 돌린다
         this.head.yRot = state.yRot * Mth.DEG_TO_RAD * 0.35f;

@@ -416,9 +416,6 @@ public final class ModItems {
     public static final DeferredItem<PhoenixAshesItem> PHOENIX_ASHES = ITEMS.registerItem("phoenix_ashes",
             PhoenixAshesItem::new, props -> props.stacksTo(1).fireResistant());
 
-    /** 부적: 노란 종이에 붉은 주사(레드스톤)와 먹물로 쓴 부적. 강시 이마에 붙이면(우클릭) 굳는다. */
-    public static final DeferredItem<Item> TALISMAN = ITEMS.registerSimpleItem("talisman", props -> props.stacksTo(16));
-
     // ---- 한옥 건축 블록 ----
 
     public static final DeferredItem<BlockItem> GIWA_TILES = ITEMS.registerSimpleBlockItem("giwa_tiles", ModBlocks.GIWA_TILES);
@@ -540,7 +537,6 @@ public final class ModItems {
                 output.accept(JANGSANBEOM_SPAWN_EGG.get());
                 output.accept(SALAMANDER_SPAWN_EGG.get());
                 output.accept(CHUPACABRA_FANG.get());
-                output.accept(TALISMAN.get());
                 output.accept(BLUE_EMBER.get());
                 output.accept(SHADOW_FRAGMENT.get());
                 output.accept(JACKALOPE_ANTLER.get());
@@ -669,7 +665,6 @@ public final class ModItems {
             event.accept(SALAMANDER_SPAWN_EGG);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(CHUPACABRA_FANG);
-            event.accept(TALISMAN);
             event.accept(BLUE_EMBER);
             event.accept(SHADOW_FRAGMENT);
             event.accept(JACKALOPE_ANTLER);

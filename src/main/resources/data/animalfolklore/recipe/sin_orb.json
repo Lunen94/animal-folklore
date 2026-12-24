@@ -2,15 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "animalfolklore:siren_scale",
+    "animalfolklore:black_pearl",
+    "animalfolklore:black_pearl",
+    "animalfolklore:black_pearl",
+    "animalfolklore:black_pearl",
     "animalfolklore:black_pearl",
     "animalfolklore:ghoul_hide",
-    "animalfolklore:wendigo_antler",
-    "animalfolklore:gumiho_bead",
+    "animalfolklore:ghoul_hide",
     "minecraft:rotten_flesh",
-    "minecraft:rotten_flesh",
-    "minecraft:rotten_flesh",
-    "animalfolklore:agwi_pouch"
+    "minecraft:rotten_flesh"
   ],
   "result": {
     "id": "animalfolklore:sin_orb",

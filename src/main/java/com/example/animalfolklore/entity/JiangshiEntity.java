@@ -1,17 +1,11 @@
 package com.example.animalfolklore.entity;
 
 import com.example.animalfolklore.entity.ai.HopMoveControl;
-import com.example.animalfolklore.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -28,10 +22,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * 강시 (중국 설화) - 굳은 채 두 팔을 앞으로 뻗고 콩콩 뛰어다니는 시체. 청나라 관복과 관모 차림.
@@ -40,13 +31,10 @@ import net.minecraft.world.level.storage.ValueOutput;
  *   <li><b>숨결을 쫓는다</b>: 눈이 멀어 벽 너머도 숨소리로 찾아온다. 대신 <b>웅크리면(숨 참기)</b>
  *       바로 옆(2.5블록)이 아니면 찾지 못하고, 쫓던 중에도 놓친다.</li>
  *   <li><b>기를 빨아들인다</b>: 물리면 허기와 잠깐의 느려짐, 강시는 체력 1을 회복한다. 전체적으로 좀비보다 조금 센 정도.</li>
- *   <li><b>부적</b>: 이마에 붙이면(우클릭) 그 자리에 굳는다. 웅크린 채 맨손으로 떼면 깨어나 덤빈다.</li>
  *   <li>햇빛에 타고, <b>닭(새벽을 알리는 수탉)</b>을 무서워해 피한다. 주민도 노린다. 언데드라 강타에 약하다.</li>
  * </ul>
  */
 public class JiangshiEntity extends Monster {
-    private static final EntityDataAccessor<Boolean> DATA_SEALED =
-            SynchedEntityData.defineId(JiangshiEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double BREATH_SENSE_CLOSE = 2.5;   // 숨을 참아도 이만큼 가까우면 들킨다
     private static final int LOSE_TRACK_TICKS = 30;
 
@@ -93,51 +81,15 @@ public class JiangshiEntity extends Monster {
     // ------------------------------------------------------------------ 상태
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_SEALED, false);
-    }
-
-    public boolean isSealed() {
-        return this.entityData.get(DATA_SEALED);
-    }
-
-    private void setSealed(boolean sealed) {
-        this.entityData.set(DATA_SEALED, sealed);
-    }
-
-    @Override
-    protected boolean isImmobile() {
-        return this.isSealed() || super.isImmobile();
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return !this.isSealed() && super.removeWhenFarAway(distanceToClosestPlayer);
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putBoolean("Sealed", this.isSealed());
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        this.setSealed(input.getBooleanOr("Sealed", false));
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         // 강시는 햇빛에 탄다 (좀비처럼): 낮에 하늘이 보이고 물·비·머리 가리개가 없으면
-        if (!this.isSealed()) com.example.animalfolklore.entity.SunBurn.tick(this);
+        com.example.animalfolklore.entity.SunBurn.tick(this);
         if (!(this.level() instanceof ServerLevel level)) {
             return;
         }
         // 착지할 때 쿵
-        if (this.onGround() && !this.wasOnGround && !this.isSealed()) {
+        if (this.onGround() && !this.wasOnGround) {
             this.playSound(SoundEvents.ZOMBIE_STEP, 0.7f, 0.6f);
         }
         this.wasOnGround = this.onGround();
@@ -169,40 +121,6 @@ public class JiangshiEntity extends Monster {
         return level.canSeeSky(BlockPos.containing(this.getX(), this.getEyeY(), this.getZ()));
     }
 
-    // ------------------------------------------------------------------ 부적
-
-    @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!this.isSealed() && stack.is(ModItems.TALISMAN.get())) {
-            if (this.level() instanceof ServerLevel level) {
-                stack.consume(1, player);
-                this.setSealed(true);
-                this.setTarget(null);
-                this.getNavigation().stop();
-                this.setDeltaMovement(0.0, this.getDeltaMovement().y, 0.0);
-                this.setPersistenceRequired();
-                level.sendParticles(ParticleTypes.ENCHANT, this.getX(), this.getEyeY(), this.getZ(), 30, 0.3, 0.3, 0.3, 0.5);
-                this.playSound(SoundEvents.BOOK_PAGE_TURN, 1.0f, 0.8f);
-                this.playSound(SoundEvents.ZOMBIE_VILLAGER_CURE, 0.5f, 1.6f);
-            }
-            return InteractionResult.SUCCESS;
-        }
-        if (this.isSealed() && stack.isEmpty() && player.isSecondaryUseActive()) {
-            if (this.level() instanceof ServerLevel) {
-                this.setSealed(false);
-                if (!player.getAbilities().instabuild) {
-                    player.setItemInHand(hand, new ItemStack(ModItems.TALISMAN.get()));
-                }
-                this.setTarget(player); // 떼어낸 사람에게 바로 덤빈다
-                this.playSound(SoundEvents.BOOK_PAGE_TURN, 1.0f, 1.2f);
-                this.playSound(SoundEvents.ZOMBIE_AMBIENT, 1.2f, 0.5f);
-            }
-            return InteractionResult.SUCCESS;
-        }
-        return super.mobInteract(player, hand);
-    }
-
     // ------------------------------------------------------------------ 전투
 
     /** 기를 빨아들인다: 허기와 잠깐의 느려짐, 자신은 회복. */
@@ -222,7 +140,7 @@ public class JiangshiEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.isSealed() ? null : SoundEvents.ZOMBIE_AMBIENT;
+        return SoundEvents.ZOMBIE_AMBIENT;
     }
 
     @Override

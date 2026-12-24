@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "animalfolklore:fenrir_fang",
+    "animalfolklore:hel_crown",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "animalfolklore:loki_bond",
+    "count": 1
+  }
+}

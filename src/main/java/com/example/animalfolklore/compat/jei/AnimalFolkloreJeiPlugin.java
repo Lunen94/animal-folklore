@@ -103,7 +103,6 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         info(registration, ModItems.CHUPACABRA_NECKLACE.get(), "chupacabra_necklace", 2);
         info(registration, ModItems.JIANGSHI_CLAW.get(), "jiangshi_claw", 2);
         info(registration, ModItems.CURSED_CLAW_BLADE.get(), "cursed_claw_blade", 3);
-        info(registration, ModItems.TALISMAN.get(), "talisman", 2);
         // 불사조
         info(registration, ModItems.MORNING_DEW.get(), "morning_dew", 2);
         info(registration, ModItems.DAWN_ESSENCE.get(), "dawn_essence", 2);

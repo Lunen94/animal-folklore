@@ -200,7 +200,7 @@ def bosses():
         wjson(os.path.join(D, "recipe", f"{name}.json"), {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ings, "result": {"id": result, "count": 1}})
     shapeless("gleipnir_fragment", [f"{NS}:skoll_fur", f"{NS}:hati_fur", f"{NS}:ovinnik_fur", "minecraft:string", "minecraft:feather", "minecraft:cod", "minecraft:stone"], f"{NS}:gleipnir_fragment")
     shapeless("gnawed_root", [f"{NS}:jormungandr_scale", f"{NS}:surtr_shard", "minecraft:crimson_stem", "minecraft:warped_stem", "minecraft:bone_block"], f"{NS}:gnawed_root")
-    shapeless("loki_bond", [f"{NS}:fenrir_fang", f"{NS}:hel_crown", "minecraft:iron_ingot", "minecraft:emerald"], f"{NS}:loki_bond")
+    shapeless("loki_bond", [f"{NS}:fenrir_fang", f"{NS}:hel_crown", "minecraft:gold_ingot"], f"{NS}:loki_bond")
 
     L = {
         "entity.animalfolklore.jormungandr": ("요르문간드", "Jörmungandr"), "entity.animalfolklore.surtr": ("수르트", "Surtr"),

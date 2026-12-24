@@ -33,10 +33,8 @@ shapeless("bone_meal_from_jackalope_antler", [f"{NS}:jackalope_antler"], "minecr
 shapeless("mushroom_stew_kappa_dish", ["minecraft:brown_mushroom", "minecraft:red_mushroom", f"{NS}:kappa_dish"], "minecraft:mushroom_stew")
 shapeless("beetroot_soup_kappa_dish", ["minecraft:beetroot"] * 6 + [f"{NS}:kappa_dish"], "minecraft:beetroot_soup")
 shapeless("rabbit_stew_kappa_dish", ["minecraft:baked_potato", "minecraft:cooked_rabbit", f"{NS}:kappa_dish", "minecraft:carrot", "minecraft:brown_mushroom"], "minecraft:rabbit_stew")
-shapeless("sin_orb", [f"{NS}:siren_scale", f"{NS}:black_pearl", f"{NS}:ghoul_hide", f"{NS}:wendigo_antler", f"{NS}:gumiho_bead",
-                      "minecraft:rotten_flesh", "minecraft:rotten_flesh", "minecraft:rotten_flesh", f"{NS}:agwi_pouch"], f"{NS}:sin_orb")
-shapeless("reaper_scythe", [f"{NS}:bloody_sickle", f"{NS}:sin_orb", f"{NS}:kamaitachi_claw", f"{NS}:krampus_chain", f"{NS}:dokkaebi_gamtu",
-                            f"{NS}:saja_register"], f"{NS}:reaper_scythe")
+shapeless("sin_orb", [f"{NS}:black_pearl"] * 5 + [f"{NS}:ghoul_hide"] * 2 + ["minecraft:rotten_flesh"] * 2, f"{NS}:sin_orb")
+shapeless("reaper_scythe", [f"{NS}:sin_orb", f"{NS}:bloody_sickle"] + [f"{NS}:saja_register"] * 2 + ["minecraft:diamond"] * 2, f"{NS}:reaper_scythe")
 shapeless("fungal_hat", [f"{NS}:borovik_cap", f"{NS}:milk_cap_sap", f"{NS}:milk_cap_sap", f"{NS}:milk_cap_sap", f"{NS}:fly_agaric_cap",
                          f"{NS}:chanterelle", "minecraft:brown_mushroom", "minecraft:red_mushroom"], f"{NS}:fungal_hat")
 wj(os.path.join(D, "tags", "item", "repairs_reaper_scythe.json"), {"replace": False, "values": [f"{NS}:sin_orb"]})
