@@ -28,6 +28,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * 스폰·드롭·텍스처는 tools/uelite_gen.py.
  */
 public final class UeliteRegistry {
+    /** 개발용 (CI 서버 시험). */
+    public static void selfTest(net.minecraft.server.level.ServerLevel level) {
+        GiveSpaceGoal.selfTest(level);
+    }
+
     private UeliteRegistry() {}
 
     private static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> mob(String id, EntityType.EntityFactory<T> f, MobCategory c, float w, float h, float eye, boolean fire) {

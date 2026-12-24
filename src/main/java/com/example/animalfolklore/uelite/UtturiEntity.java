@@ -56,7 +56,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li>완전체가 되면 주인의 길들인 용마(12블록 안)와 합쳐져 <b>용마 우투리</b>(최종 진화)가 된다. 한 몸이라 길찾기가 꼬이지 않는다.
  *       날아다니고 물속에도 들어가며(숨이 막히지 않음), 체력 +30 · 받는 피해 20% 감소 · 이동 속도 +30% · 떨어져도 다치지 않는다.
  *       용마의 안장·마갑은 바닥에 떨어진다. (사용자 결정 2026-12-19) 완전체가 아닌 우투리는 용마에 올라타지 않는다.</li>
- *   <li>길들인 뒤에는 혼자 돌아다니지 않고 주인을 바짝(5블록) 따라온다. 주인과 24블록(싸우는 중엔 48블록) 넘게 떨어져야 순간이동한다.</li>
+ *   <li>길들인 뒤에는 혼자 돌아다니지 않고 주인을 따라온다(9블록 넘게 멀어지면 5.5블록까지). 4블록 안으로는 들어오지 않고, 주인이 구운 콩을 들면 다가온다 ({@link GiveSpaceGoal}). 주인과 24블록(싸우는 중엔 48블록) 넘게 떨어져야 순간이동한다.</li>
  *   <li>길들인 뒤 구운 콩을 100개 먹이면(콩 갑옷을 다 지어 주면) 완전체가 된다 — 체력 +100 · 공격 +8, 콩 갑옷을 두른다.
  *       완전체의 보상은 아직 사용자 결정 전이다.</li>
  * </ul>
@@ -152,6 +152,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
                 return !UtturiEntity.this.isPassenger() && super.canContinueToUse();
             }
         });
+        this.goalSelector.addGoal(4, new GiveSpaceGoal(this));   // 주인과 거리 두기 · 콩을 들면 다가오기
         this.follow = this.makeFollow();
         this.goalSelector.addGoal(5, this.follow);
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) {
@@ -174,7 +175,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
 
     /** 따라가기 목표. 바닐라 FollowOwnerGoal 은 만들 때의 길찾기를 쥐고 있으므로, 용마 우투리가 되어 하늘 길찾기로 바꾸면 새로 만든다. */
     private Goal makeFollow() {
-        return new FollowOwnerGoal(this, 1.35, 5.0f, 2.0f) {
+        return new FollowOwnerGoal(this, 1.35, 9.0f, 5.5f) {
             @Override
             public boolean canUse() {   // 끈에 묶였거나 앉아 있으면 따라오지도, 순간이동해 오지도 않는다
                 return !UtturiEntity.this.isLeashed() && !UtturiEntity.this.isOrderedToSit() && super.canUse();
@@ -319,9 +320,36 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         return Mth.clamp(s * s / 0.454, 0.2, 1.2);
     }
 
+    /** 주인을 밀치지도, 주인에게 밀리지도 않는다. */
+    @Override
+    public void push(Entity e) {
+        if (!this.isMine(e)) super.push(e);
+    }
+
+    @Override
+    protected void doPush(Entity e) {
+        if (!this.isMine(e)) super.doPush(e);
+    }
+
+    private boolean isMine(Entity e) {
+        return this.isTame() && e instanceof LivingEntity l && this.isOwnedBy(l);
+    }
+
+    /** 주인이 블록·양동이·연장을 들고 있으면 조준이 우투리를 지나 뒤의 블록에 닿는다 (주인 화면에서만). 콩·빈손·끈·이름표는 그대로 우투리에 닿는다. */
+    @Override
+    public boolean isPickable() {
+        if (this.level().isClientSide() && this.isTame() && this.getOwner() instanceof Player p && p.isLocalPlayer()) {
+            ItemStack s = p.getMainHandItem();
+            if (!GiveSpaceGoal.calling(p) && (s.getItem() instanceof net.minecraft.world.item.BlockItem || s.getItem() instanceof net.minecraft.world.item.BucketItem
+                    || s.is(net.minecraft.tags.ItemTags.PICKAXES) || s.is(net.minecraft.tags.ItemTags.SHOVELS) || s.is(net.minecraft.tags.ItemTags.HOES))) return false;
+        }
+        return super.isPickable();
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
+        this.blocksBuilding = !this.isTame();   // 길들인 우투리가 서 있는 칸에도 블록을 놓을 수 있다
         this.slowRegen();
         if (!(this.level() instanceof ServerLevel level) || !this.isTame()) return;
         this.shootBow(level);
@@ -463,6 +491,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         // 같은 편(다른 우투리·같은 주인의 펫·켈피)에게서 받는 피해는 무시한다: 맞고 서로 반격하며 싸우는 것을 막는다
         Entity by = source.getEntity();
         if (by != null && by != this.getOwner() && this.isFriendly(by)) return false;
+        if (this.isTame() && source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)) return false;   // 주인이 놓은 블록에 끼어도 다치지 않는다
         if (this.isDragon()) {   // 용마 우투리: 떨어져도 다치지 않고, 받는 피해 20% 감소
             if (source.is(DamageTypeTags.IS_FALL)) return false;
             amount *= 0.8f;
