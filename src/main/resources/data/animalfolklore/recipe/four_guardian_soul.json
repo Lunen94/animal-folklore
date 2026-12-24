@@ -1,12 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:vermilion_soul",
-    "animalfolklore:black_tortoise_soul",
-    "animalfolklore:white_tiger_soul",
-    "animalfolklore:azure_dragon_soul"
+  "pattern": [
+    " N ",
+    "W E",
+    " S "
   ],
+  "key": {
+    "N": "animalfolklore:black_tortoise_soul",
+    "E": "animalfolklore:azure_dragon_soul",
+    "S": "animalfolklore:vermilion_soul",
+    "W": "animalfolklore:white_tiger_soul"
+  },
   "result": {
     "id": "animalfolklore:four_guardian_soul",
     "count": 1

@@ -1,13 +1,18 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:wild_ginseng",
-    "animalfolklore:peach_of_immortality",
-    "minecraft:honey_bottle",
-    "minecraft:golden_apple",
-    "animalfolklore:phoenix_feather"
+  "pattern": [
+    " F ",
+    "GBP",
+    " A "
   ],
+  "key": {
+    "F": "animalfolklore:phoenix_feather",
+    "G": "animalfolklore:wild_ginseng",
+    "B": "minecraft:honey_bottle",
+    "P": "animalfolklore:peach_of_immortality",
+    "A": "minecraft:golden_apple"
+  },
   "result": {
     "count": 1,
     "id": "animalfolklore:elixir_of_life"

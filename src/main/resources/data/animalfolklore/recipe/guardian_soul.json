@@ -1,12 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:bifang_white_beak",
-    "animalfolklore:luwu_claw",
-    "animalfolklore:earth_turtle_heart",
-    "animalfolklore:raiju_thunder_orb"
+  "pattern": [
+    " N ",
+    "W E",
+    " S "
   ],
+  "key": {
+    "N": "animalfolklore:earth_turtle_heart",
+    "E": "animalfolklore:raiju_thunder_orb",
+    "S": "animalfolklore:bifang_white_beak",
+    "W": "animalfolklore:luwu_claw"
+  },
   "result": {
     "id": "animalfolklore:guardian_soul",
     "count": 1

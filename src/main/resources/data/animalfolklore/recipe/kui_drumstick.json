@@ -1,10 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:kui_bone",
-    "minecraft:stick"
+  "pattern": [
+    "K",
+    "|"
   ],
+  "key": {
+    "K": "animalfolklore:kui_bone",
+    "|": "minecraft:stick"
+  },
   "result": {
     "id": "animalfolklore:kui_drumstick",
     "count": 1

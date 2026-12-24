@@ -1,17 +1,16 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:black_pearl",
-    "animalfolklore:black_pearl",
-    "animalfolklore:black_pearl",
-    "animalfolklore:black_pearl",
-    "animalfolklore:black_pearl",
-    "animalfolklore:ghoul_hide",
-    "animalfolklore:ghoul_hide",
-    "minecraft:rotten_flesh",
-    "minecraft:rotten_flesh"
+  "pattern": [
+    "GPG",
+    "PPP",
+    "RPR"
   ],
+  "key": {
+    "P": "animalfolklore:black_pearl",
+    "G": "animalfolklore:ghoul_hide",
+    "R": "minecraft:rotten_flesh"
+  },
   "result": {
     "id": "animalfolklore:sin_orb",
     "count": 1

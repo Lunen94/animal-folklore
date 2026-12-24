@@ -1,12 +1,16 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "animalfolklore:qalupalik_nail",
-    "animalfolklore:qalupalik_nail",
-    "animalfolklore:upir_blood",
-    "minecraft:stick"
+  "pattern": [
+    "  N",
+    " N ",
+    "|B "
   ],
+  "key": {
+    "N": "animalfolklore:qalupalik_nail",
+    "B": "animalfolklore:upir_blood",
+    "|": "minecraft:stick"
+  },
   "result": {
     "id": "animalfolklore:qalupalik_nail_sword",
     "count": 1

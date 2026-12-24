@@ -1,12 +1,15 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:kui_hide",
-    "animalfolklore:kui_hide",
-    "#minecraft:planks",
-    "#minecraft:planks"
+  "pattern": [
+    " H ",
+    "P P",
+    " H "
   ],
+  "key": {
+    "H": "animalfolklore:kui_hide",
+    "P": "#minecraft:planks"
+  },
   "result": {
     "id": "animalfolklore:kui_drum",
     "count": 1

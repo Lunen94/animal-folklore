@@ -1,0 +1,41 @@
+"""조합 모양: 완성품처럼 보이게 놓는다 (사용자 요청 2026-12-24). 다른 생성기를 돌린 뒤 마지막에 돌린다. 재료 수가 원래와 다르면 멈춘다."""
+import json, collections
+D = "src/main/resources/data/animalfolklore/recipe/"; a = "animalfolklore:"; m = "minecraft:"
+SHAPES = {
+ # 구슬 머리에서 날이 옆으로 뻗고 자루가 내려온다 (사용자가 정한 모양)
+ "reaper_scythe": (["ODD", "RS ", "R  "], {"O": a+"sin_orb", "D": m+"diamond", "R": a+"saja_register", "S": a+"bloody_sickle"}),
+ # 흰 털 옷자락, 가운데 붉은 여밈, 옆구리 가죽
+ "crimson_white_fur_coat": (["FBF", "LBL", "FBF"], {"F": a+"jangsanbeom_fur", "B": a+"upir_blood", "L": m+"leather"}),
+ # 검은 진주가 모인 둥근 구슬
+ "sin_orb": (["GPG", "PPP", "RPR"], {"P": a+"black_pearl", "G": a+"ghoul_hide", "R": m+"rotten_flesh"}),
+ # 왕관과 송곳니를 금으로 잇는 사슬
+ "loki_bond": (["C  ", " G ", "  F"], {"C": a+"hel_crown", "G": m+"gold_ingot", "F": a+"fenrir_fang"}),
+ # 네 방위: 위 북(현무), 오른쪽 동(청룡), 아래 남(주작), 왼쪽 서(백호)
+ "four_guardian_soul": ([" N ", "W E", " S "], {"N": a+"black_tortoise_soul", "E": a+"azure_dragon_soul", "S": a+"vermilion_soul", "W": a+"white_tiger_soul"}),
+ "guardian_soul": ([" N ", "W E", " S "], {"N": a+"earth_turtle_heart", "E": a+"raiju_thunder_orb", "S": a+"bifang_white_beak", "W": a+"luwu_claw"}),
+ "lesser_four_soul": ([" N ", "W E", " S "], {"N": a+"ink_silk", "E": a+"sky_feather", "S": a+"heat_scale", "W": a+"bristle_white_fur"}),
+ # 독낭 하나를 독 여덟이 둘러싼 항아리
+ "full_gu": (["VVV", "VGV", "VVV"], {"V": "#"+a+"gu_venoms", "G": a+"gu_venom_sac"}),
+ "cursed_claw_blade": (["C", "C", "S"], {"C": a+"jiangshi_claw", "S": m+"iron_sword"}),
+ "qalupalik_nail_sword": (["  N", " N ", "|B "], {"N": a+"qalupalik_nail", "B": a+"upir_blood", "|": m+"stick"}),
+ # 위아래 가죽, 양옆 나무 울림통
+ "kui_drum": ([" H ", "P P", " H "], {"H": a+"kui_hide", "P": "#"+m+"planks"}),
+ "kui_drumstick": (["K", "|"], {"K": a+"kui_bone", "|": m+"stick"}),
+ # 끈에 매단 토끼발 양옆으로 뿔
+ "lucky_antler_charm": ([" S ", "AFA"], {"S": m+"string", "A": a+"jackalope_antler", "F": m+"rabbit_foot"}),
+ "fungal_hat": (["FKC", "BSR", "S S"], {"K": a+"borovik_cap", "S": a+"milk_cap_sap", "F": a+"fly_agaric_cap", "C": a+"chanterelle", "B": m+"brown_mushroom", "R": m+"red_mushroom"}),
+ "elixir_of_life": ([" F ", "GBP", " A "], {"F": a+"phoenix_feather", "G": a+"wild_ginseng", "B": m+"honey_bottle", "P": a+"peach_of_immortality", "A": m+"golden_apple"}),
+ # 굽이치는 끈
+ "gleipnir_fragment": (["KHO", " T ", "FCS"], {"K": a+"skoll_fur", "H": a+"hati_fur", "O": a+"ovinnik_fur", "T": m+"string", "F": m+"feather", "C": m+"cod", "S": m+"stone"}),
+ # 갈라진 뿌리
+ "gnawed_root": (["C W", " B ", "J S"], {"C": m+"crimson_stem", "W": m+"warped_stem", "B": m+"bone_block", "J": a+"jormungandr_scale", "S": a+"surtr_shard"}),
+ "sleipnir_rune_barding": ([" R ", "SAS"], {"R": a+"return_rune", "S": a+"nidhogg_scale", "A": m+"diamond_horse_armor"}),
+}
+for n, (pat, key) in SHAPES.items():
+    d = json.load(open(D+n+".json"))
+    want = collections.Counter(d["ingredients"]) if "ingredients" in d else collections.Counter(d["key"][c] for c in "".join(d["pattern"]) if c != " ")
+    have = collections.Counter(key[c] for c in "".join(pat) if c != " ")
+    assert want == have, (n, want - have, have - want)
+    out = {"type": "minecraft:crafting_shaped", "category": d.get("category", "misc"), "pattern": pat, "key": key, "result": d["result"]}
+    open(D+n+".json", "w").write(json.dumps(out, indent=2, ensure_ascii=False)+"\n")
+print(len(SHAPES))

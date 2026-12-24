@@ -1,17 +1,16 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "ingredients": [
-    "animalfolklore:jangsanbeom_fur",
-    "animalfolklore:jangsanbeom_fur",
-    "animalfolklore:jangsanbeom_fur",
-    "animalfolklore:jangsanbeom_fur",
-    "animalfolklore:upir_blood",
-    "animalfolklore:upir_blood",
-    "animalfolklore:upir_blood",
-    "minecraft:leather",
-    "minecraft:leather"
+  "pattern": [
+    "FBF",
+    "LBL",
+    "FBF"
   ],
+  "key": {
+    "F": "animalfolklore:jangsanbeom_fur",
+    "B": "animalfolklore:upir_blood",
+    "L": "minecraft:leather"
+  },
   "result": {
     "id": "animalfolklore:crimson_white_fur_coat",
     "count": 1

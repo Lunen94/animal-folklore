@@ -1,14 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:sin_orb",
-    "animalfolklore:bloody_sickle",
-    "animalfolklore:saja_register",
-    "animalfolklore:saja_register",
-    "minecraft:diamond",
-    "minecraft:diamond"
+  "pattern": [
+    "ODD",
+    "RS ",
+    "R  "
   ],
+  "key": {
+    "O": "animalfolklore:sin_orb",
+    "D": "minecraft:diamond",
+    "R": "animalfolklore:saja_register",
+    "S": "animalfolklore:bloody_sickle"
+  },
   "result": {
     "id": "animalfolklore:reaper_scythe",
     "count": 1

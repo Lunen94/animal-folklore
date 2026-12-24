@@ -1,11 +1,16 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "animalfolklore:fenrir_fang",
-    "animalfolklore:hel_crown",
-    "minecraft:gold_ingot"
+  "pattern": [
+    "C  ",
+    " G ",
+    "  F"
   ],
+  "key": {
+    "C": "animalfolklore:hel_crown",
+    "G": "minecraft:gold_ingot",
+    "F": "animalfolklore:fenrir_fang"
+  },
   "result": {
     "id": "animalfolklore:loki_bond",
     "count": 1
