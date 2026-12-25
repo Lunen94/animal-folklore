@@ -19,6 +19,21 @@ public class TooltipItem extends Item {
         this.lines = lines;
     }
 
+    /** 마법 무기에는 약탈도 붙는다 (마법으로 잡아도 듣는다). 나머지는 마법부여의 아이템 태그대로. */
+    private static boolean loots(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> e) {
+        return e.is(net.minecraft.world.item.enchantment.Enchantments.LOOTING) && stack.is(com.example.animalfolklore.gear.GearRegistry.MAGIC_WEAPON);
+    }
+
+    @Override
+    public boolean supportsEnchantment(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> e) {
+        return loots(stack, e) || super.supportsEnchantment(stack, e);
+    }
+
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> e) {
+        return loots(stack, e) || super.isPrimaryItemFor(stack, e);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {

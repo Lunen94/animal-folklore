@@ -4,6 +4,11 @@
     "#minecraft:swords",
     "#minecraft:enchantable/bow",
     "animalfolklore:frozen_war_mace",
-    "animalfolklore:gungnir"
+    "animalfolklore:gungnir",
+    "animalfolklore:mjolnir",
+    "animalfolklore:reaper_scythe",
+    "animalfolklore:qilin_staff",
+    "animalfolklore:azure_dragon_staff",
+    "animalfolklore:thunder_orb_wand"
   ]
 }

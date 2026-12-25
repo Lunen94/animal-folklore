@@ -83,7 +83,7 @@ def main():
     lang_ko[f"entity.{NS}.qilin_bolt"] = "기린의 기운"; lang_en[f"entity.{NS}.qilin_bolt"] = "Qilin Energy"
     lang_ko[f"entity.{NS}.qilin_spirit"] = "기린의 영혼"; lang_en[f"entity.{NS}.qilin_spirit"] = "Qilin Spirit"
     melee = [f"{NS}:{w}" for w in WEAPONS if w != "vermilion_bow"]
-    tag_add(os.path.join(D, "minecraft/tags/item/swords.json"), melee)
+    tag_add(os.path.join(D, "minecraft/tags/item/swords.json"), [m for m in melee if not m.endswith("_staff")])   # 지팡이는 animalfolklore:enchantable/magic_weapon
     tag_add(os.path.join(D, "minecraft/tags/item/enchantable/bow.json"), [f"{NS}:vermilion_bow"])
     tag_add(os.path.join(D, "minecraft/tags/item/enchantable/durability.json"), [f"{NS}:vermilion_bow"])
     for code, extra in (("ko_kr", lang_ko), ("en_us", lang_en)):

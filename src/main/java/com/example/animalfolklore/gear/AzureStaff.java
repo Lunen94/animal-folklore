@@ -91,7 +91,7 @@ public final class AzureStaff {
         List<Entity> hit = level.getEntities(p, new AABB(at, at).inflate(STRIKE_RADIUS, STRIKE_RADIUS + 1.0, STRIKE_RADIUS), e -> foe(e, p));
         for (Entity e : hit) {
             if (e.position().distanceTo(at) > STRIKE_RADIUS + 0.5 + e.getBbWidth() / 2) continue;
-            e.hurtServer(level, DamageRules.source(level, DamageRules.AZURE_LIGHTNING, p, p), damage + (e instanceof net.minecraft.world.entity.LivingEntity le ? DamageRules.enchantBonus(level, p.getMainHandItem(), le) : 0.0f) * damage / STRIKE_DAMAGE);
+            e.hurtServer(level, DamageRules.source(level, DamageRules.AZURE_LIGHTNING, p, p), damage);
         }
         burst(level, at.add(0, 0.7, 0), p.getRandom());
         level.playSound(null, at.x, at.y, at.z, com.example.animalfolklore.registry.ModSounds.AZURE_STAFF_ZAP.get(), SoundSource.PLAYERS, 0.8f, 0.92f + p.getRandom().nextFloat() * 0.16f);

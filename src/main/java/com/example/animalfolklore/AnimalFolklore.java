@@ -47,6 +47,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.wfolk.WfolkRegistry.init(modEventBus);         // 세계 설화 일반급 15종 (신규 구상 2묶음)
         com.example.animalfolklore.norse.dvergr.DvergrRegistry.init(modEventBus);   // 드베르그 마을 · 파프니르 · 오리할콘·아다만타이트
         com.example.animalfolklore.norse.NorseRegistry.init(modEventBus);         // 네더 북유럽 라인 (신규 구상 4장)
+        modEventBus.addListener(com.example.animalfolklore.gear.GearRegistry::onModifyComponents);   // 장비 전부 마법 부여대에서 마법부여
         modEventBus.addListener(com.example.animalfolklore.compat.FarmingFoodBalance::onModifyComponents);   // 농작물 모드가 있으면 음식 허기 절반
         com.example.animalfolklore.kelite.KeliteRegistry.init(modEventBus);       // 신규 엘리트 (신규 구상 2장)
         com.example.animalfolklore.uelite.UeliteRegistry.init(modEventBus);       // 신규 상급 엘리트 (신규 구상 3장)

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:divine_bane"
+    "animalfolklore:divine_bane",
+    "animalfolklore:magic_amplify"
   ]
 }

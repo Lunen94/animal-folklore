@@ -144,6 +144,49 @@ public final class GearRegistry {
     // ---- 마법부여 ----
     public static final ResourceKey<Enchantment> DIVINE_BANE = ResourceKey.create(Registries.ENCHANTMENT, AnimalFolklore.id("divine_bane"));
     public static final ResourceKey<Enchantment> ARMOR_PIERCE = ResourceKey.create(Registries.ENCHANTMENT, AnimalFolklore.id("armor_pierce"));
+    /** 마력 증폭: 마법 무기의 마법·불꽃 피해를 단계마다 6% 올린다. 날카로움 자리이며 신수 사냥과 함께 붙지 않는다 (사용자 요청 2026-12-25). */
+    public static final ResourceKey<Enchantment> MAGIC_AMPLIFY = ResourceKey.create(Registries.ENCHANTMENT, AnimalFolklore.id("magic_amplify"));
+    /** 직접 때리지 않고 마법으로만 공격하는 무기: 기린 지팡이·청룡 스테프·번개구슬 완드·불깃 부채. */
+    public static final TagKey<net.minecraft.world.item.Item> MAGIC_WEAPON = TagKey.create(Registries.ITEM, AnimalFolklore.id("enchantable/magic_weapon"));
+
+    /** 마법부여 값이 없는 이 모드의 장비(내구도가 있거나 머리·몸에 입는 것)에 값을 준다: 마법 부여대에 올릴 수 있다. */
+    public static void onModifyComponents(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent event) {
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (!AnimalFolklore.MODID.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getNamespace())) continue;
+            if (!gear(item) || item.components().has(DataComponents.ENCHANTABLE)) continue;
+            event.modify(item, b -> b.set(DataComponents.ENCHANTABLE, new net.minecraft.world.item.enchantment.Enchantable(15)));
+        }
+    }
+
+    /** 마법부여할 장비인가. 장신구(Curios)와 탈것의 마갑은 내구도도 붙일 마법부여도 없어 뺀다. */
+    static boolean gear(net.minecraft.world.item.Item item) {
+        if (item.components().has(DataComponents.MAX_DAMAGE)) return true;
+        Equippable e = item.components().get(DataComponents.EQUIPPABLE);
+        return e != null && e.slot().getType() == net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR;
+    }
+
+    // ---- 개발용 (CI 서버 시험) ----
+    public static void selfTest(net.minecraft.server.level.ServerLevel level) {
+        var all = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var table = all.getOrThrow(net.minecraft.tags.EnchantmentTags.IN_ENCHANTING_TABLE);
+        int n = 0, bad = 0;
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            if (!AnimalFolklore.MODID.equals(id.getNamespace()) || !gear(item)) continue;
+            ItemStack s = item.getDefaultInstance();
+            n++;
+            StringBuilder out = new StringBuilder();
+            int k = 0;
+            for (var e : table) if (s.isPrimaryItemFor(e)) { k++; out.append(' ').append(e.getKey().identifier().getPath()); }
+            int rolled = 0;
+            for (int i = 0; i < 20; i++) if (!net.minecraft.world.item.enchantment.EnchantmentHelper.selectEnchantment(level.getRandom(), s, 30, table.stream()).isEmpty()) rolled++;
+            boolean ok = s.isEnchantable() && k > 0 && rolled == 20;
+            if (!ok) bad++;
+            System.out.println("SMOKE table " + (ok ? "ok " : "BAD ") + id.getPath() + " rolled " + rolled + "/20:" + out);
+        }
+        System.out.println("SMOKE table total " + n + " bad " + bad);
+        DamageRules.selfTest(level);
+    }
 
     private static DeferredItem<TooltipItem> piece(String name, ArmorMaterial m, ArmorType type, boolean winged, Rarity rarity) {
         return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, winged || type == ArmorType.BOOTS ? 2 : 1), p -> {

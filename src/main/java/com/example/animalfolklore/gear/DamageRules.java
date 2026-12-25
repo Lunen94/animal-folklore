@@ -306,6 +306,46 @@ public final class DamageRules {
         return n;
     }
 
+    /** 마력 증폭 한 단계가 올리는 비율. */
+    public static final float AMPLIFY = 0.06f;
+    private static final float FAN_DAMAGE = 5.0f;   // 부채 불꽃 한 발
+
+    /** 들고 있는 마법 무기 (오른손 먼저, 없으면 왼손). 둘 다 아니면 오른손에 든 것. */
+    private static ItemStack magicWeapon(Player p) {
+        return !p.getMainHandItem().is(GearRegistry.MAGIC_WEAPON) && p.getOffhandItem().is(GearRegistry.MAGIC_WEAPON) ? p.getOffhandItem() : p.getMainHandItem();
+    }
+
+    /** 마법 무기의 마법부여: 마력 증폭은 단계마다 6%, 신수 사냥(과 전에 붙인 날카로움)은 좌클릭 피해 base 에 견준 만큼 더한다. */
+    private static float enchantMagic(ServerLevel level, ItemStack weapon, LivingEntity victim, float amount, float base) {
+        if (!weapon.is(GearRegistry.MAGIC_WEAPON)) return amount;
+        return amount * (1.0f + AMPLIFY * level(level, weapon, GearRegistry.MAGIC_AMPLIFY)) + enchantBonus(level, weapon, victim) * Math.min(1.0f, amount / base);
+    }
+
+    // ---- 개발용 (CI 서버 시험): 마력 증폭이 네 무기의 피해에 듣는가 ----
+    static void selfTest(ServerLevel level) {
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        ItemStack held = p.getMainHandItem();
+        var book = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        record Case(ItemStack weapon, ResourceKey<DamageType> type, float amount) {}
+        for (Case c : java.util.List.of(new Case(BeastGear.QILIN_STAFF.get().getDefaultInstance(), QILIN_ENERGY, 22), new Case(BeastGear.AZURE_DRAGON_STAFF.get().getDefaultInstance(), AZURE_LIGHTNING, 9),
+                new Case(SkyRegistry.THUNDER_WAND.get().getDefaultInstance(), SkyRegistry.THUNDER_ORB_DAMAGE, 6), new Case(GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), GuardianLineRegistry.FAN_VORTEX, 4))) {
+            StringBuilder out = new StringBuilder("SMOKE amplify " + c.weapon().getItem());
+            for (int lv : new int[]{0, 1, 5}) {
+                ItemStack w = c.weapon().copy();
+                if (lv > 0) w.enchant(book.getOrThrow(GearRegistry.MAGIC_AMPLIFY), lv);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, w);
+                var g = EntityType.IRON_GOLEM.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                g.setPos(40.5, 210, 40.5);
+                float before = g.getHealth();
+                g.hurtServer(level, source(level, c.type(), p, p), c.amount());
+                out.append(" ").append(lv).append(":").append(String.format("%.2f", before - g.getHealth()));
+                g.discard();
+            }
+            System.out.println(out);
+        }
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+    }
+
     /** 이 장신구가 올리는 속성. */
     private static float accessoryPower(Player p, Element e) {
         boolean on = switch (e) {
@@ -345,6 +385,8 @@ public final class DamageRules {
         if (amount <= 0.0f || source.is(TRUE_DAMAGE) || source.is(GUNGNIR_THROW)) return;
         LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
         Element element = ElementCycle.of(source);
+        boolean fan = source.is(GuardianLineRegistry.FAN_VORTEX) || source.getDirectEntity() instanceof com.example.animalfolklore.craft.FanFireball;
+        if (fan && by instanceof Player p) amount = enchantMagic(level, magicWeapon(p), victim, amount, FAN_DAMAGE);
         if (element != null) {   // 화염·냉기·번개 …: 속성 피해
             float left = elemental(level, victim, by, element, amount);
             if (left <= 0.0f) event.setCanceled(true);
@@ -354,7 +396,7 @@ public final class DamageRules {
         boolean magic = source.is(MAGIC);
         boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE);
         ItemStack weapon = source.getWeaponItem();
-        if ((weapon == null || weapon.isEmpty()) && by instanceof Player && staff) weapon = by.getMainHandItem();
+        if ((weapon == null || weapon.isEmpty()) && by instanceof Player p && staff) weapon = magicWeapon(p);
         if (weapon != null && weapon.isEmpty()) weapon = null;
 
         // 갑옷 꿰뚫기: 상대 방어력·마법 방어가 줄여 주는 몫을 단계마다 3% 무시 (X = 30%)
@@ -377,6 +419,7 @@ public final class DamageRules {
             }
         }
 
+        if (staff && by instanceof Player && weapon != null && infusion(weapon) != null) amount = enchantMagic(level, weapon, victim, amount, infusion(weapon).base());
         if (magic) {
             amount *= 1.0f - magicDefense(victim) * keep;
         } else if (source.is(BleedingEffect.BLEEDING_DAMAGE)) {

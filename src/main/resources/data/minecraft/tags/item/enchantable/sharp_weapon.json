@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "animalfolklore:frozen_war_mace",
-    "animalfolklore:gungnir"
+    "animalfolklore:gungnir",
+    "animalfolklore:mjolnir",
+    "animalfolklore:reaper_scythe"
   ]
 }
