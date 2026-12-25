@@ -152,16 +152,46 @@ def halo_icon():
 
 
 def halo_texture():
-    T = Img(32, 16, 7104)
-    for ox in (0, 16):
-        for x in range(16):
-            for y in range(16):
-                d = math.hypot(x - 7.5, y - 7.5)
-                if d <= 6.4:
-                    T.px(ox + x, y, mix((255, 253, 240), (255, 214, 110), (d / 6.4) ** 2.0))
-                elif d <= 7.9:
-                    T.px(ox + x, y, mix((255, 206, 90), (240, 168, 50), (d - 6.4) / 1.5))
-    T.save("entity", "worn", "cheonsang_halo.png")
+    """광배의 빛 (HaloEffect): 256×256 에 128칸 넷 — 후광 · 빛살 · 고리 · 빛가루. 가장자리가 모두 부드럽게 사라진다."""
+    import numpy as np
+    from PIL import Image
+    n = 128
+    y, x = np.mgrid[0:n, 0:n]
+    x = (x - (n - 1) / 2) / (n / 2); y = (y - (n - 1) / 2) / (n / 2)
+    r = np.hypot(x, y); th = np.arctan2(y, x)
+    edge = np.clip((0.97 - r) / 0.25, 0, 1)                                   # 칸 끝에서는 반드시 0
+    glow = (0.62 * np.exp(-(r / 0.30) ** 2) + 0.42 * np.exp(-(r / 0.55) ** 2)) * edge
+    rays = np.zeros_like(r)
+    for i in range(24):
+        long = i % 2 == 0
+        d = np.angle(np.exp(1j * (th - i * math.pi / 12)))
+        reach = (0.95, 0.80)[(i // 2) % 2] if long else 0.62
+        width = (0.050 if long else 0.034) * np.clip(1.15 - r / reach, 0.05, 1)   # 끝으로 갈수록 가늘게
+        body = np.exp(-((d * r) / width) ** 2) * (np.abs(d) < 0.6)
+        rays = np.maximum(rays, body * np.clip((r - 0.24) / 0.16, 0, 1) * np.clip((reach - r) / (reach * 0.6), 0, 1) * (0.95 if long else 0.7))
+    ring = (0.95 * np.exp(-((r - 0.52) / 0.016) ** 2) + 0.32 * np.exp(-((r - 0.52) / 0.06) ** 2)) * (0.72 + 0.28 * np.cos(3 * th))
+    ring += 0.5 * np.exp(-((r - 0.62) / 0.009) ** 2) * np.clip(np.cos(12 * th) * 2, 0, 1)      # 바깥의 끊어진 가는 고리
+    for i in range(8):                                                        # 고리 위 여덟 빛구슬
+        a = i * math.pi / 4
+        ring = np.maximum(ring, np.exp(-((x - 0.52 * math.cos(a)) ** 2 + (y - 0.52 * math.sin(a)) ** 2) / 0.032 ** 2))
+    spark = (np.exp(-(r / 0.13) ** 2) + 0.35 * np.exp(-(r / 0.36) ** 2)) * edge
+    cross = np.exp(-np.abs(x) / 0.035) * np.exp(-np.abs(y) / 0.26) + np.exp(-np.abs(y) / 0.035) * np.exp(-np.abs(x) / 0.26)
+    spark = np.maximum(spark, cross * edge)
+    out = np.zeros((2 * n, 2 * n, 4), np.uint8)
+    white, gold, amber = np.array((255, 252, 232.)), np.array((255, 214, 104.)), np.array((255, 164, 48.))
+    for k, img in enumerate((glow, rays, ring, spark)):
+        img = np.clip(img, 0, 1)[..., None]
+        if k == 0:                                                            # 가운데는 희고 밖으로 갈수록 금빛, 주황
+            t = np.clip(r / 0.75, 0, 1)[..., None]
+            rgb = np.where(t < 0.5, white + (gold - white) * t * 2, gold + (amber - gold) * (t * 2 - 1))
+        elif k == 3:
+            rgb = np.full(img.shape[:2] + (3,), 255.0)                        # 금·은은 그릴 때 물들인다
+        else:
+            rgb = gold + (white - gold) * img ** 1.5
+        oy, ox = (k // 2) * n, (k % 2) * n
+        out[oy:oy + n, ox:ox + n, :3] = rgb
+        out[oy:oy + n, ox:ox + n, 3] = (img[..., 0] * 255).astype(np.uint8)
+    Image.fromarray(out).save(os.path.join(A, "textures", "entity", "worn", "cheonsang_halo.png"))
 
 
 def troll_sword_icon():
