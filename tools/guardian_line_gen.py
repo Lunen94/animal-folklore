@@ -712,7 +712,7 @@ def tags():
     tag("minecraft/tags/item/swords.json", [af(n) for n in ("hellfire_spear", "black_silk_whip", "amarok_claw_gloves", "luwu_claw_battleaxe")])
     tag("minecraft/tags/item/enchantable/durability.json", [af("bifang_flame_fan")])
     tag("minecraft/tags/damage_type/bypasses_cooldown.json", [af("amarok_claw_slash"), af("bifang_fan_vortex")])
-    tag("minecraft/tags/damage_type/is_fire.json", [af("bifang_fan_vortex")])
+    tag(f"{NS}/tags/damage_type/magic.json", [af("bifang_fan_flame"), af("bifang_fan_vortex")])   # 마법 + 불 (DamageRules)
     wjson(os.path.join(D, NS, "damage_type", "amarok_claw_slash.json"), {"message_id": "animalfolklore.amarok_claw_slash", "scaling": "never", "exhaustion": 0.1})
     wjson(os.path.join(D, NS, "damage_type", "bifang_fan_vortex.json"), {"message_id": "animalfolklore.bifang_fan_vortex", "scaling": "never", "exhaustion": 0.1, "effects": "burning"})
 
@@ -760,8 +760,8 @@ LANG = {
     "tooltip.animalfolklore.hellfire_spear.0": ("찌르면 5초 동안 불이 붙는다 · 휘두르면 창끝에서 불꽃이 튄다", "Sets foes ablaze for 5s · sparks fly from the tip when swung"),
     "tooltip.animalfolklore.hellfire_spear.1": ("사거리 +1블록", "+1 block reach"),
     "item.animalfolklore.bifang_flame_fan": ("필방의 불깃 부채", "Bifang Flame Fan"),
-    "tooltip.animalfolklore.bifang_flame_fan.0": ("좌클릭: 바라보는 쪽으로 불꽃을 날린다 (16블록)", "Left-click: hurl a flame where you look (16 blocks)"),
-    "tooltip.animalfolklore.bifang_flame_fan.1": ("우클릭: 불꽃 소용돌이가 7블록 나아가 2초 머문다 (1초마다 불 피해 4 + 불, 8초마다)", "Right-click: a fire whirl travels 7 blocks and lingers 2s (4 fire damage per second, every 8s)"),
+    "tooltip.animalfolklore.bifang_flame_fan.0": ("좌클릭: 바라보는 쪽으로 불꽃을 날린다 (16블록, 마법 4 + 불 6)", "Left-click: hurl a flame where you look (16 blocks, 4 magic + 6 fire damage)"),
+    "tooltip.animalfolklore.bifang_flame_fan.1": ("우클릭: 불꽃 소용돌이가 7블록 나아가 2초 머문다 (1초마다 마법 2 + 불 4, 10초마다)", "Right-click: a fire whirl travels 7 blocks and lingers 2s (2 magic + 4 fire damage per second, every 10s)"),
     "tooltip.animalfolklore.bifang_flame_fan.2": ("필방의 불깃으로 고친다", "Repair with Bifang Flame Feathers"),
     "item.animalfolklore.black_silk_whip": ("검은 비단 채찍", "Black Silk Whip"),
     "tooltip.animalfolklore.black_silk_whip.0": ("맞으면 실명 3초 · 느려짐 5초", "Blinds for 3s and slows for 5s"),

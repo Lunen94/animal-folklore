@@ -308,7 +308,20 @@ public final class DamageRules {
 
     /** 마력 증폭 한 단계가 올리는 비율. */
     public static final float AMPLIFY = 0.06f;
-    private static final float FAN_DAMAGE = 5.0f;   // 부채 불꽃 한 발
+    /** 필방의 불깃 부채: 불꽃은 마법 4 + 불 6, 소용돌이는 한 번에 마법 2 + 불 4 (사용자 결정 2026-12-26). */
+    private static final Infusion FAN_FLAME = new Infusion(Element.FIRE, 6.0f, com.example.animalfolklore.craft.FanFireball.DAMAGE),
+            FAN_VORTEX = new Infusion(Element.FIRE, 4.0f, com.example.animalfolklore.craft.GuardianLineEvents.VORTEX_DAMAGE);
+
+    /** 이 피해가 부채의 것이면 거기 덧붙는 불 피해. */
+    private static @Nullable Infusion fan(DamageSource source) {
+        return source.is(GuardianLineRegistry.FAN_FLAME) ? FAN_FLAME : source.is(GuardianLineRegistry.FAN_VORTEX) ? FAN_VORTEX : null;
+    }
+
+    /** 불꽃이 날아가는 사이 손을 바꿔도 부채의 피해로 센다 (부채를 아예 안 들었으면 마법부여 없는 부채). */
+    private static ItemStack fanOf(Player p) {
+        var item = GuardianLineRegistry.BIFANG_FAN.get();
+        return p.getMainHandItem().is(item) ? p.getMainHandItem() : p.getOffhandItem().is(item) ? p.getOffhandItem() : item.getDefaultInstance();
+    }
 
     /** 들고 있는 마법 무기 (오른손 먼저, 없으면 왼손). 둘 다 아니면 오른손에 든 것. */
     private static ItemStack magicWeapon(Player p) {
@@ -328,8 +341,9 @@ public final class DamageRules {
         var book = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         record Case(ItemStack weapon, ResourceKey<DamageType> type, float amount) {}
         for (Case c : java.util.List.of(new Case(BeastGear.QILIN_STAFF.get().getDefaultInstance(), QILIN_ENERGY, 22), new Case(BeastGear.AZURE_DRAGON_STAFF.get().getDefaultInstance(), AZURE_LIGHTNING, 9),
-                new Case(SkyRegistry.THUNDER_WAND.get().getDefaultInstance(), SkyRegistry.THUNDER_ORB_DAMAGE, 6), new Case(GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), GuardianLineRegistry.FAN_VORTEX, 4))) {
-            StringBuilder out = new StringBuilder("SMOKE amplify " + c.weapon().getItem());
+                new Case(SkyRegistry.THUNDER_WAND.get().getDefaultInstance(), SkyRegistry.THUNDER_ORB_DAMAGE, 6), new Case(GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), GuardianLineRegistry.FAN_FLAME, 4),
+                new Case(GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), GuardianLineRegistry.FAN_VORTEX, 2))) {
+            StringBuilder out = new StringBuilder("SMOKE amplify " + c.weapon().getItem() + " " + c.type().identifier().getPath());
             for (int lv : new int[]{0, 1, 5}) {
                 ItemStack w = c.weapon().copy();
                 if (lv > 0) w.enchant(book.getOrThrow(GearRegistry.MAGIC_AMPLIFY), lv);
@@ -342,6 +356,24 @@ public final class DamageRules {
                 g.discard();
             }
             System.out.println(out);
+        }
+        // 부채 불꽃을 실제로 쏘아 맞힌다
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance());
+        for (var type : java.util.List.of(EntityType.IRON_GOLEM, EntityType.BLAZE, EntityType.HUSK)) {
+            var g = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            ((net.minecraft.world.entity.Mob) g).setNoAi(true);
+            g.setNoGravity(true);
+            if (type == EntityType.HUSK) g.setItemSlot(EquipmentSlot.CHEST, new ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
+            g.setPos(40.5, 210, 44.5);
+            level.addFreshEntity(g);
+            g.tick();
+            float before = g.getHealth();
+            var ball = new com.example.animalfolklore.craft.FanFireball(level, p, new net.minecraft.world.phys.Vec3(0, 0, 1), new net.minecraft.world.phys.Vec3(40.5, 211, 41.5));
+            level.addFreshEntity(ball);
+            for (int t = 0; t < 40 && ball.isAlive(); t++) ball.tick();
+            System.out.println("SMOKE fan flame hits " + EntityType.getKey(type) + String.format(" %.2f", before - g.getHealth()) + " burning " + g.isOnFire() + " armor " + g.getArmorValue());
+            g.discard();
+            ball.discard();
         }
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
     }
@@ -385,8 +417,6 @@ public final class DamageRules {
         if (amount <= 0.0f || source.is(TRUE_DAMAGE) || source.is(GUNGNIR_THROW)) return;
         LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
         Element element = ElementCycle.of(source);
-        boolean fan = source.is(GuardianLineRegistry.FAN_VORTEX) || source.getDirectEntity() instanceof com.example.animalfolklore.craft.FanFireball;
-        if (fan && by instanceof Player p) amount = enchantMagic(level, magicWeapon(p), victim, amount, FAN_DAMAGE);
         if (element != null) {   // 화염·냉기·번개 …: 속성 피해
             float left = elemental(level, victim, by, element, amount);
             if (left <= 0.0f) event.setCanceled(true);
@@ -394,9 +424,11 @@ public final class DamageRules {
             return;
         }
         boolean magic = source.is(MAGIC);
-        boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE);
+        Infusion fan = fan(source);
+        boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE) || fan != null;
         ItemStack weapon = source.getWeaponItem();
         if ((weapon == null || weapon.isEmpty()) && by instanceof Player p && staff) weapon = magicWeapon(p);
+        if (fan != null && by instanceof Player p) weapon = fanOf(p);
         if (weapon != null && weapon.isEmpty()) weapon = null;
 
         // 갑옷 꿰뚫기: 상대 방어력·마법 방어가 줄여 주는 몫을 단계마다 3% 무시 (X = 30%)
@@ -410,7 +442,7 @@ public final class DamageRules {
         boolean arrow = source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow;
         if (by != null && weapon != null && (melee || staff || arrow)) {
             float fixed = melee ? fixedDamage(weapon) : 0.0f;
-            Infusion in = infusion(weapon);
+            Infusion in = fan != null ? fan : infusion(weapon);
             if (in != null && (in.base() == 0.0f) != melee) in = null;   // 활로 때리기, 창을 든 채 쏜 화살 등은 뺀다
             if (fixed > 0.0f || in != null) {
                 float full = melee ? (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim) : in.base();
@@ -419,7 +451,8 @@ public final class DamageRules {
             }
         }
 
-        if (staff && by instanceof Player && weapon != null && infusion(weapon) != null) amount = enchantMagic(level, weapon, victim, amount, infusion(weapon).base());
+        Infusion own = fan != null || weapon == null ? fan : infusion(weapon);
+        if (staff && by instanceof Player && own != null) amount = enchantMagic(level, weapon, victim, amount, own.base());
         if (magic) {
             amount *= 1.0f - magicDefense(victim) * keep;
         } else if (source.is(BleedingEffect.BLEEDING_DAMAGE)) {
@@ -476,7 +509,7 @@ public final class DamageRules {
     /** 장비 설명 끝에 붙는 줄: 무기의 마법·고정·속성 피해, 방어구 속성치·마법 방어·독 저항. */
     public static void tooltip(ItemStack stack, Consumer<Component> out) {
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        int magic = "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : 0;
+        int magic = "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : "bifang_flame_fan".equals(p) ? 4 : 0;
         if (magic > 0) out.accept(Component.translatable("tooltip.animalfolklore.damage.magic", magic).withStyle(ChatFormatting.LIGHT_PURPLE));
         float fixed = fixedDamage(stack);
         if (fixed > 0.0f) out.accept(Component.translatable("tooltip.animalfolklore.damage.true", (int) fixed).withStyle(ChatFormatting.WHITE));
@@ -489,6 +522,7 @@ public final class DamageRules {
         };
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
         Infusion in = infusion(stack);
+        if (in == null && "bifang_flame_fan".equals(p)) in = FAN_FLAME;
         if (in == null && "frozen_war_mace".equals(p)) in = new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
         if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 4.0f, 0.0f);
         if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));

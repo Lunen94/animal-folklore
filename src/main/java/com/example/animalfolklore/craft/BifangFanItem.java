@@ -9,9 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** 필방의 불깃 부채: 좌클릭은 {@link GuardianLineEvents#fanShot}, 우클릭은 불꽃 소용돌이 (8초에 한 번). */
+/** 필방의 불깃 부채: 좌클릭은 {@link GuardianLineEvents#fanShot}, 우클릭은 불꽃 소용돌이 (10초에 한 번). */
 public class BifangFanItem extends TooltipItem {
-    public static final int VORTEX_COOLDOWN = 160;
+    public static final int VORTEX_COOLDOWN = 200;
 
     public BifangFanItem(Properties properties) {
         super(properties, "bifang_flame_fan", 3);

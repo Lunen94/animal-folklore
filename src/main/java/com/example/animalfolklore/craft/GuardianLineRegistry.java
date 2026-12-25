@@ -136,7 +136,9 @@ public final class GuardianLineRegistry {
 
     /** 아마로크 발톱 장갑의 두 번째 벰 (무적 시간 무시). */
     public static final ResourceKey<DamageType> CLAW_SLASH = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("amarok_claw_slash"));
-    /** 필방의 불깃 부채 소용돌이 (불 피해). */
+    /** 필방의 불깃 부채 불꽃 (마법 4, 불 6 은 DamageRules 가 더한다. 사용자 결정 2026-12-26). */
+    public static final ResourceKey<DamageType> FAN_FLAME = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("bifang_fan_flame"));
+    /** 필방의 불깃 부채 소용돌이 (마법 2 + 불 4). */
     public static final ResourceKey<DamageType> FAN_VORTEX = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("bifang_fan_vortex"));
 
     public static List<DeferredItem<? extends Item>> tabItems() {

@@ -48,7 +48,7 @@ public final class GuardianLineEvents {
     /** 부채 소용돌이: 7블록 나아가고(1초) 멈춰서 2초. 1초마다 불 피해 4 + 불 4초. */
     public static final double VORTEX_TRAVEL = 7.0, VORTEX_RADIUS = 1.4;
     public static final int VORTEX_MOVE = 20, VORTEX_STAY = 40;
-    public static final float VORTEX_DAMAGE = 4.0f, SLASH_RATIO = 0.6f;
+    public static final float VORTEX_DAMAGE = 2.0f, SLASH_RATIO = 0.6f;
 
     private GuardianLineEvents() {}
 
