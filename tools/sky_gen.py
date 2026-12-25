@@ -426,8 +426,7 @@ def tags_loot_misc():
     tag(f"{NS}/tags/item/repairs_celestial_bow.json", [f"{NS}:sky_feather"])
     tag(f"{NS}/tags/item/repairs_raiju_hide_armor.json", [f"{NS}:raiju_tail"])
     tag(f"{NS}/tags/item/repairs_thunder_orb_wand.json", [f"{NS}:raiju_tail"])
-    tag("minecraft/tags/item/bow_enchantable.json", [f"{NS}:celestial_bow"])
-    tag("minecraft/tags/item/durability_enchantable.json", [f"{NS}:celestial_bow", f"{NS}:thunder_orb_wand"])
+    # 내구도·활 마법부여 태그는 data/minecraft/tags/item/enchantable/{durability,bow}.json 에 다른 무기와 함께 직접 적는다
     tag("minecraft/tags/item/head_armor.json", [f"{NS}:sky_feather_helmet", f"{NS}:raiju_hide_helmet"])
     tag("minecraft/tags/item/chest_armor.json", [f"{NS}:sky_feather_chestplate", f"{NS}:raiju_hide_chestplate"])
     tag("minecraft/tags/item/leg_armor.json", [f"{NS}:sky_feather_leggings", f"{NS}:raiju_hide_leggings"])

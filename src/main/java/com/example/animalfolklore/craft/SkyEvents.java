@@ -9,16 +9,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
@@ -83,12 +79,34 @@ public final class SkyEvents {
         return new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(SkyRegistry.THUNDER_ORB_DAMAGE), p);
     }
 
-    static void bolt(ServerLevel level, Vec3 at) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
-        if (bolt == null) return;
-        bolt.snapTo(at.x, at.y, at.z);
-        bolt.setVisualOnly(true);
-        level.addFreshEntity(bolt);
+    /** 완드 구슬이 있는 곳. */
+    private static Vec3 tip(Player p) {
+        return p.getEyePosition().add(p.getLookAngle().scale(0.9)).add(0, -0.2, 0);
+    }
+
+    /**
+     * 완드에서 적까지 꺾이며 뻗는 전기 줄기와 맞은 자리의 불꽃. 마크 낙뢰(LightningBolt)와 천둥소리는 쓰지 않는다
+     * (사용자 요청 2026-12-25: 피해를 줄 때마다 낙뢰가 떨어져 너무 시끄럽다).
+     */
+    static void arc(ServerLevel level, Vec3 from, Vec3 to) {
+        var rnd = level.getRandom();
+        int joints = Math.max(2, (int) Math.ceil(from.distanceTo(to) / 1.2));
+        Vec3 a = from;
+        for (int j = 1; j <= joints; j++) {
+            Vec3 b = from.lerp(to, j / (double) joints);
+            if (j < joints) b = b.add((rnd.nextDouble() - 0.5) * 0.8, (rnd.nextDouble() - 0.5) * 0.8, (rnd.nextDouble() - 0.5) * 0.8);
+            for (int k = 1; k <= 4; k++) {
+                Vec3 q = a.lerp(b, k / 4.0);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.01, 0.01, 0.01, 0.0);
+            }
+            a = b;
+        }
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, to.x, to.y, to.z, 14, 0.25, 0.35, 0.25, 0.3);
+    }
+
+    /** 짧고 작은 전기 소리. */
+    private static void zap(ServerLevel level, Vec3 at, float volume) {
+        level.playSound(null, at.x, at.y, at.z, com.example.animalfolklore.registry.ModSounds.AZURE_STAFF_ZAP.get(), SoundSource.PLAYERS, volume, 1.25f + level.getRandom().nextFloat() * 0.15f);
     }
 
     /** 좌클릭 (허공·적): 바라보는 쪽 16칸 안 첫 적에게 번개. 공격 쿨다운이 덜 찼으면 약하게, 너무 덜 찼으면 치지 않는다. */
@@ -115,12 +133,14 @@ public final class SkyEvents {
         }
         if (target != null && target.distanceTo(p) <= SWING_RANGE + 1.0) {
             target.hurtServer(level, thunder(level, p), SWING_DAMAGE * (0.2f + 0.8f * power * power));
-            bolt(level, target.position());
+            Vec3 at = target.getBoundingBox().getCenter();
+            arc(level, tip(p), at);
+            zap(level, at, 0.35f);
         } else {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, end.x, end.y, end.z, 16, 0.3, 0.3, 0.3, 0.25);
-            level.playSound(null, end.x, end.y, end.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.4f, 1.6f);
+            zap(level, end, 0.2f);
         }
-        Vec3 tip = eye.add(p.getLookAngle().scale(0.9)).add(0, -0.2, 0);
+        Vec3 tip = tip(p);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, tip.x, tip.y, tip.z, 8, 0.1, 0.1, 0.1, 0.15);
         p.getMainHandItem().hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
     }
@@ -129,16 +149,16 @@ public final class SkyEvents {
     public static void nova(ServerLevel level, ServerPlayer p, ItemStack stack, InteractionHand hand) {
         List<Entity> foes = level.getEntities(p, p.getBoundingBox().inflate(NOVA_RANGE), e -> foe(e, p)
                 && (e instanceof Enemy || (e instanceof Mob m && m.getTarget() == p)) && e.distanceTo(p) <= NOVA_RANGE);
-        int bolts = 0;
+        int arcs = 0;
         for (Entity e : foes) {
             e.hurtServer(level, thunder(level, p), NOVA_DAMAGE);
-            if (bolts++ < 6) bolt(level, e.position());
+            if (arcs++ < 12) arc(level, tip(p), e.getBoundingBox().getCenter());
         }
         for (int i = 0; i < 24; i++) {
             double a = i * Math.PI * 2 / 24;
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + Math.cos(a) * 2.0, p.getY() + 1.0, p.getZ() + Math.sin(a) * 2.0, 2, 0.1, 0.3, 0.1, 0.3);
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.8f, 1.3f);
+        zap(level, p.position(), 0.45f);   // 몇이 맞든 소리는 한 번
         stack.hurtAndBreak(2, p, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
     }
 
@@ -151,5 +171,37 @@ public final class SkyEvents {
             sp.swing(InteractionHand.MAIN_HAND, true);
             swing(sp, event.getTarget());
         }
+    }
+
+    // ---- 개발용 (CI 서버 시험) ----
+    public static void selfTest(ServerLevel level) {
+        for (var item : List.of(SkyRegistry.THUNDER_WAND, SkyRegistry.CELESTIAL_BOW)) {
+            StringBuilder out = new StringBuilder("SMOKE enchants " + item.getId().getPath());
+            level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().filter(h -> h.value().canEnchant(item.get().getDefaultInstance()))
+                    .forEach(h -> out.append(' ').append(h.key().identifier()));
+            System.out.println(out);
+        }
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var c = new net.minecraft.core.BlockPos(40, 210, 40);
+        p.setPos(Vec3.atBottomCenterOf(c));
+        ItemStack held = p.getMainHandItem();
+        ItemStack wand = SkyRegistry.THUNDER_WAND.get().getDefaultInstance();
+        p.setItemInHand(InteractionHand.MAIN_HAND, wand);
+        List<LivingEntity> foes = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            var z = net.minecraft.world.entity.EntityType.HUSK.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            z.setNoAi(true);
+            z.setNoGravity(true);
+            z.setPos(c.getX() + 0.5 + 3 * (i - 1), c.getY(), c.getZ() + 4.5);
+            level.addFreshEntity(z);
+            foes.add(z);
+        }
+        nova(level, p, wand, InteractionHand.MAIN_HAND);
+        StringBuilder out = new StringBuilder("SMOKE wand foes hp after nova");
+        for (LivingEntity z : foes) out.append(String.format(" %.1f/%.0f", z.getHealth(), z.getMaxHealth()));
+        int bolts = level.getEntitiesOfClass(net.minecraft.world.entity.LightningBolt.class, new AABB(c).inflate(40)).size();
+        System.out.println(out + " lightning bolts " + bolts);
+        foes.forEach(Entity::discard);
+        p.setItemInHand(InteractionHand.MAIN_HAND, held);
     }
 }
