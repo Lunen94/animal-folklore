@@ -147,7 +147,7 @@ def kobold():
         m.add(sd + "_foot", sd + "_shin", (0, 2.2, 0), (0, 0, 0), (-1.8, -.3, -1.8, 3.6, 2.1, 3.8, lea(35)), (-1.7, .3, -3.7, 3.4, 1.5, 2.1, lea(36)), (-1.2, -.5, -4.4, 2.4, 1.2, 1.4, lea(37)))
     # 쇠 곡괭이: 자루는 앞(-z)으로, 날은 위아래(y)로 활처럼 휜다. 손보다 훨씬 크다
     wood = bone(col("9a6c3c"), col("5e3d1e"), None, True, 3); st = lambda s: metal(IR[0], IR[1], IR[2], None, s, .9)
-    m.add("pick", "right_hand", (0, 1.3, 0), (0, 0, .75), (-.7, -.7, -11, 1.4, 1.4, 16, lambda F: rim(F, mix(col("5e3d1e"), col("a87844"), noise(F.x * 3, F.y * 3, F.z * .6, 3)), 1.15, .75)), (-.95, -.95, 3.6, 1.9, 1.9, 1.6, lea(38)), (-1.3, -1.9, -12.4, 2.6, 3.8, 3, st(39)))
+    m.add("pick", "right_hand", (0, 1.3, 2.4), (0, .42, .75), (-.7, -.7, -11, 1.4, 1.4, 16, lambda F: rim(F, mix(col("5e3d1e"), col("a87844"), noise(F.x * 3, F.y * 3, F.z * .6, 3)), 1.15, .75)), (-.95, -.95, 3.6, 1.9, 1.9, 1.6, lea(38)), (-1.3, -1.9, -12.4, 2.6, 3.8, 3, st(39)))
     for s, n in ((-1, "u"), (1, "d")):
         q, at = "pick", (0, s * 1.6, -11)
         for i, (w, d, l, r) in enumerate(((2.1, 2.5, 3.1, .22), (1.7, 2, 2.9, .3), (1.1, 1.4, 2.5, .34))): m.add("pk%d_%s" % (i, n), q, at, (s * r, 0, 0), (-w / 2, 0 if s > 0 else -l, -d / 2, w, l, d, st(40 + i) if i < 2 else metal(IR[1], col("ffffff"), IR[0], None, 45, .4))); q, at = "pk%d_%s" % (i, n), (0, s * (l - .3), 0)
@@ -157,7 +157,7 @@ def skin_(c, seed=0):
     return skinm(np.asarray(c), seed)
 ALL = dict(qalupalik=qalupalik, kobold=kobold)
 def kidle(m):
-    P = {"waist": {"rot": (.06, 0, 0)}, "head": {"rot": (-.04, 0, 0)}, "right_arm": {"rot": (-.55, 0, .16)}, "right_fore": {"rot": (-.75, 0, 0)}, "left_arm": {"rot": (.1, 0, -.22)}, "left_fore": {"rot": (-.4, 0, 0)}}
+    P = {"waist": {"rot": (.06, 0, 0)}, "head": {"rot": (-.04, 0, 0)}, "right_arm": {"rot": (-.4, 0, .42)}, "right_fore": {"rot": (-.8, 0, 0)}, "left_arm": {"rot": (.1, 0, -.22)}, "left_fore": {"rot": (-.4, 0, 0)}}
     return P
 def idle(m, dy=1.3, arms=((-.55, .3, -.75), (-.35, .26, -.6)), tz=(-1.4, 1.2), lean=.55, side=.3, head=.0):
     P = {"hips": {"at": (0, dy, 0)}, "waist": {"rot": (lean * .45, 0, 0)}, "chest": {"rot": (lean * .55, 0, 0)}, "head": {"rot": (-lean * .8 + head, 0, 0)}}

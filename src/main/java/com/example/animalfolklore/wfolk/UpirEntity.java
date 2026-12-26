@@ -71,7 +71,7 @@ public class UpirEntity extends Monster {
         Vec3 to = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
         this.setDeltaMovement(to.x * 0.9, 0.55, to.z * 0.9);
         this.hurtMarked = true;
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.HOSTILE, 1.0f, 0.8f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.HOSTILE, 0.5f, 1.3f);
     }
 
     @Override
@@ -93,21 +93,21 @@ public class UpirEntity extends Monster {
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        return SoundEvents.BAT_AMBIENT;
+        return com.example.animalfolklore.registry.ModSounds.UPIR_AMBIENT.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * 0.6f;
+        return super.getVoicePitch();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PHANTOM_HURT;
+        return com.example.animalfolklore.registry.ModSounds.UPIR_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PHANTOM_DEATH;
+        return com.example.animalfolklore.registry.ModSounds.UPIR_DEATH.get();
     }
 }

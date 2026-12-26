@@ -25,6 +25,10 @@ public final class ModSounds {
     /** 불사조: 쓰러질 때 높게 꺾이며 잦아드는 울음. */
     public static final DeferredHolder<SoundEvent, SoundEvent> PHOENIX_DEATH = register("entity.phoenix.death");
 
+    /** 우피르: 거친 숨과 낮은 으르렁 (사용자 지적 2026-12-26: 박쥐·팬텀 소리가 새소리 같다). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> UPIR_AMBIENT = register("entity.upir.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UPIR_HURT = register("entity.upir.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UPIR_DEATH = register("entity.upir.death");
     /** 백호: 낮게 시작해 치솟았다 길게 끄는 호랑이 포효 (산에 메아리친다). */
     public static final DeferredHolder<SoundEvent, SoundEvent> WHITE_TIGER_ROAR = register("entity.white_tiger.roar");
     /** 백호: 평소의 낮은 으르렁. */

@@ -50,7 +50,7 @@ public class KoboldModel extends EntityModel<WfolkRenderState> {
         h.reset(t);
         h.look(s.yRot, s.xRot);
         h.lean += s.hunting ? 0.16f : 0.06f;
-        Human.set(h.r, s.hunting ? -0.85f : -0.55f, 0.16f, 0.0f, s.hunting ? -0.85f : -0.75f);
+        Human.set(h.r, s.hunting ? -0.7f : -0.4f, 0.42f, 0.0f, s.hunting ? -0.85f : -0.8f);
         Human.set(h.l, s.hunting ? -0.5f : 0.1f, 0.24f, 0.0f, s.hunting ? -0.8f : -0.4f);
         h.walk(step, s.walkAnimationSpeed, 1.7f, 0.25f);
         h.dy += 0.5f * speed * Math.abs(Mth.sin(step * 0.55f));
@@ -64,6 +64,7 @@ public class KoboldModel extends EntityModel<WfolkRenderState> {
             h.lean += -0.2f * up + 0.4f * hit;
             h.dy += 0.5f * hit;
             this.pick.zRot *= 1.0f - Math.max(up, hit);
+            this.pick.yRot *= 1.0f - Math.max(up, hit);
         }
         h.apply(t);
         float bob = speed * Mth.sin(step * 1.1f);

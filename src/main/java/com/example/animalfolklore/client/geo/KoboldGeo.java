@@ -86,7 +86,7 @@ public final class KoboldGeo {
         p32.addOrReplaceChild("left_foot", CubeListBuilder.create().texOffs(105, 28).addBox(-1.8f, -0.3f, -1.8f, 3.6f, 2.1f, 3.8f).texOffs(110, 35).addBox(-1.7f, 0.3f, -3.7f, 3.4f, 1.5f, 2.1f).texOffs(196, 35).addBox(-1.2f, -0.5f, -4.4f, 2.4f, 1.2f, 1.4f),
                 PartPose.offset(0.0f, 2.2f, 0.0f));
         PartDefinition p34 = p24.addOrReplaceChild("pick", CubeListBuilder.create().texOffs(0, 0).addBox(-0.7f, -0.7f, -11.0f, 1.4f, 1.4f, 16.0f).texOffs(129, 35).addBox(-0.95f, -0.95f, 3.6f, 1.9f, 1.9f, 1.6f).texOffs(0, 28).addBox(-1.3f, -1.9f, -12.4f, 2.6f, 3.8f, 3.0f),
-                PartPose.offsetAndRotation(0.0f, 1.3f, 0.0f, 0.0f, 0.0f, 0.75f));
+                PartPose.offsetAndRotation(0.0f, 1.3f, 2.4f, 0.0f, 0.42f, 0.75f));
         PartDefinition p35 = p34.addOrReplaceChild("pk0_u", CubeListBuilder.create().texOffs(184, 28).addBox(-1.05f, -3.1f, -1.25f, 2.1f, 3.1f, 2.5f),
                 PartPose.offsetAndRotation(0.0f, -1.6f, -11.0f, -0.22f, 0.0f, 0.0f));
         PartDefinition p36 = p35.addOrReplaceChild("pk1_u", CubeListBuilder.create().texOffs(29, 35).addBox(-0.85f, -2.9f, -1.0f, 1.7f, 2.9f, 2.0f),
