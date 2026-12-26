@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
+    public enum Kind { SUNAKAKE, KIKIMORA, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -45,7 +45,7 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.leftArm = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
-        boolean wings = kind == Kind.UPIR || kind == Kind.ASWANG || kind == Kind.HEL_DEMON;
+        boolean wings = kind == Kind.ASWANG || kind == Kind.HEL_DEMON;
         this.rightWing = wings ? this.body.getChild("right_wing") : null;
         this.leftWing = wings ? this.body.getChild("left_wing") : null;
         this.beanArmor = kind == Kind.UTTURI ? this.body.getChild("bean_armor") : null;
@@ -73,10 +73,6 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 head.addOrReplaceChild("beak", CubeListBuilder.create().texOffs(32, 0).addBox(-1, -1, -3, 2, 2, 3), PartPose.offsetAndRotation(0, -3, -4, 0.3f, 0, 0));
                 head.addOrReplaceChild("comb", CubeListBuilder.create().texOffs(42, 0).addBox(-0.5f, -3, -2, 1, 3, 4), PartPose.offset(0, -8, 0));
                 body.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, 0, -2.5f, 9, 12, 5), PartPose.offset(0, 10, 0));
-            }
-            case UPIR -> {
-                body.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(32, 32).addBox(-12, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(-1, 1, 2, 0, 0.5f, 0));
-                body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(32, 32).mirror().addBox(0, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(1, 1, 2, 0, -0.5f, 0));
             }
             case BROWNIE -> {
                 head.addOrReplaceChild("mop", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));

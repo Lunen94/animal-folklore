@@ -83,7 +83,7 @@ public class QalupalikEntity extends Monster {
         Vec3 pull = this.position().subtract(t.position()).multiply(1, 0, 1).normalize().scale(0.35);
         t.push(pull.x, 0.05, pull.z);
         t.hurtMarked = true;
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.HOSTILE, 1.4f, 0.5f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.HOSTILE, 1.0f, 0.9f);
         level.sendParticles(ParticleTypes.NOTE, this.getX(), this.getEyeY() + 0.4, this.getZ(), 1, 0.2, 0.1, 0.2, 0.5);
         Kfolk.tell(t, "qalupalik.hum", ChatFormatting.AQUA);
     }
@@ -118,7 +118,7 @@ public class QalupalikEntity extends Monster {
 
     @Override
     public float getVoicePitch() {
-        return 0.5f;
+        return 0.9f;
     }
 
     @Override

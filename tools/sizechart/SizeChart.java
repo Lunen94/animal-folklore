@@ -114,11 +114,11 @@ public final class SizeChart {
         File out = new File(args[1]);
         out.mkdirs();
         float S = BossScale.S;
-        add("chupacabra", "chupacabra", 1f, ChupacabraModel.createBodyLayer(), ChupacabraModel::new, ChupacabraRenderState::new);
+        add("chupacabra", "chupacabra", 0.92f, ChupacabraModel.createBodyLayer(), ChupacabraModel::new, ChupacabraRenderState::new);
         add("haetae", "haetae", 1f, HaetaeModel.createBodyLayer(), HaetaeModel::new, HaetaeRenderState::new);
         add("phoenix", "phoenix", 1f, PhoenixModel.createBodyLayer(), PhoenixModel::new, PhoenixRenderState::new);
-        add("jiangshi", "jiangshi", 1f, JiangshiModel.createBodyLayer(), JiangshiModel::new, JiangshiRenderState::new);
-        add("redcap", "redcap", 1f, RedcapModel.createBodyLayer(), RedcapModel::new, RedcapRenderState::new);
+        add("jiangshi", "jiangshi", 0.97f, JiangshiModel.createBodyLayer(), JiangshiModel::new, JiangshiRenderState::new);
+        add("redcap", "redcap", 0.72f, RedcapModel.createBodyLayer(), RedcapModel::new, RedcapRenderState::new);
         add("bulgasari", "bulgasari", 1f, BulgasariModel.createBodyLayer(), BulgasariModel::new, BulgasariRenderState::new);
         add("vermilion_bird", "vermilion_bird", 6f * S, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, () -> {
             VermilionBirdRenderState s = new VermilionBirdRenderState();
@@ -271,7 +271,7 @@ public final class SizeChart {
         addM("giant_toad", "giant_toad", 1.0f, com.example.animalfolklore.kfolk.client.ToadModel.createBodyLayer(), r -> new com.example.animalfolklore.kfolk.client.ToadModel(r));
         addM("sunakake_baba", "sunakake_baba", 0.85f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.SUNAKAKE), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.SUNAKAKE));
         addM("kikimora", "kikimora", 0.85f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KIKIMORA), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.KIKIMORA));
-        addM("upir", "upir", 1.0f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UPIR), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.UPIR));
+        addM("upir", "upir", 0.95f, com.example.animalfolklore.wfolk.client.UpirModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.UpirModel(r));
         addM("kobold", "kobold", 0.52f, com.example.animalfolklore.wfolk.client.KoboldModel.createBodyLayer(), r -> new com.example.animalfolklore.wfolk.client.KoboldModel(r));
         addM("brownie", "brownie", 0.5f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.BROWNIE), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.BROWNIE));
         addM("leprechaun", "leprechaun", 0.5f, com.example.animalfolklore.wfolk.client.WHumanoidModel.create(com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.LEPRECHAUN), r -> new com.example.animalfolklore.wfolk.client.WHumanoidModel(r, com.example.animalfolklore.wfolk.client.WHumanoidModel.Kind.LEPRECHAUN));

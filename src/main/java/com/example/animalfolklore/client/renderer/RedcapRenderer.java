@@ -13,6 +13,12 @@ public class RedcapRenderer extends MobRenderer<RedcapEntity, RedcapRenderState,
 
     public RedcapRenderer(EntityRendererProvider.Context context) {
         super(context, new RedcapModel(context.bakeLayer(RedcapModel.LAYER)), 0.3f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "redcap"));
+    }
+
+    @Override
+    protected void scale(RedcapRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.72f, 0.72f, 0.72f);
     }
 
     @Override

@@ -12,6 +12,12 @@ public class ChupacabraRenderer extends MobRenderer<ChupacabraEntity, Chupacabra
 
     public ChupacabraRenderer(EntityRendererProvider.Context context) {
         super(context, new ChupacabraModel(context.bakeLayer(ChupacabraModel.LAYER)), 0.4f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "chupacabra"));
+    }
+
+    @Override
+    protected void scale(ChupacabraRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.92f, 0.92f, 0.92f);
     }
 
     @Override

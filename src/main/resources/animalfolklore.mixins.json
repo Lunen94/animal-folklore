@@ -6,7 +6,8 @@
   "mixins": [
     "JerMobTooltipMixin",
     "EntityShipCollisionMixin",
-    "SmithingKeepEnchantMixin"
+    "SmithingKeepEnchantMixin",
+    "AdvancementTreeMixin"
   ],
   "client": [
     "HumanoidModelMixin",

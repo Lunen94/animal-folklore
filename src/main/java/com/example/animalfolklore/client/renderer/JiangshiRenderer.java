@@ -12,6 +12,12 @@ public class JiangshiRenderer extends MobRenderer<JiangshiEntity, JiangshiRender
 
     public JiangshiRenderer(EntityRendererProvider.Context context) {
         super(context, new JiangshiModel(context.bakeLayer(JiangshiModel.LAYER)), 0.5f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "jiangshi"));
+    }
+
+    @Override
+    protected void scale(JiangshiRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.97f, 0.97f, 0.97f);
     }
 
     @Override

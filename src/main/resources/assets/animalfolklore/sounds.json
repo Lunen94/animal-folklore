@@ -736,21 +736,19 @@
     "sounds": [
       {
         "name": "animalfolklore:jangsanbeom/real_breath1",
-        "pitch": 0.72,
-        "weight": 2
+        "pitch": 0.95,
+        "weight": 3
       },
       {
         "name": "animalfolklore:jangsanbeom/real_breath2",
-        "pitch": 0.72,
-        "weight": 2
+        "pitch": 0.95,
+        "weight": 3
       },
       {
-        "name": "animalfolklore:ghoul/growl1",
-        "pitch": 0.68
-      },
-      {
-        "name": "animalfolklore:ghoul/growl2",
-        "pitch": 0.68
+        "name": "minecraft:entity.bat.ambient",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.6
       }
     ]
   },
