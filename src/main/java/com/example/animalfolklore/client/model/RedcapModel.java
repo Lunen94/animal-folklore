@@ -62,8 +62,8 @@ public class RedcapModel extends EntityModel<RedcapRenderState> {
         if (a > 0.0f) {                                                    // 당겼다가 찌른다
             float up = a < 0.35f ? a / 0.35f : Math.max(0.0f, 1.0f - (a - 0.35f) / 0.2f), hit = a < 0.35f ? 0.0f : Mth.sin((a - 0.35f) / 0.65f * Mth.PI);
             h.poleTilt = Mth.lerp(Math.max(up, hit), h.poleTilt, 1.5f);
-            Human.set(h.r, h.r[0] + 0.6f * up - 0.85f * hit, h.r[1], 0.0f, h.r[3] - 0.5f * up + 0.75f * hit);
-            h.l[0] += 0.3f * up - 0.4f * hit;
+            Human.set(h.r, h.r[0] + 0.6f * up - 1.5f * hit, h.r[1], 0.0f, h.r[3] - 0.5f * up + 0.75f * hit);
+            h.l[0] += 0.3f * up - 0.9f * hit;
             h.lean += -0.15f * up + 0.2f * hit;
             h.twist += 0.3f * up - 0.35f * hit;
             h.tz[1] -= 1.8f * hit;

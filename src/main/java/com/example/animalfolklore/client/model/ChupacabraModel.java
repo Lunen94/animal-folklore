@@ -61,7 +61,7 @@ public class ChupacabraModel extends EntityModel<ChupacabraRenderState> {
         this.chest.xRot += 0.02f * breath + 0.15f * bite;
         this.chest.yRot -= 0.1f * speed * Mth.cos(pos);
         this.neck.yRot += s.yRot * Mth.DEG_TO_RAD * 0.4f;
-        this.neck.xRot += 0.35f * bite - 0.3f * pre;
+        this.neck.xRot += 0.15f * bite - 0.3f * pre;
         this.head.yRot += s.yRot * Mth.DEG_TO_RAD * 0.6f;
         this.head.xRot += s.xRot * Mth.DEG_TO_RAD * 0.8f - lean - 0.25f * bite;
         this.jaw.xRot += 0.04f * breath + 0.18f * hunt + 0.6f * pre;
@@ -76,13 +76,13 @@ public class ChupacabraModel extends EntityModel<ChupacabraRenderState> {
             this.shin[i].xRot += up * 0.7f;
             this.foot[i].xRot += -c * 0.35f - up * 0.35f;
             this.toe[i].xRot += -c * 0.4f + up * 0.5f;
-            this.arm[i].xRot += -lean - c * 0.3f - 0.35f * hunt - 0.7f * pre + 0.5f * bite;
+            this.arm[i].xRot += -lean - c * 0.3f - 0.35f * hunt - 0.7f * pre + 0.15f * bite;
             this.arm[i].zRot += side * -0.2f * pre;
-            this.fore[i].xRot += 0.05f * Mth.sin(t * 0.09f + i) + 0.3f * hunt + 0.4f * bite;
+            this.fore[i].xRot += 0.05f * Mth.sin(t * 0.09f + i) + 0.3f * hunt - 0.1f * bite;
             this.hand[i].xRot += 0.08f * Mth.sin(t * 0.11f + i * 2.0f);
         }
         for (int i = 0; i < this.ridge.length; i++) {                      // 사냥 중: 가시를 곤두세우고 떤다
-            this.ridge[i].xRot += (i == 0 ? 0.3f : 0.75f) * hunt + (0.03f + 0.03f * hunt) * Mth.sin(t * (0.1f + 0.5f * hunt) - i * 0.7f);
+            this.ridge[i].xRot += (hunt - 1.0f) * (i == 0 ? 0.5f : 0.6f) + (0.03f + 0.03f * hunt) * Mth.sin(t * (0.1f + 0.5f * hunt) - i * 0.7f);
             this.ridge[i].yScale = 1.0f + 0.25f * hunt;
         }
         for (int i = 0; i < this.tail.length; i++) {

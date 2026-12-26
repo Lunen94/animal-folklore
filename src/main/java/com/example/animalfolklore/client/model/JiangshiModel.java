@@ -54,8 +54,8 @@ public class JiangshiModel extends EntityModel<JiangshiRenderState> {
         h.tz[0] = h.tz[1] = 0.3f * hop;                                    // 두 발을 모은 채 뻣뻣하게
         h.dy = s.hopping ? -0.1f : 0.25f;
         float a = Mth.sin(s.attackProgress * Mth.PI);                      // 뻗은 두 팔을 내리찍는다
-        h.r[0] += -0.5f * Mth.sin(Math.min(1.0f, s.attackProgress * 2.5f) * Mth.PI) + a * 0.7f;
-        h.l[0] += -0.5f * Mth.sin(Math.min(1.0f, s.attackProgress * 2.5f) * Mth.PI) + a * 0.7f;
+        h.r[0] += -0.5f * Mth.sin(Math.min(1.0f, s.attackProgress * 2.5f) * Mth.PI) + a * 0.45f;
+        h.l[0] += -0.5f * Mth.sin(Math.min(1.0f, s.attackProgress * 2.5f) * Mth.PI) + a * 0.45f;
         h.lean += 0.3f * a;
         h.headX += 0.1f * a;
         h.apply(t);
