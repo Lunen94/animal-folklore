@@ -180,7 +180,16 @@ public final class SkyEvents {
         horse.setNoGravity(true);
         horse.setPos(40.5, 215, 40.5);
         level.addFreshEntity(horse);
-        System.out.println("SMOKE mount riding " + p.startRiding(horse, true, false));
+        java.lang.reflect.Field seat;
+        try {   // 가짜 플레이어는 startRiding 이 막혀 있어 탄 것으로 바로 적는다
+            seat = Entity.class.getDeclaredField("vehicle");
+            seat.setAccessible(true);
+            seat.set(p, horse);
+        } catch (ReflectiveOperationException e) {
+            System.out.println("SMOKE mount FAILED " + e);
+            return;
+        }
+        System.out.println("SMOKE mount riding " + p.isPassenger() + " same root " + (p.getRootVehicle() == horse));
         p.setPos(40.5, 216.0, 40.5);
         ItemStack[] weapons = {SkyRegistry.THUNDER_WAND.get().getDefaultInstance(), com.example.animalfolklore.gear.BeastGear.AZURE_DRAGON_STAFF.get().getDefaultInstance(),
                 GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), com.example.animalfolklore.gear.BeastGear.QILIN_STAFF.get().getDefaultInstance(), new ItemStack(net.minecraft.world.item.Items.BOW)};
@@ -220,7 +229,11 @@ public final class SkyEvents {
             System.out.println("SMOKE mount " + w.getItem() + " line crosses horse " + through + String.format(" horse lost %.1f foe lost %.1f", horse.getMaxHealth() - horse.getHealth(), foe.getMaxHealth() - foe.getHealth()));
             foe.discard();
         }
-        p.stopRiding();
+        try {
+            seat.set(p, null);
+        } catch (ReflectiveOperationException e) {
+            System.out.println("SMOKE mount FAILED " + e);
+        }
         horse.discard();
     }
 
