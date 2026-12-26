@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   사방신의 진기 4종       각 +3칸         -> 46칸
  *   기린의 진기             +5칸            -> 51칸 (체력 102)
  * </pre>
- * 먹을 때 체력도 곧바로 찬다: 산삼 30%, 천도복숭아 50%, 용궁의 영약 50%(+재생 II), 불로장생 영약·진기 전부.
+ * 먹을 때 체력도 곧바로 찬다: 산삼 15%, 천도복숭아 15%, 용궁의 영약 50%(+재생 II), 불로장생 영약 50%, 진기 전부 (사용자 결정 2026-12-27).
  * 최대 체력을 다 늘린 뒤에도 다쳤을 때 회복용으로 먹을 수 있다(20초에 하나, 진기는 빼고).
  * 몇 개 먹었는지는 플레이어 데이터(NeoForge persistent data)의 "animalfolklore:life"에 저장하고,
  * 접속·부활할 때 최대 체력 속성에 다시 붙인다.
@@ -38,9 +38,9 @@ public final class LifeBonus {
 
     /** 최대 체력을 늘려 주는 출처. hearts = 하나 먹을 때 느는 칸 수, max = 그 출처로 먹을 수 있는 개수. */
     public enum Source {
-        GINSENG("ginseng", 1, 6, 0.3f),
-        PEACH("peach", 1, 6, 0.5f),
-        ELIXIR("elixir", 1, 6, 1.0f),
+        GINSENG("ginseng", 1, 6, 0.15f),
+        PEACH("peach", 1, 6, 0.15f),
+        ELIXIR("elixir", 1, 6, 0.5f),
         YONGGUNG("yonggung", 1, 6, 0.5f),   // 용궁의 영약 (메기 신하에게 토끼발)
         // 사방신의 진기 (사방신 보스를 추가할 때 아이템을 붙인다)
         SPIRIT_AZURE_DRAGON("spirit_azure_dragon", 3, 1, 1.0f),

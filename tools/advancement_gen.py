@@ -150,7 +150,7 @@ TABS["craft"] = ("minecraft:block/spruce_planks", "celestial_bow", "장신구·�
   ("fire", "treat", ["fire_essence"], T, "불의 정수", "길들인 불사조에게 먹이면 탈 수 있을 만큼 커진다", "Essence of Fire", "Feed it to a tamed phoenix and it grows large enough to ride"),
   ("feather", "treat", ["phoenix_feather"], G, "불사조 깃털", "불사의 환단으로 불사조(사바나·악지)를 길들인다", "Phoenix Feather", "Tame a phoenix of the savanna and badlands with the pill"),
   ("wings", "feather", ["phoenix_wings"], C, "불사조 날개", "겉날개에 불사조의 깃털을 단다. 붙어 있던 마법은 그대로 남는다", "Phoenix Wings", "Phoenix feathers on an elytra. Its enchantments stay"),
-  ("elixir", "feather", ["elixir_of_life"], C, "불로장생 영약", "마시면 최대 체력이 한 칸 늘고 체력이 가득 찬다", "Elixir of Life", "Adds one heart and restores full health"),
+  ("elixir", "feather", ["elixir_of_life"], C, "불로장생 영약", "마시면 최대 체력이 한 칸 늘고 체력이 절반 찬다", "Elixir of Life", "Adds one heart and heals half of max health"),
   ("gu_sac", None, ["gu_venom_sac"], G, "고독의 독낭", "부적으로 봉한 항아리에서 나온, 일곱 독충을 이긴 놈", "Venom Sac of the Gu", "Taken from the one that outlived seven vermin"),
   ("full_gu", "gu_sac", ["full_gu"], C, "가득 찬 고독", "거대 독충들의 독 여덟을 채워 내 편으로 삼는다", "The Filled Gu", "Fill it with eight venoms and it fights for you"),
   ("sail", None, ["sail_cloth"], T, "돛천", "배의 시작", "Sail Cloth", "Where every ship begins"),
