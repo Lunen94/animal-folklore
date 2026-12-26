@@ -730,5 +730,48 @@
         "type": "event"
       }
     ]
+  },
+  "entity.upir.ambient": {
+    "subtitle": "subtitles.animalfolklore.upir.ambient",
+    "sounds": [
+      {
+        "name": "animalfolklore:jangsanbeom/real_breath1",
+        "pitch": 0.72,
+        "weight": 2
+      },
+      {
+        "name": "animalfolklore:jangsanbeom/real_breath2",
+        "pitch": 0.72,
+        "weight": 2
+      },
+      {
+        "name": "animalfolklore:ghoul/growl1",
+        "pitch": 0.68
+      },
+      {
+        "name": "animalfolklore:ghoul/growl2",
+        "pitch": 0.68
+      }
+    ]
+  },
+  "entity.upir.hurt": {
+    "subtitle": "subtitles.animalfolklore.upir.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.hurt",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.upir.death": {
+    "subtitle": "subtitles.animalfolklore.upir.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.death",
+        "type": "event",
+        "pitch": 0.72
+      }
+    ]
   }
 }

@@ -17,6 +17,7 @@ public final class WfolkClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(KoboldModel.LAYER, KoboldModel::createBodyLayer);
         event.registerLayerDefinition(QalupalikModel.LAYER, QalupalikModel::createBodyLayer);
         for (Kind k : Kind.values()) event.registerLayerDefinition(WHumanoidModel.layer(k), () -> WHumanoidModel.create(k));
         event.registerLayerDefinition(KarakasaModel.LAYER, KarakasaModel::createBodyLayer);
@@ -34,7 +35,11 @@ public final class WfolkClient {
         human(event, WfolkRegistry.SUNAKAKE.get(), Kind.SUNAKAKE, "sunakake_baba", 0.45f, 0.85f);
         human(event, WfolkRegistry.KIKIMORA.get(), Kind.KIKIMORA, "kikimora", 0.45f, 0.85f);
         human(event, WfolkRegistry.UPIR.get(), Kind.UPIR, "upir", 0.5f, 1.0f);
-        human(event, WfolkRegistry.KOBOLD.get(), Kind.KOBOLD, "kobold", 0.5f, 0.55f);
+        event.registerEntityRenderer(WfolkRegistry.KOBOLD.get(), ctx -> {
+            var r = new WfolkRenderer<com.example.animalfolklore.wfolk.KoboldEntity>(ctx, new KoboldModel(ctx.bakeLayer(KoboldModel.LAYER)), "kobold", 0.5f, 0.52f, false);
+            r.glowing("kobold");
+            return r;
+        });
         human(event, WfolkRegistry.BROWNIE.get(), Kind.BROWNIE, "brownie", 0.5f, 0.5f);
         human(event, WfolkRegistry.LEPRECHAUN.get(), Kind.LEPRECHAUN, "leprechaun", 0.5f, 0.5f);
         human(event, WfolkRegistry.SACI.get(), Kind.SACI, "saci", 0.5f, 0.7f);

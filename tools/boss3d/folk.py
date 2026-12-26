@@ -106,7 +106,59 @@ def webt(FN, n):
 def loop(RO):
     def f(F): r = np.hypot((F.u - .5) * 2, (F.v - .5) * 2); F.a = np.where((r > .55) & (r < 1.05), 1, 0) if F.name in ("north", "south") else np.zeros_like(F.u); return np.where((((F.i + F.j) // 2) % 2 == 0)[..., None], RO[0], RO[2])
     return f
-ALL = dict(qalupalik=qalupalik)
+def pickhead(c, hi, lo):
+    """쇠 곡괭이 날: 위 모서리가 밝고 군데군데 이가 빠졌다."""
+    return metal(c, hi, lo, None, 11, .8)
+def kobold():
+    """코볼트: 독일 광산 요정. 뾰족한 붉은 두건, 수염, 가죽 앞치마, 허리 등불, 등짐의 푸른 광석, 두 손보다 큰 쇠 곡괭이."""
+    m = Model("kobold", "Kobold", 256, 128); SK = col("8d9a86"); SKD = col("5c6a5c"); RE = V3("a02c26", "5a1214", "d85a44"); TU = V3("5d5a46", "38362a", "8a866a"); LE = V3("6e4a2c", "3c2616", "a07448"); BE = V3("c8c4b4", "8c8878", "f2f0e4"); IR = V3("9aa2ae", "e2e8f0", "4e5560"); BL = V3("2f62d8", "16307a", "9ad0ff"); GO = V3("c8963c", "ffd98a", "7a5418")
+    red = lambda s, trim=True: cloth(RE[0], RE[1], RE[2], 2.0, LE[2] if trim else None, .5, None, s); tu = lambda s: cloth(TU[0], TU[1], TU[2], 1.7, None, .5, None, s); lea = lambda s: metal(LE[0], LE[2], LE[1], None, s, .6); sk = lambda s=0: skin_(SK, s); br = lambda s, r=1.4: nob(hair(BE[0], BE[1], BE[2], s, r))
+    def lamp(F):
+        e = (F.edge < 2) | (F.i % 7 == 3); c = np.where(e[..., None], GO[2], mix(col("ffb040"), col("fff2b0"), 1 - np.hypot(F.u - .5, F.v - .5) * 1.6)); F.glow = np.where(e, 0, 1.0); return c
+    def ore(F):
+        cid, e = voronoi(F.x * 1.1 + 9, F.y * 1.1, F.z * 1.1, 4); c = mix(BL[0], BL[2], cid * 1.2 - .2); F.glow = np.clip(.35 + .65 * cid, 0, 1); return rim(F, c * (.75 + .4 * np.clip(e * 3, 0, 1))[..., None], 1.3, .7)
+    m.add("hips", None, (0, 17, 0), (0, 0, 0), (-3.6, -1.6, -2.5, 7.2, 3, 5, tu(1)))
+    m.add("waist", "hips", (0, -1, 0), (0, 0, 0), (-3.9, -3, -2.8, 7.8, 3.4, 5.6, tu(2)), (-4.1, -1, -3, 8.2, 1.4, 6, lea(3)), (-1.1, -1.2, -3.4, 2.2, 1.8, .7, metal(GO[0], GO[1], GO[2], None, 2)))
+    m.add("chest", "waist", (0, -2.6, 0), (0, 0, 0), (-4.2, -5, -2.7, 8.4, 5.4, 5.4, tu(4)))
+    m.add("head", "chest", (0, -4.8, -.4), (0, 0, 0), (-4.4, -8.4, -4.2, 8.8, 8.4, 8.2, hface(SK, col("b8b4a4"), col("ffc83a"), col("5a3a34"), .9, .75, None, None, 8.8, eyeglow=1.0, seed=5)))
+    m.add("nose", "head", (0, -3.8, -4.1), (.12, 0, 0), (-.75, -1.3, -.9, 1.5, 1.8, 1.4, skin_(col("a07a6a"), 6)), (-1.15, -.1, -1.9, 2.3, 1.9, 2.2, skin_(col("b87c68"), 7)))
+    m.add("browb", "head", (0, -6, -4.2), (0, 0, 0), (-3.5, -.5, -.6, 2.7, .9, 1, br(8, .3)), (.8, -.5, -.6, 2.7, .9, 1, br(9, .3)))
+    m.add("beard", "head", (0, -1.9, -3.9), (-.06, 0, 0), (-3.9, 0, -.7, 7.8, 5, 1.5, br(10, 1.4)), (-2.6, .3, -1.3, 5.2, 6.8, 1.4, br(11, 1.8)), (-3.2, -.7, -1.1, 6.4, 1.4, 1.3, br(12, .6)))
+    for s, n in ((-1, "r"), (1, "l")):
+        m.add("ear_" + n, "head", (s * 4.3, -4.4, .2), (0, s * -.45, s * .28), (0 if s > 0 else -4.4, -1.4, -.4, 4.4, 2.6, .9, skin_(SK * .96, 13)), (4.2 if s > 0 else -6.4, -1, -.3, 2.2, 1.5, .7, skin_(SKD * 1.2, 14)))
+    # 뾰족한 두건과 어깨 덮개
+    m.add("hood", "head", (0, -6.4, 0), (0, 0, 0), (-4.9, -2.9, -4.6, 9.8, 3, 9.2, red(15)), (-4.9, 0, -.6, 9.8, 7, 5.2, red(16, False)), (-4.2, -4.4, -3.8, 8.4, 1.8, 7.8, red(17, False)))
+    p_, at = "hood", (0, -4, .4)
+    for i, (w, l, r) in enumerate(((6.4, 3, -.32), (4.4, 3, -.5), (2.6, 3.2, -.65))): m.add("tip%d" % i, p_, at, (r, 0, 0), (-w / 2, -l, -w / 2, w, l + .5, w, red(18 + i, False))); p_, at = "tip%d" % i, (0, -l + .2, 0)
+    m.add("bell", "tip2", (0, -3.2, 0), (0, 0, 0), (-1, -1.4, -1, 2, 2, 2, metal(GO[0], GO[1], GO[2], None, 5)))
+    m.add("cowl", "chest", (0, -5, 0), (0, 0, 0), (-5.6, -.7, -3.6, 11.2, 3.2, 7.2, nob(cloth(RE[0], RE[1], RE[2], 1.8, None, .5, None, 21, 1.0))))
+    m.add("apron", "waist", (0, .3, -2.9), (-.05, 0, 0), (-3, 0, -.3, 6, 5, .6, nob(cloth(LE[0], LE[1], LE[2], 3.4, None, .5, None, 22, .6)))); m.add("tailp", "hips", (0, -.6, 2.6), (.1, 0, 0), (-3.4, 0, -.3, 6.8, 4.6, .6, nob(cloth(LE[0], LE[1], LE[2], 3.4, None, .5, None, 23, .8))))
+    # 허리 등불
+    m.add("lamp", "waist", (4.4, .2, -1.6), (0, 0, 0), (-.2, -.6, -.2, .4, 1.4, .4, solid(GO[2])), (-1.2, .7, -1.2, 2.4, .6, 2.4, metal(GO[0], GO[1], GO[2], None, 3)), (-1, 1.3, -1, 2, 2.3, 2, lamp), (-1.2, 3.5, -1.2, 2.4, .5, 2.4, metal(GO[0], GO[1], GO[2], None, 4)))
+    # 등짐: 푸른 광석이 삐져나온 자루
+    m.add("sack", "chest", (0, -2.4, 2.8), (.08, 0, 0), (-3.4, -.6, 0, 6.8, 6.4, 4, cloth(col("8a7448"), col("54442a"), col("b89c68"), 2.6, None, .5, None, 24)), (-2.8, -1.3, .5, 5.6, 1, 3, solid(col("4a3a22"))))
+    for k, (x, z, rx, rz, h) in enumerate(((-1.7, 1.4, -.1, -.35, 2.6), (.2, 2.2, .3, .1, 3.2), (1.8, 1.5, -.15, .4, 2.4))): m.add("spk_o%d" % k, "sack", (x, -.9, z), (rx, .4 * k, rz), (-.8, -h, -.8, 1.6, h + .6, 1.6, ore))
+    for s, sd, n in ((-1, "right", "r"), (1, "left", "l")):
+        m.add(sd + "_arm", "chest", (s * 4.9, -3.8, 0), (0, 0, 0), (-1.5, -1.4, -1.6, 3, 5.2, 3.2, tu(25 + s)))
+        m.add(sd + "_fore", sd + "_arm", (0, 3.6, 0), (0, 0, 0), (-1.25, -.4, -1.3, 2.5, 4, 2.6, sk(27)), (-1.75, -.7, -1.8, 3.5, 1.7, 3.6, tu(28)), (-1.45, 2.2, -1.5, 2.9, 1.2, 3, lea(29)))
+        m.add(sd + "_hand", sd + "_fore", (0, 3.5, 0), (0, 0, 0), (-1.5, 0, -1.7, 3, 2.5, 3.4, sk(30)), (s * -1.7 - .5, .2, -1.3, 1, 1.6, 1.3, sk(31)))
+        m.add(sd + "_leg", "hips", (s * 1.95, .4, 0), (0, 0, 0), (-1.6, -.5, -1.7, 3.2, 3.4, 3.4, cloth(col("4a4238"), col("2c2720"), col("6e6452"), 1.6, None, .5, None, 32)))
+        m.add(sd + "_shin", sd + "_leg", (0, 2.6, 0), (0, 0, 0), (-1.45, -.3, -1.5, 2.9, 2.8, 3, lea(33)), (-1.75, -.2, -1.8, 3.5, .9, 3.6, cloth(LE[2], LE[0], BE[1], 1.2, None, .5, None, 34)))
+        m.add(sd + "_foot", sd + "_shin", (0, 2.2, 0), (0, 0, 0), (-1.8, -.3, -1.8, 3.6, 2.1, 3.8, lea(35)), (-1.7, .3, -3.7, 3.4, 1.5, 2.1, lea(36)), (-1.2, -.5, -4.4, 2.4, 1.2, 1.4, lea(37)))
+    # 쇠 곡괭이: 자루는 앞(-z)으로, 날은 위아래(y)로 활처럼 휜다. 손보다 훨씬 크다
+    wood = bone(col("9a6c3c"), col("5e3d1e"), None, True, 3); st = lambda s: metal(IR[0], IR[1], IR[2], None, s, .9)
+    m.add("pick", "right_hand", (0, 1.3, 0), (0, 0, .75), (-.7, -.7, -11, 1.4, 1.4, 16, lambda F: rim(F, mix(col("5e3d1e"), col("a87844"), noise(F.x * 3, F.y * 3, F.z * .6, 3)), 1.15, .75)), (-.95, -.95, 3.6, 1.9, 1.9, 1.6, lea(38)), (-1.3, -1.9, -12.4, 2.6, 3.8, 3, st(39)))
+    for s, n in ((-1, "u"), (1, "d")):
+        q, at = "pick", (0, s * 1.6, -11)
+        for i, (w, d, l, r) in enumerate(((2.1, 2.5, 3.1, .22), (1.7, 2, 2.9, .3), (1.1, 1.4, 2.5, .34))): m.add("pk%d_%s" % (i, n), q, at, (s * r, 0, 0), (-w / 2, 0 if s > 0 else -l, -d / 2, w, l, d, st(40 + i) if i < 2 else metal(IR[1], col("ffffff"), IR[0], None, 45, .4))); q, at = "pk%d_%s" % (i, n), (0, s * (l - .3), 0)
+    m.paint(); return m
+def skin_(c, seed=0):
+    from humans import skinm
+    return skinm(np.asarray(c), seed)
+ALL = dict(qalupalik=qalupalik, kobold=kobold)
+def kidle(m):
+    P = {"waist": {"rot": (.06, 0, 0)}, "head": {"rot": (-.04, 0, 0)}, "right_arm": {"rot": (-.55, 0, .16)}, "right_fore": {"rot": (-.75, 0, 0)}, "left_arm": {"rot": (.1, 0, -.22)}, "left_fore": {"rot": (-.4, 0, 0)}}
+    return P
 def idle(m, dy=1.3, arms=((-.55, .3, -.75), (-.35, .26, -.6)), tz=(-1.4, 1.2), lean=.55, side=.3, head=.0):
     P = {"hips": {"at": (0, dy, 0)}, "waist": {"rot": (lean * .45, 0, 0)}, "chest": {"rot": (lean * .55, 0, 0)}, "head": {"rot": (-lean * .8 + head, 0, 0)}}
     for i, (sd, s) in enumerate((("right", 1), ("left", -1))):
@@ -114,6 +166,6 @@ def idle(m, dy=1.3, arms=((-.55, .3, -.75), (-.35, .26, -.6)), tz=(-1.4, 1.2), l
         hy = m.parts["hips"]["at"][1] + dy + .8; ank = 24 - 11 - .8 - 5.8 - 4.6; u, l = ik(tz[i], 24 - ank - hy, 5.8, 4.6, -1); P[sd + "_leg"] = {"rot": (u, 0, s * side)}; P[sd + "_shin"] = {"rot": (l, 0, 0)}; P[sd + "_foot"] = {"rot": (-u - l, 0, -s * side)}
     return P
 if __name__ == "__main__":
-    m = qalupalik(); P = idle(m); a = dict(scale=17, size=(560, 680), center=(0, 7, 0))
-    sheet([render(m, P, yaw=y, pitch=p, **a) for y, p in ((30, 8), (0, 5), (90, 5), (205, 12))] , sys.argv[1])
+    n = sys.argv[2] if len(sys.argv) > 2 else "qalupalik"; m = ALL[n](); P = idle(m) if n == "qalupalik" else kidle(m); a = dict(scale=17, size=(560, 680), center=(0, 7, 0) if n == "qalupalik" else (0, 8, -2))
+    sheet([render(m, P, yaw=y, pitch=p, **a) for y, p in ((30, 8), (0, 5), (90, 5), (205, 12))], sys.argv[1])
     print(m.used)

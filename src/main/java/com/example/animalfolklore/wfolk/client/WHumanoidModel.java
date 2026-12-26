@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -77,12 +77,6 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
             case UPIR -> {
                 body.addOrReplaceChild("right_wing", CubeListBuilder.create().texOffs(32, 32).addBox(-12, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(-1, 1, 2, 0, 0.5f, 0));
                 body.addOrReplaceChild("left_wing", CubeListBuilder.create().texOffs(32, 32).mirror().addBox(0, 0, 0, 12, 10, 1), PartPose.offsetAndRotation(1, 1, 2, 0, -0.5f, 0));
-            }
-            case KOBOLD -> {
-                PartDefinition hood = head.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -7, 0));
-                hood.addOrReplaceChild("tip", CubeListBuilder.create().texOffs(36, 32).addBox(-2, -3, -2, 4, 3, 4), PartPose.offsetAndRotation(0, -3, 1, -0.3f, 0, 0));
-                PartDefinition pick = rArm.addOrReplaceChild("pick", CubeListBuilder.create().texOffs(52, 32).addBox(-0.5f, -5, -0.5f, 1, 10, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
-                pick.addOrReplaceChild("pick_head", CubeListBuilder.create().texOffs(36, 40).addBox(-3, 0, -0.5f, 6, 1, 1), PartPose.offset(0, -5, 0));
             }
             case BROWNIE -> {
                 head.addOrReplaceChild("mop", CubeListBuilder.create().texOffs(0, 32).addBox(-4.5f, -3, -4.5f, 9, 3, 9), PartPose.offset(0, -6.5f, 0));
