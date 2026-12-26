@@ -125,6 +125,10 @@
         {
           "translate": "tooltip.animalfolklore.wild_ginseng.1",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wild_ginseng.2",
+          "color": "gray"
         }
       ]
     },
@@ -150,6 +154,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.peach_of_immortality.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.peach_of_immortality.2",
           "color": "gray"
         }
       ]
@@ -177,6 +185,10 @@
         {
           "translate": "tooltip.animalfolklore.elixir_of_life.1",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.elixir_of_life.2",
+          "color": "gray"
         }
       ]
     },
@@ -202,6 +214,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.vermilion_spirit.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_spirit.2",
           "color": "gray"
         }
       ]
@@ -263,6 +279,10 @@
         {
           "translate": "tooltip.animalfolklore.black_tortoise_spirit.1",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.black_tortoise_spirit.2",
+          "color": "gray"
         }
       ]
     },
@@ -323,6 +343,10 @@
         {
           "translate": "tooltip.animalfolklore.white_tiger_spirit.1",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.white_tiger_spirit.2",
+          "color": "gray"
         }
       ]
     },
@@ -382,6 +406,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.azure_dragon_spirit.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.azure_dragon_spirit.2",
           "color": "gray"
         }
       ]
@@ -2423,6 +2451,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.yonggung_elixir.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.yonggung_elixir.3",
           "color": "gray"
         }
       ]
@@ -10210,6 +10242,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.qilin_spirit.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_spirit.2",
           "color": "gray"
         }
       ]
