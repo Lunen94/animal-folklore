@@ -99,6 +99,10 @@ public final class StatPanel {
             this.setX(this.on.getGuiLeft() + 127);
             this.setY(this.on.getGuiTop() + 61);
             super.renderContents(g, mouseX, mouseY, partial);
+            // 창도 여기서 그린다: 화면이 다 그려진 뒤(Render.Post)에는 설명 말풍선을 띄울 수 없고 들고 있는 아이템을 덮는다
+            int[] b = bounds(this.on);
+            Player p = Minecraft.getInstance().player;
+            if (b != null && p != null) draw(g, Minecraft.getInstance().font, p, b, mouseX, mouseY);
         }
     }
 
@@ -133,13 +137,6 @@ public final class StatPanel {
     static void released(ScreenEvent.MouseButtonReleased.Pre event) {
         int[] b = bounds(event.getScreen());
         if (b != null && inside(b, event.getMouseX(), event.getMouseY())) event.setCanceled(true);
-    }
-
-    @SubscribeEvent
-    static void render(ScreenEvent.Render.Post event) {
-        int[] b = bounds(event.getScreen());
-        Player p = Minecraft.getInstance().player;
-        if (b != null && p != null) draw(event.getGuiGraphics(), Minecraft.getInstance().font, p, b, event.getMouseX(), event.getMouseY());
     }
 
     // ------------------------------------------------------------------ 그리기
