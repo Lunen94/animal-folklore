@@ -68,8 +68,8 @@ public class QalupalikModel extends EntityModel<WfolkRenderState> {
         if (!swim) h.walk(s.walkAnimationPos, s.walkAnimationSpeed, 3.4f, 0.7f);
         if (s.attackTime > 0.0f) {                    // 두 손톱으로 위에서 낚아챈다
             float a = s.attackTime, up = a < 0.35f ? a / 0.35f : Math.max(0.0f, 1.0f - (a - 0.35f) / 0.2f), hit = a < 0.35f ? 0.0f : Mth.sin((a - 0.35f) / 0.65f * Mth.PI);
-            Human.set(h.r, Mth.lerp(up, h.r[0], -2.5f) + 0.5f * hit, 0.35f - 0.45f * hit, 0.0f, h.r[3] * (1.0f - hit) - 0.3f * up);
-            Human.set(h.l, Mth.lerp(up, h.l[0], -2.2f) + 0.4f * hit, 0.35f - 0.45f * hit, 0.0f, h.l[3] * (1.0f - hit) - 0.3f * up);
+            Human.set(h.r, Mth.lerp(hit, Mth.lerp(up, h.r[0], -2.5f), -1.25f), 0.35f - 0.45f * hit, 0.0f, h.r[3] * (1.0f - hit) - 0.3f * up);
+            Human.set(h.l, Mth.lerp(hit, Mth.lerp(up, h.l[0], -2.2f), -1.15f), 0.35f - 0.45f * hit, 0.0f, h.l[3] * (1.0f - hit) - 0.3f * up);
             h.lean += -0.25f * up + 0.3f * hit;
             h.headX -= 0.2f * hit;
             this.jaw.xRot += 0.5f * hit;
