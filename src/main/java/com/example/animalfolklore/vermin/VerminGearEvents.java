@@ -80,7 +80,7 @@ public final class VerminGearEvents {
         if (!pressed) return;
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (!chest.is(VerminRegistry.SLOUGH_WINGS.get()) || player.onGround() || player.isInWater() || player.isFallFlying()
-                || player.getAbilities().flying || player.isPassenger() || player.getDeltaMovement().y >= 0 || player.hasEffect(MobEffects.SLOW_FALLING)) {
+                || player.getAbilities().flying || player.isPassenger() || player.getDeltaMovement().y >= 0 || com.example.animalfolklore.gear.DivineGearEvents.airTicks(player) < 5 || player.hasEffect(MobEffects.SLOW_FALLING)) {
             return;
         }
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, GLIDE_TICKS, 0, false, true, true));

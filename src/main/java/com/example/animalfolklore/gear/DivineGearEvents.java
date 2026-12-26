@@ -29,8 +29,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -50,8 +48,18 @@ public final class DivineGearEvents {
     private static final String REBIRTH_READY = "animalfolklore_rebirth_ready";
     public static final int REBIRTH_COOLDOWN = 6000;
 
-    private static final Set<UUID> JUMP_HELD = new HashSet<>();
-    private static final Set<UUID> AIR_JUMPED = new HashSet<>();
+    private static final java.util.Map<UUID, AirPress> JUMPS = new java.util.HashMap<>();
+
+    /** 땅에서 떨어진 지 몇 틱인가 (점프 한 번에 공중 능력이 함께 나가지 않게). */
+    public static int airTicks(Player player) {
+        AirPress p = JUMPS.get(player.getUUID());
+        return p == null ? 0 : p.airTicks();
+    }
+
+    /** 개발용 (CI 서버 시험). */
+    public static void selfTest() {
+        AirPress.selfTest();
+    }
 
     // ------------------------------------------------------------------ 매 틱
 
@@ -64,12 +72,9 @@ public final class DivineGearEvents {
         }
         // 청룡: 구름 밟기 · 폭풍 질주
         boolean legs = GearRegistry.dragonLegs(player);
-        boolean jump = sp.getLastClientInput().jump();
-        boolean rising = jump && !JUMP_HELD.contains(player.getUUID());
-        if (jump) JUMP_HELD.add(player.getUUID()); else JUMP_HELD.remove(player.getUUID());
-        if (player.onGround() || player.isInWater() || player.onClimbable()) AIR_JUMPED.remove(player.getUUID());
-        if (legs && rising && !player.onGround() && !player.isInWater() && !player.onClimbable() && !player.isFallFlying()
-                && !player.getAbilities().flying && !player.isPassenger() && AIR_JUMPED.add(player.getUUID())) {
+        boolean grounded = player.onGround() || player.isInWater() || player.onClimbable() || player.isPassenger() || player.getAbilities().flying || player.isFallFlying();
+        boolean again = JUMPS.computeIfAbsent(player.getUUID(), k -> new AirPress()).tick(grounded, sp.getLastClientInput().jump());
+        if (legs && again) {
             Vec3 v = player.getDeltaMovement();
             player.setDeltaMovement(v.x * 1.15, 0.62, v.z * 1.15);
             player.hurtMarked = true;
@@ -86,8 +91,7 @@ public final class DivineGearEvents {
 
     public static void forget(UUID id) {
         GuardianArmor.forget(id);
-        JUMP_HELD.remove(id);
-        AIR_JUMPED.remove(id);
+        JUMPS.remove(id);
     }
 
     // ------------------------------------------------------------------ 피해
