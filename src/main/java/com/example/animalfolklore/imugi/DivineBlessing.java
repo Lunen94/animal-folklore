@@ -71,7 +71,7 @@ public final class DivineBlessing {
         player.getPersistentData().putBoolean(KEY, true);
         apply(player);
         player.setHealth(player.getMaxHealth());
-        player.getFoodData().setFoodLevel(20);
+        player.getFoodData().setFoodLevel(Math.max(20, player.getFoodData().getFoodLevel()));   // 농작물 모드가 늘린 배고픔을 깎지 않는다
         ServerLevel level = (ServerLevel) player.level();
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(), 80, 0.6, 1, 0.6, 0.4);
         level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);

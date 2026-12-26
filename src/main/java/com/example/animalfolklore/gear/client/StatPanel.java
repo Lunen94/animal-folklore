@@ -160,7 +160,8 @@ public final class StatPanel {
         title(out, "life");
         text(out, "health", StatSheet.number(Math.ceil(p.getHealth() * 10) / 10) + " / " + StatSheet.number(p.getMaxHealth()));
         if (p.getAbsorptionAmount() > 0) text(out, "absorption", StatSheet.number(p.getAbsorptionAmount()));
-        text(out, "food", p.getFoodData().getFoodLevel() + " / 20");
+        // 배고픔·갈증은 농작물 모드가 맡는다 (사용자 결정 2026-12-26). 최대치도 그쪽이 늘리므로 지금 값만 보인다
+        text(out, "food", String.valueOf(p.getFoodData().getFoodLevel()));
         text(out, "saturation", StatSheet.number(Math.round(p.getFoodData().getSaturationLevel() * 10) / 10.0));
         if (latest == null) return out;
         String section = "";
