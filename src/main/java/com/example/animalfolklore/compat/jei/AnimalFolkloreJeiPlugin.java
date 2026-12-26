@@ -23,6 +23,18 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         return UID;
     }
 
+    /** 상세 능력치 창이 펼쳐진 자리에는 JEI 목록을 그리지 않는다. */
+    @Override
+    public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
+        registration.addGlobalGuiHandler(new mezz.jei.api.gui.handlers.IGlobalGuiHandler() {
+            @Override
+            public java.util.Collection<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas() {
+                int[] b = com.example.animalfolklore.gear.client.StatPanel.bounds(net.minecraft.client.Minecraft.getInstance().screen);
+                return b == null ? java.util.List.of() : java.util.List.of(new net.minecraft.client.renderer.Rect2i(b[0], b[1], b[2], b[3]));
+            }
+        });
+    }
+
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         // 몹 (생성 알)

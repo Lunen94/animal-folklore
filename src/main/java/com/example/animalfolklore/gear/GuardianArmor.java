@@ -124,6 +124,12 @@ public final class GuardianArmor {
         return 1.0f;
     }
 
+    /** 이 갈래의 상태 이상을 흘려보낼 확률(%). */
+    static int statusChance(LivingEntity e, Line line) {
+        Tier t = worn(e, line);
+        return t == null ? 0 : t.status();
+    }
+
     /** 상태 이상을 흘려보냈는가 (한 번 걸릴 때마다 한 번 굴린다). pierce 면 막을 확률이 30% 준다 (기린의 기술). */
     public static boolean resists(LivingEntity e, Line line, boolean pierce) {
         Tier t = worn(e, line);

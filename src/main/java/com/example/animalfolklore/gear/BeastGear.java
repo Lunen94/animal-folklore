@@ -161,6 +161,10 @@ public final class BeastGear {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(QilinStaff::onAttack);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(AzureStaff::onAttack);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToServer(QilinSwingPayload.TYPE, QilinSwingPayload.CODEC, QilinSwingPayload::handle));
+                .playToServer(QilinSwingPayload.TYPE, QilinSwingPayload.CODEC, QilinSwingPayload::handle)
+                .playToServer(StatSheet.Ask.TYPE, StatSheet.Ask.CODEC, StatSheet.Ask::handle)
+                .playToClient(StatSheet.Answer.TYPE, StatSheet.Answer.CODEC));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Climate::onTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Climate::onLogout);
     }
 }

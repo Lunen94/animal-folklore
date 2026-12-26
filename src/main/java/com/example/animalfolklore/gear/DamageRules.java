@@ -125,7 +125,7 @@ public final class DamageRules {
         return id != null && id.getNamespace().equals(AnimalFolklore.MODID) ? id.getPath() : null;
     }
 
-    private static @Nullable Ward ward(ItemStack s) {
+    static @Nullable Ward ward(ItemStack s) {
         if (s.isEmpty()) return null;
         String p = path(BuiltInRegistries.ITEM.getKey(s.getItem()));
         return p == null ? null : WARDS.get(p);
@@ -289,7 +289,7 @@ public final class DamageRules {
         return p == null ? null : INFUSED.get(p);
     }
 
-    private static int level(ServerLevel level, ItemStack stack, ResourceKey<Enchantment> key) {
+    static int level(ServerLevel level, ItemStack stack, ResourceKey<Enchantment> key) {
         var found = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key);
         if (found.isEmpty()) return 0;
         Holder<Enchantment> h = (Holder<Enchantment>) found.get();
@@ -379,7 +379,7 @@ public final class DamageRules {
     }
 
     /** 이 장신구가 올리는 속성. */
-    private static float accessoryPower(Player p, Element e) {
+    static float accessoryPower(Player p, Element e) {
         boolean on = switch (e) {
             case FIRE -> Accessories.isWearing(p, "ring", GuardianLineRegistry.BIFANG_BEAK_RING.get());
             case WATER -> Accessories.isWearing(p, "back", GuardianLineRegistry.BLACK_WAVE_CAPE.get());
@@ -506,10 +506,27 @@ public final class DamageRules {
         };
     }
 
+    /** 마법 무기의 기본 마법 피해 (아니면 0). */
+    static int magicOf(ItemStack stack) {
+        String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : "bifang_flame_fan".equals(p) ? 4 : 0;
+    }
+
+    /** 이 무기가 덧붙이는 속성 피해 (설명 줄·상태창). */
+    static @Nullable Infusion infusionOf(ItemStack stack) {
+        Infusion in = infusion(stack);
+        if (in != null) return in;
+        String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        if ("bifang_flame_fan".equals(p)) return FAN_FLAME;
+        if ("frozen_war_mace".equals(p)) return new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
+        if ("laevateinn".equals(p)) return new Infusion(Element.FIRE, 4.0f, 0.0f);
+        return null;
+    }
+
     /** 장비 설명 끝에 붙는 줄: 무기의 마법·고정·속성 피해, 방어구 속성치·마법 방어·독 저항. */
     public static void tooltip(ItemStack stack, Consumer<Component> out) {
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        int magic = "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : "bifang_flame_fan".equals(p) ? 4 : 0;
+        int magic = magicOf(stack);
         if (magic > 0) out.accept(Component.translatable("tooltip.animalfolklore.damage.magic", magic).withStyle(ChatFormatting.LIGHT_PURPLE));
         float fixed = fixedDamage(stack);
         if (fixed > 0.0f) out.accept(Component.translatable("tooltip.animalfolklore.damage.true", (int) fixed).withStyle(ChatFormatting.WHITE));
@@ -521,10 +538,7 @@ public final class DamageRules {
             default -> null;
         };
         if (power != null) out.accept(Component.translatable("tooltip.animalfolklore.element.accessory", name(power)).withStyle(color(power)));
-        Infusion in = infusion(stack);
-        if (in == null && "bifang_flame_fan".equals(p)) in = FAN_FLAME;
-        if (in == null && "frozen_war_mace".equals(p)) in = new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
-        if (in == null && "laevateinn".equals(p)) in = new Infusion(Element.FIRE, 4.0f, 0.0f);
+        Infusion in = infusionOf(stack);
         if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));
         GuardianArmor.tooltip(stack, out);
         Ward w = ward(stack);
