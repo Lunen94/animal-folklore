@@ -1,0 +1,111 @@
+{
+  "parent": "animalfolklore:norse/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:gleipnir_fragment"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.gleipnir.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.gleipnir.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.skoll_fur"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.hati_fur"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.ovinnik_fur"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.string"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.feather"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.cod"
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.stone"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.skoll"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.skoll"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.hati"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.hati"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.ovinnik"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.ovinnik"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gleipnir_fragment": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:gleipnir_fragment"
+          }
+        ]
+      }
+    }
+  }
+}

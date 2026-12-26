@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:guardian/north_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_soul"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_soul.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_soul.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.black_tortoise_shell"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.black_tortoise_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.black_tortoise"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.black_tortoise"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_tortoise_soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_soul"
+          }
+        ]
+      }
+    }
+  }
+}

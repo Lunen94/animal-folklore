@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/soul_4",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_sword"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sword_4.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sword_4.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.four_guardian_sword"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.qilin_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_sword"
+          }
+        ]
+      }
+    }
+  }
+}

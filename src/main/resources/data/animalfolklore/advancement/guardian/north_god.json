@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/north_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_spirit"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_god.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_god.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.black_tortoise"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.black_tortoise"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "black_tortoise_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_spirit"
+          }
+        ]
+      }
+    }
+  }
+}

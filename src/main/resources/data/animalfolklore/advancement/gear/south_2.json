@@ -1,0 +1,65 @@
+{
+  "parent": "animalfolklore:gear/south_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:blazing_heatproof_scale_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.south_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.south_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.heatproof_scale_chestplate"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.bifang_white_beak"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.bifang"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.bifang"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "blazing_heatproof_scale_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:blazing_heatproof_scale_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

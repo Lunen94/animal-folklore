@@ -1,0 +1,112 @@
+{
+  "parent": "animalfolklore:gear/sword_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:guardian_soul"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.soul_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.soul_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.earth_turtle_heart"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.raiju_thunder_orb"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.bifang_white_beak"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.luwu_claw"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.aspidochelone"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.aspidochelone"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.raiju"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.raiju"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.bifang"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.bifang"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.luwu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.luwu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "guardian_soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:guardian_soul"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/world_root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:nidhogg_scale"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.nidhogg.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.nidhogg.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.nidhogg"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.nidhogg"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "nidhogg_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:nidhogg_scale"
+          }
+        ]
+      }
+    }
+  }
+}

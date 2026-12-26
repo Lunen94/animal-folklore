@@ -1,0 +1,86 @@
+{
+  "parent": "animalfolklore:gear/ink_silk",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:ink_silk_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.ink_silk_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.ink_silk_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.ink_silk"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ink_silk_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:ink_silk_helmet"
+          }
+        ]
+      }
+    },
+    "ink_silk_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:ink_silk_chestplate"
+          }
+        ]
+      }
+    },
+    "ink_silk_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:ink_silk_leggings"
+          }
+        ]
+      }
+    },
+    "ink_silk_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:ink_silk_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ink_silk_helmet",
+      "ink_silk_chestplate",
+      "ink_silk_leggings",
+      "ink_silk_boots"
+    ]
+  ]
+}

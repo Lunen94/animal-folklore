@@ -1,0 +1,60 @@
+{
+  "parent": "animalfolklore:gear/sword_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:four_guardian_soul"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.soul_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.soul_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.black_tortoise_soul"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.azure_dragon_soul"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.vermilion_soul"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.white_tiger_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "four_guardian_soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:four_guardian_soul"
+          }
+        ]
+      }
+    }
+  }
+}

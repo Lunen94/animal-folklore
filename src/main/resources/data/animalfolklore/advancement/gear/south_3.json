@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/south_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:vermilion_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.south_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.south_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.blazing_heatproof_scale_chestplate"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.vermilion_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vermilion_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

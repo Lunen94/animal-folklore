@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:chupacabra_necklace"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.fangs.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.fangs.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.string"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.leather"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.chupacabra_fang"
+                    },
+                    "3"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.chupacabra"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.chupacabra"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "chupacabra_necklace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:chupacabra_necklace"
+          }
+        ]
+      }
+    }
+  }
+}

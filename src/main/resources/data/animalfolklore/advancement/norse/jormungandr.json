@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:jormungandr_scale"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.jormungandr.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.jormungandr.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.jormungandr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.jormungandr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "jormungandr_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_scale"
+          }
+        ]
+      }
+    }
+  }
+}

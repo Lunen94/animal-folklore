@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:norse/jormungandr",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:jormungandr_venom_scale"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.venom_scale.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.venom_scale.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.jormungandr_scale"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.netherite_scrap"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.jormungandr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.jormungandr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "jormungandr_venom_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_venom_scale"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -76,4 +76,17 @@ public final class Vermin {
         gu.hurtServer(level, level.damageSources().playerAttack(net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level)), 1.0f);
         System.out.println("SMOKE vermin fights " + fights + "/42 peace " + peace + "/7 wrong " + wrong + " hurt " + hurt + "/42 | gu jar " + jar + " out " + gu.inJar() + " " + gu.getBbWidth() + "x" + gu.getBbHeight());
     }
+
+    /** 자동 시험: 발전과제가 모두 읽혔는지, 부모가 이어지는지 (tools/advancement_gen.py 가 만든 것). */
+    public static void advancementTest(ServerLevel level) {
+        java.util.Map<String, Integer> tabs = new java.util.TreeMap<>();
+        int broken = 0;
+        var all = level.getServer().getAdvancements();
+        for (var h : all.getAllAdvancements()) {
+            if (!h.id().getNamespace().equals("animalfolklore")) continue;
+            tabs.merge(h.id().getPath().split("/")[0], 1, Integer::sum);
+            if (h.value().display().isEmpty() || h.value().parent().isPresent() && all.get(h.value().parent().get()) == null || all.tree().get(h) == null) broken++;
+        }
+        System.out.println("SMOKE advancements " + tabs + " broken " + broken);
+    }
 }

@@ -1,0 +1,65 @@
+{
+  "parent": "animalfolklore:gear/north_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:earth_turtle_flowing_frost_helmet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.north_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.north_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.flowing_frost_helmet"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.earth_turtle_heart"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.aspidochelone"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.aspidochelone"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earth_turtle_flowing_frost_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:earth_turtle_flowing_frost_helmet"
+          }
+        ]
+      }
+    }
+  }
+}

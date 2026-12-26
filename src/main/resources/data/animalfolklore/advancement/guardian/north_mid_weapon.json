@@ -1,0 +1,75 @@
+{
+  "parent": "animalfolklore:guardian/north_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:earth_turtle_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_mid_weapon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_mid_weapon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.earth_turtle_carapace"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.earth_turtle_heart"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.stick"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.aspidochelone"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.aspidochelone"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earth_turtle_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:earth_turtle_shield"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "parent": "animalfolklore:gear/heat_scale",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:heat_scale_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.heat_scale_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.heat_scale_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.heat_scale"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heat_scale_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heat_scale_helmet"
+          }
+        ]
+      }
+    },
+    "heat_scale_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heat_scale_chestplate"
+          }
+        ]
+      }
+    },
+    "heat_scale_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heat_scale_leggings"
+          }
+        ]
+      }
+    },
+    "heat_scale_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heat_scale_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "heat_scale_helmet",
+      "heat_scale_chestplate",
+      "heat_scale_leggings",
+      "heat_scale_boots"
+    ]
+  ]
+}

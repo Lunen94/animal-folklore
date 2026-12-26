@@ -1,0 +1,49 @@
+{
+  "parent": "animalfolklore:norse/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:orichalcum_ingot"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.metal.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.metal.desc"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "orichalcum_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:orichalcum_ingot"
+          }
+        ]
+      }
+    },
+    "adamantite_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:adamantite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "orichalcum_ingot",
+      "adamantite_ingot"
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "parent": "animalfolklore:gear/bristle_fur",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:bristle_white_fur_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.bristle_fur_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.bristle_fur_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.bristle_white_fur"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bristle_white_fur_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_white_fur_helmet"
+          }
+        ]
+      }
+    },
+    "bristle_white_fur_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_white_fur_chestplate"
+          }
+        ]
+      }
+    },
+    "bristle_white_fur_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_white_fur_leggings"
+          }
+        ]
+      }
+    },
+    "bristle_white_fur_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_white_fur_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bristle_white_fur_helmet",
+      "bristle_white_fur_chestplate",
+      "bristle_white_fur_leggings",
+      "bristle_white_fur_boots"
+    ]
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/four",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_spirit"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.qilin.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.qilin.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.qilin"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.qilin"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_spirit"
+          }
+        ]
+      }
+    }
+  }
+}

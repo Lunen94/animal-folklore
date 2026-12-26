@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/metal",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:frozen_armor_shard"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.draugr.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.draugr.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.draugr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.draugr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "frozen_armor_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:frozen_armor_shard"
+          }
+        ]
+      }
+    }
+  }
+}

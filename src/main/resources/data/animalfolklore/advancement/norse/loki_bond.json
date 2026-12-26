@@ -1,0 +1,82 @@
+{
+  "parent": "animalfolklore:norse/hel",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:loki_bond"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.loki_bond.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.loki_bond.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.hel_crown"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.gold_ingot"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.fenrir_fang"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.hel"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.hel"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.fenrir"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.fenrir"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "loki_bond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:loki_bond"
+          }
+        ]
+      }
+    }
+  }
+}

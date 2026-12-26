@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/south_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:bifang_flame_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.south_mid_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.south_mid_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.bifang_flame_feather"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.bifang_white_beak"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.bifang"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.bifang"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bifang_flame_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bifang_flame_helmet"
+          }
+        ]
+      }
+    },
+    "bifang_flame_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bifang_flame_chestplate"
+          }
+        ]
+      }
+    },
+    "bifang_flame_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bifang_flame_leggings"
+          }
+        ]
+      }
+    },
+    "bifang_flame_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bifang_flame_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bifang_flame_helmet",
+      "bifang_flame_chestplate",
+      "bifang_flame_leggings",
+      "bifang_flame_boots"
+    ]
+  ]
+}

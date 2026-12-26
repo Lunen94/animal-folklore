@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:luwu_claw"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.west_mid.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.west_mid.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.luwu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.luwu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "luwu_claw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:luwu_claw"
+          }
+        ]
+      }
+    }
+  }
+}

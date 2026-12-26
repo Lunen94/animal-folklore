@@ -1,0 +1,78 @@
+{
+  "parent": "animalfolklore:gear/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:heat_scale"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.heat_scale.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.heat_scale.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.salamander_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.fire_rat_fur"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.salamander"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.salamander"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.fire_rat"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.fire_rat"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heat_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heat_scale"
+          }
+        ]
+      }
+    }
+  }
+}

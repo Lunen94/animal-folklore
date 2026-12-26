@@ -1,0 +1,78 @@
+{
+  "parent": "animalfolklore:gear/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:ink_silk"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.ink_silk.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.ink_silk.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.umibozu_torn_robe"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.soaked_sobok"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.umibozu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.umibozu"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.water_ghost"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.water_ghost"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "ink_silk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:ink_silk"
+          }
+        ]
+      }
+    }
+  }
+}

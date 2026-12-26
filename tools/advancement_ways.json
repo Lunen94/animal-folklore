@@ -1,0 +1,30 @@
+{
+ "morning_dew": [
+  "아침 이슬: 맑은 새벽, 빈 유리병으로 하늘이 보이는 풀·꽃·잎을 우클릭",
+  "Morning dew: use a glass bottle on open-sky grass, flowers or leaves at clear dawn"
+ ],
+ "peach_of_immortality": [
+  "천도복숭아: 농부 장인이나 떠돌이 상인에게서 산다",
+  "Peach of immortality: bought from a master farmer or wandering trader"
+ ],
+ "wild_ginseng": [
+  "산삼: 타이가·어두운 숲·거대 자작나무 숲에서 캔다",
+  "Wild ginseng: dug up in taigas, dark forests and old birch forests"
+ ],
+ "return_rune": [
+  "귀환의 룬: 오딘의 왕좌를 빈손으로 우클릭해 받는다",
+  "Return rune: use Odin's throne with an empty hand"
+ ],
+ "phoenix_feather": [
+  "불사조 깃털: 길들인 불사조가 5~10분마다 떨군다",
+  "Phoenix feather: dropped by a tamed phoenix every 5-10 minutes"
+ ],
+ "orichalcum_ingot": [
+  "오리할콘: 드베르그와 교환, 드베르그 마을 상자, 파프니르",
+  "Orichalcum: dvergr trades, dvergr village chests, Fafnir"
+ ],
+ "adamantite_ingot": [
+  "아다만타이트: 드베르그와 교환, 드베르그 마을 상자, 파프니르",
+  "Adamantite: dvergr trades, dvergr village chests, Fafnir"
+ ]
+}

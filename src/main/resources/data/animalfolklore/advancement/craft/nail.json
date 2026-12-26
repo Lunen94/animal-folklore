@@ -1,0 +1,88 @@
+{
+  "parent": "animalfolklore:craft/tusk",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qalupalik_nail_sword"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.nail.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.nail.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.qalupalik_nail"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.upir_blood"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.stick"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.qalupalik"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.qalupalik"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.upir"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.upir"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "qalupalik_nail_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qalupalik_nail_sword"
+          }
+        ]
+      }
+    }
+  }
+}

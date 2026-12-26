@@ -1,0 +1,95 @@
+{
+  "parent": "animalfolklore:norse/imugi",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:imugi_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.imugi_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.imugi_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.imugi_metalhide"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.orichalcum_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.orichalcum_ingot",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "imugi_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:imugi_helmet"
+          }
+        ]
+      }
+    },
+    "imugi_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:imugi_chestplate"
+          }
+        ]
+      }
+    },
+    "imugi_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:imugi_leggings"
+          }
+        ]
+      }
+    },
+    "imugi_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:imugi_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "imugi_helmet",
+      "imugi_chestplate",
+      "imugi_leggings",
+      "imugi_boots"
+    ]
+  ]
+}

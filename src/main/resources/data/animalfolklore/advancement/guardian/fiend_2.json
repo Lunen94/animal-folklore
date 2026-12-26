@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:guardian/fiend_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:taowu_tusk_mask"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.fiend_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.fiend_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.taowu_tusk"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.leather"
+                    },
+                    "3"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.iron_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.taowu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.taowu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "taowu_tusk_mask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:taowu_tusk_mask"
+          }
+        ]
+      }
+    }
+  }
+}

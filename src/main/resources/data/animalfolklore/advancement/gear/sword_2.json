@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/soul_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:guardian_sword"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sword_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sword_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.lesser_guardian_sword"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.guardian_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "guardian_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:guardian_sword"
+          }
+        ]
+      }
+    }
+  }
+}

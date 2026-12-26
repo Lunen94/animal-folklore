@@ -1,0 +1,95 @@
+{
+  "parent": "animalfolklore:norse/imugi",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:imugi_spear"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.imugi_spear.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.imugi_spear.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.imugi_metalhide"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.orichalcum_ingot"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.imugi_fang"
+                    },
+                    "3"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.adamantite_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.orichalcum_ingot",
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.imugi"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.imugi"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.adamantite_ingot",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "imugi_spear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:imugi_spear"
+          }
+        ]
+      }
+    }
+  }
+}

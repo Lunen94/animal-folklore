@@ -45,7 +45,7 @@ public class SerpentModel extends EntityModel<KfolkRenderState> {
     public void setupAnim(KfolkRenderState s) {
         super.setupAnim(s);
         float t = s.ageInTicks, move = Crawl.move(s.walkAnimationSpeed), pos = s.walkAnimationPos;
-        float lunge = Crawl.lunge(s.attackTime), rear = s.hunting ? 1.0f : 0.0f;
+        float lunge = Math.max(-0.15f, Crawl.lunge(s.attackTime)), rear = s.hunting ? 1.0f : 0.0f;
         for (int i = 0; i < this.back.length; i++) {      // 기는 동안 굽이가 뒤로 흘러간다
             float wave = Mth.sin(t * 0.32f - i * 1.05f);
             this.back[i].yRot = this.back[i].yRot * (1.0f - 0.55f * move) + wave * (0.05f + 0.36f * move);

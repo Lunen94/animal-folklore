@@ -1,0 +1,90 @@
+{
+  "parent": "animalfolklore:norse/surtr",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:gnawed_root"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.world_root.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.world_root.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "block.minecraft.crimson_stem"
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.warped_stem"
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.bone_block"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.jormungandr_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.surtr_shard"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.jormungandr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.jormungandr"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.surtr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.surtr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gnawed_root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:gnawed_root"
+          }
+        ]
+      }
+    }
+  }
+}

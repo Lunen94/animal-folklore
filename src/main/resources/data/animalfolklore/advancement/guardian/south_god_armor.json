@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/south_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:vermilion_guard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.south_god_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.south_god_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.vermilion_plume"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.vermilion_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.vermilion_bird"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.vermilion_bird"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vermilion_guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_guard_helmet"
+          }
+        ]
+      }
+    },
+    "vermilion_guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_guard_chestplate"
+          }
+        ]
+      }
+    },
+    "vermilion_guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_guard_leggings"
+          }
+        ]
+      }
+    },
+    "vermilion_guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_guard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vermilion_guard_helmet",
+      "vermilion_guard_chestplate",
+      "vermilion_guard_leggings",
+      "vermilion_guard_boots"
+    ]
+  ]
+}

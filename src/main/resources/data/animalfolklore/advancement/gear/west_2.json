@@ -1,0 +1,65 @@
+{
+  "parent": "animalfolklore:gear/west_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:luwu_bristle_fur_boots"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.west_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.west_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.bristle_fur_boots"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.luwu_claw"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.luwu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.luwu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "luwu_bristle_fur_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:luwu_bristle_fur_boots"
+          }
+        ]
+      }
+    }
+  }
+}

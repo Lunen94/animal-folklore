@@ -1,0 +1,79 @@
+{
+  "parent": "animalfolklore:craft/feather",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:elixir_of_life"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.elixir.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.elixir.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.phoenix_feather"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.wild_ginseng"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.honey_bottle"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.peach_of_immortality"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.golden_apple"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.phoenix_feather",
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.wild_ginseng",
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.peach_of_immortality",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "elixir_of_life": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:elixir_of_life"
+          }
+        ]
+      }
+    }
+  }
+}

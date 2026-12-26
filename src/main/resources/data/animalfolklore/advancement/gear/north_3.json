@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/north_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_helmet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.north_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.north_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.earth_turtle_flowing_frost_helmet"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.black_tortoise_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_tortoise_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_helmet"
+          }
+        ]
+      }
+    }
+  }
+}

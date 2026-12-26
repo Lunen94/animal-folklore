@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:norse/surtr_ember",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:laevateinn"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.laevateinn.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.laevateinn.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.netherite_sword"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.surtr_ember"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "laevateinn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:laevateinn"
+          }
+        ]
+      }
+    }
+  }
+}

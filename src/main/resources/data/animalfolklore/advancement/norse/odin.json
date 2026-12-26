@@ -1,0 +1,73 @@
+{
+  "parent": "animalfolklore:norse/thor",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:gungnir"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.odin.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.odin.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.odin"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.odin"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "gungnir": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:gungnir"
+          }
+        ]
+      }
+    },
+    "odin_helm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:odin_helm"
+          }
+        ]
+      }
+    },
+    "odin_cloak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:odin_cloak"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gungnir",
+      "odin_helm",
+      "odin_cloak"
+    ]
+  ]
+}

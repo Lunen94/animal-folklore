@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "animalfolklore:gungnir"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.root.title"
+    },
+    "description": {
+      "translate": "advancements.animalfolklore.norse.root.desc"
+    },
+    "background": "minecraft:block/blackstone",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

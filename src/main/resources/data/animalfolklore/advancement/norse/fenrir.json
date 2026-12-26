@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/gleipnir",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:fenrir_fang"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.fenrir.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.fenrir.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.fenrir"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.fenrir"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fenrir_fang": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:fenrir_fang"
+          }
+        ]
+      }
+    }
+  }
+}

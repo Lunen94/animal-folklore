@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:earth_turtle_heart"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_mid.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_mid.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.aspidochelone"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.aspidochelone"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "earth_turtle_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:earth_turtle_heart"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "parent": "animalfolklore:norse/venom_scale",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:jormungandr_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.venom_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.venom_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.netherite_piece"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.jormungandr_venom_scale"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "jormungandr_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_helmet"
+          }
+        ]
+      }
+    },
+    "jormungandr_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_chestplate"
+          }
+        ]
+      }
+    },
+    "jormungandr_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_leggings"
+          }
+        ]
+      }
+    },
+    "jormungandr_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jormungandr_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "jormungandr_helmet",
+      "jormungandr_chestplate",
+      "jormungandr_leggings",
+      "jormungandr_boots"
+    ]
+  ]
+}

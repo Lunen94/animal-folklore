@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/east_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:raiju_hide_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.east_mid_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.east_mid_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.raiju_tail"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.raiju_thunder_orb"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.raiju"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.raiju"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "raiju_hide_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:raiju_hide_helmet"
+          }
+        ]
+      }
+    },
+    "raiju_hide_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:raiju_hide_chestplate"
+          }
+        ]
+      }
+    },
+    "raiju_hide_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:raiju_hide_leggings"
+          }
+        ]
+      }
+    },
+    "raiju_hide_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:raiju_hide_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "raiju_hide_helmet",
+      "raiju_hide_chestplate",
+      "raiju_hide_leggings",
+      "raiju_hide_boots"
+    ]
+  ]
+}

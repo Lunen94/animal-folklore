@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:guardian/south_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:vermilion_bow"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.south_god_weapon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.south_god_weapon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.vermilion_plume"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.vermilion_spirit"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.string"
+                    },
+                    "3"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.vermilion_bird"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.vermilion_bird"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "vermilion_bow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_bow"
+          }
+        ]
+      }
+    }
+  }
+}

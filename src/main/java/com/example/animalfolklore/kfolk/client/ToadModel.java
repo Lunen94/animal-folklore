@@ -61,6 +61,7 @@ public class ToadModel extends EntityModel<KfolkRenderState> {
         float open = s.tongue > 0 ? 1.0f : bite;
         this.jaw.xRot += 0.55f * open;
         this.tongue.visible = s.tongue > 0;
+        this.tongue.xRot = s.xRot * Mth.DEG_TO_RAD - this.body.xRot - this.head.xRot;   // 고개를 젖혀도 혀는 노리는 쪽으로 곧게
         this.tongue.zScale = Math.max(1.0f, s.tongue * 16.0f);
         float blink = (t % 90) < 4 ? 0.45f : 1.0f;
         for (int d = 0; d < 2; d++) {

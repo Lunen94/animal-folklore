@@ -1,0 +1,79 @@
+{
+  "parent": "animalfolklore:craft/nail",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_silk_whip"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.whip.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.whip.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.ink_silk"
+                    },
+                    "3"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.umibozu_ink"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.lead"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.stick"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.umibozu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.umibozu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_silk_whip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_silk_whip"
+          }
+        ]
+      }
+    }
+  }
+}

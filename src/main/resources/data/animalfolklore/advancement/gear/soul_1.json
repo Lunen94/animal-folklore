@@ -1,0 +1,60 @@
+{
+  "parent": "animalfolklore:gear/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:lesser_four_soul"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.soul_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.soul_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.ink_silk"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.sky_feather"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.heat_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.bristle_white_fur"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lesser_four_soul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:lesser_four_soul"
+          }
+        ]
+      }
+    }
+  }
+}

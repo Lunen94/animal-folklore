@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:taotie_jar"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.fiend_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.fiend_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.taotie_horn"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "block.minecraft.copper_block"
+                    },
+                    "5"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.chest"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.taotie"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.taotie"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "taotie_jar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:taotie_jar"
+          }
+        ]
+      }
+    }
+  }
+}

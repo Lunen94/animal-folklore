@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/sky_feather",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:storm_feather_leggings"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.east_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.east_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.diamond_leggings"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.sky_feather"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "storm_feather_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:storm_feather_leggings"
+          }
+        ]
+      }
+    }
+  }
+}

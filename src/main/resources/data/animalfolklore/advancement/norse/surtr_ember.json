@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:norse/surtr",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:surtr_ember"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.surtr_ember.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.surtr_ember.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.surtr_shard"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.netherite_scrap"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.surtr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.surtr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "surtr_ember": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:surtr_ember"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "parent": "animalfolklore:craft/slough",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:dawn_essence"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.dawn.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.dawn.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "block.minecraft.glowstone"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.morning_dew"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.sunflower"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.blue_dye"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.pink_dye"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.gold_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.morning_dew",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "dawn_essence": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:dawn_essence"
+          }
+        ]
+      }
+    }
+  }
+}

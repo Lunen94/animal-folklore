@@ -1,0 +1,78 @@
+{
+  "parent": "animalfolklore:gear/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:sky_feather"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sky_feather.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sky_feather.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.harpy_feather"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.roc_feather"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.harpy"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.harpy"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.roc"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.roc"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sky_feather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sky_feather"
+          }
+        ]
+      }
+    }
+  }
+}

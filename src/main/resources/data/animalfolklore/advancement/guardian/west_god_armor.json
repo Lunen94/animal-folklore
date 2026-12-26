@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/west_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:white_tiger_guard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.west_god_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.west_god_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.white_tiger_claw"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.white_tiger_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.white_tiger"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.white_tiger"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "white_tiger_guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_guard_helmet"
+          }
+        ]
+      }
+    },
+    "white_tiger_guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_guard_chestplate"
+          }
+        ]
+      }
+    },
+    "white_tiger_guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_guard_leggings"
+          }
+        ]
+      }
+    },
+    "white_tiger_guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_guard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_tiger_guard_helmet",
+      "white_tiger_guard_chestplate",
+      "white_tiger_guard_leggings",
+      "white_tiger_guard_boots"
+    ]
+  ]
+}

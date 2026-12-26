@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/west_3",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_boots"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.west_4.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.west_4.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.white_tiger_boots"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.qilin_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_boots"
+          }
+        ]
+      }
+    }
+  }
+}

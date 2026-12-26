@@ -1,0 +1,75 @@
+{
+  "parent": "animalfolklore:guardian/north_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_hammer"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_god_weapon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_god_weapon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.black_tortoise_shell"
+                    },
+                    "5"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.black_tortoise_spirit"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.stick"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.black_tortoise"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.black_tortoise"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_tortoise_hammer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_hammer"
+          }
+        ]
+      }
+    }
+  }
+}

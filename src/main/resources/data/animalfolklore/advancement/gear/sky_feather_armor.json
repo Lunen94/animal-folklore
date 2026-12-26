@@ -1,0 +1,86 @@
+{
+  "parent": "animalfolklore:gear/sky_feather",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:sky_feather_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sky_feather_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sky_feather_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.sky_feather"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sky_feather_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sky_feather_helmet"
+          }
+        ]
+      }
+    },
+    "sky_feather_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sky_feather_chestplate"
+          }
+        ]
+      }
+    },
+    "sky_feather_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sky_feather_leggings"
+          }
+        ]
+      }
+    },
+    "sky_feather_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sky_feather_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sky_feather_helmet",
+      "sky_feather_chestplate",
+      "sky_feather_leggings",
+      "sky_feather_boots"
+    ]
+  ]
+}

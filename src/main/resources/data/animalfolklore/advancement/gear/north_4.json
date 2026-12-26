@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/north_3",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_helmet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.north_4.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.north_4.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.black_tortoise_helmet"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.qilin_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_helmet"
+          }
+        ]
+      }
+    }
+  }
+}

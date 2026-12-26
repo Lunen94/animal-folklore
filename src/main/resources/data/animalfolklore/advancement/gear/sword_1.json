@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/soul_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:lesser_guardian_sword"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sword_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sword_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.diamond_sword"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.lesser_four_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "lesser_guardian_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:lesser_guardian_sword"
+          }
+        ]
+      }
+    }
+  }
+}

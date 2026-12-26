@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/west_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:white_tiger_boots"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.west_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.west_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.luwu_bristle_fur_boots"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.white_tiger_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "white_tiger_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_boots"
+          }
+        ]
+      }
+    }
+  }
+}

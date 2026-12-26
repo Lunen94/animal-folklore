@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/fiend_4",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:shun_essence"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.shun.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.shun.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.shun"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.shun"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "shun_essence": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:shun_essence"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/fenrir",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:hel_crown"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.hel.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.hel.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.hel"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.hel"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "hel_crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:hel_crown"
+          }
+        ]
+      }
+    }
+  }
+}

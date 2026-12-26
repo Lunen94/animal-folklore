@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:bifang_white_beak"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.south_mid.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.south_mid.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.bifang"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.bifang"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bifang_white_beak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bifang_white_beak"
+          }
+        ]
+      }
+    }
+  }
+}

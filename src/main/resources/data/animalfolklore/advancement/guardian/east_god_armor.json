@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/east_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:azure_dragon_guard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.east_god_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.east_god_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.azure_dragon_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.azure_dragon_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.azure_dragon"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.azure_dragon"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "azure_dragon_guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_guard_helmet"
+          }
+        ]
+      }
+    },
+    "azure_dragon_guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_guard_chestplate"
+          }
+        ]
+      }
+    },
+    "azure_dragon_guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_guard_leggings"
+          }
+        ]
+      }
+    },
+    "azure_dragon_guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_guard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "azure_dragon_guard_helmet",
+      "azure_dragon_guard_chestplate",
+      "azure_dragon_guard_leggings",
+      "azure_dragon_guard_boots"
+    ]
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:guardian/west_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:white_tiger_claws"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.west_god_weapon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.west_god_weapon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.white_tiger_claw"
+                    },
+                    "5"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.white_tiger_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.white_tiger"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.white_tiger"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "white_tiger_claws": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_claws"
+          }
+        ]
+      }
+    }
+  }
+}

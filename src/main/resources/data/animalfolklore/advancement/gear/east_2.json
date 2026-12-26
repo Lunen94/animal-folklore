@@ -1,0 +1,65 @@
+{
+  "parent": "animalfolklore:gear/east_1",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:thunder_storm_feather_leggings"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.east_2.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.east_2.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.storm_feather_leggings"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.raiju_thunder_orb"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.raiju"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.raiju"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "thunder_storm_feather_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:thunder_storm_feather_leggings"
+          }
+        ]
+      }
+    }
+  }
+}

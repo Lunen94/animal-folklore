@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/north_god",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_guard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.north_god_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.north_god_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.black_tortoise_shell"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.black_tortoise_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.black_tortoise"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.black_tortoise"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_tortoise_guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_guard_helmet"
+          }
+        ]
+      }
+    },
+    "black_tortoise_guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_guard_chestplate"
+          }
+        ]
+      }
+    },
+    "black_tortoise_guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_guard_leggings"
+          }
+        ]
+      }
+    },
+    "black_tortoise_guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_guard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "black_tortoise_guard_helmet",
+      "black_tortoise_guard_chestplate",
+      "black_tortoise_guard_leggings",
+      "black_tortoise_guard_boots"
+    ]
+  ]
+}

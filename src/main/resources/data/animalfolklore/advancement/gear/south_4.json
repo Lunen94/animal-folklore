@@ -1,0 +1,68 @@
+{
+  "parent": "animalfolklore:gear/south_3",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.south_4.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.south_4.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.vermilion_chestplate"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.qilin_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_chestplate"
+          }
+        ]
+      }
+    },
+    "qilin_winged_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_winged_chestplate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "qilin_chestplate",
+      "qilin_winged_chestplate"
+    ]
+  ]
+}

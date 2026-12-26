@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/ink_silk",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:flowing_frost_helmet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.north_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.north_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.diamond_helmet"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.ink_silk"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "flowing_frost_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:flowing_frost_helmet"
+          }
+        ]
+      }
+    }
+  }
+}

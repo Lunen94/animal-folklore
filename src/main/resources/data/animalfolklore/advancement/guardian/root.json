@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "animalfolklore:four_guardian_soul"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.root.title"
+    },
+    "description": {
+      "translate": "advancements.animalfolklore.guardian.root.desc"
+    },
+    "background": "minecraft:block/chiseled_quartz_block",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

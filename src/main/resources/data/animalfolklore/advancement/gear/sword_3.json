@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/soul_3",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:four_guardian_sword"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.sword_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.sword_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.guardian_sword"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.four_guardian_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "four_guardian_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:four_guardian_sword"
+          }
+        ]
+      }
+    }
+  }
+}

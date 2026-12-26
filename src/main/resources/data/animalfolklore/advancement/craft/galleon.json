@@ -1,0 +1,82 @@
+{
+  "parent": "animalfolklore:craft/sailboat",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:galleon_capsule"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.galleon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.galleon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "block.animalfolklore.sail_cloth"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.tag.minecraft.wooden_fences"
+                },
+                " + ",
+                {
+                  "translate": "block.animalfolklore.red_sail_cloth"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.sailboat_capsule"
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.diamond_block"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.ship_bow"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.ship_cabin"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.ship_stern"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "galleon_capsule": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:galleon_capsule"
+          }
+        ]
+      }
+    }
+  }
+}

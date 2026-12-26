@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/heat_scale",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:heatproof_scale_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.south_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.south_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.diamond_chestplate"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.heat_scale"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "heatproof_scale_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:heatproof_scale_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

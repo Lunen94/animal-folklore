@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/loki_bond",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:loki_mask"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.loki.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.loki.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.loki"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.loki"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "loki_mask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:loki_mask"
+          }
+        ]
+      }
+    }
+  }
+}

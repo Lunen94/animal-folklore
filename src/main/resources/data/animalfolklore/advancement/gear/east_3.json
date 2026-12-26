@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/east_2",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:azure_dragon_leggings"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.east_3.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.east_3.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.thunder_storm_feather_leggings"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.azure_dragon_soul"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "azure_dragon_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_leggings"
+          }
+        ]
+      }
+    }
+  }
+}

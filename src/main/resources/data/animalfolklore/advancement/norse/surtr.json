@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:surtr_shard"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.surtr.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.surtr.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.surtr"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.surtr"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "surtr_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:surtr_shard"
+          }
+        ]
+      }
+    }
+  }
+}

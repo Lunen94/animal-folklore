@@ -1,0 +1,115 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_tortoise_spirit"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.four.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.four.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.black_tortoise"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.black_tortoise"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.azure_dragon"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.azure_dragon"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.vermilion_bird"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.vermilion_bird"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.white_tiger"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.white_tiger"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "black_tortoise_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_tortoise_spirit"
+          }
+        ]
+      }
+    },
+    "azure_dragon_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:azure_dragon_spirit"
+          }
+        ]
+      }
+    },
+    "vermilion_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:vermilion_spirit"
+          }
+        ]
+      }
+    },
+    "white_tiger_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_spirit"
+          }
+        ]
+      }
+    }
+  }
+}

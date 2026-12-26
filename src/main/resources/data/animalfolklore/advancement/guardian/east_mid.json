@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:raiju_thunder_orb"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.east_mid.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.east_mid.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.raiju"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.raiju"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "raiju_thunder_orb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:raiju_thunder_orb"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:norse/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:mjolnir"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.norse.thor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.norse.thor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.thor"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.thor"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "mjolnir": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:mjolnir"
+          }
+        ]
+      }
+    }
+  }
+}

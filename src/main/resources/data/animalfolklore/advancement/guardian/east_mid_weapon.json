@@ -1,0 +1,62 @@
+{
+  "parent": "animalfolklore:guardian/east_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:thunder_orb_wand"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.east_mid_weapon.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.east_mid_weapon.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.raiju"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.raiju"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "thunder_orb_wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:thunder_orb_wand"
+          }
+        ]
+      }
+    },
+    "thunder_orb_necklace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:thunder_orb_necklace"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "thunder_orb_wand",
+      "thunder_orb_necklace"
+    ]
+  ]
+}

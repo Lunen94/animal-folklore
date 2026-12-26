@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:guardian/west_mid",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:white_tiger_spirit"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.west_god.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.west_god.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.white_tiger"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.white_tiger"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "white_tiger_spirit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:white_tiger_spirit"
+          }
+        ]
+      }
+    }
+  }
+}

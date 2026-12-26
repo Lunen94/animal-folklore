@@ -1,0 +1,78 @@
+{
+  "parent": "animalfolklore:gear/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:bristle_white_fur"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.bristle_fur.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.bristle_fur.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.jangsanbeom_fur"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.amarok_fur"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.jangsanbeom"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.jangsanbeom"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.amarok"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.amarok"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bristle_white_fur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_white_fur"
+          }
+        ]
+      }
+    }
+  }
+}

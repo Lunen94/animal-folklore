@@ -1,0 +1,46 @@
+{
+  "parent": "animalfolklore:craft/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:gu_venom_sac"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.gu_sac.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.gu_sac.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.gu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.gu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gu_venom_sac": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:gu_venom_sac"
+          }
+        ]
+      }
+    }
+  }
+}

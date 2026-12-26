@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "animalfolklore:baekdaek_bestiary"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.root.title"
+    },
+    "description": {
+      "translate": "advancements.animalfolklore.gear.root.desc"
+    },
+    "background": "minecraft:block/dark_prismarine",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

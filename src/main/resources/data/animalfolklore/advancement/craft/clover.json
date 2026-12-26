@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:craft/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:four_leaf_clover_ring"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.clover.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.clover.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.four_leaf_clover"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.string"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.leprechaun"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.leprechaun"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "four_leaf_clover_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:four_leaf_clover_ring"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "parent": "animalfolklore:gear/bristle_fur",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:bristle_fur_boots"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.gear.west_1.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.gear.west_1.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.smith",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.diamond_boots"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.bristle_white_fur"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bristle_fur_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:bristle_fur_boots"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:guardian/qilin",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:qilin_guard_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.guardian.qilin_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.guardian.qilin_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.qilin_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.qilin_spirit"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.qilin"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.qilin"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "qilin_guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_guard_helmet"
+          }
+        ]
+      }
+    },
+    "qilin_guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_guard_chestplate"
+          }
+        ]
+      }
+    },
+    "qilin_guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_guard_leggings"
+          }
+        ]
+      }
+    },
+    "qilin_guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:qilin_guard_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "qilin_guard_helmet",
+      "qilin_guard_chestplate",
+      "qilin_guard_leggings",
+      "qilin_guard_boots"
+    ]
+  ]
+}
