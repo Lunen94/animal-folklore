@@ -19,7 +19,7 @@ import java.util.ArrayList;
  */
 public class YonggungElixirItem extends TooltipItem {
     public YonggungElixirItem(Properties properties) {
-        super(properties, "yonggung_elixir", 3);
+        super(properties, "yonggung_elixir", 4);
     }
 
     @Override
@@ -32,7 +32,7 @@ public class YonggungElixirItem extends TooltipItem {
             entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 12000, 0));
             entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 12000, 0));
             entity.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 3600, 0));
-            if (entity instanceof ServerPlayer player) LifeBonus.consume(player, LifeBonus.Source.YONGGUNG);
+            if (entity instanceof ServerPlayer player) LifeBonus.eat(player, LifeBonus.Source.YONGGUNG, stack);
         }
         return super.finishUsingItem(stack, level, entity);
     }

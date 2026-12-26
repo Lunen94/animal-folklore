@@ -27,6 +27,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   사방신의 진기 4종       각 +3칸         -> 46칸
  *   기린의 진기             +5칸            -> 51칸 (체력 102)
  * </pre>
+ * 먹을 때 체력도 곧바로 찬다: 산삼 30%, 천도복숭아 50%, 용궁의 영약 50%(+재생 II), 불로장생 영약·진기 전부.
+ * 최대 체력을 다 늘린 뒤에도 다쳤을 때 회복용으로 먹을 수 있다(20초에 하나, 진기는 빼고).
  * 몇 개 먹었는지는 플레이어 데이터(NeoForge persistent data)의 "animalfolklore:life"에 저장하고,
  * 접속·부활할 때 최대 체력 속성에 다시 붙인다.
  */
@@ -36,25 +38,28 @@ public final class LifeBonus {
 
     /** 최대 체력을 늘려 주는 출처. hearts = 하나 먹을 때 느는 칸 수, max = 그 출처로 먹을 수 있는 개수. */
     public enum Source {
-        GINSENG("ginseng", 1, 6),
-        PEACH("peach", 1, 6),
-        ELIXIR("elixir", 1, 6),
-        YONGGUNG("yonggung", 1, 6),   // 용궁의 영약 (메기 신하에게 토끼발)
+        GINSENG("ginseng", 1, 6, 0.3f),
+        PEACH("peach", 1, 6, 0.5f),
+        ELIXIR("elixir", 1, 6, 1.0f),
+        YONGGUNG("yonggung", 1, 6, 0.5f),   // 용궁의 영약 (메기 신하에게 토끼발)
         // 사방신의 진기 (사방신 보스를 추가할 때 아이템을 붙인다)
-        SPIRIT_AZURE_DRAGON("spirit_azure_dragon", 3, 1),
-        SPIRIT_WHITE_TIGER("spirit_white_tiger", 3, 1),
-        SPIRIT_VERMILION_BIRD("spirit_vermilion_bird", 3, 1),
-        SPIRIT_BLACK_TORTOISE("spirit_black_tortoise", 3, 1),
-        SPIRIT_QILIN("spirit_qilin", 5, 1);   // 기린의 진기 (신급)
+        SPIRIT_AZURE_DRAGON("spirit_azure_dragon", 3, 1, 1.0f),
+        SPIRIT_WHITE_TIGER("spirit_white_tiger", 3, 1, 1.0f),
+        SPIRIT_VERMILION_BIRD("spirit_vermilion_bird", 3, 1, 1.0f),
+        SPIRIT_BLACK_TORTOISE("spirit_black_tortoise", 3, 1, 1.0f),
+        SPIRIT_QILIN("spirit_qilin", 5, 1, 1.0f);   // 기린의 진기 (신급)
 
         final String id;
         final int hearts;
         final int max;
+        /** 먹을 때 곧바로 차는 체력: 최대 체력의 몇 배 (사용자 요청 2026-12-27). */
+        final float heal;
 
-        Source(String id, int hearts, int max) {
+        Source(String id, int hearts, int max, float heal) {
             this.id = id;
             this.hearts = hearts;
             this.max = max;
+            this.heal = heal;
         }
     }
 
@@ -70,6 +75,44 @@ public final class LifeBonus {
 
     public static boolean isMaxed(Player player, Source source) {
         return eaten(player, source) >= source.max;
+    }
+
+    /** 최대 체력을 더 늘리지 못하고 회복으로만 먹었을 때 다시 먹기까지 (20초). */
+    public static final int HEAL_COOLDOWN = 400;
+
+    /** 먹은 만큼 최대 체력을 늘리고(남아 있으면) 체력을 비율로 채운다. */
+    public static void eat(ServerPlayer player, Source source, net.minecraft.world.item.ItemStack stack) {
+        if (!consume(player, source)) player.getCooldowns().addCooldown(stack, HEAL_COOLDOWN);
+        if (player.getHealth() < player.getMaxHealth()) {
+            player.heal(player.getMaxHealth() * source.heal);
+            ((ServerLevel) player.level()).sendParticles(ParticleTypes.HEART, player.getX(), player.getY() + 1.6, player.getZ(), 5, 0.4, 0.3, 0.4, 0.0);
+        }
+    }
+
+    // ---- 개발용 (CI 서버 시험) ----
+    public static void selfTest(ServerLevel level) {
+        ServerPlayer p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        CompoundTag before = data(p).copy();
+        p.getPersistentData().remove(KEY);
+        for (String id : java.util.List.of("wild_ginseng", "peach_of_immortality", "elixir_of_life", "yonggung_elixir", "vermilion_spirit")) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(AnimalFolklore.id(id));
+            StringBuilder out = new StringBuilder("SMOKE life " + id);
+            for (int i = 0; i < 7; i++) {
+                if (i > 0 && i < 6 && !id.equals("vermilion_spirit")) {
+                    new net.minecraft.world.item.ItemStack(item).finishUsingItem(level, p);
+                    continue;
+                }
+                if (i > 0 && id.equals("vermilion_spirit")) break;
+                p.setHealth(1.0f);
+                var stack = new net.minecraft.world.item.ItemStack(item);
+                stack.finishUsingItem(level, p);
+                out.append(i == 0 ? " first " : " | maxed ").append(p.getHealth()).append('/').append(p.getMaxHealth()).append(" cooldown ").append(p.getCooldowns().isOnCooldown(new net.minecraft.world.item.ItemStack(item)));
+            }
+            System.out.println(out);
+        }
+        p.removeAllEffects();
+        p.getPersistentData().put(KEY, before);
+        apply(p);
     }
 
     /** 하나 먹는다. 이미 다 먹었으면 false. */
