@@ -28,6 +28,12 @@ public final class BeastGearClient {
         throw new IllegalArgumentException(name);
     }
 
+    /** 이름으로 모델 하나 굽기 (1인칭 장갑: ClawGloveHands). */
+    public static BeastArmorModel bake(String name) {
+        for (int i = 0; i < LAYERS.length; i++) if (WornGear.SETS[i].equals(name)) return new BeastArmorModel(net.minecraft.client.Minecraft.getInstance().getEntityModels().bakeLayer(LAYERS[i]), i);
+        throw new IllegalArgumentException(name);
+    }
+
     /** 기린·청룡 지팡이, 현무 망치 1인칭 휘두르기 (WeaponMotion.firstPerson). */
     @SubscribeEvent
     static void extensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
