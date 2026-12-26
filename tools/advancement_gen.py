@@ -218,3 +218,4 @@ def main():
     for l, d in LANG.items(): json.dump(d, open(f"{R}/assets/{NS}/lang/{l}.json", "w"), ensure_ascii=False, indent=2); open(f"{R}/assets/{NS}/lang/{l}.json", "a").write("\n")
     print("발전과제", total, "+ 뿌리", len(TABS))
 main()
+
