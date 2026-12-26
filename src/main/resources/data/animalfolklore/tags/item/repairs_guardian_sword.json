@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:guardian_soul",
+    "#minecraft:netherite_tool_materials",
+    "animalfolklore:lesser_four_soul"
+  ]
+}

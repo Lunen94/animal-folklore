@@ -1,5 +1,7 @@
 {
+  "replace": false,
   "values": [
-    "animalfolklore:frozen_armor_shard"
+    "animalfolklore:frozen_armor_shard",
+    "animalfolklore:orichalcum_ingot"
   ]
 }

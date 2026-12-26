@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:sin_orb"
+    "animalfolklore:sin_orb",
+    "minecraft:diamond",
+    "animalfolklore:saja_register"
   ]
 }

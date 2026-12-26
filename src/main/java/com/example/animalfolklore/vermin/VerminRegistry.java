@@ -63,7 +63,7 @@ public final class VerminRegistry {
 
     /** 칼루팔릭 손톱검: 철 검급, 벨 때 10% 확률로 냉기 피해 10. */
     public static final DeferredItem<TooltipItem> NAIL_SWORD = ModItems.ITEMS.registerItem("qalupalik_nail_sword",
-            p -> new TooltipItem(p.sword(ToolMaterial.IRON, 3.0f, -2.4f), "qalupalik_nail_sword", 2));
+            p -> new TooltipItem(p.sword(ToolMaterial.IRON, 3.0f, -2.4f).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("qalupalik_nail_sword")), "qalupalik_nail_sword", 2));
     /** 네잎클로버 반지 (장신구 반지 칸): 늘 행운 I, 잡은 몹의 약탈 +1. */
     public static final DeferredItem<TooltipItem> CLOVER_RING = ModItems.ITEMS.registerItem("four_leaf_clover_ring",
             p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "four_leaf_clover_ring", 3));
@@ -73,7 +73,7 @@ public final class VerminRegistry {
             ArmorMaterials.IRON.repairIngredient(), ResourceKey.create(EquipmentAssets.ROOT_ID, AnimalFolklore.id("giant_slough_wings")));
     /** 거대 허물 날개 (상의): 철 갑옷급, 독 내성 +1, 떨어지는 중 점프를 한 번 더 누르면 5초 느린 낙하 (내구도 1). */
     public static final DeferredItem<TooltipItem> SLOUGH_WINGS = ModItems.ITEMS.registerItem("giant_slough_wings",
-            p -> new TooltipItem(p.humanoidArmor(SLOUGH, ArmorType.CHESTPLATE).rarity(Rarity.UNCOMMON), "giant_slough_wings", 3));
+            p -> new TooltipItem(p.humanoidArmor(SLOUGH, ArmorType.CHESTPLATE).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("giant_slough_wings")).rarity(Rarity.UNCOMMON), "giant_slough_wings", 3));
 
     private static DeferredItem<SpawnEggItem> egg(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> type) {
         return ModItems.ITEMS.registerItem(id + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(type.get())));

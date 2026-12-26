@@ -118,10 +118,10 @@ public final class GearRegistry {
             TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_qilin_armor")));
     /** 소혼검: 다이아몬드 검 + 소혼. 피해 10, 벨 때마다 15% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> LESSER_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("lesser_guardian_sword",
-            p -> new TooltipItem(p, "lesser_guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).fireResistant().rarity(Rarity.RARE));
+            p -> new TooltipItem(p, "lesser_guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0f, -2.4f).repairable(repairs("lesser_guardian_sword")).fireResistant().rarity(Rarity.RARE));
     /** 수호신 검: 소혼검 + 수호혼. 피해 11.5, 벨 때마다 20% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> GUARDIAN_SWORD = ModItems.ITEMS.registerItem("guardian_sword",
-            p -> new TooltipItem(p, "guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 6.5f, -2.4f).fireResistant().rarity(Rarity.EPIC));
+            p -> new TooltipItem(p, "guardian_sword", 2), p -> p.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 6.5f, -2.4f).repairable(repairs("guardian_sword")).fireResistant().rarity(Rarity.EPIC));
     /** 사방신 검 (四神劍): 수호신 검 + 사방혼. 피해 13. 벨 때마다 30% 확률로 불·서리·마비·출혈 가운데 하나. */
     public static final DeferredItem<TooltipItem> FOUR_GUARDIAN_SWORD = ModItems.ITEMS.registerItem("four_guardian_sword",
             p -> new TooltipItem(p, "four_guardian_sword", 3), p -> p.sword(DIVINE_TOOL, 8.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
@@ -165,7 +165,35 @@ public final class GearRegistry {
         return e != null && e.slot().getType() == net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR;
     }
 
+    /** 수리 재료 태그: 만드는 재료로 고친다 (tools/repair_data.py 가 조합법에서 뽑는다). */
+    public static TagKey<net.minecraft.world.item.Item> repairs(String name) {
+        return TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_" + name));
+    }
+
     // ---- 개발용 (CI 서버 시험) ----
+    private static void repairTest(net.minecraft.server.level.ServerLevel level) {
+        var reg = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        for (var item : reg) {
+            if (!AnimalFolklore.MODID.equals(reg.getKey(item).getNamespace()) || !item.components().has(DataComponents.MAX_DAMAGE)) continue;
+            ItemStack s = item.getDefaultInstance();
+            StringBuilder out = new StringBuilder("SMOKE repair " + reg.getKey(item).getPath() + " =");
+            for (var m : reg) if (s.isValidRepairItem(m.getDefaultInstance())) out.append(' ').append(reg.getKey(m));
+            System.out.println(out);
+        }
+        // 모루에 닳은 완드와 번개 구슬을 실제로 올려 본다
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        ItemStack wand = com.example.animalfolklore.craft.SkyRegistry.THUNDER_WAND.get().getDefaultInstance();
+        wand.setDamageValue(200);
+        var anvil = new net.minecraft.world.inventory.AnvilMenu(0, p.getInventory());
+        anvil.getSlot(0).set(wand);
+        anvil.getSlot(1).set(new ItemStack(reg.getValue(AnimalFolklore.id("raiju_thunder_orb"))));
+        anvil.createResult();
+        ItemStack fixed = anvil.getSlot(2).getItem();
+        System.out.println("SMOKE anvil wand worn 200 + orb -> " + fixed + " worn " + fixed.getDamageValue() + " cost " + anvil.getCost());
+        anvil.getSlot(0).set(ItemStack.EMPTY);
+        anvil.getSlot(1).set(ItemStack.EMPTY);
+    }
+
     public static void selfTest(net.minecraft.server.level.ServerLevel level) {
         var all = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         var table = all.getOrThrow(net.minecraft.tags.EnchantmentTags.IN_ENCHANTING_TABLE);
@@ -185,6 +213,7 @@ public final class GearRegistry {
             System.out.println("SMOKE table " + (ok ? "ok " : "BAD ") + id.getPath() + " rolled " + rolled + "/20:" + out);
         }
         System.out.println("SMOKE table total " + n + " bad " + bad);
+        repairTest(level);
         DamageRules.selfTest(level);
     }
 

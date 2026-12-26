@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:earth_turtle_carapace"
+    "animalfolklore:earth_turtle_carapace",
+    "animalfolklore:earth_turtle_heart"
   ]
 }

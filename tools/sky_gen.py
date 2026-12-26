@@ -492,7 +492,7 @@ LANG = {
     "item.animalfolklore.thunder_orb_wand": ("뇌수의 번개구슬 완드", "Raiju Thunder Orb Wand"),
     "tooltip.animalfolklore.thunder_orb_wand.0": ("좌클릭: 바라보는 쪽 16칸 안 첫 적에게 번개 (피해 9)", "Left-click: lightning strikes the first foe within 16 blocks (9 damage)"),
     "tooltip.animalfolklore.thunder_orb_wand.1": ("우클릭: 둘레 10칸 안 적 모두에게 번개 (피해 6, 5초마다)", "Right-click: lightning strikes every foe within 10 blocks (6 damage, every 5s)"),
-    "tooltip.animalfolklore.thunder_orb_wand.2": ("라이주의 꼬리로 고친다", "Repair with Raiju Tails"),
+    "tooltip.animalfolklore.thunder_orb_wand.2": ("라이주의 꼬리나 뇌수의 번개 구슬로 고친다", "Repair with Raiju Tails or Raiju Thunder Orbs"),
     "death.attack.animalfolklore.thunder_orb": ("%1$s이(가) %2$s의 번개구슬에 맞았다", "%1$s was struck by %2$s's thunder orb"),
     "death.attack.animalfolklore.thunder_orb.item": ("%1$s이(가) %2$s의 %3$s에 맞았다", "%1$s was struck by %2$s using %3$s"),
     "item.animalfolklore.sky_feather_helmet": ("하늘 깃털 투구", "Sky Feather Helmet"),
@@ -507,7 +507,7 @@ LANG = {
 }
 for k in ("helmet", "chestplate", "leggings", "boots"):
     LANG[f"tooltip.animalfolklore.sky_feather_{k}.0"] = ("하늘 깃털 갑옷 · 하늘 깃털로 고친다", "Sky feather armor · repair with Sky Feathers")
-    LANG[f"tooltip.animalfolklore.raiju_hide_{k}.0"] = ("라이주 가죽 갑옷 · 라이주의 꼬리로 고친다", "Raiju hide armor · repair with Raiju Tails")
+    LANG[f"tooltip.animalfolklore.raiju_hide_{k}.0"] = ("라이주 가죽 갑옷 · 라이주의 꼬리나 뇌수의 번개 구슬로 고친다", "Raiju hide armor · repair with Raiju Tails or Raiju Thunder Orbs")
 
 
 def lang():

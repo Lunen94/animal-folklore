@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:luwu_claw",
+    "animalfolklore:luwu_tail_hair",
+    "#minecraft:diamond_tool_materials"
+  ]
+}

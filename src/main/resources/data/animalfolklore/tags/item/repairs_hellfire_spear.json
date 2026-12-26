@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:fire_rat_incisor",
+    "animalfolklore:heat_scale",
+    "#minecraft:diamond_tool_materials"
+  ]
+}

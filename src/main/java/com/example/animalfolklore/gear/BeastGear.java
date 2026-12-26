@@ -88,7 +88,7 @@ public final class BeastGear {
     /** 기린 지팡이: 마법 피해 22 (기운) + 황금 18, 공격 속도 1.6. 적힌 공격 피해도 22 으로 맞춘다. */
     public static final DeferredItem<QilinStaffItem> QILIN_STAFF = ModItems.ITEMS.registerItem("qilin_staff", QilinStaffItem::new,
             p -> p.sword(GearRegistry.QILIN_TOOL, (float) (22.0 - 1.0 - GearRegistry.QILIN_TOOL.attackDamageBonus()), (float) (1.6 - 4.0))
-                    .attributes(melee(22.0, 1.6, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .attributes(melee(22.0, 1.6, 0.0)).repairable(GearRegistry.repairs("qilin_staff")).fireResistant().rarity(Rarity.EPIC)
                     // 휘두르는 모습을 0.6초(12틱)로: 전용 휩쓸기 모션이 보이도록 (공격 속도는 그대로)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
 
@@ -103,22 +103,22 @@ public final class BeastGear {
     /** 청룡 지팡이: 좌클릭 낙뢰 (피해 12, 공격 속도 1.0) · 우클릭 브레스 (AzureStaff). */
     public static final DeferredItem<AzureStaffItem> AZURE_DRAGON_STAFF = ModItems.ITEMS.registerItem("azure_dragon_staff", AzureStaffItem::new,
             p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (12.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (1.0 - 4.0))
-                    .attributes(melee(9.0, 1.0, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .attributes(melee(9.0, 1.0, 0.0)).repairable(GearRegistry.repairs("azure_dragon_staff")).fireResistant().rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 12)));
     /** 현무 전투망치: 피해 16, 공격 속도 0.9. 몬헌 해머식 내려찍기 모션 (0.85초). */
     public static final DeferredItem<TooltipItem> BLACK_TORTOISE_HAMMER = ModItems.ITEMS.registerItem("black_tortoise_hammer", p -> new TooltipItem(p, "black_tortoise_hammer", 1),
             p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (16.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (0.9 - 4.0))
-                    .attributes(melee(14.0, 0.9, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .attributes(melee(14.0, 0.9, 0.0)).repairable(GearRegistry.repairs("black_tortoise_hammer")).fireResistant().rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 17)));
     /** 백호 클로: 짧고 빠른 주먹. 피해 9, 공격 속도 2.0, 휘두르기 0.3초. */
     public static final DeferredItem<TooltipItem> WHITE_TIGER_CLAWS = ModItems.ITEMS.registerItem("white_tiger_claws", p -> new TooltipItem(p, "white_tiger_claws", 1),
             p -> p.sword(GearRegistry.DIVINE_TOOL, (float) (9.0 - 1.0 - GearRegistry.DIVINE_TOOL.attackDamageBonus()), (float) (2.0 - 4.0))
-                    .attributes(melee(7.0, 2.0, 0.0)).fireResistant().rarity(Rarity.EPIC)
+                    .attributes(melee(7.0, 2.0, 0.0)).repairable(GearRegistry.repairs("white_tiger_claws")).fireResistant().rarity(Rarity.EPIC)
                     .component(DataComponents.SWING_ANIMATION, new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.WHACK, 6)));
     /** 주작 활: 화살 피해 1.5배, 쏜 화살에 불이 붙는다. 내구 2000. */
     public static final DeferredItem<VermilionBow> VERMILION_BOW = ModItems.ITEMS.registerItem("vermilion_bow",
             VermilionBow::new, p -> p.durability(2000).fireResistant().rarity(Rarity.EPIC)
-                    .repairable(TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_vermilion_guard"))));
+                    .repairable(TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_vermilion_bow"))));
 
     public static class VermilionBow extends BowItem {
         public VermilionBow(Item.Properties p) {

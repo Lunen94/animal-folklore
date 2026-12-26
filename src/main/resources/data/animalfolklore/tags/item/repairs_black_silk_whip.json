@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:ink_silk",
+    "animalfolklore:umibozu_ink",
+    "#minecraft:iron_tool_materials"
+  ]
+}

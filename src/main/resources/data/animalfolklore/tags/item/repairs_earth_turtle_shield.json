@@ -1,5 +1,8 @@
 {
+  "replace": false,
   "values": [
+    "animalfolklore:earth_turtle_carapace",
+    "animalfolklore:earth_turtle_heart",
     "minecraft:turtle_scute",
     "minecraft:moss_block"
   ]

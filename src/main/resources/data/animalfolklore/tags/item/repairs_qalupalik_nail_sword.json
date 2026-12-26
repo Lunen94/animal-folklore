@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:qalupalik_nail",
+    "animalfolklore:upir_blood",
+    "#minecraft:iron_tool_materials"
+  ]
+}

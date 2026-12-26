@@ -40,12 +40,12 @@ public final class FolkGearRegistry {
 
     /** 누리카베 투구: 회벽 3 / 점토 · 빈칸 · 점토. */
     public static final DeferredItem<TooltipItem> NURIKABE_HELMET = ModItems.ITEMS.registerItem("nurikabe_helmet",
-            p -> new TooltipItem(p.humanoidArmor(NURIKABE, ArmorType.HELMET).attributes(NURIKABE.createAttributes(ArmorType.HELMET)
+            p -> new TooltipItem(p.humanoidArmor(NURIKABE, ArmorType.HELMET).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("nurikabe_helmet")).attributes(NURIKABE.createAttributes(ArmorType.HELMET)
                     .withModifierAdded(Attributes.MOVEMENT_SPEED, new AttributeModifier(AnimalFolklore.id("nurikabe_helmet_slow"), -0.05,
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.HEAD)).rarity(Rarity.UNCOMMON), "nurikabe_helmet", 3));
     /** 인어의 비늘 바지: 철 2 + 인어의 비늘 5. */
     public static final DeferredItem<TooltipItem> MERMAID_LEGGINGS = ModItems.ITEMS.registerItem("mermaid_scale_leggings",
-            p -> new TooltipItem(p.humanoidArmor(MERMAID, ArmorType.LEGGINGS).rarity(Rarity.UNCOMMON), "mermaid_scale_leggings", 2));
+            p -> new TooltipItem(p.humanoidArmor(MERMAID, ArmorType.LEGGINGS).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("mermaid_scale_leggings")).rarity(Rarity.UNCOMMON), "mermaid_scale_leggings", 2));
 
     /** 인어의 눈물 팔찌 (장신구 팔찌 칸): 물속에서 야간 투시 + 수중 호흡. 눈물 4 + 프리즈머린 조각 3 + 인어의 비늘 (가운데 빈칸). */
     public static final DeferredItem<TooltipItem> TEAR_BRACELET = ModItems.ITEMS.registerItem("mermaid_tear_bracelet",

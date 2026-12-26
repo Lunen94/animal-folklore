@@ -728,11 +728,11 @@ NAMES = {
 }
 SET_TIP = {
     "heat_scale": ("내열 비늘 갑옷 · 불에 타지 않는다 · 내열 비늘로 고친다", "Heatproof scale armor · fireproof · repair with Heatproof Scales"),
-    "bifang_flame": ("필방 불깃 갑옷 · 불에 타지 않는다 · 필방의 불깃으로 고친다", "Bifang flame feather armor · fireproof · repair with Bifang Flame Feathers"),
+    "bifang_flame": ("필방 불깃 갑옷 · 불에 타지 않는다 · 필방의 불깃이나 흰 부리로 고친다", "Bifang flame feather armor · fireproof · repair with Bifang Flame Feathers or White Beaks"),
     "ink_silk": ("먹빛 물비단 옷 · 먹빛 물비단으로 고친다", "Ink silk clothes · repair with Ink Silk"),
-    "earth_turtle": ("대지거북 등딱지 갑옷 · 밀치기 저항 +5%씩 · 대지거북의 등딱지로 고친다", "Earth turtle shell armor · +5% knockback resistance each · repair with Earth Turtle Carapace"),
+    "earth_turtle": ("대지거북 등딱지 갑옷 · 밀치기 저항 +5%씩 · 대지거북의 등딱지나 심장으로 고친다", "Earth turtle shell armor · +5% knockback resistance each · repair with Earth Turtle Carapace or Hearts"),
     "bristle_white_fur": ("쇠바늘 흰털 갑옷 · 쇠바늘 흰털로 고친다", "Bristle white fur armor · repair with Bristle White Fur"),
-    "luwu_pelt": ("육오 털가죽 갑옷 · 육오의 꼬리털로 고친다", "Luwu pelt armor · repair with Luwu Tail Hair"),
+    "luwu_pelt": ("육오 털가죽 갑옷 · 육오의 꼬리털이나 발톱으로 고친다", "Luwu pelt armor · repair with Luwu Tail Hair or Claws"),
 }
 LANG = {
     "item.animalfolklore.heat_scale": ("내열 비늘", "Heatproof Scale"),
@@ -762,7 +762,7 @@ LANG = {
     "item.animalfolklore.bifang_flame_fan": ("필방의 불깃 부채", "Bifang Flame Fan"),
     "tooltip.animalfolklore.bifang_flame_fan.0": ("좌클릭: 바라보는 쪽으로 불꽃을 날린다 (16블록, 마법 4 + 불 6)", "Left-click: hurl a flame where you look (16 blocks, 4 magic + 6 fire damage)"),
     "tooltip.animalfolklore.bifang_flame_fan.1": ("우클릭: 불꽃 소용돌이가 7블록 나아가 2초 머문다 (1초마다 마법 2 + 불 4, 10초마다)", "Right-click: a fire whirl travels 7 blocks and lingers 2s (2 magic + 4 fire damage per second, every 10s)"),
-    "tooltip.animalfolklore.bifang_flame_fan.2": ("필방의 불깃으로 고친다", "Repair with Bifang Flame Feathers"),
+    "tooltip.animalfolklore.bifang_flame_fan.2": ("필방의 불깃이나 흰 부리로 고친다", "Repair with Bifang Flame Feathers or White Beaks"),
     "item.animalfolklore.black_silk_whip": ("검은 비단 채찍", "Black Silk Whip"),
     "tooltip.animalfolklore.black_silk_whip.0": ("맞으면 실명 3초 · 느려짐 5초", "Blinds for 3s and slows for 5s"),
     "tooltip.animalfolklore.black_silk_whip.1": ("빠르고 가볍다 · 사거리 +1.5블록", "Fast and light · +1.5 block reach"),

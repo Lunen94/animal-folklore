@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:nurikabe_plaster",
+    "#minecraft:iron_tool_materials"
+  ]
+}

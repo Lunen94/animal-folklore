@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:amarok_claw",
+    "animalfolklore:bristle_white_fur",
+    "#minecraft:diamond_tool_materials"
+  ]
+}

@@ -1,5 +1,7 @@
 {
+  "replace": false,
   "values": [
-    "animalfolklore:frost_bone"
+    "animalfolklore:frost_bone",
+    "animalfolklore:orichalcum_ingot"
   ]
 }

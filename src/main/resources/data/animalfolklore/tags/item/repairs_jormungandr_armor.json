@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "animalfolklore:jormungandr_venom_scale",
     "animalfolklore:jormungandr_scale"
   ]
 }

@@ -113,13 +113,13 @@ public final class NorseRegistry {
                 .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, new net.minecraft.world.entity.ai.attributes.AttributeModifier(com.example.animalfolklore.AnimalFolklore.id(id + "_t"), t, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), g)
                 .build();
     }
-    public static final DeferredItem<NorseItems.Mjolnir> MJOLNIR = ModItems.ITEMS.registerItem("mjolnir", p -> new NorseItems.Mjolnir(p.stacksTo(1).durability(2500).fireResistant()
+    public static final DeferredItem<NorseItems.Mjolnir> MJOLNIR = ModItems.ITEMS.registerItem("mjolnir", p -> new NorseItems.Mjolnir(p.stacksTo(1).durability(2500).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("norse_divine_weapon")).fireResistant()
             .rarity(net.minecraft.world.item.Rarity.EPIC).attributes(weapon("mjolnir", 11, -3.0))));
     public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<GungnirProjectile>> GUNGNIR_THROWN =
             com.example.animalfolklore.registry.ModEntities.ENTITY_TYPES.register("gungnir_thrown", () -> net.minecraft.world.entity.EntityType.Builder.<GungnirProjectile>of(GungnirProjectile::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(0.4f, 0.4f).clientTrackingRange(8).updateInterval(1)
                     .build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, com.example.animalfolklore.AnimalFolklore.id("gungnir_thrown"))));
-    public static final DeferredItem<NorseItems.Gungnir> GUNGNIR = ModItems.ITEMS.registerItem("gungnir", p -> new NorseItems.Gungnir(p.stacksTo(1).durability(3000).fireResistant()
+    public static final DeferredItem<NorseItems.Gungnir> GUNGNIR = ModItems.ITEMS.registerItem("gungnir", p -> new NorseItems.Gungnir(p.stacksTo(1).durability(3000).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("norse_divine_weapon")).fireResistant()
             .rarity(net.minecraft.world.item.Rarity.EPIC).enchantable(18).attributes(weapon("gungnir", 9, -2.6))));
     public static final DeferredItem<TooltipItem> ODIN_HELM = ModItems.ITEMS.registerItem("odin_helm", p -> new TooltipItem(p.stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)
             .component(net.minecraft.core.component.DataComponents.EQUIPPABLE, net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD).setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE).build())

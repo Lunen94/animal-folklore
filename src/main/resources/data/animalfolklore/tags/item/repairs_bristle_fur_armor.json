@@ -1,5 +1,8 @@
 {
+  "replace": false,
   "values": [
+    "animalfolklore:bristle_white_fur",
+    "animalfolklore:luwu_claw",
     "animalfolklore:iron_bristle"
   ]
 }

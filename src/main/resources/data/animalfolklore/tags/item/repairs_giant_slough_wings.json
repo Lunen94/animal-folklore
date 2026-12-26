@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:giant_serpent_slough",
+    "animalfolklore:giant_toad_venom",
+    "animalfolklore:giant_moth_wing",
+    "#minecraft:iron_tool_materials"
+  ]
+}

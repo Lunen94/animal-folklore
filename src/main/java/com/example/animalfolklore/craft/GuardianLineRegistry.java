@@ -108,7 +108,7 @@ public final class GuardianLineRegistry {
     }
 
     private static Item.Properties weapon(Item.Properties p, String name, ToolMaterial tm, double damage, double speed, double reach) {
-        return p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(name, damage, speed, reach));
+        return p.sword(tm, (float) (damage - 1.0 - tm.attackDamageBonus()), (float) (speed - 4.0)).attributes(melee(name, damage, speed, reach)).repairable(com.example.animalfolklore.gear.GearRegistry.repairs(name));
     }
 
     /** 지옥불꽃 창: 피해 8, 공격 속도 1.2, 사거리 +1. 찌르는 동작. 맞으면 5초 불. */

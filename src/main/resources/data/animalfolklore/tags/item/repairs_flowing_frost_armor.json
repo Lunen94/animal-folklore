@@ -1,5 +1,8 @@
 {
+  "replace": false,
   "values": [
+    "animalfolklore:ink_silk",
+    "animalfolklore:earth_turtle_heart",
     "animalfolklore:frozen_armor_shard"
   ]
 }

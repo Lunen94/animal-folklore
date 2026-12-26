@@ -1,6 +1,9 @@
 {
+  "replace": false,
   "values": [
     "animalfolklore:imugi_metalhide",
-    "animalfolklore:imugi_fang"
+    "animalfolklore:orichalcum_ingot",
+    "animalfolklore:imugi_fang",
+    "animalfolklore:adamantite_ingot"
   ]
 }

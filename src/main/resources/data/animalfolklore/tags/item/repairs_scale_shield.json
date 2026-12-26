@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "animalfolklore:siren_scale",
-    "animalfolklore:nue_snake_scale"
+    "animalfolklore:nue_snake_scale",
+    "animalfolklore:siren_scale"
   ]
 }

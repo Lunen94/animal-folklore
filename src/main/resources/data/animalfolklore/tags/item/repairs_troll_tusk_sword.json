@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:troll_tusk",
+    "#minecraft:iron_tool_materials"
+  ]
+}

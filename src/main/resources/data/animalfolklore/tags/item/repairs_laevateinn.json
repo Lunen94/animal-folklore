@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "animalfolklore:surtr_ember",
     "animalfolklore:surtr_shard"
   ]
 }

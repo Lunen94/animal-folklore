@@ -62,7 +62,7 @@ public final class CraftRegistry {
     // ---- 무기·방패 ----
     /** 철 검(6) + 2 = 8, 도끼 공격 속도 0.9. */
     public static final DeferredItem<TooltipItem> TROLL_TUSK_SWORD = ModItems.ITEMS.registerItem("troll_tusk_sword",
-            p -> new TooltipItem(p, "troll_tusk_sword", 2), p -> p.sword(ToolMaterial.IRON, 5.0f, -3.1f).rarity(Rarity.UNCOMMON));
+            p -> new TooltipItem(p, "troll_tusk_sword", 2), p -> p.sword(ToolMaterial.IRON, 5.0f, -3.1f).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("troll_tusk_sword")).rarity(Rarity.UNCOMMON));
 
     static Item.Properties shield(Item.Properties p, int durability, String repairTag) {
         return p.durability(durability)
