@@ -31,6 +31,12 @@ public class QilinBoltEntity extends ThrowableItemProjectile {
     public static final double MAX_RANGE = 16.0;
     private net.minecraft.world.phys.Vec3 origin;
 
+    /** 던진·쏜 사람이 타고 있는 동물은 지나간다. */
+    @Override
+    protected boolean canHitEntity(net.minecraft.world.entity.Entity target) {
+        return super.canHitEntity(target) && !com.example.animalfolklore.entity.Allies.sharesMount(this.getOwner(), target);
+    }
+
     @Override
     protected Item getDefaultItem() {
         return Items.GLOWSTONE_DUST;

@@ -17,7 +17,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -72,7 +71,7 @@ public final class SkyEvents {
 
     static boolean foe(Entity e, Player p) {
         return e instanceof LivingEntity && e.isAlive() && e != p && !e.isSpectator()
-                && !(e instanceof TamableAnimal t && t.getOwner() == p) && !Allies.tamedMonster(e);
+                && !com.example.animalfolklore.entity.Allies.ownedBy(e, p) && !com.example.animalfolklore.entity.Allies.sharesMount(p, e) && !Allies.tamedMonster(e);
     }
 
     static DamageSource thunder(ServerLevel level, Player p) {
@@ -120,7 +119,7 @@ public final class SkyEvents {
         Vec3 end = eye.add(p.getLookAngle().scale(SWING_RANGE));
         var block = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         if (block.getType() != HitResult.Type.MISS) end = block.getLocation();
-        Entity target = aimed;
+        Entity target = aimed != null && com.example.animalfolklore.entity.Allies.sharesMount(p, aimed) ? null : aimed;
         if (target == null) {
             double best = Double.MAX_VALUE;
             for (Entity e : level.getEntities(p, new AABB(eye, end).inflate(1.0), e -> foe(e, p))) {
@@ -174,6 +173,57 @@ public final class SkyEvents {
     }
 
     // ---- 개발용 (CI 서버 시험) ----
+    private static void mountTest(ServerLevel level, ServerPlayer p) {
+        var reason = net.minecraft.world.entity.EntitySpawnReason.COMMAND;
+        var horse = net.minecraft.world.entity.EntityType.HORSE.create(level, reason);
+        horse.setNoAi(true);
+        horse.setNoGravity(true);
+        horse.setPos(40.5, 215, 40.5);
+        level.addFreshEntity(horse);
+        System.out.println("SMOKE mount riding " + p.startRiding(horse, true, false));
+        p.setPos(40.5, 216.0, 40.5);
+        ItemStack[] weapons = {SkyRegistry.THUNDER_WAND.get().getDefaultInstance(), com.example.animalfolklore.gear.BeastGear.AZURE_DRAGON_STAFF.get().getDefaultInstance(),
+                GuardianLineRegistry.BIFANG_FAN.get().getDefaultInstance(), com.example.animalfolklore.gear.BeastGear.QILIN_STAFF.get().getDefaultInstance(), new ItemStack(net.minecraft.world.item.Items.BOW)};
+        for (ItemStack w : weapons) {
+            var foe = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level, reason);
+            foe.setNoAi(true);
+            foe.setNoGravity(true);
+            foe.setPos(40.5, 212.5, 46.5);
+            level.addFreshEntity(foe);
+            foe.tick();
+            horse.setHealth(horse.getMaxHealth());
+            horse.invulnerableTime = 0;
+            p.setItemInHand(InteractionHand.MAIN_HAND, w);
+            p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, foe.getBoundingBox().getCenter());
+            Vec3 eye = p.getEyePosition(), dir = p.getLookAngle();
+            boolean through = horse.getBoundingBox().inflate(0.4).clip(eye, eye.add(dir.scale(12))).isPresent();
+            if (w.is(SkyRegistry.THUNDER_WAND.get())) {
+                Entity best = level.getEntities(p, new AABB(eye, eye.add(dir.scale(SWING_RANGE))).inflate(1.0), e -> foe(e, p) && e.getBoundingBox().inflate(0.4).clip(eye, eye.add(dir.scale(SWING_RANGE))).isPresent())
+                        .stream().min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(p))).orElse(null);
+                if (best != null) best.hurtServer(level, thunder(level, p), SWING_DAMAGE);
+            } else if (w.is(com.example.animalfolklore.gear.BeastGear.AZURE_DRAGON_STAFF.get())) {
+                com.example.animalfolklore.gear.AzureStaff.testBreath(p);
+            } else {
+                net.minecraft.world.entity.projectile.Projectile shot = w.is(GuardianLineRegistry.BIFANG_FAN.get()) ? new FanFireball(level, p, dir, eye.add(dir.scale(0.8)).add(0, -0.15, 0))
+                        : w.is(net.minecraft.world.item.Items.BOW) ? new net.minecraft.world.entity.projectile.arrow.Arrow(level, p, new ItemStack(net.minecraft.world.item.Items.ARROW), w) : null;
+                if (shot == null) {
+                    boolean hits = com.example.animalfolklore.entity.Allies.sharesMount(p, horse) && !com.example.animalfolklore.entity.Allies.sharesMount(p, foe);
+                    System.out.println("SMOKE mount qilin_staff shares mount only with horse " + hits);
+                    foe.discard();
+                    continue;
+                }
+                if (w.is(net.minecraft.world.item.Items.BOW)) shot.shoot(dir.x, dir.y, dir.z, 2.0f, 0.0f);
+                level.addFreshEntity(shot);
+                for (int t = 0; t < 40 && shot.isAlive(); t++) shot.tick();
+                shot.discard();
+            }
+            System.out.println("SMOKE mount " + w.getItem() + " line crosses horse " + through + String.format(" horse lost %.1f foe lost %.1f", horse.getMaxHealth() - horse.getHealth(), foe.getMaxHealth() - foe.getHealth()));
+            foe.discard();
+        }
+        p.stopRiding();
+        horse.discard();
+    }
+
     public static void selfTest(ServerLevel level) {
         for (var item : List.of(SkyRegistry.THUNDER_WAND, SkyRegistry.CELESTIAL_BOW)) {
             StringBuilder out = new StringBuilder("SMOKE enchants " + item.getId().getPath());
@@ -202,6 +252,7 @@ public final class SkyEvents {
         int bolts = level.getEntitiesOfClass(net.minecraft.world.entity.LightningBolt.class, new AABB(c).inflate(40)).size();
         System.out.println(out + " lightning bolts " + bolts);
         foes.forEach(Entity::discard);
+        mountTest(level, p);
         p.setItemInHand(InteractionHand.MAIN_HAND, held);
     }
 }

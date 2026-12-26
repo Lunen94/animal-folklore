@@ -12,7 +12,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -43,7 +42,7 @@ public final class AzureStaff {
     /** 나·내 펫은 맞지 않는다. */
     static boolean foe(Entity e, Player p) {
         return e instanceof LivingEntity && e.isAlive() && e != p && !e.isSpectator()
-                && !(e instanceof TamableAnimal t && t.getOwner() == p);
+                && !com.example.animalfolklore.entity.Allies.ownedBy(e, p) && !com.example.animalfolklore.entity.Allies.sharesMount(p, e);
     }
 
     /** 용머리 입(여의주) 근처. */
@@ -167,5 +166,10 @@ public final class AzureStaff {
             }
         }
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.12f, 2.0f);
+    }
+
+    /** 개발용 (CI 서버 시험). */
+    public static void testBreath(ServerPlayer p) {
+        breath(p, 1, true);
     }
 }

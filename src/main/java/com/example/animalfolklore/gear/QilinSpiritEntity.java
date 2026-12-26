@@ -79,7 +79,7 @@ public class QilinSpiritEntity extends Mob {
         this.energyTrail(level);
         Vec3 side = new Vec3(-this.dir.z, 0, this.dir.x);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0),
-                x -> x.isAlive() && !x.getUUID().equals(this.owner) && !(x instanceof QilinSpiritEntity)
+                x -> x.isAlive() && !(p != null && (com.example.animalfolklore.entity.Allies.sharesMount(p, x) || com.example.animalfolklore.entity.Allies.ownedBy(x, p))) && !x.getUUID().equals(this.owner) && !(x instanceof QilinSpiritEntity)
                         && !(x instanceof TamableAnimal t && t.getOwner() != null && this.owner.equals(t.getOwner().getUUID())))) {
             // 기린 몸 방향으로 돌린 상자(길이 15 · 폭 4.4 · 키 13.5) 안에 들어온 것만
             Vec3 d = e.position().subtract(this.position());

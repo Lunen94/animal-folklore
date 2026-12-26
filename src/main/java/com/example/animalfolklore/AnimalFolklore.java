@@ -31,6 +31,7 @@ public class AnimalFolklore {
         com.example.animalfolklore.combat.HealthCap.init(modEventBus);
         com.example.animalfolklore.entity.BossScale.init();
         com.example.animalfolklore.combat.BossDrops.init();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.Allies::onProjectile);   // 타고 있는 동물은 제 투사체에 안 맞는다
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.example.animalfolklore.entity.FriendRespawn::onTick);
         com.example.animalfolklore.sea.SeaMobs.init(modEventBus);
         com.example.animalfolklore.palace.PalaceRegistry.init(modEventBus);

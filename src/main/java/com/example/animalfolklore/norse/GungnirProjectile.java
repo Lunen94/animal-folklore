@@ -54,6 +54,12 @@ public class GungnirProjectile extends ThrowableItemProjectile {
         this.xRotO = this.getXRot();
     }
 
+    /** 던진·쏜 사람이 타고 있는 동물은 지나간다. */
+    @Override
+    protected boolean canHitEntity(net.minecraft.world.entity.Entity target) {
+        return super.canHitEntity(target) && !com.example.animalfolklore.entity.Allies.sharesMount(this.getOwner(), target);
+    }
+
     @Override
     protected Item getDefaultItem() {
         return NorseRegistry.GUNGNIR.get();
