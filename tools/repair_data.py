@@ -60,7 +60,22 @@ def walk(o):
         yield o
 
 
+# 장비를 재료로 쓰는 작업대 조합: 마법부여·이름이 완성품으로 옮겨 가는 조합 종류로 바꾼다 (craft/KeepEnchantRecipe)
+KEEP = ("venom_scale_shield", "scale_shield", "phoenix_wings", "cursed_claw_blade", "troll_tusk_sword", "reaper_scythe")
+
+
+def keep_enchantments():
+    for n in KEEP:
+        p = os.path.join(D, "recipe", n + ".json")
+        r = json.load(open(p))
+        r["type"] = A + "crafting_keep_enchantments"
+        with open(p, "w") as fh:
+            json.dump(r, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+
+
 def main():
+    keep_enchantments()
     made = {}
     for f in sorted(glob.glob(os.path.join(D, "recipe", "**", "*.json"), recursive=True)):
         r = json.load(open(f))
