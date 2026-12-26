@@ -50,9 +50,15 @@ public class KeepEnchantRecipe extends ShapedRecipe {
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         ItemStack out = super.assemble(input, registries);
+        carry(out, input.items());
+        return out;
+    }
+
+    /** 재료들의 마법부여·이름·수리 비용을 완성품에 옮긴다. 마법부여마다 높은 단계를 남기고, 붙을 수 없거나 함께 붙지 않는 것은 뺀다. */
+    public static void carry(ItemStack out, List<ItemStack> sources) {
         ItemEnchantments.Mutable all = new ItemEnchantments.Mutable(out.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
-        int cost = 0;
-        for (ItemStack s : input.items()) {
+        int cost = out.getOrDefault(DataComponents.REPAIR_COST, 0);
+        for (ItemStack s : sources) {
             if (s.isEmpty()) continue;
             if (s.has(DataComponents.CUSTOM_NAME) && !out.has(DataComponents.CUSTOM_NAME)) out.set(DataComponents.CUSTOM_NAME, s.get(DataComponents.CUSTOM_NAME));
             cost = Math.max(cost, s.getOrDefault(DataComponents.REPAIR_COST, 0));
@@ -65,7 +71,6 @@ public class KeepEnchantRecipe extends ShapedRecipe {
         ItemEnchantments kept = all.toImmutable();
         if (!kept.isEmpty()) out.set(DataComponents.ENCHANTMENTS, kept);
         if (cost > 0) out.set(DataComponents.REPAIR_COST, cost);
-        return out;
     }
 
     @Override
@@ -120,7 +125,28 @@ public class KeepEnchantRecipe extends ShapedRecipe {
         System.out.println(b);
     }
 
+    private static void forge(ServerLevel level, String what, ItemStack base, ItemStack addition) {
+        var in = new net.minecraft.world.item.crafting.SmithingRecipeInput(ItemStack.EMPTY, base, addition);
+        var r = level.recipeAccess().getRecipeFor(RecipeType.SMITHING, in, level);
+        if (r.isEmpty()) {
+            System.out.println("SMOKE forge " + what + " NO RECIPE");
+            return;
+        }
+        ItemStack out = r.get().value().assemble(in, level.registryAccess());
+        StringBuilder b = new StringBuilder("SMOKE forge " + what + " -> " + out.getItem() + " damage " + out.getDamageValue());
+        for (var e : out.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).entrySet()) b.append(' ').append(e.getKey().getKey().identifier().getPath()).append(e.getIntValue());
+        System.out.println(b);
+    }
+
     public static void selfTest(ServerLevel level) {
+        var protection = net.minecraft.world.item.enchantment.Enchantments.PROTECTION;
+        ItemStack red = with(level, "animalfolklore:vermilion_chestplate", java.util.Map.entry(protection, 4), java.util.Map.entry(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING, 1));
+        ItemStack wings = with(level, "animalfolklore:phoenix_wings", java.util.Map.entry(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING, 3), java.util.Map.entry(net.minecraft.world.item.enchantment.Enchantments.MENDING, 1));
+        forge(level, "winged vermilion (protection4 unbreaking1 + unbreaking3 mending1)", red, wings);
+        forge(level, "winged vermilion plain", item("animalfolklore:vermilion_chestplate"), item("animalfolklore:phoenix_wings"));
+        forge(level, "winged qilin (protection4)", with(level, "animalfolklore:vermilion_winged_chestplate", java.util.Map.entry(protection, 4)), item("animalfolklore:qilin_soul"));
+        ItemStack sc = item("animalfolklore:sail_cloth"), rs = item("animalfolklore:red_sail_cloth"), fence = item("minecraft:oak_fence");
+        craft(level, "galleon with heart of the sea", sc, fence, sc, rs, item("animalfolklore:sailboat_capsule"), item("minecraft:heart_of_the_sea"), item("animalfolklore:ship_bow"), item("animalfolklore:ship_cabin"), item("animalfolklore:ship_stern"));
         var unbreaking = net.minecraft.world.item.enchantment.Enchantments.UNBREAKING;
         var mending = net.minecraft.world.item.enchantment.Enchantments.MENDING;
         var sharp = net.minecraft.world.item.enchantment.Enchantments.SHARPNESS;

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "animalfolklore:vermilion_chestplate",
+  "addition": "animalfolklore:phoenix_wings",
+  "result": {
+    "id": "animalfolklore:vermilion_winged_chestplate"
+  }
+}

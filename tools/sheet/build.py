@@ -259,7 +259,7 @@ EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "w
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mobs_new as _mn
-_VAN3 = {"acacia_stairs": "아카시아나무 계단", "mud": "진흙", "honeycomb": "벌집 조각", "lead": "끈", "copper_block": "구리 블록", "chest": "상자", "barrel": "통", "shield": "방패", "wolf_armor": "늑대 갑옷",
+_VAN3 = {"heart_of_the_sea": "바다의 심장", "acacia_stairs": "아카시아나무 계단", "mud": "진흙", "honeycomb": "벌집 조각", "lead": "끈", "copper_block": "구리 블록", "chest": "상자", "barrel": "통", "shield": "방패", "wolf_armor": "늑대 갑옷",
          "obsidian": "흑요석", "ender_eye": "엔더의 눈", "diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "diamond_sword": "다이아몬드 검",
          "netherite_sword": "네더라이트 검", "netherite_scrap": "네더라이트 파편", "crimson_stem": "진홍빛 자루", "warped_stem": "뒤틀린 자루", "bone_block": "뼈 블록", "cod": "생대구", "stone": "돌", "feather": "깃털", "diamond_horse_armor": "다이아몬드 말 갑옷",
          "prismarine_shard": "프리즈머린 조각", "amethyst_shard": "자수정 조각", "white_wool": "하얀색 양털", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료", "orange_dye": "주황색 염료", "glass_bottle": "유리병",

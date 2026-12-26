@@ -43,10 +43,6 @@
                 },
                 " + ",
                 {
-                  "translate": "block.minecraft.diamond_block"
-                },
-                " + ",
-                {
                   "translate": "item.animalfolklore.ship_bow"
                 },
                 " + ",
@@ -56,6 +52,10 @@
                 " + ",
                 {
                   "translate": "item.animalfolklore.ship_stern"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.heart_of_the_sea"
                 }
               ]
             }

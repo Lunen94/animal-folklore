@@ -53,6 +53,7 @@ TABS["gear"] = ("minecraft:block/dark_prismarine", "baekdaek_bestiary", "설화 
   ("south_1", "heat_scale", ["heatproof_scale_chestplate"], T, "불타는 내열 비늘 갑옷", "다이아 흉갑에 내열 비늘을 입힌다", "Burning Scale Chestplate", "Cover a diamond chestplate in scales"),
   ("south_2", "south_1", ["blazing_heatproof_scale_chestplate"], G, "필방의 힘", "필방을 쓰러뜨리고 갑옷을 한 단계 올린다", "Strength of the Bifang", "Defeat the Bifang and raise the chestplate"),
   ("south_3", "south_2", ["vermilion_chestplate"], G, "주작의 갑옷", "남방의 수호신이 깃든 갑옷", "Chestplate of the Vermilion Bird", "The guardian of the south dwells within"),
+  ("south_wing", "south_3", ["vermilion_winged_chestplate"], C, "날개 돋친 주작의 갑옷", "주작의 갑옷에 불사조 날개를 단다. 둘에 붙어 있던 마법은 모두 이어진다", "Winged Vermilion Cuirass", "Graft phoenix wings onto the chestplate. Enchantments of both carry over"),
   ("south_4", "south_3", ["qilin_chestplate", "qilin_winged_chestplate"], C, "기린의 갑옷", "남쪽 길의 끝", "Chestplate of the Qilin", "The end of the southern path"),
   ("sky_feather", None, ["sky_feather"], T, "동쪽: 하늘 깃털", "청룡의 길 첫걸음", "East: Sky Feather", "First step on the Azure Dragon's path"),
   ("sky_feather_armor", "sky_feather", set_("sky_feather"), T, "하늘 깃털 한 벌", "하늘 깃털로 방어구를 짓는다", "Dressed in Feathers", "Make armor out of sky feathers"),

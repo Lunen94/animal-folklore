@@ -700,8 +700,8 @@ def recipes():
     shaped("ship_stern", [" ST", "PPL", "LL "], wood, af("ship_stern"), cat="misc")
     shaped("sailboat_capsule", ["CF ", "CFX", "BKS"], {"C": af("sail_cloth"), "F": "#minecraft:wooden_fences", "X": "minecraft:chest",
                                                        "B": af("ship_bow"), "K": af("ship_cabin"), "S": af("ship_stern")}, af("sailboat_capsule"), cat="misc")
-    shaped("galleon_capsule", ["CFC", "RAD", "BKS"], {"C": af("sail_cloth"), "F": "#minecraft:wooden_fences", "R": af("red_sail_cloth"), "A": af("sailboat_capsule"),
-                                                      "D": "minecraft:diamond_block", "B": af("ship_bow"), "K": af("ship_cabin"), "S": af("ship_stern")}, af("galleon_capsule"), cat="misc")
+    shaped("galleon_capsule", ["CFC", "RAH", "BKS"], {"C": af("sail_cloth"), "F": "#minecraft:wooden_fences", "R": af("red_sail_cloth"), "A": af("sailboat_capsule"),
+                                                      "H": "minecraft:heart_of_the_sea", "B": af("ship_bow"), "K": af("ship_cabin"), "S": af("ship_stern")}, af("galleon_capsule"), cat="misc")
     old = os.path.join(D, NS, "recipe", "white_wool_from_mammoth_wool.json")
     if os.path.exists(old):
         os.remove(old)

@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "CFC",
-    "RAD",
+    "RAH",
     "BKS"
   ],
   "key": {
@@ -11,10 +11,10 @@
     "F": "#minecraft:wooden_fences",
     "R": "animalfolklore:red_sail_cloth",
     "A": "animalfolklore:sailboat_capsule",
-    "D": "minecraft:diamond_block",
     "B": "animalfolklore:ship_bow",
     "K": "animalfolklore:ship_cabin",
-    "S": "animalfolklore:ship_stern"
+    "S": "animalfolklore:ship_stern",
+    "H": "minecraft:heart_of_the_sea"
   },
   "result": {
     "id": "animalfolklore:galleon_capsule",
