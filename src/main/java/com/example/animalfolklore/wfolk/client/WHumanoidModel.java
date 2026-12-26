@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, QALUPALIK, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
+    public enum Kind { SUNAKAKE, KIKIMORA, UPIR, KOBOLD, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
@@ -297,10 +297,6 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(36, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 9, -1, Mth.HALF_PI, 0, 0));
                 sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(40, 32).addBox(-1, -10, -0.5f, 2, 10, 1), PartPose.offset(0, -1, 0));
             }
-            case QALUPALIK -> {
-                head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(0, 32).addBox(-4, 0, 0, 8, 14, 1), PartPose.offset(0, -8, 4));
-                body.addOrReplaceChild("amauti", CubeListBuilder.create().texOffs(18, 32).addBox(-4, 0, 0, 8, 10, 3), PartPose.offset(0, 2, 2));
-            }
         }
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -317,11 +313,14 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
         this.rightArm.xRot = -swing * 0.9f;
         this.leftArm.xRot = swing * 0.9f;
         if (this.kind == Kind.SACI) this.rightLeg.xRot = Math.abs(swing) * 0.4f;      // 외다리로 콩콩
-        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.QALUPALIK || this.kind == Kind.HEL_DEAD || this.kind == Kind.HEL_WARRIOR) {                // 굽은 허리
+        if (this.kind == Kind.SUNAKAKE || this.kind == Kind.HEL_DEAD || this.kind == Kind.HEL_WARRIOR) {   // 굽은 허리: 골반은 다리 위에 그대로 두고 윗몸을 앞으로 숙인다
             this.body.xRot = 0.35f;
-            this.head.z = -2.5f;
+            this.body.y = 0.7f;
+            this.body.z = -4.1f;
             this.head.y = 1.0f;
-            this.rightArm.z = this.leftArm.z = -2.0f;
+            this.head.z = -4.6f;
+            this.rightArm.y = this.leftArm.y = 2.6f;
+            this.rightArm.z = this.leftArm.z = -3.4f;
         }
         if (this.kind == Kind.HEL_DEAD && s.hunting) {   // 두 팔을 앞으로 뻗고 걸어온다
             this.rightArm.xRot = -1.4f + Mth.sin(s.ageInTicks * 0.1f) * 0.05f;

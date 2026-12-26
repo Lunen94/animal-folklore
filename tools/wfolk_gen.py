@@ -421,6 +421,6 @@ def lang():
 
 
 if __name__ == "__main__":
-    sunakake(); kikimora(); upir(); kobold(); brownie(); leprechaun(); saci(); korpokkur(); alux(); tokoloshe(); qalupalik()
+    sunakake(); kikimora(); upir(); kobold(); brownie(); leprechaun(); saci(); korpokkur(); alux(); tokoloshe()   # 칼루팔릭 모습은 tools/boss3d/folk.py
     karakasa(); kamaitachi(); ovinnik(); krasue()
     items(); data(); lang()

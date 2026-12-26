@@ -29,6 +29,11 @@ public class WfolkRenderer<T extends Mob> extends MobRenderer<T, WfolkRenderStat
         this(ctx, model, name, shadow, 1.0f, false);
     }
 
+    /** 어두운 곳에서도 빛나는 부분 (눈 등): name_glow.png. */
+    public void glowing(String name) {
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));
+    }
+
     @Override
     public WfolkRenderState createRenderState() {
         return new WfolkRenderState();

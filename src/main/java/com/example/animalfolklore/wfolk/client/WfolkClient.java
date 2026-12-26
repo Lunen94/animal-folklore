@@ -17,6 +17,7 @@ public final class WfolkClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(QalupalikModel.LAYER, QalupalikModel::createBodyLayer);
         for (Kind k : Kind.values()) event.registerLayerDefinition(WHumanoidModel.layer(k), () -> WHumanoidModel.create(k));
         event.registerLayerDefinition(KarakasaModel.LAYER, KarakasaModel::createBodyLayer);
         event.registerLayerDefinition(KamaitachiModel.LAYER, KamaitachiModel::createBodyLayer);
@@ -40,7 +41,11 @@ public final class WfolkClient {
         human(event, WfolkRegistry.KORPOKKUR.get(), Kind.KORPOKKUR, "korpokkur", 0.5f, 0.32f);
         human(event, WfolkRegistry.ALUX.get(), Kind.ALUX, "alux", 0.5f, 0.4f);
         human(event, WfolkRegistry.TOKOLOSHE.get(), Kind.TOKOLOSHE, "tokoloshe", 0.5f, 0.55f);
-        human(event, WfolkRegistry.QALUPALIK.get(), Kind.QALUPALIK, "qalupalik", 0.5f, 0.9f);
+        event.registerEntityRenderer(WfolkRegistry.QALUPALIK.get(), ctx -> {
+            var r = new WfolkRenderer<com.example.animalfolklore.wfolk.QalupalikEntity>(ctx, new QalupalikModel(ctx.bakeLayer(QalupalikModel.LAYER)), "qalupalik", 0.5f, 0.88f, false);
+            r.glowing("qalupalik");
+            return r;
+        });
         event.registerEntityRenderer(WfolkRegistry.KARAKASA.get(), ctx -> new WfolkRenderer<>(ctx, new KarakasaModel(ctx.bakeLayer(KarakasaModel.LAYER)), "karakasa", 0.4f));
         event.registerEntityRenderer(WfolkRegistry.KAMAITACHI.get(), ctx -> new WfolkRenderer<>(ctx, new KamaitachiModel(ctx.bakeLayer(KamaitachiModel.LAYER)), "kamaitachi", 0.3f));
         event.registerEntityRenderer(WfolkRegistry.OVINNIK.get(), ctx -> new WfolkRenderer<>(ctx, new OvinnikModel(ctx.bakeLayer(OvinnikModel.LAYER)), "ovinnik", 0.4f));
