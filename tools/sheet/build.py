@@ -259,6 +259,14 @@ EN = {"vermilion_bird": "Vermilion Bird", "black_tortoise": "Black Tortoise", "w
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mobs_new as _mn
+_VAN3 = {"acacia_stairs": "아카시아나무 계단", "mud": "진흙", "honeycomb": "벌집 조각", "lead": "끈", "copper_block": "구리 블록", "chest": "상자", "barrel": "통", "shield": "방패", "wolf_armor": "늑대 갑옷",
+         "obsidian": "흑요석", "ender_eye": "엔더의 눈", "diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "diamond_sword": "다이아몬드 검",
+         "netherite_sword": "네더라이트 검", "netherite_scrap": "네더라이트 파편", "crimson_stem": "진홍빛 자루", "warped_stem": "뒤틀린 자루", "bone_block": "뼈 블록", "cod": "생대구", "stone": "돌", "feather": "깃털", "diamond_horse_armor": "다이아몬드 말 갑옷",
+         "prismarine_shard": "프리즈머린 조각", "amethyst_shard": "자수정 조각", "white_wool": "하얀색 양털", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료", "orange_dye": "주황색 염료", "glass_bottle": "유리병",
+         "sweet_berries": "달콤한 열매", "glow_berries": "발광 열매", "honey_bottle": "꿀이 든 병", "elytra": "겉날개", "golden_apple": "황금 사과", "diamond_block": "다이아몬드 블록", "blaze_powder": "블레이즈 가루", "rabbit_foot": "토끼발",
+         "ender_pearl": "엔더 진주", "gold_ingot": "금 주괴", "iron_ingot": "철 주괴", "iron_sword": "철 검", "leather": "가죽", "string": "실", "stick": "막대기", "diamond": "다이아몬드", "rotten_flesh": "썩은 살점"}
+for _k, _v in _VAN3.items():
+    VAN.setdefault(_k, _v)
 for _k, _v in _mn.VAN2.items():
     VAN.setdefault(_k, _v)
 _ROOT_REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -268,6 +276,45 @@ for _id in _mn.ORDER2:
     M[_id] = _mn.tier_row(_ROOT_REPO, _id, _ents0[_id], _gmap)
 EN.update(_mn.EN2)
 ORDER += _mn.ORDER2
+for _t0, _n0 in (("#minecraft:wooden_fences", "나무 울타리(아무 종류)"), ("#minecraft:wooden_slabs", "나무 반 블록(아무 종류)"), ("#minecraft:wooden_stairs", "나무 계단(아무 종류)"), ("#minecraft:saplings", "묘목(아무 종류)")):
+    for _r0 in D["recipes"]:
+        if _t0 in _r0["ings"]: _r0["ings"][_n0] = _r0["ings"].pop(_t0)
+        _r0["keys"] = _r0["keys"].replace(_t0, _n0)
+import facts as _F   # 서버가 뽑은 실제 설명·능력치 (DevSection.dumpFacts)
+# 2026-12-24~27 에 바뀐 것: 앞은 옛 글, 뒤는 지금
+_FIX = [
+ ("키 약 7블록", "키 약 8블록"), ("화염 저항 또는 내열 비늘 방어구(부위마다 -25%, 네 부위 차단)", "화염 저항, 물 속성 방어구로 피해 감소"), ("쇠바늘 흰털 방어구(부위마다 -25%, 네 부위 차단)", "불 속성 방어구로 쇠 피해 감소"), ("몸 높이 약 3블록", "몸 높이 약 8블록"),
+ ("(로키의 결박은 조합법 삭제로 지금 얻을 수 없음)", "로키의 결박을 배의 키 12블록 안에서 써도 부를 수 있음"),
+ ("번개를 두른 깃털·쇠바늘 흰털·흐르는 물의 냉기 방어구가 70%만 듣거나 그대로 듣는다", "진화 갑옷의 상태 면역 확률이 기린의 기술에는 30% 줄어 듣는다"),
+ ("번개 막이 30% 무시", "마비 면역 확률 30% 무시"), ("출혈 막이 30% 무시", "출혈 면역 확률 30% 무시"), ("냉기 막이 그대로", "빙결 면역 확률 그대로"),
+ ("화염 저항 물약 또는 불타는 내열 비늘 방어구(네 부위면 열기 차단)", "화염 저항 물약, 물 속성 방어구(불 피해 감소)"),
+ ("(갓파의 접시 등)", "(인어의 눈물 팔찌, 용왕의 구슬 등)"),
+ ("쇠바늘 흰털 방어구 네 부위면 칼바람·출혈 차단", "불 속성 방어구(쇠 피해 감소), 쇠바늘 신발 갈래(출혈 면역 확률)"),
+ ("삽살개 방어구를 입힐 수 있음(방어 +12·강도 +3·체력 +20, 방어구 조합법은 지금 삭제됨)", "삽살개 방어구를 입힐 수 있음(방어 +12·강도 +3·체력 +20)"),
+ ("거대 구렁이·거대 두꺼비와 원수", "다른 독충 여섯 종과 원수"), ("거대 지네·거대 두꺼비와 원수", "다른 독충 여섯 종과 원수"), ("거대 지네·거대 구렁이와 원수", "다른 독충 여섯 종과 원수"),
+ (" (가중치 1), 물가 평원, 드묾(임시 배치)", " (가중치 1). 자리가 차 있어도 플레이어 둘레에 드물게 다시 나옴"),
+]
+for _k, _v in VAN.items(): _F.VKEY["item.minecraft." + _k] = _F.VKEY["block.minecraft." + _k] = _v
+def _fx(t):
+    for _a, _b in _FIX: t = t.replace(_a, _b) if isinstance(t, str) else t
+    return t
+for _k in list(M): M[_k] = tuple(_fx(x) for x in M[_k])
+_VER = ["giant_centipede", "giant_serpent", "giant_toad", "giant_wasp", "giant_scorpion", "giant_moth", "giant_venom_spider"]
+for _k in _VER:
+    _t = list(M[_k]); _t[5] = _t[5].rstrip(" /") + " / 16블록 안의 다른 종 독충과 서로 싸움 (독충끼리 피해 1.5배, 플레이어가 보이면 플레이어 먼저)"; M[_k] = tuple(_t)
+_t = list(M["gu"]); _t[4] = "항아리일 땐 움직이지 못하고 거의 안 다침. 항아리 크기 2×2.7"
+_t[5] = ("4블록 안으로 다가가면 부적으로 봉한 큰 항아리가 깨지며 황금 누에(금잠고)가 나옴 / 물면 독 I 5초(지네), 4번에 1번 감아 속박 2초(뱀) / 6블록 밖 상대에게 독침(전갈·말벌) / "
+         "상대에게 뛰어듦(독거미) / 12초마다 둘레 4블록에 날개 가루: 독 I 3초 + 멀미 3초(나방) / 둘레의 거대 독충을 잡아먹음")
+M["gu"] = tuple(_t)
+# 능력치는 서버에서 실제로 읽은 값으로 (코드 글자에서 뽑은 값보다 정확하다)
+for _e in D["entities"]:
+    _a = _F.MOBS.get(_e["id"], {}).get("attributes", {})
+    for _k, _v in {"MAX_HEALTH": "max_health", "ARMOR": "armor", "ARMOR_TOUGHNESS": "armor_toughness", "ATTACK_DAMAGE": "attack_damage", "MOVEMENT_SPEED": "movement_speed",
+                   "FLYING_SPEED": "flying_speed", "KNOCKBACK_RESISTANCE": "knockback_resistance", "FOLLOW_RANGE": "follow_range"}.items():
+        if _k in _e["attrs"] and _v in _a:
+            if abs(_e["attrs"][_k] - _a[_v]) > 0.011: print("능력치 다름", _e["name"], _k, _e["attrs"][_k], "→", round(_a[_v], 3))
+            _e["attrs"][_k] = round(_a[_v], 3)
+
 # 등급 높은 순으로 정렬 (같은 등급 안에서는 기존 순서 유지)
 _RANK = {"신급": 0, "사방신급": 1, "중간보스급": 2, "상급 엘리트급": 3, "엘리트급": 4, "일반급": 5, "동물": 6}
 _bad = [m for m in ORDER if M[m][0] not in _RANK]
@@ -504,11 +551,11 @@ SK = [
 ]
 
 EFF = [
- ("출혈", "animalfolklore:bleeding", "해로움", "1초마다 겹 수만큼 피해 (방어 무시, 무적 시간 무시, 넉백 없음), 맞은 1초 뒤부터",
-  "최대 3겹, 다시 걸리면 +1겹·시간 다시 채움", "백호, 장산범, 바늘 철퇴, 간단한 총기모드 출혈탄", "쇠바늘 흰털 방어구: 부위마다 -25%, 네 부위 차단"),
+ ("출혈", "animalfolklore:bleeding", "해로움", "1초마다 겹 수만큼 피해 (방어력은 절반만 적용, 무적 시간 무시, 넉백 없음), 맞은 1초 뒤부터",
+  "최대 3겹, 다시 걸리면 +1겹·시간 다시 채움", "백호, 장산범, 바늘 철퇴, 간단한 총기모드 출혈탄", "쇠 갈래 진화 신발: 면역 확률 10·20·40·60%, 출혈 피해 -5·10·20·30%"),
  ("마비", "animalfolklore:paralysis", "해로움", "겹마다 이동 속도 -10%", "5겹이면 기절 2초, 6초 동안 안 쌓이면 사라짐",
-  "청룡의 번개, 라이주 돌진, 간단한 총기모드 마비탄", "번개를 두른 깃털 투구: 겹이 쌓일 확률 50% 감소"),
- ("기절", "animalfolklore:stun", "해로움", "걷지도 뛰지도 못함 (보스는 하던 일을 멈춤)", "바닐라 규칙", "마비 5겹", "보스: 1초, 풀린 뒤 10초 면역"),
+  "청룡의 번개, 라이주 돌진, 간단한 총기모드 마비탄", "바람 갈래 진화 바지: 면역 확률 10·20·40·60%"),
+ ("기절", "animalfolklore:stun", "해로움", "걷지도 뛰지도 못함 (보스는 하던 일을 멈춤)", "바닐라 규칙", "마비 5겹, 얼어붙은 전쟁둔기, 육오의 포효, 이무기 꼬리 등", "보스: 1초, 풀린 뒤 10초 면역. 바람 갈래 진화 바지: 면역 확률 10·20·40·60%"),
  ("눈가림", "animalfolklore:blindness", "해로움",
   "직접 휘두르는 공격이 30% 빗나감 (투사체·폭발 제외). 몹: 추적 거리 ×0.25·범위 밖 대상 놓침·쏘는 투사체 방향 흔들림. 플레이어: 실명(앞이 어두움), 플레이어끼리도 빗나감",
   "겹침 없음, 시간만 다시 채움", "간단한 총기모드 실명탄 (예정)",
@@ -570,6 +617,14 @@ def drop_summary(mid):
     return ", ".join(parts)
 
 
+_ELK = {"fire": "불", "water": "물", "wind": "바람", "metal": "쇠", "gold": "황금"}
+
+
+def _resist(mid):
+    f = _F.MOBS.get(mid, {})
+    return [_ELK.get(f.get("element"), "-")] + [round(f.get(k, 0), 3) for k in ("magic", "fire", "water", "wind", "metal", "gold")]
+
+
 # 몬스터
 rows = []
 for i, mid in enumerate(ORDER, 1):
@@ -577,12 +632,16 @@ for i, mid in enumerate(ORDER, 1):
     rows.append([i, e["name"], t[0], t[1], EN[mid], f"animalfolklore:{mid}", t[2],
                  a.get("MAX_HEALTH"), a.get("ARMOR", 0), a.get("ARMOR_TOUGHNESS", 0), a.get("ATTACK_DAMAGE", "-"),
                  a.get("MOVEMENT_SPEED", "-"), a.get("FLYING_SPEED", "-"), a.get("KNOCKBACK_RESISTANCE", 0), a.get("FOLLOW_RANGE"),
-                 f"{e['w']} × {e['h']}", t[8], t[3], t[4] + (", 불 면역" if e["fire"] and "불" not in t[4] else ""), t[5], t[6], t[7],
-                 drop_summary(mid)])
+                 "{:g} × {:g}".format(*(round(_F.MOBS.get(mid, {}).get(k, e[k]), 2) for k in ("w", "h"))), t[8], t[3], (t[4] + (", 불 면역" if e["fire"] and "불" not in t[4] else "")).lstrip(", "), t[5], t[6], t[7],
+                 drop_summary(mid), *_resist(mid)])
 ws_m = sheet("몬스터", ["번호", "이름", "등급", "성향", "영어 이름", "ID", "기원", "체력", "방어", "방어 강도", "기본 공격력",
                       "이동 속도", "비행 속도", "넉백 저항", "추적 거리", "크기 (폭×높이, 블록)", "경험치", "출현·만나는 법",
-                      "면역·저항", "주요 능력·공격", "거는 상태 효과", "약점·공략", "보상 및 드랍 요약"], rows,
-             [6, 12, 11, 8, 15, 28, 24, 8, 7, 9, 10, 9, 9, 9, 9, 14, 8, 40, 36, 70, 22, 44, 40], fill_col=2)
+                      "면역·저항", "주요 능력·공격", "거는 상태 효과", "약점·공략", "보상 및 드랍 요약",
+                      "속성", "마법 방어", "불 저항", "물 저항", "바람 저항", "쇠 저항", "황금 저항"], rows,
+             [6, 12, 11, 8, 15, 28, 24, 8, 7, 9, 10, 9, 9, 9, 9, 14, 8, 40, 36, 70, 22, 44, 40, 7, 9, 9, 9, 9, 9, 9], fill_col=2)
+for row in ws_m.iter_rows(min_row=2, min_col=25, max_col=30):
+    for c in row:
+        c.number_format = "0%"
 for row in ws_m.iter_rows(min_row=2, min_col=14, max_col=14):
     for c in row:
         c.number_format = "0%"
@@ -590,7 +649,7 @@ for row in ws_m.iter_rows(min_row=2, min_col=14, max_col=14):
 # 사방신 기술
 _sk_by = {}
 for _r in SK:
-    _sk_by.setdefault(_r[0], []).append(_r)
+    _sk_by.setdefault(_r[0], []).append(tuple(_fx(x) for x in _r))
 krows = []
 for mid in ORDER:
     _nm = ents[mid]["name"]
@@ -632,7 +691,7 @@ sheet("보상 및 드랍", ["몬스터", "등급", "아이템", "아이템 ID", 
 # 제작법
 rec = D["recipes"]
 TYPE = {"crafting_shaped": "조합대 (모양)", "crafting_shapeless": "조합대 (모양 없음)", "stonecutting": "석재 절단기", "smithing_transform": "대장장이 작업대",
-        "smelting": "화로", "smoking": "훈연기", "campfire_cooking": "모닥불", "blasting": "용광로"}
+        "crafting_keep_enchantments": "조합대 (마법부여 유지)", "smelting": "화로", "smoking": "훈연기", "campfire_cooking": "모닥불", "blasting": "용광로"}
 rrows = []
 for r in rec:
     ings = ", ".join(f"{nm(k)} ×{v}" for k, v in r["ings"].items())
@@ -889,30 +948,56 @@ OVR.update({
  "jangseung_wood": ("블록 / 연료", "놓기 (통나무처럼 축 방향)", "장승, 천하대장군, 지하여장군", "화로 연료 (석탄과 같음)"),
 })
 irows = []
+_MATS = {}   # 결과물 → "방식 (재료 ×개수 …)"
+for _r in rec:
+    _MATS.setdefault(_r["result"], []).append(TYPE.get(_r["type"], _r["type"]).split(" (")[0] + ": " + " + ".join(nm(k) + (f" ×{v}" if v > 1 else "") for k, v in _r["ings"].items()))
+_SAY = {   # 게임 안 설명이 없는 것만: 지금 맞는 글
+ "naglfar_helm": "로키의 결박을 이 블록 12블록 안에서 쓰면 로키가 배에 오름", "raiju_tail": "", "iron_bristle": "", "frozen_armor_shard": "", "frost_bone": "", "soaked_sobok": "",
+ "jangsanbeom_fur": "", "harpy_feather": "", "harpy_talon": "", "fire_rat_fur": "불에 타지 않음", "salamander_scale": "불에 타지 않음", "dawn_essence": "", "straw": "",
+ "chupacabra_fang": "간단한 총기모드: 분쇄 → 송곳니 가루 4 → 출혈 소총탄", "jiangshi_claw": "간단한 총기모드: 독 소총탄", "shadow_fragment": "간단한 총기모드: 약화 소총탄",
+ "blue_ember": "불에 타지 않음. 간단한 총기모드: 소이 소총탄", "jackalope_antler": "간단한 총기모드: 마비 소총탄 (유일한 제작법)",
+ "phoenix_feather": "화로 연료(120초)", "sanctuary_altar": "둘레에 몬스터가 나오지 않음",
+}
+for _k in ("qilin_scale", "vermilion_plume", "black_tortoise_shell", "white_tiger_claw", "azure_dragon_scale"): _SAY[_k] = ""
+_CATS = {"guardian_sword": ("무기 (검의 길)", "손", ""), "guardian_soul": ("재료 (혼)", "", ""), "hundun_hole": ("사흉 증표 아이템", "", ""), "qiongqi_plunder_gauntlet": ("사흉 증표 아이템", "", ""), "taowu_tusk_mask": ("사흉 증표 아이템", "", ""),
+         "taotie_jar": ("사흉 증표 아이템", "", ""), "jormungandr_venom_scale": ("재료 (강화)", "", ""), "surtr_ember": ("재료 (강화)", "", ""), "laevateinn": ("무기", "손", ""),
+         "anansi_silk_trunk": ("블록 (이야기 나무)", "", "이야기 나무의 줄기"), "anansi_story_crown": ("블록 (이야기 나무)", "", "이야기 나무 꼭대기"), "story_fruit_block": ("블록 (이야기 나무)", "", "이야기 나무의 구름잎 둘레")}
+_ATTR = {"armor": "방어", "armor_toughness": "강도", "attack_damage": "공격", "attack_speed": "공격 속도"}
+_BLOCK_ONLY = {"midboss_nest", "ship_helm", "sleeping_island_heart", "imugi_pool_heart", "den_stone", "yggdrasil_altar", "anansi_story_crown", "story_fruit_block", "anansi_silk_trunk"}
 for it in D["items"]:
-    if "spawn_egg" in it["id"]:
+    _id = it["id"]; _ff = _F.ITEMS.get(_id)
+    if "spawn_egg" in _id or _ff is None and _id not in _BLOCK_ONLY or _id in ("gimmick_pad",):
         continue
-    cat, slot, src, eff = OVR.get(it["id"]) or IT.get(it["id"], _mn.IT2.get(it["id"], ("", "", "", "")))
-    if not it["id"].endswith(tuple("_guard_" + _x for _x in _AT.P4)): eff = _AT.fix(it["id"], eff)
-    if not cat:
-        _by = [ents[m]["name"] for m in ORDER if any(x["item"] == "animalfolklore:" + it["id"] for x in loot.get(m, []))]
-        if _by:
-            cat = "몹 재료 (" + M[[m for m in ORDER if ents[m]["name"] == _by[0]][0]][0].replace("급", "") + ")"
-            src = src or ", ".join(_by)
-    if not eff:
-        eff = it.get("tip", "")
-    if craftable.get(it["name"]) and _NOUSE in eff:   # 신수 장비 재료로 다시 쓰이게 됨
-        eff = eff.replace(_NOUSE, "신수 장비 재료 (오른쪽 '만들 수 있는 것')")
-    if it["id"] in BEAST_ROWS:
-        cat, slot, src, eff = BEAST_ROWS[it["id"]]
-    if craftable.get(it["name"]) and "아직 쓰는 곳 없음" in eff:   # 나중에 쓰이게 된 재료는 옛 문구를 뺀다
-        eff = eff.replace(" (아직 쓰는 곳 없음)", "").replace("(아직 쓰는 곳 없음)", "").replace("아직 쓰는 곳 없음, ", "").strip()
-    made = "예" if any(r["result"] == "animalfolklore:" + it["id"] for r in rec) else ""
-    if not made and (src.startswith("조합") or src.startswith("대장장이 작업대")):   # 조합법이 지워진 것
-        src = _GONE
-    if it["id"] in _REMOVED_IDS and not made and eff and "다시 설계" not in eff:
-        eff = "[조합법 삭제됨] " + eff
-    irows.append([it["name"], f"animalfolklore:{it['id']}", cat, slot, src, made, eff, craftable.get(it["name"], "")])
+    cat, slot, src, eff = BEAST_ROWS.get(_id) or OVR.get(_id) or IT.get(_id, _mn.IT2.get(_id, ("", "", "", "")))
+    _by = [ents[m]["name"] for m in ORDER if any(x["item"] == "animalfolklore:" + _id for x in loot.get(m, []))]
+    _res = "animalfolklore:" + _id
+    made = "예" if _res in _MATS else ""
+    cat, slot, src = _CATS.get(_id, (cat, slot, src)) if not cat or not src else (cat, slot, src)
+    if not cat and _by:
+        cat = "몹 재료 (" + M[[m for m in ORDER if ents[m]["name"] == _by[0]][0]][0].replace("급", "") + ")"
+    _stats = []
+    if _ff:
+        if _F.attr(_id, "armor"): cat = cat or "방어구"
+        for _k, _v in _ATTR.items():
+            _n = _F.attr(_id, _k)
+            if _n or _k == "attack_speed" and _F.attr(_id, "attack_damage"):
+                _n = round(_n + (1 if _k == "attack_damage" else 4 if _k == "attack_speed" else 0), 2)
+                if not (_k == "attack_damage" and any("직접 때리지 않는다" in t for t in _F.tips(_id))): _stats.append(f"{_v} {_n:g}")
+        if _ff.get("food"):
+            _n, _s = _ff["food"].split("|"); _stats.append(f"허기 {int(_n) / 2:g}칸 · 포만 {float(_s):g}")
+        if _ff["durability"]: _stats.append(f"내구도 {_ff['durability']}")
+        if _ff["enchantable"]: _stats.append("마법부여대 가능")
+    _tip = _F.tips(_id) if _ff else []
+    if _id in _SAY: eff = _SAY[_id]
+    if _tip: eff = "\n".join(_tip)
+    elif _ff and _ff.get("food") and ("영양" in eff or "허기" in eff): eff = ""
+    if made:   # 조합은 지금 조합법에서 바로 적는다
+        src = " / ".join(dict.fromkeys(_MATS[_res][:3])) + (" / 드랍: " + ", ".join(_by) if _by else "")
+    elif _by and (not src or src == _GONE or src.startswith(("조합", "대장장이")) or "하위" in src): src = ", ".join(_by)
+    elif src.startswith(("조합", "대장장이")) or src == _GONE: src = "지금은 얻을 수 없음"
+    _use = craftable.get(it["name"], "")
+    if not eff and not _use and not _stats and "재료" in cat: eff = "아직 쓰는 곳 없음"
+    irows.append([it["name"], _res, cat, slot if slot != "-" else "", src, made, " · ".join(_stats), eff, _use])
 # 몬스터 시트 순서(신급 → 일반급 → 동물)대로: 드랍 → 그 드랍으로 만드는 조합 아이템 → 다음 몬스터. 몹과 이어지지 않는 건 맨 뒤(원래 순서).
 _rec_by_res = {}
 for _r in rec:
@@ -968,24 +1053,21 @@ while _ch:
     for _r in irows:
         _ka = _row_key[_r[1]][0]
         if _ka >= 10**6: continue
-        for _nm in [x.strip() for x in (_r[7] or "").split(",") if x.strip()]:
+        for _nm in [x.strip() for x in (_r[8] or "").split(",") if x.strip()]:
             _t = _by_name.get(_nm)
             if _t and _row_key[_t[1]][0] > _ka:
                 _o = _row_key[_t[1]]; _row_key[_t[1]] = (_ka, 1, _o[2]); _ch = True
 print("몬스터와 이어지지 않는 아이템:", [r[0] for r in irows if _row_key[r[1]][0] >= 10**6])
 irows.sort(key=lambda r: _row_key[r[1]])
-ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "효과·능력치", "이 아이템으로 만들 수 있는 것"], irows,
-             [24, 36, 18, 22, 34, 9, 70, 40])
+ws_i = sheet("아이템", ["이름", "ID", "분류", "착용 칸·쓰는 법", "얻는 곳", "조합 가능", "능력치", "게임 안 설명·효과", "이 아이템으로 만들 수 있는 것"], irows,
+             [24, 36, 18, 22, 34, 9, 26, 70, 40])
 
 # 신수 장비 한눈에
 gear_rows = []
 for _s, _k in _SETK.items():
     _d, _t, _kb = _AT.SETS[_s + "_guard"][1], _AT.SETS[_s + "_guard"][2], _AT.SETS[_s + "_guard"][4]
     _w, _mo = _WPN[_s]
-    gear_rows.append([_k, _names.get(_w, _w), _tips.get(_w, ""), _mo, _LOOK[_s], " / ".join(str(x) for x in _d) + f" (합 {sum(_d)})", _t, f"{_MATK[_s]} + {_k}의 진기"])
-gear_rows.append(["진화 (사방신)", "사신검", "피해 13, 벨 때마다 30% 불·서리·마비·출혈, 마법부여 상한 +2 (진화 조합법 다시 설계 예정)", "바닐라 검",
-                  "네더라이트 날·청룡 비늘, 현무 등갑 코등이, 백호 털가죽 손잡이, 주작 깃털 술",
-                  "현무의 투구 = 등딱지 투구 / 주작의 갑옷 = 깃털 망토 / 청룡의 각반 = 비늘 치마 / 백호의 신발 = 털가죽 덮개 (부위마다 따로)", "4", "진화 조합법 다시 설계 예정"])
+    gear_rows.append([_k, _names.get(_w, _w), "\n".join(_F.tips(_w)), _mo, _LOOK[_s], " / ".join(str(x) for x in _d) + f" (합 {sum(_d)})", _t, f"{_MATK[_s]} + {_k}의 진기"])
 sheet("신수 장비", ["세트", "무기", "무기 능력", "모션", "갑주 외형 (입체)", "방어 (투구/갑옷/각반/장화)", "강도", "제작 재료 (조합대)"], gear_rows,
       [12, 14, 70, 22, 60, 30, 8, 28])
 
@@ -1082,12 +1164,14 @@ for row in ws_b.iter_rows(min_row=2):
             c.fill = PatternFill("solid", fgColor="FFF3CD")
 ws_b.cell(len(brows) + 3, 1, "빨강 = 아무 몹도 안 나옴, 노랑 = 한 종류만 나옴. 불가사리(동굴 Y 40 아래)·폴루드니차(정오 밭)는 오버월드 어디서나 나와 '몹 종류 수'에 넣지 않음 (동굴 바이옴의 불가사리는 셈).").font = Font(name=F, italic=True)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "new_sheets.py"), encoding="utf-8").read())
+
 # 개요 (수식으로 집계)
 ws = wb["Sheet"]
 ws.title = "개요"
 ws["A1"] = "설화 속 동물들 (Animal Folklore) 몬스터·아이템 정리"
 ws["A1"].font = Font(name=F, bold=True, size=14)
-ws["A2"] = "기준: 설화 속 동물들 2026-12-11 (신수 장비·사방신 진화 장비 외형 재설계 반영). 체력 2 = 하트 1칸."
+ws["A2"] = "기준: 설화 속 동물들 2026-12-27. 능력치·설명·조합법·드랍은 게임 데이터에서 뽑은 값, 몬스터의 기술·공략 글은 사람이 정리한 글입니다. 체력 2 = 하트 1칸."
 ws["A3"] = "등급·성향은 분류용 값입니다 (코드에는 없는 값). 몬스터 시트에서 바꾸면 아래 집계가 따라 바뀝니다."
 for c in ("A2", "A3"):
     ws[c].font = Font(name=F, italic=True, color="555555")
@@ -1126,24 +1210,32 @@ guide = [("몬스터", f"몬스터 {len(ORDER)}종: 등급·성향·능력치·�
          ("아이템", f"아이템·블록 {len(irows)}종 (생성 알 제외): 분류·얻는 곳·효과·만들 수 있는 것"),
          ("제작법", f"조합법 {len(rrows)}개: 재료와 배치"),
          ("재료별 제작", "재료 하나로 무엇을 만들 수 있는지 (바닐라 재료 포함, 간단한 총기모드 연동 포함)"),
-         ("신수 장비", "기린·사방신 무기와 입체 갑주: 무기 능력·모션·외형·방어 수치·재료, 사방신 진화 장비 외형"),
+         ("무기", "무기마다 물리·마법·속성·고정 피해와 초당 피해"),
+         ("방어구", "방어구 한 부위마다 방어·강도·속성·마법 방어·저항"),
+         ("방어구 세트", "네 부위 합계 비교 (방어구 시트에서 수식으로 집계)"),
+         ("진화 갑옷", "하위신수 → 중간보스 → 사방신 → 기린 단계별 수치"),
+         ("피해·속성 규칙", "피해 네 종류, 속성 상성, 등급별 저항, 전용 마법부여"),
+         ("날씨·환경", "날씨 약화와 막는 법, 환경별 추가 능력치"),
+         ("보스 발악·장치", "싸움터마다 발악을 피하는 장치와 보스 크기"),
+         ("발전과제", "제작 순서 안내 발전과제 네 탭"),
+         ("신수 장비", "기린·사방신 무기와 입체 갑주: 무기 능력·모션·외형·방어 수치·재료"),
          ("상태 효과", "출혈·마비·기절·눈가림, 사방신 효과 규칙"),
          ("바이옴별 출현", "마크 1.21.11 바이옴 64개마다 나오는 몹·구조물, 빈 바이옴 표시와 추천")]
 for i, (a, b) in enumerate(guide):
     ws.cell(15 + i, 1, a).font = Font(name=F, bold=True)
     ws.cell(15 + i, 2, b).font = Font(name=F)
-ws["A24"] = "등급 기준"
-ws["A24"].font = Font(name=F, bold=True)
-for i, (t, d) in enumerate([("신급", "사방신 위의 신수, 체력 2400~3000 (기린: 엔드 신전 최종 보스, 용왕: 용궁에 사는 중립)"),
-                            ("사방신급", "제단 소환 거대 보스, 체력 1000~1500, 보스 체력바"),
-                            ("중간보스급", "체력 300 이상 (해태 320)"),
-                            ("상급 엘리트급", "보스 막이 방어구 재료를 주는 몹, 해태보다 조금 셈 (체력 160~240), 드물게 한 마리씩 (주작: 화서·살라만더, 백호: 불가사리·장산범, 현무: 드라우그·물귀신, 청룡: 라이주·하피)"),
-                            ("엘리트급", "드물거나 특수 능력이 강한 몹 (불사조 30~80)"),
-                            ("일반급", "자주 나오는 몹 (체력 6~22)"),
-                            ("동물", "멸종·설화 동물: 가축처럼 기르거나(번식·고기) 같이 다니는 동물")]):
-    ws.cell(25 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
-    ws.cell(25 + i, 1).font = Font(name=F)
-    ws.cell(25 + i, 2, d).font = Font(name=F)
+_gr = 16 + len(guide)
+ws.cell(_gr, 1, "등급 기준")
+ws.cell(_gr, 1).font = Font(name=F, bold=True)
+def _hpr(t):
+    v = sorted(ents[m]["attrs"]["MAX_HEALTH"] for m in ORDER if M[m][0] == t and ents[m]["attrs"].get("MAX_HEALTH"))
+    return f"체력 {v[0]:g}~{v[-1]:g}"
+for i, (t, d) in enumerate([("신급", f"신수의 우두머리와 신들 (기린, 용왕, 오딘 등). {_hpr('신급')}"), ("사방신급", f"사방신과 그에 맞먹는 보스 (이무기, 토르, 니드호그 등). {_hpr('사방신급')}"),
+                            ("중간보스급", f"사방신 앞의 중간보스, 사흉, 네더의 거인들. {_hpr('중간보스급')}"), ("상급 엘리트급", f"드물게 한 마리씩 나오는 강한 몹. {_hpr('상급 엘리트급')}"),
+                            ("엘리트급", f"드물거나 특수 능력이 강한 몹. {_hpr('엘리트급')}"), ("일반급", f"자주 나오는 몹. {_hpr('일반급')}"), ("동물", "멸종·설화 동물: 기르거나 같이 다니는 동물")]):
+    ws.cell(_gr + 1 + i, 1, t).fill = PatternFill("solid", fgColor=TIER_FILL[t])
+    ws.cell(_gr + 1 + i, 1).font = Font(name=F)
+    ws.cell(_gr + 1 + i, 2, d).font = Font(name=F)
 ws.column_dimensions["A"].width = 16
 for col in "BCDE":
     ws.column_dimensions[col].width = 12
@@ -1214,7 +1306,7 @@ import unicodedata as _ud
 
 
 def _dw(t):
-    return sum(2 if _ud.east_asian_width(ch) in "WF" else 1 for ch in t)
+    return 8 if t.startswith("=") else sum(2 if _ud.east_asian_width(ch) in "WF" else 1 for ch in t)
 
 
 def _lines(text, width):
@@ -1248,7 +1340,7 @@ for _ws in wb.worksheets:
                 continue
             _w = _ws.column_dimensions[get_column_letter(_c.column)].width or 10
             _h = max(_h, _lines(_c.value, _w))
-        _ws.row_dimensions[_row[0].row].height = min(409, _h * 15 + 4)
+        _ws.row_dimensions[_row[0].row].height = min(409, _h * 16 + 4)
 
 out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "설화속동물들_몬스터_아이템_정리.xlsx")
 wb.save(out)

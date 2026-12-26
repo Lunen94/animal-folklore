@@ -24,7 +24,8 @@ PLAYER = ("사람 (플레이어)", 0.6, 1.8)
 
 
 # 판정 상자를 여러 개 쓰는 거대 보스: 본체 상자는 머리·몸통 하나뿐이라 실제 몸(길이·날개 폭 × 높이)으로 그린다.
-BODY = {"azure_dragon": (37.0, 3.9), "vermilion_bird": (26.0, 3.9), "white_tiger": (20.0, 9.1), "black_tortoise": (20.0, 9.1),
+BODY = {"azure_dragon": (39.0, 2.9), "vermilion_bird": (20.0, 2.3), "white_tiger": (15.0, 6.0), "black_tortoise": (17.0, 9.0), "qilin": (11.0, 7.0),
+        "luwu": (10.0, 8.0), "qiongqi": (16.0, 8.0), "taotie": (9.0, 8.0), "bifang": (8.0, 8.0), "fenrir": (15.0, 7.0), "taowu": (18.0, 6.0),   # 2026-12-24 줄인 크기
         "imugi": (24.0, 2.0), "divine_dragon": (30.0, 4.0)}
 
 
