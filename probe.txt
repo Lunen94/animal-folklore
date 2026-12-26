@@ -1,0 +1,710 @@
+== candidate jars
+build/moddev/artifacts/neoforge-21.11.48.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-neoforge/0.5.3/a0919957808de97707c5fb4ce073e66aeef3e187/mixinextras-neoforge-0.5.3.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/c23444e29796bba001fb850e73f79dd433f9c9d6/curios-neoforge-14.0.0+1.21.11-api.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/82d14ef68875a9801c7b11de5b284439c89e5a82/curios-neoforge-14.0.0+1.21.11.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/21.11.48/8097c6382d38648441484f58e1e95f9ac838ac18/neoforge-21.11.48-universal.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/21.11.48/483258eeecc2088f167da613569608457987ad44/neoforge-21.11.48-userdev.jar
+== mc jar: build/moddev/artifacts/neoforge-21.11.48.jar
+== javap net.minecraft.client.renderer.SubmitNodeCollector
+Compiled from "SubmitNodeCollector.java"
+public interface net.minecraft.client.renderer.SubmitNodeCollector extends net.minecraft.client.renderer.OrderedSubmitNodeCollector {
+  public abstract net.minecraft.client.renderer.OrderedSubmitNodeCollector order(int);
+}
+== javap net.minecraft.client.renderer.OrderedSubmitNodeCollector
+Compiled from "OrderedSubmitNodeCollector.java"
+public interface net.minecraft.client.renderer.OrderedSubmitNodeCollector {
+  public abstract void submitShadow(com.mojang.blaze3d.vertex.PoseStack, float, java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState$ShadowPiece>);
+  public abstract void submitNameTag(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.phys.Vec3, int, net.minecraft.network.chat.Component, boolean, int, double, net.minecraft.client.renderer.state.CameraRenderState);
+  public abstract void submitText(com.mojang.blaze3d.vertex.PoseStack, float, float, net.minecraft.util.FormattedCharSequence, boolean, net.minecraft.client.gui.Font$DisplayMode, int, int, int, int);
+  public abstract void submitFlame(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState, org.joml.Quaternionf);
+  public abstract void submitLeash(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState);
+  public abstract <S> void submitModel(net.minecraft.client.model.Model<? super S>, S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+  public default <S> void submitModel(net.minecraft.client.model.Model<? super S>, S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+  public default void submitModelPart(net.minecraft.client.model.geom.ModelPart, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite);
+  public default void submitModelPart(net.minecraft.client.model.geom.ModelPart, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+  public default void submitModelPart(net.minecraft.client.model.geom.ModelPart, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, boolean, boolean);
+  public abstract void submitModelPart(net.minecraft.client.model.geom.ModelPart, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, int, int, net.minecraft.client.renderer.texture.TextureAtlasSprite, boolean, boolean, int, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay, int);
+  public abstract void submitBlock(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.level.block.state.BlockState, int, int, int);
+  public abstract void submitMovingBlock(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.block.MovingBlockRenderState);
+  public abstract void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, net.minecraft.client.renderer.block.model.BlockStateModel, float, float, float, int, int, int);
+  public abstract void submitItem(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.ItemDisplayContext, int, int, int, int[], java.util.List<net.minecraft.client.renderer.block.model.BakedQuad>, net.minecraft.client.renderer.rendertype.RenderType, net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+  public abstract void submitCustomGeometry(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.rendertype.RenderType, net.minecraft.client.renderer.SubmitNodeCollector$CustomGeometryRenderer);
+  public abstract void submitParticleGroup(net.minecraft.client.renderer.SubmitNodeCollector$ParticleGroupRenderer);
+}
+== javap net.minecraft.client.renderer.SubmitNodeCollector$CustomGeometryRenderer
+Compiled from "SubmitNodeCollector.java"
+public interface net.minecraft.client.renderer.SubmitNodeCollector$CustomGeometryRenderer {
+  public abstract void render(com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+}
+== javap net.minecraft.client.renderer.rendertype.RenderTypes
+Compiled from "RenderTypes.java"
+public class net.minecraft.client.renderer.rendertype.RenderTypes {
+  static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> OUTLINE;
+  public static final java.util.function.Supplier<com.mojang.blaze3d.textures.GpuSampler> MOVING_BLOCK_SAMPLER;
+  private static final net.minecraft.client.renderer.rendertype.RenderType SOLID_MOVING_BLOCK;
+  private static final net.minecraft.client.renderer.rendertype.RenderType CUTOUT_MOVING_BLOCK;
+  private static final net.minecraft.client.renderer.rendertype.RenderType TRANSLUCENT_MOVING_BLOCK;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ARMOR_CUTOUT_NO_CULL;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ARMOR_TRANSLUCENT;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_SOLID;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_SOLID_Z_OFFSET_FORWARD;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_CUTOUT;
+  private static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_CUTOUT_NO_CULL;
+  private static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_CUTOUT_NO_CULL_Z_OFFSET;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ITEM_ENTITY_TRANSLUCENT_CULL;
+  private static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_TRANSLUCENT;
+  private static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_TRANSLUCENT_EMISSIVE;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_SMOOTH_CUTOUT;
+  private static final java.util.function.BiFunction<net.minecraft.resources.Identifier, java.lang.Boolean, net.minecraft.client.renderer.rendertype.RenderType> BEACON_BEAM;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_DECAL;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_NO_OUTLINE;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> ENTITY_SHADOW;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> DRAGON_EXPLOSION_ALPHA;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> EYES;
+  private static final net.minecraft.client.renderer.rendertype.RenderType LEASH;
+  private static final net.minecraft.client.renderer.rendertype.RenderType WATER_MASK;
+  private static final net.minecraft.client.renderer.rendertype.RenderType ARMOR_ENTITY_GLINT;
+  private static final net.minecraft.client.renderer.rendertype.RenderType GLINT_TRANSLUCENT;
+  private static final net.minecraft.client.renderer.rendertype.RenderType GLINT;
+  private static final net.minecraft.client.renderer.rendertype.RenderType ENTITY_GLINT;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> CRUMBLING;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT;
+  private static final net.minecraft.client.renderer.rendertype.RenderType TEXT_BACKGROUND;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT_INTENSITY;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT_POLYGON_OFFSET;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT_INTENSITY_POLYGON_OFFSET;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT_SEE_THROUGH;
+  private static final net.minecraft.client.renderer.rendertype.RenderType TEXT_BACKGROUND_SEE_THROUGH;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> TEXT_INTENSITY_SEE_THROUGH;
+  private static final net.minecraft.client.renderer.rendertype.RenderType LIGHTNING;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DRAGON_RAYS;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DRAGON_RAYS_DEPTH;
+  private static final net.minecraft.client.renderer.rendertype.RenderType TRIPWIRE_MOVING_BLOCk;
+  private static final net.minecraft.client.renderer.rendertype.RenderType END_PORTAL;
+  private static final net.minecraft.client.renderer.rendertype.RenderType END_GATEWAY;
+  public static final net.minecraft.client.renderer.rendertype.RenderType LINES;
+  public static final net.minecraft.client.renderer.rendertype.RenderType LINES_TRANSLUCENT;
+  public static final net.minecraft.client.renderer.rendertype.RenderType SECONDARY_BLOCK_OUTLINE;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DEBUG_FILLED_BOX;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DEBUG_POINT;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DEBUG_QUADS;
+  private static final net.minecraft.client.renderer.rendertype.RenderType DEBUG_TRIANGLE_FAN;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> WEATHER_DEPTH_WRITE;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> WEATHER_NO_DEPTH_WRITE;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> BLOCK_SCREEN_EFFECT;
+  private static final java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> FIRE_SCREEN_EFFECT;
+  public net.minecraft.client.renderer.rendertype.RenderTypes();
+  public static net.minecraft.client.renderer.rendertype.RenderType solidMovingBlock();
+  public static net.minecraft.client.renderer.rendertype.RenderType cutoutMovingBlock();
+  public static net.minecraft.client.renderer.rendertype.RenderType translucentMovingBlock();
+  public static net.minecraft.client.renderer.rendertype.RenderType armorCutoutNoCull(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType createArmorDecalCutoutNoCull(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType armorTranslucent(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entitySolid(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entitySolidZOffsetForward(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityCutout(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityCutoutNoCull(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityCutoutNoCull(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityCutoutNoCullZOffset(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityCutoutNoCullZOffset(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType itemEntityTranslucentCull(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityTranslucent(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityTranslucent(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityTranslucentEmissive(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityTranslucentEmissive(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entitySmoothCutout(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType beaconBeam(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityDecal(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityNoOutline(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType entityShadow(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType dragonExplosionAlpha(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType eyes(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType breezeEyes(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType breezeWind(net.minecraft.resources.Identifier, float, float);
+  public static net.minecraft.client.renderer.rendertype.RenderType energySwirl(net.minecraft.resources.Identifier, float, float);
+  public static net.minecraft.client.renderer.rendertype.RenderType leash();
+  public static net.minecraft.client.renderer.rendertype.RenderType waterMask();
+  public static net.minecraft.client.renderer.rendertype.RenderType outline(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType armorEntityGlint();
+  public static net.minecraft.client.renderer.rendertype.RenderType glintTranslucent();
+  public static net.minecraft.client.renderer.rendertype.RenderType glint();
+  public static net.minecraft.client.renderer.rendertype.RenderType entityGlint();
+  public static net.minecraft.client.renderer.rendertype.RenderType crumbling(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType text(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType textBackground();
+  public static net.minecraft.client.renderer.rendertype.RenderType textIntensity(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType textPolygonOffset(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType textIntensityPolygonOffset(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType textSeeThrough(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType textBackgroundSeeThrough();
+  public static net.minecraft.client.renderer.rendertype.RenderType textIntensitySeeThrough(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType lightning();
+  public static net.minecraft.client.renderer.rendertype.RenderType dragonRays();
+  public static net.minecraft.client.renderer.rendertype.RenderType dragonRaysDepth();
+  public static net.minecraft.client.renderer.rendertype.RenderType tripwireMovingBlock();
+  public static net.minecraft.client.renderer.rendertype.RenderType endPortal();
+  public static net.minecraft.client.renderer.rendertype.RenderType endGateway();
+  public static net.minecraft.client.renderer.rendertype.RenderType lines();
+  public static net.minecraft.client.renderer.rendertype.RenderType linesTranslucent();
+  public static net.minecraft.client.renderer.rendertype.RenderType secondaryBlockOutline();
+  public static net.minecraft.client.renderer.rendertype.RenderType debugFilledBox();
+  public static net.minecraft.client.renderer.rendertype.RenderType debugPoint();
+  public static net.minecraft.client.renderer.rendertype.RenderType debugQuads();
+  public static net.minecraft.client.renderer.rendertype.RenderType debugTriangleFan();
+  private static java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.client.renderer.rendertype.RenderType> createWeather(com.mojang.blaze3d.pipeline.RenderPipeline);
+  public static net.minecraft.client.renderer.rendertype.RenderType weather(net.minecraft.resources.Identifier, boolean);
+  public static net.minecraft.client.renderer.rendertype.RenderType blockScreenEffect(net.minecraft.resources.Identifier);
+  public static net.minecraft.client.renderer.rendertype.RenderType fireScreenEffect(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$createWeather$28(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$27(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$26(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$25(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$24(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$23(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$22(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$21(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$20(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$19(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$18(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$17(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$16(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$15(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$14(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$13(net.minecraft.resources.Identifier, java.lang.Boolean);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$12(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$11(net.minecraft.resources.Identifier, java.lang.Boolean);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$10(net.minecraft.resources.Identifier, java.lang.Boolean);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$9(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$8(net.minecraft.resources.Identifier, java.lang.Boolean);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$7(net.minecraft.resources.Identifier, java.lang.Boolean);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$6(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$5(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$4(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$3(net.minecraft.resources.Identifier);
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$2(net.minecraft.resources.Identifier);
+  private static com.mojang.blaze3d.textures.GpuSampler lambda$static$1();
+  private static net.minecraft.client.renderer.rendertype.RenderType lambda$static$0(net.minecraft.resources.Identifier, java.lang.Boolean);
+  static {};
+}
+== javap net.minecraft.world.entity.LightningBolt
+Compiled from "LightningBolt.java"
+public class net.minecraft.world.entity.LightningBolt extends net.minecraft.world.entity.Entity {
+  private static final int START_LIFE;
+  private static final double DAMAGE_RADIUS;
+  private static final double DETECTION_RADIUS;
+  private int life;
+  public long seed;
+  private int flashes;
+  private boolean visualOnly;
+  private net.minecraft.server.level.ServerPlayer cause;
+  private final java.util.Set<net.minecraft.world.entity.Entity> hitEntities;
+  private int blocksSetOnFire;
+  private float damage;
+  public net.minecraft.world.entity.LightningBolt(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LightningBolt>, net.minecraft.world.level.Level);
+  public void setVisualOnly(boolean);
+  public net.minecraft.sounds.SoundSource getSoundSource();
+  public net.minecraft.server.level.ServerPlayer getCause();
+  public void setCause(net.minecraft.server.level.ServerPlayer);
+  private void powerLightningRod();
+  public void setDamage(float);
+  public float getDamage();
+  public void tick();
+  private net.minecraft.core.BlockPos getStrikePosition();
+  private void spawnFire(int);
+  private static void clearCopperOnLightningStrike(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+  private static void randomWalkCleaningCopper(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos$MutableBlockPos, int);
+  private static java.util.Optional<net.minecraft.core.BlockPos> randomStepCleaningCopper(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+  public boolean shouldRenderAtSqrDistance(double);
+  protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData$Builder);
+  protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput);
+  protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput);
+  public int getBlocksSetOnFire();
+  public java.util.stream.Stream<net.minecraft.world.entity.Entity> getHitEntities();
+  public final boolean hurtServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource, float);
+  private static void lambda$randomStepCleaningCopper$2(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  private boolean lambda$tick$1(net.minecraft.server.level.ServerPlayer);
+  private boolean lambda$tick$0(net.minecraft.world.entity.Entity);
+}
+== javap net.minecraft.client.renderer.entity.LightningBoltRenderer
+Compiled from "LightningBoltRenderer.java"
+public class net.minecraft.client.renderer.entity.LightningBoltRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.LightningBolt, net.minecraft.client.renderer.entity.state.LightningBoltRenderState> {
+  public net.minecraft.client.renderer.entity.LightningBoltRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  public void submit(net.minecraft.client.renderer.entity.state.LightningBoltRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  private static void quad(org.joml.Matrix4f, com.mojang.blaze3d.vertex.VertexConsumer, float, float, int, float, float, float, float, float, float, float, boolean, boolean, boolean, boolean);
+  public net.minecraft.client.renderer.entity.state.LightningBoltRenderState createRenderState();
+  public void extractRenderState(net.minecraft.world.entity.LightningBolt, net.minecraft.client.renderer.entity.state.LightningBoltRenderState, float);
+  protected boolean affectedByCulling(net.minecraft.world.entity.LightningBolt);
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected boolean affectedByCulling(net.minecraft.world.entity.Entity);
+  private static void lambda$submit$0(net.minecraft.client.renderer.entity.state.LightningBoltRenderState, float[], float, float[], float, com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+}
+== javap net.minecraft.client.renderer.entity.EntityRenderer
+Compiled from "EntityRenderer.java"
+public abstract class net.minecraft.client.renderer.entity.EntityRenderer<T extends net.minecraft.world.entity.Entity, S extends net.minecraft.client.renderer.entity.state.EntityRenderState> {
+  private static final float SHADOW_POWER_FALLOFF_Y;
+  private static final float MAX_SHADOW_RADIUS;
+  public static final float NAMETAG_SCALE;
+  protected final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+  private final net.minecraft.client.gui.Font font;
+  protected float shadowRadius;
+  protected float shadowStrength;
+  protected net.minecraft.client.renderer.entity.EntityRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  public final int getPackedLightCoords(T, float);
+  protected int getSkyLightLevel(T, net.minecraft.core.BlockPos);
+  protected int getBlockLightLevel(T, net.minecraft.core.BlockPos);
+  public boolean shouldRender(T, net.minecraft.client.renderer.culling.Frustum, double, double, double);
+  protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T);
+  protected boolean affectedByCulling(T);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(S);
+  public void submit(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected boolean shouldShowName(T, double);
+  public net.minecraft.client.gui.Font getFont();
+  protected void submitNameTag(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.CameraRenderState);
+  protected net.minecraft.network.chat.Component getNameTag(T);
+  protected float getShadowRadius(S);
+  protected float getShadowStrength(S);
+  public abstract S createRenderState();
+  public final S createRenderState(T, float);
+  public void extractRenderState(T, S, float);
+  protected void finalizeRenderState(T, S);
+  private void extractShadow(S, net.minecraft.client.Minecraft, net.minecraft.world.level.Level);
+  private void extractShadowPiece(S, net.minecraft.world.level.Level, float, net.minecraft.core.BlockPos$MutableBlockPos, net.minecraft.world.level.chunk.ChunkAccess);
+  private static net.minecraft.world.entity.Entity getServerSideEntity(net.minecraft.world.entity.Entity);
+}
+== javap com.mojang.blaze3d.vertex.VertexConsumer
+Compiled from "VertexConsumer.java"
+public interface com.mojang.blaze3d.vertex.VertexConsumer extends net.neoforged.neoforge.client.extensions.IVertexConsumerExtension {
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer addVertex(float, float, float);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setColor(int, int, int, int);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setColor(int);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setUv(float, float);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setUv1(int, int);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setUv2(int, int);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setNormal(float, float, float);
+  public abstract com.mojang.blaze3d.vertex.VertexConsumer setLineWidth(float);
+  public default void addVertex(float, float, float, int, float, float, int, int, float, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer setColor(float, float, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer setLight(int);
+  public default com.mojang.blaze3d.vertex.VertexConsumer setOverlay(int);
+  public default void putBulkData(com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.client.renderer.block.model.BakedQuad, float, float, float, float, int, int);
+  public default void putBulkData(com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.client.renderer.block.model.BakedQuad, float[], float, float, float, float, int[], int);
+  public default com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Vector3fc);
+  public default com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack$Pose, org.joml.Vector3f);
+  public default com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Matrix4fc, float, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer addVertexWith2DPose(org.joml.Matrix3x2fc, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer setNormal(com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float);
+  public default com.mojang.blaze3d.vertex.VertexConsumer setNormal(com.mojang.blaze3d.vertex.PoseStack$Pose, org.joml.Vector3f);
+}
+== javap net.minecraft.core.particles.ParticleTypes
+Compiled from "ParticleTypes.java"
+public class net.minecraft.core.particles.ParticleTypes {
+  public static final net.minecraft.core.particles.SimpleParticleType ANGRY_VILLAGER;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> BLOCK;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> BLOCK_MARKER;
+  public static final net.minecraft.core.particles.SimpleParticleType BUBBLE;
+  public static final net.minecraft.core.particles.SimpleParticleType CLOUD;
+  public static final net.minecraft.core.particles.SimpleParticleType COPPER_FIRE_FLAME;
+  public static final net.minecraft.core.particles.SimpleParticleType CRIT;
+  public static final net.minecraft.core.particles.SimpleParticleType DAMAGE_INDICATOR;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.PowerParticleOption> DRAGON_BREATH;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType LANDING_LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_WATER;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_WATER;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.DustParticleOptions> DUST;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.DustColorTransitionOptions> DUST_COLOR_TRANSITION;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SpellParticleOption> EFFECT;
+  public static final net.minecraft.core.particles.SimpleParticleType ELDER_GUARDIAN;
+  public static final net.minecraft.core.particles.SimpleParticleType ENCHANTED_HIT;
+  public static final net.minecraft.core.particles.SimpleParticleType ENCHANT;
+  public static final net.minecraft.core.particles.SimpleParticleType END_ROD;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.ColorParticleOption> ENTITY_EFFECT;
+  public static final net.minecraft.core.particles.SimpleParticleType EXPLOSION_EMITTER;
+  public static final net.minecraft.core.particles.SimpleParticleType EXPLOSION;
+  public static final net.minecraft.core.particles.SimpleParticleType GUST;
+  public static final net.minecraft.core.particles.SimpleParticleType SMALL_GUST;
+  public static final net.minecraft.core.particles.SimpleParticleType GUST_EMITTER_LARGE;
+  public static final net.minecraft.core.particles.SimpleParticleType GUST_EMITTER_SMALL;
+  public static final net.minecraft.core.particles.SimpleParticleType SONIC_BOOM;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> FALLING_DUST;
+  public static final net.minecraft.core.particles.SimpleParticleType FIREWORK;
+  public static final net.minecraft.core.particles.SimpleParticleType FISHING;
+  public static final net.minecraft.core.particles.SimpleParticleType FLAME;
+  public static final net.minecraft.core.particles.SimpleParticleType INFESTED;
+  public static final net.minecraft.core.particles.SimpleParticleType CHERRY_LEAVES;
+  public static final net.minecraft.core.particles.SimpleParticleType PALE_OAK_LEAVES;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.ColorParticleOption> TINTED_LEAVES;
+  public static final net.minecraft.core.particles.SimpleParticleType SCULK_SOUL;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SculkChargeParticleOptions> SCULK_CHARGE;
+  public static final net.minecraft.core.particles.SimpleParticleType SCULK_CHARGE_POP;
+  public static final net.minecraft.core.particles.SimpleParticleType SOUL_FIRE_FLAME;
+  public static final net.minecraft.core.particles.SimpleParticleType SOUL;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.ColorParticleOption> FLASH;
+  public static final net.minecraft.core.particles.SimpleParticleType HAPPY_VILLAGER;
+  public static final net.minecraft.core.particles.SimpleParticleType COMPOSTER;
+  public static final net.minecraft.core.particles.SimpleParticleType HEART;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.SpellParticleOption> INSTANT_EFFECT;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.ItemParticleOption> ITEM;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.VibrationParticleOption> VIBRATION;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.TrailParticleOption> TRAIL;
+  public static final net.minecraft.core.particles.SimpleParticleType ITEM_SLIME;
+  public static final net.minecraft.core.particles.SimpleParticleType ITEM_COBWEB;
+  public static final net.minecraft.core.particles.SimpleParticleType ITEM_SNOWBALL;
+  public static final net.minecraft.core.particles.SimpleParticleType LARGE_SMOKE;
+  public static final net.minecraft.core.particles.SimpleParticleType LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType MYCELIUM;
+  public static final net.minecraft.core.particles.SimpleParticleType NOTE;
+  public static final net.minecraft.core.particles.SimpleParticleType POOF;
+  public static final net.minecraft.core.particles.SimpleParticleType PORTAL;
+  public static final net.minecraft.core.particles.SimpleParticleType RAIN;
+  public static final net.minecraft.core.particles.SimpleParticleType SMOKE;
+  public static final net.minecraft.core.particles.SimpleParticleType WHITE_SMOKE;
+  public static final net.minecraft.core.particles.SimpleParticleType SNEEZE;
+  public static final net.minecraft.core.particles.SimpleParticleType SPIT;
+  public static final net.minecraft.core.particles.SimpleParticleType SQUID_INK;
+  public static final net.minecraft.core.particles.SimpleParticleType SWEEP_ATTACK;
+  public static final net.minecraft.core.particles.SimpleParticleType TOTEM_OF_UNDYING;
+  public static final net.minecraft.core.particles.SimpleParticleType UNDERWATER;
+  public static final net.minecraft.core.particles.SimpleParticleType SPLASH;
+  public static final net.minecraft.core.particles.SimpleParticleType WITCH;
+  public static final net.minecraft.core.particles.SimpleParticleType BUBBLE_POP;
+  public static final net.minecraft.core.particles.SimpleParticleType CURRENT_DOWN;
+  public static final net.minecraft.core.particles.SimpleParticleType BUBBLE_COLUMN_UP;
+  public static final net.minecraft.core.particles.SimpleParticleType NAUTILUS;
+  public static final net.minecraft.core.particles.SimpleParticleType DOLPHIN;
+  public static final net.minecraft.core.particles.SimpleParticleType CAMPFIRE_COSY_SMOKE;
+  public static final net.minecraft.core.particles.SimpleParticleType CAMPFIRE_SIGNAL_SMOKE;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_HONEY;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_HONEY;
+  public static final net.minecraft.core.particles.SimpleParticleType LANDING_HONEY;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_NECTAR;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_SPORE_BLOSSOM;
+  public static final net.minecraft.core.particles.SimpleParticleType ASH;
+  public static final net.minecraft.core.particles.SimpleParticleType CRIMSON_SPORE;
+  public static final net.minecraft.core.particles.SimpleParticleType WARPED_SPORE;
+  public static final net.minecraft.core.particles.SimpleParticleType SPORE_BLOSSOM_AIR;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_OBSIDIAN_TEAR;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_OBSIDIAN_TEAR;
+  public static final net.minecraft.core.particles.SimpleParticleType LANDING_OBSIDIAN_TEAR;
+  public static final net.minecraft.core.particles.SimpleParticleType REVERSE_PORTAL;
+  public static final net.minecraft.core.particles.SimpleParticleType WHITE_ASH;
+  public static final net.minecraft.core.particles.SimpleParticleType SMALL_FLAME;
+  public static final net.minecraft.core.particles.SimpleParticleType SNOWFLAKE;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_DRIPSTONE_LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_DRIPSTONE_LAVA;
+  public static final net.minecraft.core.particles.SimpleParticleType DRIPPING_DRIPSTONE_WATER;
+  public static final net.minecraft.core.particles.SimpleParticleType FALLING_DRIPSTONE_WATER;
+  public static final net.minecraft.core.particles.SimpleParticleType GLOW_SQUID_INK;
+  public static final net.minecraft.core.particles.SimpleParticleType GLOW;
+  public static final net.minecraft.core.particles.SimpleParticleType WAX_ON;
+  public static final net.minecraft.core.particles.SimpleParticleType WAX_OFF;
+  public static final net.minecraft.core.particles.SimpleParticleType ELECTRIC_SPARK;
+  public static final net.minecraft.core.particles.SimpleParticleType SCRAPE;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.ShriekParticleOption> SHRIEK;
+  public static final net.minecraft.core.particles.SimpleParticleType EGG_CRACK;
+  public static final net.minecraft.core.particles.SimpleParticleType DUST_PLUME;
+  public static final net.minecraft.core.particles.SimpleParticleType TRIAL_SPAWNER_DETECTED_PLAYER;
+  public static final net.minecraft.core.particles.SimpleParticleType TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS;
+  public static final net.minecraft.core.particles.SimpleParticleType VAULT_CONNECTION;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> DUST_PILLAR;
+  public static final net.minecraft.core.particles.SimpleParticleType OMINOUS_SPAWNING;
+  public static final net.minecraft.core.particles.SimpleParticleType RAID_OMEN;
+  public static final net.minecraft.core.particles.SimpleParticleType TRIAL_OMEN;
+  public static final net.minecraft.core.particles.ParticleType<net.minecraft.core.particles.BlockParticleOption> BLOCK_CRUMBLE;
+  public static final net.minecraft.core.particles.SimpleParticleType FIREFLY;
+  public static final com.mojang.serialization.Codec<net.minecraft.core.particles.ParticleOptions> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.particles.ParticleOptions> STREAM_CODEC;
+  public net.minecraft.core.particles.ParticleTypes();
+  private static net.minecraft.core.particles.SimpleParticleType register(java.lang.String, boolean);
+  private static <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.core.particles.ParticleType<T> register(java.lang.String, boolean, java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>>);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$11(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$10(net.minecraft.core.particles.ParticleType);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$9(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$8(net.minecraft.core.particles.ParticleType);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$7(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$6(net.minecraft.core.particles.ParticleType);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$5(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$4(net.minecraft.core.particles.ParticleType);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$3(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$2(net.minecraft.core.particles.ParticleType);
+  private static net.minecraft.network.codec.StreamCodec lambda$static$1(net.minecraft.core.particles.ParticleType);
+  private static com.mojang.serialization.MapCodec lambda$static$0(net.minecraft.core.particles.ParticleType);
+  static {};
+}
+== javap net.minecraft.client.model.geom.ModelPart
+Compiled from "ModelPart.java"
+public final class net.minecraft.client.model.geom.ModelPart {
+  public static final float DEFAULT_SCALE;
+  public float x;
+  public float y;
+  public float z;
+  public float xRot;
+  public float yRot;
+  public float zRot;
+  public float xScale;
+  public float yScale;
+  public float zScale;
+  public boolean visible;
+  public boolean skipDraw;
+  private final java.util.List<net.minecraft.client.model.geom.ModelPart$Cube> cubes;
+  private final java.util.Map<java.lang.String, net.minecraft.client.model.geom.ModelPart> children;
+  private net.minecraft.client.model.geom.PartPose initialPose;
+  public net.minecraft.client.model.geom.ModelPart(java.util.List<net.minecraft.client.model.geom.ModelPart$Cube>, java.util.Map<java.lang.String, net.minecraft.client.model.geom.ModelPart>);
+  public net.minecraft.client.model.geom.PartPose storePose();
+  public net.minecraft.client.model.geom.PartPose getInitialPose();
+  public void setInitialPose(net.minecraft.client.model.geom.PartPose);
+  public void resetPose();
+  public void loadPose(net.minecraft.client.model.geom.PartPose);
+  public boolean hasChild(java.lang.String);
+  public net.minecraft.client.model.geom.ModelPart getChild(java.lang.String);
+  public void setPos(float, float, float);
+  public void setRotation(float, float, float);
+  public void render(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int);
+  public void render(com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
+  public void rotateBy(org.joml.Quaternionf);
+  public void getExtentsForGui(com.mojang.blaze3d.vertex.PoseStack, java.util.function.Consumer<org.joml.Vector3fc>);
+  public void visit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor);
+  private void visit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor, java.lang.String);
+  public void translateAndRotate(com.mojang.blaze3d.vertex.PoseStack);
+  private void compile(com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer, int, int, int);
+  public net.minecraft.client.model.geom.ModelPart$Cube getRandomCube(net.minecraft.util.RandomSource);
+  public boolean isEmpty();
+  public void offsetPos(org.joml.Vector3f);
+  public void offsetRotation(org.joml.Vector3f);
+  public void offsetScale(org.joml.Vector3f);
+  public java.util.List<net.minecraft.client.model.geom.ModelPart> getAllParts();
+  public java.util.function.Function<java.lang.String, net.minecraft.client.model.geom.ModelPart> createPartLookup();
+  private void addAllChildren(java.util.function.BiConsumer<java.lang.String, net.minecraft.client.model.geom.ModelPart>);
+  private static void lambda$getAllParts$2(java.util.List, java.lang.String, net.minecraft.client.model.geom.ModelPart);
+  private static void lambda$visit$1(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.model.geom.ModelPart$Visitor, java.lang.String, java.lang.String, net.minecraft.client.model.geom.ModelPart);
+  private static void lambda$getExtentsForGui$0(java.util.function.Consumer, com.mojang.blaze3d.vertex.PoseStack$Pose, java.lang.String, int, net.minecraft.client.model.geom.ModelPart$Cube);
+}
+== code net.minecraft.world.entity.LightningBolt tick
+  public void tick();
+    Code:
+       0: aload_0
+       1: invokespecial #145                // Method net/minecraft/world/entity/Entity.tick:()V
+       4: aload_0
+       5: getfield      #63                 // Field life:I
+       8: iconst_2
+       9: if_icmpne     159
+      12: aload_0
+      13: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+      16: invokevirtual #149                // Method net/minecraft/world/level/Level.isClientSide:()Z
+      19: ifeq          110
+      22: aload_0
+      23: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+      26: aload_0
+      27: invokevirtual #153                // Method getX:()D
+      30: aload_0
+      31: invokevirtual #156                // Method getY:()D
+      34: aload_0
+      35: invokevirtual #159                // Method getZ:()D
+      38: getstatic     #165                // Field net/minecraft/sounds/SoundEvents.LIGHTNING_BOLT_THUNDER:Lnet/minecraft/sounds/SoundEvent;
+      41: getstatic     #101                // Field net/minecraft/sounds/SoundSource.WEATHER:Lnet/minecraft/sounds/SoundSource;
+      44: ldc           #166                // float 10000.0f
+      46: ldc           #167                // float 0.8f
+      48: aload_0
+      49: getfield      #67                 // Field random:Lnet/minecraft/util/RandomSource;
+      52: invokeinterface #171,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+      57: ldc           #172                // float 0.2f
+      59: fmul
+      60: fadd
+      61: iconst_0
+      62: invokevirtual #176                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+      65: aload_0
+      66: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+      69: aload_0
+      70: invokevirtual #153                // Method getX:()D
+      73: aload_0
+      74: invokevirtual #156                // Method getY:()D
+      77: aload_0
+      78: invokevirtual #159                // Method getZ:()D
+      81: getstatic     #179                // Field net/minecraft/sounds/SoundEvents.LIGHTNING_BOLT_IMPACT:Lnet/minecraft/sounds/SoundEvent;
+      84: getstatic     #101                // Field net/minecraft/sounds/SoundSource.WEATHER:Lnet/minecraft/sounds/SoundSource;
+      87: fconst_2
+      88: ldc           #180                // float 0.5f
+      90: aload_0
+      91: getfield      #67                 // Field random:Lnet/minecraft/util/RandomSource;
+      94: invokeinterface #171,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+      99: ldc           #172                // float 0.2f
+     101: fmul
+     102: fadd
+     103: iconst_0
+     104: invokevirtual #176                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+     107: goto          159
+     110: aload_0
+     111: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     114: invokevirtual #184                // Method net/minecraft/world/level/Level.getDifficulty:()Lnet/minecraft/world/Difficulty;
+     117: astore_1
+     118: aload_1
+     119: getstatic     #190                // Field net/minecraft/world/Difficulty.NORMAL:Lnet/minecraft/world/Difficulty;
+     122: if_acmpeq     132
+     125: aload_1
+     126: getstatic     #193                // Field net/minecraft/world/Difficulty.HARD:Lnet/minecraft/world/Difficulty;
+     129: if_acmpne     137
+     132: aload_0
+     133: iconst_4
+     134: invokevirtual #197                // Method spawnFire:(I)V
+     137: aload_0
+     138: invokevirtual #199                // Method powerLightningRod:()V
+     141: aload_0
+     142: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     145: aload_0
+     146: invokevirtual #114                // Method getStrikePosition:()Lnet/minecraft/core/BlockPos;
+     149: invokestatic  #203                // Method clearCopperOnLightningStrike:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V
+     152: aload_0
+     153: getstatic     #209                // Field net/minecraft/world/level/gameevent/GameEvent.LIGHTNING_STRIKE:Lnet/minecraft/core/Holder$Reference;
+     156: invokevirtual #213                // Method gameEvent:(Lnet/minecraft/core/Holder;)V
+     159: aload_0
+     160: dup
+     161: getfield      #63                 // Field life:I
+     164: iconst_1
+     165: isub
+     166: putfield      #63                 // Field life:I
+     169: aload_0
+     170: getfield      #63                 // Field life:I
+     173: ifge          379
+     176: aload_0
+     177: getfield      #81                 // Field flashes:I
+     180: ifne          327
+     183: aload_0
+     184: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     187: instanceof    #215                // class net/minecraft/server/level/ServerLevel
+     190: ifeq          320
+     193: aload_0
+     194: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     197: aload_0
+     198: new           #217                // class net/minecraft/world/phys/AABB
+     201: dup
+     202: aload_0
+     203: invokevirtual #153                // Method getX:()D
+     206: ldc2_w        #34                 // double 15.0d
+     209: dsub
+     210: aload_0
+     211: invokevirtual #156                // Method getY:()D
+     214: ldc2_w        #34                 // double 15.0d
+     217: dsub
+     218: aload_0
+     219: invokevirtual #159                // Method getZ:()D
+     222: ldc2_w        #34                 // double 15.0d
+     225: dsub
+     226: aload_0
+     227: invokevirtual #153                // Method getX:()D
+     230: ldc2_w        #34                 // double 15.0d
+     233: dadd
+     234: aload_0
+     235: invokevirtual #156                // Method getY:()D
+     238: ldc2_w        #218                // double 6.0d
+     241: dadd
+     242: ldc2_w        #34                 // double 15.0d
+     245: dadd
+     246: aload_0
+     247: invokevirtual #159                // Method getZ:()D
+     250: ldc2_w        #34                 // double 15.0d
+     253: dadd
+     254: invokespecial #222                // Method net/minecraft/world/phys/AABB."<init>":(DDDDDD)V
+     257: aload_0
+     258: invokedynamic #241,  0            // InvokeDynamic #0:test:(Lnet/minecraft/world/entity/LightningBolt;)Ljava/util/function/Predicate;
+     263: invokevirtual #245                // Method net/minecraft/world/level/Level.getEntities:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+     266: astore_1
+     267: aload_0
+     268: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     271: checkcast     #215                // class net/minecraft/server/level/ServerLevel
+     274: aload_0
+     275: invokedynamic #252,  0            // InvokeDynamic #1:test:(Lnet/minecraft/world/entity/LightningBolt;)Ljava/util/function/Predicate;
+     280: invokevirtual #256                // Method net/minecraft/server/level/ServerLevel.getPlayers:(Ljava/util/function/Predicate;)Ljava/util/List;
+     283: invokeinterface #262,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     288: astore_2
+     289: aload_2
+     290: invokeinterface #267,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     295: ifeq          320
+     298: aload_2
+     299: invokeinterface #271,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     304: checkcast     #273                // class net/minecraft/server/level/ServerPlayer
+     307: astore_3
+     308: getstatic     #278                // Field net/minecraft/advancements/CriteriaTriggers.LIGHTNING_STRIKE:Lnet/minecraft/advancements/criterion/LightningStrikeTrigger;
+     311: aload_3
+     312: aload_0
+     313: aload_1
+     314: invokevirtual #284                // Method net/minecraft/advancements/criterion/LightningStrikeTrigger.trigger:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/LightningBolt;Ljava/util/List;)V
+     317: goto          289
+     320: aload_0
+     321: invokevirtual #287                // Method discard:()V
+     324: goto          379
+     327: aload_0
+     328: getfield      #63                 // Field life:I
+     331: aload_0
+     332: getfield      #67                 // Field random:Lnet/minecraft/util/RandomSource;
+     335: bipush        10
+     337: invokeinterface #79,  2           // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+     342: ineg
+     343: if_icmpge     379
+     346: aload_0
+     347: dup
+     348: getfield      #81                 // Field flashes:I
+     351: iconst_1
+     352: isub
+     353: putfield      #81                 // Field flashes:I
+     356: aload_0
+     357: iconst_1
+     358: putfield      #63                 // Field life:I
+     361: aload_0
+     362: aload_0
+     363: getfield      #67                 // Field random:Lnet/minecraft/util/RandomSource;
+     366: invokeinterface #73,  1           // InterfaceMethod net/minecraft/util/RandomSource.nextLong:()J
+     371: putfield      #75                 // Field seed:J
+     374: aload_0
+     375: iconst_0
+     376: invokevirtual #197                // Method spawnFire:(I)V
+     379: aload_0
+     380: getfield      #63                 // Field life:I
+     383: iflt          565
+     386: aload_0
+     387: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     390: instanceof    #215                // class net/minecraft/server/level/ServerLevel
+     393: ifne          407
+     396: aload_0
+     397: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     400: iconst_2
+     401: invokevirtual #290                // Method net/minecraft/world/level/Level.setSkyFlashTime:(I)V
+     404: goto          565
+     407: aload_0
+     408: getfield      #92                 // Field visualOnly:Z
+     411: ifne          565
+     414: aload_0
+     415: invokevirtual #118                // Method level:()Lnet/minecraft/world/level/Level;
+     418: aload_0
+     419: new           #217                // class net/minecraft/world/phys/AABB
+     422: dup
+     423: aload_0
+     424: invokevirtual #153                // Method getX:()D
+     427: ldc2_w        #31                 // double 3.0d
+== curios jar: /home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/82d14ef68875a9801c7b11de5b284439c89e5a82/curios-neoforge-14.0.0+1.21.11.jar
+== curios data/curios/curios/slots/back.json
+{  "order": 80,  "icon": "curios:slot/empty_back_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/belt.json
+{  "order": 180,  "icon": "curios:slot/empty_belt_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/body.json
+{  "order": 100,  "icon": "curios:slot/empty_body_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/bracelet.json
+{  "order": 120,  "icon": "curios:slot/empty_bracelet_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/charm.json
+{  "order": 200,  "icon": "curios:slot/empty_charm_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/curio.json
+{  "order": 20,  "icon": "curios:slot/empty_curio_slot"}
+== curios data/curios/curios/slots/feet.json
+{  "order": 190,  "icon": "curios:slot/empty_feet_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/hands.json
+{  "order": 140,  "icon": "curios:slot/empty_hands_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/head.json
+{  "order": 40,  "icon": "curios:slot/empty_head_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/necklace.json
+{  "order": 60,  "icon": "curios:slot/empty_necklace_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/ring.json
+{  "order": 160,  "icon": "curios:slot/empty_ring_slot",  "validators": ["curios:tag"]}
