@@ -91,6 +91,7 @@ public final class VerminRegistry {
     public static void init(IEventBus modBus) {
         modBus.addListener(VerminRegistry::attributes);
         modBus.addListener(VerminRegistry::spawnPlacements);
+        NeoForge.EVENT_BUS.addListener(Vermin::onDamage);
         NeoForge.EVENT_BUS.addListener(VerminGearEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(VerminGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(VerminGearEvents::onEffectApplicable);

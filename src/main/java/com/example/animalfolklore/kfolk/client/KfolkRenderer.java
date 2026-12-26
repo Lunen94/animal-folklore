@@ -27,6 +27,11 @@ public class KfolkRenderer<T extends Mob> extends MobRenderer<T, KfolkRenderStat
         this.scale = scale;
     }
 
+    /** 빛나는 그림(<이름>_glow.png)까지 겹친 렌더러. */
+    public static <E extends Mob> KfolkRenderer<E> glowing(EntityRendererProvider.Context ctx, EntityModel<KfolkRenderState> model, String name, float shadow, float scale) {
+        return new KfolkRenderer<E>(ctx, model, name, shadow, scale).withGlow(name);
+    }
+
     /** 스스로 빛나는 부분을 덧그린다. */
     public KfolkRenderer<T> withGlow(String name) {
         this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));

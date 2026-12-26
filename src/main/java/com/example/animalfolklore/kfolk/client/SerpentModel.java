@@ -1,65 +1,65 @@
 package com.example.animalfolklore.kfolk.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Crawl;
+import com.example.animalfolklore.client.geo.GiantSerpentGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 거대 구렁이 (64x64): 누런 바탕에 검은 그물 무늬, 납작한 머리와 갈라진 혀, 굵은 몸 여섯 마디와 가는 꼬리. */
+/** 거대 구렁이: 마름모 무늬 비늘, 배 비늘. 목을 세우고 혀를 날름거리다 입을 벌려 내지른다. 모양은 tools/boss3d/vermin.py. */
 public class SerpentModel extends EntityModel<KfolkRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("giant_serpent"), "main");
-    private static final int SEGS = 6;
-    private final ModelPart head, tongue;
-    private final ModelPart[] segs = new ModelPart[SEGS];
+    private final ModelPart head, jaw, tongue;
+    private final ModelPart[] back, front;
 
     public SerpentModel(ModelPart root) {
         super(root);
-        this.head = root.getChild("head");
-        this.tongue = this.head.getChild("tongue");
-        ModelPart p = root;
-        for (int i = 0; i < SEGS; i++) {
-            p = p.getChild("seg" + i);
-            this.segs[i] = p;
-        }
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.tongue = p("tongue");
+        this.back = chain("bk");
+        this.front = chain("fr");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), GiantSerpentGeo.PATHS, name);
+    }
+
+    private ModelPart[] pair(String name) {
+        return Crawl.pair(this.root(), GiantSerpentGeo.PATHS, name);
+    }
+
+    private ModelPart[] chain(String name) {
+        return Parts.chain(this.root(), GiantSerpentGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-3.5f, -3.0f, -7.0f, 7.0f, 5.0f, 7.0f), PartPose.offset(0, 21.5f, -12.0f));
-        head.addOrReplaceChild("tongue", CubeListBuilder.create().texOffs(28, 0).addBox(-0.5f, 0.0f, -3.0f, 1.0f, 1.0f, 3.0f), PartPose.offset(0, 0.5f, -7.0f));
-        PartDefinition parent = root;
-        for (int i = 0; i < SEGS; i++) {
-            PartDefinition seg = parent.addOrReplaceChild("seg" + i, CubeListBuilder.create().texOffs(0, 12).addBox(-3.0f, -3.0f, 0.0f, 6.0f, 6.0f, 6.0f),
-                    i == 0 ? PartPose.offset(0, 21.0f, -12.0f) : PartPose.offset(0, 0.15f, 5.8f));
-            if (i == SEGS - 1) {
-                seg.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(24, 12).addBox(-1.5f, -1.5f, 0.0f, 3.0f, 3.0f, 6.0f), PartPose.offset(0, 1.0f, 6.0f));
-            }
-            parent = seg;
-        }
-        return LayerDefinition.create(mesh, 64, 64);
+        return GiantSerpentGeo.layer();
     }
 
     @Override
     public void setupAnim(KfolkRenderState s) {
         super.setupAnim(s);
-        float t = s.ageInTicks, move = Math.min(1.0f, s.walkAnimationSpeed * 1.5f);
-        float sum = 0;
-        for (int i = 0; i < SEGS; i++) {
-            float a = Mth.sin(t * 0.35f - i * 1.0f) * (0.08f + 0.3f * move);
-            this.segs[i].yRot = a;
-            this.segs[i].xScale = this.segs[i].yScale = (i == 0) ? 1.0f : 0.95f;
-            sum += a;
+        float t = s.ageInTicks, move = Crawl.move(s.walkAnimationSpeed), pos = s.walkAnimationPos;
+        float lunge = Crawl.lunge(s.attackTime), rear = s.hunting ? 1.0f : 0.0f;
+        for (int i = 0; i < this.back.length; i++) {      // 기는 동안 굽이가 뒤로 흘러간다
+            float wave = Mth.sin(t * 0.32f - i * 1.05f);
+            this.back[i].yRot = this.back[i].yRot * (1.0f - 0.55f * move) + wave * (0.05f + 0.36f * move);
         }
-        this.head.yRot = Mth.clamp(s.yRot, -35, 35) * Mth.DEG_TO_RAD - this.segs[0].yRot * 0.5f;
-        this.head.xRot = s.xRot * Mth.DEG_TO_RAD - Mth.sin(s.attackTime * Mth.PI) * 0.5f;
-        this.head.z = -12.0f - Mth.sin(s.attackTime * Mth.PI) * 4.0f;
-        this.tongue.visible = (t % 40) < 6 || s.hunting && (t % 16) < 4;
+        for (int i = 0; i < this.front.length; i++) {
+            this.front[i].yRot += Mth.sin(t * 0.1f + i * 0.7f) * 0.05f + Mth.sin(t * 0.32f + i) * 0.14f * move;
+            float lift = new float[]{-0.12f, -0.18f, 0.12f, 0.2f}[i];
+            this.front[i].xRot += lift * rear + new float[]{0.2f, 0.38f, -0.18f, -0.4f}[i] * lunge;
+        }
+        this.head.yRot += Mth.clamp(s.yRot, -45, 45) * Mth.DEG_TO_RAD;
+        this.head.xRot += Mth.clamp(s.xRot, -30, 30) * Mth.DEG_TO_RAD * 0.7f - 0.25f * Math.max(0, lunge);
+        this.jaw.xRot += 0.85f * Math.max(0.0f, lunge) + (s.hunting ? 0.12f : 0.0f);
+        boolean out = (t % 46) < 9 || s.hunting && (t % 18) < 6;
+        this.tongue.visible = out;
+        this.tongue.xRot += Mth.sin(t * 1.9f) * 0.18f;
     }
 }

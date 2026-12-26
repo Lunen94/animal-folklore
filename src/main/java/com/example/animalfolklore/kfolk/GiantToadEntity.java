@@ -82,9 +82,6 @@ public class GiantToadEntity extends GiantVerminEntity {
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
-        if (hit && target instanceof LivingEntity living && this.rivalBonus(living) > 1) {
-            living.hurtServer(level, this.damageSources().mobAttack(this), 2.0f);
-        }
         return hit;
     }
 

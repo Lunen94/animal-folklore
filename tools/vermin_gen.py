@@ -49,7 +49,7 @@ def wasp():
     paint(T, 28, 20, 1, 1, 3, lambda k, x, y, w, h: (30, 26, 24))              # 독침
     paint(T, 0, 36, 10, 0, 5, lambda k, x, y, w, h: (214, 224, 232, 150) if 0 < x < w - 1 or 0 < y < h - 1 else (150, 140, 110, 210))   # 날개 (반투명)
     paint(T, 40, 0, 1, 5, 1, lambda k, x, y, w, h: AMBER if y < 2 else (60, 46, 30))
-    save(T, "giant_wasp")
+    pass   # giant_wasp 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 거대 전갈
@@ -66,7 +66,7 @@ def scorpion():
     paint(T, 0, 22, 3, 3, 4, solid(tone(SHELL, -8)))                           # 꼬리 마디
     paint(T, 16, 22, 2, 2, 3, lambda k, x, y, w, h: STING if (k != "north" or y > 0) else (200, 180, 120))
     paint(T, 40, 14, 6, 1, 1, lambda k, x, y, w, h: DARK if x < 4 else STING)
-    save(T, "giant_scorpion")
+    pass   # giant_scorpion 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 거대 나방
@@ -88,7 +88,7 @@ def moth():
         return tuple(int(WING[i] * (1 - t) + (196, 184, 160)[i] * t) for i in range(3))
     paint(T, 0, 20, 12, 0, 10, wing)
     paint(T, 24, 0, 1, 3, 1, lambda k, x, y, w, h: (120, 104, 84))
-    save(T, "giant_moth")
+    pass   # giant_moth 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 거대 독거미
@@ -103,7 +103,7 @@ def spider():
     paint(T, 26, 20, 6, 5, 5, head)
     paint(T, 48, 20, 1, 2, 1, lambda k, x, y, w, h: FANG)
     paint(T, 0, 34, 14, 2, 2, lambda k, x, y, w, h: shade(HAIR if x < 10 else HAIR_D, k, y, h))
-    save(T, "giant_venom_spider")
+    pass   # giant_venom_spider 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 거대 허물 날개 (겉날개 모양 날개 층, 64x32)

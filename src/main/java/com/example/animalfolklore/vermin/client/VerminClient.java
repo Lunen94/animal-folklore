@@ -25,11 +25,11 @@ public final class VerminClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(VerminRegistry.WASP.get(), ctx -> new KfolkRenderer<>(ctx, new WaspModel(ctx.bakeLayer(WaspModel.LAYER)), "giant_wasp", 0.4f, 1.2f));
-        event.registerEntityRenderer(VerminRegistry.SCORPION.get(), ctx -> new KfolkRenderer<>(ctx, new ScorpionModel(ctx.bakeLayer(ScorpionModel.LAYER)), "giant_scorpion", 0.7f, 1.2f));
-        event.registerEntityRenderer(VerminRegistry.MOTH.get(), ctx -> new KfolkRenderer<>(ctx, new MothModel(ctx.bakeLayer(MothModel.LAYER)), "giant_moth", 0.4f, 1.2f));
-        event.registerEntityRenderer(VerminRegistry.SPIDER.get(), ctx -> new KfolkRenderer<>(ctx, new VenomSpiderModel(ctx.bakeLayer(VenomSpiderModel.LAYER)), "giant_venom_spider", 0.8f, 1.1f));
-        event.registerEntityRenderer(VerminRegistry.GU_SUMMON.get(), ctx -> new EliteRenderer<>(ctx, new GuModel(ctx.bakeLayer(GuModel.LAYER)), "gu", 1.2f, 1.0f, false));
+        event.registerEntityRenderer(VerminRegistry.WASP.get(), ctx -> KfolkRenderer.glowing(ctx, new WaspModel(ctx.bakeLayer(WaspModel.LAYER)), "giant_wasp", 0.4f, 1.2f));
+        event.registerEntityRenderer(VerminRegistry.SCORPION.get(), ctx -> KfolkRenderer.glowing(ctx, new ScorpionModel(ctx.bakeLayer(ScorpionModel.LAYER)), "giant_scorpion", 0.7f, 1.2f));
+        event.registerEntityRenderer(VerminRegistry.MOTH.get(), ctx -> KfolkRenderer.glowing(ctx, new MothModel(ctx.bakeLayer(MothModel.LAYER)), "giant_moth", 0.4f, 1.2f));
+        event.registerEntityRenderer(VerminRegistry.SPIDER.get(), ctx -> KfolkRenderer.glowing(ctx, new VenomSpiderModel(ctx.bakeLayer(VenomSpiderModel.LAYER)), "giant_venom_spider", 0.8f, 1.1f));
+        event.registerEntityRenderer(VerminRegistry.GU_SUMMON.get(), ctx -> new EliteRenderer<com.example.animalfolklore.vermin.GuSummonEntity>(ctx, new GuModel(ctx.bakeLayer(GuModel.LAYER)), "gu", 1.2f, 1.0f, false).withGlow("gu"));
         event.registerEntityRenderer(VerminRegistry.GU_STINGER.get(), ctx -> new ThrownItemRenderer<>(ctx, 0.8f, false));
     }
 }

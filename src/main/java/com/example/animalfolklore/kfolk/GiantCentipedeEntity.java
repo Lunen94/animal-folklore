@@ -46,7 +46,6 @@ public class GiantCentipedeEntity extends GiantVerminEntity {
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0), this);
-            if (this.rivalBonus(living) > 1) living.hurtServer(level, this.damageSources().mobAttack(this), 2.0f);
         }
         return hit;
     }

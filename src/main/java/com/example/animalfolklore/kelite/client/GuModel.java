@@ -1,93 +1,94 @@
 package com.example.animalfolklore.kelite.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Crawl;
+import com.example.animalfolklore.client.geo.GuGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 고독 (128x64): 항아리 상태에서는 봉인 끈이 감긴 낡은 항아리만 보인다. 깨고 나오면 지네·구렁이·두꺼비가 한 몸이 된 독충:
- * 사마귀 돋은 두꺼비 몸통과 머리(튀어나온 금빛 눈, 접힌 뒷다리), 지네의 붉은 등딱지 마디·다리 여덟·독 집게·더듬이, 비늘 진 구렁이 꼬리.
- */
+/** 고독(蠱毒): 부적으로 봉한 큰 항아리에서 나오는 금잠고(金蚕蠱). 황금 누에의 몸에 지네의 다리와 독턱, 거미의 여덟 눈, 전갈의 집게와 독침, 구렁이의 꼬리, 나방의 날개, 말벌의 줄무늬, 두꺼비의 사마귀가 섞였다 (사용자 요청 2026-12-26). 모양은 tools/boss3d/vermin.py. */
 public class GuModel extends EntityModel<EliteRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("gu"), "main");
-    private final ModelPart jar, body, head;
-    private static final int LEGS = 8, TAIL = 4;
-    private final ModelPart[] legs = new ModelPart[LEGS];
-    private final ModelPart[] tail = new ModelPart[TAIL];
+    private final ModelPart jar, body, head, telson;
+    private final ModelPart[] back, front, tail, jaw, arm, nip, wing, ant, tags = new ModelPart[4];
+    private final ModelPart[][] legs = new ModelPart[5][];
 
     public GuModel(ModelPart root) {
         super(root);
-        this.jar = root.getChild("jar");
-        this.body = root.getChild("body");
-        this.head = this.body.getChild("head");
-        for (int i = 0; i < LEGS; i++) this.legs[i] = this.body.getChild("leg" + i);
-        ModelPart p = this.body;
-        for (int i = 0; i < TAIL; i++) {
-            p = p.getChild("tail" + i);
-            this.tail[i] = p;
-        }
+        this.jar = p("jar");
+        this.body = p("mid");
+        this.head = p("head");
+        this.telson = p("telson");
+        this.back = chain("bk");
+        this.front = chain("fr");
+        this.tail = chain("tl");
+        this.jaw = pair("jaw_");
+        this.arm = pair("arm_");
+        this.nip = pair("nip_");
+        this.wing = pair("wing_");
+        this.ant = pair("ant0_");
+        for (int i = 0; i < 4; i++) this.tags[i] = p("tal" + i);
+        for (int i = 0; i < 5; i++) this.legs[i] = pair(i == 0 ? "lg_fr0_" : "lg_bk" + (i - 1) + "_");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), GuGeo.PATHS, name);
+    }
+
+    private ModelPart[] pair(String name) {
+        return Crawl.pair(this.root(), GuGeo.PATHS, name);
+    }
+
+    private ModelPart[] chain(String name) {
+        return Parts.chain(this.root(), GuGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("jar", CubeListBuilder.create().texOffs(0, 0).addBox(-6, -14, -6, 12, 14, 12), PartPose.offset(0, 24, 0));
-        // 두꺼비 몸통 위에 지네의 등딱지 마디 셋
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 26).addBox(-5, -6, -6, 10, 6, 12), PartPose.offset(0, 21, 0));
-        for (int i = 0; i < 3; i++)
-            body.addOrReplaceChild("plate" + i, CubeListBuilder.create().texOffs(48, 0).addBox(-4.5f, -1, -1.5f, 9, 1, 3), PartPose.offsetAndRotation(0, -5.6f, -4 + i * 4, 0.08f, 0, 0));
-        // 두꺼비 머리: 툭 튀어나온 금빛 눈, 지네의 독 집게와 더듬이
-        PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 44).addBox(-4, -4, -6, 8, 5, 6), PartPose.offset(0, -2, -6));
-        head.addOrReplaceChild("r_eye", CubeListBuilder.create().texOffs(48, 4).addBox(-1, -2, -1, 2, 2, 2), PartPose.offset(-2.5f, -3.5f, -3.5f));
-        head.addOrReplaceChild("l_eye", CubeListBuilder.create().texOffs(48, 4).mirror().addBox(-1, -2, -1, 2, 2, 2), PartPose.offset(2.5f, -3.5f, -3.5f));
-        head.addOrReplaceChild("r_fang", CubeListBuilder.create().texOffs(56, 4).addBox(-0.5f, -0.5f, -4, 1, 1, 4), PartPose.offsetAndRotation(-3, 0.5f, -5.5f, 0.2f, -0.5f, 0));
-        head.addOrReplaceChild("l_fang", CubeListBuilder.create().texOffs(56, 4).mirror().addBox(-0.5f, -0.5f, -4, 1, 1, 4), PartPose.offsetAndRotation(3, 0.5f, -5.5f, 0.2f, 0.5f, 0));
-        head.addOrReplaceChild("r_antenna", CubeListBuilder.create().texOffs(48, 10).addBox(-0.5f, -0.5f, -7, 1, 1, 7), PartPose.offsetAndRotation(-1.5f, -4, -5, 0.7f, -0.35f, 0));
-        head.addOrReplaceChild("l_antenna", CubeListBuilder.create().texOffs(48, 10).mirror().addBox(-0.5f, -0.5f, -7, 1, 1, 7), PartPose.offsetAndRotation(1.5f, -4, -5, 0.7f, 0.35f, 0));
-        // 지네 다리 여덟
-        for (int i = 0; i < LEGS; i++) {
-            boolean right = i % 2 == 0;
-            float z = -5 + (i / 2) * 3.2f;
-            body.addOrReplaceChild("leg" + i, CubeListBuilder.create().texOffs(66, 4).addBox(right ? -4 : 0, -0.5f, -0.5f, 4, 1, 1),
-                    PartPose.offsetAndRotation(right ? -5 : 5, -1, z, 0, 0, right ? -0.6f : 0.6f));
-        }
-        // 두꺼비 뒷다리 (접힌 허벅지와 넓적한 발)
-        for (int s = -1; s <= 1; s += 2) {
-            PartDefinition thigh = body.addOrReplaceChild((s < 0 ? "r" : "l") + "_thigh", CubeListBuilder.create().texOffs(72, 0).addBox(-1.5f, -1.5f, -3, 3, 3, 6),
-                    PartPose.offsetAndRotation(s * 5.5f, -2, 4, -0.3f, s * 0.4f, 0));
-            thigh.addOrReplaceChild("foot", CubeListBuilder.create().texOffs(90, 0).addBox(-1.5f, 0, -4, 3, 1, 4), PartPose.offset(0, 1.5f, -2.5f));
-        }
-        // 구렁이 꼬리 네 마디
-        int[][] seg = {{5, 4, 44}, {4, 3, 66}, {3, 3, 86}, {2, 2, 104}};
-        PartDefinition parent = body;
-        for (int i = 0; i < TAIL; i++) {
-            int w = seg[i][0], h = seg[i][1];
-            parent = parent.addOrReplaceChild("tail" + i, CubeListBuilder.create().texOffs(seg[i][2], 26).addBox(-w / 2.0f, -h / 2.0f, 0, w, h, 6),
-                    PartPose.offset(0, i == 0 ? -2 : 0, i == 0 ? 5.5f : 5.5f));
-        }
-        return LayerDefinition.create(mesh, 128, 64);
+        return GuGeo.layer();
     }
 
     @Override
     public void setupAnim(EliteRenderState s) {
         super.setupAnim(s);
+        float t = s.ageInTicks, move = Crawl.move(s.walkAnimationSpeed), pos = s.walkAnimationPos;
         this.jar.visible = s.flag;
         this.body.visible = !s.flag;
-        if (s.flag) {
-            this.jar.zRot = Mth.sin(s.ageInTicks * 0.9f) * (Mth.sin(s.ageInTicks * 0.05f) > 0.8f ? 0.04f : 0.0f);   // 가끔 덜컥거린다
+        if (s.flag) {                                       // 가끔 안에서 무언가 부딪혀 덜컥거린다
+            float fit = Math.max(0.0f, Mth.sin(t * 0.05f) - 0.75f) * 4.0f;
+            this.jar.zRot += Mth.sin(t * 0.9f) * 0.035f * fit;
+            this.jar.xRot += Mth.cos(t * 1.1f) * 0.025f * fit;
+            for (int i = 0; i < 4; i++) this.tags[i].xRot -= 0.06f + 0.05f * Mth.sin(t * 0.07f + i) + 0.12f * fit * Math.abs(Mth.sin(t * 0.9f + i));
             return;
         }
-        float t = s.ageInTicks, move = Math.min(1.0f, s.walkAnimationSpeed * 1.5f);
-        this.head.yRot = Mth.clamp(s.yRot, -30, 30) * Mth.DEG_TO_RAD;
-        this.head.xRot = -Mth.sin(s.attackTime * Mth.PI) * 0.5f;
-        for (int i = 0; i < LEGS; i++) this.legs[i].yRot = Mth.sin(t * 1.5f - i * 1.2f) * (0.15f + 0.4f * move);
-        for (int i = 0; i < TAIL; i++) this.tail[i].yRot = Mth.sin(t * 0.3f - i) * 0.3f;
+        float hit = Crawl.lunge(s.attackTime), rear = s.hunting ? 1.0f : 0.0f, breath = Mth.sin(t * 0.08f);
+        for (int i = 0; i < this.back.length; i++) {         // 누에처럼 꿈틀꿈틀: 마디가 차례로 솟는다
+            this.back[i].xRot += Mth.sin(pos * 0.9f - i * 0.9f) * 0.09f * move + 0.012f * breath;
+            this.back[i].yRot += Mth.sin(t * 0.16f - i * 0.7f) * 0.05f;
+        }
+        for (int i = 0; i < this.front.length; i++) {
+            this.front[i].xRot += (i == 2 ? 0.1f : -0.1f) * rear + (i == 1 ? 0.45f : i == 0 ? 0.15f : -0.1f) * hit + 0.02f * Mth.sin(t * 0.09f + i);
+            this.front[i].yRot += Mth.clamp(s.yRot, -45, 45) * Mth.DEG_TO_RAD * 0.2f;
+        }
+        this.head.yRot += Mth.clamp(s.yRot, -45, 45) * Mth.DEG_TO_RAD * 0.4f;
+        this.head.xRot -= 0.2f * Math.max(0.0f, hit);
+        for (int i = 0; i < this.tail.length; i++) {
+            this.tail[i].xRot += Mth.sin(t * 0.1f - i * 0.6f) * 0.04f + 0.04f * rear + (i < 2 ? 0.3f : -0.08f) * hit;
+            this.tail[i].yRot += Mth.sin(t * 0.12f - i * 0.7f) * 0.1f;
+        }
+        this.telson.xRot -= 0.35f * Math.max(0.0f, hit);
+        for (int d = 0; d < 2; d++) {
+            int sd = d == 0 ? -1 : 1;
+            this.jaw[d].yRot -= sd * (0.15f * rear * (1.0f + Mth.sin(t * 0.35f)) + 0.5f * Math.max(0.0f, hit));
+            this.arm[d].yRot += sd * (-0.15f * rear + 0.45f * Math.max(0.0f, hit) + 0.06f * Mth.sin(t * 0.07f + d * 1.5f));
+            this.arm[d].xRot += 0.06f * breath;
+            this.nip[d].yRot -= sd * (0.12f + rear * (0.2f + 0.2f * Mth.sin(t * 0.45f + d * 2.0f)));
+            this.wing[d].zRot -= sd * (0.12f * Mth.sin(t * 0.2f) + rear * 0.35f * Mth.sin(t * 1.6f));
+            this.ant[d].xRot += 0.12f * Mth.sin(t * 0.15f + d);
+            for (int i = 0; i < 5; i++) Crawl.step(this.legs[i][d], sd, pos * 1.3f + i * 0.9f + d * Mth.PI, 0.05f + 0.4f * move, 0.04f + 0.4f * move);
+        }
     }
 }

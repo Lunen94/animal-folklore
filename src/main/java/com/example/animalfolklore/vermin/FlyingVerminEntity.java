@@ -50,6 +50,7 @@ public abstract class FlyingVerminEntity extends Monster {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(3, Vermin.rivalGoal(this));
     }
 
     @Override

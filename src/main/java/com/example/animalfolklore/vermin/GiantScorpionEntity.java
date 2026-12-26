@@ -52,12 +52,14 @@ public class GiantScorpionEntity extends Monster {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(3, Vermin.rivalGoal(this));
     }
 
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity l && ++this.hits % 3 == 0) {
+            l.invulnerableTime = 0;   // 집게에 물린 직후라 무적 시간이 남아 +3 이 들어가지 않던 것
             l.hurtServer(level, this.damageSources().mobAttack(this), 3.0f);
             l.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 0), this);
             this.playSound(SoundEvents.BEE_STING, 1.0f, 0.6f);

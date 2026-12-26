@@ -68,7 +68,7 @@ def gu():
         return c
     for idx, (w, h, u) in enumerate(((5, 4, 44), (4, 3, 66), (3, 3, 86), (2, 2, 104))):
         paint(T, u, 26, w, h, 6, lambda k, x, y, fw, fh, idx=idx: snake(k, x, y, fw, fh, idx))
-    save(T, "gu")
+    pass   # gu 겉모습은 tools/boss3d/vermin.py
 
 
 def krampus():

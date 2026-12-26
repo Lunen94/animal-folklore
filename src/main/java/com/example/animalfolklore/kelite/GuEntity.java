@@ -36,18 +36,20 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 고독(蠱毒) (중국) — 독충을 한 항아리에 가둬 서로 잡아먹게 하고 마지막까지 살아남은 놈. 엘리트 적대, 체력 130 · 방어 5 · 공격 11.
- * 폐허·동굴·늪에 낡은 항아리로 놓여 있다(항아리일 때는 움직이지 않고 거의 다치지 않음). 4블록 안으로 다가가면 항아리가 깨지며 나온다.
- * 지네·뱀·두꺼비가 섞였다: 물면 독 Ⅰ 5초(지네), 4번에 1번은 몸으로 감아 속박 2초(뱀), 6초마다 3~9블록 상대를 혀로 끌어당긴다(두꺼비).
+ * 고독(蠱毒) (중국) — 독충을 한 항아리에 가둬 서로 잡아먹게 하고 마지막까지 살아남은 놈. 엘리트 적대, 체력 100 · 방어 3 · 공격 8.
+ * 폐허·동굴·늪에 부적으로 봉한 큰 항아리(높이 2.7블록)로 놓여 있다(항아리일 때는 움직이지 않고 거의 다치지 않음). 4블록 안으로 다가가면 항아리가 깨지며 나온다.
+ * 금잠고(金蚕蠱): 황금 누에의 몸에 일곱 독충이 섞였다. 물면 독 Ⅰ 5초(지네), 4번에 1번은 몸으로 감아 속박 2초(뱀), 6블록 밖은 독침(전갈·말벌),
+ * 상대에게 뛰어들고(독거미), 12초마다 둘레 4블록에 날개 가루를 뿌려 독 Ⅰ 3초·멀미 3초(나방).
  * 드롭: 고독의 독낭.
  */
 public class GuEntity extends Monster implements EliteVisual {
     private static final EntityDataAccessor<Boolean> DATA_JAR = SynchedEntityData.defineId(GuEntity.class, EntityDataSerializers.BOOLEAN);
-    private int sting = 60, feed = 200;
+    private int sting = 60, feed = 200, dust = 160;
 
     public GuEntity(EntityType<? extends GuEntity> type, Level level) {
         super(type, level);
         this.xpReward = 20;
+        this.refreshDimensions();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -62,6 +64,18 @@ public class GuEntity extends Monster implements EliteVisual {
         builder.define(DATA_JAR, true);
     }
 
+    /** 항아리일 때 2.0×2.7, 나오면 2.0×2.0. */
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        return this.inJar() ? super.getDefaultDimensions(pose) : net.minecraft.world.entity.EntityDimensions.scalable(2.0f, 2.0f).withEyeHeight(1.4f);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_JAR.equals(key)) this.refreshDimensions();
+    }
+
     public boolean inJar() {
         return this.entityData.get(DATA_JAR);
     }
@@ -74,6 +88,7 @@ public class GuEntity extends Monster implements EliteVisual {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new LeapAtTargetGoal(this, 0.4f));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0f));
@@ -88,10 +103,23 @@ public class GuEntity extends Monster implements EliteVisual {
 
     private void breakOut(ServerLevel level) {
         this.entityData.set(DATA_JAR, false);
-        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.DECORATED_POT_SHATTER, SoundSource.HOSTILE, 1.5f, 0.7f);
-        level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.TERRACOTTA.defaultBlockState()),
-                this.getX(), this.getY() + 0.5, this.getZ(), 40, 0.4, 0.4, 0.4, 0.1);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), this.getY() + 0.5, this.getZ(), 15, 0.4, 0.4, 0.4, 0.05);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.DECORATED_POT_SHATTER, SoundSource.HOSTILE, 2.0f, 0.55f);
+        level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SILVERFISH_AMBIENT, SoundSource.HOSTILE, 1.6f, 0.4f);
+        for (net.minecraft.world.level.block.Block b : new net.minecraft.world.level.block.Block[]{net.minecraft.world.level.block.Blocks.BROWN_TERRACOTTA, net.minecraft.world.level.block.Blocks.RED_WOOL})
+            level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()),
+                    this.getX(), this.getY() + 1.3, this.getZ(), b == net.minecraft.world.level.block.Blocks.RED_WOOL ? 30 : 140, 0.8, 0.9, 0.8, 0.2);
+        level.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), this.getY() + 1.0, this.getZ(), 40, 0.7, 0.7, 0.7, 0.1);
+        level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.6, this.getZ(), 20, 0.9, 0.4, 0.9, 0.03);
+    }
+
+    /** 나방의 날개 가루: 둘레 4블록의 플레이어에게 독 Ⅰ 3초·멀미 3초 (피해는 없음). */
+    private void scatterDust(ServerLevel level) {
+        this.playSound(SoundEvents.PHANTOM_FLAP, 1.4f, 0.6f);
+        level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0xE6C050, 1.3f), this.getX(), this.getY() + 1.2, this.getZ(), 90, 1.9, 0.8, 1.9, 0.0);
+        for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(4.0), p -> p.isAlive() && !p.isCreative() && !p.isSpectator())) {
+            p.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
+            p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 60, 0), this);
+        }
     }
 
     @Override
@@ -125,6 +153,10 @@ public class GuEntity extends Monster implements EliteVisual {
             } else this.feed = 100;
         }
         LivingEntity t = this.getTarget();
+        if (--this.dust <= 0 && t != null && this.distanceToSqr(t) < 5 * 5) {
+            this.dust = 240;
+            this.scatterDust(level);
+        }
         if (--this.sting > 0 || t == null) return;
         double d = this.distanceToSqr(t);
         // 독침 (약패턴 3초): 6블록 이상 떨어지면 원거리로 쏜다, 맞으면 30% 확률로 독 II 3초
@@ -139,10 +171,9 @@ public class GuEntity extends Monster implements EliteVisual {
         if (com.example.animalfolklore.combat.Patterns.hitWeak(level, this, t) && this.random.nextFloat() < 0.3f) t.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), this);
     }
 
-    /** 고독이 잡아먹는 독충: 거대 말벌·전갈·나방·독거미·거대 독충들(거대 구렁이 등) */
+    /** 고독이 잡아먹는 독충: 거대 독충 일곱 종 */
     private static boolean isVermin(net.minecraft.world.entity.Mob m) {
-        return m instanceof com.example.animalfolklore.vermin.FlyingVerminEntity || m instanceof com.example.animalfolklore.vermin.GiantScorpionEntity
-                || m instanceof com.example.animalfolklore.vermin.GiantVenomSpiderEntity || m instanceof com.example.animalfolklore.kfolk.GiantVerminEntity;
+        return com.example.animalfolklore.vermin.Vermin.is(m);
     }
 
     @Override

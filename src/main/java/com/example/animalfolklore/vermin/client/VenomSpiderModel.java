@@ -1,70 +1,68 @@
 package com.example.animalfolklore.vermin.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Crawl;
+import com.example.animalfolklore.client.geo.GiantVenomSpiderGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import com.example.animalfolklore.kfolk.client.KfolkRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 거대 독거미 (64x64): 털 많은 머리가슴, 큰 독니, 둥근 배, 굵은 다리 네 쌍. */
+/** 거대 독거미: 털북숭이 몸, 초록으로 빛나는 여덟 눈과 배 무늬, 독이 맺힌 송곳니. 노릴 때 앞다리를 쳐든다. 모양은 tools/boss3d/vermin.py. */
 public class VenomSpiderModel extends EntityModel<KfolkRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("giant_venom_spider"), "main");
-    private final ModelPart head, abdomen, rightFang, leftFang;
-    private final ModelPart[] rLegs = new ModelPart[4], lLegs = new ModelPart[4];
+    private final ModelPart body, abdomen, head;
+    private final ModelPart[] chel, fangs, palp;
+    private final ModelPart[][] legs = new ModelPart[4][];
 
     public VenomSpiderModel(ModelPart root) {
         super(root);
-        this.head = root.getChild("head");
-        this.abdomen = root.getChild("abdomen");
-        this.rightFang = this.head.getChild("right_fang");
-        this.leftFang = this.head.getChild("left_fang");
-        for (int i = 0; i < 4; i++) {
-            this.rLegs[i] = root.getChild("right_leg" + i);
-            this.lLegs[i] = root.getChild("left_leg" + i);
-        }
+        this.body = p("body");
+        this.abdomen = p("abdomen");
+        this.head = p("head");
+        this.chel = pair("chel_");
+        this.fangs = pair("venomf_");
+        this.palp = pair("palp_");
+        for (int i = 0; i < 4; i++) this.legs[i] = pair("lg" + i + "_");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), GiantVenomSpiderGeo.PATHS, name);
+    }
+
+    private ModelPart[] pair(String name) {
+        return Crawl.pair(this.root(), GiantVenomSpiderGeo.PATHS, name);
+    }
+
+    private ModelPart[] chain(String name) {
+        return Parts.chain(this.root(), GiantVenomSpiderGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("thorax", CubeListBuilder.create().texOffs(0, 20).addBox(-3.0f, -3.0f, -3.0f, 6, 6, 6), PartPose.offset(0, 16.0f, 0));
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(26, 20).addBox(-3.0f, -3.0f, -5.0f, 6, 5, 5), PartPose.offset(0, 16.0f, -3.0f));
-        head.addOrReplaceChild("right_fang", CubeListBuilder.create().texOffs(48, 20).addBox(-0.5f, 0, -1.0f, 1, 2, 1), PartPose.offset(-1.5f, 1.0f, -5.0f));
-        head.addOrReplaceChild("left_fang", CubeListBuilder.create().texOffs(48, 20).addBox(-0.5f, 0, -1.0f, 1, 2, 1), PartPose.offset(1.5f, 1.0f, -5.0f));
-        root.addOrReplaceChild("abdomen", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0f, -4.0f, 0, 10, 8, 11), PartPose.offsetAndRotation(0, 15.0f, 3.0f, 0.15f, 0, 0));
-        for (int i = 0; i < 4; i++) {
-            float z = -1.5f + i * 1.0f;
-            float yr = (i - 1.5f) * 0.45f;
-            root.addOrReplaceChild("right_leg" + i, CubeListBuilder.create().texOffs(0, 34).addBox(-14.0f, -1.0f, -1.0f, 14, 2, 2), PartPose.offsetAndRotation(-3.0f, 16.0f, z, 0, yr, -0.65f));
-            root.addOrReplaceChild("left_leg" + i, CubeListBuilder.create().texOffs(0, 34).mirror().addBox(0, -1.0f, -1.0f, 14, 2, 2), PartPose.offsetAndRotation(3.0f, 16.0f, z, 0, -yr, 0.65f));
-        }
-        return LayerDefinition.create(mesh, 64, 64);
+        return GiantVenomSpiderGeo.layer();
     }
 
     @Override
     public void setupAnim(KfolkRenderState s) {
         super.setupAnim(s);
-        float pos = s.walkAnimationPos, move = Math.min(1.0f, s.walkAnimationSpeed * 1.5f);
-        this.head.yRot = Mth.clamp(s.yRot, -30, 30) * Mth.DEG_TO_RAD;
-        this.head.xRot = s.xRot * Mth.DEG_TO_RAD;
-        float bite = Mth.sin(s.attackTime * Mth.PI);
-        this.rightFang.xRot = bite * 0.8f;
-        this.leftFang.xRot = bite * 0.8f;
-        this.abdomen.xRot = 0.15f + Mth.sin(s.ageInTicks * 0.08f) * 0.03f;
-        for (int i = 0; i < 4; i++) {
-            float yr = (i - 1.5f) * 0.45f;
-            float a = Mth.cos(pos * 1.3f + i * Mth.PI * 0.5f) * 0.35f * move;
-            float b = Math.abs(Mth.sin(pos * 0.65f + i * Mth.PI * 0.5f)) * 0.3f * move;
-            this.rLegs[i].yRot = yr + a;
-            this.lLegs[i].yRot = -yr - a;
-            this.rLegs[i].zRot = -0.65f + b;
-            this.lLegs[i].zRot = 0.65f - b;
+        float t = s.ageInTicks, move = Crawl.move(s.walkAnimationSpeed), pos = s.walkAnimationPos;
+        float bite = Crawl.lunge(s.attackTime), rear = s.hunting ? 1.0f : 0.0f;
+        this.body.y += Mth.sin(t * 0.09f) * 0.2f - 0.4f * Math.abs(Mth.sin(pos * 1.2f)) * move;
+        this.body.z -= 2.0f * bite;
+        this.body.xRot += -0.1f * rear + 0.18f * bite;
+        this.abdomen.xRot += Mth.sin(t * 0.08f) * 0.03f + 0.08f * rear;
+        this.head.yRot += Mth.clamp(s.yRot, -30, 30) * Mth.DEG_TO_RAD;
+        this.head.xRot += Mth.clamp(s.xRot, -25, 25) * Mth.DEG_TO_RAD * 0.6f;
+        for (int d = 0; d < 2; d++) {
+            int sd = d == 0 ? -1 : 1;
+            this.chel[d].xRot -= 0.3f * rear + 0.3f * Math.max(0.0f, bite);
+            this.fangs[d].xRot -= 0.5f * rear - 0.7f * Math.max(0.0f, bite);
+            this.palp[d].xRot += Mth.sin(t * 0.25f + d * 2.0f) * 0.1f;
+            for (int i = 0; i < 4; i++) Crawl.step(this.legs[i][d], sd, pos * 1.25f + (i % 2 == d ? 0.0f : Mth.PI) + i * 0.25f, 0.32f * move, 0.35f * move);
+            this.legs[0][d].zRot -= sd * (0.35f * rear + 0.05f * rear * Mth.sin(t * 0.3f + d) - 0.4f * Math.max(0.0f, bite));
         }
     }
 }

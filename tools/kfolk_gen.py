@@ -302,7 +302,7 @@ def centipede():
     paint(T, 0, 8, 6, 4, 3, seg)
     paint(T, 18, 8, 5, 1, 1, lambda k, x, y, w, h: LEG if x < 4 else (150, 90, 30))
     paint(T, 30, 8, 1, 1, 4, lambda k, x, y, w, h: LEG)
-    save(T, "giant_centipede")
+    pass   # giant_centipede 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 거대 구렁이
@@ -323,7 +323,7 @@ def serpent():
     paint(T, 28, 0, 1, 1, 3, lambda k, x, y, w, h: (196, 40, 50))
     paint(T, 0, 12, 6, 6, 6, scale)
     paint(T, 24, 12, 3, 3, 6, scale)
-    save(T, "giant_serpent")
+    pass   # giant_serpent 겉모습은 tools/boss3d/vermin.py
     from serpent_skins import paint_skin; paint_skin("giant_serpent")   # 무늬는 serpent_skins.py
 
 
@@ -352,7 +352,7 @@ def toad():
     paint(T, 46, 23, 3, 5, 3, lambda k, x, y, w, h: TBELLY if y >= 4 else skin(k, x, y, w, h))
     paint(T, 0, 34, 4, 5, 8, skin)
     paint(T, 24, 34, 2, 1, 1, lambda k, x, y, w, h: (214, 110, 130))
-    save(T, "giant_toad")
+    pass   # giant_toad 겉모습은 tools/boss3d/vermin.py
 
 
 # ------------------------------------------------------------------ 아이템
