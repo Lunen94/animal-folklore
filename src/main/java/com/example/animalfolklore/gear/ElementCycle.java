@@ -46,6 +46,11 @@ public final class ElementCycle {
 
     public static final float BONUS = 1.5f;
 
+    /** 이 몹의 속성 (없으면 null). */
+    public static @Nullable Element kind(LivingEntity target) {
+        return of(target);
+    }
+
     static @Nullable Element of(LivingEntity target) {
         for (Element e : Element.values()) if (target.getType().is(e.mobs)) return e;
         return null;

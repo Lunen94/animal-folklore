@@ -42,6 +42,69 @@ public final class DevSection {
         }
     }
 
+    /** 개발용: 아이템의 설명 줄·능력치·내구도와 몹의 능력치·저항을 sections/facts.json 으로 남긴다 (tools/sheet 가 읽어 엑셀의 근거로 쓴다). */
+    public static void dumpFacts(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        try {
+            ServerLevel level = event.getServer().overworld();
+            var ops = level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+            var items = new com.google.gson.JsonObject();
+            for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+                var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+                if (!key.getNamespace().equals("animalfolklore") || key.getPath().endsWith("spawn_egg")) continue;
+                var o = new com.google.gson.JsonObject();
+                var stack = item.getDefaultInstance();
+                try {
+                    o.addProperty("durability", stack.getMaxDamage());
+                    o.addProperty("stack", stack.getMaxStackSize());
+                    o.addProperty("enchantable", stack.has(net.minecraft.core.component.DataComponents.ENCHANTABLE));
+                    var attrs = new com.google.gson.JsonArray();
+                    var mods = stack.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS);
+                    if (mods != null) for (var m : mods.modifiers()) attrs.add(m.attribute().unwrapKey().map(k -> k.identifier().getPath()).orElse("?") + "|" + m.modifier().amount() + "|" + m.modifier().operation() + "|" + m.slot());
+                    o.add("attributes", attrs);
+                    var food = stack.get(net.minecraft.core.component.DataComponents.FOOD);
+                    if (food != null) o.addProperty("food", food.nutrition() + "|" + food.saturation());
+                    var tip = new com.google.gson.JsonArray();
+                    var lines = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(level), null, net.minecraft.world.item.TooltipFlag.NORMAL);
+                    for (Component c : lines) tip.add(net.minecraft.network.chat.ComponentSerialization.CODEC.encodeStart(ops, c).getOrThrow());
+                    o.add("tip", tip);
+                } catch (Throwable t) {
+                    o.addProperty("error", t.toString());
+                }
+                items.add(key.getPath(), o);
+            }
+            var mobs = new com.google.gson.JsonObject();
+            for (var type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+                var key = net.minecraft.world.entity.EntityType.getKey(type);
+                if (!key.getNamespace().equals("animalfolklore")) continue;
+                var o = new com.google.gson.JsonObject();
+                try {
+                    if (!(type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND) instanceof net.minecraft.world.entity.Mob mob)) continue;
+                    var at = new com.google.gson.JsonObject();
+                    for (var a : net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.listElements().toList()) if (mob.getAttributes().hasAttribute(a)) at.addProperty(a.key().identifier().getPath(), mob.getAttributeValue(a));
+                    o.add("attributes", at);
+                    o.addProperty("w", mob.getBbWidth());
+                    o.addProperty("h", mob.getBbHeight());
+                    o.addProperty("magic", com.example.animalfolklore.gear.DamageRules.magicDefense(mob));
+                    for (var e : com.example.animalfolklore.gear.ElementCycle.Element.values()) o.addProperty(e.key(), com.example.animalfolklore.gear.DamageRules.elementDefense(mob, e));
+                    var own = com.example.animalfolklore.gear.ElementCycle.kind(mob);
+                    if (own != null) o.addProperty("element", own.key());
+                    mob.discard();
+                } catch (Throwable t) {
+                    o.addProperty("error", t.toString());
+                }
+                mobs.add(key.getPath(), o);
+            }
+            var all = new com.google.gson.JsonObject();
+            all.add("items", items);
+            all.add("mobs", mobs);
+            java.nio.file.Files.createDirectories(java.nio.file.Path.of("sections"));
+            java.nio.file.Files.writeString(java.nio.file.Path.of("sections/facts.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(all));
+            System.out.println("SMOKE facts items " + items.size() + " mobs " + mobs.size());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("afsection")
                 .then(Commands.argument("x", IntegerArgumentType.integer()).then(Commands.argument("y", IntegerArgumentType.integer())

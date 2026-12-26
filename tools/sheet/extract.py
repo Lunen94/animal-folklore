@@ -1,6 +1,7 @@
 # 정리 엑셀용 데이터 뽑기: 생물 능력치·드랍·조합법·아이템 → data.json. 다음에 build.py로 엑셀을 만든다.
 import json, os, re, glob
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); JAVA=ROOT+"/src/main/java/com/example/animalfolklore"; RES=ROOT+"/src/main/resources"
+BS={k:v for blk in re.findall(r"public static final float ([^;]+);", open(JAVA+"/entity/BossScale.java").read()) for k,v in re.findall(r"(\w+) = ([\d.]+)f", blk)}
 ko=json.load(open(RES+"/assets/animalfolklore/lang/ko_kr.json"))
 VAN={"leather":"가죽","rotten_flesh":"썩은 살점","gold_nugget":"금 조각","iron_nugget":"철 조각","kelp":"다시마","rabbit_hide":"토끼 가죽",
  "rabbit_foot":"토끼발","raw_iron":"철 원석","magma_cream":"마그마 크림"}
@@ -23,7 +24,7 @@ for reg in ("registry/ModEntities.java","sea/SeaMobs.java","palace/PalaceRegistr
         attrs={}
         for a,v in re.findall(r"Attributes\.(\w+),\s*([\w.]+)", blk):
             attrs[a]=float(consts.get(v,v).rstrip("f"))
-        sz=[eval(x.replace("com.example.animalfolklore.entity.BossScale.S","1.3").replace("AspidochelonEntity.SINK","4.0").replace("f","")) for x in size.split(",")]
+        sz=[eval(re.sub(r"com\.example\.animalfolklore\.entity\.BossScale\.(\w+)", lambda m: BS[m.group(1)], x).replace("AspidochelonEntity.SINK","4.0").replace("f","")) for x in size.split(",")]
         _x=re.search(r"xpReward\s*=\s*(\d+)", src)
         E.append(dict(id=id_,cls=cls,cat=cat,name=ko.get(f"entity.animalfolklore.{id_}",id_),w=round(sz[0],2),h=round(sz[1],2),
                       fire="fireImmune" in rest,attrs=attrs,xpr=int(_x.group(1)) if _x else None))
