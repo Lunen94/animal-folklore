@@ -13,6 +13,12 @@ public class DokkaebiFireRenderer extends MobRenderer<DokkaebiFireEntity, Dokkae
 
     public DokkaebiFireRenderer(EntityRendererProvider.Context context) {
         super(context, new DokkaebiFireModel(context.bakeLayer(DokkaebiFireModel.LAYER)), 0.0f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "dokkaebi_fire"));
+    }
+
+    @Override
+    protected void scale(DokkaebiFireRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(1.0f / 3.0f, 1.0f / 3.0f, 1.0f / 3.0f);
     }
 
     @Override

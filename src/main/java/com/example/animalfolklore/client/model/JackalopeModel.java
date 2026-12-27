@@ -1,117 +1,78 @@
 package com.example.animalfolklore.client.model;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.JackalopeGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import com.example.animalfolklore.client.renderer.JackalopeRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 잭알로프 모델 (텍스처 64x32): 갈색 산토끼 몸, 긴 귀, 귀 사이로 가지 친 사슴뿔 한 쌍. */
+/** 잭알로프 (2026-12-27 새 모델): 검은 끝의 긴 귀와 흰 가슴·꼬리를 가진 산토끼, 귀 앞에 가지 친 사슴뿔 한 쌍. 렌더러가 0.5배로 줄인다. 모양은 tools/boss3d/early3.py. */
 public class JackalopeModel extends EntityModel<JackalopeRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("jackalope"), "main");
-
-    private final ModelPart body;
-    private final ModelPart head;
-    private final ModelPart rightEar;
-    private final ModelPart leftEar;
-    private final ModelPart rightFront;
-    private final ModelPart leftFront;
-    private final ModelPart rightHind;
-    private final ModelPart leftHind;
+    private final ModelPart body, chest, neck, head, jaw, tail;
+    private final ModelPart[] ear, tip, arm, paw, thigh, shank, foot;
 
     public JackalopeModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.head = root.getChild("head");
-        this.rightEar = this.head.getChild("right_ear");
-        this.leftEar = this.head.getChild("left_ear");
-        this.rightFront = root.getChild("right_front_leg");
-        this.leftFront = root.getChild("left_front_leg");
-        this.rightHind = root.getChild("right_hind_leg");
-        this.leftHind = root.getChild("left_hind_leg");
+        this.body = p("body");
+        this.chest = p("chest");
+        this.neck = p("neck");
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.tail = p("tail");
+        this.ear = pair("ear_");
+        this.tip = pair("eartip_");
+        this.arm = pair("arm_");
+        this.paw = pair("paw_");
+        this.thigh = pair("thigh_");
+        this.shank = pair("shank_");
+        this.foot = pair("foot_");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), JackalopeGeo.PATHS, name);
+    }
+
+    private ModelPart[] chain(String name) {
+        return Parts.chain(this.root(), JackalopeGeo.PATHS, name);
+    }
+
+    private ModelPart[] pair(String name) {
+        return new ModelPart[]{p(name + "r"), p(name + "l")};
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-2.5f, -2.5f, -4.0f, 5.0f, 5.0f, 8.0f),
-                PartPose.offsetAndRotation(0.0f, 19.0f, 0.5f, -0.15f, 0.0f, 0.0f));
-        body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(14, 13).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 2.0f),
-                PartPose.offset(0.0f, -1.5f, 4.0f));
-        PartDefinition head = root.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(26, 0).addBox(-2.0f, -3.0f, -4.0f, 4.0f, 4.0f, 5.0f),
-                PartPose.offset(0.0f, 17.0f, -3.5f));
-        for (int side = -1; side <= 1; side += 2) {
-            boolean right = side < 0;
-            CubeListBuilder ear = CubeListBuilder.create().texOffs(44, 0);
-            CubeListBuilder beam = CubeListBuilder.create().texOffs(50, 0);
-            CubeListBuilder tine = CubeListBuilder.create().texOffs(54, 0);
-            if (!right) {
-                ear.mirror();
-                beam.mirror();
-                tine.mirror();
-            }
-            head.addOrReplaceChild(right ? "right_ear" : "left_ear",
-                    ear.addBox(-0.5f, -4.0f, -1.0f, 1.0f, 4.0f, 2.0f),
-                    PartPose.offsetAndRotation(side * 1.6f, -3.0f, 0.5f, 0.5f, 0.0f, side * 0.25f));
-            // 뿔: 귀 앞쪽에서 솟아 밖·뒤로 휘고, 가지가 둘
-            PartDefinition antler = head.addOrReplaceChild(right ? "right_antler" : "left_antler",
-                    beam.addBox(-0.5f, -5.0f, -0.5f, 1.0f, 5.0f, 1.0f),
-                    PartPose.offsetAndRotation(side * 0.9f, -3.0f, -1.5f, 0.35f, 0.0f, side * 0.35f));
-            antler.addOrReplaceChild("tine_low",
-                    tine.addBox(-0.5f, -0.5f, -2.0f, 1.0f, 1.0f, 2.0f),
-                    PartPose.offsetAndRotation(0.0f, -2.0f, 0.0f, -0.4f, 0.0f, 0.0f));
-            antler.addOrReplaceChild("tine_high",
-                    tine.addBox(-0.5f, -0.5f, -2.0f, 1.0f, 1.0f, 2.0f),
-                    PartPose.offsetAndRotation(0.0f, -4.5f, 0.0f, -0.7f, side * 0.4f, 0.0f));
-        }
-        for (int side = -1; side <= 1; side += 2) {
-            root.addOrReplaceChild(side < 0 ? "right_front_leg" : "left_front_leg",
-                    CubeListBuilder.create().texOffs(0, 13).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 3.0f, 1.0f),
-                    PartPose.offset(side * 1.3f, 21.0f, -2.5f));
-            root.addOrReplaceChild(side < 0 ? "right_hind_leg" : "left_hind_leg",
-                    CubeListBuilder.create().texOffs(4, 13).addBox(-1.0f, 0.0f, -1.5f, 2.0f, 3.0f, 3.0f),
-                    PartPose.offset(side * 1.8f, 21.0f, 2.5f));
-        }
-        return LayerDefinition.create(mesh, 64, 32);
+        return JackalopeGeo.layer();
     }
 
     @Override
-    public void setupAnim(JackalopeRenderState state) {
-        super.setupAnim(state);
-        float t = state.ageInTicks;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
-        this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        float pos = state.walkAnimationPos;
-        float speed = state.walkAnimationSpeed;
-        float hop = Math.abs(Mth.sin(pos * 0.6f)) * speed;      // 깡충깡충
-        this.body.y = 19.0f - hop * 2.0f;
-        this.head.y = 17.0f - hop * 2.0f;
-        this.rightHind.xRot = Mth.cos(pos * 0.6f) * 1.2f * speed;
-        this.leftHind.xRot = this.rightHind.xRot;
-        this.rightFront.xRot = -this.rightHind.xRot * 0.8f;
-        this.leftFront.xRot = this.rightFront.xRot;
-        this.rightEar.xRot = 0.5f + Mth.sin(t * 0.1f) * 0.05f + hop * 0.4f;
-        this.leftEar.xRot = this.rightEar.xRot;
-        if (state.charging) {
-            // 뿔을 앞세워 고개를 숙이고, 귀를 납작하게 젖힌다
-            this.head.xRot = 0.7f;
-            this.head.z = -4.5f;
-            this.rightEar.xRot = 1.2f;
-            this.leftEar.xRot = 1.2f;
-            this.body.xRot = 0.05f;
-            this.rightFront.xRot = -0.6f;
-            this.leftFront.xRot = -0.6f;
-            this.rightHind.xRot = 0.6f;
-            this.leftHind.xRot = 0.6f;
+    public void setupAnim(JackalopeRenderState s) {
+        super.setupAnim(s);
+        float t = s.ageInTicks, speed = Math.min(1.0f, s.walkAnimationSpeed * 1.4f), ph = s.walkAnimationPos * 0.6f;
+        float up = Math.max(0.0f, Mth.sin(ph)) * speed, c = Mth.cos(ph) * speed, charge = s.charging ? 1.0f : 0.0f, breath = Mth.sin(t * 0.35f) * (1.0f - speed);
+        this.body.y -= up * 4.5f - 0.6f * charge * (1.0f - speed);        // 깡충: 뒷발로 차고 앞발로 받는다
+        this.body.xRot += -0.28f * c + 0.1f * charge;
+        this.chest.xRot += -0.12f * up + 0.02f * breath + 0.1f * charge;
+        this.neck.xRot += 0.2f * c + 0.65f * charge;
+        this.head.yRot += s.yRot * Mth.DEG_TO_RAD;
+        this.head.xRot += s.xRot * Mth.DEG_TO_RAD + 0.1f * c + 0.35f * charge;   // 뿔을 앞세운다
+        this.jaw.xRot += 0.04f + 0.03f * Mth.sin(t * 1.1f);
+        this.tail.xRot += 0.35f * up;
+        float twitch = Mth.sin(t * 0.07f) > 0.93f ? Mth.sin(t * 1.3f) * 0.25f : 0.0f;
+        for (int i = 0; i < 2; i++) {
+            float side = i == 0 ? -1.0f : 1.0f, lag = i * 0.12f;
+            this.ear[i].xRot += -0.45f * up - 0.95f * charge + 0.04f * Mth.sin(t * 0.1f + i);
+            this.ear[i].zRot += side * (i == 0 ? twitch : -twitch * 0.5f) - side * 0.15f * charge;
+            this.tip[i].xRot += -0.3f * up - 0.2f * charge;
+            this.arm[i].xRot += 0.12f - 0.8f * up + 0.55f * c * (1.0f - lag) - this.body.xRot * 0.5f;
+            this.paw[i].xRot += -0.12f + 0.7f * up;
+            this.thigh[i].xRot += -0.35f + 0.85f * c * (1.0f - lag) + 0.25f * up;
+            this.shank[i].xRot += 0.9f - 0.7f * Math.max(0.0f, c) + 0.2f * Math.max(0.0f, -c);
+            this.foot[i].xRot += -0.55f + 0.9f * Math.max(0.0f, c) * Mth.clamp(up * 3.0f, 0.0f, 1.0f) - this.body.xRot * 0.5f;
         }
     }
 }

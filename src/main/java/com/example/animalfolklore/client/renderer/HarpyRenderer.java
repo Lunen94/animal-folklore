@@ -10,10 +10,11 @@ import net.minecraft.resources.Identifier;
 
 public class HarpyRenderer extends MobRenderer<HarpyEntity, HarpyRenderState, HarpyModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/harpy.png");
-    private static final float SCALE = 1.15f;
+    private static final float SCALE = 1.05f;
 
     public HarpyRenderer(EntityRendererProvider.Context context) {
         super(context, new HarpyModel(context.bakeLayer(HarpyModel.LAYER)), 0.5f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "harpy"));
     }
 
     @Override

@@ -14,6 +14,12 @@ public class SalamanderRenderer extends MobRenderer<SalamanderEntity, Salamander
 
     public SalamanderRenderer(EntityRendererProvider.Context context) {
         super(context, new SalamanderModel(context.bakeLayer(SalamanderModel.LAYER)), 0.45f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "salamander"));
+    }
+
+    @Override
+    protected void scale(SalamanderRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.5f, 0.5f, 0.5f);
     }
 
     @Override

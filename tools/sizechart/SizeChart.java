@@ -125,11 +125,11 @@ public final class SizeChart {
             s.perched = true;
             return s;
         });
-        add("dokkaebi_fire", "dokkaebi_fire", 1f, DokkaebiFireModel.createBodyLayer(), DokkaebiFireModel::new, DokkaebiFireRenderState::new);
+        add("dokkaebi_fire", "dokkaebi_fire", 0.333f, DokkaebiFireModel.createBodyLayer(), DokkaebiFireModel::new, DokkaebiFireRenderState::new);
         add("kappa", "kappa", 0.72f, KappaModel.createBodyLayer(), KappaModel::new, KappaRenderState::new);
         add("eodukshini", "eodukshini", 1f, EodukshiniModel.createBodyLayer(), EodukshiniModel::new, EodukshiniRenderState::new);
-        add("jackalope", "jackalope", 1f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
-        add("fire_rat", "fire_rat", 2.15f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
+        add("jackalope", "jackalope", 0.5f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
+        add("fire_rat", "fire_rat", 0.86f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
         add("black_tortoise", "black_tortoise", 10f * S, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new);
         add("white_tiger", "white_tiger", 6f * S, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
         add("azure_dragon", "azure_dragon", AzureDragonBody.SCALE, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
@@ -142,7 +142,7 @@ public final class SizeChart {
             s.wolf = true;
             return s;
         });
-        add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
+        add("harpy", "harpy", 1.05f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
         add("ghoul", "ghoul", 0.95f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
         add("roc", "roc", 2.0f, RocModel.createBodyLayer(), RocModel::new, BeastRenderState::new);
@@ -201,7 +201,7 @@ public final class SizeChart {
             s.revealed = true;
             return s;
         });
-        add("salamander", "salamander", 2.5f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
+        add("salamander", "salamander", 1.25f, SalamanderModel.createBodyLayer(), SalamanderModel::new, SalamanderRenderState::new);
         add("milk_cap", "milk_cap", 0.62f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
         add("fly_agaric", "fly_agaric", 0.86f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);
         add("chanterelle", "chanterelle", 0.74f, MushroomFolkModel.createBodyLayer(), MushroomFolkModel::new, FolkRenderState::new);

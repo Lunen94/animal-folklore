@@ -12,6 +12,12 @@ public class JackalopeRenderer extends MobRenderer<JackalopeEntity, JackalopeRen
 
     public JackalopeRenderer(EntityRendererProvider.Context context) {
         super(context, new JackalopeModel(context.bakeLayer(JackalopeModel.LAYER)), 0.3f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "jackalope"));
+    }
+
+    @Override
+    protected void scale(JackalopeRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.5f, 0.5f, 0.5f);
     }
 
     @Override

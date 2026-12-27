@@ -14,6 +14,12 @@ public class FireRatRenderer extends MobRenderer<FireRatEntity, FireRatRenderSta
 
     public FireRatRenderer(EntityRendererProvider.Context context) {
         super(context, new FireRatModel(context.bakeLayer(FireRatModel.LAYER)), 0.25f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "fire_rat"));
+    }
+
+    @Override
+    protected void scale(FireRatRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.4f, 0.4f, 0.4f);
     }
 
     @Override

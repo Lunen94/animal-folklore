@@ -1,112 +1,92 @@
 package com.example.animalfolklore.client.model;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.SalamanderGeo;
+import com.example.animalfolklore.client.geo.Parts;
 import com.example.animalfolklore.client.renderer.SalamanderRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** 살라만더 모델 (텍스처 64x32): 납작한 도마뱀, 옆으로 벌린 네 다리, 가늘어지는 세 마디 꼬리, 등에 불꽃 지느러미. */
+/** 살라만더 (2026-12-27 새 모델): 식은 용암 껍질의 틈으로 불빛이 새는 도마뱀. 노란 불점, 목덜미의 불꽃 아가미, 등과 꼬리의 불꽃 지느러미. 불을 뱉을 때 앞몸을 들고 입을 벌린다. 렌더러가 0.5배로 줄인다. 모양은 tools/boss3d/early3.py. */
 public class SalamanderModel extends EntityModel<SalamanderRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("salamander"), "main");
-
-    private final ModelPart body, head, jaw, tail1, tail2, tail3;
-    private final ModelPart[] legs = new ModelPart[4];   // 오른앞, 왼앞, 오른뒤, 왼뒤
-    private final ModelPart[] frills = new ModelPart[3];
+    private final ModelPart body, rump, head, jaw, tongue, flame;
+    private final ModelPart[] tail, leg, low, foot, fire;
+    private final ModelPart[] gillR = new ModelPart[3], gillL = new ModelPart[3];
 
     public SalamanderModel(ModelPart root) {
         super(root);
-        this.body = root.getChild("body");
-        this.head = this.body.getChild("head");
-        this.jaw = this.head.getChild("jaw");
-        this.tail1 = this.body.getChild("tail1");
-        this.tail2 = this.tail1.getChild("tail2");
-        this.tail3 = this.tail2.getChild("tail3");
-        String[] names = {"right_front_leg", "left_front_leg", "right_hind_leg", "left_hind_leg"};
-        for (int i = 0; i < 4; i++) {
-            this.legs[i] = this.body.getChild(names[i]);
-        }
+        this.body = p("body");
+        this.rump = p("rump");
+        this.head = p("head");
+        this.jaw = p("jaw");
+        this.tongue = p("tongue");
+        this.flame = p("tflame");
+        this.tail = chain("tail");
+        this.leg = chain("leg");
+        this.low = chain("low");
+        this.foot = chain("foot");
+        this.fire = chain("fire");
         for (int i = 0; i < 3; i++) {
-            this.frills[i] = this.body.getChild("frill_" + i);
+            this.gillR[i] = p("gill" + i + "_r");
+            this.gillL[i] = p("gill" + i + "_l");
         }
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), SalamanderGeo.PATHS, name);
+    }
+
+    private ModelPart[] chain(String name) {
+        return Parts.chain(this.root(), SalamanderGeo.PATHS, name);
+    }
+
+    private ModelPart[] pair(String name) {
+        return new ModelPart[]{p(name + "r"), p(name + "l")};
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-2.5f, -1.5f, -5.0f, 5.0f, 3.0f, 10.0f),
-                PartPose.offset(0.0f, 21.0f, 0.0f));
-        PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(30, 0).addBox(-2.5f, -1.5f, -5.0f, 5.0f, 2.0f, 5.0f),
-                PartPose.offset(0.0f, -0.2f, -5.0f));
-        head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(30, 7).addBox(-2.0f, 0.0f, -4.0f, 4.0f, 1.0f, 4.0f),
-                PartPose.offset(0.0f, 0.5f, -0.5f));
-        for (int i = 0; i < 3; i++) {
-            body.addOrReplaceChild("frill_" + i,
-                    CubeListBuilder.create().texOffs(48, 13).addBox(-0.5f, -2.0f, -1.0f, 1.0f, 2.0f, 2.0f),
-                    PartPose.offsetAndRotation(0.0f, -1.5f, -3.0f + i * 3.0f, 0.3f, 0.0f, 0.0f));
-        }
-        PartDefinition t1 = body.addOrReplaceChild("tail1",
-                CubeListBuilder.create().texOffs(0, 13).addBox(-1.5f, -1.0f, 0.0f, 3.0f, 2.0f, 6.0f),
-                PartPose.offset(0.0f, -0.3f, 5.0f));
-        PartDefinition t2 = t1.addOrReplaceChild("tail2",
-                CubeListBuilder.create().texOffs(18, 13).addBox(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 6.0f),
-                PartPose.offset(0.0f, 0.2f, 5.5f));
-        t2.addOrReplaceChild("tail3",
-                CubeListBuilder.create().texOffs(34, 13).addBox(-0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 6.0f),
-                PartPose.offset(0.0f, 0.3f, 5.5f));
-        String[] names = {"right_front_leg", "left_front_leg", "right_hind_leg", "left_hind_leg"};
-        for (int i = 0; i < 4; i++) {
-            int side = (i % 2 == 0) ? -1 : 1;
-            float z = i < 2 ? -3.5f : 3.5f;
-            CubeListBuilder upper = CubeListBuilder.create().texOffs(46, 7);
-            if (side > 0) {
-                upper.mirror();
-            }
-            PartDefinition leg = body.addOrReplaceChild(names[i],
-                    upper.addBox(side < 0 ? -3.0f : 0.0f, -0.5f, -0.5f, 3.0f, 1.0f, 1.0f),
-                    PartPose.offset(side * 2.5f, 0.5f, z));
-            leg.addOrReplaceChild("foot",
-                    CubeListBuilder.create().texOffs(54, 7).addBox(-0.5f, 0.0f, -0.5f, 1.0f, 2.0f, 1.0f),
-                    PartPose.offset(side * 2.5f, 0.0f, 0.0f));
-        }
-        return LayerDefinition.create(mesh, 64, 32);
+        return SalamanderGeo.layer();
     }
 
     @Override
-    public void setupAnim(SalamanderRenderState state) {
-        super.setupAnim(state);
-        float t = state.ageInTicks;
-        float pos = state.walkAnimationPos;
-        float speed = state.walkAnimationSpeed;
-        // 도마뱀 걸음: 몸을 S자로 흔들고 대각선 다리가 함께 나간다
-        float wiggle = Mth.sin(pos * 0.9f) * 0.25f * speed;
-        this.body.yRot = wiggle;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD - wiggle * 1.5f;
-        this.head.xRot = state.xRot * Mth.DEG_TO_RAD * 0.5f;
-        float step = Mth.cos(pos * 0.9f) * 0.8f * speed;
-        this.legs[0].yRot = -step;   // 오른앞 + 왼뒤가 함께
-        this.legs[3].yRot = step;
-        this.legs[1].yRot = -step;   // 왼앞 + 오른뒤가 반대 박자로
-        this.legs[2].yRot = step;
-        float idle = Mth.sin(t * 0.08f) * 0.15f;
-        this.tail1.yRot = -wiggle * 1.2f + idle;
-        this.tail2.yRot = -wiggle * 1.4f + Mth.sin(t * 0.08f - 0.8f) * 0.2f;
-        this.tail3.yRot = -wiggle * 1.6f + Mth.sin(t * 0.08f - 1.6f) * 0.25f;
-        this.jaw.xRot = state.spitting ? 0.6f : 0.0f;
-        if (state.spitting) {
-            this.head.xRot -= 0.25f;
+    public void setupAnim(SalamanderRenderState s) {
+        super.setupAnim(s);
+        float t = s.ageInTicks, speed = Math.min(1.0f, s.walkAnimationSpeed * 1.4f), ph = s.walkAnimationPos * 0.9f, spit = s.spitting ? 1.0f : 0.0f;
+        float w = Mth.sin(ph) * 0.28f * speed, breath = Mth.sin(t * 0.08f);   // S자로 몸을 비트는 도마뱀 걸음
+        this.body.yRot += w;
+        this.rump.yRot -= w * 1.9f;
+        this.body.y += 0.15f * breath * (1.0f - speed);
+        this.body.xRot -= 0.16f * spit;
+        this.rump.xRot += 0.16f * spit;
+        this.head.yRot += Mth.clamp(s.yRot, -50.0f, 50.0f) * Mth.DEG_TO_RAD - w * 1.3f;
+        this.head.xRot += Mth.clamp(s.xRot, -30.0f, 30.0f) * Mth.DEG_TO_RAD * 0.6f - 0.22f * spit;
+        this.jaw.xRot += 0.03f + 0.03f * breath + 0.62f * spit;
+        this.tongue.xRot += -0.25f * spit + 0.05f * Mth.sin(t * 0.5f);
+        for (int i = 0; i < 4; i++) {                                     // 대각선 두 발이 함께. 든 발은 앞으로, 디딘 발은 뒤로
+            float side = i % 2 == 0 ? -1.0f : 1.0f, p = ph + (i == 0 || i == 3 ? 0.0f : Mth.PI), reach = Mth.cos(p) * 0.55f * speed, lift = Math.max(0.0f, Mth.sin(p)) * 0.4f * speed;
+            this.leg[i].yRot += side * (reach + (i < 2 ? 0.18f : -0.25f)) - (i < 2 ? w : -w * 0.9f) * 0.5f;
+            this.leg[i].zRot -= side * lift;
+            this.low[i].zRot += side * lift * 0.6f;
+            this.low[i].xRot += i < 2 ? 0.16f * spit : 0.0f;
+            this.foot[i].zRot += side * lift * 0.4f;
         }
+        for (int i = 0; i < this.tail.length; i++) {
+            this.tail[i].yRot += -w * (0.7f + 0.15f * i) + (0.05f + 0.03f * i) * Mth.sin(t * 0.08f - i * 0.8f);
+            this.tail[i].xRot += i == 0 ? -0.05f : 0.02f + 0.02f * Mth.sin(t * 0.06f - i * 0.6f);
+        }
+        float big = 1.0f + 0.4f * spit;
+        for (int i = 0; i < this.fire.length; i++) this.fire[i].yScale = big * (1.0f + 0.18f * Mth.sin(t * 0.6f + i * 1.9f));
         for (int i = 0; i < 3; i++) {
-            this.frills[i].yScale = 1.0f + Mth.sin(t * 0.6f + i * 1.9f) * 0.25f + (state.spitting ? 0.4f : 0.0f);
+            float g = 0.12f * Mth.sin(t * 0.25f + i * 1.2f) - 0.4f * spit;   // 뱉을 때 아가미가 활짝
+            this.gillR[i].yRot -= g;
+            this.gillL[i].yRot += g;
         }
+        float flick = 0.12f * Mth.sin(t * 0.8f);
+        this.flame.xScale = 1.0f + flick;
+        this.flame.yScale = big * (1.0f - flick);
     }
 }
