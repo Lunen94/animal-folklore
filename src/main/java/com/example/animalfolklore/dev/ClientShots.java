@@ -1,16 +1,28 @@
 package com.example.animalfolklore.dev;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.gear.client.BookLayout;
+import com.example.animalfolklore.gear.client.StatPanel;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-/** 개발용: CI 의 가상 화면에서 인벤토리 화면을 차례로 띄운다 (tools/clientshots/run.sh). 시스템 속성이 없으면 아무것도 하지 않는다. */
+/** 개발용: CI 의 가상 화면에서 인벤토리 화면을 차례로 띄우고 찍는다 (tools/clientshots/run.sh). 시스템 속성이 없으면 아무것도 하지 않는다. */
 @EventBusSubscriber(modid = AnimalFolklore.MODID, value = Dist.CLIENT)
 public final class ClientShots {
     private static final boolean ON = Boolean.getBoolean("animalfolklore.shots");
+    private static final List<Runnable> STEPS = new ArrayList<>();
     private static int tick;
 
     private ClientShots() {}
@@ -20,7 +32,89 @@ public final class ClientShots {
         if (!ON) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        if (tick++ == 60) System.out.println("SHOTS joined " + mc.getWindow().getGuiScaledWidth());
-        if (tick == 100) System.out.println("SHOTS done");
+        if (STEPS.isEmpty()) plan(mc);
+        tick++;
+        if (tick < 160 || tick % 12 != 0) return;
+        int i = (tick - 160) / 12;
+        if (i >= STEPS.size()) return;
+        try {
+            STEPS.get(i).run();
+        } catch (Throwable t) {
+            System.out.println("SHOTS step " + i + " failed " + t);
+            t.printStackTrace(System.out);
+        }
+    }
+
+    private static void plan(Minecraft mc) {
+        for (int scale : new int[]{2, 3, 4}) {
+            STEPS.add(() -> {
+                mc.setScreen(null);
+                mc.options.guiScale().set(scale);
+                for (String name : new String[]{"resizeDisplay", "resizeGui"}) {
+                    try {
+                        Minecraft.class.getMethod(name).invoke(mc);
+                    } catch (ReflectiveOperationException ignored) {
+                    }
+                }
+                mc.player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 9999));
+                mc.setScreen(new InventoryScreen(mc.player));
+            });
+            String s = "s" + scale + "_";
+            click("Toggle");
+            shot(s + "1_stats");
+            click("book");
+            shot(s + "2_stats_book");
+            click("CuriosButton");
+            STEPS.add(() -> {});
+            shot(s + "3_curios");
+            click("Toggle");
+            shot(s + "4_curios_toggle");
+            click("book");
+            shot(s + "5_curios_book_toggle");
+            click("Toggle");
+            shot(s + "6_curios_toggle");
+            // 다음 배율을 위해 둘 다 닫는다
+            STEPS.add(() -> { if (BookLayout.bookOpen(mc.screen)) press("book"); });
+            STEPS.add(() -> { if (StatPanel.bounds(mc.screen) != null) press("Toggle"); });
+            shot(s + "7_curios_only");
+        }
+        STEPS.add(() -> System.out.println("SHOTS done"));
+    }
+
+    private static void click(String what) {
+        STEPS.add(() -> press(what));
+    }
+
+    private static void press(String what) {
+        Screen s = Minecraft.getInstance().screen;
+        for (var c : s.children()) {
+            if (!(c instanceof AbstractWidget w)) continue;
+            String name = c.getClass().getSimpleName();
+            if (!(what.equals("book") ? name.equals("ImageButton") : name.equals(what))) continue;
+            var e = new MouseButtonEvent(w.getX() + w.getWidth() / 2.0, w.getY() + w.getHeight() / 2.0, new MouseButtonInfo(0, 0));
+            s.mouseClicked(e, false);
+            s.mouseReleased(e);
+            return;
+        }
+        System.out.println("SHOTS no button " + what + " in " + s.getClass().getSimpleName());
+    }
+
+    private static void shot(String name) {
+        STEPS.add(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            Screen s = mc.screen;
+            int[] b = StatPanel.bounds(s);
+            System.out.println("SHOTS " + name + " " + s.getClass().getSimpleName() + " width " + s.width + " left " + ((AbstractContainerScreen<?>) s).getGuiLeft()
+                    + " book " + BookLayout.bookOpen(s) + " layout " + BookLayout.current(s.width) + " stats " + (b == null ? "none" : b[0] + "+" + b[2]));
+            java.io.File dir = new java.io.File("shots");
+            dir.mkdirs();
+            Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
+                try (image) {
+                    image.writeToFile(new java.io.File(dir, name + ".png"));
+                } catch (java.io.IOException e) {
+                    System.out.println("SHOTS " + e);
+                }
+            });
+        });
     }
 }

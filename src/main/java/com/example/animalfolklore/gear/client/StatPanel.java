@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -26,13 +27,14 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 상세 능력치 창: 인벤토리의 [능력치] 단추를 누르면 왼쪽(자리가 없으면 오른쪽)에 펼쳐진다. Curios 창에서도 열린다.
- * 휠로 넘기고, 줄에 마우스를 올리면 뜻이 나온다. 제작법 책이 왼쪽을 쓰는 동안에는 숨는다.
+ * 휠로 넘기고, 줄에 마우스를 올리면 뜻이 나온다. 제작법 책이 열리면 책의 왼쪽에 선다 (BookLayout).
  */
 @EventBusSubscriber(modid = AnimalFolklore.MODID, value = Dist.CLIENT)
 public final class StatPanel {
     private StatPanel() {}
 
-    private static final int MAX_WIDTH = 140, MIN_WIDTH = 112, ROW = 11, HEAD = 16;
+    static final int MAX_WIDTH = 140, MIN_WIDTH = 112;
+    private static final int ROW = 11, HEAD = 16;
     private static boolean open;
     private static double scroll;
     private static int contentHeight;
@@ -40,15 +42,20 @@ public final class StatPanel {
 
     // ------------------------------------------------------------------ 자리
 
-    private static boolean fits(Screen s) {
+    public static boolean isOpen() {
+        return open;
+    }
+
+    static boolean fits(Screen s) {
         return s instanceof InventoryScreen || s.getClass().getName().equals("top.theillusivec4.curios.client.screen.CuriosScreen");
     }
 
     /** Curios 가 인벤토리 왼쪽에 붙이는 칸의 너비. */
-    private static int curios(Screen s) {
+    static int curios(AbstractContainerScreen<?> s) {
         if (s instanceof InventoryScreen) return 0;
-        try {
-            return s.getClass().getField("panelWidth").getInt(s) + 2;
+        try {   // 화면의 panelWidth 는 자리를 잡은 뒤에야 채워지므로 메뉴에서 읽는다
+            Object menu = s.getMenu();
+            return menu.getClass().getField("panelWidth").getInt(menu) + 2;
         } catch (ReflectiveOperationException e) {
             return 36;
         }
@@ -57,7 +64,11 @@ public final class StatPanel {
     /** {x, y, 너비, 높이}. 보이지 않을 때는 null. */
     public static int @Nullable [] bounds(@Nullable Screen screen) {
         if (!open || screen == null || !fits(screen) || !(screen instanceof AbstractContainerScreen<?> s)) return null;
-        if (s.getGuiLeft() > (s.width - s.getXSize()) / 2 + 20) return null;   // 제작법 책이 열려 있다
+        if (BookLayout.bookOpen(s)) {
+            BookLayout l = BookLayout.narrow(s.width) ? null : BookLayout.current(s.width);
+            if (l == null || l.wide() == 0 || l.left() != s.getGuiLeft()) return null;
+            return new int[]{l.stats(), s.getGuiTop(), l.wide(), s.getYSize()};
+        }
         int left = s.getGuiLeft() - curios(s) - 6, right = s.width - s.getGuiLeft() - s.getXSize() - 6;
         boolean onLeft = left >= MIN_WIDTH || left >= right;
         int w = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, onLeft ? left : right));
@@ -69,7 +80,35 @@ public final class StatPanel {
         return x >= b[0] && x < b[0] + b[2] && y >= b[1] && y < b[1] + b[3];
     }
 
+    /** 열고 닫는다. 책이 열려 있으면 자리를 다시 잡고, 그래도 자리가 없으면 책을 접는다. */
+    private static void show(AbstractContainerScreen<?> s, boolean on) {
+        open = on;
+        if (BookLayout.bookOpen(s)) {
+            s.resize(s.width, s.height);
+            if (on && bounds(s) == null && s instanceof AbstractRecipeBookScreen<?> r) {
+                r.recipeBookComponent.toggleVisibility();
+                s.resize(s.width, s.height);
+            }
+        }
+        if (on) ask();
+    }
+
     // ------------------------------------------------------------------ 이벤트
+
+    private static int curiosLeft = Integer.MIN_VALUE;
+
+    /** Curios 는 책을 여닫을 때 칸 위의 작은 표시 단추를 옛 자리에 남겨 둔다. 인벤토리가 움직였으면 다시 놓게 한다. */
+    @SubscribeEvent
+    static void moved(ScreenEvent.Render.Pre event) {
+        if (!fits(event.getScreen()) || event.getScreen() instanceof InventoryScreen || !(event.getScreen() instanceof AbstractContainerScreen<?> s)) return;
+        if (curiosLeft == s.getGuiLeft()) return;
+        curiosLeft = s.getGuiLeft();
+        try {
+            s.getClass().getMethod("updateRenderButtons").invoke(s);
+        } catch (ReflectiveOperationException ignored) {
+            // 다른 판의 Curios: 단추 자리만 어긋난다
+        }
+    }
 
     @SubscribeEvent
     static void payloads(RegisterClientPayloadHandlersEvent event) {
@@ -79,6 +118,7 @@ public final class StatPanel {
     @SubscribeEvent
     static void init(ScreenEvent.Init.Post event) {
         if (!fits(event.getScreen()) || !(event.getScreen() instanceof AbstractContainerScreen<?> s)) return;
+        curiosLeft = s.getGuiLeft();
         event.addListener(new Toggle(s));
     }
 
@@ -88,8 +128,7 @@ public final class StatPanel {
 
         Toggle(AbstractContainerScreen<?> on) {
             super(on.getGuiLeft() + 127, on.getGuiTop() + 61, 43, 18, Component.translatable("screen.animalfolklore.stats.button"), b -> {
-                open = !open;
-                if (open) ask();
+                show(on, bounds(on) == null);
             }, DEFAULT_NARRATION);
             this.on = on;
         }
@@ -129,7 +168,7 @@ public final class StatPanel {
     static void clicked(ScreenEvent.MouseButtonPressed.Pre event) {
         int[] b = bounds(event.getScreen());
         if (b == null || !inside(b, event.getMouseX(), event.getMouseY())) return;
-        if (event.getMouseX() >= b[0] + b[2] - 14 && event.getMouseY() < b[1] + HEAD) open = false;
+        if (event.getMouseX() >= b[0] + b[2] - 14 && event.getMouseY() < b[1] + HEAD) show((AbstractContainerScreen<?>) event.getScreen(), false);
         event.setCanceled(true);
     }
 

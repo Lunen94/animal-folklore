@@ -29,8 +29,16 @@ public class AnimalFolkloreJeiPlugin implements IModPlugin {
         registration.addGlobalGuiHandler(new mezz.jei.api.gui.handlers.IGlobalGuiHandler() {
             @Override
             public java.util.Collection<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas() {
-                int[] b = com.example.animalfolklore.gear.client.StatPanel.bounds(net.minecraft.client.Minecraft.getInstance().screen);
-                return b == null ? java.util.List.of() : java.util.List.of(new net.minecraft.client.renderer.Rect2i(b[0], b[1], b[2], b[3]));
+                var screen = net.minecraft.client.Minecraft.getInstance().screen;
+                var areas = new java.util.ArrayList<net.minecraft.client.renderer.Rect2i>();
+                int[] b = com.example.animalfolklore.gear.client.StatPanel.bounds(screen);
+                if (b != null) areas.add(new net.minecraft.client.renderer.Rect2i(b[0], b[1], b[2], b[3]));
+                // 우리가 옮겨 놓은 제작법 책
+                if (screen != null && com.example.animalfolklore.gear.client.BookLayout.bookOpen(screen)) {
+                    var book = com.example.animalfolklore.gear.client.BookLayout.current(screen.width);
+                    if (book != null) areas.add(new net.minecraft.client.renderer.Rect2i(book.book() - 32, (screen.height - 166) / 2, 32 + 147, 166));
+                }
+                return areas;
             }
         });
     }
