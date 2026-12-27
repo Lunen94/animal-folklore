@@ -107,6 +107,11 @@ jobs:
         if: always()
         run: bash tools/sizechart/run.sh || true
 
+      - name: Client screenshots
+        if: success()
+        timeout-minutes: 14
+        run: bash tools/clientshots/run.sh || true
+
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
@@ -122,6 +127,7 @@ jobs:
           cp build.log /tmp/out/ 2>/dev/null || echo "no build log" > /tmp/out/build.log
           cp probe.txt /tmp/out/ 2>/dev/null || true
           cp sizechart.zip sizechart.log /tmp/out/ 2>/dev/null || true
+          cp clientshots.zip clientshots.log /tmp/out/ 2>/dev/null || true
           cp wingshots.zip wingshots.log /tmp/out/ 2>/dev/null || true
           cp server.log /tmp/out/ 2>/dev/null || true
           cp run/tab_order.txt /tmp/out/ 2>/dev/null || true

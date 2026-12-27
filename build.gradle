@@ -60,6 +60,10 @@ neoForge {
     runs {
         client {
             client()
+            if (project.hasProperty('shots')) {   // tools/clientshots (CI 화면 확인)
+                systemProperty 'animalfolklore.shots', 'true'
+                programArguments.addAll('--quickPlayMultiplayer', 'localhost:25565', '--width', '1708', '--height', '960')
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
