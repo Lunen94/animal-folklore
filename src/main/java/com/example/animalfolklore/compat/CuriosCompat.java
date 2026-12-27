@@ -10,7 +10,10 @@ final class CuriosCompat {
 
     /** 자동 시험용. */
     static void wear(Player player, String slot, net.minecraft.world.item.ItemStack stack) {
-        CuriosApi.getCuriosInventory(player).ifPresent(h -> h.setEquippedCurio(slot, 0, stack));
+        CuriosApi.getCuriosInventory(player).ifPresent(h -> {
+            if (h.getStacksHandler(slot).isEmpty()) h.reset();   // 가짜 플레이어는 접속을 거치지 않아 칸이 비어 있다
+            h.setEquippedCurio(slot, 0, stack);
+        });
     }
 
     /** 해당 칸(예: "necklace")의 활성화된 자리에 아이템을 끼고 있는가. */

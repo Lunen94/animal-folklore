@@ -99,6 +99,7 @@ public final class CraftEvents {
             p.baseTick();
             for (int kit = 0; kit < 4; kit++) {
                 Accessories.wearForTest(p, "hands", kit % 2 == 1 ? new ItemStack(CraftRegistry.MOKELE_GLOVES.get()) : ItemStack.EMPTY);
+                if (wet && kit < 2) out.append(" worn ").append(Accessories.isWearing(p, "hands", CraftRegistry.MOKELE_GLOVES.get())).append(" eyes ").append(p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER));
                 affinity.removeModifier(MAMMOTH_ARMOR);
                 if (kit > 1) affinity.addOrUpdateTransientModifier(new AttributeModifier(MAMMOTH_ARMOR, 4.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
                 for (boolean ground : new boolean[]{true, false}) {
