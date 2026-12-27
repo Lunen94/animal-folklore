@@ -49,7 +49,7 @@ public final class FolkGearRegistry {
 
     /** 인어의 눈물 팔찌 (장신구 팔찌 칸): 물속에서 야간 투시 + 수중 호흡. 눈물 4 + 프리즈머린 조각 3 + 인어의 비늘 (가운데 빈칸). */
     public static final DeferredItem<TooltipItem> TEAR_BRACELET = ModItems.ITEMS.registerItem("mermaid_tear_bracelet",
-            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "mermaid_tear_bracelet", 3));
+            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "mermaid_tear_bracelet", 4));
 
     /** 포포바와 날개 장식 (장신구 기타 칸): 성능 없이 등에 악마 날개가 돋아 보인다. */
     public static final DeferredItem<TooltipItem> WING_ORNAMENT = ModItems.ITEMS.registerItem("popobawa_wing_ornament",
