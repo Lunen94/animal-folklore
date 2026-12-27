@@ -2604,5 +2604,21 @@
   "talk.animalfolklore.odin.unworthy": "자격 없는 자와는 겨루지 않는다. (묠니르를 가져와야 한다)",
   "talk.animalfolklore.duel.accept": "결투를 받아들인다",
   "talk.animalfolklore.duel.decline": "다음에 하겠다",
-  "talk.animalfolklore.duel.leave": "물러난다"
+  "talk.animalfolklore.duel.leave": "물러난다",
+  "death.attack.animalfolklore.boss_fire": "%1$s이(가) %2$s의 불길에 타 버렸다",
+  "death.attack.animalfolklore.boss_fire.player": "%1$s이(가) %2$s의 불길에 타 버렸다",
+  "death.attack.animalfolklore.boss_water": "%1$s이(가) %2$s의 물살에 휩쓸렸다",
+  "death.attack.animalfolklore.boss_water.player": "%1$s이(가) %2$s의 물살에 휩쓸렸다",
+  "death.attack.animalfolklore.boss_frost": "%1$s이(가) %2$s의 냉기에 얼어붙었다",
+  "death.attack.animalfolklore.boss_frost.player": "%1$s이(가) %2$s의 냉기에 얼어붙었다",
+  "death.attack.animalfolklore.boss_lightning": "%1$s이(가) %2$s의 번개에 감전되었다",
+  "death.attack.animalfolklore.boss_lightning.player": "%1$s이(가) %2$s의 번개에 감전되었다",
+  "death.attack.animalfolklore.boss_wind": "%1$s이(가) %2$s의 바람 칼날에 베였다",
+  "death.attack.animalfolklore.boss_wind.player": "%1$s이(가) %2$s의 바람 칼날에 베였다",
+  "death.attack.animalfolklore.boss_metal": "%1$s이(가) %2$s의 쇠 칼날에 꿰뚫렸다",
+  "death.attack.animalfolklore.boss_metal.player": "%1$s이(가) %2$s의 쇠 칼날에 꿰뚫렸다",
+  "death.attack.animalfolklore.boss_thunder": "%1$s이(가) %2$s의 천둥에 쓰러졌다",
+  "death.attack.animalfolklore.boss_thunder.player": "%1$s이(가) %2$s의 천둥에 쓰러졌다",
+  "death.attack.animalfolklore.boss_flame": "%1$s이(가) %2$s의 불꽃에 타 버렸다",
+  "death.attack.animalfolklore.boss_flame.player": "%1$s이(가) %2$s의 불꽃에 타 버렸다"
 }

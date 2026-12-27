@@ -209,7 +209,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
             Cue.line(level, this, from, to, len, 2.0, 14, Cue.FIRE);
             Cue.after(level, this, 14, true, () -> {
                 this.line(level, this.getEyePosition(), aim, ParticleTypes.FLAME, 18);
-                if (Cue.inLine(t, from, to, len, 2.0) && t.hurtServer(level, this.damageSources().indirectMagic(this, this), WEAK)) t.igniteForSeconds(5.0f);
+                if (Cue.inLine(t, from, to, len, 2.0) && t.hurtServer(level, com.example.animalfolklore.combat.BossElement.FLAME.by(level, this), WEAK)) t.igniteForSeconds(5.0f);
                 this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.8f);
             });
             return;

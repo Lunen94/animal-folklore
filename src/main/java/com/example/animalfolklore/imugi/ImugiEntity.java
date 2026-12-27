@@ -888,7 +888,7 @@ public class ImugiEntity extends PathfinderMob implements BossPart.Host {
                     Vec3 c = e.getBoundingBox().getCenter();
                     double along = Mth.clamp(c.subtract(m).dot(this.jetDir), 0, len);
                     if (c.distanceTo(m.add(this.jetDir.scale(along))) <= 1.4 + e.getBbWidth() * 0.5) {
-                        if (e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f)) {
+                        if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 6.0f)) {
                             e.push(this.jetDir.x * 0.9, 0.15 + this.jetDir.y * 0.4, this.jetDir.z * 0.9);
                             e.hurtMarked = true;
                             e.clearFire();

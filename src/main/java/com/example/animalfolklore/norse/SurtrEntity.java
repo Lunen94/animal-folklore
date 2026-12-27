@@ -114,7 +114,7 @@ public class SurtrEntity extends NorseBoss {
                 level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 120, r * 0.6, 0.3, r * 0.6, 0.1);
                 this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0f, 0.6f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(r, 3, r), e -> e != this && e.isAlive() && !(e instanceof MuspelMinionEntity) && e.distanceTo(this) < r + this.getBbWidth() * 0.5)) {
-                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.5f)) {
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.5f, com.example.animalfolklore.combat.BossElement.FIRE)) {
                         e.igniteForSeconds(6.0f);
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
                         e.hurtMarked = true;
@@ -140,7 +140,7 @@ public class SurtrEntity extends NorseBoss {
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0 * this.reach()), e -> e != this && !(e instanceof MuspelMinionEntity))) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1).normalize();
-                if (to.dot(face) > 0.4 && e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) e.igniteForSeconds(6.0f);
+                if (to.dot(face) > 0.4 && e.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), WEAK)) e.igniteForSeconds(6.0f);
             }
             for (int i = 1; i <= 7; i++) level.sendParticles(ParticleTypes.FLAME, this.getX() + face.x * i, this.getY() + 1.0, this.getZ() + face.z * i, 8, 0.8, 0.4, 0.8, 0.02);
             this.playSound(SoundEvents.BLAZE_SHOOT, 2.0f, 0.5f);

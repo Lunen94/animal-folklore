@@ -675,7 +675,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
         Vec3 end = mouth.add(this.aim.scale(range));
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(mouth, end).inflate(2.0), e -> e != this && e.isAlive())) {
             if (distanceToSegment(hit.getBoundingBox().getCenter(), mouth, end) < 1.6 + hit.getBbWidth() * 0.5
-                    && hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE * com.example.animalfolklore.gear.GuardianArmor.damageFactor(hit, com.example.animalfolklore.gear.ElementCycle.Element.WIND))) {
+                    && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), BREATH_DAMAGE)) {
                 ParalysisEffect.addStack(level, hit);
             }
         }
@@ -721,7 +721,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 done = true;
             }
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(bp).inflate(1.5), e -> e != this && e.isAlive())) {
-                if (hit.getBoundingBox().inflate(1.0).contains(p) && hit.hurtServer(level, this.damageSources().mobAttack(this), BLADE_DAMAGE)) {
+                if (hit.getBoundingBox().inflate(1.0).contains(p) && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), BLADE_DAMAGE)) {
                     Vec3 push = b.vel().normalize();
                     hit.push(push.x * 1.2, 0.4, push.z * 1.2);
                     hit.hurtMarked = true;

@@ -38,6 +38,11 @@ public final class Patterns {
         return t.hurtServer(level, m.damageSources().mobAttack(m), big(m, mult));
     }
 
+    /** 속성으로 들어가는 큰 패턴. */
+    public static boolean hitBig(ServerLevel level, Mob m, LivingEntity t, float mult, BossElement element) {
+        return t.hurtServer(level, element.by(level, m), big(m, mult));
+    }
+
     /** 초 → 틱 */
     public static int sec(double s) {
         return (int) Math.round(s * 20);

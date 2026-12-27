@@ -461,7 +461,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             level.sendParticles(ParticleTypes.CRIT, b.pos.x, b.pos.y + 1.2, b.pos.z, 10, 0.2, 0.9, 0.2, 0.2);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(b.pos, b.pos).inflate(1.6, 2.0, 1.6),
                     e -> e != this && e.isAlive() && !(e instanceof LuwuEntity))) {
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), BLADE_DAMAGE)) {
+                if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), BLADE_DAMAGE)) {
                     BleedingEffect.apply(e, 80, this);
                     e.push(0, 0.5, 0);
                     e.hurtMarked = true;

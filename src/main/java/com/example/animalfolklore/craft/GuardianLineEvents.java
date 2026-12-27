@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -92,7 +91,7 @@ public final class GuardianLineEvents {
     /** 필방의 부리 반지: 불 피해 -60%. 산군의 노기: 받는 피해 -2. (냉기 -60% 망토는 {@link CraftEvents#coldReduction}.) */
     public static void onDamage(LivingDamageEvent.Pre event) {
         LivingEntity e = event.getEntity();
-        if (event.getSource().is(DamageTypeTags.IS_FIRE) && wearsRing(e)) event.setNewDamage(event.getNewDamage() * 0.4f);
+        if (com.example.animalfolklore.gear.ElementCycle.of(event.getSource()) == com.example.animalfolklore.gear.ElementCycle.Element.FIRE && wearsRing(e)) event.setNewDamage(event.getNewDamage() * 0.4f);
         if (e.hasEffect(GuardianLineRegistry.LUWU_FURY)) event.setNewDamage(Math.max(0.0f, event.getNewDamage() - 2.0f));
     }
 

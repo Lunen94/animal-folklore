@@ -187,7 +187,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
                 Cue.bolt(level, this.position());
                 Cue.impact(level, this, this.position(), 6.0 + this.getBbWidth() * 0.5, 1.6f, Cue.WIND);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive())) {
-                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f, com.example.animalfolklore.combat.BossElement.LIGHTNING)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 }
             }
             return;
@@ -241,7 +241,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             Cue.line(level, this, from, to, len, 2.4, 15, Cue.WIND);
             Cue.after(level, this, 15, true, () -> {
                 this.line(level, this.getEyePosition(), aim, ParticleTypes.ELECTRIC_SPARK, 20);
-                if (Cue.inLine(t, from, to, len, 2.4) && t.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
+                if (Cue.inLine(t, from, to, len, 2.4) && t.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), WEAK)) {
                     t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
                     t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
                 }
@@ -282,7 +282,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 150, 6.0, 0.5, 6.0, 0.4);
         this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 2.0f, 0.7f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(40.0), e -> e != this && e.distanceToSqr(this) < 40 * 40)) {
-            if (e.hurtServer(level, this.damageSources().indirectMagic(this, this), SLAM)) {
+            if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.THUNDER.by(level, this), SLAM)) {
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
             }

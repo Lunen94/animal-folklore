@@ -337,7 +337,7 @@ public class DragonKingEntity extends PathfinderMob {
         }
         if (this.castTicks > 0) return;
         this.entityData.set(DATA_CAST, 0);
-        DamageSource src = this.damageSources().mobAttack(this);
+        DamageSource src = com.example.animalfolklore.combat.BossElement.WATER.by(level, this);
         switch (kind) {
             case CAST_WAVE -> {
                 this.swing(InteractionHand.MAIN_HAND);

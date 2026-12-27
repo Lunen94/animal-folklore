@@ -506,7 +506,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             AABB beam = new AABB(mouth, to).inflate(1.5);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, beam, e -> e != this && e.isAlive())) {
                 if (this.isNearSegment(hit.position().add(0.0, hit.getBbHeight() * 0.5, 0.0), mouth, to, 2.0)) {
-                    hit.hurtServer(level, this.damageSources().mobAttack(this), BREATH_DAMAGE);
+                    hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), BREATH_DAMAGE);
                     hit.igniteForSeconds(5.0f);
                 }
             }
@@ -562,7 +562,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 continue;
             }
             float scaled = (float) (damage * (1.0 - d / radius * 0.6));
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), scaled)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), scaled)) {
                 Vec3 push = hit.position().subtract(at).normalize();
                 hit.push(push.x * 1.2, 0.8, push.z * 1.2);
                 hit.hurtMarked = true;
@@ -701,7 +701,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 1.5f);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(2.5),
                 e -> e != this && e.isAlive() && e.position().distanceTo(at) <= 2.5)) {
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), FEATHER_DAMAGE)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), FEATHER_DAMAGE)) {
                 Vec3 push = hit.position().subtract(at).normalize();
                 hit.push(push.x * 0.6, 0.4, push.z * 0.6);
                 hit.hurtMarked = true;
@@ -775,7 +775,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     private void contactDamage(ServerLevel level) {
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0), e -> e != this && e.isAlive())) {
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), CONTACT_DAMAGE)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), CONTACT_DAMAGE)) {
                 hit.igniteForSeconds(3.0f);
             }
         }

@@ -616,7 +616,7 @@ public class QilinEntity extends PathfinderMob {
             Vec3 rel = hit.position().subtract(this.position()).multiply(1, 0, 1);
             double dist = rel.length();
             if (dist > 22 || dist < 0.1 || rel.normalize().dot(this.aim) < Math.cos(Math.toRadians(35))) continue;
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), GALE_DAMAGE)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), GALE_DAMAGE)) {
                 hit.knockback(0.8, -this.aim.x, -this.aim.z);
                 if (this.random.nextFloat() < 0.4f) {
                     hit.getPersistentData().putLong(BleedingEffect.PIERCE_UNTIL, level.getGameTime() + 105);
@@ -745,7 +745,7 @@ public class QilinEntity extends PathfinderMob {
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 1.6f);
         for (LivingEntity hit : this.foesIn(level, new AABB(at, at).inflate(2.5))) {
             if (hit.position().distanceTo(at) > 2.8) continue;
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), SCALE_DAMAGE)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), SCALE_DAMAGE)) {
                 hit.igniteForSeconds(4.0f);
             }
         }

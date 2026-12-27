@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:is_fire"
+    "#minecraft:is_fire",
+    "animalfolklore:boss_fire",
+    "animalfolklore:boss_flame"
   ]
 }

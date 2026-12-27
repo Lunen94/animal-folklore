@@ -242,7 +242,7 @@ public class JormungandrEntity extends NorseBoss {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(r, 4.0, r), e -> e != this && e.isAlive())) {
                 Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
                 if (to.length() > r || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.35) continue;
-                if (e.hurtServer(level, this.damageSources().mobAttack(this), FLOOD)) {
+                if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), FLOOD)) {
                     Vec3 push = to.normalize().scale(2.0);
                     e.setDeltaMovement(push.x, 0.7, push.z);
                     e.hurtMarked = true;
@@ -256,7 +256,7 @@ public class JormungandrEntity extends NorseBoss {
                 level.sendParticles(ParticleTypes.LAVA, t.getX(), t.getY() + 1, t.getZ(), 40, 2, 1.5, 2, 0.0);
                 this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 1.3f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.0), e -> e != this && e.isAlive())) {
-                    if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
+                    if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), WEAK)) {
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 1.2, 0));
                         e.hurtMarked = true;
                         nineSteps(e, this);

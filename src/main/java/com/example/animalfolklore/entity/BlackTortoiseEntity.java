@@ -770,7 +770,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
                 continue; // 뛰어서 넘으면 피한다
             }
             this.hitOnce.add(hit.getUUID());
-            if (hit.hurtServer(level, this.damageSources().mobAttack(this), WAVE_DAMAGE)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), WAVE_DAMAGE)) {
                 Vec3 out = hit.position().subtract(this.position()).normalize();
                 hit.push(out.x * 1.4, 0.5, out.z * 1.4);
                 hit.hurtMarked = true;
@@ -840,8 +840,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             if (off > 1.2 + along * 0.12 + hit.getBbWidth() * 0.5) {
                 continue; // 원뿔 밖
             }
-            float amount = BREATH_DAMAGE * com.example.animalfolklore.gear.GuardianArmor.damageFactor(hit, com.example.animalfolklore.gear.ElementCycle.Element.WATER);
-            if (amount > 0.0f && hit.hurtServer(level, this.damageSources().mobAttack(this), amount)) {
+            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FROST.by(level, this), BREATH_DAMAGE)) {
                 hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
                 if (!hit.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
                     hit.setTicksFrozen(Math.min(hit.getTicksFrozen() + 25, 130));
@@ -894,7 +893,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             level.playSound(null, BlockPos.containing(s.pos()), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.5f, 0.6f);
             AABB box = new AABB(s.pos().x - 1.8, s.pos().y - 0.5, s.pos().z - 1.8, s.pos().x + 1.8, s.pos().y + s.height(), s.pos().z + 1.8);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
-                if (hit.hurtServer(level, this.damageSources().mobAttack(this), SPIKE_DAMAGE)) {
+                if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FROST.by(level, this), SPIKE_DAMAGE)) {
                     hit.push(0.0, 0.7, 0.0);
                     hit.hurtMarked = true;
                     hit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
@@ -1157,7 +1156,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0f, 0.6f);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(radius), e -> e != this && e.isAlive())) {
             double d = hit.position().distanceTo(at);
-            if (d <= radius && hit.hurtServer(level, this.damageSources().mobAttack(this), damage)) {
+            if (d <= radius && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), damage)) {
                 Vec3 out = hit.position().subtract(at).normalize();
                 hit.push(out.x * 1.5, 0.5, out.z * 1.5);
                 hit.hurtMarked = true;

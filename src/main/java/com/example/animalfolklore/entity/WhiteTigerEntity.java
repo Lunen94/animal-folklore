@@ -837,7 +837,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             double radius = s.blade() ? 1.6 : 1.4;
             AABB box = new AABB(p.x - radius, p.y - 0.5, p.z - radius, p.x + radius, p.y + 3.0, p.z + radius);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive())) {
-                if (hit.hurtServer(level, this.damageSources().mobAttack(this), s.blade() ? BLADE_DAMAGE : SPIKE_DAMAGE)) {
+                if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), s.blade() ? BLADE_DAMAGE : SPIKE_DAMAGE)) {
                     com.example.animalfolklore.effect.BleedingEffect.apply(hit, 60, this);
                     if (!s.blade()) {
                         hit.push(0.0, 0.8, 0.0);
