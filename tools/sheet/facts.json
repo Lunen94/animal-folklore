@@ -3457,6 +3457,39 @@
         }
       ]
     },
+    "mokele_hide_gloves": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.mokele_hide_gloves"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.mokele_hide_gloves.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.mokele_hide_gloves.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.mokele_hide_gloves.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.mokele_hide_gloves.3",
+          "color": "gray"
+        }
+      ]
+    },
     "troll_tusk_sword": {
       "durability": 250,
       "stack": 1,
