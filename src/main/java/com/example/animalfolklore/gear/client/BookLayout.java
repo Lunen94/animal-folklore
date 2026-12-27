@@ -7,8 +7,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 인벤토리에서 제작법 책이 열렸을 때의 자리. 바닐라는 책을 인벤토리 바로 왼쪽에 붙이는데, 거기는 Curios 칸과 능력치 창이 쓰는 자리다.
- * 왼쪽부터 [능력치 창][책 갈피][책][Curios][인벤토리] 로 세우고 묶음을 화면 가운데에 둔다. 책의 자리는 RecipeBookLayoutMixin 이 여기서 가져간다.
+ * 인벤토리에서 제작법 책이 열렸을 때의 자리. 바닐라는 책을 인벤토리 바로 왼쪽에 붙이는데, 거기는 Curios 칸이 쓰는 자리다.
+ * 왼쪽부터 [책 갈피][책][Curios][인벤토리][능력치 창] 로 세우고 묶음을 화면 가운데에 둔다. 책의 자리는 RecipeBookLayoutMixin 이 여기서 가져간다.
  *
  * @param book  책의 왼쪽 끝
  * @param left  인벤토리의 왼쪽 끝
@@ -44,7 +44,7 @@ public record BookLayout(int book, int left, int stats, int wide) {
         int total = base + (wide == 0 ? 0 : wide + 4), room = width - total;
         int start = Math.max(Math.min(0, room), Math.min(room / 2, room - EFFECTS));
         if (wide > 0) start = Math.max(2, start);
-        int book = start + (wide == 0 ? 0 : wide + 4) + TABS;
-        return new BookLayout(book, book + BOOK + 2 + curios, start, wide);
+        int book = start + TABS, left = book + BOOK + 2 + curios;
+        return new BookLayout(book, left, left + INVENTORY + 4, wide);
     }
 }

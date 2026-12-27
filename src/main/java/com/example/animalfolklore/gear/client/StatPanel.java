@@ -26,8 +26,8 @@ import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlers
 import org.jspecify.annotations.Nullable;
 
 /**
- * 상세 능력치 창: 인벤토리의 [능력치] 단추를 누르면 왼쪽(자리가 없으면 오른쪽)에 펼쳐진다. Curios 창에서도 열린다.
- * 휠로 넘기고, 줄에 마우스를 올리면 뜻이 나온다. 제작법 책이 열리면 책의 왼쪽에 선다 (BookLayout).
+ * 상세 능력치 창: 인벤토리의 [능력치] 단추를 누르면 오른쪽(자리가 없으면 왼쪽)에 펼쳐진다 (사용자 결정 2026-12-28). Curios 창에서도 열린다.
+ * 휠로 넘기고, 줄에 마우스를 올리면 뜻이 나온다. 제작법 책이 열려도 오른쪽에 남는다 (BookLayout). 물약 효과 표시는 창 바깥으로 비킨다.
  */
 @EventBusSubscriber(modid = AnimalFolklore.MODID, value = Dist.CLIENT)
 public final class StatPanel {
@@ -70,7 +70,7 @@ public final class StatPanel {
             return new int[]{l.stats(), s.getGuiTop(), l.wide(), s.getYSize()};
         }
         int left = s.getGuiLeft() - curios(s) - 6, right = s.width - s.getGuiLeft() - s.getXSize() - 6;
-        boolean onLeft = left >= MIN_WIDTH || left >= right;
+        boolean onLeft = right < MIN_WIDTH && left > right;
         int w = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, onLeft ? left : right));
         int x = onLeft ? Math.max(2, s.getGuiLeft() - curios(s) - 4 - w) : Math.min(s.width - w - 2, s.getGuiLeft() + s.getXSize() + 4);
         return new int[]{x, s.getGuiTop(), w, s.getYSize()};
@@ -94,6 +94,26 @@ public final class StatPanel {
     }
 
     // ------------------------------------------------------------------ 이벤트
+
+    /** 물약 효과 표시는 바닐라가 인벤토리 바로 오른쪽에 그린다. 능력치 창 바깥으로 밀고, 자리가 없으면 왼쪽 빈 곳에 작게. */
+    @SubscribeEvent
+    static void effects(ScreenEvent.RenderInventoryMobEffects event) {
+        int[] b = bounds(event.getScreen());
+        if (b == null || !(event.getScreen() instanceof AbstractContainerScreen<?> s) || b[0] < s.getGuiLeft()) return;
+        int x = b[0] + b[2] + 2, room = s.width - x;
+        if (room >= 32) {
+            event.setHorizontalOffset(x);
+            event.setCompact(room < 120);
+            return;
+        }
+        int left = s.getGuiLeft() - curios(s) - 34;
+        if (left < 0 || BookLayout.bookOpen(s)) {
+            event.setCanceled(true);
+            return;
+        }
+        event.setHorizontalOffset(left);
+        event.setCompact(true);
+    }
 
     private static int curiosLeft = Integer.MIN_VALUE;
 
