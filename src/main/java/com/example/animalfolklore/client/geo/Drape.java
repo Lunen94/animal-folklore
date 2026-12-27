@@ -33,7 +33,7 @@ public final class Drape {
 
     /** Human.apply 다음에 부른다. speed = 걷는 정도 0~1, wind = 공중·바람에 날리는 정도 0~1, step = 걸음 위상. */
     public void apply(Human h, float t, float speed, float wind, float step) {
-        float hang = -h.headX * 0.75f, back = Math.max(-0.7f, -(h.headX + 0.2f * h.lean) * 0.85f), flow = 0.15f * speed + 0.12f * wind, amp = 0.025f + 0.05f * wind, s = Mth.sin(step) * speed;
+        float hang = -h.headX * 0.75f, back = Math.max(-0.7f, -(h.headX + 0.2f * h.lean) * 0.85f + 0.45f * Math.max(0.0f, h.headX - 0.1f)), flow = 0.15f * speed + 0.12f * wind, amp = 0.025f + 0.05f * wind, s = Mth.sin(step) * speed;
         chain(this.hair, t, 0.0f, amp, back + flow, 0.35f * flow);
         chain(this.braid, t, 0.6f, amp, back + flow * 1.1f, 0.35f * flow);
         chain(this.lockR, t, 0.3f, amp, Math.min(0.0f, hang) * 0.8f, 0.0f);
