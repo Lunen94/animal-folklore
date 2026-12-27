@@ -1,148 +1,106 @@
 package com.example.animalfolklore.nightfolk.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Beast;
+import com.example.animalfolklore.client.geo.Drape;
+import com.example.animalfolklore.client.geo.GumihoGeo;
+import com.example.animalfolklore.client.geo.Human;
+import com.example.animalfolklore.client.geo.Parts;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 구미호 모델 (텍스처 128x64): 한 모델에 두 모습이 들어 있고 {@code fox}에 따라 한쪽만 보인다.
- * <ul>
- *   <li>미인: 백옥 같은 흰 피부, 다홍 치마, 연분홍 저고리, 허리까지 오는 검은 머리에 붉은 댕기. 소매에 두 손을 모은 채 미끄러지듯 걷는다.</li>
- *   <li>본모습: 눈처럼 흰 털의 큰 여우, 다리 끝과 귀 끝은 짙은 회보라. 등 뒤로 꼬리 아홉 개가 부채처럼 펼쳐진다.</li>
- * </ul>
- * 좌표계: Y=24 지면, 앞 -Z.
- */
+/** 구미호 (2026-12-27 새 모델): 한 모델에 두 모습. human = 꽃무늬 다홍치마에 연분홍 저고리, 금빛 눈의 미인. 소매에 두 손을 모으고 미끄러지듯 걷는다. fox = 붉은 무늬의 흰 여우, 끝에 푸른 여우불이 타는 네 마디 꼬리 아홉. 렌더러가 0.9배로 줄인다. 모양은 tools/boss3d/early4.py. */
 public class GumihoModel extends EntityModel<NightfolkRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("gumiho"), "main");
-    private static final int TAILS = 9;
-
-    private final ModelPart all, human, fox;
-    private final ModelPart hHead, hRightArm, hLeftArm, hSkirt, hBraid;
-    private final ModelPart fHead, fBody, fFrontRight, fFrontLeft, fHindRight, fHindLeft;
-    private final ModelPart[] tails = new ModelPart[TAILS];
+    private final Human h;
+    private final Drape drape;
+    private final Beast b;
+    private final ModelPart human, fox, earR, earL;
+    private final ModelPart[][] tails = new ModelPart[9][];
+    private final ModelPart[] fire;
 
     public GumihoModel(ModelPart root) {
         super(root);
-        this.all = root.getChild("all");
-        this.human = this.all.getChild("human");
-        this.fox = this.all.getChild("fox");
-        this.hHead = this.human.getChild("head");
-        this.hBraid = this.human.getChild("braid");
-        this.hRightArm = this.human.getChild("right_arm");
-        this.hLeftArm = this.human.getChild("left_arm");
-        this.hSkirt = this.human.getChild("skirt");
-        this.fBody = this.fox.getChild("body");
-        this.fHead = this.fox.getChild("head");
-        this.fFrontRight = this.fox.getChild("front_right");
-        this.fFrontLeft = this.fox.getChild("front_left");
-        this.fHindRight = this.fox.getChild("hind_right");
-        this.fHindLeft = this.fox.getChild("hind_left");
-        for (int i = 0; i < TAILS; i++) this.tails[i] = this.fox.getChild("tail" + i);
+        this.h = new Human(root, GumihoGeo.PATHS, null);
+        this.drape = new Drape(root, GumihoGeo.PATHS);
+        this.human = p("human");
+        this.fox = p("fox");
+        this.b = new Beast(root, GumihoGeo.PATHS, GumihoGeo.RIG, "f_", this.fox);
+        this.earR = p("f_ear_r");
+        this.earL = p("f_ear_l");
+        for (int i = 0; i < 9; i++) this.tails[i] = Parts.chain(root, GumihoGeo.PATHS, "nt" + i + "_");
+        this.fire = Parts.chain(root, GumihoGeo.PATHS, "nf");
     }
 
-    private static float tailSpread(int i) {
-        return (i - (TAILS - 1) / 2.0f) * 0.27f;
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), GumihoGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition all = root.addOrReplaceChild("all", CubeListBuilder.create(), PartPose.ZERO);
-
-        // ---- 미인
-        PartDefinition human = all.addOrReplaceChild("human", CubeListBuilder.create(), PartPose.ZERO);
-        PartDefinition head = human.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f)
-                        .texOffs(32, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, new CubeDeformation(0.4f)),
-                PartPose.offset(0.0f, 4.0f, 0.0f));
-        head.addOrReplaceChild("hair_back", CubeListBuilder.create().texOffs(0, 16).addBox(-4.0f, 0.0f, 0.0f, 8.0f, 14.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, -1.0f, 3.9f, 0.06f, 0.0f, 0.0f));
-        human.addOrReplaceChild("braid", CubeListBuilder.create().texOffs(18, 16).addBox(-1.0f, 0.0f, 0.0f, 2.0f, 12.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, 4.0f, 3.2f, 0.12f, 0.0f, 0.0f));
-        human.addOrReplaceChild("body", CubeListBuilder.create().texOffs(24, 16).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 7.0f, 4.0f),
-                PartPose.offset(0.0f, 4.0f, 0.0f));
-        human.addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, 0.0f, -3.0f, 10.0f, 13.0f, 6.0f),
-                PartPose.offset(0.0f, 11.0f, 0.0f));
-        human.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(48, 16).addBox(-1.5f, -1.0f, -1.5f, 3.0f, 11.0f, 3.0f),
-                PartPose.offset(-5.5f, 5.0f, 0.0f));
-        human.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(48, 16).mirror().addBox(-1.5f, -1.0f, -1.5f, 3.0f, 11.0f, 3.0f),
-                PartPose.offset(5.5f, 5.0f, 0.0f));
-
-        // ---- 본모습: 아홉 꼬리 여우
-        PartDefinition fox = all.addOrReplaceChild("fox", CubeListBuilder.create(), PartPose.ZERO);
-        fox.addOrReplaceChild("body", CubeListBuilder.create().texOffs(64, 0).addBox(-3.5f, 0.0f, -7.0f, 7.0f, 7.0f, 14.0f),
-                PartPose.offset(0.0f, 10.0f, 0.0f));
-        PartDefinition fhead = fox.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(64, 22).addBox(-3.0f, -3.0f, -5.0f, 6.0f, 5.0f, 5.0f)
-                        .texOffs(88, 22).addBox(-1.5f, 0.0f, -8.0f, 3.0f, 2.0f, 3.0f),
-                PartPose.offset(0.0f, 9.0f, -7.0f));
-        fhead.addOrReplaceChild("ear_r", CubeListBuilder.create().texOffs(100, 22).addBox(-1.0f, -3.0f, -0.5f, 2.0f, 3.0f, 1.0f),
-                PartPose.offset(-2.0f, -3.0f, -2.5f));
-        fhead.addOrReplaceChild("ear_l", CubeListBuilder.create().texOffs(100, 22).mirror().addBox(-1.0f, -3.0f, -0.5f, 2.0f, 3.0f, 1.0f),
-                PartPose.offset(2.0f, -3.0f, -2.5f));
-        CubeListBuilder leg = CubeListBuilder.create().texOffs(64, 34).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 7.0f, 2.0f);
-        fox.addOrReplaceChild("front_right", leg, PartPose.offset(-2.0f, 17.0f, -5.0f));
-        fox.addOrReplaceChild("front_left", leg, PartPose.offset(2.0f, 17.0f, -5.0f));
-        fox.addOrReplaceChild("hind_right", leg, PartPose.offset(-2.0f, 17.0f, 5.0f));
-        fox.addOrReplaceChild("hind_left", leg, PartPose.offset(2.0f, 17.0f, 5.0f));
-        for (int i = 0; i < TAILS; i++) {
-            fox.addOrReplaceChild("tail" + i, CubeListBuilder.create().texOffs(72, 34).addBox(-1.5f, -12.0f, -1.5f, 3.0f, 12.0f, 3.0f),
-                    PartPose.offsetAndRotation(0.0f, 12.0f, 7.0f, -0.45f, 0.0f, tailSpread(i)));
-        }
-        return LayerDefinition.create(mesh, 128, 64);
+        return GumihoGeo.layer();
     }
 
     @Override
     public void setupAnim(NightfolkRenderState s) {
         super.setupAnim(s);
-        float age = s.ageInTicks;
-        boolean isFox = s.fox;
-        this.human.visible = !isFox;
-        this.fox.visible = isFox;
-        float swing = s.walkAnimationPos, speed = s.walkAnimationSpeed;
-        float atk = Mth.sin(s.attackTime * Mth.PI);
+        this.human.visible = !s.fox;
+        this.fox.visible = s.fox;
+        if (s.fox) this.trueForm(s);
+        else this.maiden(s);
+    }
 
-        if (!isFox) {
-            // 미끄러지듯 걷는다: 치맛자락이 살짝 흔들리고, 소매에 두 손을 모은다
-            this.all.y = Mth.sin(age * 0.1f) * 0.4f;
-            this.hSkirt.xRot = Mth.sin(swing * 0.5f) * speed * 0.15f;
-            this.hSkirt.zRot = Mth.sin(age * 0.06f) * 0.02f;
-            this.hBraid.xRot = 0.12f + Mth.sin(age * 0.08f) * 0.05f + speed * 0.3f;
-            this.hHead.yRot = s.yRot * Mth.DEG_TO_RAD;
-            this.hHead.xRot = s.xRot * Mth.DEG_TO_RAD;
-            this.hHead.zRot = Mth.sin(age * 0.04f) * 0.05f;      // 고개를 살짝 갸웃
-            this.hRightArm.xRot = -0.95f - atk * 0.9f;
-            this.hLeftArm.xRot = -0.95f - atk * 0.9f;
-            this.hRightArm.yRot = -0.5f;
-            this.hLeftArm.yRot = 0.5f;
-            this.hRightArm.zRot = 0.0f;
-            this.hLeftArm.zRot = 0.0f;
-            return;
+    private void maiden(NightfolkRenderState s) {
+        Human h = this.h;
+        float t = s.ageInTicks, breath = Mth.sin(t * 0.06f), speed = Math.min(1.0f, s.walkAnimationSpeed * 1.3f), step = s.walkAnimationPos;
+        float a = s.attackTime, up = a <= 0.0f ? 0.0f : a < 0.35f ? a / 0.35f : Math.max(0.0f, 1.0f - (a - 0.35f) / 0.2f), hit = a < 0.35f ? 0.0f : Mth.sin((a - 0.35f) / 0.65f * Mth.PI), k = Math.min(1.0f, up + hit);
+        h.reset(t);
+        h.look(s.yRot, s.xRot);
+        h.head.zRot += 0.07f * Mth.sin(t * 0.04f);     // 고개를 살짝 갸웃
+        Human.set(h.r, -0.72f, -0.08f, -0.5f, -0.85f + 0.02f * breath);   // 소매에 두 손을 모은다
+        Human.set(h.l, -0.72f, -0.08f, -0.5f, -0.8f + 0.02f * breath);
+        h.walk(step, s.walkAnimationSpeed, 1.5f, 0.0f);
+        h.l[0] = -0.72f;
+        h.twist += 0.04f * speed * Mth.sin(step * 0.55f);
+        if (a > 0.0f) {                                // 소매를 휘둘러 할퀸다
+            Human.set(h.r, Mth.lerp(k, h.r[0], -2.2f * up - 1.2f * hit), Mth.lerp(k, h.r[1], 0.7f * up - 0.4f * hit), Mth.lerp(k, h.r[2], 0.0f), Mth.lerp(k, h.r[3], -0.6f * up - 0.1f * hit));
+            h.lean += -0.08f * up + 0.22f * hit;
+            h.twist += 0.3f * up - 0.35f * hit;
+            h.headY -= 0.3f * up - 0.35f * hit;
         }
+        h.apply(t);
+        this.drape.apply(h, t, speed, 0.0f, step * 0.55f);
+    }
 
-        // 본모습: 네 발로 달리고, 꼬리 아홉이 부채처럼 하늘거린다
-        this.all.y = 0.0f;
-        this.fHead.yRot = s.yRot * Mth.DEG_TO_RAD;
-        this.fHead.xRot = s.xRot * Mth.DEG_TO_RAD + atk * 0.5f;
-        float run = Mth.cos(swing * 0.6662f) * 1.4f * speed;
-        this.fFrontRight.xRot = run;
-        this.fHindLeft.xRot = run;
-        this.fFrontLeft.xRot = -run;
-        this.fHindRight.xRot = -run;
-        this.fBody.xRot = -atk * 0.2f;
-        for (int i = 0; i < TAILS; i++) {
-            ModelPart t = this.tails[i];
-            float phase = age * 0.07f + i * 0.7f;
-            t.zRot = tailSpread(i) + Mth.sin(phase) * 0.05f;
-            t.xRot = -0.45f - Math.abs(i - (TAILS - 1) / 2.0f) * 0.04f + Mth.cos(phase * 0.8f) * 0.05f - speed * 0.25f;
+    private void trueForm(NightfolkRenderState s) {
+        Beast b = this.b;
+        float t = s.ageInTicks, breath = Mth.sin(t * 0.06f), speed = Math.min(1.0f, s.walkAnimationSpeed * 1.3f), step = s.walkAnimationPos;
+        b.reset();
+        b.idle(t);
+        b.look(s.yRot, s.xRot);
+        b.gait(step, s.walkAnimationSpeed, 3.4f, 2.4f);
+        if (s.hunting) {
+            b.crouch(0.6f, 1.2f);
+            b.open += 0.18f;
+            b.headX += 0.08f;
+        }
+        b.bite(s.attackTime);
+        b.apply(t);
+        float twitch = Mth.sin(t * 0.05f) > 0.95f ? Mth.sin(t * 1.6f) * 0.2f : 0.0f, spread = s.hunting ? 1.12f : 0.92f;
+        this.earR.zRot += twitch;
+        this.earL.zRot -= twitch * 0.6f;
+        for (int i = 0; i < 9; i++) {                  // 꼬리 아홉이 저마다 물결친다
+            float o = i - 4.0f, ph = t * 0.07f + i * 0.75f;
+            for (int j = 0; j < this.tails[i].length; j++) {
+                ModelPart q = this.tails[i][j];
+                if (j == 0) q.zRot *= spread;
+                q.zRot += Mth.sin(ph - j * 0.8f) * (0.04f + 0.035f * j);
+                q.xRot += Mth.cos(ph * 0.85f - j * 0.7f) * (0.03f + 0.03f * j) + (j == 0 ? -0.45f * speed : 0.09f + 0.12f * speed);
+                if (j > 0) q.zRot += o * 0.02f;
+            }
+            this.fire[i].yScale = 1.0f + 0.25f * Mth.sin(t * 0.6f + i * 1.7f);
         }
     }
 }

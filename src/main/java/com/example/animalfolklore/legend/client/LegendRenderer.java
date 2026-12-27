@@ -26,6 +26,12 @@ public class LegendRenderer<T extends Monster> extends MobRenderer<T, LegendRend
         this.scale = scale;
     }
 
+    /** 스스로 빛나는 부분을 덧그린다. */
+    public LegendRenderer<T> withGlow(String name) {
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, name));
+        return this;
+    }
+
     @Override
     public LegendRenderState createRenderState() {
         return new LegendRenderState();

@@ -19,13 +19,12 @@ import net.minecraft.util.Mth;
  * · 토콜로셰(큰 귀) · 칼루팔릭(긴 머리·등 주머니). UV는 tools/wfolk_gen.py 와 같아야 한다.
  */
 public class WHumanoidModel extends EntityModel<WfolkRenderState> {
-    public enum Kind { SUNAKAKE, KIKIMORA, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, JEOSEUNG, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
+    public enum Kind { SUNAKAKE, KIKIMORA, BROWNIE, LEPRECHAUN, SACI, KORPOKKUR, ALUX, TOKOLOSHE, DVERGR, MUSPEL, HEL_DEAD, DOKKAEBI, KRAMPUS, CURUPIRA, ASWANG, UTTURI, MINOTAUR, GANGLOT, GANGLATI, HRYMR, MODGUDR, HEL_DEMON, HEL_WARRIOR, HEL_GODDESS, ODIN, THOR, LOKI }
 
     public static ModelLayerLocation layer(Kind k) {
         return new ModelLayerLocation(AnimalFolklore.id(switch (k) {
             case SUNAKAKE -> "sunakake_baba";
             case MUSPEL -> "muspel_minion";
-            case JEOSEUNG -> "jeoseung_saja";
             case HEL_GODDESS -> "hel";
             case ODIN -> "odin";
             default -> k.name().toLowerCase(java.util.Locale.ROOT);
@@ -154,11 +153,6 @@ public class WHumanoidModel extends EntityModel<WfolkRenderState> {
                 PartDefinition sword = rArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(52, 32).addBox(-0.5f, -1, -0.5f, 1, 3, 1), PartPose.offsetAndRotation(-1, 10, -1, 1.2f, 0, 0));
                 sword.addOrReplaceChild("guard", CubeListBuilder.create().texOffs(46, 44).addBox(-1.5f, -1.5f, -1.5f, 3, 1, 3), PartPose.ZERO);
                 sword.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(46, 32).addBox(-0.5f, -11.5f, -1, 1, 10, 2), PartPose.ZERO);
-            }
-            case JEOSEUNG -> {
-                PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create().texOffs(0, 32).addBox(-6, 0, -6, 12, 1, 12), PartPose.offset(0, -8.5f, 0));
-                brim.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(48, 32).addBox(-2, -3, -2, 4, 3, 4), PartPose.ZERO);
-                body.addOrReplaceChild("robe", CubeListBuilder.create().texOffs(0, 48).addBox(-4.5f, 0, -2.5f, 9, 10, 5), PartPose.offset(0, 11, 0));
             }
             case MINOTAUR -> {
                 head.addOrReplaceChild("right_horn", CubeListBuilder.create().texOffs(0, 32).addBox(-6, -1, -1, 6, 2, 2), PartPose.offsetAndRotation(-3, -6, 0, 0, 0, 0.4f));

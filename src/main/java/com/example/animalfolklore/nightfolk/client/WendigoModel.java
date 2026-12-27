@@ -1,92 +1,67 @@
 package com.example.animalfolklore.nightfolk.client;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.client.geo.Human;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.WendigoGeo;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 웬디고 모델 (텍스처 64x64): 갈비뼈가 드러난 깡마른 키 큰 몸, 무릎까지 닿는 긴 팔과 손톱, 사슴 두개골 같은 머리에
- * 가지 친 뿔. 약간 앞으로 숙였다. 좌표계: Y=24 지면, 앞 -Z.
- */
+/** 웬디고 (2026-12-27 새 모델): 갈비뼈가 드러난 깡마른 몸, 사슴 두개골 머리와 여러 갈래의 큰 뿔, 어깨의 넝마 털가죽, 피 묻은 긴 손가락. 구부정하게 성큼성큼 걷는다. 모양은 tools/boss3d/early4.py. */
 public class WendigoModel extends EntityModel<NightfolkRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("wendigo"), "main");
-
-    private static final float LEAN = 0.25f;
-    private final ModelPart torso, head, rightArm, leftArm, rightLeg, leftLeg;
+    private final Human h;
+    private final ModelPart neck, jaw, rag, maneR, maneL;
 
     public WendigoModel(ModelPart root) {
         super(root);
-        this.torso = root.getChild("torso");
-        this.head = this.torso.getChild("head");
-        this.rightArm = this.torso.getChild("right_arm");
-        this.leftArm = this.torso.getChild("left_arm");
-        this.rightLeg = root.getChild("right_leg");
-        this.leftLeg = root.getChild("left_leg");
+        this.h = new Human(root, WendigoGeo.PATHS, null);
+        this.neck = p("neck");
+        this.jaw = p("jaw");
+        this.rag = p("rag0");
+        this.maneR = p("mane_r");
+        this.maneL = p("mane_l");
     }
 
-    private static void antler(PartDefinition head, String name, int side) {
-        boolean m = side > 0;
-        PartDefinition beam = head.addOrReplaceChild(name, CubeListBuilder.create().texOffs(48, 8).mirror(m).addBox(-0.5f, -8.0f, -0.5f, 1.0f, 8.0f, 1.0f),
-                PartPose.offsetAndRotation(2.2f * side, -5.5f, -1.0f, -0.25f, 0.0f, 0.45f * side));
-        beam.addOrReplaceChild(name + "_tine1", CubeListBuilder.create().texOffs(52, 8).addBox(-0.5f, -5.0f, -0.5f, 1.0f, 5.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, -3.0f, 0.0f, 0.0f, 0.0f, -0.8f * side));
-        beam.addOrReplaceChild(name + "_tine2", CubeListBuilder.create().texOffs(52, 8).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, -6.0f, 0.0f, -0.6f, 0.0f, 0.4f * side));
-        beam.addOrReplaceChild(name + "_tine3", CubeListBuilder.create().texOffs(52, 8).addBox(-0.5f, -4.0f, -0.5f, 1.0f, 4.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, -8.0f, 0.0f, 0.3f, 0.0f, -0.5f * side));
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), WendigoGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition torso = root.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f, -12.0f, -2.0f, 8.0f, 12.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, 8.0f, 0.0f, LEAN, 0.0f, 0.0f));
-        PartDefinition head = torso.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(24, 0).addBox(-3.0f, -6.0f, -4.0f, 6.0f, 6.0f, 6.0f)
-                        .texOffs(48, 0).addBox(-2.0f, -3.5f, -8.0f, 4.0f, 3.0f, 4.0f),
-                PartPose.offsetAndRotation(0.0f, -12.0f, -0.5f, -LEAN, 0.0f, 0.0f));
-        antler(head, "right_antler", -1);
-        antler(head, "left_antler", 1);
-        PartDefinition ra = torso.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(0, 16).addBox(-1.0f, -1.0f, -1.0f, 2.0f, 18.0f, 2.0f),
-                PartPose.offsetAndRotation(-5.0f, -11.0f, 0.0f, -LEAN, 0.0f, 0.08f));
-        ra.addOrReplaceChild("right_claws", CubeListBuilder.create().texOffs(20, 16).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 3.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, 17.0f, 0.0f, -0.4f, 0.0f, 0.0f));
-        PartDefinition la = torso.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-1.0f, -1.0f, -1.0f, 2.0f, 18.0f, 2.0f),
-                PartPose.offsetAndRotation(5.0f, -11.0f, 0.0f, -LEAN, 0.0f, -0.08f));
-        la.addOrReplaceChild("left_claws", CubeListBuilder.create().texOffs(20, 16).mirror().addBox(-1.0f, 0.0f, -1.0f, 2.0f, 3.0f, 1.0f),
-                PartPose.offsetAndRotation(0.0f, 17.0f, 0.0f, -0.4f, 0.0f, 0.0f));
-        root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(8, 16).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 16.0f, 3.0f),
-                PartPose.offset(-2.0f, 8.0f, 0.0f));
-        root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(8, 16).mirror().addBox(-1.5f, 0.0f, -1.5f, 3.0f, 16.0f, 3.0f),
-                PartPose.offset(2.0f, 8.0f, 0.0f));
-        return LayerDefinition.create(mesh, 64, 64);
+        return WendigoGeo.layer();
     }
 
     @Override
     public void setupAnim(NightfolkRenderState s) {
         super.setupAnim(s);
-        float swing = Mth.cos(s.walkAnimationPos * 0.6662f) * s.walkAnimationSpeed;
-        this.rightLeg.xRot = swing * 1.1f;
-        this.leftLeg.xRot = -swing * 1.1f;
-        this.rightArm.xRot = -LEAN - swing * 0.6f;
-        this.leftArm.xRot = -LEAN + swing * 0.6f;
-        this.head.yRot = s.yRot * Mth.DEG_TO_RAD;
-        this.head.xRot = -LEAN + s.xRot * Mth.DEG_TO_RAD;
-        this.head.zRot = Mth.sin(s.ageInTicks * 0.04f) * 0.08f;          // 고개를 기우뚱
-        if (s.hunting) {
-            this.rightArm.xRot -= 0.5f;
-            this.leftArm.xRot -= 0.5f;
-            this.torso.xRot = LEAN + 0.2f;
+        Human h = this.h;
+        float t = s.ageInTicks, breath = Mth.sin(t * 0.06f), speed = Math.min(1.0f, s.walkAnimationSpeed * 1.3f), step = s.walkAnimationPos;
+        float a = s.attackTime, up = a <= 0.0f ? 0.0f : a < 0.35f ? a / 0.35f : Math.max(0.0f, 1.0f - (a - 0.35f) / 0.2f), hit = a < 0.35f ? 0.0f : Mth.sin((a - 0.35f) / 0.65f * Mth.PI), k = Math.min(1.0f, up + hit);
+        float hunt = s.hunting ? 1.0f : 0.0f;
+        h.reset(t);
+        h.look(s.yRot, s.xRot);
+        h.lean += 0.42f + 0.22f * hunt + 0.02f * breath;
+        h.dy += 0.6f + 0.8f * hunt;
+        h.head.zRot += 0.14f * Mth.sin(t * 0.04f);     // 고개를 기우뚱
+        Human.set(h.r, -0.55f - 0.5f * hunt + 0.04f * breath, 0.16f + 0.12f * hunt, 0.0f, -0.35f);
+        Human.set(h.l, -0.4f - 0.45f * hunt - 0.04f * breath, 0.16f + 0.12f * hunt, 0.0f, -0.4f);
+        h.walk(step * 0.75f, s.walkAnimationSpeed, 4.6f, 0.7f);
+        if (a > 0.0f) {                                // 긴 팔로 크게 할퀸다
+            Human.set(h.r, Mth.lerp(k, h.r[0], -2.7f * up - 1.3f * hit), Mth.lerp(k, h.r[1], 0.8f * up - 0.4f * hit), 0.0f, Mth.lerp(k, h.r[3], -0.7f * up - 0.1f * hit));
+            Human.set(h.l, Mth.lerp(k, h.l[0], -1.6f * up - 1.4f * hit), Mth.lerp(k, h.l[1], 0.5f * up - 0.2f * hit), 0.0f, h.l[3]);
+            h.lean += -0.25f * up + 0.25f * hit;
+            h.headX -= 0.2f * hit;
+            h.twist += 0.35f * up - 0.4f * hit;
+            h.headY -= 0.35f * up - 0.4f * hit;
         }
-        float a = Mth.sin(s.attackTime * Mth.PI);
-        this.rightArm.xRot -= a * 1.6f;
-        this.leftArm.xRot -= a * 0.9f;
+        h.apply(t);
+        this.neck.xRot += 0.04f * breath + 0.12f * hunt;
+        this.jaw.xRot += 0.04f + 0.03f * breath + 0.14f * hunt + 0.35f * k;
+        Human.sway(this.rag, t, 0.4f, 0.08f, -h.lean * 0.3f + 0.3f * speed);
+        Human.sway(this.maneR, t, 0.0f, 0.03f, -h.lean * 0.5f);
+        Human.sway(this.maneL, t, 1.2f, 0.03f, -h.lean * 0.5f);
     }
 }

@@ -28,7 +28,7 @@ public final class LegendClient {
         event.registerEntityRenderer(LegendRegistry.ANANSI.get(), ctx -> new LegendRenderer<>(ctx, new AnansiModel(ctx.bakeLayer(AnansiModel.LAYER)), "anansi", 0.9f, 1.5f));
         event.registerEntityRenderer(LegendRegistry.KELPIE.get(), ctx -> new LegendRenderer<>(ctx, new KelpieModel(ctx.bakeLayer(KelpieModel.LAYER)), "kelpie", 0.8f, 1.0f));
         event.registerEntityRenderer(LegendRegistry.TROLL.get(), ctx -> new LegendRenderer<>(ctx, new TrollModel(ctx.bakeLayer(TrollModel.LAYER)), "troll", 1.0f, 1.6f));
-        event.registerEntityRenderer(LegendRegistry.WEREWOLF.get(), ctx -> new LegendRenderer<>(ctx, new WerewolfModel(ctx.bakeLayer(WerewolfModel.LAYER)), "werewolf", 0.6f, 1.15f));
+        event.registerEntityRenderer(LegendRegistry.WEREWOLF.get(), ctx -> new LegendRenderer<com.example.animalfolklore.legend.WerewolfEntity>(ctx, new WerewolfModel(ctx.bakeLayer(WerewolfModel.LAYER)), "werewolf", 0.6f, 1.25f).withGlow("werewolf"));
         event.registerEntityRenderer(LegendRegistry.NINGEN.get(), ctx -> new LegendRenderer<>(ctx, new NingenModel(ctx.bakeLayer(NingenModel.LAYER)), "ningen", 1.2f, 2.5f));
         event.registerEntityRenderer(LegendRegistry.TROLL_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.2f, false));
         event.registerEntityRenderer(LegendRegistry.ANANSI_WEB.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.2f, false));

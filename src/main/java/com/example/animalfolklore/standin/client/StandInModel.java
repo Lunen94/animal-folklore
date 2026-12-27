@@ -1,4 +1,6 @@
-package com.example.animalfolklore.kfolk.client;
+package com.example.animalfolklore.standin.client;
+
+import com.example.animalfolklore.kfolk.client.KfolkRenderState;
 
 import com.example.animalfolklore.AnimalFolklore;
 import net.minecraft.client.model.EntityModel;
@@ -11,22 +13,14 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 사람꼴 귀신 넷 (텍스처 64x64, 좌표계 Y=24 지면, 앞 -Z):
- * 손각시(흰 소복 저고리·치마, 긴 머리 뒤로 땋은 머리에 붉은 댕기, 발 없이 떠다님) · 몽달귀신(흰 바지저고리, 총각 댕기머리)
- * · 객귀(헤진 옷, 삿갓, 허리춤의 바가지) · 아귀(바늘 같은 목, 앙상한 팔다리, 불룩한 배).
- * UV는 tools/kfolk_gen.py 와 같아야 한다.
- */
-public class KHumanoidModel extends EntityModel<KfolkRenderState> {
-    public static final ModelLayerLocation SON_GAKSI = new ModelLayerLocation(AnimalFolklore.id("son_gaksi"), "main");
-    public static final ModelLayerLocation MONGDAL = new ModelLayerLocation(AnimalFolklore.id("mongdal_ghost"), "main");
-    public static final ModelLayerLocation GAEKGWI = new ModelLayerLocation(AnimalFolklore.id("gaekgwi"), "main");
-    public static final ModelLayerLocation AGWI = new ModelLayerLocation(AnimalFolklore.id("agwi"), "main");
+/** 대역(허수아비) 모델 (텍스처 64x64): 사람꼴에 땋은 머리. 옛 몽달귀신 모델을 그대로 쓴다. */
+public class StandInModel extends EntityModel<KfolkRenderState> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("stand_in"), "main");
 
     private final ModelPart head, body, rightArm, leftArm, rightLeg, leftLeg;
     private final boolean floating, clawing;
 
-    public KHumanoidModel(ModelPart root, boolean floating, boolean clawing) {
+    public StandInModel(ModelPart root, boolean floating, boolean clawing) {
         super(root);
         this.head = root.getChild("head");
         this.body = root.getChild("body");
@@ -60,45 +54,10 @@ public class KHumanoidModel extends EntityModel<KfolkRenderState> {
                 PartPose.offset(0, length - 1.0f, 1.0f));
     }
 
-    public static LayerDefinition sonGaksi() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = base(mesh, false);
-        PartDefinition head = root.getChild("head");
-        head.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(34, 32).addBox(-4.0f, 0.0f, 0.0f, 8.0f, 16.0f, 1.0f), PartPose.offset(0, -8.0f, 4.0f));
-        braid(head, 10.0f);
-        root.getChild("body").addOrReplaceChild("skirt", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, 0.0f, -3.5f, 10.0f, 14.0f, 7.0f), PartPose.offset(0, 6.0f, 0));
-        return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    public static LayerDefinition mongdal() {
+    public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = base(mesh, true);
         braid(root.getChild("head"), 12.0f);
-        return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    public static LayerDefinition gaekgwi() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = base(mesh, true);
-        PartDefinition head = root.getChild("head");
-        PartDefinition hat = head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(0, 40).addBox(-5.5f, 0.0f, -5.5f, 11.0f, 1.0f, 11.0f), PartPose.offset(0, -8.5f, 0));
-        hat.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(44, 40).addBox(-2.5f, -2.0f, -2.5f, 5.0f, 2.0f, 5.0f), PartPose.ZERO);
-        root.getChild("body").addOrReplaceChild("gourd", CubeListBuilder.create().texOffs(34, 32).addBox(-1.5f, 0.0f, -1.5f, 3.0f, 4.0f, 3.0f),
-                PartPose.offsetAndRotation(4.5f, 9.0f, -1.0f, 0, 0, -0.2f));
-        return LayerDefinition.create(mesh, 64, 64);
-    }
-
-    public static LayerDefinition agwi() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0f, -6.0f, -3.0f, 6.0f, 6.0f, 6.0f), PartPose.offset(0, 0, -1.0f));
-        head.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(24, 0).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 4.0f, 2.0f), PartPose.ZERO);
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-3.0f, 0.0f, -2.0f, 6.0f, 5.0f, 4.0f), PartPose.offset(0, 4.0f, 0));
-        body.addOrReplaceChild("belly", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0f, 0.0f, -5.5f, 10.0f, 9.0f, 9.0f), PartPose.offset(0, 4.0f, 0));
-        root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0f, -1.0f, -1.0f, 2.0f, 14.0f, 2.0f), PartPose.offset(-4.0f, 5.0f, 0));
-        root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0f, -1.0f, -1.0f, 2.0f, 14.0f, 2.0f), PartPose.offset(4.0f, 5.0f, 0));
-        root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-1.0f, 0.0f, -1.0f, 2.0f, 11.0f, 2.0f), PartPose.offset(-2.0f, 13.0f, 0));
-        root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-1.0f, 0.0f, -1.0f, 2.0f, 11.0f, 2.0f), PartPose.offset(2.0f, 13.0f, 0));
         return LayerDefinition.create(mesh, 64, 64);
     }
 

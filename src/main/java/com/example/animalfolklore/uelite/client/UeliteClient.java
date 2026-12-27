@@ -20,6 +20,7 @@ public final class UeliteClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(SajaModel.LAYER, SajaModel::createBodyLayer);
         event.registerLayerDefinition(BigDogModel.layer("amarok"), AmarokModel::createBodyLayer);   // 얼굴 문양을 그린 거대한 늑대
         event.registerLayerDefinition(BigDogModel.layer("garm"), GarmModel::createBodyLayer);   // 가름은 홀쭉한 늑대 모델
     }
@@ -27,7 +28,7 @@ public final class UeliteClient {
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(UeliteRegistry.UTTURI.get(), UtturiRenderer::new);
-        event.registerEntityRenderer(UeliteRegistry.JEOSEUNG.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.JEOSEUNG)), Kind.JEOSEUNG), "jeoseung_saja", 0.5f, 1.05f, false));
+        event.registerEntityRenderer(UeliteRegistry.JEOSEUNG.get(), ctx -> new EliteRenderer<com.example.animalfolklore.uelite.JeoseungSajaEntity>(ctx, new SajaModel(ctx.bakeLayer(SajaModel.LAYER)), "jeoseung_saja", 0.5f, 1.0f, false).withGlow("jeoseung_saja"));
         event.registerEntityRenderer(UeliteRegistry.MINOTAUR.get(), ctx -> new EliteRenderer<>(ctx, new WHumanoidModel(ctx.bakeLayer(WHumanoidModel.layer(Kind.MINOTAUR)), Kind.MINOTAUR), "minotaur", 0.5f, 1.45f, false));
         event.registerEntityRenderer(UeliteRegistry.BAEKDAEK.get(), ctx -> new EliteRenderer<>(ctx, new QuadBeastModel(ctx.bakeLayer(QuadBeastModel.YONGMA), false), "baekdaek", 0.8f, 1.1f, false));
         event.registerEntityRenderer(UeliteRegistry.DEATH_WORM.get(), ctx -> new KfolkRenderer<>(ctx, new SerpentModel(ctx.bakeLayer(SerpentModel.LAYER)), "olgoi_khorkhoi", 0.7f));
