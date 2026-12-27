@@ -106,7 +106,7 @@ def eodukshini():
                 n = noise((F.x + F.z) * 1.3 + 3, F.x * 0, F.x * 0, s + 4); lo = (1 - F.v) * F.H / K; hi = F.v * F.H / K
                 if rag: F.a = np.where(lo < rag * (.15 + .85 * n), 0, F.a)
                 if up: F.a = np.where(hi < up * (.3 + .7 * n), 0, F.a)
-            elif (F.name == "bottom" and rag) or (F.name == "top" and up): F.a = np.zeros_like(F.u)
+            elif rag or up: F.a = np.zeros_like(F.u)
             return c
         return f
     def face(F):

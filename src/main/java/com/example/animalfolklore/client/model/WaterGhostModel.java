@@ -60,8 +60,8 @@ public class WaterGhostModel extends EntityModel<WaterGhostRenderState> {
         h.tz[1] = 0.4f + 0.8f * speed;
         h.roll += 0.04f * Mth.sin(t * 0.05f);
         if (s.clinging) {                              // 껴안듯 두 팔로 감싼다
-            Human.set(h.r, -1.55f, -0.25f, -0.35f, -0.55f + 0.04f * Mth.sin(t * 0.9f));
-            Human.set(h.l, -1.55f, -0.25f, -0.35f, -0.55f - 0.04f * Mth.sin(t * 0.9f));
+            Human.set(h.r, -1.3f, -0.25f, -0.35f, -0.55f + 0.04f * Mth.sin(t * 0.9f));
+            Human.set(h.l, -1.3f, -0.25f, -0.35f, -0.55f - 0.04f * Mth.sin(t * 0.9f));
             h.lean += 0.25f;
             h.headX += 0.15f;
         } else if (s.chasing) {                        // 두 팔을 뻗고 손끝이 떨린다

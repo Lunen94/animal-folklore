@@ -65,7 +65,7 @@ public class EodukshiniModel extends EntityModel<EodukshiniRenderState> {
             h.lean += -0.2f * up + 0.35f * hit;
             h.headX -= 0.2f * hit;
         }
-        h.capeLift += 0.12f + 0.4f * speed;
+        h.capeLift += 0.1f + 0.2f * speed;
         h.apply(t);
         for (int i = 0; i < this.wisp.length; i++) {   // 피어오르는 어둠
             this.wisp[i].yScale = 1.0f + 0.22f * Mth.sin(t * 0.11f + i * 1.9f) + (s.aggressive ? 0.25f : 0.0f);
