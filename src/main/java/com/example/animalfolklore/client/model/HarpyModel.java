@@ -87,7 +87,7 @@ public class HarpyModel extends EntityModel<HarpyRenderState> {
             }
             float sway = Mth.sin(t * 0.1f + i * 2.0f) * 0.06f;
             this.leg[i].xRot += (dive ? -1.9f : gust ? -0.5f : 0.35f) - pitch * 0.6f + sway;   // 덮칠 때 발톱을 앞으로
-            this.shank[i].xRot += dive ? 0.35f : gust ? 0.7f : 0.45f + sway;
+            this.shank[i].xRot += dive ? 0.0f : gust ? 0.7f : 0.45f + sway;
             this.foot[i].xRot += dive ? -0.5f : -0.1f;
             Human.sway(this.lock[i], t, i * 1.3f, 0.04f, dive ? 0.5f : 0.05f * lag);
         }

@@ -24,7 +24,7 @@ public class DokkaebiFireModel extends EntityModel<DokkaebiFireRenderState> {
         this.lick = chain("lick");
         this.lap = chain("lap");
         this.spark = chain("spark");
-        this.horn = pair("hornf_");
+        this.horn = pair("flare_");
     }
 
     private ModelPart p(String name) {

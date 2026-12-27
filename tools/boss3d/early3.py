@@ -167,7 +167,7 @@ def dokkaebi_fire():
         def f(F): c = g(F); yb = (1 - F.v) * F.H / K; lo = 3.4 * np.abs(F.u - .5) * 2 + 1.6 * noise((F.x + F.z) * 1.2, F.x * 0, F.x * 0, s + 50); F.a = np.where(yb < lo, 0, F.a) if F.side else F.a; return mix(D, c, np.clip(yb / 5, .35, 1))
         return f
     m.add("core", None, (0, 12, 0), (0, 0, 0), (-4, -3.7, -4.6, 8, 7.4, 9.2, core), (-4.9, -3, -3.4, 9.8, 6, 6.8, core), (-3.2, -4.9, -3.3, 6.4, 9.8, 6.6, core), (-1.9, 4.6, -1.8, 3.8, 1.5, 3.6, core), (-.9, 5.8, -.9, 1.8, 1.5, 1.8, ember((D, D, M_), 5)))
-    for s, n in ((-1, "r"), (1, "l")): m.add("hornf_" + n, "core", (s * 2.6, -4, -3), (.1, 0, s * .4), (-1.1, -4.4, 0, 2.2, 5.4, 0, flame(M_, H, W, 6 + s)), (0, -4.4, -1.1, 0, 5.4, 2.2, flame(M_, H, W, 8 + s)))
+    for s, n in ((-1, "r"), (1, "l")): m.add("flare_" + n, "core", (s * 2.6, -4, -3), (.1, 0, s * .4), (-1.1, -4.4, 0, 2.2, 5.4, 0, flame(M_, H, W, 6 + s)), (0, -4.4, -1.1, 0, 5.4, 2.2, flame(M_, H, W, 8 + s)))
     # 겉불꽃: 얼굴은 비워 두고 옆·뒤를 감싼다
     m.add("shell", None, (0, 12, 0), (0, 0, 0))
     for i in range(7): a = math.pi + (i - 3) * .62; m.add("lick%d" % i, "shell", (-math.sin(a) * 5.3, 5.6, -math.cos(a) * 5.3), (0, a, 0), (-3.2, -15 + 1.5 * abs(i - 3), 0, 6.4, 16 - 1.5 * abs(i - 3), 0, lick(12 + i)))

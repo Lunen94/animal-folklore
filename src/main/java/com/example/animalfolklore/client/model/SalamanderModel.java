@@ -75,7 +75,7 @@ public class SalamanderModel extends EntityModel<SalamanderRenderState> {
             this.foot[i].zRot += side * lift * 0.4f;
         }
         for (int i = 0; i < this.tail.length; i++) {
-            this.tail[i].yRot += -w * (0.7f + 0.15f * i) + (0.05f + 0.03f * i) * Mth.sin(t * 0.08f - i * 0.8f);
+            this.tail[i].yRot += -w * (0.35f + 0.08f * i) + (0.05f + 0.03f * i) * Mth.sin(t * 0.08f - i * 0.8f);
             this.tail[i].xRot += i == 0 ? -0.05f : 0.02f + 0.02f * Mth.sin(t * 0.06f - i * 0.6f);
         }
         float big = 1.0f + 0.4f * spit;

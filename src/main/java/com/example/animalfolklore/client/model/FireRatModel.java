@@ -68,7 +68,7 @@ public class FireRatModel extends EntityModel<FireRatRenderState> {
         float flick = 0.13f * Mth.sin(t * 0.9f);
         this.flame.xScale = this.flame.zScale = big * (1.0f + flick);
         this.flame.yScale = big * (1.0f - flick);
-        this.flame.xRot -= 0.35f + 0.3f * run;                            // 불꽃은 위를 향한다
+        this.flame.xRot -= 0.65f + 0.75f * run;                            // 불꽃은 위를 향한다
         float twitch = Mth.sin(t * 0.09f) > 0.94f ? Mth.sin(t * 1.5f) * 0.2f : 0.0f;
         this.ear[0].zRot += twitch;
         this.ear[1].zRot -= twitch * 0.6f;
