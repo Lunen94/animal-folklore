@@ -33,15 +33,15 @@ public final class Drape {
 
     /** Human.apply 다음에 부른다. speed = 걷는 정도 0~1, wind = 공중·바람에 날리는 정도 0~1, step = 걸음 위상. */
     public void apply(Human h, float t, float speed, float wind, float step) {
-        float hang = -h.headX * 0.75f, flow = 0.28f * speed + 0.35f * wind, amp = 0.025f + 0.05f * wind, s = Mth.sin(step) * speed;
-        chain(this.hair, t, 0.0f, amp, Math.max(hang, -0.5f) * 0.6f + flow, 0.08f * flow);
-        chain(this.braid, t, 0.6f, amp, Math.max(hang, -0.5f) * 0.6f + flow * 1.1f, 0.08f * flow);
+        float hang = -h.headX * 0.75f, back = Math.max(-0.7f, -(h.headX + 0.2f * h.lean) * 0.85f), flow = 0.15f * speed + 0.12f * wind, amp = 0.025f + 0.05f * wind, s = Mth.sin(step) * speed;
+        chain(this.hair, t, 0.0f, amp, back + flow, 0.35f * flow);
+        chain(this.braid, t, 0.6f, amp, back + flow * 1.1f, 0.35f * flow);
         chain(this.lockR, t, 0.3f, amp, Math.min(0.0f, hang) * 0.8f, 0.0f);
         chain(this.lockL, t, 1.5f, amp, Math.min(0.0f, hang) * 0.8f, 0.0f);
         chain(this.sideR, t, 0.8f, amp, hang * 0.8f + flow * 0.4f, 0.05f * flow);
         chain(this.sideL, t, 2.1f, amp, hang * 0.8f + flow * 0.4f, 0.05f * flow);
         chain(this.front, t, 0.0f, 0.02f + amp * 0.4f, 0.04f * speed - 0.1f * Math.max(0.0f, s), 0.15f * speed + 0.15f * wind);
-        chain(this.back, t, 1.1f, 0.02f + amp * 0.4f, 0.16f * speed + 0.1f * Math.max(0.0f, -s) + 0.08f * wind, 0.15f * speed + 0.15f * wind);
+        chain(this.back, t, 1.1f, 0.02f + amp * 0.4f, 0.08f * speed + 0.08f * Math.max(0.0f, -s) + 0.08f * wind, 0.15f * speed + 0.15f * wind);
         for (int i = 0; i < this.hemR.length; i++) {
             this.hemR[i].zRot += 0.02f * Mth.sin(t * 0.07f - i) + 0.04f * wind;
             this.hemL[i].zRot -= 0.02f * Mth.sin(t * 0.07f + 1.0f - i) + 0.04f * wind;

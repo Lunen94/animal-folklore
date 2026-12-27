@@ -17,9 +17,9 @@ public final class JeoseungSajaGeo {
     public static LayerDefinition layer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        PartDefinition p0 = root.addOrReplaceChild("hips", CubeListBuilder.create().texOffs(180, 16).addBox(-3.7f, -1.6f, -2.1f, 7.4f, 3.0f, 4.2f),
+        PartDefinition p0 = root.addOrReplaceChild("hips", CubeListBuilder.create().texOffs(181, 16).addBox(-3.7f, -1.6f, -2.1f, 7.4f, 3.0f, 4.2f),
                 PartPose.offset(0.0f, 12.0f, 0.0f));
-        PartDefinition p1 = p0.addOrReplaceChild("waist", CubeListBuilder.create().texOffs(75, 16).addBox(-3.6f, -4.2f, -1.95f, 7.2f, 4.8f, 3.9f).texOffs(124, 26).addBox(-3.9f, -4.7f, -2.25f, 7.8f, 1.3f, 4.5f),
+        PartDefinition p1 = p0.addOrReplaceChild("waist", CubeListBuilder.create().texOffs(76, 16).addBox(-3.6f, -4.2f, -1.95f, 7.2f, 4.8f, 3.9f).texOffs(124, 26).addBox(-3.9f, -4.7f, -2.25f, 7.8f, 1.3f, 4.5f),
                 PartPose.offset(0.0f, -1.0f, 0.0f));
         PartDefinition p2 = p1.addOrReplaceChild("chest", CubeListBuilder.create().texOffs(147, 0).addBox(-4.1f, -6.0f, -2.15f, 8.2f, 6.4f, 4.3f),
                 PartPose.offset(0.0f, -3.8f, 0.0f));
@@ -33,10 +33,10 @@ public final class JeoseungSajaGeo {
                 PartPose.offset(0.0f, 4.8f, 0.0f));
         PartDefinition p7 = p2.addOrReplaceChild("head", CubeListBuilder.create().texOffs(78, 34).addBox(-1.3f, -0.8f, -1.2f, 2.6f, 2.0f, 2.4f).texOffs(61, 0).addBox(-3.5f, -8.0f, -3.3f, 7.0f, 8.0f, 6.6f),
                 PartPose.offset(0.0f, -5.8f, -0.4f));
-        p7.addOrReplaceChild("scalp", CubeListBuilder.create().texOffs(98, 16).addBox(-3.7f, 0.8f, -0.4f, 7.4f, 4.6f, 4.0f),
+        p7.addOrReplaceChild("scalp", CubeListBuilder.create().texOffs(99, 16).addBox(-3.7f, 0.8f, -0.4f, 7.4f, 4.6f, 4.0f),
                 PartPose.offset(0.0f, -8.0f, 0.0f));
-        PartDefinition p9 = p7.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(0, 0).addBox(-7.6f, -0.2f, -7.6f, 15.2f, 0.35f, 15.2f).texOffs(0, 16).addBox(-2.9f, -4.2f, -2.9f, 5.8f, 4.2f, 5.8f).texOffs(155, 16).addBox(-3.1f, -1.2f, -3.1f, 6.2f, 1.0f, 6.2f).texOffs(170, 26).addBox(-2.5f, -4.7f, -2.5f, 5.0f, 0.7f, 5.0f).texOffs(46, 16).addBox(-3.65f, -0.1f, -3.6f, 7.3f, 1.1f, 7.2f),
-                PartPose.offsetAndRotation(0.0f, -7.0f, 0.0f, -0.05f, 0.0f, 0.0f));
+        PartDefinition p9 = p7.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(0, 0).addBox(-7.6f, -0.2f, -7.6f, 15.2f, 0.35f, 15.2f).texOffs(0, 16).addBox(-2.9f, -4.2f, -2.9f, 5.8f, 4.2f, 5.8f).texOffs(156, 16).addBox(-3.1f, -1.2f, -3.1f, 6.2f, 1.0f, 6.2f).texOffs(170, 26).addBox(-2.5f, -4.7f, -2.5f, 5.0f, 0.7f, 5.0f).texOffs(46, 16).addBox(-3.7f, -0.15f, -3.6f, 7.4f, 1.7f, 7.3f),
+                PartPose.offsetAndRotation(0.0f, -7.9f, 0.0f, -0.05f, 0.0f, 0.0f));
         PartDefinition p10 = p9.addOrReplaceChild("beadr0", CubeListBuilder.create().texOffs(49, 26).addBox(-0.3f, 0.0f, -0.3f, 0.6f, 7.4f, 0.6f),
                 PartPose.offsetAndRotation(-3.95f, 0.0f, -2.4f, 0.0f, 0.0f, -0.06f));
         p10.addOrReplaceChild("beadr1", CubeListBuilder.create().texOffs(52, 26).addBox(-0.3f, 0.0f, -0.3f, 0.6f, 6.6f, 0.6f),
@@ -45,11 +45,11 @@ public final class JeoseungSajaGeo {
                 PartPose.offsetAndRotation(3.95f, 0.0f, -2.4f, 0.0f, 0.0f, 0.06f));
         p12.addOrReplaceChild("beadl1", CubeListBuilder.create().texOffs(58, 26).addBox(-0.3f, 0.0f, -0.3f, 0.6f, 6.6f, 0.6f),
                 PartPose.offsetAndRotation(0.0f, 7.2f, 0.0f, 0.0f, 0.0f, 0.16f));
-        PartDefinition p14 = p0.addOrReplaceChild("skirtf0", CubeListBuilder.create().texOffs(204, 16).addBox(-4.2f, 0.0f, -0.4f, 8.4f, 6.4f, 0.9f),
+        PartDefinition p14 = p0.addOrReplaceChild("skirtf0", CubeListBuilder.create().texOffs(205, 16).addBox(-4.2f, 0.0f, -0.4f, 8.4f, 6.4f, 0.9f),
                 PartPose.offsetAndRotation(0.0f, -0.8f, -2.5f, -0.078f, 0.0f, 0.0f));
         p14.addOrReplaceChild("skirtf1", CubeListBuilder.create().texOffs(61, 26).addBox(-4.7f, 0.0f, -0.4f, 9.4f, 5.6f, 0.9f),
                 PartPose.offset(0.0f, 6.2f, 0.0f));
-        PartDefinition p16 = p0.addOrReplaceChild("skirtb0", CubeListBuilder.create().texOffs(223, 16).addBox(-4.2f, 0.0f, -0.4f, 8.4f, 6.4f, 0.9f),
+        PartDefinition p16 = p0.addOrReplaceChild("skirtb0", CubeListBuilder.create().texOffs(224, 16).addBox(-4.2f, 0.0f, -0.4f, 8.4f, 6.4f, 0.9f),
                 PartPose.offsetAndRotation(0.0f, -0.8f, 2.5f, 0.13f, 0.0f, 0.0f));
         p16.addOrReplaceChild("skirtb1", CubeListBuilder.create().texOffs(82, 26).addBox(-4.7f, 0.0f, -0.4f, 9.4f, 5.6f, 0.9f),
                 PartPose.offset(0.0f, 6.2f, 0.0f));
@@ -79,7 +79,7 @@ public final class JeoseungSajaGeo {
                 PartPose.offset(0.0f, 4.6f, 0.0f));
         PartDefinition p30 = p2.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(172, 0).addBox(-1.8f, -1.3f, -1.9f, 3.6f, 6.6f, 3.8f),
                 PartPose.offset(-4.9f, -4.8f, 0.0f));
-        PartDefinition p31 = p30.addOrReplaceChild("right_fore", CubeListBuilder.create().texOffs(35, 26).addBox(-0.8f, 0.0f, -0.85f, 1.6f, 6.0f, 1.7f).texOffs(121, 16).addBox(-2.05f, -0.5f, -2.1f, 4.1f, 4.4f, 4.2f).texOffs(0, 34).addBox(-2.2f, 3.1f, -2.25f, 4.4f, 1.4f, 4.5f),
+        PartDefinition p31 = p30.addOrReplaceChild("right_fore", CubeListBuilder.create().texOffs(35, 26).addBox(-0.8f, 0.0f, -0.85f, 1.6f, 6.0f, 1.7f).texOffs(122, 16).addBox(-2.05f, -0.5f, -2.1f, 4.1f, 4.4f, 4.2f).texOffs(0, 34).addBox(-2.2f, 3.1f, -2.25f, 4.4f, 1.4f, 4.5f),
                 PartPose.offset(0.0f, 4.9f, 0.0f));
         p31.addOrReplaceChild("sleeve_r", CubeListBuilder.create().texOffs(187, 0).addBox(-2.0f, 0.0f, -0.9f, 4.0f, 7.0f, 3.48f),
                 PartPose.offset(0.0f, 2.7f, 0.5f));
@@ -103,7 +103,7 @@ public final class JeoseungSajaGeo {
                 PartPose.offsetAndRotation(0.0f, 1.5f, 0.0f, 0.0f, 0.0f, -0.12f));
         PartDefinition p42 = p2.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(202, 0).addBox(-1.8f, -1.3f, -1.9f, 3.6f, 6.6f, 3.8f),
                 PartPose.offset(4.9f, -4.8f, 0.0f));
-        PartDefinition p43 = p42.addOrReplaceChild("left_fore", CubeListBuilder.create().texOffs(42, 26).addBox(-0.8f, 0.0f, -0.85f, 1.6f, 6.0f, 1.7f).texOffs(138, 16).addBox(-2.05f, -0.5f, -2.1f, 4.1f, 4.4f, 4.2f).texOffs(18, 34).addBox(-2.2f, 3.1f, -2.25f, 4.4f, 1.4f, 4.5f),
+        PartDefinition p43 = p42.addOrReplaceChild("left_fore", CubeListBuilder.create().texOffs(42, 26).addBox(-0.8f, 0.0f, -0.85f, 1.6f, 6.0f, 1.7f).texOffs(139, 16).addBox(-2.05f, -0.5f, -2.1f, 4.1f, 4.4f, 4.2f).texOffs(18, 34).addBox(-2.2f, 3.1f, -2.25f, 4.4f, 1.4f, 4.5f),
                 PartPose.offset(0.0f, 4.9f, 0.0f));
         p43.addOrReplaceChild("sleeve_l", CubeListBuilder.create().texOffs(217, 0).addBox(-2.0f, 0.0f, -0.9f, 4.0f, 7.0f, 3.48f),
                 PartPose.offset(0.0f, 2.7f, 0.5f));
