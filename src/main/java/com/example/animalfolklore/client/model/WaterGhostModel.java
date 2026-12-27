@@ -2,106 +2,97 @@ package com.example.animalfolklore.client.model;
 
 import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.client.renderer.WaterGhostRenderState;
+import com.example.animalfolklore.client.geo.Human;
+import com.example.animalfolklore.client.geo.Parts;
+import com.example.animalfolklore.client.geo.WaterGhostGeo;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/**
- * 물귀신 모델 (텍스처 128x64).
- * 흰 소복(발끝까지 덮는 치마, 긴 소매), 등과 얼굴 앞으로 늘어진 젖은 검은 머리. 다리는 치마에 가려 보이지 않는다.
- * 좌표계: Y가 아래로 증가하고 Y=24가 지면, 앞쪽은 -Z.
- */
+/** 물귀신 (2026-12-27 새 모델): 물에 젖어 얼룩진 소복과 풀어진 치맛자락, 얼굴을 덮고 가슴까지 흘러내린 검은 머리와 물풀, 그 사이로 보이는 흰 눈. 걷지 않고 미끄러지듯 다가온다. 모양은 tools/boss3d/early2.py. */
 public class WaterGhostModel extends EntityModel<WaterGhostRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(AnimalFolklore.id("water_ghost"), "main");
-
-    private final ModelPart head;
-    private final ModelPart hairBack;
-    private final ModelPart skirt;
-    private final ModelPart rightArm;
-    private final ModelPart leftArm;
+    private final Human h;
+    private final ModelPart lockR, lockL, lowR, lowL, sideR, sideL, strand, sleeveR, sleeveL, hemR, hemL;
+    private final ModelPart[] hair, front, back, ribbon;
 
     public WaterGhostModel(ModelPart root) {
         super(root);
-        this.head = root.getChild("head");
-        this.hairBack = this.head.getChild("hair_back");
-        this.skirt = root.getChild("skirt");
-        this.rightArm = root.getChild("right_arm");
-        this.leftArm = root.getChild("left_arm");
+        this.h = new Human(root, WaterGhostGeo.PATHS, null);
+        this.lockR = p("lock0_r");
+        this.lockL = p("lock0_l");
+        this.lowR = p("lock1_r");
+        this.lowL = p("lock1_l");
+        this.sideR = p("side0_r");
+        this.sideL = p("side0_l");
+        this.strand = p("strand");
+        this.sleeveR = p("sleeve_r");
+        this.sleeveL = p("sleeve_l");
+        this.hemR = p("skirts0_r");
+        this.hemL = p("skirts0_l");
+        this.hair = Parts.chain(root, WaterGhostGeo.PATHS, "hairb");
+        this.front = Parts.chain(root, WaterGhostGeo.PATHS, "skirtf");
+        this.back = Parts.chain(root, WaterGhostGeo.PATHS, "skirtb");
+        this.ribbon = Parts.chain(root, WaterGhostGeo.PATHS, "rib");
+    }
+
+    private ModelPart p(String name) {
+        return Parts.find(this.root(), WaterGhostGeo.PATHS, name);
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-
-        PartDefinition head = root.addOrReplaceChild("head",
-                CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f)
-                        .texOffs(0, 16).addBox(-4.5f, -8.5f, -4.5f, 9.0f, 9.0f, 9.0f)       // 머리카락 (얼굴 앞은 비어 있다)
-                        .texOffs(32, 0).addBox(-4.5f, -8.0f, -4.7f, 9.0f, 12.0f, 0.0f),     // 얼굴 앞으로 늘어진 머리채
-                PartPose.ZERO);
-        head.addOrReplaceChild("hair_back",
-                CubeListBuilder.create().texOffs(36, 16).addBox(-4.5f, 0.0f, 0.0f, 9.0f, 14.0f, 1.0f),
-                PartPose.offset(0.0f, 0.0f, 3.6f));
-
-        root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 34).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f),
-                PartPose.ZERO);
-        root.addOrReplaceChild("skirt",
-                CubeListBuilder.create().texOffs(24, 34).addBox(-5.0f, 0.0f, -3.0f, 10.0f, 12.0f, 6.0f),
-                PartPose.offset(0.0f, 12.0f, 0.0f));
-
-        root.addOrReplaceChild("right_arm",
-                CubeListBuilder.create()
-                        .texOffs(56, 16).addBox(-2.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f)
-                        .texOffs(72, 16).addBox(-1.5f, 10.0f, -1.5f, 3.0f, 3.0f, 3.0f),   // 창백한 손
-                PartPose.offset(-6.0f, 2.0f, 0.0f));
-        root.addOrReplaceChild("left_arm",
-                CubeListBuilder.create()
-                        .texOffs(56, 16).mirror().addBox(-2.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f)
-                        .texOffs(72, 16).mirror().addBox(-1.5f, 10.0f, -1.5f, 3.0f, 3.0f, 3.0f),
-                PartPose.offset(6.0f, 2.0f, 0.0f));
-        return LayerDefinition.create(mesh, 128, 64);
+        return WaterGhostGeo.layer();
     }
 
     @Override
-    public void setupAnim(WaterGhostRenderState state) {
-        super.setupAnim(state);
-        float t = state.ageInTicks;
-        // 고개를 조금 숙이고 갸웃
-        this.head.xRot = 0.25f + Mth.clamp(state.xRot, -20.0f, 20.0f) * Mth.DEG_TO_RAD * 0.3f;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD * 0.6f;
-        this.head.zRot = 0.12f + Mth.sin(t * 0.03f) * 0.05f;
-        this.hairBack.xRot = 0.08f + Mth.sin(t * 0.06f) * 0.05f;
-        // 치맛자락이 물결처럼
-        this.skirt.xRot = Mth.sin(t * 0.08f) * 0.05f + Math.min(state.walkAnimationSpeed, 1.0f) * 0.15f;
-        this.skirt.zRot = Mth.cos(t * 0.06f) * 0.03f;
-
-        if (state.clinging) {
-            // 상대를 껴안듯 두 팔로 감싼다
-            this.rightArm.xRot = -1.55f;
-            this.leftArm.xRot = -1.55f;
-            this.rightArm.yRot = -0.45f;
-            this.leftArm.yRot = 0.45f;
-            this.head.xRot = 0.5f;
-        } else if (state.chasing) {
-            // 두 팔을 앞으로 뻗고 손끝이 떨린다
+    public void setupAnim(WaterGhostRenderState s) {
+        super.setupAnim(s);
+        Human h = this.h;
+        float t = s.ageInTicks, speed = Math.min(1.0f, s.walkAnimationSpeed * 1.3f), flow = s.isInWater ? 1.0f : 0.0f;
+        h.reset(t);
+        h.look(s.yRot * 0.6f, Mth.clamp(s.xRot, -20.0f, 20.0f) * 0.4f);
+        h.headX += 0.2f;                               // 고개를 떨구고 갸웃
+        h.head.zRot += 0.12f + 0.06f * Mth.sin(t * 0.03f);
+        h.lean += 0.06f + 0.15f * speed;
+        h.tz[0] = 0.8f + 0.8f * speed;                 // 발을 떼지 않는다
+        h.tz[1] = 0.4f + 0.8f * speed;
+        h.roll += 0.04f * Mth.sin(t * 0.05f);
+        if (s.clinging) {                              // 껴안듯 두 팔로 감싼다
+            Human.set(h.r, -1.55f, -0.25f, -0.35f, -0.55f + 0.04f * Mth.sin(t * 0.9f));
+            Human.set(h.l, -1.55f, -0.25f, -0.35f, -0.55f - 0.04f * Mth.sin(t * 0.9f));
+            h.lean += 0.25f;
+            h.headX += 0.15f;
+        } else if (s.chasing) {                        // 두 팔을 뻗고 손끝이 떨린다
             float shiver = Mth.sin(t * 0.9f) * 0.03f;
-            this.rightArm.xRot = -1.35f + shiver;
-            this.leftArm.xRot = -1.35f - shiver;
-            this.rightArm.zRot = 0.05f;
-            this.leftArm.zRot = -0.05f;
+            Human.set(h.r, -1.45f + shiver, 0.06f, 0.0f, -0.12f);
+            Human.set(h.l, -1.3f - shiver, 0.06f, 0.0f, -0.2f);
+            h.lean += 0.12f;
         } else {
-            // 팔을 축 늘어뜨리고 미세하게 흔들린다
-            this.rightArm.xRot = Mth.sin(t * 0.05f) * 0.05f;
-            this.leftArm.xRot = -Mth.sin(t * 0.05f) * 0.05f;
-            this.rightArm.zRot = 0.06f;
-            this.leftArm.zRot = -0.06f;
+            Human.set(h.r, 0.02f + 0.05f * Mth.sin(t * 0.05f), 0.08f, 0.0f, -0.12f);
+            Human.set(h.l, 0.02f - 0.05f * Mth.sin(t * 0.05f), 0.08f, 0.0f, -0.12f);
         }
+        h.apply(t);
+        float hang = -Math.max(0.0f, h.headX) * 0.75f, drift = 0.25f * speed + 0.35f * flow, amp = 0.025f + 0.07f * flow;
+        Human.sway(this.lockR, t, 0.0f, amp, hang * 0.45f);
+        Human.sway(this.lockL, t, 1.3f, amp, hang * 0.45f);
+        Human.sway(this.lowR, t, -0.8f, amp, hang * 0.3f);
+        Human.sway(this.lowL, t, 0.5f, amp, hang * 0.3f);
+        Human.sway(this.strand, t, 0.6f, amp, hang * 0.5f);
+        Human.sway(this.sideR, t, 0.7f, amp, hang * 0.8f + drift * 0.4f);
+        Human.sway(this.sideL, t, 2.1f, amp, hang * 0.8f + drift * 0.4f);
+        for (int i = 0; i < this.hair.length; i++) Human.sway(this.hair[i], t, -i * 0.8f, amp, i == 0 ? hang * 0.6f + drift : 0.1f * drift);
+        for (int i = 0; i < this.front.length; i++) {
+            Human.sway(this.front[i], t, -i * 1.1f, 0.03f + amp * 0.5f, i == 0 ? 0.05f * speed : 0.12f * speed);
+            Human.sway(this.back[i], t, 1.0f - i * 1.1f, 0.03f + amp * 0.5f, i == 0 ? 0.18f * speed + 0.1f * flow : 0.15f * speed);
+        }
+        this.hemR.zRot += 0.03f * Mth.sin(t * 0.07f) + 0.05f * flow;
+        this.hemL.zRot -= 0.03f * Mth.sin(t * 0.07f + 1.0f) + 0.05f * flow;
+        for (int i = 0; i < this.ribbon.length; i++) Human.sway(this.ribbon[i], t, 0.4f - i * 0.9f, 0.04f + amp, i == 0 ? -h.lean * 0.6f : 0.0f);
+        this.sleeveR.xRot -= h.rArm.xRot + h.rFore.xRot + h.lean;   // 소매 배래는 늘 아래로 늘어진다
+        this.sleeveL.xRot -= h.lArm.xRot + h.lFore.xRot + h.lean;
+        Human.sway(this.sleeveR, t, 0.2f, amp, 0.0f);
+        Human.sway(this.sleeveL, t, 1.6f, amp, 0.0f);
     }
 }

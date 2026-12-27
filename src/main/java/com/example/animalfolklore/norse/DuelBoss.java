@@ -35,16 +35,13 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import java.util.UUID;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 
 /**
- * 토르·오딘 공통: 중립 결투 보스. 말을 걸면 싸울지 묻고 [예]/[아니오]를 누른다(명령 /afduel 이 처리).
+ * 토르·오딘 공통: 중립 결투 보스. 말을 걸면 대화 창(client/DuelScreen)이 열려 싸울지 묻는다.
  * 예 → 그 사람과 결투가 시작된다. 아니오 → 그대로 중립. 다시 말을 걸면 또 묻는다.
  * 결투 중이 아닐 때는 다치지 않는다. 결투 상대가 죽거나 48블록 넘게 떠나면 결투가 끝나고 체력을 모두 되찾는다.
  */
@@ -66,7 +63,7 @@ public abstract class DuelBoss extends NorseBoss {
         return this.entityData.get(DATA_DUEL);
     }
 
-    /** 이 사람이 결투를 신청할 자격이 있는가 (없으면 이유 메시지 키를 돌려줌). */
+    /** 이 사람이 결투를 신청할 자격이 있는가 (없으면 null 이 아닌 이유). */
     protected @Nullable String unworthy(Player p) {
         return null;
     }
@@ -94,34 +91,41 @@ public abstract class DuelBoss extends NorseBoss {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer sp) || this.dueling()) return InteractionResult.SUCCESS;
-        String why = this.unworthy(player);
-        if (why != null) {
-            sp.sendSystemMessage(Component.translatable(why).withStyle(ChatFormatting.GRAY));
-            return InteractionResult.SUCCESS;
-        }
-        String id = this.getUUID().toString();
-        Component yes = Component.translatable("message.animalfolklore.duel.yes").withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN).withBold(true)
-                .withClickEvent(new ClickEvent.RunCommand("/afduel yes " + id)));
-        Component no = Component.translatable("message.animalfolklore.duel.no").withStyle(Style.EMPTY.withColor(ChatFormatting.RED).withBold(true)
-                .withClickEvent(new ClickEvent.RunCommand("/afduel no " + id)));
-        sp.sendSystemMessage(Component.translatable("message.animalfolklore." + this.key() + ".ask").withStyle(ChatFormatting.GOLD));
-        sp.sendSystemMessage(Component.literal("   ").append(yes).append(Component.literal("    ")).append(no));
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new DuelTalk.Open(this.getId(), this.key(), this.unworthy(player) == null));
         return InteractionResult.SUCCESS;
     }
 
-    /** /afduel yes|no 가 부른다. */
-    public void answer(ServerPlayer p, boolean yes) {
-        if (this.dueling() || p.distanceToSqr(this) > 24 * 24) return;
-        if (!yes) {
-            p.sendSystemMessage(Component.translatable("message.animalfolklore." + this.key() + ".no").withStyle(ChatFormatting.GRAY));
-            return;
-        }
-        if (this.unworthy(p) != null) return;
+    /** 대화 창에서 결투를 받아들였다. */
+    public void accept(ServerPlayer p) {
+        if (this.dueling() || !this.isAlive() || p.isSpectator() || p.distanceToSqr(this) > 24 * 24 || this.unworthy(p) != null) return;
         this.challenger = p.getUUID();
         this.entityData.set(DATA_DUEL, true);
         this.setTarget(p);
-        p.sendSystemMessage(Component.translatable("message.animalfolklore." + this.key() + ".yes").withStyle(ChatFormatting.RED));
+        Kfolk.tell(p, this.key() + ".yes", ChatFormatting.RED);
         this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 2.0f, 0.8f);
+    }
+
+    /** 자동 시험: 멀면·자격이 없으면 안 되고, 갖추면 결투가 시작되는지. */
+    public static void selfTest(ServerLevel level) {
+        ServerPlayer p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        StringBuilder out = new StringBuilder();
+        for (EntityType<? extends DuelBoss> t : java.util.List.of(NorseRegistry.THOR.get(), NorseRegistry.ODIN.get())) {
+            DuelBoss b = t.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            b.setPos(40.5, 210, 40.5);
+            p.setPos(100.5, 210, 40.5);
+            b.accept(p);
+            boolean far = b.dueling();
+            p.setPos(43.5, 210, 40.5);
+            boolean worthy = b.unworthy(p) == null;
+            b.accept(p);
+            boolean bare = b.dueling();
+            p.getInventory().add(new net.minecraft.world.item.ItemStack(NorseRegistry.MJOLNIR.get()));
+            b.accept(p);
+            out.append(' ').append(b.key()).append(" far ").append(far).append(" worthy ").append(worthy).append(" bare ").append(bare).append(" mjolnir ").append(b.dueling());
+            p.getInventory().clearContent();
+            b.discard();
+        }
+        System.out.println("SMOKE dueltalk" + out);
     }
 
     protected void endDuel() {

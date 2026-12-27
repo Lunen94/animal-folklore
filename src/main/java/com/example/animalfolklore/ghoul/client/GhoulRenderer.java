@@ -11,6 +11,12 @@ public class GhoulRenderer extends MobRenderer<GhoulEntity, GhoulRenderState, Gh
 
     public GhoulRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new GhoulModel(ctx.bakeLayer(GhoulModel.LAYER)), 0.45f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "ghoul"));
+    }
+
+    @Override
+    protected void scale(GhoulRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.95f, 0.95f, 0.95f);
     }
 
     @Override

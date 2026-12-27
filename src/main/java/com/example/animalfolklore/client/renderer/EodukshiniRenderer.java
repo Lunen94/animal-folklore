@@ -12,6 +12,7 @@ public class EodukshiniRenderer extends MobRenderer<EodukshiniEntity, Eodukshini
 
     public EodukshiniRenderer(EntityRendererProvider.Context context) {
         super(context, new EodukshiniModel(context.bakeLayer(EodukshiniModel.LAYER)), 0.5f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "eodukshini"));
     }
 
     @Override

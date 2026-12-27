@@ -12,6 +12,7 @@ public class WaterGhostRenderer extends MobRenderer<WaterGhostEntity, WaterGhost
 
     public WaterGhostRenderer(EntityRendererProvider.Context context) {
         super(context, new WaterGhostModel(context.bakeLayer(WaterGhostModel.LAYER)), 0.4f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, "water_ghost"));
     }
 
     @Override

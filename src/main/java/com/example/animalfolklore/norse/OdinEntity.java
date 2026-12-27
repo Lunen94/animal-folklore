@@ -75,7 +75,7 @@ public class OdinEntity extends DuelBoss {
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
             if (p.getInventory().getItem(i).is(NorseRegistry.MJOLNIR.get())) return null;
         }
-        return "message.animalfolklore.odin.unworthy";
+        return "unworthy";
     }
 
     private @Nullable SleipnirEntity horse() {

@@ -203,7 +203,6 @@ public final class NorseRegistry {
         BLOCK_ENTITIES.register(modBus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseItems::onAttack);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseItems::onPlayerTick);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onCommands);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onSpawn);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onBreak);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NorseEvents::onPlace);

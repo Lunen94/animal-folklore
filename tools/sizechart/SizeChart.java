@@ -126,7 +126,7 @@ public final class SizeChart {
             return s;
         });
         add("dokkaebi_fire", "dokkaebi_fire", 1f, DokkaebiFireModel.createBodyLayer(), DokkaebiFireModel::new, DokkaebiFireRenderState::new);
-        add("kappa", "kappa", 1f, KappaModel.createBodyLayer(), KappaModel::new, KappaRenderState::new);
+        add("kappa", "kappa", 0.72f, KappaModel.createBodyLayer(), KappaModel::new, KappaRenderState::new);
         add("eodukshini", "eodukshini", 1f, EodukshiniModel.createBodyLayer(), EodukshiniModel::new, EodukshiniRenderState::new);
         add("jackalope", "jackalope", 1f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
         add("fire_rat", "fire_rat", 2.15f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
@@ -134,7 +134,7 @@ public final class SizeChart {
         add("white_tiger", "white_tiger", 6f * S, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
         add("azure_dragon", "azure_dragon", AzureDragonBody.SCALE, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
         add("jangsanbeom", "jangsanbeom", 1.6f, JangsanbeomModel.createBodyLayer(), JangsanbeomModel::new, LivingEntityRenderState::new);
-        add("draugr", "draugr", 1.25f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
+        add("draugr", "draugr", 1.2f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
         add("water_ghost", "water_ghost", 1f, WaterGhostModel.createBodyLayer(), WaterGhostModel::new, WaterGhostRenderState::new);
         add("raiju", "raiju", (float) com.example.animalfolklore.entity.RaijuEntity.WEASEL_SCALE, RaijuModel.createBodyLayer(), RaijuModel::new, RaijuRenderState::new);
         add("raiju_wolf", "raiju", (float) com.example.animalfolklore.entity.RaijuEntity.WOLF_SCALE, RaijuModel.createBodyLayer(), RaijuModel::new, () -> {
@@ -144,7 +144,7 @@ public final class SizeChart {
         });
         add("harpy", "harpy", 1.15f, HarpyModel.createBodyLayer(), HarpyModel::new, HarpyRenderState::new);
         add("poludnitsa", "poludnitsa", 1f, PoludnitsaModel.createBodyLayer(), PoludnitsaModel::new, PoludnitsaRenderState::new);
-        add("ghoul", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
+        add("ghoul", "ghoul", 0.95f, GhoulModel.createBodyLayer(), GhoulModel::new, GhoulRenderState::new);
         add("roc", "roc", 2.0f, RocModel.createBodyLayer(), RocModel::new, BeastRenderState::new);
         add("hundun", "hundun", 2.0f * 6.5f, HundunModel.createBodyLayer(), HundunModel::new, PerilRenderState::new);
         add("qiongqi", "qiongqi", 1.7f * 7.0f, QiongqiModel.createBodyLayer(), QiongqiModel::new, PerilRenderState::new);
@@ -196,7 +196,7 @@ public final class SizeChart {
             s.fox = true;
             return s;
         });
-        add("ghoul_revealed", "ghoul", 1f, GhoulModel.createBodyLayer(), GhoulModel::new, () -> {
+        add("ghoul_revealed", "ghoul", 0.95f, GhoulModel.createBodyLayer(), GhoulModel::new, () -> {
             GhoulRenderState s = new GhoulRenderState();
             s.revealed = true;
             return s;

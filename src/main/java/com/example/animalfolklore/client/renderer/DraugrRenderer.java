@@ -11,10 +11,11 @@ import net.minecraft.resources.Identifier;
 public class DraugrRenderer extends MobRenderer<DraugrEntity, DraugrRenderState, DraugrModel> {
     private static final Identifier TEXTURE = AnimalFolklore.id("textures/entity/draugr.png");
     private static final Identifier TEXTURE_RAGE = AnimalFolklore.id("textures/entity/draugr_enraged.png");
-    private static final float SCALE = 1.25f;
+    private static final float SCALE = 1.2f;
 
     public DraugrRenderer(EntityRendererProvider.Context context) {
         super(context, new DraugrModel(context.bakeLayer(DraugrModel.LAYER)), 0.8f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.enraged ? "draugr_enraged" : "draugr"));
     }
 
     @Override

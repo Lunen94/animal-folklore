@@ -13,6 +13,12 @@ public class KappaRenderer extends MobRenderer<KappaEntity, KappaRenderState, Ka
 
     public KappaRenderer(EntityRendererProvider.Context context) {
         super(context, new KappaModel(context.bakeLayer(KappaModel.LAYER)), 0.35f);
+        this.addLayer(new com.example.animalfolklore.norse.client.GlowLayer<>(this, s -> s.dishEmpty ? "kappa_dry" : "kappa"));
+    }
+
+    @Override
+    protected void scale(KappaRenderState state, com.mojang.blaze3d.vertex.PoseStack pose) {
+        pose.scale(0.72f, 0.72f, 0.72f);
     }
 
     @Override
