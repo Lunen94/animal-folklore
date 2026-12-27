@@ -7350,6 +7350,10 @@
         {
           "translate": "tooltip.animalfolklore.mermaid_tear_bracelet.2",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.mermaid_tear_bracelet.3",
+          "color": "gray"
         }
       ]
     },
