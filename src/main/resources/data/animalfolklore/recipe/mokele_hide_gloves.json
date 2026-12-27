@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "H H",
+    "HNH"
+  ],
+  "key": {
+    "H": "animalfolklore:mokele_mbembe_hide",
+    "N": "minecraft:nautilus_shell"
+  },
+  "result": {
+    "id": "animalfolklore:mokele_hide_gloves",
+    "count": 1
+  }
+}

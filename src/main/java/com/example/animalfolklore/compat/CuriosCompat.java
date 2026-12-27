@@ -8,6 +8,11 @@ import top.theillusivec4.curios.api.CuriosApi;
 final class CuriosCompat {
     private CuriosCompat() {}
 
+    /** 자동 시험용. */
+    static void wear(Player player, String slot, net.minecraft.world.item.ItemStack stack) {
+        CuriosApi.getCuriosInventory(player).ifPresent(h -> h.setEquippedCurio(slot, 0, stack));
+    }
+
     /** 해당 칸(예: "necklace")의 활성화된 자리에 아이템을 끼고 있는가. */
     static boolean isWearing(Player player, String slot, Item item) {
         return CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.getStacksHandler(slot))

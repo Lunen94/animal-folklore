@@ -23,6 +23,8 @@ SHAPES = {
  "kui_drumstick": (["K", "|"], {"K": a+"kui_bone", "|": m+"stick"}),
  # 끈에 매단 토끼발 양옆으로 뿔
  "lucky_antler_charm": ([" S ", "AFA"], {"S": m+"string", "A": a+"jackalope_antler", "F": m+"rabbit_foot"}),
+ # 손목 둘과 손바닥, 가운데 앵무조개 껍데기
+ "mokele_hide_gloves": (["H H", "HNH"], {"H": a+"mokele_mbembe_hide", "N": m+"nautilus_shell"}),
  "fungal_hat": (["FKC", "BSR", "S S"], {"K": a+"borovik_cap", "S": a+"milk_cap_sap", "F": a+"fly_agaric_cap", "C": a+"chanterelle", "B": m+"brown_mushroom", "R": m+"red_mushroom"}),
  "elixir_of_life": ([" F ", "GBP", " A "], {"F": a+"phoenix_feather", "G": a+"wild_ginseng", "B": m+"honey_bottle", "P": a+"peach_of_immortality", "A": m+"golden_apple"}),
  # 굽이치는 끈

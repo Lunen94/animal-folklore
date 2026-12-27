@@ -13,6 +13,12 @@ public final class Accessories {
 
     private Accessories() {}
 
+    /** 자동 시험용: 장신구 칸(없으면 왼손)에 끼운다. */
+    public static void wearForTest(Player player, String slot, net.minecraft.world.item.ItemStack stack) {
+        if (CURIOS) CuriosCompat.wear(player, slot, stack);
+        else player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, stack);
+    }
+
     public static boolean isWearing(Player player, String slot, Item item) {
         if (CURIOS) {
             return CuriosCompat.isWearing(player, slot, item);

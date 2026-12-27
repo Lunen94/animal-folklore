@@ -59,6 +59,10 @@ public final class CraftRegistry {
     public static final DeferredItem<TooltipItem> HALO = ModItems.ITEMS.registerItem("cheonsang_halo",
             p -> new TooltipItem(p, "cheonsang_halo", 2), p -> p.stacksTo(1).rarity(Rarity.EPIC));
 
+    /** 모켈레음벰베 가죽 장갑: 물속 채굴 ({@link CraftEvents#onBreakSpeed}). */
+    public static final DeferredItem<TooltipItem> MOKELE_GLOVES = ModItems.ITEMS.registerItem("mokele_hide_gloves",
+            p -> new TooltipItem(p, "mokele_hide_gloves", 4), p -> p.stacksTo(1).rarity(Rarity.RARE));
+
     // ---- 무기·방패 ----
     /** 철 검(6) + 2 = 8, 도끼 공격 속도 0.9. */
     public static final DeferredItem<TooltipItem> TROLL_TUSK_SWORD = ModItems.ITEMS.registerItem("troll_tusk_sword",
@@ -109,13 +113,14 @@ public final class CraftRegistry {
             BLOCK_ENTITIES.register("anansi_story_crown", () -> new BlockEntityType<>(StoryCrownBlockEntity::new, java.util.Set.of(STORY_CROWN.get())));
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
+        return List.of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, MOKELE_GLOVES, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
                 STORY_SAPLING_ITEM, CLOUD_LEAVES_ITEM, STORY_FRUIT);
     }
 
     public static void init(IEventBus modBus) {
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(CraftEvents::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onDamaged);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onShieldBlock);

@@ -70,6 +70,50 @@ public final class CraftEvents {
         set(p, Attributes.ARMOR_TOUGHNESS, COAT_TOUGH, 1.0, coat);
     }
 
+    /** 친수성이 함께 있을 때 땅 위보다 더 빨라지는 배율. */
+    private static final float GLOVE_AFFINITY = 1.5f;
+
+    /** 모켈레음벰베 가죽 장갑: 물속에서도 땅 위와 같은 속도로 캔다(친수성이 있으면 1.5배). 발이 닿지 않아 느려지는 것(1/5)도 물속에서는 없앤다. */
+    public static void onBreakSpeed(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed event) {
+        Player p = event.getEntity();
+        if (!p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER) || !Accessories.isWearing(p, "hands", CraftRegistry.MOKELE_GLOVES.get())) return;
+        float water = (float) p.getAttributeValue(Attributes.SUBMERGED_MINING_SPEED);   // 맨몸 0.2, 친수성 1.0
+        if (water <= 0.0f) return;
+        float factor = water < 0.99f ? 1.0f / water : GLOVE_AFFINITY;
+        if (!p.onGround()) factor *= 5.0f;
+        event.setNewSpeed(event.getNewSpeed() * factor);
+    }
+
+    /** 자동 시험: 물속에서 돌을 캐는 속도 (맨손·장갑·친수성·둘 다, 떠 있을 때와 디뎠을 때). */
+    public static void gloveTest(ServerLevel level) {
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var at = new net.minecraft.core.BlockPos(40, 210, 40);
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        p.setPos(40.5, 210, 40.5);
+        p.getInventory().clearContent();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE));
+        StringBuilder out = new StringBuilder("SMOKE gloves");
+        var affinity = p.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
+        for (boolean wet : new boolean[]{false, true}) {
+            for (int y = 0; y < 3; y++) level.setBlockAndUpdate(at.above(y), (wet ? net.minecraft.world.level.block.Blocks.WATER : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+            p.baseTick();
+            for (int kit = 0; kit < 4; kit++) {
+                Accessories.wearForTest(p, "hands", kit % 2 == 1 ? new ItemStack(CraftRegistry.MOKELE_GLOVES.get()) : ItemStack.EMPTY);
+                affinity.removeModifier(MAMMOTH_ARMOR);
+                if (kit > 1) affinity.addOrUpdateTransientModifier(new AttributeModifier(MAMMOTH_ARMOR, 4.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                for (boolean ground : new boolean[]{true, false}) {
+                    p.setOnGround(ground);
+                    out.append(String.format(" %s%s%s%s=%.2f", wet ? "wet" : "dry", kit % 2 == 1 ? "+glove" : "", kit > 1 ? "+affinity" : "", ground ? "" : "+float", p.getDestroySpeed(stone, at)));
+                }
+            }
+        }
+        affinity.removeModifier(MAMMOTH_ARMOR);
+        Accessories.wearForTest(p, "hands", ItemStack.EMPTY);
+        p.getInventory().clearContent();
+        for (int y = 0; y < 3; y++) level.setBlockAndUpdate(at.above(y), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        System.out.println(out);
+    }
+
     public static void onDamage(LivingDamageEvent.Pre event) {
         if (!event.getSource().is(DamageTypeTags.IS_FREEZING)) return;
         float r = coldReduction(event.getEntity());

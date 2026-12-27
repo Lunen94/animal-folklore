@@ -98,6 +98,18 @@ def trinkets():
     for k, (x, l) in enumerate(((8.4, 7), (12, 9), (15.8, 9), (19.6, 7.4))): p.tube([(x, 15), (x + .2, 14 - l * .7)], 3.4, lambda t: C("9a2a2c") if int(t * 6) % 2 else C("6a161a")); p.tube([(x + .2, 14 - l * .7), (x + 1.2, 10 - l * .95)], lambda t: 2.8 * (1 - t) + .5, C("f0e0b8")); p.ell(x, 15.4, 1.9, 1.6, C("d8a838"))
     p.tube([(22, 20), (26.4, 15.6)], 3.8, C("8a2226")); p.tube([(26.4, 15.6), (28.8, 12)], lambda t: 2.8 * (1 - t) + .5, C("f0e0b8"))
     p.poly([(6.4, 23), (23.4, 23), (24.4, 30), (5.4, 30)], lambda x, y: C("d8a838") if y < 24.6 or y > 28.8 else C("3c1a1c") if int(x) % 4 else C("5c2a2c")); p.ell(14.6, 19.6, 2.6, 2.4, C("ff5a2a")); p.done("qiongqi_plunder_gauntlet")
+    # 모켈레음벰베 가죽 장갑: 물기 도는 두꺼운 가죽 한 켤레, 비늘 돋은 손등, 앵무조개 단추, 물갈퀴
+    base = P(); h0, h1, h2 = C("5f7a62"), C("3a5044"), C("8fb08a")
+    for ox, oy, s, k in ((22, 13, -1, .8), (10.4, 17, 1, 1.0)):
+        p = P()
+        hide = lambda x, y, k=k: sh(mix(h0, h1, max(0, min(1, (y - 8) / 20))), k * (1.04 + .2 * (rnd(int(x) // 2, int(y) // 2, 5) - .5)))
+        for i, (dx, l) in enumerate(((-4.6, 5.4), (-1.6, 7), (1.6, 7), (4.4, 5.6))): p.tube([(ox + dx, oy - 2), (ox + dx * 1.18, oy - 2 - l)], 3.1, lambda t, k=k: sh(mix(h0, h2, t * .7), k))
+        p.poly([(ox - 5.8, oy - 6), (ox + 5.8, oy - 6), (ox + 5.4, oy - 3), (ox - 5.4, oy - 3)], lambda x, y, k=k: sh(C("4fa6a0"), k * (1.1 if int(x) % 3 else .8)))
+        p.tube([(ox + s * 4.6, oy + 3.4), (ox + s * 8, oy - .6)], 3.4, lambda t, k=k: sh(h0, k)); p.poly([(ox - 6, oy - 3.4), (ox + 6, oy - 3.4), (ox + 5, oy + 6.6), (ox - 5, oy + 6.6)], hide)
+        for a, b in ((-3.4, -1.6), (0, -2), (3.4, -1.6), (-1.7, .8), (1.7, .8)): p.ell(ox + a, oy + b, 1.5, 1.2, sh(h2, k), False)
+        p.poly([(ox - 5.8, oy + 6.4), (ox + 5.8, oy + 6.4), (ox + 6.6, oy + 11.4), (ox - 6.6, oy + 11.4)], lambda x, y, oy=oy, k=k: sh(C("c8b088"), k) if y < oy + 7.8 or y > oy + 10.4 else sh(C("6a4c34"), k * (1.1 if int(x) % 3 else .85)))
+        p.done("mokele_hide_gloves"); base.im.alpha_composite(p.im)
+    p = base; p.ell(10.4, 25, 3.2, 3, lambda u, v: C("b8583a") if (math.atan2(v, u) * 1.3 + math.hypot(u, v) * 5) % 2 < .8 else C("f8ead8"), False); p.done("mokele_hide_gloves")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)
