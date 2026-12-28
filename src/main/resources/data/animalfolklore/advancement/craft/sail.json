@@ -1,0 +1,58 @@
+{
+  "parent": "animalfolklore:craft/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:sail_cloth"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.sail.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.sail.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "block.minecraft.white_wool"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.string"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "sail_cloth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:sail_cloth"
+          }
+        ]
+      }
+    }
+  }
+}

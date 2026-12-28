@@ -143,7 +143,7 @@ TABS["craft"] = ("minecraft:block/spruce_planks", "celestial_bow", "장신구·�
   ("chain", "antler", ["krampus_chain_bracelet"], T, "겨울밤의 사슬", "크람푸스의 사슬 고리를 엮은 팔찌. 때리면 가끔 묶인다", "Chains of a Winter Night", "A bracelet of Krampus chain links. Hits sometimes bind"),
   ("warden", "antler", ["hell_warden_belt"], T, "헬의 문지기", "가름의 핏빛 목줄에 무스펠의 불씨를 박은 허리띠", "Keeper of Hel's Gate", "Garm's collars set with embers of Muspelheim"),
   ("spurs", "antler", ["pooka_hoof_spurs"], T, "바람을 타는 말발굽", "켄타우로스의 말털과 푸카의 갈기로 만든 박차", "Hooves on the Wind", "Spurs of centaur horsehair and pooka mane"),
-  ("sickle", "antler", ["kamaitachi_sickle"], T, "바람을 베는 낫", "카마이타치의 낫발톱으로 만든 낫. 휘두르면 칼바람이 난다", "Sickle of the Wind", "Made from kamaitachi claws. Swings loose a cutting wind"),
+  ("wind_sickle", "antler", ["kamaitachi_sickle"], T, "바람을 베는 낫", "카마이타치의 낫발톱으로 만든 낫. 휘두르면 칼바람이 난다", "Sickle of the Wind", "Made from kamaitachi claws. Swings loose a cutting wind"),
   ("horns", "antler", ["wendigo_antler_helmet"], T, "굶주린 뿔", "웬디고의 언 뿔을 세운 투구", "Hungry Horns", "A helmet crowned with frozen wendigo antlers"),
   ("post_shield", "antler", ["jangseung_shield"], T, "길목 지킴이", "장승의 오래된 목재로 짠 방패", "Crossroads Guardian", "A shield of old jangseung wood"),
   ("odd_shoes", "antler", ["ampaengi_odd_shoes"], T, "짝이 안 맞아", "암팽이가 훔쳐 간 신발 두 짝으로 만든 신", "Not a Pair", "Shoes from two that ampaengi stole"),

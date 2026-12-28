@@ -92,7 +92,7 @@ public final class ClientShots {
             for (int again = 0; again < 2; again++) STEPS.add(() -> {
                 var p = mc.player;
                 mc.setScreen(null);
-                mc.options.hideGui = true;
+                mc.options.hideGui = !cam.isFirstPerson();
                 mc.options.setCameraType(cam);
                 p.setXRot(cam.isFirstPerson() ? 0 : 8);
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(main));

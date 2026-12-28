@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:jangseung_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.post_shield.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.post_shield.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.jangseung_wood"
+                    },
+                    "6"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.iron_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.jangseung"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.jangseung"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "jangseung_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:jangseung_shield"
+          }
+        ]
+      }
+    }
+  }
+}

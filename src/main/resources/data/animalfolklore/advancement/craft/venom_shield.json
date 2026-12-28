@@ -1,0 +1,100 @@
+{
+  "parent": "animalfolklore:craft/scale_shield",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:venom_scale_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.venom_shield.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.venom_shield.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.wyvern_scale"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.scale_shield"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.nue_snake_scale"
+                    },
+                    "3"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.wyvern"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.wyvern"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.nue"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.nue"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "venom_scale_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:venom_scale_shield"
+          }
+        ]
+      }
+    }
+  }
+}

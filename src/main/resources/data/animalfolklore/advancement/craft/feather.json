@@ -1,0 +1,38 @@
+{
+  "parent": "animalfolklore:craft/treat",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:phoenix_feather"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.feather.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.feather.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.phoenix_feather",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "phoenix_feather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:phoenix_feather"
+          }
+        ]
+      }
+    }
+  }
+}

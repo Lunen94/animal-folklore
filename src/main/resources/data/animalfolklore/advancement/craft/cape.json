@@ -1,0 +1,121 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:black_wave_silk_cape"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.cape.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.cape.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.soaked_sobok"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.earth_turtle_heart"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.umibozu_torn_robe"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "block.minecraft.white_wool"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.umibozu_ink"
+                    },
+                    "2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.water_ghost"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.water_ghost"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.aspidochelone"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.aspidochelone"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.umibozu"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.umibozu"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "black_wave_silk_cape": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:black_wave_silk_cape"
+          }
+        ]
+      }
+    }
+  }
+}

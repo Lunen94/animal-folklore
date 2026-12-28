@@ -1,0 +1,94 @@
+{
+  "parent": "animalfolklore:craft/root",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:scale_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.scale_shield.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.scale_shield.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.nue_snake_scale"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.siren_scale"
+                    },
+                    "3"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.shield"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.nue"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.nue"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.siren"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.siren"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "scale_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:scale_shield"
+          }
+        ]
+      }
+    }
+  }
+}

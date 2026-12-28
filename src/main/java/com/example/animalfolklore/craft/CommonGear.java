@@ -295,6 +295,7 @@ public final class CommonGear {
         }
         level.setDayTime(time);
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(UMBRELLA.get()));
+        p.baseTick();   // 앞 시험의 물이 몸에 남아 있지 않게
         p.setOnGround(false);
         p.fallDistance = 3.0;
         for (int i = 1; i <= 60; i++) {

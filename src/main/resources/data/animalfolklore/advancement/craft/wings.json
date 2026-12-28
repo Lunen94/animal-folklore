@@ -1,0 +1,63 @@
+{
+  "parent": "animalfolklore:craft/feather",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:phoenix_wings"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.wings.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.wings.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.phoenix_feather"
+                    },
+                    "8"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.elytra"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.phoenix_feather",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "phoenix_wings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:phoenix_wings"
+          }
+        ]
+      }
+    }
+  }
+}
