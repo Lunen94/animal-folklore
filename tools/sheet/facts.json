@@ -4038,6 +4038,409 @@
         }
       ]
     },
+    "centaur_bow": {
+      "durability": 600,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.centaur_bow"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.centaur_bow.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.centaur_bow.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "black_shuck_dagger": {
+      "durability": 600,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|5.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.black_shuck_dagger"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.black_shuck_dagger.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "5",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "curupira_mane_spear": {
+      "durability": 600,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|6.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.700000047683716|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.curupira_mane_spear"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.curupira_mane_spear.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "6",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.7",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "werewolf_pelt_helmet": {
+      "durability": 242,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|3.0|ADD_VALUE|HEAD",
+        "armor_toughness|1.0|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.werewolf_pelt_helmet"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.werewolf_pelt_helmet.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "3"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "werewolf_pelt_chestplate": {
+      "durability": 352,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|6.0|ADD_VALUE|CHEST",
+        "armor_toughness|1.0|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.werewolf_pelt_chestplate"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.werewolf_pelt_chestplate.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "6"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "werewolf_pelt_leggings": {
+      "durability": 330,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|5.0|ADD_VALUE|LEGS",
+        "armor_toughness|1.0|ADD_VALUE|LEGS"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.werewolf_pelt_leggings"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.werewolf_pelt_leggings.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.legs",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "werewolf_pelt_boots": {
+      "durability": 286,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|3.0|ADD_VALUE|FEET",
+        "armor_toughness|1.0|ADD_VALUE|FEET"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.werewolf_pelt_boots"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.werewolf_pelt_boots.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.feet",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "3"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
     "luwu_claw": {
       "durability": 0,
       "stack": 64,
@@ -9194,6 +9597,27 @@
         },
         {
           "translate": "tooltip.animalfolklore.curupira_mane.0",
+          "color": "gold"
+        }
+      ]
+    },
+    "nure_onna_scale": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.nure_onna_scale"
+            }
+          ],
+          "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nure_onna_scale.0",
           "color": "gold"
         }
       ]
