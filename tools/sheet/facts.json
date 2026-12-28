@@ -631,6 +631,10 @@
           "color": "aqua"
         },
         {
+          "translate": "evo_bonus.animalfolklore.fire.1",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.fire.status1",
           "with": [
             10
@@ -758,6 +762,10 @@
               "translate": "item.animalfolklore.bristle_fur_boots"
             }
           ],
+          "color": "aqua"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.metal.1",
           "color": "aqua"
         },
         {
@@ -889,6 +897,10 @@
             }
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.2",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.fire.haste",
@@ -1026,6 +1038,10 @@
             }
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.metal.2",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.metal.haste",
@@ -1169,6 +1185,10 @@
           "color": "gold"
         },
         {
+          "translate": "evo_bonus.animalfolklore.water.1",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.water.status1",
           "with": [
             10
@@ -1301,6 +1321,10 @@
         {
           "translate": "tooltip.animalfolklore.earth_turtle_flowing_frost_helmet.0",
           "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.water.2",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.water.haste",
@@ -1491,6 +1515,10 @@
           "color": "aqua"
         },
         {
+          "translate": "evo_bonus.animalfolklore.wind.1",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.wind.status1",
           "with": [
             10
@@ -1619,6 +1647,10 @@
             }
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.wind.2",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.wind.haste",
@@ -4701,6 +4733,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -4785,6 +4824,13 @@
         {
           "translate": "piece_bonus.animalfolklore.sky_feather_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -4873,6 +4919,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -4957,6 +5010,13 @@
         {
           "translate": "piece_bonus.animalfolklore.sky_feather_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -5052,6 +5112,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -5143,6 +5210,13 @@
         {
           "translate": "piece_bonus.animalfolklore.raiju_hide_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -5238,6 +5312,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -5329,6 +5410,13 @@
         {
           "translate": "piece_bonus.animalfolklore.raiju_hide_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -5831,6 +5919,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -5915,6 +6010,13 @@
         {
           "translate": "piece_bonus.animalfolklore.heat_scale_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6003,6 +6105,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6087,6 +6196,13 @@
         {
           "translate": "piece_bonus.animalfolklore.heat_scale_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6182,6 +6298,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6273,6 +6396,13 @@
         {
           "translate": "piece_bonus.animalfolklore.bifang_flame_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6368,6 +6498,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6461,6 +6598,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6545,6 +6689,13 @@
         {
           "translate": "piece_bonus.animalfolklore.ink_silk_helmet",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6633,6 +6784,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6719,6 +6877,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6803,6 +6968,13 @@
         {
           "translate": "piece_bonus.animalfolklore.ink_silk_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6897,6 +7069,13 @@
         {
           "translate": "piece_bonus.animalfolklore.earth_turtle_helmet",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7011,6 +7190,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7121,6 +7307,13 @@
         {
           "translate": "piece_bonus.animalfolklore.earth_turtle_leggings",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7235,6 +7428,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7339,6 +7539,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7423,6 +7630,13 @@
         {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7511,6 +7725,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7595,6 +7816,13 @@
         {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7690,6 +7918,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7781,6 +8016,13 @@
         {
           "translate": "piece_bonus.animalfolklore.luwu_pelt_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7876,6 +8118,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7967,6 +8216,13 @@
         {
           "translate": "piece_bonus.animalfolklore.luwu_pelt_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -11576,6 +11832,10 @@
           "color": "gold"
         },
         {
+          "translate": "evo_bonus.animalfolklore.water.3",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.water.haste",
           "with": [
             15
@@ -11715,6 +11975,10 @@
         {
           "translate": "tooltip.animalfolklore.vermilion_chestplate.0",
           "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.3",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.fire.haste",
@@ -11862,6 +12126,10 @@
           "color": "gray"
         },
         {
+          "translate": "evo_bonus.animalfolklore.fire.3",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.fire.haste",
           "with": [
             15
@@ -12001,6 +12269,10 @@
         {
           "translate": "tooltip.animalfolklore.azure_dragon_leggings.0",
           "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.wind.3",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.wind.haste",
@@ -12327,6 +12599,10 @@
           "color": "gold"
         },
         {
+          "translate": "evo_bonus.animalfolklore.water.4",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.water.haste",
           "with": [
             20
@@ -12466,6 +12742,10 @@
         {
           "translate": "tooltip.animalfolklore.qilin_chestplate.0",
           "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.4",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.fire.haste",
@@ -12613,6 +12893,10 @@
           "color": "gray"
         },
         {
+          "translate": "evo_bonus.animalfolklore.fire.4",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.fire.haste",
           "with": [
             20
@@ -12752,6 +13036,10 @@
         {
           "translate": "tooltip.animalfolklore.qilin_leggings.0",
           "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.wind.4",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.guardian.wind.haste",
@@ -13636,6 +13924,13 @@
           ],
           "color": "dark_green"
         },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -13745,6 +14040,13 @@
             50
           ],
           "color": "dark_green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         "",
         {
@@ -13856,6 +14158,13 @@
           ],
           "color": "dark_green"
         },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -13966,6 +14275,13 @@
             15
           ],
           "color": "dark_green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         "",
         {
@@ -14260,6 +14576,13 @@
           "color": "gray"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -14357,6 +14680,13 @@
           "color": "gray"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -14448,6 +14778,13 @@
         {
           "translate": "tooltip.animalfolklore.frozen_orichalcum_leggings.0",
           "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -14545,6 +14882,13 @@
         },
         {
           "translate": "tooltip.animalfolklore.frozen_orichalcum_boots.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            1
+          ],
           "color": "gray"
         },
         {
@@ -14726,6 +15070,13 @@
           ],
           "color": "dark_green"
         },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -14835,6 +15186,13 @@
             50
           ],
           "color": "dark_green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         "",
         {
@@ -14946,6 +15304,13 @@
           ],
           "color": "dark_green"
         },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -15055,6 +15420,13 @@
             15
           ],
           "color": "dark_green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            2
+          ],
+          "color": "gray"
         },
         "",
         {
@@ -15233,6 +15605,17 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.qilin_guard_helmet",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -15339,6 +15722,17 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.qilin_guard_chestplate",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -15449,6 +15843,17 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.qilin_guard_leggings",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -15555,6 +15960,17 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.qilin_guard_boots",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -15669,6 +16085,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -15779,6 +16202,13 @@
         {
           "translate": "piece_bonus.animalfolklore.azure_dragon_guard_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -15893,6 +16323,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16003,6 +16440,13 @@
         {
           "translate": "piece_bonus.animalfolklore.azure_dragon_guard_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16117,6 +16561,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16227,6 +16678,13 @@
         {
           "translate": "piece_bonus.animalfolklore.black_tortoise_guard_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16341,6 +16799,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16451,6 +16916,13 @@
         {
           "translate": "piece_bonus.animalfolklore.black_tortoise_guard_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16565,6 +17037,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16675,6 +17154,13 @@
         {
           "translate": "piece_bonus.animalfolklore.vermilion_guard_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16789,6 +17275,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16899,6 +17392,13 @@
         {
           "translate": "piece_bonus.animalfolklore.vermilion_guard_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -17013,6 +17513,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -17123,6 +17630,13 @@
         {
           "translate": "piece_bonus.animalfolklore.white_tiger_guard_chestplate",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -17237,6 +17751,13 @@
           "color": "aqua"
         },
         {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -17347,6 +17868,13 @@
         {
           "translate": "piece_bonus.animalfolklore.white_tiger_guard_boots",
           "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",

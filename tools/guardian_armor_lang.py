@@ -17,7 +17,7 @@ OWN = {
    "vermilion_winged_chestplate.1": "활공 중 스페이스: 날갯짓 가속, 불꽃 자취·화염 저항", "qilin_winged_chestplate.1": "활공 중 스페이스: 날갯짓 가속, 불꽃 자취·화염 저항",
    "azure_dragon_leggings.0": "공중에서 스페이스: 구름을 밟고 한 번 더 뛴다", "qilin_leggings.0": "공중에서 스페이스: 구름을 밟고 한 번 더 뛴다",
    "white_tiger_boots.0": "한 칸 반을 그냥 오른다, 낙하 피해 없음", "qilin_boots.0": "한 칸 반을 그냥 오른다, 낙하 피해 없음",
-   "white_tiger_boots.1": "근접 공격에 25% 확률로 출혈 3초", "qilin_boots.1": "근접 공격에 25% 확률로 출혈 3초"},
+   "white_tiger_boots.1": "공격력 +2, 때리면 15% 확률로 출혈 5초, 출혈 중인 적에게 주는 피해 +15%", "qilin_boots.1": "공격력 +2, 때리면 20% 확률로 출혈 5초, 출혈 중인 적에게 주는 피해 +20%"},
  "en_us": {"flowing_frost_helmet.0": "Breathe underwater", "earth_turtle_flowing_frost_helmet.0": "Breathe underwater", "black_tortoise_helmet.0": "Air never runs out", "qilin_helmet.0": "Air never runs out",
    "vermilion_chestplate.0": "Rise again with 40% health when slain (every 5 min)", "qilin_chestplate.0": "Rise again with 40% health when slain (every 5 min)",
    "vermilion_winged_chestplate.0": "Rise again when slain (every 5 min), glides like an elytra", "qilin_winged_chestplate.0": "Rise again when slain (every 5 min), glides like an elytra",
