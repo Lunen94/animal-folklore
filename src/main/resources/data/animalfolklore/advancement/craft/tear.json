@@ -53,19 +53,6 @@
           "translate": "advancements.animalfolklore.found",
           "with": [
             {
-              "translate": "entity.animalfolklore.dragon_king"
-            },
-            {
-              "translate": "bestiary.animalfolklore.hint.dragon_king"
-            }
-          ],
-          "color": "dark_aqua"
-        },
-        "\n",
-        {
-          "translate": "advancements.animalfolklore.found",
-          "with": [
-            {
               "translate": "entity.animalfolklore.mermaid"
             },
             {

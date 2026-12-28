@@ -150,13 +150,8 @@ def items():
 
 # ------------------------------------------------------------------ 데이터
 def data():
-    wjson(os.path.join(D, "loot_table", "entities", "dragon_king.json"), {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/dragon_king", "pools": [
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:dragon_pearl"}]},
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:mermaid_tear",
-                                  "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 6}}]}]},
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:gold_ingot",
-                                  "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 8, "max": 16}}]}]},
-        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:heart_of_the_sea"}]}]})
+    # 용왕은 떨구는 것이 없다. 별주부 심부름 끝에 직접 준다 (ByeoljubuQuest, 사용자 결정 2026-12-28)
+    wjson(os.path.join(D, "loot_table", "entities", "dragon_king.json"), {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/dragon_king", "pools": []})
     wjson(os.path.join(D, "loot_table", "entities", "catfish_minister.json"), {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/catfish_minister", "pools": [
         {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:cod",
                                   "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]}]})
@@ -184,7 +179,7 @@ LANG_KO = {
     "tooltip.animalfolklore.yonggung_elixir.1": "해로운 효과를 씻고 재생 II·수중 호흡·야간 투시·돌고래의 은총",
     "tooltip.animalfolklore.yonggung_elixir.2": "마시면 최대 체력 +1칸 (최대 6번)",
     "item.animalfolklore.dragon_pearl": "여의주",
-    "tooltip.animalfolklore.dragon_pearl.0": "용왕이 손에 쥐고 있던 구슬",
+    "tooltip.animalfolklore.dragon_pearl.0": "용왕이 내린 구슬. 별주부의 심부름을 끝내면 받는다",
     "tooltip.animalfolklore.dragon_pearl.1": "지니고 물에 들면 숨이 막히지 않고 빨리 헤엄치며, 물속이 밝게 보인다",
     "life_source.animalfolklore.yonggung": "용궁의 영약",
     "message.animalfolklore.dragon_king.talk.0": "용왕: 먼 길을 왔구나, 뭍의 손님. 용궁에 온 것을 환영하노라.",
@@ -208,7 +203,7 @@ LANG_EN = {
     "tooltip.animalfolklore.yonggung_elixir.1": "Cleanses harmful effects; Regeneration II, Water Breathing, Night Vision, Dolphin's Grace",
     "tooltip.animalfolklore.yonggung_elixir.2": "+1 max heart when drunk (up to 6)",
     "item.animalfolklore.dragon_pearl": "Dragon Pearl",
-    "tooltip.animalfolklore.dragon_pearl.0": "The pearl the Dragon King held",
+    "tooltip.animalfolklore.dragon_pearl.0": "A pearl granted by the Dragon King for finishing Byeoljubu's errands",
     "tooltip.animalfolklore.dragon_pearl.1": "Carried in water: breathe, swim fast, and see clearly underwater",
     "life_source.animalfolklore.yonggung": "Elixir of the Dragon Palace",
     "message.animalfolklore.dragon_king.talk.0": "Dragon King: You came a long way, guest from the land. Welcome to the Dragon Palace.",

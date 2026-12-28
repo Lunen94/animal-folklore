@@ -137,7 +137,7 @@ TABS["craft"] = ("minecraft:block/spruce_planks", "celestial_bow", "장신구·�
   ("clover", None, ["four_leaf_clover_ring"], T, "네잎클로버 반지", "첫 장신구", "Four-leaf Clover Ring", "A first trinket"),
   ("antler", "clover", ["lucky_antler_charm"], T, "행운의 뿔 부적", "잭알로프의 뿔로 엮은 부적", "Lucky Antler Charm", "Woven from jackalope antlers"),
   ("fangs", "antler", ["chupacabra_necklace"], T, "추파카브라 송곳니 목걸이", "송곳니 셋을 꿴 목걸이", "Chupacabra Fang Necklace", "Three fangs on a string"),
-  ("tear", "clover", ["mermaid_tear_bracelet"], G, "인어의 눈물 팔찌", "용왕이 간직한 눈물로 만든다", "Mermaid Tear Bracelet", "Made with tears kept by the Dragon King"),
+  ("tear", "clover", ["mermaid_tear_bracelet"], G, "인어의 눈물 팔찌", "인어의 눈물로 만든다. 인어에게 물고기를 주면 가끔 흘린다", "Mermaid Tear Bracelet", "Made with mermaid tears. Give a mermaid fish and she may shed one"),
   ("norigae", "clover", ["spirit_norigae"], G, "영혼 노리개", "부적 칸에 걸고 영물이 될 몹을 잡으면 혼이 쌓인다", "Spirit Norigae", "Wear it and gather the souls of the beasts you fell"),
   ("simurgh", "antler", ["simurgh_feather_necklace"], T, "시무르그의 품", "시무르그의 깃과 가스트의 눈물을 꿴 목걸이. 상처가 천천히 아문다", "Under the Simurgh's Wing", "A necklace of simurgh feathers and a ghast tear. Wounds slowly close"),
   ("gloves", "clover", ["mokele_hide_gloves"], T, "강을 멈추는 손", "모켈레음벰베의 가죽으로 만든 장갑. 물속에서도 땅처럼 캔다", "River-stopping Hands", "Gloves of mokele-mbembe hide. Mine underwater as if on land"),

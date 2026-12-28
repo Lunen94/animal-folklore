@@ -17,6 +17,24 @@ S = [  # id, 한글, 영어, 어두운 색, 밝은 색, 무늬 색
 ]
 
 
+# 니드호그가 불러내는 뱀의 드랍: 다른 데서도 얻는 잡템 (사용자 결정 2026-12-28). 허물은 엘리트 30%, 상급 엘리트 70%
+JUNK = {"goinn": ("spider_eye", 1, 2), "moinn": ("coal", 1, 2), "grafvitnir": ("leather", 1, 2), "grabakr": ("iron_nugget", 2, 4),
+        "grafvolludr": ("spider_eye", 2, 3), "ofnir": ("leather", 2, 3), "svafnir": ("phantom_membrane", 1, 2)}
+
+
+def drops(i):
+    item, lo, hi = JUNK[i]
+    chance = 0.7 if i in ("grafvolludr", "ofnir", "svafnir") else 0.3
+    return {"type": "minecraft:entity", "pools": [
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"minecraft:{item}", "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+            {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]},
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "animalfolklore:giant_serpent_slough"}], "conditions": [
+            {"condition": "minecraft:random_chance_with_enchanted_bonus", "enchantment": "minecraft:looting", "unenchanted_chance": chance,
+             "enchanted_chance": {"type": "minecraft:linear", "base": round(chance + 0.05, 2), "per_level_above_first": 0.05}}]}],
+        "random_sequence": f"animalfolklore:entities/{i}"}
+
+
 def recolor(src, dark, light, mark):
     im = src.convert("RGBA").copy()
     px = im.load()
@@ -40,7 +58,7 @@ if __name__ == "__main__":
     for i, k, e, dk, lt, mk in S:
         paint_skin(i)   # 무늬는 serpent_skins.py
         save_item(f"{i}_spawn_egg", egg(i, lt, dk, mk))
-        wjson(os.path.join(D, "loot_table", "entities", f"{i}.json"), {"type": "minecraft:entity", "pools": [], "random_sequence": f"{NS}:entities/{i}"})
+        wjson(os.path.join(D, "loot_table", "entities", f"{i}.json"), drops(i))
         ko[f"entity.{NS}.{i}"] = k; ko[f"item.{NS}.{i}_spawn_egg"] = f"{k} 생성 알"
         en[f"entity.{NS}.{i}"] = e; en[f"item.{NS}.{i}_spawn_egg"] = f"{e} Spawn Egg"
     ko[f"message.{NS}.nidhogg.doom"] = "세상의 종말 — 니드호그의 숨이 둘레를 시들게 한다"

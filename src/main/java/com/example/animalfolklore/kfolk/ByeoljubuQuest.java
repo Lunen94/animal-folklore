@@ -122,6 +122,7 @@ public final class ByeoljubuQuest {
         setStage(player, FEET + 1);
         say(player, "king_thanks", ChatFormatting.GOLD);
         give(player, new ItemStack(PalaceRegistry.YONGGUNG_ELIXIR.get(), 3));
+        give(player, new ItemStack(PalaceRegistry.DRAGON_PEARL.get()));   // 용왕은 떨구지 않고 여기서만 준다
         give(player, new ItemStack(ShipRegistry.TURTLE_SHIP_CAPSULE.get()));
         say(player, "king_reward", ChatFormatting.AQUA);
     }
