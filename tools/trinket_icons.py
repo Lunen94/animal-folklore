@@ -110,6 +110,14 @@ def trinkets():
         p.poly([(ox - 5.8, oy + 6.4), (ox + 5.8, oy + 6.4), (ox + 6.6, oy + 11.4), (ox - 6.6, oy + 11.4)], lambda x, y, oy=oy, k=k: sh(C("c8b088"), k) if y < oy + 7.8 or y > oy + 10.4 else sh(C("6a4c34"), k * (1.1 if int(x) % 3 else .85)))
         p.done("mokele_hide_gloves"); base.im.alpha_composite(p.im)
     p = base; p.ell(10.4, 25, 3.2, 3, lambda u, v: C("b8583a") if (math.atan2(v, u) * 1.3 + math.hypot(u, v) * 5) % 2 < .8 else C("f8ead8"), False); p.done("mokele_hide_gloves")
+    # 시무르그의 깃 목걸이: 금실 끈, 늘어뜨린 공작빛 깃 한 쌍(남색 눈무늬), 가운데 눈물 보석
+    p = P(); p.tube(circ(16, 6, 11, 9.4, -20, 200), 1.9, lambda t: C("f0c860") if int(t * 26) % 3 else C("2a8f8a"))
+    for s in (-1, 1):
+        x0, y0, x1, y1, x2, y2 = 16 + s * 7.4, 12.4, 16 + s * 9.8, 21, 16 + s * 8.6, 30
+        p.tube([(x0, y0), (x1, y1), (x2, y2)], lambda t: 1.4 + 6.4 * math.sin(math.pi * min(1, t * .74 + .1)) ** 1.2 if t < .93 else 2.6, lambda t: C("f6cc54") if t > .9 else C("4a86f0") if t > .82 or .58 < t < .64 else C("14285e") if t >= .64 else mix(C("176a70"), C("4cc79a"), t * 1.6))
+        p.tube([(x0, y0), (x1, y1 - 1)], 1, C("f4ecd0")); p.ell(x0, y0, 1.7, 1.6, C("ffd75a"), False)
+    p.tube([(16, 15.4), (16, 21)], lambda t: 1.4 + 4 * t, C("e8ffff")); p.ell(16, 22, 3.3, 3.5, lambda u, v: mix(C("d6fbff"), C("3fa4c4"), max(0, min(1, (u + v + 1) / 2))))
+    p.ell(16, 15.2, 2, 1.7, C("ffd75a"), False); p.done("simurgh_feather_necklace")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)

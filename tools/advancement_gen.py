@@ -139,6 +139,7 @@ TABS["craft"] = ("minecraft:block/spruce_planks", "celestial_bow", "장신구·�
   ("fangs", "antler", ["chupacabra_necklace"], T, "추파카브라 송곳니 목걸이", "송곳니 셋을 꿴 목걸이", "Chupacabra Fang Necklace", "Three fangs on a string"),
   ("tear", "clover", ["mermaid_tear_bracelet"], G, "인어의 눈물 팔찌", "용왕이 간직한 눈물로 만든다", "Mermaid Tear Bracelet", "Made with tears kept by the Dragon King"),
   ("norigae", "clover", ["spirit_norigae"], G, "영혼 노리개", "부적 칸에 걸고 영물이 될 몹을 잡으면 혼이 쌓인다", "Spirit Norigae", "Wear it and gather the souls of the beasts you fell"),
+  ("simurgh", "antler", ["simurgh_feather_necklace"], T, "시무르그의 품", "시무르그의 깃과 가스트의 눈물을 꿴 목걸이. 상처가 천천히 아문다", "Under the Simurgh's Wing", "A necklace of simurgh feathers and a ghast tear. Wounds slowly close"),
   ("gloves", "clover", ["mokele_hide_gloves"], T, "강을 멈추는 손", "모켈레음벰베의 가죽으로 만든 장갑. 물속에서도 땅처럼 캔다", "River-stopping Hands", "Gloves of mokele-mbembe hide. Mine underwater as if on land"),
   ("belt", "clover", ["light_white_tiger_belt"], G, "가벼운 흰 범 허리띠", "육오의 발톱을 채운 허리띠", "Light White Tiger Belt", "Fastened with a luwu claw"),
   ("cape", "clover", ["black_wave_silk_cape"], G, "검은 물결비단 망토", "대지거북의 심장을 단 망토", "Black Wave Silk Cape", "Clasped with the earth turtle's heart"),

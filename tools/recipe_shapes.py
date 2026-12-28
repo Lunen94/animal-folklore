@@ -25,6 +25,8 @@ SHAPES = {
  "lucky_antler_charm": ([" S ", "AFA"], {"S": m+"string", "A": a+"jackalope_antler", "F": m+"rabbit_foot"}),
  # 손목 둘과 손바닥, 가운데 앵무조개 껍데기
  "mokele_hide_gloves": (["H H", "HNH"], {"H": a+"mokele_mbembe_hide", "N": m+"nautilus_shell"}),
+ # 목에 거는 끈, 아래로 눈물 보석과 양옆의 깃
+ "simurgh_feather_necklace": (["SSS", "S S", "FTF"], {"S": m+"string", "F": a+"simurgh_feather", "T": m+"ghast_tear"}),
  "fungal_hat": (["FKC", "BSR", "S S"], {"K": a+"borovik_cap", "S": a+"milk_cap_sap", "F": a+"fly_agaric_cap", "C": a+"chanterelle", "B": m+"brown_mushroom", "R": m+"red_mushroom"}),
  "elixir_of_life": ([" F ", "GBP", " A "], {"F": a+"phoenix_feather", "G": a+"wild_ginseng", "B": m+"honey_bottle", "P": a+"peach_of_immortality", "A": m+"golden_apple"}),
  # 굽이치는 끈
