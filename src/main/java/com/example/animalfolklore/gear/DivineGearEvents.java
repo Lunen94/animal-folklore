@@ -109,10 +109,6 @@ public final class DivineGearEvents {
         if (attacker instanceof LivingEntity living && source.getDirectEntity() == living && weapon != null && !victim.isDeadOrDying()) {
             SwordProcs.onHit(level, living, weapon, victim);
         }
-        // 백호 신발: 근접 공격에 25% 출혈 3초
-        if (attacker instanceof Player p && source.getDirectEntity() == p && GearRegistry.tigerBoots(p) && p.getRandom().nextFloat() < 0.25f) {
-            BleedingEffect.apply(victim, 60, p);
-        }
     }
 
     // ------------------------------------------------------------------ 상태 효과 면역

@@ -108,6 +108,22 @@ public final class GuardianArmor {
         return p != null && p.line == line ? p.tier : null;
     }
 
+    static @Nullable Line line(ItemStack s) {
+        Piece p = piece(s);
+        return p == null ? null : p.line;
+    }
+
+    /** 진화 단계 0~3 (진화 갑옷이 아니면 -1). */
+    static int level(ItemStack s) {
+        Piece p = piece(s);
+        return p == null ? -1 : java.util.Arrays.asList(TIERS).indexOf(p.tier);
+    }
+
+    static int level(LivingEntity e, Line line) {
+        ItemStack s = e.getItemBySlot(line.slot);
+        return line(s) == line ? level(s) : -1;
+    }
+
     /** 이 갑옷의 마법부여 최대 단계 증가 (진화 갑옷이 아니면 -1). */
     public static int enchant(ItemStack s) {
         Piece p = piece(s);
@@ -215,6 +231,7 @@ public final class GuardianArmor {
         Piece p = piece(s);
         if (p == null) return;
         String k = K + p.line.key();
+        EvoBonus.tooltip(s, out);
         if (p.tier.haste() > 0) out.accept(Component.translatable(k + ".haste", p.tier.haste()).withStyle(ChatFormatting.AQUA));
         out.accept(Component.translatable(k + ".status1", p.tier.status()).withStyle(ChatFormatting.YELLOW));
         out.accept(Component.translatable(k + ".status2", p.tier.status()).withStyle(ChatFormatting.YELLOW));

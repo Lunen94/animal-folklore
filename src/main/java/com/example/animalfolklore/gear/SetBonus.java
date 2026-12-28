@@ -80,7 +80,7 @@ public enum SetBonus {
             case SKY_FEATHER -> e == Element.WIND ? ELEMENT : 0.0f;
             case BIFANG -> e == Element.FIRE ? ELEMENT : 0.0f;
             case LUWU -> e == Element.METAL ? ELEMENT : 0.0f;
-            case QILIN -> ELEMENT;
+            case QILIN -> 0.20f;
             default -> 0.0f;
         };
     }
@@ -94,6 +94,8 @@ public enum SetBonus {
     static float ward(LivingEntity e, Element attack) {
         SetBonus b = of(e);
         float n = PieceBonus.fireBoots(e) ? ward(Element.FIRE, 10.0f, attack) : PieceBonus.turtleBoots(e) || PieceBonus.tortoiseBoots(e) ? ward(Element.WATER, 10.0f, attack) : 0.0f;
+        float gold = (PieceBonus.qilinHelmet(e) ? 5.0f : 0.0f) + (PieceBonus.qilinChest(e) ? 10.0f : 0.0f) + (PieceBonus.qilinLegs(e) ? 8.0f : 0.0f);
+        if (gold > 0.0f) n += ward(Element.GOLD, gold, attack);
         if (PieceBonus.azureLegs(e)) n += ward(Element.WIND, 10.0f, attack);
         if (b == SKY_FEATHER) n += ward(Element.WIND, 5.0f, attack);
         else if (b == RAIJU) n += ward(Element.WIND, e instanceof Player p && charged(p) ? 20.0f : 10.0f, attack);
@@ -105,8 +107,30 @@ public enum SetBonus {
         return until != null && p.level().getGameTime() < until && of(p) == RAIJU;
     }
 
+    private static final String[] PARTS = {"_helmet", "_chestplate", "_leggings", "_boots"};
+
+    /** 만드는 갑옷 세트의 마법부여 최대 단계: 상급 엘리트 +1, 중간보스·요르문간드·이무기 +2, 사방신 +3, 기린 +5 (사용자 결정 2026-12-28: 하늘 깃털부터 +1). */
+    public static int enchant(ItemStack s) {
+        if (s.isEmpty()) return 0;
+        for (String part : PARTS) {
+            SetBonus b = piece(s, part);
+            if (b != null) return switch (b) {
+                case WEREWOLF -> 0;
+                case SKY_FEATHER, HEAT_SCALE, BRISTLE, INK_SILK, ORICHALCUM -> 1;
+                case RAIJU, BIFANG, LUWU, TURTLE -> 2;
+                case AZURE_DRAGON, VERMILION, WHITE_TIGER, BLACK_TORTOISE -> 3;
+                case QILIN -> 5;
+            };
+            Identifier id = BuiltInRegistries.ITEM.getKey(s.getItem());
+            if (id.getNamespace().equals(AnimalFolklore.MODID) && (id.getPath().equals("imugi" + part) || id.getPath().equals("jormungandr" + part))) return 2;
+        }
+        return 0;
+    }
+
     static void tooltip(ItemStack stack, Consumer<Component> out) {
         PieceBonus.tooltip(stack, out);
+        int up = enchant(stack);
+        if (up > 0) out.accept(Component.translatable("tooltip.animalfolklore.guardian.enchant", up).withStyle(ChatFormatting.GRAY));
         for (String part : new String[]{"_helmet", "_chestplate", "_leggings", "_boots"}) {
             SetBonus b = piece(stack, part);
             if (b == null) continue;
@@ -171,7 +195,7 @@ public enum SetBonus {
         if (event.getSource().is(DamageTypeTags.IS_LIGHTNING) && event.getSource().getEntity() instanceof Player by && by != event.getEntity() && charged(by)) event.setNewDamage(event.getNewDamage() * RAIJU_CHARGE);
         if (!(event.getEntity() instanceof Player p) || event.getSource().is(DamageRules.TRUE_DAMAGE) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         SetBonus b = of(p);
-        float less = b == BLACK_TORTOISE ? 0.12f : b == ORICHALCUM || b == TURTLE || b == QILIN ? 0.05f : 0.0f;
+        float less = b == BLACK_TORTOISE ? 0.12f : b == QILIN ? 0.10f : b == ORICHALCUM || b == TURTLE ? 0.05f : 0.0f;
         if (less > 0.0f) event.setNewDamage(event.getNewDamage() * (1.0f - less));
     }
 
@@ -199,6 +223,7 @@ public enum SetBonus {
             if (p.getRandom().nextFloat() < LUWU_BLEED) BleedingEffect.apply(victim, 100, p);
         } else if (b == RAIJU && p.getRandom().nextFloat() < RAIJU_CHANCE) spark(level, p, victim, RAIJU_TARGETS, RAIJU_DAMAGE);
         else if (b == AZURE_DRAGON && p.getRandom().nextFloat() < 0.25f) spark(level, p, victim, 5, 8.0f);
+        else if (b == QILIN && victim.isAlive() && p.getRandom().nextFloat() < 0.25f) QilinSet.blessing(level, p, victim, p.getRandom().nextInt(4));
         else if (b == WHITE_TIGER && p.getRandom().nextFloat() < 0.30f) BleedingEffect.apply(victim, 100, p);
         else if (b == BLACK_TORTOISE && p.getRandom().nextFloat() < 0.20f) victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 60, 1), p);
     }
@@ -294,6 +319,10 @@ public enum SetBonus {
                     climate(p, out, Climate.Region.DESERT, Climate.Region.SNOW, Climate.Weather.HEAT, Climate.Weather.COLD);
                 }
                 case QILIN -> {
+                    QilinSet.selfTest(level, p, out);
+                    ShellShield.selfTest(level, p, out);
+                    for (SetBonus x : values()) out.append(" +").append(com.example.animalfolklore.gear.GearRegistry.tierBonus(new ItemStack(BuiltInRegistries.ITEM.getValue(AnimalFolklore.id(x.prefix + "_helmet")))));
+                    climate(p, out, Climate.Region.FOREST, Climate.Region.SNOW, Climate.Weather.RAIN, Climate.Weather.COLD);
                     for (Element e : Element.values()) out.append(String.format(" %s+%.2f", e.name().charAt(0), DamageRules.accessoryPower(p, e)));
                 }
                 case WEREWOLF, BRISTLE, LUWU, RAIJU, AZURE_DRAGON, WHITE_TIGER, BLACK_TORTOISE -> {

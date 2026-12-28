@@ -392,7 +392,7 @@ public final class DamageRules {
         };
         float n = on ? ACCESSORY_POWER : 0.0f;
         if (e == Element.FIRE && FolkTrinkets.wearsBelt(p)) n += FolkTrinkets.BELT_POWER;
-        return n + SetBonus.power(p, e) + PieceBonus.power(p, e);   // 갑옷 세트와 부위
+        return n + SetBonus.power(p, e) + PieceBonus.power(p, e) + EvoBonus.power(p, e);   // 갑옷 세트와 부위
     }
 
     // ------------------------------------------------------------------ 피해 계산

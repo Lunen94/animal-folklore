@@ -134,10 +134,12 @@ public final class GearRegistry {
     public static final TagKey<Item> TIER_DIVINE = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/divine"));
     public static final TagKey<Item> TIER_QILIN = TagKey.create(Registries.ITEM, AnimalFolklore.id("tier/qilin"));
 
-    /** 무기: 하위 +1, 사방신 +2, 기린 +3. 진화 갑옷은 +1·+2·+3·+5 ({@link GuardianArmor}). 그 밖 0. */
+    /** 무기: 하위 +1, 사방신 +2, 기린 +3. 진화 갑옷은 +1·+2·+3·+5 ({@link GuardianArmor}), 만드는 갑옷 세트도 등급대로 +1·+2·+3·+5 ({@link SetBonus#enchant}). 그 밖 0. */
     public static int tierBonus(ItemStack s) {
         int armor = GuardianArmor.enchant(s);
         if (armor >= 0) return armor;
+        int set = SetBonus.enchant(s);
+        if (set > 0) return set;
         return s.is(TIER_QILIN) ? 3 : s.is(TIER_DIVINE) ? 2 : s.is(TIER_LESSER) ? 1 : 0;
     }
 
@@ -268,6 +270,8 @@ public final class GearRegistry {
         SetBonus.init();
         PieceBonus.init();
         ShellShield.init();
+        EvoBonus.init();
+        QilinSet.init();
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onApplicable);

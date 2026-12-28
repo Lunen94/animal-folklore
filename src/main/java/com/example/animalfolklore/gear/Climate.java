@@ -192,12 +192,12 @@ public final class Climate {
     /** 중간보스 세트: 필방은 더위, 육오는 추위의 고장을 1.5배로 누리면서 그 날씨에는 해를 입지 않는다. 먹빛 물비단은 비·뇌우, 라이주는 뇌우를 받지 않는다. */
     private static boolean immune(Player p, Weather w) {
         SetBonus b = w == Weather.CLEAR ? null : SetBonus.of(p);
-        return (b == SetBonus.INK_SILK || b == SetBonus.AZURE_DRAGON) && (w == Weather.RAIN || w == Weather.STORM) || b == SetBonus.RAIJU && w == Weather.STORM || b == SetBonus.BIFANG && w == Weather.HEAT || b == SetBonus.LUWU && w == Weather.COLD;
+        return b == SetBonus.QILIN || (b == SetBonus.INK_SILK || b == SetBonus.AZURE_DRAGON) && (w == Weather.RAIN || w == Weather.STORM) || b == SetBonus.RAIJU && w == Weather.STORM || b == SetBonus.BIFANG && w == Weather.HEAT || b == SetBonus.LUWU && w == Weather.COLD;
     }
 
     private static boolean home(Player p, Region r) {
         SetBonus b = SetBonus.of(p);
-        return (r == Region.NETHER || r == Region.DESERT) && b == SetBonus.BIFANG || r == Region.SNOW && b == SetBonus.LUWU;
+        return b == SetBonus.QILIN || (r == Region.NETHER || r == Region.DESERT) && b == SetBonus.BIFANG || r == Region.SNOW && b == SetBonus.LUWU;
     }
 
     static State look(Player p, Region region, Weather weather) {

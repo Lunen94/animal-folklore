@@ -40,12 +40,12 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** 상급 엘리트(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)와 중간보스(라이주·필방·육오·대지거북) 재료 갑옷, 사방신 갑주의 부위별 능력 (사용자 결정 2026-12-28). 먹빛 물비단은 네 벌이면 비·물에서 1.5배. */
+/** 상급 엘리트(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)와 중간보스(라이주·필방·육오·대지거북) 재료 갑옷, 사방신·기린 갑주의 부위별 능력 (사용자 결정 2026-12-28). 먹빛 물비단은 네 벌이면 비·물에서 1.5배. */
 public final class PieceBonus {
     private static final String SKY = "sky_feather", HEAT = "heat_scale", BRISTLE = "bristle_white_fur", INK = "ink_silk",
             RAIJU = "raiju_hide", BIFANG = "bifang_flame", LUWU = "luwu_pelt", TURTLE = "earth_turtle",
-            AZURE = "azure_dragon_guard", VERMILION = "vermilion_guard", TIGER = "white_tiger_guard", TORTOISE = "black_tortoise_guard";
-    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK, RAIJU, BIFANG, LUWU, TURTLE, AZURE, VERMILION, TIGER, TORTOISE);
+            AZURE = "azure_dragon_guard", VERMILION = "vermilion_guard", TIGER = "white_tiger_guard", TORTOISE = "black_tortoise_guard", QILIN = "qilin_guard";
+    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK, RAIJU, BIFANG, LUWU, TURTLE, AZURE, VERMILION, TIGER, TORTOISE, QILIN);
     private static final float MORE = 1.10f, LESS = 0.90f, GUST = 0.15f, BLEED = 0.15f, RESIST = 0.20f, FLAME = 0.05f, SCORCH = 0.25f, RETURN = 0.20f, DODGE = 0.10f;
     private static final float BOLT = 0.20f, BOLT_DAMAGE = 5.0f, AURA_DAMAGE = 2.0f, FLEET = 0.35f, HUNT = 1.15f, WOUND = 0.20f, EXPOSED = 1.05f, WHOLE = 0.70f;
     private static final double AURA_RADIUS = 4.0, GUST_RADIUS = 3.0, SLOW_RADIUS = 3.0;
@@ -104,13 +104,29 @@ public final class PieceBonus {
         return wears(e, EquipmentSlot.HEAD, TORTOISE);
     }
 
+    static boolean qilinHelmet(LivingEntity e) {
+        return wears(e, EquipmentSlot.HEAD, QILIN);
+    }
+
+    static boolean qilinChest(LivingEntity e) {
+        return wears(e, EquipmentSlot.CHEST, QILIN);
+    }
+
+    static boolean qilinLegs(LivingEntity e) {
+        return wears(e, EquipmentSlot.LEGS, QILIN);
+    }
+
+    static boolean qilinBoots(LivingEntity e) {
+        return wears(e, EquipmentSlot.FEET, QILIN);
+    }
+
     static boolean azureLegs(LivingEntity e) {
         return wears(e, EquipmentSlot.LEGS, AZURE);
     }
 
-    /** 주는 마법 피해: 라이주 투구 1.1배, 청룡 투구 1.15배. */
+    /** 주는 마법 피해: 라이주 투구 1.1배, 청룡 투구 1.15배, 기린 투구 1.2배. */
     static float magic(LivingEntity e) {
-        return wears(e, EquipmentSlot.HEAD, RAIJU) ? MORE : wears(e, EquipmentSlot.HEAD, AZURE) ? HUNT : 1.0f;
+        return wears(e, EquipmentSlot.HEAD, RAIJU) ? MORE : wears(e, EquipmentSlot.HEAD, AZURE) ? HUNT : qilinHelmet(e) ? 1.20f : 1.0f;
     }
 
     /** 무적 시간에 막히지 않고, 칼의 피해를 막지도 않는 덧피해. */
@@ -155,11 +171,11 @@ public final class PieceBonus {
         if (p.tickCount % 4 == 0 && p.isShiftKeyDown() && !p.level().isClientSide() && !p.onGround() && !p.isInWater() && !p.getAbilities().flying && !p.isFallFlying() && wears(p, EquipmentSlot.FEET, AZURE))
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, false));
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel level)) return;
-        SetBonus.set(p, "sky_legs", Attributes.MOVEMENT_SPEED, azureLegs(p) || wears(p, EquipmentSlot.LEGS, TIGER) ? 0.15 : wears(p, EquipmentSlot.LEGS, SKY) ? 0.08 : wears(p, EquipmentSlot.LEGS, RAIJU) ? 0.12 : wears(p, EquipmentSlot.LEGS, LUWU) ? 0.10 : turtleLegs(p) || tortoiseLegs(p) ? -0.05 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "luwu_legs", Attributes.ATTACK_DAMAGE, wears(p, EquipmentSlot.LEGS, TIGER) ? 2.0 : wears(p, EquipmentSlot.LEGS, LUWU) ? 1.0 : 0.0, Operation.ADD_VALUE);
+        SetBonus.set(p, "sky_legs", Attributes.MOVEMENT_SPEED, qilinLegs(p) ? 0.20 : azureLegs(p) || wears(p, EquipmentSlot.LEGS, TIGER) ? 0.15 : wears(p, EquipmentSlot.LEGS, SKY) ? 0.08 : wears(p, EquipmentSlot.LEGS, RAIJU) ? 0.12 : wears(p, EquipmentSlot.LEGS, LUWU) ? 0.10 : turtleLegs(p) || tortoiseLegs(p) ? -0.05 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        SetBonus.set(p, "luwu_legs", Attributes.ATTACK_DAMAGE, qilinLegs(p) ? 3.0 : wears(p, EquipmentSlot.LEGS, TIGER) ? 2.0 : wears(p, EquipmentSlot.LEGS, LUWU) ? 1.0 : 0.0, Operation.ADD_VALUE);
         SetBonus.set(p, "turtle_legs", NeoForgeMod.SWIM_SPEED, tortoiseLegs(p) ? 0.20 : turtleLegs(p) ? 0.15 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "azure_boots", Attributes.FALL_DAMAGE_MULTIPLIER, wears(p, EquipmentSlot.FEET, AZURE) ? -1.0 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "sky_boots", Attributes.JUMP_STRENGTH, wears(p, EquipmentSlot.FEET, SKY) ? 0.08 : wears(p, EquipmentSlot.FEET, RAIJU) || wears(p, EquipmentSlot.FEET, LUWU) || wears(p, EquipmentSlot.FEET, AZURE) || wears(p, EquipmentSlot.FEET, VERMILION) || wears(p, EquipmentSlot.FEET, TIGER) ? SetBonus.JUMP_ONE : 0.0, Operation.ADD_VALUE);
+        SetBonus.set(p, "azure_boots", Attributes.FALL_DAMAGE_MULTIPLIER, wears(p, EquipmentSlot.FEET, AZURE) || qilinBoots(p) ? -1.0 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        SetBonus.set(p, "sky_boots", Attributes.JUMP_STRENGTH, wears(p, EquipmentSlot.FEET, SKY) ? 0.08 : wears(p, EquipmentSlot.FEET, RAIJU) || wears(p, EquipmentSlot.FEET, LUWU) || wears(p, EquipmentSlot.FEET, AZURE) || wears(p, EquipmentSlot.FEET, VERMILION) || wears(p, EquipmentSlot.FEET, TIGER) || qilinBoots(p) ? SetBonus.JUMP_ONE : 0.0, Operation.ADD_VALUE);
         SetBonus.set(p, "heat_boots", Attributes.MOVEMENT_SPEED, (wears(p, EquipmentSlot.FEET, HEAT) || fireBoots(p)) && level.dimension() == Level.NETHER ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         float wet = wet(p);
         // 숨이 줄 확률은 1/(1+보너스): 0.5 면 2/3, 1 이면 1/2 (줄이는 몫 1/3 의 1.5배)
@@ -171,13 +187,13 @@ public final class PieceBonus {
         if (wears(p, EquipmentSlot.FEET, INK)) slow(level, p, SLOW_RADIUS * wet, 0);
         else if (turtleBoots(p)) slow(level, p, AURA_RADIUS, 0);
         else if (tortoiseBoots(p)) slow(level, p, 5.0, 1);
-        else if (wears(p, EquipmentSlot.FEET, RAIJU)) crackle(level, p, DamageTypes.LIGHTNING_BOLT, AURA_DAMAGE, ParticleTypes.ELECTRIC_SPARK);
-        else if (wears(p, EquipmentSlot.FEET, VERMILION)) crackle(level, p, DamageTypes.IN_FIRE, 3.0f, ParticleTypes.FLAME);
+        else if (wears(p, EquipmentSlot.FEET, RAIJU)) crackle(level, p, AURA_RADIUS, DamageTypes.LIGHTNING_BOLT, AURA_DAMAGE, ParticleTypes.ELECTRIC_SPARK);
+        else if (wears(p, EquipmentSlot.FEET, VERMILION)) crackle(level, p, AURA_RADIUS, DamageTypes.IN_FIRE, 3.0f, ParticleTypes.FLAME);
     }
 
-    /** 둘레 4블록의 보이는 적에게 1초마다: 라이주 장화 번개 2, 주작 장화 불 3. */
-    private static void crackle(ServerLevel level, Player p, net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type, float damage, net.minecraft.core.particles.SimpleParticleType spark) {
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(AURA_RADIUS), x -> hostile(x, p) && x.hasLineOfSight(p)))
+    /** 둘레의 보이는 적에게 1초마다: 라이주 장화 번개 2, 주작 장화 불 3, 기린 장화 냉기 3. */
+    static void crackle(ServerLevel level, Player p, double radius, net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type, float damage, net.minecraft.core.particles.SimpleParticleType spark) {
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(radius), x -> hostile(x, p) && x.hasLineOfSight(p)))
             if (strike(level, m, DamageRules.source(level, type, p, p), damage))
                 level.sendParticles(spark, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 6, m.getBbWidth() * 0.3, m.getBbHeight() * 0.25, m.getBbWidth() * 0.3, 0.05);
     }
@@ -199,7 +215,7 @@ public final class PieceBonus {
     }
 
     /** 둘레의 적을 느리게 (길들인 몹 제외, 중립 몹은 이쪽을 노릴 때만). */
-    private static int slow(ServerLevel level, Player p, double radius, int amplifier) {
+    static int slow(ServerLevel level, Player p, double radius, int amplifier) {
         int n = 0;
         for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(radius), x -> hostile(x, p)))
             if (m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, amplifier, true, true), p)) n++;
@@ -210,7 +226,7 @@ public final class PieceBonus {
         return m.isAlive() && m instanceof Enemy && !Allies.tamedMonster(m) && !(m instanceof NeutralMob && m.getTarget() != to);
     }
 
-    private static void onIncoming(LivingIncomingDamageEvent event) {
+    static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
         DamageSource src = event.getSource();
         if (src.is(DamageTypes.HOT_FLOOR) && wears(p, EquipmentSlot.FEET, HEAT) || src.is(DamageTypes.ON_FIRE) && wears(p, EquipmentSlot.LEGS, BIFANG)
@@ -218,8 +234,9 @@ public final class PieceBonus {
             event.setCanceled(true);
             return;
         }
-        boolean flame = wears(p, EquipmentSlot.CHEST, BIFANG);
-        float dodge = (flame ? FLEET : 0.0f) + (wears(p, EquipmentSlot.LEGS, INK) ? DODGE * wet(p) : 0.0f);
+        float evo = EvoBonus.dodge(p);
+        boolean flame = evo > 0.0f || wears(p, EquipmentSlot.CHEST, BIFANG);
+        float dodge = evo + (wears(p, EquipmentSlot.CHEST, BIFANG) ? FLEET : 0.0f) + (wears(p, EquipmentSlot.LEGS, INK) ? DODGE * wet(p) : 0.0f);
         if (dodge > 0.0f && p.invulnerableTime <= 10 && melee(src, p) && p.getRandom().nextFloat() < dodge) {
             event.setCanceled(true);
             level.sendParticles(flame ? ParticleTypes.FLAME : ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.35, 0.6, 0.35, 0.02);
@@ -281,7 +298,7 @@ public final class PieceBonus {
 
     // ------------------------------------------------------------------ 자동 시험
 
-    private static Mob husk(ServerLevel level, double x, double z) {
+    static Mob husk(ServerLevel level, double x, double z) {
         Mob m = EntityType.HUSK.create(level, EntitySpawnReason.COMMAND);
         m.setPos(x, 210, z);
         level.addFreshEntity(m);
