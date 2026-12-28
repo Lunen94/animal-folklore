@@ -34,15 +34,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 네 부위 세트 효과 (사용자 결정 2026-12-28). 진화 갑옷은 세트 효과가 없는 대신 부위마다 강하고, 늑대인간 털가죽은 부위 효과만 있다.
+ * 네 부위 세트 효과 (사용자 결정 2026-12-28). 진화 갑옷은 세트 효과가 없는 대신 부위마다 강하다.
  * 이무기·요르문간드의 세트 효과는 전부터 각자 코드에 있다.
  */
 public enum SetBonus {
-    SKY_FEATHER("sky_feather"), HEAT_SCALE("heat_scale"), BRISTLE("bristle_white_fur"), INK_SILK("ink_silk"), ORICHALCUM("frozen_orichalcum"),
+    WEREWOLF("werewolf_pelt"), SKY_FEATHER("sky_feather"), HEAT_SCALE("heat_scale"), BRISTLE("bristle_white_fur"), INK_SILK("ink_silk"), ORICHALCUM("frozen_orichalcum"),
     RAIJU("raiju_hide"), BIFANG("bifang_flame"), LUWU("luwu_pelt"), TURTLE("earth_turtle"),
     AZURE_DRAGON("azure_dragon_guard"), VERMILION("vermilion_guard"), WHITE_TIGER("white_tiger_guard"), BLACK_TORTOISE("black_tortoise_guard"), QILIN("qilin_guard");
 
-    private static final float BRISTLE_CHANCE = 0.20f, RAIJU_CHANCE = 0.15f, RAIJU_DAMAGE = 3.0f, ELEMENT = 0.10f;
+    private static final float BRISTLE_CHANCE = 0.20f, RAIJU_CHANCE = 0.15f, RAIJU_DAMAGE = 3.0f, ELEMENT = 0.10f, WOLF_CHANCE = 0.30f, WOLF_HEAL = 1.0f;
     private static final int TURTLE_CALM = 200;
     private static final float TURTLE_SHIELD = 4.0f;
 
@@ -157,8 +157,17 @@ public enum SetBonus {
         }
         if (event.getNewDamage() <= 0.0f || !src.is(DamageTypes.PLAYER_ATTACK) || !(src.getEntity() instanceof Player p) || src.getDirectEntity() != p || victim == p) return;
         SetBonus b = of(p);
-        if (b == BIFANG) victim.igniteForSeconds(3.0f);
+        if (b == WEREWOLF) feast(p, level.getGameTime());
+        else if (b == BIFANG) victim.igniteForSeconds(3.0f);
         else if (b == RAIJU && p.getRandom().nextFloat() < RAIJU_CHANCE) spark(level, p, victim);
+    }
+
+    private static final Map<Player, Long> FEAST = new WeakHashMap<>();
+
+    /** 늑대인간: 근접으로 때리면 30%로 체력 1 회복. 휩쓸기로 여럿을 맞혀도 한 번만 굴린다. */
+    private static void feast(Player p, long now) {
+        Long last = FEAST.put(p, now);
+        if ((last == null || last != now) && p.getRandom().nextFloat() < WOLF_CHANCE) p.heal(WOLF_HEAL);
     }
 
     /** 라이주: 맞은 적에서 5칸 안의 가장 가까운 다른 적에게 번개 (바람 피해 3). */
@@ -212,8 +221,8 @@ public enum SetBonus {
                 case AZURE_DRAGON, VERMILION, WHITE_TIGER, QILIN -> {
                     for (Element e : Element.values()) out.append(String.format(" %s+%.2f", e.name().charAt(0), DamageRules.accessoryPower(p, e)));
                 }
-                case BIFANG, RAIJU -> {
-                    int fires = 0, sparks = 0;
+                case WEREWOLF, BIFANG, RAIJU -> {
+                    int fires = 0, sparks = 0, heals = 0;
                     float dealt = 0;
                     for (int i = 0; i < 400; i++) {
                         var a = net.minecraft.world.entity.EntityType.HUSK.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -222,7 +231,13 @@ public enum SetBonus {
                         c.setPos(42.5, 210, 42.5);
                         level.addFreshEntity(a);
                         level.addFreshEntity(c);
+                        p.setHealth(5.0f);
+                        FEAST.remove(p);
                         a.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);
+                        c.invulnerableTime = 0;
+                        if (b == WEREWOLF) c.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);   // 같은 틱의 둘째 적은 굴리지 않는다
+                        if (p.getHealth() == 6.0f) heals++;
+                        else if (p.getHealth() != 5.0f) out.append(" heal?").append(p.getHealth());
                         if (a.isOnFire()) fires++;
                         if (c.getHealth() < c.getMaxHealth()) {
                             sparks++;
@@ -231,7 +246,7 @@ public enum SetBonus {
                         a.discard();
                         c.discard();
                     }
-                    out.append(String.format(" fire %d spark %d/400 dealt %.2f", fires, sparks, dealt));
+                    out.append(String.format(" fire %d spark %d/400 dealt %.2f heal %d/400", fires, sparks, dealt, heals));
                 }
                 default -> {}
             }
@@ -240,6 +255,8 @@ public enum SetBonus {
         onTick(new PlayerTickEvent.Post(p));
         out.append(String.format(" | off fall %.2f swing %.2f shield %.0f", p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER), p.getAttributeValue(Attributes.ATTACK_SPEED), p.getAbsorptionAmount()));
         HURT.remove(p);
+        FEAST.remove(p);
+        p.setHealth(p.getMaxHealth());
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         p.tickCount = age;
         System.out.println(out);

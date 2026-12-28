@@ -65,7 +65,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li>블랙 샥의 그림자 단검: 공격 6 · 속도 2.0, 등 뒤에서 치면 1.5배</li>
  *   <li>쿠루피라의 붉은 갈기 창: 공격 7 · 속도 1.3, 숲과 정글에서 공격력 +2</li>
  *   <li>늑대인간 털가죽 갑옷: 방어 3·6·5·3 · 강도 1씩. 두건은 밤눈, 웃옷은 밤에 공격력 +1, 바지는 밤에 이동 속도 +10%(둘 다 보름달엔 두 배), 신발은 낙하 피해 -30%.
- *       부위 효과가 좋아 세트 효과는 두지 않는다 (사용자 결정 2026-12-28).</li>
+ *       세트 효과는 SetBonus (사용자 결정 2026-12-28).</li>
  * </ul>
  */
 public final class EliteGear {
@@ -186,10 +186,10 @@ public final class EliteGear {
         boolean night = CommonGear.night(p.level());
         double moon = !night ? 0.0 : LegendRegistry.fullMoon(p.level()) ? 2.0 : 1.0;
         set(p, Attributes.ATTACK_DAMAGE, WOLF_ATTACK, p.getItemBySlot(EquipmentSlot.CHEST).is(WOLF_CHESTPLATE.get()) ? moon : 0.0, Operation.ADD_VALUE);
-        set(p, Attributes.MOVEMENT_SPEED, WOLF_SPEED, p.getItemBySlot(EquipmentSlot.LEGS).is(WOLF_LEGGINGS.get()) ? 0.10 * moon : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        set(p, Attributes.FALL_DAMAGE_MULTIPLIER, WOLF_FALL, p.getItemBySlot(EquipmentSlot.FEET).is(WOLF_BOOTS.get()) ? -0.3 : 0.0, Operation.ADD_MULTIPLIED_BASE);
+        set(p, Attributes.MOVEMENT_SPEED, WOLF_SPEED, p.getItemBySlot(EquipmentSlot.LEGS).is(WOLF_LEGGINGS.get()) ? 0.05 * moon : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        set(p, Attributes.FALL_DAMAGE_MULTIPLIER, WOLF_FALL, p.getItemBySlot(EquipmentSlot.FEET).is(WOLF_BOOTS.get()) ? -0.05 : 0.0, Operation.ADD_MULTIPLIED_BASE);
         // 밤눈: 깜빡이지 않게 11초로 계속 새로 건다
-        if (night && p.tickCount % 20 == 0 && p.getItemBySlot(EquipmentSlot.HEAD).is(WOLF_HELMET.get()))
+        if (moon == 2.0 && p.tickCount % 20 == 0 && p.getItemBySlot(EquipmentSlot.HEAD).is(WOLF_HELMET.get()))
             p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, true, false, true));
     }
 
