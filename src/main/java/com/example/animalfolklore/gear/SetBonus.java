@@ -115,6 +115,7 @@ public enum SetBonus {
         Player p = event.getEntity();
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel level)) return;
         SetBonus b = of(p);
+        set(p, "fall", Attributes.FALL_DAMAGE_MULTIPLIER, b == SKY_FEATHER ? -0.35 : 0.0, Operation.ADD_MULTIPLIED_BASE);
         boolean hot = b == HEAT_SCALE && hot(level, p.blockPosition());
         set(p, "hot_attack", Attributes.ATTACK_DAMAGE, hot ? 1.0 : 0.0, Operation.ADD_VALUE);
         set(p, "hot_speed", Attributes.MOVEMENT_SPEED, hot ? 0.05 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
@@ -224,9 +225,18 @@ public enum SetBonus {
             dress(p, b.prefix);
             onTick(new PlayerTickEvent.Post(p));
             switch (b) {
-                case SKY_FEATHER -> out.append(String.format(" vsWater %.3f vsWind %.3f wind+%.2f", DamageRules.elementDefense(p, Element.WATER), DamageRules.elementDefense(p, Element.WIND), DamageRules.accessoryPower(p, Element.WIND)));
+                case SKY_FEATHER -> out.append(String.format(" fall %.2f vsWater %.3f vsWind %.3f wind+%.2f", p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER), DamageRules.elementDefense(p, Element.WATER), DamageRules.elementDefense(p, Element.WIND), DamageRules.accessoryPower(p, Element.WIND)));
                 case HEAT_SCALE -> {
                     out.append(String.format(" fire+%.2f", DamageRules.accessoryPower(p, Element.FIRE)));
+                    var at = level.findClosestBiome3d(h -> h.is(net.minecraft.world.level.biome.Biomes.DESERT) || h.is(net.minecraft.tags.BiomeTags.IS_BADLANDS), p.blockPosition(), 6400, 64, 64);
+                    if (at != null) {
+                        double hit = p.getAttributeValue(Attributes.ATTACK_DAMAGE), speed = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+                        p.setPos(at.getFirst().getX() + 0.5, at.getFirst().getY(), at.getFirst().getZ() + 0.5);
+                        onTick(new PlayerTickEvent.Post(p));
+                        out.append(String.format(" hot attack+%.1f speed x%.2f", p.getAttributeValue(Attributes.ATTACK_DAMAGE) - hit, p.getAttributeValue(Attributes.MOVEMENT_SPEED) / speed));
+                        p.setPos(40.5, 210, 40.5);
+                        onTick(new PlayerTickEvent.Post(p));
+                    } else out.append(" no hot biome");
                     climate(p, out, Climate.Region.DESERT, Climate.Region.SNOW, Climate.Weather.HEAT, Climate.Weather.COLD);
                 }
                 case LUWU -> out.append(String.format(" swing %.2f", p.getAttributeValue(Attributes.ATTACK_SPEED)));
@@ -245,6 +255,7 @@ public enum SetBonus {
                     for (Element e : Element.values()) out.append(String.format(" %s+%.2f", e.name().charAt(0), DamageRules.accessoryPower(p, e)));
                 }
                 case WEREWOLF, BRISTLE, BIFANG, RAIJU -> {
+                    if (b == BRISTLE) out.append(String.format(" kb %.2f", p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)));
                     if (b == BRISTLE) climate(p, out, Climate.Region.SNOW, Climate.Region.DESERT, Climate.Weather.COLD, Climate.Weather.HEAT);
                     int fires = 0, sparks = 0, heals = 0, bleeds = 0;
                     float dealt = 0;

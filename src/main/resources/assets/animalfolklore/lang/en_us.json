@@ -2414,7 +2414,7 @@
   "item.animalfolklore.werewolf_pelt_boots": "Werewolf Pelt Boots",
   "tooltip.animalfolklore.werewolf_pelt_boots.0": "-5% fall damage",
   "tooltip.animalfolklore.set_bonus": "Full set: %s",
-  "set_bonus.animalfolklore.sky_feather": "Wind element +5, +10% wind damage dealt",
+  "set_bonus.animalfolklore.sky_feather": "Wind element +5, +10% wind damage dealt, -35% fall damage",
   "set_bonus.animalfolklore.heat_scale": "+5% fire damage dealt. In the Nether, deserts and badlands: +1 attack damage, +5% speed. Hot region bonuses and heat penalties are 1.5x",
   "set_bonus.animalfolklore.bristle_white_fur": "Hits have a 15% chance to cause 5 seconds of bleeding; +20% knockback resistance; 20% chance to return 10 true damage to melee attackers. Cold region bonuses and cold penalties are 1.5x",
   "set_bonus.animalfolklore.ink_silk": "Ignores rain and storm effects. Piece abilities are 1.5x in rain or water",

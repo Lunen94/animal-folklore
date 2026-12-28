@@ -2414,7 +2414,7 @@
   "item.animalfolklore.werewolf_pelt_boots": "늑대인간 털가죽 신발",
   "tooltip.animalfolklore.werewolf_pelt_boots.0": "낙하 피해 -5%",
   "tooltip.animalfolklore.set_bonus": "네 벌: %s",
-  "set_bonus.animalfolklore.sky_feather": "바람 속성 +5, 주는 바람 속성 피해 +10%",
+  "set_bonus.animalfolklore.sky_feather": "바람 속성 +5, 주는 바람 속성 피해 +10%, 낙하 피해 -35%",
   "set_bonus.animalfolklore.heat_scale": "주는 불 속성 피해 +5%. 네더·사막·악지에서 공격력 +1, 이동 속도 +5%. 더운 지역의 이로운 효과와 더위 디버프 1.5배",
   "set_bonus.animalfolklore.bristle_white_fur": "때리면 15% 확률로 출혈 5초, 밀치기 저항 +20%. 근접으로 맞으면 20% 확률로 고정 피해 10을 되돌린다. 추운 지역의 이로운 효과와 추위 디버프 1.5배",
   "set_bonus.animalfolklore.ink_silk": "비·뇌우의 날씨 효과를 받지 않는다. 비를 맞거나 물에 있으면 부위 능력 1.5배",
