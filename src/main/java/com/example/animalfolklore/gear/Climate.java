@@ -120,14 +120,14 @@ public final class Climate {
         return new Change(Attributes.BLOCK_BREAK_SPEED, "mining", -n, MUL, true);
     }
 
-    /** 지금 상태. shield: 날씨를 막는 부위 수(0·1·2), warm: 모닥불 곁, attuned: 고장과 맞는 방어구 두 부위 이상. */
-    public record State(Region region, boolean attuned, Weather weather, int shield, boolean warm) {
+    /** 지금 상태. shield: 날씨를 막는 부위 수(0·1·2, −1 이면 {@link #fervent} 세트라 1.5배로 받는다), fervent: 고장의 효과도 1.5배, warm: 모닥불 곁, attuned: 고장과 맞는 방어구 두 부위 이상. */
+    public record State(Region region, boolean attuned, Weather weather, int shield, boolean warm, boolean fervent) {
         double weatherScale() {
-            return this.warm || this.shield >= 2 ? 0.0 : this.shield == 1 ? 0.5 : 1.0;
+            return this.warm || this.shield >= 2 ? 0.0 : this.shield < 0 ? 1.5 : this.shield == 1 ? 0.5 : 1.0;
         }
 
         double regionScale() {
-            return this.attuned ? 2.0 : 1.0;
+            return (this.attuned ? 2.0 : 1.0) * (this.fervent ? 1.5 : 1.0);
         }
     }
 
@@ -182,16 +182,23 @@ public final class Climate {
         return false;
     }
 
+    /** 내열 비늘 네 벌은 더위, 쇠바늘 흰털 네 벌은 추위에서 고장의 이로움도 날씨의 해로움도 1.5배 (사용자 결정 2026-12-28). 우산과 모닥불은 그대로 막는다. */
+    private static boolean fervent(Player p, boolean hot, boolean cold) {
+        if (!hot && !cold) return false;
+        SetBonus b = SetBonus.of(p);
+        return hot && b == SetBonus.HEAT_SCALE || cold && b == SetBonus.BRISTLE;
+    }
+
     static State look(Player p, Region region, Weather weather) {
-        int shield = weather == Weather.CLEAR ? 0 : com.example.animalfolklore.craft.CommonGear.holdsUmbrella(p) ? 2 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
+        int shield = weather == Weather.CLEAR ? 0 : com.example.animalfolklore.craft.CommonGear.holdsUmbrella(p) || (weather == Weather.RAIN || weather == Weather.STORM) && SetBonus.of(p) == SetBonus.INK_SILK ? 2 : fervent(p, weather == Weather.HEAT, weather == Weather.COLD) ? -1 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
         return new State(region, region.element != null && pieces(p, List.of(region.element), false) >= 2, weather, shield,
-                weather == Weather.COLD && shield < 2 && campfire(p, p.level()));
+                weather == Weather.COLD && shield < 2 && campfire(p, p.level()), fervent(p, region == Region.NETHER || region == Region.DESERT, region == Region.SNOW));
     }
 
     // ------------------------------------------------------------------ 매 1초
 
     private static final class Track {
-        State state = new State(Region.NONE, false, Weather.CLEAR, 0, false);
+        State state = new State(Region.NONE, false, Weather.CLEAR, 0, false, false);
         Region region = Region.NONE;
         Weather weather = Weather.CLEAR;
         int same;
@@ -204,7 +211,7 @@ public final class Climate {
 
     public static State of(Player p) {
         Track t = TRACKS.get(p.getUUID());
-        return t == null ? new State(Region.NONE, false, Weather.CLEAR, 0, false) : t.state;
+        return t == null ? new State(Region.NONE, false, Weather.CLEAR, 0, false, false) : t.state;
     }
 
     public static void onTick(PlayerTickEvent.Post event) {
@@ -273,12 +280,12 @@ public final class Climate {
         out.add(Component.translatable(k + "region." + s.region().key()).withStyle(ChatFormatting.WHITE));
         if (s.region().change != null) {
             out.add(s.region().change.text(s.regionScale()).copy().withStyle(ChatFormatting.GREEN));
-            out.add(Component.translatable(k + (s.attuned() ? "attuned" : "attune"), Component.translatable("element.animalfolklore." + s.region().element.key())).withStyle(ChatFormatting.GRAY));
+            out.add(Component.translatable(k + (s.fervent() && s.attuned() ? "fervent" : s.attuned() ? "attuned" : "attune"), Component.translatable("element.animalfolklore." + s.region().element.key())).withStyle(ChatFormatting.GRAY));
         }
         out.add(Component.translatable(k + "weather." + s.weather().key()).withStyle(ChatFormatting.WHITE));
         if (s.weather() != Weather.CLEAR) {
             if (s.weatherScale() > 0.0) for (Change c : s.weather().changes) out.add(c.text(s.weatherScale()).copy().withStyle(ChatFormatting.RED));
-            out.add(Component.translatable(k + (s.warm() ? "warm" : s.shield() >= 2 ? "shielded" : s.shield() == 1 ? "half" : "hint." + s.weather().key())).withStyle(ChatFormatting.GRAY));
+            out.add(Component.translatable(k + (s.warm() ? "warm" : s.shield() >= 2 ? "shielded" : s.shield() == 1 ? "half" : s.shield() < 0 ? "harsh" : "hint." + s.weather().key())).withStyle(ChatFormatting.GRAY));
         }
         return out;
     }

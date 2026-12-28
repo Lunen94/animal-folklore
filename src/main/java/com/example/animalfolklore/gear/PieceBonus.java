@@ -1,7 +1,6 @@
 package com.example.animalfolklore.gear;
 
 import com.example.animalfolklore.AnimalFolklore;
-import com.example.animalfolklore.craft.FolkTrinkets;
 import com.example.animalfolklore.effect.BleedingEffect;
 import com.example.animalfolklore.entity.Allies;
 import com.example.animalfolklore.registry.ModEffects;
@@ -38,12 +37,12 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** 상급 엘리트 재료 갑옷 네 벌(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)의 부위별 능력 (사용자 요청 2026-12-28, 수치는 우리가 정함). */
+/** 상급 엘리트 재료 갑옷 네 벌(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)의 부위별 능력 (사용자 결정 2026-12-28). 먹빛 물비단은 네 벌이면 비·물에서 1.5배. */
 public final class PieceBonus {
     private static final String SKY = "sky_feather", HEAT = "heat_scale", BRISTLE = "bristle_white_fur", INK = "ink_silk";
     private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK);
-    private static final float MORE = 1.10f, GUST = 0.20f, SCORCH = 0.25f, RETURN = 0.20f, DODGE = 0.10f;
-    private static final double GUST_RADIUS = 4.0, SLOW_RADIUS = 3.0;
+    private static final float MORE = 1.10f, LESS = 0.90f, GUST = 0.15f, BLEED = 0.15f, RESIST = 0.20f, FLAME = 0.05f, SCORCH = 0.25f, RETURN = 0.20f, DODGE = 0.10f;
+    private static final double GUST_RADIUS = 3.0, SLOW_RADIUS = 3.0;
 
     private PieceBonus() {}
 
@@ -58,6 +57,21 @@ public final class PieceBonus {
             default -> "_boots";
         };
         return id.getNamespace().equals(AnimalFolklore.MODID) && id.getPath().equals(set + part);
+    }
+
+    /** 먹빛 물비단 네 벌: 비를 맞거나 물에 있으면 부위 능력 1.5배. */
+    private static float wet(Player p) {
+        return p.isInWaterOrRain() && SetBonus.of(p) == SetBonus.INK_SILK ? 1.5f : 1.0f;
+    }
+
+    /** 내열 비늘 각반: 몸에 불이 붙어 있으면 주는 불 피해 +5%. */
+    static float power(Player p, ElementCycle.Element e) {
+        return e == ElementCycle.Element.FIRE && p.isOnFire() && wears(p, EquipmentSlot.LEGS, HEAT) ? FLAME : 0.0f;
+    }
+
+    /** 쇠바늘 흰털 장화: 출혈을 20%로 버틴다. */
+    public static boolean resistsBleeding(LivingEntity e) {
+        return wears(e, EquipmentSlot.FEET, BRISTLE) && e.getRandom().nextFloat() < RESIST;
     }
 
     static void tooltip(ItemStack stack, Consumer<Component> out) {
@@ -76,7 +90,7 @@ public final class PieceBonus {
     }
 
     /** 바로 곁에서 몸으로 한 공격 (보스의 속성 공격도 붙어서 때리면 친다). 가시·폭발·고정 피해는 아니다. */
-    private static boolean melee(DamageSource src, LivingEntity victim) {
+    static boolean melee(DamageSource src, LivingEntity victim) {
         return src.getEntity() instanceof LivingEntity by && by != victim && src.getDirectEntity() == by && !src.is(DamageTypes.THORNS) && !src.is(DamageTypeTags.IS_EXPLOSION)
                 && !src.is(DamageRules.TRUE_DAMAGE) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && by.getBoundingBox().inflate(3.0).intersects(victim.getBoundingBox());
     }
@@ -87,17 +101,17 @@ public final class PieceBonus {
         SetBonus.set(p, "sky_legs", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.LEGS, SKY) ? 0.08 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         SetBonus.set(p, "sky_boots", Attributes.JUMP_STRENGTH, wears(p, EquipmentSlot.FEET, SKY) ? 0.08 : 0.0, Operation.ADD_VALUE);
         SetBonus.set(p, "heat_boots", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.FEET, HEAT) && level.dimension() == Level.NETHER ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "bristle_legs", Attributes.KNOCKBACK_RESISTANCE, wears(p, EquipmentSlot.LEGS, BRISTLE) ? 0.30 : 0.0, Operation.ADD_VALUE);
-        SetBonus.set(p, "bristle_boots", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.FEET, BRISTLE) && FolkTrinkets.cold(level, p.blockPosition()) ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "ink_head", Attributes.OXYGEN_BONUS, wears(p, EquipmentSlot.HEAD, INK) ? 1.0 : 0.0, Operation.ADD_VALUE);
-        if (p.tickCount % 60 == 0 && p.isInWaterOrRain() && wears(p, EquipmentSlot.CHEST, INK)) p.heal(1.0f);
+        float wet = wet(p);
+        // 숨이 줄 확률은 1/(1+보너스): 0.5 면 2/3, 1 이면 1/2 (줄이는 몫 1/3 의 1.5배)
+        SetBonus.set(p, "ink_head", Attributes.OXYGEN_BONUS, wears(p, EquipmentSlot.HEAD, INK) ? wet > 1.0f ? 1.0 : 0.5 : 0.0, Operation.ADD_VALUE);
+        if (p.tickCount % 60 == 0 && p.isInWaterOrRain() && wears(p, EquipmentSlot.CHEST, INK)) p.heal(wet);
         if (p.tickCount % 20 == 0 && !p.isSpectator() && wears(p, EquipmentSlot.FEET, INK)) slow(level, p);
     }
 
     /** 먹빛 신: 둘레 3블록의 적을 느리게 (길들인 몹 제외, 중립 몹은 이쪽을 노릴 때만). */
     private static int slow(ServerLevel level, Player p) {
         int n = 0;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SLOW_RADIUS), x -> hostile(x, p)))
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SLOW_RADIUS * wet(p)), x -> hostile(x, p)))
             if (m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0, true, true), p)) n++;
         return n;
     }
@@ -109,11 +123,11 @@ public final class PieceBonus {
     private static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
         DamageSource src = event.getSource();
-        if (src.is(DamageTypes.ON_FIRE) && wears(p, EquipmentSlot.LEGS, HEAT) || src.is(DamageTypes.HOT_FLOOR) && wears(p, EquipmentSlot.FEET, HEAT)) {
+        if (src.is(DamageTypes.HOT_FLOOR) && wears(p, EquipmentSlot.FEET, HEAT)) {
             event.setCanceled(true);
             return;
         }
-        if (p.invulnerableTime <= 10 && wears(p, EquipmentSlot.LEGS, INK) && melee(src, p) && p.getRandom().nextFloat() < DODGE) {
+        if (p.invulnerableTime <= 10 && wears(p, EquipmentSlot.LEGS, INK) && melee(src, p) && p.getRandom().nextFloat() < DODGE * wet(p)) {
             event.setCanceled(true);
             level.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.35, 0.6, 0.35, 0.02);
             level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 0.8f, 1.4f);
@@ -123,9 +137,11 @@ public final class PieceBonus {
     private static void onDamage(LivingDamageEvent.Pre event) {
         DamageSource src = event.getSource();
         LivingEntity victim = event.getEntity();
-        if (!(src.getEntity() instanceof Player p) || p == victim || src.is(DamageRules.TRUE_DAMAGE)) return;
-        if (src.is(DamageTypeTags.IS_PROJECTILE) && wears(p, EquipmentSlot.HEAD, SKY) || victim.isOnFire() && wears(p, EquipmentSlot.HEAD, HEAT)
-                || victim.hasEffect(ModEffects.BLEEDING) && wears(p, EquipmentSlot.HEAD, BRISTLE)) event.setNewDamage(event.getNewDamage() * MORE);
+        if (src.is(DamageRules.TRUE_DAMAGE)) return;
+        if (wears(victim, EquipmentSlot.HEAD, BRISTLE) && victim instanceof Player && src.getEntity() instanceof LivingEntity by && by != victim && by.hasEffect(ModEffects.BLEEDING))
+            event.setNewDamage(event.getNewDamage() * LESS);
+        if (!(src.getEntity() instanceof Player p) || p == victim) return;
+        if (src.is(DamageTypeTags.IS_PROJECTILE) && wears(p, EquipmentSlot.HEAD, SKY) || victim.isOnFire() && wears(p, EquipmentSlot.HEAD, HEAT)) event.setNewDamage(event.getNewDamage() * MORE);
     }
 
     private static void onDamaged(LivingDamageEvent.Post event) {
@@ -140,6 +156,7 @@ public final class PieceBonus {
                 by.hurtServer(level, level.damageSources().thorns(p), event.getNewDamage() * RETURN);
                 by.invulnerableTime = inv;   // 되돌린 피해가 칼의 피해를 막지 않게
             }
+            if (wears(p, EquipmentSlot.LEGS, BRISTLE) && p.getRandom().nextFloat() < BLEED) BleedingEffect.apply(by, 100, p);
         }
     }
 
@@ -184,7 +201,7 @@ public final class PieceBonus {
             p.setHealth(5.0f);
             Mob near = husk(level, 42.0, 40.5), far = husk(level, 46.5, 40.5);
             onTick(new PlayerTickEvent.Post(p));
-            out.append(String.format(" | %s armor %.0f/%.0f speed %.4f jump %.2f kb %.2f air %.0f slow %s/%s", set, p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS),
+            out.append(String.format(" | %s armor %.0f/%.0f speed %.4f jump %.2f kb %.2f air %.1f slow %s/%s", set, p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS),
                     p.getAttributeValue(Attributes.MOVEMENT_SPEED), p.getAttributeValue(Attributes.JUMP_STRENGTH), p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), p.getAttributeValue(Attributes.OXYGEN_BONUS),
                     near.hasEffect(MobEffects.SLOWNESS), far.hasEffect(MobEffects.SLOWNESS)));
             var hit = level.damageSources().playerAttack(p);
@@ -192,31 +209,43 @@ public final class PieceBonus {
             out.append(String.format(" deal plain %.0f arrow %.0f burning %.0f bleeding %.0f", dealt(level, p, hit, m -> {}), dealt(level, p, level.damageSources().arrow((net.minecraft.world.entity.projectile.arrow.AbstractArrow) arrow, p), m -> {}),
                     dealt(level, p, hit, m -> m.igniteForSeconds(5)), dealt(level, p, hit, m -> BleedingEffect.apply(m, 60, p))));
             var bite = level.damageSources().mobAttack(near);
-            int dodged = 0, burned = 0, blown = 0;
+            int dodged = 0, burned = 0, blown = 0, bled = 0, trued = 0, resisted = 0;
             float back = 0;
             for (int i = 0; i < 1000; i++) {
                 var in = new LivingIncomingDamageEvent(p, new DamageContainer(bite, 10.0f));
                 onIncoming(in);
                 if (in.isCanceled()) dodged++;
                 near.clearFire();
+                near.removeEffect(ModEffects.BLEEDING);
                 near.setDeltaMovement(0, 0, 0);
                 near.setHealth(near.getMaxHealth());
                 onDamaged(new LivingDamageEvent.Post(p, new DamageContainer(bite, 10.0f)));
                 if (near.isOnFire()) burned++;
                 if (near.getDeltaMovement().horizontalDistanceSqr() > 0.2) blown++;
+                if (near.hasEffect(ModEffects.BLEEDING)) bled++;
                 back = near.getMaxHealth() - near.getHealth();
+                near.invulnerableTime = 0;
+                near.setHealth(near.getMaxHealth());
+                SetBonus.onDamaged(new LivingDamageEvent.Post(p, new DamageContainer(bite, 10.0f)));
+                if (near.getHealth() == near.getMaxHealth() - 10.0f) trued++;
+                if (resistsBleeding(p)) resisted++;
             }
-            var burn = new LivingIncomingDamageEvent(p, new DamageContainer(level.damageSources().onFire(), 1.0f));
-            onIncoming(burn);
             var magma = new LivingIncomingDamageEvent(p, new DamageContainer(level.damageSources().hotFloor(), 1.0f));
             onIncoming(magma);
             var lava = new LivingIncomingDamageEvent(p, new DamageContainer(level.damageSources().lava(), 4.0f));
             onIncoming(lava);
-            out.append(String.format(" dodge %d scorch %d gust %d /1000 back %.2f noburn %s nomagma %s nolava %s", dodged, burned, blown, back, burn.isCanceled(), magma.isCanceled(), lava.isCanceled()));
+            BleedingEffect.apply(near, 60, p);
+            var taken = new LivingDamageEvent.Pre(p, new DamageContainer(bite, 10.0f));
+            onDamage(taken);
+            float cool = DamageRules.accessoryPower(p, ElementCycle.Element.FIRE);
+            p.igniteForSeconds(3);
+            out.append(String.format(" fromBleeding %.0f fire+%.2f burningfire+%.2f bled %d true10 %d resist %d", taken.getNewDamage(), cool, DamageRules.accessoryPower(p, ElementCycle.Element.FIRE), bled, trued, resisted));
+            p.clearFire();
+            out.append(String.format(" dodge %d scorch %d gust %d /1000 back %.2f nomagma %s nolava %s", dodged, burned, blown, back, magma.isCanceled(), lava.isCanceled()));
             near.discard();
             far.discard();
         }
-        // 물속: 먹빛 저고리의 회복 / 추운 곳: 쇠바늘 장화
+        // 물속: 먹빛 저고리의 회복와 회피 (네 벌이라 1.5배)
         SetBonus.dress(p, INK);
         var pos = net.minecraft.core.BlockPos.containing(40.5, 210, 40.5);
         var was = level.getBlockState(pos);
@@ -225,7 +254,15 @@ public final class PieceBonus {
         p.tickCount = 60;
         p.setHealth(5.0f);
         onTick(new PlayerTickEvent.Post(p));
-        out.append(" | water heal ").append(p.getHealth());
+        int dodged = 0;
+        Mob biter = husk(level, 41.5, 40.5);
+        for (int i = 0; i < 1000; i++) {
+            var in = new LivingIncomingDamageEvent(p, new DamageContainer(level.damageSources().mobAttack(biter), 10.0f));
+            onIncoming(in);
+            if (in.isCanceled()) dodged++;
+        }
+        biter.discard();
+        out.append(" | wet heal ").append(p.getHealth() - 5.0f).append(" dodge ").append(dodged).append(String.format(" air %.1f", p.getAttributeValue(Attributes.OXYGEN_BONUS)));
         level.setBlockAndUpdate(pos, was);
         p.baseTick();
         SetBonus.dress(p, null);

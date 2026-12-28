@@ -251,7 +251,7 @@ public final class StatSheet {
         }
         p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         p.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
-        Climate.apply(p, new Climate.State(Climate.Region.NONE, false, Climate.Weather.CLEAR, 0, false));
+        Climate.apply(p, new Climate.State(Climate.Region.NONE, false, Climate.Weather.CLEAR, 0, false, false));
         StringBuilder left = new StringBuilder();
         for (Climate.Region r : Climate.Region.values()) if (r.change != null && p.getAttribute(r.change.attribute()).getModifiers().stream().anyMatch(m -> m.id().getPath().startsWith("climate"))) left.append(r).append(' ');
         // 실제 땅: 여러 곳의 고장

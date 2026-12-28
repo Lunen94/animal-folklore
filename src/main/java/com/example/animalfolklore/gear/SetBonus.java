@@ -28,7 +28,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jspecify.annotations.Nullable;
@@ -42,7 +41,8 @@ public enum SetBonus {
     RAIJU("raiju_hide"), BIFANG("bifang_flame"), LUWU("luwu_pelt"), TURTLE("earth_turtle"),
     AZURE_DRAGON("azure_dragon_guard"), VERMILION("vermilion_guard"), WHITE_TIGER("white_tiger_guard"), BLACK_TORTOISE("black_tortoise_guard"), QILIN("qilin_guard");
 
-    private static final float BRISTLE_CHANCE = 0.20f, RAIJU_CHANCE = 0.15f, RAIJU_DAMAGE = 3.0f, ELEMENT = 0.10f, WOLF_CHANCE = 0.30f, WOLF_HEAL = 1.0f;
+    private static final float BRISTLE_BLEED = 0.15f, BRISTLE_BACK = 0.20f, BRISTLE_TRUE = 10.0f, HEAT = 0.05f, RAIJU_CHANCE = 0.15f, RAIJU_DAMAGE = 3.0f, ELEMENT = 0.10f, WOLF_CHANCE = 0.30f, WOLF_HEAL = 1.0f;
+    static final float SKY_WARD = 5.0f;
     private static final int TURTLE_CALM = 200;
     private static final float TURTLE_SHIELD = 4.0f;
 
@@ -72,7 +72,8 @@ public enum SetBonus {
         SetBonus b = of(p);
         if (b == null) return 0.0f;
         return switch (b) {
-            case AZURE_DRAGON -> e == Element.WIND ? ELEMENT : 0.0f;
+            case HEAT_SCALE -> e == Element.FIRE ? HEAT : 0.0f;
+            case SKY_FEATHER, AZURE_DRAGON -> e == Element.WIND ? ELEMENT : 0.0f;
             case VERMILION -> e == Element.FIRE ? ELEMENT : 0.0f;
             case WHITE_TIGER -> e == Element.METAL ? ELEMENT : 0.0f;
             case QILIN -> ELEMENT;
@@ -114,13 +115,18 @@ public enum SetBonus {
         Player p = event.getEntity();
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel level)) return;
         SetBonus b = of(p);
-        set(p, "fall", Attributes.FALL_DAMAGE_MULTIPLIER, b == SKY_FEATHER ? -1.0 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        set(p, "nether", Attributes.ATTACK_DAMAGE, b == HEAT_SCALE && level.dimension() == Level.NETHER ? 1.0 : 0.0, Operation.ADD_VALUE);
-        boolean silk = b == INK_SILK;
-        set(p, "rain", Attributes.MOVEMENT_SPEED, silk && !p.isInWater() && level.isRainingAt(p.blockPosition().above()) ? 0.15 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        set(p, "swim", NeoForgeMod.SWIM_SPEED, silk ? 0.15 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        boolean hot = b == HEAT_SCALE && hot(level, p.blockPosition());
+        set(p, "hot_attack", Attributes.ATTACK_DAMAGE, hot ? 1.0 : 0.0, Operation.ADD_VALUE);
+        set(p, "hot_speed", Attributes.MOVEMENT_SPEED, hot ? 0.05 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        set(p, "bristle", Attributes.KNOCKBACK_RESISTANCE, b == BRISTLE ? 0.20 : 0.0, Operation.ADD_VALUE);
         set(p, "swing", Attributes.ATTACK_SPEED, b == LUWU ? 0.08 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         shield(p, b == TURTLE, level.getGameTime());
+    }
+
+    /** 네더, 사막, 악지. */
+    static boolean hot(Level level, net.minecraft.core.BlockPos pos) {
+        var b = level.getBiome(pos);
+        return level.dimension() == Level.NETHER || b.is(net.minecraft.world.level.biome.Biomes.DESERT) || b.is(net.minecraft.tags.BiomeTags.IS_BADLANDS);
     }
 
     /** 대지거북: 10초 동안 다치지 않으면 보호막 4 (다 차 있으면 그대로). 벗으면 걷는다. 다른 흡수 효과가 있으면 손대지 않는다. */
@@ -148,18 +154,27 @@ public enum SetBonus {
         if (less > 0.0f) event.setNewDamage(event.getNewDamage() * (1.0f - less));
     }
 
-    private static void onDamaged(LivingDamageEvent.Post event) {
+    static void onDamaged(LivingDamageEvent.Post event) {
         LivingEntity victim = event.getEntity();
         if (event.getNewDamage() <= 0.0f && event.getOriginalDamage() <= 0.0f || !(victim.level() instanceof ServerLevel level)) return;
         var src = event.getSource();
         if (victim instanceof Player hurt) {
             HURT.put(hurt, level.getGameTime());
-            if (src.getEntity() instanceof LivingEntity by && by != hurt && of(hurt) == BRISTLE && hurt.getRandom().nextFloat() < BRISTLE_CHANCE) BleedingEffect.apply(by, 60, hurt);
+            // 쇠바늘 흰털: 근접으로 맞으면 20%로 고정 피해 10 을 되돌린다
+            if (PieceBonus.melee(src, hurt) && of(hurt) == BRISTLE && hurt.getRandom().nextFloat() < BRISTLE_BACK) {
+                var by = (LivingEntity) src.getEntity();
+                int inv = by.invulnerableTime;
+                by.invulnerableTime = 0;
+                by.hurtServer(level, DamageRules.source(level, DamageRules.TRUE_DAMAGE, hurt, hurt), BRISTLE_TRUE);
+                by.invulnerableTime = inv;
+            }
         }
         if (event.getNewDamage() <= 0.0f || !src.is(DamageTypes.PLAYER_ATTACK) || !(src.getEntity() instanceof Player p) || src.getDirectEntity() != p || victim == p) return;
         SetBonus b = of(p);
         if (b == WEREWOLF) feast(p);
-        else if (b == BIFANG) victim.igniteForSeconds(3.0f);
+        else if (b == BRISTLE) {
+            if (p.getRandom().nextFloat() < BRISTLE_BLEED) BleedingEffect.apply(victim, 100, p);
+        } else if (b == BIFANG) victim.igniteForSeconds(3.0f);
         else if (b == RAIJU && p.getRandom().nextFloat() < RAIJU_CHANCE) spark(level, p, victim);
     }
 
@@ -187,6 +202,12 @@ public enum SetBonus {
         for (int i = 0; i < 4; i++) p.setItemSlot(slots[i], prefix == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(AnimalFolklore.id(prefix + parts[i]))));
     }
 
+    /** 맞는 고장·다른 고장, 맞는 날씨·다른 날씨의 배수. */
+    private static void climate(Player p, StringBuilder out, Climate.Region in, Climate.Region other, Climate.Weather bad, Climate.Weather safe) {
+        out.append(String.format(" region x%.1f other x%.1f weather x%.1f other x%.1f", Climate.look(p, in, bad).regionScale(), Climate.look(p, other, safe).regionScale(),
+                Climate.look(p, in, bad).weatherScale(), Climate.look(p, other, safe).weatherScale()));
+    }
+
     public static void selfTest(ServerLevel level) {
         var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
         ItemStack held = p.getMainHandItem();
@@ -203,9 +224,13 @@ public enum SetBonus {
             dress(p, b.prefix);
             onTick(new PlayerTickEvent.Post(p));
             switch (b) {
-                case SKY_FEATHER -> out.append(String.format(" fall %.2f", p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER)));
+                case SKY_FEATHER -> out.append(String.format(" vsWater %.3f vsWind %.3f wind+%.2f", DamageRules.elementDefense(p, Element.WATER), DamageRules.elementDefense(p, Element.WIND), DamageRules.accessoryPower(p, Element.WIND)));
+                case HEAT_SCALE -> {
+                    out.append(String.format(" fire+%.2f", DamageRules.accessoryPower(p, Element.FIRE)));
+                    climate(p, out, Climate.Region.DESERT, Climate.Region.SNOW, Climate.Weather.HEAT, Climate.Weather.COLD);
+                }
                 case LUWU -> out.append(String.format(" swing %.2f", p.getAttributeValue(Attributes.ATTACK_SPEED)));
-                case INK_SILK -> out.append(String.format(" swim %.2f", p.getAttributeValue(NeoForgeMod.SWIM_SPEED)));
+                case INK_SILK -> out.append(" storm shield ").append(Climate.umbrellaShield(p));
                 case TURTLE -> {
                     out.append(" shield ").append(p.getAbsorptionAmount());
                     p.setAbsorptionAmount(1.0f);
@@ -219,8 +244,9 @@ public enum SetBonus {
                 case AZURE_DRAGON, VERMILION, WHITE_TIGER, QILIN -> {
                     for (Element e : Element.values()) out.append(String.format(" %s+%.2f", e.name().charAt(0), DamageRules.accessoryPower(p, e)));
                 }
-                case WEREWOLF, BIFANG, RAIJU -> {
-                    int fires = 0, sparks = 0, heals = 0;
+                case WEREWOLF, BRISTLE, BIFANG, RAIJU -> {
+                    if (b == BRISTLE) climate(p, out, Climate.Region.SNOW, Climate.Region.DESERT, Climate.Weather.COLD, Climate.Weather.HEAT);
+                    int fires = 0, sparks = 0, heals = 0, bleeds = 0;
                     float dealt = 0;
                     for (int i = 0; i < 400; i++) {
                         var a = net.minecraft.world.entity.EntityType.HUSK.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -234,6 +260,7 @@ public enum SetBonus {
                         c.invulnerableTime = 0;
                         if (b == WEREWOLF) c.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);   // 같은 틱의 둘째 적도 따로 굴린다
                         heals += Math.round(p.getHealth() - 5.0f);
+                        if (a.hasEffect(com.example.animalfolklore.registry.ModEffects.BLEEDING)) bleeds++;
                         if (a.isOnFire()) fires++;
                         if (c.getHealth() < c.getMaxHealth()) {
                             sparks++;
@@ -242,14 +269,14 @@ public enum SetBonus {
                         a.discard();
                         c.discard();
                     }
-                    out.append(String.format(" fire %d spark %d/400 dealt %.2f heal %d/400", fires, sparks, dealt, heals));
+                    out.append(String.format(" fire %d spark %d/400 dealt %.2f heal %d/400 bleed %d/400", fires, sparks, dealt, heals, bleeds));
                 }
                 default -> {}
             }
         }
         dress(p, null);
         onTick(new PlayerTickEvent.Post(p));
-        out.append(String.format(" | off fall %.2f swing %.2f shield %.0f", p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER), p.getAttributeValue(Attributes.ATTACK_SPEED), p.getAbsorptionAmount()));
+        out.append(String.format(" | off kb %.2f swing %.2f shield %.0f", p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), p.getAttributeValue(Attributes.ATTACK_SPEED), p.getAbsorptionAmount()));
         HURT.remove(p);
         p.setHealth(p.getMaxHealth());
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
