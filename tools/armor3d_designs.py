@@ -862,6 +862,38 @@ def set_jormungandr():
     import mock_norse
     return mock_norse.jormungandr("A")
 
+# ---- 누레온나의 젖은 비늘 (투구·상의): 젖은 검은 머리, 뱀 비늘, 배 비늘, 물풀
+def set_nure_onna_scale():
+    T, H, L_ = C("2c5a52"), C("74b09c"), C("122a28"); wet = C("bfeee0"); sc = lambda s, r=.12: scales(T, L_, H, wet, r, s, 4, 3); BL = plate(C("a8c0a8"), C("dcecd4"), C("64806c"), 3); HR = [C("14181e"), C("232a34"), C("0a0c10")]; hr = lambda s, jag=3: fur(HR, s, jag, C("4a6070")); G = plate(C("c8a860"), C("f4e0a0"), C("80622c"), 4); W = [C("3c7a3c"), C("5aa050"), C("285a2c")]
+    c = [skull(sc(1), 1.0, (1, 6), (3, 7)), torso(sc(2)), arm(sc(3))]
+    # 투구: 이마의 뱀 머리, 지느러미 귀, 뒤로 늘어진 젖은 머리
+    c += [Cube("helm", -3, -10.2, -6.6, 6, 2.6, 5, sc(4, .2)), Cube("helm", -2, -9, -8.2, 4, 1.6, 2.4, sc(5)), S(Cube("helm", -2.7, -9.6, -6.95, 1.1, .9, .6, solid(C("ffd84a")))), S(Cube("helm", -1.5, -7.5, -8, .6, 1.4, .6, plate(C("f4ecd8"), C("ffffff"), C("b0a488"), 9)))]
+    c += [S(Cube("helm", -.4, -3.6, 0, .8, 4.6, 4.6, blade(C("3f8a7c"), C("a4e4cc"), C("1c443e")), 0, pivot=(-5, -4.4, -1), rot=(-.35, -.5, -.25), local=True))]
+    for r in range(3): c += fringe("helm", -4.8 - r * .1, -2.4 + r, 4.8 + r * .1, 4.9 + r * .25, -9 + r * 2.6, 6.4 + r * 1.6, lambda s: hr(s + 7), .1, "BRL", 1, r * 4)
+    c += [hang("helm", 0, -4, 5.4, 7.4, 13, hr(30), rx=.06, d=1.1), S(hang("helm", -4.5, -5.4, -3.6, 1.8, 9, hr(34), rx=-.05, rz=.05, d=.9)), Cube("helm", 1.6, -9.4, 1, 3.6, 1.2, 1, G)]
+    # 상의: 배 비늘, 층층 비늘 치마, 젖은 어깨 비늘, 물풀 띠
+    for q in range(5): c.append(Cube("chest", -2.4 + q * .12, .8 + q * 2.1, -3.6, 4.8 - q * .24, 1.8, .9, BL))
+    c += [Cube("chest", -4.9, -1.2, -3.2, 9.8, 1.8, 6.6, sc(6, .25)), Cube("chest", -1.2, -.4, -4.3, 2.4, 2, 1.1, gem(C("5ad0e0")))]
+    for r in range(2): c += fringe("chest", -4.6, -2.9, 4.6, 2.9, 7.4 + r * 2.4, 4, lambda s: blade(T, H, L_, None, None, s), .16 + r * .06, "FBRL", .8, r * 4 + 40)
+    for r in range(3): c.append(S(Cube("rarm", -4.6 + r * .2, -3.8 + r * 2, -3.2 + r * .1, 5.4 - r * .4, 2.4, 6.4 - r * .2, sc(10 + r, .2))))
+    c = [q for q in c]
+    c += [Cube("rarm", -4, 6.4, -3, 6, 3.4, 6, sc(14)), S(hang("rarm", -3.6, 6, 0, 1.4, 4.6, blade(C("3f8a7c"), C("a4e4cc"), C("1c443e")), rz=.5, d=.8))]
+    c += [S(hang("chest", -3.4, 5.6, -3.5, 1.6, 7, fur(W, 5, 2), rx=-.05, rz=.1, d=.6)), hang("chest", 1.6, 4, 3.4, 1.8, 9, fur(W, 6, 2), rx=.08, d=.6), hang("chest", -1.8, 3, 3.4, 1.8, 8, fur(W, 8, 2), rx=.06, d=.6)]
+    return c
+
+# ---- 가루다의 금빛 날개 (등 장신구): 반쯤 편 세 겹 금빛 깃 날개
+def set_garuda_golden_wings():
+    R1, R2, R3 = (C("c8541c"), C("f8b830")), (C("e89a24"), C("ffe070")), (C("f4c848"), C("fff6c8")); G = plate(C("e0a830"), C("fff0a0"), C("946018"), 1)
+    c = [Cube("chest", -2.4, .6, 2.6, 4.8, 5, 1.6, G), Cube("chest", -1.2, 1.8, 3.8, 2.4, 2.4, .9, gem(C("ff5a2a"))), S(Cube("chest", -4.8, -1.4, -2.9, 1.8, 1.2, 6, leather(C("8a5a2c"), 2, C("c89a54"))))]
+    c.append(S(Cube("chest", -7.4, -.9, -.7, 7.6, 1.8, 1.4, G, 0, pivot=(-1.6, 2, 4), rot=(0, .5, .62), local=True)))
+    for q in range(8):   # 긴 칼깃: 안쪽은 아래로, 바깥쪽은 옆으로
+        a, b = (R1, R2, R3)[q % 3]; t = q / 7
+        c.append(S(hang("chest", -2.2 - t * 5.4, 2.4 - t * 3.6, 4.5 + t * 2.6 + (q % 2) * .3, 3.2, 12 + 5 * math.sin(math.pi * (.25 + t * .6)), feather(a, b, None, C("fff0b0"), seed=q), rx=.12, rz=.12 + t * 1.15, d=.7)))
+    for q in range(6):   # 덮깃
+        a, b = (R3, R2)[q % 2]; t = q / 5
+        c.append(S(hang("chest", -1.8 - t * 5.4, 1.2 - t * 3.4, 5.2 + t * 2.6, 3, 7 - t, feather(a, b, None, None, seed=q + 20), rx=.2, rz=.1 + t * 1.0, d=.8)))
+    return c
+
 #DESIGNS#
 
 def register(g):

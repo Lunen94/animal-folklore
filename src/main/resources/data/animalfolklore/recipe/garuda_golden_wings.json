@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "FGF",
+    "FLF"
+  ],
+  "key": {
+    "F": "animalfolklore:garuda_feather",
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "animalfolklore:garuda_golden_wings",
+    "count": 1
+  }
+}

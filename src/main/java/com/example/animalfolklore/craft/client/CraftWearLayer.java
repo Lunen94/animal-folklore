@@ -12,15 +12,16 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 /** 몸 장신구 겉옷(털옷·매머드 뼈 갑옷)과 머리 뒤 광배({@link HaloEffect})를 그린다. */
 public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
     /** 입체 겉옷 (tools/armor3d_designs.py): 털옷, 매머드 뼈 갑옷, 발톱 장갑, 물결비단 망토, 흰 범 허리띠. */
-    private final BeastArmorModel coat, mammoth, gloves, cape, belt;
+    private final BeastArmorModel coat, mammoth, gloves, cape, belt, wings;
 
-    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt) {
+    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt, BeastArmorModel wings) {
         super(parent);
         this.coat = coat;
         this.mammoth = mammoth;
         this.gloves = gloves;
         this.cape = cape;
         this.belt = belt;
+        this.wings = wings;
     }
 
     private void draw(BeastArmorModel model, String name, PoseStack pose, SubmitNodeCollector collector, int light, S state) {
@@ -42,6 +43,8 @@ public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidMod
         if (gloves != null && gloves) draw(this.gloves, "amarok_claw_gloves", pose, collector, light, state);
         Boolean cape = state.getRenderData(CraftRenderData.CAPE);
         if (cape != null && cape) draw(this.cape, "black_wave_silk_cape", pose, collector, light, state);
+        Boolean wings = state.getRenderData(CraftRenderData.WINGS);
+        if (wings != null && wings) draw(this.wings, "garuda_golden_wings", pose, collector, light, state);
         Boolean belt = state.getRenderData(CraftRenderData.BELT);
         if (belt != null && belt) draw(this.belt, "light_white_tiger_belt", pose, collector, light, state);
     }

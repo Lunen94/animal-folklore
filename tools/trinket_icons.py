@@ -142,6 +142,21 @@ def trinkets():
             lambda x, y, cx=cx, cy=cy, r=r, k=k: sh(C("d8f0e4") if abs(x - cx + (y - cy) * .1 + r * .45) < .8 and y < cy + r * .3 else mix(C("3e6e64"), C("16302e"), max(0, min(1, (y - cy + r) / (2.2 * r)))) if abs(x - cx) > .7 else C("68a090"), k * (1.12 - .05 * (int(math.hypot(x - cx, (y - cy + r) * .8)) % 3))))
         q.done("nure_onna_scale"); p.im.alpha_composite(q.im)
     p.ell(8.4, 25.4, 2, 2.6, C("9ce4ff")); p.ell(26.4, 27, 1.4, 1.8, C("7cc8f0")); p.done("nure_onna_scale")
+    # 바실리스크의 왕관 반지: 비늘 고리 위 금빛 왕관 볏, 초록 뱀눈
+    p = P(); p.tube(circ(16, 21, 8.4, 8), 4.4, lambda t: C("f0c850") if int(t * 36) % 3 else C("9a7420"))
+    for x, h in ((8.6, 6.4), (12, 8.6), (16, 11), (20, 8.6), (23.4, 6.4)): p.tube([(x, 14.6), (16 + (x - 16) * 1.18, 14.6 - h)], lambda t: 3.6 * (1 - t) + .7, lambda t: mix(C("d89a20"), C("fff2a8"), t))
+    p.ell(16, 14.4, 5.4, 3.6, C("5c7a34")); p.ell(16, 14.4, 3.2, 2.7, C("b8f04a"), False); p.tube([(16, 12), (16, 16.8)], 1.3, C("14200c")); p.done("basilisk_crown_ring")
+    # 코카트리스의 볏 부적: 끈에 단 붉은 볏 두 장, 가운데 흰 깃, 쇠 방울
+    p = P(); p.tube([(16, 1), (16, 8)], 1.7, C("8a6a40")); p.tube(circ(16, 4.4, 3, 2.6), 1.7, C("c0a060"))
+    for s in (-1, 1):
+        for k, (r, h) in enumerate(((4.4, 9), (4, 12), (3.4, 14))): p.tube([(16 + s * (2 + k * 2.4), 11), (16 + s * (4 + k * 3.2), 11 + h * .6), (16 + s * (3 + k * 3.4), 11 + h)], lambda t, r=r: r * (1 - t * .55), lambda t: mix(C("e83a2c"), C("8c1414"), t))
+    p.tube([(16, 10), (16.4, 18), (15.6, 28)], lambda t: 1.2 + 5 * math.sin(math.pi * min(1, t * .8 + .12)), lambda t: C("c8d0d8") if int(t * 13) % 3 == 0 else C("f8fafc")); p.tube([(16, 10), (15.8, 29)], .9, C("8a94a0"))
+    p.ell(16, 9.8, 4.4, 2.6, C("ffc83c")); p.ell(16, 29, 1.8, 1.8, C("a4acba")); p.done("cockatrice_comb_charm")
+    # 구미호의 여우구슬 장식: 푸른 구슬 둘, 금 고리, 흰 여우 꼬리 술
+    p = P(); p.tube([(16, 1), (16, 6)], 1.5, C("b83a4a")); p.tube(circ(16, 6.6, 3.2, 2.6), 1.8, C("ffd75a"))
+    for x, y, w, l in ((9.6, 21, 6.4, 10), (22.4, 21, 6.4, 10), (16, 21.6, 7, 10)): p.tube([(x, y - 3), (x + (x - 16) * .12, y + l * .5), (x + (x - 16) * .3, y + l)], lambda t, w=w: w * math.sin(math.pi * min(1, t * .75 + .22)), lambda t: C("ff9a4a") if t > .72 else C("fff4e4") if int(t * 11) % 3 else C("e0ccb8"))
+    for x, y, r in ((11.4, 14, 5), (20.6, 14, 5)): p.ell(x, y, r, r, lambda u, v: mix(C("d8f8ff"), C("2a5ae0"), max(0, min(1, math.hypot(u + .3, v + .3) * .85))))
+    p.ell(16, 10.4, 1.9, 1.6, C("ffe08c"), False); p.ell(16, 18.6, 1.9, 1.7, C("ffd75a"), False); p.done("gumiho_bead_charm")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)

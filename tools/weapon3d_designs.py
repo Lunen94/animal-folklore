@@ -329,6 +329,21 @@ def curupira_mane_spear():
     for z in (-1, 1): L += [B(8, 12.4, 8 + z * 1.2, 1.8, 4.8, .9, cs[0]), B(8.3, 10.8, 8 + z * 1.5, 1.1, 3, .7, cs[2])]
     return L
 
+def minotaur_horn_spear():
+    """미노타우로스의 뿔 창: 가죽 감은 참나무 자루, 청동 황소 이마판, 앞으로 뻗은 큰 뿔과 옆으로 휜 작은 뿔."""
+    L = [B(8, -8, 8, 1.5, 25, 1.5, "5a3a22"), B(8, -9.4, 8, 2.1, 1.8, 2.1, "a8703a")]
+    for q in range(12): L.append(B(8, -3 + q * .8, 8, 1.9, .55, 1.9, ("7a3a24", "93482c")[q % 2]))
+    for y in (-4, 6.8, 13.4): L += [B(8, y, 8, 2.2, 1, 2.2, "b07a3c"), B(8, y + .35, 8, 2.4, .3, 2.4, "e8b868")]
+    # 이마판
+    L += [B(8, 14.8, 8, 4.6, 3.6, 2.6, "8a5a2c"), B(8, 15.4, 8, 3.4, 2.4, 3.1, "c08a44"), B(8, 16, 8, 1.3, 1.3, 3.5, "e8c070"), B(8, 18.2, 8, 3, .9, 2.6, "5c3a1c")]
+    for s in (-1, 1): L += [B(8 + s * 1.5, 13.4, 8, 1, 2, 1.6, "4a2c1a"), B(8 + s * .9, 11.6, 8.2, .8, 3, 1, ("3a2014", "5c3420")[s > 0])]
+    cv = Cv(.6); horn = lambda t, o: "f4e8cc" if o < -.4 else "dcc8a0" if t < .55 and o < .3 else "a88a60" if t < .55 else "6a5238" if o > .1 else "8c7050"
+    cv.path([(8, 18.4), (8.7, 22), (8.6, 26.4), (7.4, 31.6)], lambda t: 3.6 * (1 - t) ** .75 + .35, horn, 1.5)                       # 가운데 찌르는 뿔
+    for s in (-1, 1): cv.path([(8 + s * 1.8, 16.6), (8 + s * 5, 17), (8 + s * 6.4, 20), (8 + s * 5.4, 24)], lambda t: 2.7 * (1 - t) ** .8 + .35, horn, 1.3)   # 옆 뿔
+    L += cv.boxes()
+    for y, w in ((19.4, 3.7), (21.2, 3.3)): L.append(B(8.4, y, 8, w, .45, 2, "7c6040"))
+    return L
+
 def centaur_bow(stage):
     """켄타우로스의 활: 물소뿔과 밤나무를 겹친 되휜 활, 밤색 말털 술, 말굽쇠 줌통."""
     pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]; k_b = .2 + pull * .02; xat = lambda y: 8 + 2.8 - k_b * (y - 8) ** 2 / 3.0 + max(0, abs(y - 8) - 7) * 1.1; L = []
@@ -348,7 +363,7 @@ def centaur_bow(stage):
         al = 12 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("dfe4ec")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("a84830"))]
     return L
 
-NEW = {f.__name__: f for f in (black_shuck_dagger, curupira_mane_spear, kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
+NEW = {f.__name__: f for f in (black_shuck_dagger, curupira_mane_spear, minotaur_horn_spear, kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
        black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
 def register(gg):
     g.update(gg)

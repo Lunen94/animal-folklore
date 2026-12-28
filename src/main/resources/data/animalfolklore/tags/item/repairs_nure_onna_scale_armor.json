@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "animalfolklore:nure_onna_scale",
+    "minecraft:diamond",
+    "#minecraft:diamond_tool_materials"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CFC",
+    " N "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "C": "animalfolklore:cockatrice_comb",
+    "F": "minecraft:feather",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "animalfolklore:cockatrice_comb_charm",
+    "count": 1
+  }
+}

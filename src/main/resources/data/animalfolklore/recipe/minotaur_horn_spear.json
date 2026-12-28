@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " DH",
+    " SH",
+    "S  "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "H": "animalfolklore:minotaur_horn",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:minotaur_horn_spear",
+    "count": 1
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:basilisk_crown_ring"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.serpent_ring.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.serpent_ring.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.basilisk_crest"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.gold_ingot"
+                    },
+                    "4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.basilisk"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.basilisk"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "basilisk_crown_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:basilisk_crown_ring"
+          }
+        ]
+      }
+    }
+  }
+}

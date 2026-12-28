@@ -46,7 +46,8 @@ TAGS = {
     **{f"repairs_{w}": ([w], ()) for w in ("qilin_staff", "azure_dragon_staff", "black_tortoise_hammer", "white_tiger_claws", "vermilion_bow", "bifang_flame_fan", "thunder_orb_wand",
                                           "celestial_bow", "cursed_claw_blade", "frozen_war_mace", "phoenix_wings", "reaper_scythe", "scale_shield", "venom_scale_shield",
                                           "kamaitachi_sickle", "wendigo_antler_helmet", "jangseung_shield", "ampaengi_odd_shoes", "karakasa_umbrella")},
-    **{f"repairs_{w}": ([w], ()) for w in ("centaur_bow", "black_shuck_dagger", "curupira_mane_spear")},
+    **{f"repairs_{w}": ([w], ()) for w in ("centaur_bow", "black_shuck_dagger", "curupira_mane_spear", "minotaur_horn_spear")},
+    "repairs_nure_onna_scale_armor": (["nure_onna_scale_helmet", "nure_onna_scale_chestplate"], (DIAMOND,)),
     "repairs_werewolf_pelt_armor": (four("werewolf_pelt"), (DIAMOND,)),
     "repairs_norse_divine_weapon": ([], (A + "orichalcum_ingot",)),   # 묠니르·궁니르: 조합법이 없다
 }

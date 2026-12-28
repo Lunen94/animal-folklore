@@ -236,7 +236,7 @@ public final class PieceBonus {
         }
         float evo = EvoBonus.dodge(p);
         boolean flame = evo > 0.0f || wears(p, EquipmentSlot.CHEST, BIFANG);
-        float dodge = evo + (wears(p, EquipmentSlot.CHEST, BIFANG) ? FLEET : 0.0f) + (wears(p, EquipmentSlot.LEGS, INK) ? DODGE * wet(p) : 0.0f);
+        float dodge = com.example.animalfolklore.craft.FolkGear2.dodge(p) + evo + (wears(p, EquipmentSlot.CHEST, BIFANG) ? FLEET : 0.0f) + (wears(p, EquipmentSlot.LEGS, INK) ? DODGE * wet(p) : 0.0f);
         if (dodge > 0.0f && p.invulnerableTime <= 10 && melee(src, p) && p.getRandom().nextFloat() < dodge) {
             event.setCanceled(true);
             level.sendParticles(flame ? ParticleTypes.FLAME : ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.35, 0.6, 0.35, 0.02);

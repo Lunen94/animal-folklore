@@ -144,6 +144,9 @@ public final class DamageRules {
             else if (w.element() == attack) n += w.points() * 0.5f;
         }
         if (FolkTrinkets.wearsBelt(e)) n += Element.FIRE.beats(attack) ? FolkTrinkets.BELT_FIRE : attack == Element.FIRE ? FolkTrinkets.BELT_FIRE * 0.5f : 0.0f;   // 지옥 파수꾼의 허리띠: 불 속성 +10
+        if (com.example.animalfolklore.craft.FolkGear2.wearsWings(e)) n += Element.WIND.beats(attack) ? com.example.animalfolklore.craft.FolkGear2.WING_WIND : attack == Element.WIND ? com.example.animalfolklore.craft.FolkGear2.WING_WIND * 0.5f : 0.0f;   // 가루다의 금빛 날개
+        int wet = com.example.animalfolklore.craft.FolkGear2.water(e);   // 누레온나의 젖은 비늘
+        if (wet > 0) n += Element.WATER.beats(attack) ? wet : attack == Element.WATER ? wet * 0.5f : 0.0f;
         n += SetBonus.ward(e, attack);   // 세트와 신발의 속성
         return n / 100.0f;
     }

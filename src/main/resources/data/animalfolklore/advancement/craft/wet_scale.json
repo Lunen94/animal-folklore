@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:nure_onna_scale_helmet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.wet_scale.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.wet_scale.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.nure_onna_scale"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.diamond"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.nure_onna"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.nure_onna"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "nure_onna_scale_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:nure_onna_scale_helmet"
+          }
+        ]
+      }
+    },
+    "nure_onna_scale_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:nure_onna_scale_chestplate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nure_onna_scale_helmet",
+      "nure_onna_scale_chestplate"
+    ]
+  ]
+}

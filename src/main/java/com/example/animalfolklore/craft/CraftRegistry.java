@@ -131,6 +131,7 @@ public final class CraftRegistry {
                 STORY_SAPLING_ITEM, CLOUD_LEAVES_ITEM, STORY_FRUIT));
         out.addAll(CommonGear.tabItems());
         out.addAll(EliteGear.tabItems());
+        out.addAll(FolkGear2.tabItems());
         return out;
     }
 
@@ -138,6 +139,7 @@ public final class CraftRegistry {
         BLOCK_ENTITIES.register(modBus);
         CommonGear.init(modBus);
         EliteGear.init();
+        FolkGear2.init();
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(FolkTrinkets::onTick);

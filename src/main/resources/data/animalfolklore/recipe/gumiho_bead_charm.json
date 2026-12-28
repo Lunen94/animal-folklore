@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "BNB",
+    " S "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "B": "animalfolklore:gumiho_bead",
+    "N": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "animalfolklore:gumiho_bead_charm",
+    "count": 1
+  }
+}

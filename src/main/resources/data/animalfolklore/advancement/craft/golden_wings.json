@@ -1,0 +1,75 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:garuda_golden_wings"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.golden_wings.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.golden_wings.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.garuda_feather"
+                    },
+                    "6"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.gold_ingot"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.leather"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.garuda"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.garuda"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "garuda_golden_wings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:garuda_golden_wings"
+          }
+        ]
+      }
+    }
+  }
+}

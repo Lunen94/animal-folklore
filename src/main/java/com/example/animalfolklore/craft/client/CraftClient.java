@@ -28,7 +28,7 @@ public final class CraftClient {
             if (player != null) player.addLayer(new CraftWearLayer<>(player,
                     BeastGearClient.bake(event, "crimson_white_fur_coat"), BeastGearClient.bake(event, "mammoth_bone_armor"),
                     BeastGearClient.bake(event, "amarok_claw_gloves"), BeastGearClient.bake(event, "black_wave_silk_cape"),
-                    BeastGearClient.bake(event, "light_white_tiger_belt")));
+                    BeastGearClient.bake(event, "light_white_tiger_belt"), BeastGearClient.bake(event, "garuda_golden_wings")));
         }
     }
 
@@ -46,6 +46,7 @@ public final class CraftClient {
         s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "curio", CraftRegistry.HALO.get()));
         s.setRenderData(CraftRenderData.GLOVES, p.getMainHandItem().is(com.example.animalfolklore.craft.GuardianLineRegistry.AMAROK_CLAW_GLOVES.get()));
         s.setRenderData(CraftRenderData.CAPE, Accessories.isWearing(p, "back", com.example.animalfolklore.craft.GuardianLineRegistry.BLACK_WAVE_CAPE.get()));
+        s.setRenderData(CraftRenderData.WINGS, com.example.animalfolklore.craft.FolkGear2.wearsWings(p));
         s.setRenderData(CraftRenderData.BELT, Accessories.isWearing(p, "belt", com.example.animalfolklore.craft.GuardianLineRegistry.WHITE_TIGER_BELT.get()));
     }
 

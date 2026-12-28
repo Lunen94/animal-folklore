@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "G G",
+    "G G"
+  ],
+  "key": {
+    "C": "animalfolklore:basilisk_crest",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:basilisk_crown_ring",
+    "count": 1
+  }
+}
