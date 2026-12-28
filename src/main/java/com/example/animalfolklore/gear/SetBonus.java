@@ -158,17 +158,14 @@ public enum SetBonus {
         }
         if (event.getNewDamage() <= 0.0f || !src.is(DamageTypes.PLAYER_ATTACK) || !(src.getEntity() instanceof Player p) || src.getDirectEntity() != p || victim == p) return;
         SetBonus b = of(p);
-        if (b == WEREWOLF) feast(p, level.getGameTime());
+        if (b == WEREWOLF) feast(p);
         else if (b == BIFANG) victim.igniteForSeconds(3.0f);
         else if (b == RAIJU && p.getRandom().nextFloat() < RAIJU_CHANCE) spark(level, p, victim);
     }
 
-    private static final Map<Player, Long> FEAST = new WeakHashMap<>();
-
-    /** 늑대인간: 근접으로 때리면 30%로 체력 1 회복. 휩쓸기로 여럿을 맞혀도 한 번만 굴린다. */
-    private static void feast(Player p, long now) {
-        Long last = FEAST.put(p, now);
-        if ((last == null || last != now) && p.getRandom().nextFloat() < WOLF_CHANCE) p.heal(WOLF_HEAL);
+    /** 늑대인간: 근접으로 때리면 30%로 체력 1 회복. 휩쓸기로 여럿을 맞히면 맞은 적마다 굴린다 (사용자 결정 2026-12-28). */
+    private static void feast(Player p) {
+        if (p.getRandom().nextFloat() < WOLF_CHANCE) p.heal(WOLF_HEAL);
     }
 
     /** 라이주: 맞은 적에서 5칸 안의 가장 가까운 다른 적에게 번개 (바람 피해 3). */
@@ -233,12 +230,10 @@ public enum SetBonus {
                         level.addFreshEntity(a);
                         level.addFreshEntity(c);
                         p.setHealth(5.0f);
-                        FEAST.remove(p);
                         a.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);
                         c.invulnerableTime = 0;
-                        if (b == WEREWOLF) c.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);   // 같은 틱의 둘째 적은 굴리지 않는다
-                        if (p.getHealth() == 6.0f) heals++;
-                        else if (p.getHealth() != 5.0f) out.append(" heal?").append(p.getHealth());
+                        if (b == WEREWOLF) c.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);   // 같은 틱의 둘째 적도 따로 굴린다
+                        heals += Math.round(p.getHealth() - 5.0f);
                         if (a.isOnFire()) fires++;
                         if (c.getHealth() < c.getMaxHealth()) {
                             sparks++;
@@ -256,7 +251,6 @@ public enum SetBonus {
         onTick(new PlayerTickEvent.Post(p));
         out.append(String.format(" | off fall %.2f swing %.2f shield %.0f", p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER), p.getAttributeValue(Attributes.ATTACK_SPEED), p.getAbsorptionAmount()));
         HURT.remove(p);
-        FEAST.remove(p);
         p.setHealth(p.getMaxHealth());
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         p.tickCount = age;

@@ -3,6 +3,6 @@
   "values": [
     "animalfolklore:werewolf_pelt",
     "minecraft:diamond",
-    "minecraft:iron_ingot"
+    "#minecraft:diamond_tool_materials"
   ]
 }
