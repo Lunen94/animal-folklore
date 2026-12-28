@@ -81,6 +81,7 @@ public enum SetBonus {
     }
 
     static void tooltip(ItemStack stack, Consumer<Component> out) {
+        PieceBonus.tooltip(stack, out);
         for (String part : new String[]{"_helmet", "_chestplate", "_leggings", "_boots"}) {
             SetBonus b = piece(stack, part);
             if (b == null) continue;
@@ -101,7 +102,7 @@ public enum SetBonus {
     /** 대지거북의 보호막을 우리가 걸어 둔 사람. */
     private static final Map<Player, Boolean> SHIELDED = new WeakHashMap<>();
 
-    private static void set(Player p, String name, Holder<Attribute> attr, double amount, Operation op) {
+    static void set(Player p, String name, Holder<Attribute> attr, double amount, Operation op) {
         var inst = p.getAttribute(attr);
         if (inst == null) return;
         Identifier id = AnimalFolklore.id("set_bonus_" + name);
@@ -183,7 +184,7 @@ public enum SetBonus {
 
     // ------------------------------------------------------------------ 자동 시험
 
-    private static void dress(Player p, String prefix) {
+    static void dress(Player p, String prefix) {
         String[] parts = {"_helmet", "_chestplate", "_leggings", "_boots"};
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
         for (int i = 0; i < 4; i++) p.setItemSlot(slots[i], prefix == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getValue(AnimalFolklore.id(prefix + parts[i]))));

@@ -2725,5 +2725,21 @@
   "advancements.animalfolklore.craft.sailboat.desc": "Build the bow, cabin and stern first",
   "advancements.animalfolklore.tag.minecraft.wooden_fences": "wooden fences",
   "advancements.animalfolklore.craft.galleon.title": "Galleon",
-  "advancements.animalfolklore.craft.galleon.desc": "Grow the sailboat into a galleon"
+  "advancements.animalfolklore.craft.galleon.desc": "Grow the sailboat into a galleon",
+  "piece_bonus.animalfolklore.sky_feather_helmet": "+10% projectile damage dealt",
+  "piece_bonus.animalfolklore.sky_feather_chestplate": "When hurt, 20% chance to blow away enemies within 4 blocks",
+  "piece_bonus.animalfolklore.sky_feather_leggings": "+8% movement speed",
+  "piece_bonus.animalfolklore.sky_feather_boots": "Jump about half a block higher",
+  "piece_bonus.animalfolklore.heat_scale_helmet": "+10% damage dealt to burning targets",
+  "piece_bonus.animalfolklore.heat_scale_chestplate": "25% chance to set melee attackers on fire for 4 seconds",
+  "piece_bonus.animalfolklore.heat_scale_leggings": "No damage from being on fire (lava still hurts)",
+  "piece_bonus.animalfolklore.heat_scale_boots": "No damage from magma blocks; +10% speed in the Nether",
+  "piece_bonus.animalfolklore.bristle_white_fur_helmet": "+10% damage dealt to bleeding targets",
+  "piece_bonus.animalfolklore.bristle_white_fur_chestplate": "Returns 20% of melee damage taken",
+  "piece_bonus.animalfolklore.bristle_white_fur_leggings": "+30% knockback resistance",
+  "piece_bonus.animalfolklore.bristle_white_fur_boots": "+10% speed in cold regions",
+  "piece_bonus.animalfolklore.ink_silk_helmet": "Air runs out half as fast under water",
+  "piece_bonus.animalfolklore.ink_silk_chestplate": "Restores 1 health every 3 seconds in water or rain",
+  "piece_bonus.animalfolklore.ink_silk_leggings": "10% chance to dodge melee attacks",
+  "piece_bonus.animalfolklore.ink_silk_boots": "Slows enemies within 3 blocks (Slowness I)"
 }

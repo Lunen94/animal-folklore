@@ -66,9 +66,9 @@ public final class GuardianLineRegistry {
     }
 
     // ---- 갑옷 ----
-    /** 하위신수 단계 재료 갑옷 (방어·강도 합): 내열 비늘 20·10, 쇠바늘 흰털 21·11, 먹빛 물비단 23·13. */
-    static final ArmorMaterial HEAT_SCALE_MAT = SkyRegistry.armor("heat_scale", 35, new int[]{3, 8, 6, 3}, 18, SoundEvents.ARMOR_EQUIP_IRON, 2.5f, 0.0f);
-    static final ArmorMaterial INK_SILK_MAT = SkyRegistry.armor("ink_silk", 35, new int[]{4, 8, 7, 4}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 3.25f, 0.0f);
+    /** 하위신수 단계 재료 갑옷 (방어·강도 합): 먹빛 물비단 20·10, 쇠바늘 흰털 21·11, 내열 비늘 23·13 (사용자 결정 2026-12-28). */
+    static final ArmorMaterial HEAT_SCALE_MAT = SkyRegistry.armor("heat_scale", 35, new int[]{4, 8, 7, 4}, 18, SoundEvents.ARMOR_EQUIP_IRON, 3.25f, 0.0f);
+    static final ArmorMaterial INK_SILK_MAT = SkyRegistry.armor("ink_silk", 35, new int[]{3, 8, 6, 3}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 2.5f, 0.0f);
     static final ArmorMaterial BRISTLE_WHITE_FUR_MAT = SkyRegistry.armor("bristle_white_fur", 35, new int[]{3, 8, 7, 3}, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 2.75f, 0.0f);
     /** 중간보스 단계 재료 갑옷 (방어·강도 합): 필방 22·13, 육오 23·14, 대지거북 25·15. 등딱지는 밀치기 저항 +5%씩. */
     static final ArmorMaterial BIFANG_FLAME_MAT = SkyRegistry.armor("bifang_flame", 48, new int[]{4, 8, 7, 3}, 15, SoundEvents.ARMOR_EQUIP_ELYTRA, 3.25f, 0.0f);

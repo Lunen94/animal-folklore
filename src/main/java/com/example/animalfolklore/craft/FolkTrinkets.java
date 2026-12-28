@@ -65,7 +65,7 @@ public final class FolkTrinkets {
     }
 
     /** 추운 지역: 눈 덮인 바이옴, 빙하(언 바다·언 강·역고드름)이거나 눈이 내릴 만큼 추운 곳(높은 산 위 포함). */
-    static boolean cold(Level level, BlockPos pos) {
+    public static boolean cold(Level level, BlockPos pos) {
         Holder<Biome> b = level.getBiome(pos);
         return b.is(SNOWY) || b.is(ICY) || b.is(Biomes.FROZEN_OCEAN) || b.is(Biomes.DEEP_FROZEN_OCEAN) || b.is(Biomes.FROZEN_RIVER) || b.is(Biomes.ICE_SPIKES) || level.dimension() == Level.OVERWORLD && b.value().coldEnoughToSnow(pos, level.getSeaLevel());
     }
