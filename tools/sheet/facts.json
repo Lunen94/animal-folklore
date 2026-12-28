@@ -3049,6 +3049,10 @@
         {
           "translate": "tooltip.animalfolklore.giant_centipede_fang.0",
           "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.giant_centipede_fang.1",
+          "color": "gray"
         }
       ]
     },
@@ -3091,6 +3095,10 @@
         {
           "translate": "tooltip.animalfolklore.giant_toad_venom.0",
           "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.giant_toad_venom.1",
+          "color": "gray"
         }
       ]
     },
@@ -3811,6 +3819,221 @@
         },
         {
           "translate": "tooltip.animalfolklore.story_fruit.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "kamaitachi_sickle": {
+      "durability": 250,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|2.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-1.7999999523162842|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.kamaitachi_sickle"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.kamaitachi_sickle.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.kamaitachi_sickle.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "2",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-1.8",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "wendigo_antler_helmet": {
+      "durability": 165,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|2.0|ADD_VALUE|HEAD",
+        "armor_toughness|0.0|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.wendigo_antler_helmet"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wendigo_antler_helmet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wendigo_antler_helmet.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "2"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "ampaengi_odd_shoes": {
+      "durability": 130,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|1.0|ADD_VALUE|FEET",
+        "armor_toughness|0.0|ADD_VALUE|FEET"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.ampaengi_odd_shoes"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.ampaengi_odd_shoes.0",
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.feet",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "jangseung_shield": {
+      "durability": 260,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.jangseung_shield"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.jangseung_shield.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.jangseung_shield.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "karakasa_umbrella": {
+      "durability": 100,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.karakasa_umbrella"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.karakasa_umbrella.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.karakasa_umbrella.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.karakasa_umbrella.2",
           "color": "gray"
         }
       ]
