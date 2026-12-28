@@ -1,16 +1,19 @@
 package com.example.animalfolklore.gear;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.aspido.AspidoRegistry;
+import io.netty.buffer.ByteBuf;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
@@ -19,23 +22,36 @@ import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * 보호막 (사용자 결정 2026-12-28): 체력 위에 덮인다. 모든 피해를 방어력·저항 없이 그대로(고정 피해로) 받고, 체력보다 먼저 깎이며,
  * 막아 낸 공격은 맞은 것으로 치지 않는다 (밀려나거나 "다친 시각"이 바뀌지 않는다). 넘치는 피해는 넘친 몫만 평소대로 맞는다.
- * 화면에는 노란 체력으로 보인다. 겹마다 따로 차고, 이지러진 겹은 처음 깎인 때나 마지막으로 다친 때부터 정한 시간이 지나야 다시 찬다.
+ * 화면에는 체력 줄 위의 하늘색 방패로 보인다 (client/ShellShieldHud, 한 칸에 2). 바닐라의 노란 체력(흡수)과는 따로다. 겹마다 따로 차고, 이지러진 겹은 처음 깎인 때나 마지막으로 다친 때부터 정한 시간이 지나야 다시 찬다.
  */
 public final class ShellShield {
-    /** 겹: 크기와 다시 차는 데 걸리는 틱. 0 = 대지거북 네 벌, 1 = 대지거북 각반. */
-    private static final float[] SIZE = {8.0f, 5.0f};
-    private static final int[] CALM = {160, 300};
-    private static final Identifier ROOM = AnimalFolklore.id("shell_shield");
+    /** 겹: 크기와 다시 차는 데 걸리는 틱. 0 = 대지거북 네 벌, 1 = 대지거북 각반, 2 = 현무 네 벌, 3 = 현무 각반, 4 = 대지거북의 방패(어느 손이든). */
+    private static final float[] SIZE = {8.0f, 5.0f, 12.0f, 8.0f, 8.0f};
+    private static final int[] CALM = {160, 300, 160, 240, 200};
+
+    /** 서버 → 클라: 남은 보호막과 가득 찼을 때의 크기. */
+    public record Show(float left, float max) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(AnimalFolklore.id("shell_shield"));
+        public static final StreamCodec<ByteBuf, Show> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Show::left, ByteBufCodecs.FLOAT, Show::max, Show::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
 
     private static final class State {
         final float[] left = new float[SIZE.length];
         final long[] since = new long[SIZE.length];
         long struck = -100;
         float blow;
+        float max;
+        Show told = new Show(0.0f, 0.0f);
 
         float total() {
             float n = 0;
@@ -66,43 +82,45 @@ public final class ShellShield {
     }
 
     private static boolean has(Player p, int layer) {
-        return layer == 0 ? SetBonus.of(p) == SetBonus.TURTLE : PieceBonus.turtleLegs(p);
+        return switch (layer) {
+            case 0 -> SetBonus.of(p) == SetBonus.TURTLE;
+            case 1 -> PieceBonus.turtleLegs(p);
+            case 2 -> SetBonus.of(p) == SetBonus.BLACK_TORTOISE;
+            case 3 -> PieceBonus.tortoiseLegs(p);
+            default -> p.getOffhandItem().is(AspidoRegistry.EARTH_TURTLE_SHIELD.get()) || p.getMainHandItem().is(AspidoRegistry.EARTH_TURTLE_SHIELD.get());
+        };
     }
 
-    /** 다른 까닭으로 노란 체력이 줄었으면 (죽음·다시 접속) 우리 몫도 줄인다. */
-    private static void sync(Player p, State s, long now) {
-        float over = s.total() - p.getAbsorptionAmount();
-        if (over > 0.0f) s.take(over, now);
+    private static void tell(Player p, State s) {
+        Show now = new Show(s.total(), s.max);
+        if (now.equals(s.told)) return;
+        s.told = now;
+        if (p instanceof ServerPlayer sp && !(sp instanceof net.neoforged.neoforge.common.util.FakePlayer)) PacketDistributor.sendToPlayer(sp, now);
     }
 
     static void onTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel level)) return;
         State s = STATES.get(p);
-        boolean any = has(p, 0) || has(p, 1);
+        boolean any = false;
+        for (int i = 0; i < SIZE.length; i++) any |= has(p, i);
         if (s == null && !any) return;
         long now = level.getGameTime();
         if (s == null) {
             STATES.put(p, s = new State());
             java.util.Arrays.fill(s.since, now);
         }
-        sync(p, s, now);
-        float before = s.total(), room = 0.0f;
+        s.max = 0.0f;
         for (int i = 0; i < SIZE.length; i++) {
             if (!has(p, i)) {
                 s.left[i] = 0.0f;
                 s.since[i] = now;
                 continue;
             }
-            room += SIZE[i];
+            s.max += SIZE[i];
             if (s.left[i] < SIZE[i] && now - s.since[i] >= CALM[i]) s.left[i] = SIZE[i];
         }
-        var max = p.getAttribute(Attributes.MAX_ABSORPTION);
-        float change = s.total() - before;
-        if (change < 0.0f) p.setAbsorptionAmount(Math.max(0.0f, p.getAbsorptionAmount() + change));
-        if (room > 0.0f) max.addOrUpdateTransientModifier(new AttributeModifier(ROOM, room, AttributeModifier.Operation.ADD_VALUE));
-        else max.removeModifier(ROOM);
-        if (change > 0.0f) p.setAbsorptionAmount(p.getAbsorptionAmount() + change);
+        tell(p, s);
         if (!any) STATES.remove(p);
     }
 
@@ -118,7 +136,6 @@ public final class ShellShield {
         DamageSource src = event.getSource();
         if (s == null || src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || blocked(p, src)) return;
         long now = level.getGameTime();
-        sync(p, s, now);
         boolean quick = src.is(DamageTypeTags.BYPASSES_COOLDOWN);
         float raw = event.getContainer().getOriginalDamage(), hit = raw;
         // 바닐라의 무적 시간 0.5초와 같게: 방금 막은 것보다 센 만큼만 더 깎인다 (불·가시덤불이 매 틱 깎지 않게)
@@ -133,7 +150,7 @@ public final class ShellShield {
         if (have <= 0.0f || raw <= 0.0f) return;
         float take = Math.min(hit, have);
         s.take(take, now);
-        p.setAbsorptionAmount(Math.max(0.0f, p.getAbsorptionAmount() - take));
+        tell(p, s);
         s.struck = now;
         s.blow = raw;
         level.playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 0.5f, 1.3f);
@@ -149,29 +166,32 @@ public final class ShellShield {
 
     // ------------------------------------------------------------------ 자동 시험
 
-    /** 대지거북 네 벌을 입은 채 부른다. */
+    /** 보호막이 있는 세트를 입은 채 부른다. 방패까지 들고 잰다. */
     static void selfTest(ServerLevel level, Player p, StringBuilder out) {
+        var off = p.getOffhandItem();
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(AspidoRegistry.EARTH_TURTLE_SHIELD.get()));
         STATES.remove(p);
         p.setHealth(20.0f);
         onTick(new PlayerTickEvent.Post(p));
         State s = STATES.get(p);
         long now = level.getGameTime();
-        out.append(" start ").append(p.getAbsorptionAmount());
-        s.since[0] = s.since[1] = now - 160;
-        onTick(new PlayerTickEvent.Post(p));
-        out.append(" 8s ").append(p.getAbsorptionAmount());
-        s.since[1] = now - 300;
-        onTick(new PlayerTickEvent.Post(p));
-        out.append(" 15s ").append(p.getAbsorptionAmount());
-        for (float f : new float[]{5.0f, 5.0f, 7.0f, 10.0f}) {   // 같은 순간의 5 는 무시, 7 은 2 만 더
-            if (f == 10.0f) s.struck = now - 20;
+        out.append(" shield start ").append(s.total());
+        for (int t : new int[]{159, 160, 200, 240, 300}) {
+            for (int i = 0; i < SIZE.length; i++) if (s.left[i] <= 0) s.since[i] = now - t;
+            onTick(new PlayerTickEvent.Post(p));
+            out.append(' ').append(t / 20.0).append("s ").append(s.total());
+        }
+        out.append(" max ").append(s.max);
+        float all = s.total();
+        for (float f : new float[]{5.0f, 5.0f, 7.0f, all}) {   // 같은 순간의 5 는 무시, 7 은 2 만 더
+            if (f == all) s.struck = now - 20;
             var in = new LivingIncomingDamageEvent(p, new DamageContainer(level.damageSources().generic(), f));
             onIncoming(in);
-            out.append(String.format(" hit%.0f %s left %.0f through %.1f;", f, in.isCanceled() ? "none" : "over", p.getAbsorptionAmount(), in.isCanceled() ? 0.0f : in.getAmount()));
+            out.append(String.format(" hit%.0f left %.0f through %.1f;", f, s.total(), in.isCanceled() ? 0.0f : in.getAmount()));
         }
         onTick(new PlayerTickEvent.Post(p));
-        out.append(" soon ").append(p.getAbsorptionAmount());
+        out.append(" soon ").append(s.total()).append(" absorption ").append(p.getAbsorptionAmount());
         STATES.remove(p);
-        p.setAbsorptionAmount(0.0f);
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, off);
     }
 }

@@ -42,7 +42,7 @@ public final class AspidoRegistry {
             p -> p.mapColor(MapColor.COLOR_GREEN).strength(-1.0f, 3600000.0f).noLootTable().sound(SoundType.MOSS));
 
     public static final DeferredItem<TooltipItem> EARTH_TURTLE_SHIELD = ModItems.ITEMS.registerItem("earth_turtle_shield",
-            p -> new TooltipItem(p, "earth_turtle_shield", 3), p -> p.durability(1680).rarity(Rarity.EPIC)
+            p -> new TooltipItem(p, "earth_turtle_shield", 4), p -> p.durability(1680).rarity(Rarity.EPIC)
                     .repairable(TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_earth_turtle_shield"))).enchantable(14));
 
     public static final DeferredItem<SpawnEggItem> ASPIDOCHELONE_EGG = ModItems.ITEMS.registerItem("aspidochelone_spawn_egg",

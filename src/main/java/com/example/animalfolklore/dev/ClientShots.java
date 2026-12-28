@@ -81,9 +81,15 @@ public final class ClientShots {
             shot(s + "7_curios_only");
         }
         // 장비: 1인칭, 3인칭 앞·뒤
-        gear(mc, "dagger", com.example.animalfolklore.craft.EliteGear.SHUCK_DAGGER.get(), null, true);
-        gear(mc, "spear", com.example.animalfolklore.craft.EliteGear.CURUPIRA_SPEAR.get(), null, true);
-        gear(mc, "bow", com.example.animalfolklore.craft.EliteGear.CENTAUR_BOW.get(), null, false);
+        gear(mc, "shell", com.example.animalfolklore.craft.EliteGear.SHUCK_DAGGER.get(), com.example.animalfolklore.aspido.AspidoRegistry.EARTH_TURTLE_SHIELD.get(), true);
+        for (float left : new float[]{13.0f, 28.0f}) {
+            STEPS.add(() -> {
+                mc.options.hideGui = false;
+                mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                com.example.animalfolklore.gear.client.ShellShieldHud.now = new com.example.animalfolklore.gear.ShellShield.Show(left, left == 13.0f ? 21.0f : 28.0f);
+            });
+            STEPS.add(() -> save("shield_hud_" + (int) left));
+        }
         STEPS.add(() -> System.out.println("SHOTS done"));
     }
 

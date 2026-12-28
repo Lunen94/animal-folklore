@@ -45,7 +45,7 @@ import java.util.UUID;
 public final class DivineGearEvents {
     private DivineGearEvents() {}
 
-    private static final String REBIRTH_READY = "animalfolklore_rebirth_ready";
+    static final String REBIRTH_READY = "animalfolklore_rebirth_ready";
     public static final int REBIRTH_COOLDOWN = 6000;
 
     private static final java.util.Map<UUID, AirPress> JUMPS = new java.util.HashMap<>();
@@ -132,12 +132,13 @@ public final class DivineGearEvents {
     // ------------------------------------------------------------------ 주작: 다시 일어나기
 
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !GearRegistry.vermilionChest(player)) return;
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(GearRegistry.vermilionChest(player) || SetBonus.of(player) == SetBonus.VERMILION)) return;
         ServerLevel level = player.level();
         long now = level.getGameTime();
         if (now < player.getPersistentData().getLongOr(REBIRTH_READY, 0L)) return;
+        long wait = GearRegistry.vermilionChest(player) ? REBIRTH_COOLDOWN : REBIRTH_COOLDOWN * 2;   // 주작 갑주 네 벌은 10분에 한 번
         event.setCanceled(true);
-        player.getPersistentData().putLong(REBIRTH_READY, now + REBIRTH_COOLDOWN);
+        player.getPersistentData().putLong(REBIRTH_READY, now + wait);
         player.setHealth(player.getMaxHealth() * 0.4f);
         for (var eff : java.util.List.copyOf(player.getActiveEffects())) {
             if (eff.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) player.removeEffect(eff.getEffect());
@@ -150,7 +151,7 @@ public final class DivineGearEvents {
         level.sendParticles(ParticleTypes.LAVA, player.getX(), player.getY() + 1, player.getZ(), 20, 0.6, 0.6, 0.6, 0.1);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 0.8f);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.2f, 0.6f);
-        player.displayClientMessage(Component.translatable("message.animalfolklore.vermilion_rebirth", REBIRTH_COOLDOWN / 1200)
+        player.displayClientMessage(Component.translatable("message.animalfolklore.vermilion_rebirth", wait / 1200)
                 .withStyle(ChatFormatting.GOLD), false);
     }
 }
