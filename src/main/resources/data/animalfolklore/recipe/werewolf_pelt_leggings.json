@@ -3,12 +3,13 @@
   "category": "equipment",
   "pattern": [
     "WWW",
-    "L L",
-    "L L"
+    "D I",
+    "I I"
   ],
   "key": {
     "W": "animalfolklore:werewolf_pelt",
-    "L": "minecraft:leather"
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_ingot"
   },
   "result": {
     "id": "animalfolklore:werewolf_pelt_leggings",

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "animalfolklore:werewolf_pelt",
-    "minecraft:leather"
+    "minecraft:diamond",
+    "minecraft:iron_ingot"
   ]
 }

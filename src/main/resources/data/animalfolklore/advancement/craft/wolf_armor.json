@@ -25,7 +25,11 @@
                 },
                 " + ",
                 {
-                  "translate": "item.minecraft.leather"
+                  "translate": "item.minecraft.diamond"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.iron_ingot"
                 }
               ]
             }

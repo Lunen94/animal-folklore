@@ -50,7 +50,7 @@ _bon = {}
 for _k, _v in _lang.items():
     if _k.startswith("set_bonus.animalfolklore."):
         _hn = _lang["item.animalfolklore." + _k.split(".")[2] + "_helmet"]; _bon[next(y[1] for y in _a if y[0] == _hn)] = _v
-_bon.update({"이무기 가죽": "독에 걸리지 않음", "요르문간드의 맹독": "용암에 다치지 않고, 독에 걸리지 않음", "늑대인간 털가죽": "없음 (부위마다 효과)"})
+_bon.update({"이무기 가죽": "독에 걸리지 않음", "요르문간드의 맹독": "용암에 다치지 않고, 독에 걸리지 않음"})
 _rowsS = [[x] + [None] * 7 + [_bon.get(x, "")] for x in _sets]
 _ws = sheet("방어구 세트", ["세트", "속성", "방어 합", "강도 합", "밀치기 저항 합", "속성치 합", "마법 방어 합", "내구도 합", "세트 효과 (네 부위)"], _rowsS, [24, 8, 9, 9, 13, 10, 12, 11, 60])
 for _r, _x in enumerate(_sets, 2):
