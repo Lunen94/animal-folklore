@@ -3523,6 +3523,105 @@
         }
       ]
     },
+    "krampus_chain_bracelet": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.krampus_chain_bracelet"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.krampus_chain_bracelet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.krampus_chain_bracelet.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.krampus_chain_bracelet.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.krampus_chain_bracelet.3",
+          "color": "gray"
+        }
+      ]
+    },
+    "hell_warden_belt": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.hell_warden_belt"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hell_warden_belt.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hell_warden_belt.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hell_warden_belt.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hell_warden_belt.3",
+          "color": "gray"
+        }
+      ]
+    },
+    "pooka_hoof_spurs": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.pooka_hoof_spurs"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.pooka_hoof_spurs.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.pooka_hoof_spurs.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.pooka_hoof_spurs.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.pooka_hoof_spurs.3",
+          "color": "gray"
+        }
+      ]
+    },
     "troll_tusk_sword": {
       "durability": 250,
       "stack": 1,
