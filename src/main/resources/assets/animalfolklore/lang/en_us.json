@@ -2360,7 +2360,7 @@
   "tooltip.animalfolklore.simurgh_feather_necklace.0": "Necklace accessory",
   "tooltip.animalfolklore.simurgh_feather_necklace.1": "Restores 1 health every 5 seconds",
   "tooltip.animalfolklore.simurgh_feather_necklace.2": "+20% healing from other sources",
-  "tooltip.animalfolklore.simurgh_feather_necklace.3": "Dropping to 30% health restores 15% of max health (every 2 minutes)",
+  "tooltip.animalfolklore.simurgh_feather_necklace.3": "Dropping to 30% health restores 50% of max health and grants Regeneration I for 1 minute (every 10 minutes)",
   "tooltip.animalfolklore.simurgh_feather_necklace.4": "Burn the feather in need, they say, and the Simurgh will come",
   "advancements.animalfolklore.materials": "Materials: %s",
   "advancements.animalfolklore.smith": "Smithing table: %s",

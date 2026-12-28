@@ -14,11 +14,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * 시무르그의 깃 목걸이 (목걸이 칸). 5초마다 체력 1, 다른 데서 받는 회복 +20%,
- * 맞아서 체력이 30% 이하로 떨어지면 최대 체력의 15%를 바로 채운다(2분마다). 목걸이 자신의 회복에는 +20%가 붙지 않는다.
+ * 맞아서 체력이 30% 이하로 떨어지면 최대 체력의 50%를 바로 채우고 재생 I 1분 (10분마다, 사용자 결정 2026-12-28).
+ * 목걸이가 바로 채우는 회복에는 +20%가 붙지 않고, 재생 효과에는 붙는다.
  */
 public final class SimurghNecklace {
-    private static final int EVERY = 100, WAIT = 2400;
-    private static final float DRIP = 1.0f, BOOST = 1.2f, LOW = 0.30f, BURST = 0.15f;
+    private static final int EVERY = 100, WAIT = 12000, REGEN = 1200;
+    private static final float DRIP = 1.0f, BOOST = 1.2f, LOW = 0.30f, BURST = 0.50f;
     private static final String READY = "animalfolklore_simurgh_ready";
     /** 목걸이 자신이 회복시키는 동안 (서버 스레드에서만 쓴다). */
     private static boolean own;
@@ -61,13 +62,14 @@ public final class SimurghNecklace {
         p.getPersistentData().putLong(READY, now + WAIT);
         p.getCooldowns().addCooldown(new ItemStack(CraftRegistry.SIMURGH_NECKLACE.get()), WAIT);
         heal(p, p.getMaxHealth() * BURST);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, REGEN, 0));
         level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.1, p.getZ(), 24, 0.4, 0.6, 0.4, 0.06);
         level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + p.getBbHeight() + 0.2, p.getZ(), 5, 0.4, 0.2, 0.4, 0);
         level.playSound(null, p.getX(), p.getY(), p.getZ(), FriendRegistry.TOTEM_CHIME.get(), SoundSource.PLAYERS, 1.0f, 1.2f);
         return true;
     }
 
-    /** 자동 시험: 5초 회복, 받는 회복 +20%, 위급할 때 15%와 기다림. */
+    /** 자동 시험: 5초 회복, 받는 회복 +20%, 위급할 때 50%·재생과 기다림. */
     public static void selfTest(ServerLevel level) {
         var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
         StringBuilder out = new StringBuilder("SMOKE simurgh max=" + p.getMaxHealth());
@@ -91,6 +93,9 @@ public final class SimurghNecklace {
             p.setHealth(6.0f);
             out.append(" again=").append(burn(level, p));
         }
+        var regen = p.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+        out.append(" regen=").append(regen == null ? "none" : regen.getAmplifier() + 1 + "x" + regen.getDuration());
+        p.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
         out.append(" wait=").append(p.getPersistentData().getLongOr(READY, 0L) - level.getServer().overworld().getGameTime());
         Accessories.wearForTest(p, "necklace", ItemStack.EMPTY);
         p.getPersistentData().remove(READY);
