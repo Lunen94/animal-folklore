@@ -15665,6 +15665,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.azure_dragon_guard_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -15771,6 +15775,10 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.azure_dragon_guard_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -15881,6 +15889,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.azure_dragon_guard_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -15987,6 +15999,10 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.azure_dragon_guard_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16097,6 +16113,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.black_tortoise_guard_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16203,6 +16223,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.black_tortoise_guard_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16313,6 +16337,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.black_tortoise_guard_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16419,6 +16447,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.black_tortoise_guard_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16529,6 +16561,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.vermilion_guard_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16635,6 +16671,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.vermilion_guard_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16745,6 +16785,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.vermilion_guard_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -16851,6 +16895,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.vermilion_guard_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -16961,6 +17009,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.white_tiger_guard_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -17067,6 +17119,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.white_tiger_guard_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -17177,6 +17233,10 @@
           "color": "light_purple"
         },
         {
+          "translate": "piece_bonus.animalfolklore.white_tiger_guard_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -17283,6 +17343,10 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.white_tiger_guard_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -17749,6 +17813,10 @@
         },
         {
           "translate": "tooltip.animalfolklore.earth_turtle_shield.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.earth_turtle_shield.3",
           "color": "gray"
         }
       ]
