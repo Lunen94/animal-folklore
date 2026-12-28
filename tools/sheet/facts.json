@@ -4203,6 +4203,15 @@
           "translate": "tooltip.animalfolklore.werewolf_pelt_helmet.0",
           "color": "gold"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.werewolf_pelt"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -4266,6 +4275,15 @@
         },
         {
           "translate": "tooltip.animalfolklore.werewolf_pelt_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.werewolf_pelt"
+            }
+          ],
           "color": "gold"
         },
         "",
@@ -4333,6 +4351,15 @@
           "translate": "tooltip.animalfolklore.werewolf_pelt_leggings.0",
           "color": "gold"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.werewolf_pelt"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -4396,6 +4423,15 @@
         },
         {
           "translate": "tooltip.animalfolklore.werewolf_pelt_boots.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.werewolf_pelt"
+            }
+          ],
           "color": "gold"
         },
         "",
