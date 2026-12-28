@@ -70,8 +70,8 @@ public final class GuardianLineRegistry {
     static final ArmorMaterial HEAT_SCALE_MAT = SkyRegistry.armor("heat_scale", 35, new int[]{4, 8, 7, 4}, 18, SoundEvents.ARMOR_EQUIP_IRON, 3.25f, 0.0f);
     static final ArmorMaterial INK_SILK_MAT = SkyRegistry.armor("ink_silk", 35, new int[]{3, 8, 6, 3}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 2.5f, 0.0f);
     static final ArmorMaterial BRISTLE_WHITE_FUR_MAT = SkyRegistry.armor("bristle_white_fur", 35, new int[]{3, 8, 7, 3}, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 2.75f, 0.0f);
-    /** 중간보스 단계 재료 갑옷 (방어·강도 합): 필방 22·13, 육오 23·14, 대지거북 25·15. 등딱지는 밀치기 저항 +5%씩. */
-    static final ArmorMaterial BIFANG_FLAME_MAT = SkyRegistry.armor("bifang_flame", 48, new int[]{4, 8, 7, 3}, 15, SoundEvents.ARMOR_EQUIP_ELYTRA, 3.25f, 0.0f);
+    /** 중간보스 단계 재료 갑옷 (방어·강도 합): 필방 24·13, 육오 23·14, 대지거북 25·15. 등딱지는 밀치기 저항 +5%씩. */
+    static final ArmorMaterial BIFANG_FLAME_MAT = SkyRegistry.armor("bifang_flame", 48, new int[]{4, 9, 7, 4}, 15, SoundEvents.ARMOR_EQUIP_ELYTRA, 3.25f, 0.0f);
     static final ArmorMaterial EARTH_TURTLE_MAT = SkyRegistry.armor("earth_turtle", 48, new int[]{4, 9, 8, 4}, 12, SoundEvents.ARMOR_EQUIP_TURTLE, 3.75f, 0.05f);
     static final ArmorMaterial LUWU_PELT_MAT = SkyRegistry.armor("luwu_pelt", 48, new int[]{4, 8, 7, 4}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 3.5f, 0.0f);
 

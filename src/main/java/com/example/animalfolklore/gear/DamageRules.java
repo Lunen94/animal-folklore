@@ -144,7 +144,7 @@ public final class DamageRules {
             else if (w.element() == attack) n += w.points() * 0.5f;
         }
         if (FolkTrinkets.wearsBelt(e)) n += Element.FIRE.beats(attack) ? FolkTrinkets.BELT_FIRE : attack == Element.FIRE ? FolkTrinkets.BELT_FIRE * 0.5f : 0.0f;   // 지옥 파수꾼의 허리띠: 불 속성 +10
-        if (SetBonus.of(e) == SetBonus.SKY_FEATHER) n += Element.WIND.beats(attack) ? SetBonus.SKY_WARD : attack == Element.WIND ? SetBonus.SKY_WARD * 0.5f : 0.0f;   // 하늘 깃털 네 벌: 바람 속성 +5
+        n += SetBonus.ward(e, attack);   // 세트와 신발의 속성
         return n / 100.0f;
     }
 

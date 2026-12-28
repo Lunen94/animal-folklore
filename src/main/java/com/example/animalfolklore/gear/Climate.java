@@ -189,10 +189,21 @@ public final class Climate {
         return hot && b == SetBonus.HEAT_SCALE || cold && b == SetBonus.BRISTLE;
     }
 
+    /** 중간보스 세트: 필방은 더위, 육오는 추위의 고장을 1.5배로 누리면서 그 날씨에는 해를 입지 않는다. 먹빛 물비단은 비·뇌우, 라이주는 뇌우를 받지 않는다. */
+    private static boolean immune(Player p, Weather w) {
+        SetBonus b = w == Weather.CLEAR ? null : SetBonus.of(p);
+        return b == SetBonus.INK_SILK && (w == Weather.RAIN || w == Weather.STORM) || b == SetBonus.RAIJU && w == Weather.STORM || b == SetBonus.BIFANG && w == Weather.HEAT || b == SetBonus.LUWU && w == Weather.COLD;
+    }
+
+    private static boolean home(Player p, Region r) {
+        SetBonus b = SetBonus.of(p);
+        return (r == Region.NETHER || r == Region.DESERT) && b == SetBonus.BIFANG || r == Region.SNOW && b == SetBonus.LUWU;
+    }
+
     static State look(Player p, Region region, Weather weather) {
-        int shield = weather == Weather.CLEAR ? 0 : com.example.animalfolklore.craft.CommonGear.holdsUmbrella(p) || (weather == Weather.RAIN || weather == Weather.STORM) && SetBonus.of(p) == SetBonus.INK_SILK ? 2 : fervent(p, weather == Weather.HEAT, weather == Weather.COLD) ? -1 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
+        int shield = weather == Weather.CLEAR ? 0 : com.example.animalfolklore.craft.CommonGear.holdsUmbrella(p) || immune(p, weather) ? 2 : fervent(p, weather == Weather.HEAT, weather == Weather.COLD) ? -1 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
         return new State(region, region.element != null && pieces(p, List.of(region.element), false) >= 2, weather, shield,
-                weather == Weather.COLD && shield < 2 && campfire(p, p.level()), fervent(p, region == Region.NETHER || region == Region.DESERT, region == Region.SNOW));
+                weather == Weather.COLD && shield < 2 && campfire(p, p.level()), fervent(p, region == Region.NETHER || region == Region.DESERT, region == Region.SNOW) || home(p, region));
     }
 
     // ------------------------------------------------------------------ 매 1초

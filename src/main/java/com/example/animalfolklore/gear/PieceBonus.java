@@ -31,18 +31,23 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** 상급 엘리트 재료 갑옷 네 벌(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)의 부위별 능력 (사용자 결정 2026-12-28). 먹빛 물비단은 네 벌이면 비·물에서 1.5배. */
+/** 상급 엘리트(하늘 깃털·내열 비늘·쇠바늘 흰털·먹빛 물비단)와 중간보스(라이주·필방·육오·대지거북) 재료 갑옷의 부위별 능력 (사용자 결정 2026-12-28). 먹빛 물비단은 네 벌이면 비·물에서 1.5배. */
 public final class PieceBonus {
-    private static final String SKY = "sky_feather", HEAT = "heat_scale", BRISTLE = "bristle_white_fur", INK = "ink_silk";
-    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK);
+    private static final String SKY = "sky_feather", HEAT = "heat_scale", BRISTLE = "bristle_white_fur", INK = "ink_silk",
+            RAIJU = "raiju_hide", BIFANG = "bifang_flame", LUWU = "luwu_pelt", TURTLE = "earth_turtle";
+    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK, RAIJU, BIFANG, LUWU, TURTLE);
     private static final float MORE = 1.10f, LESS = 0.90f, GUST = 0.15f, BLEED = 0.15f, RESIST = 0.20f, FLAME = 0.05f, SCORCH = 0.25f, RETURN = 0.20f, DODGE = 0.10f;
-    private static final double GUST_RADIUS = 3.0, SLOW_RADIUS = 3.0;
+    private static final float BOLT = 0.20f, BOLT_DAMAGE = 5.0f, AURA_DAMAGE = 2.0f, FLEET = 0.35f, HUNT = 1.15f, WOUND = 0.20f, EXPOSED = 1.05f, WHOLE = 0.70f;
+    private static final double AURA_RADIUS = 4.0, GUST_RADIUS = 3.0, SLOW_RADIUS = 3.0;
 
     private PieceBonus() {}
 
@@ -64,14 +69,41 @@ public final class PieceBonus {
         return p.isInWaterOrRain() && SetBonus.of(p) == SetBonus.INK_SILK ? 1.5f : 1.0f;
     }
 
-    /** 내열 비늘 각반: 몸에 불이 붙어 있으면 주는 불 피해 +5%. */
+    /** 내열 비늘 각반: 몸에 불이 붙어 있으면 주는 불 피해 +5%. 필방 각반: 늘 +10%. */
     static float power(Player p, ElementCycle.Element e) {
-        return e == ElementCycle.Element.FIRE && p.isOnFire() && wears(p, EquipmentSlot.LEGS, HEAT) ? FLAME : 0.0f;
+        if (e != ElementCycle.Element.FIRE) return 0.0f;
+        return wears(p, EquipmentSlot.LEGS, BIFANG) ? 0.10f : p.isOnFire() && wears(p, EquipmentSlot.LEGS, HEAT) ? FLAME : 0.0f;
     }
 
-    /** 쇠바늘 흰털 장화: 출혈을 20%로 버틴다. */
+    static boolean fireBoots(LivingEntity e) {
+        return wears(e, EquipmentSlot.FEET, BIFANG);
+    }
+
+    static boolean turtleBoots(LivingEntity e) {
+        return wears(e, EquipmentSlot.FEET, TURTLE);
+    }
+
+    static boolean turtleLegs(LivingEntity e) {
+        return wears(e, EquipmentSlot.LEGS, TURTLE);
+    }
+
+    /** 라이주 투구: 주는 마법 피해 1.1배. */
+    static float magic(LivingEntity e) {
+        return wears(e, EquipmentSlot.HEAD, RAIJU) ? MORE : 1.0f;
+    }
+
+    /** 무적 시간에 막히지 않고, 칼의 피해를 막지도 않는 덧피해. */
+    static boolean strike(ServerLevel level, LivingEntity to, DamageSource src, float damage) {
+        int inv = to.invulnerableTime;
+        to.invulnerableTime = 0;
+        boolean hit = to.hurtServer(level, src, damage);
+        to.invulnerableTime = inv;
+        return hit;
+    }
+
+    /** 쇠바늘 흰털 장화: 출혈을 20%로 버틴다. 육오 흉갑: 출혈하지 않는다. */
     public static boolean resistsBleeding(LivingEntity e) {
-        return wears(e, EquipmentSlot.FEET, BRISTLE) && e.getRandom().nextFloat() < RESIST;
+        return wears(e, EquipmentSlot.CHEST, LUWU) || wears(e, EquipmentSlot.FEET, BRISTLE) && e.getRandom().nextFloat() < RESIST;
     }
 
     static void tooltip(ItemStack stack, Consumer<Component> out) {
@@ -85,7 +117,8 @@ public final class PieceBonus {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(PieceBonus::onTick);
         NeoForge.EVENT_BUS.addListener(PieceBonus::onIncoming);
-        NeoForge.EVENT_BUS.addListener(PieceBonus::onDamage);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, PieceBonus::onDamage);   // 무기에 덧붙은 속성 피해까지 더한 뒤
+        NeoForge.EVENT_BUS.addListener(PieceBonus::onHeal);
         NeoForge.EVENT_BUS.addListener(PieceBonus::onDamaged);
     }
 
@@ -98,20 +131,49 @@ public final class PieceBonus {
     private static void onTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel level)) return;
-        SetBonus.set(p, "sky_legs", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.LEGS, SKY) ? 0.08 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
-        SetBonus.set(p, "sky_boots", Attributes.JUMP_STRENGTH, wears(p, EquipmentSlot.FEET, SKY) ? 0.08 : 0.0, Operation.ADD_VALUE);
-        SetBonus.set(p, "heat_boots", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.FEET, HEAT) && level.dimension() == Level.NETHER ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        SetBonus.set(p, "sky_legs", Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.LEGS, SKY) ? 0.08 : wears(p, EquipmentSlot.LEGS, RAIJU) ? 0.12 : wears(p, EquipmentSlot.LEGS, LUWU) ? 0.10 : turtleLegs(p) ? -0.05 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        SetBonus.set(p, "luwu_legs", Attributes.ATTACK_DAMAGE, wears(p, EquipmentSlot.LEGS, LUWU) ? 1.0 : 0.0, Operation.ADD_VALUE);
+        SetBonus.set(p, "turtle_legs", NeoForgeMod.SWIM_SPEED, turtleLegs(p) ? 0.15 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
+        SetBonus.set(p, "sky_boots", Attributes.JUMP_STRENGTH, wears(p, EquipmentSlot.FEET, SKY) ? 0.08 : wears(p, EquipmentSlot.FEET, RAIJU) || wears(p, EquipmentSlot.FEET, LUWU) ? SetBonus.JUMP_ONE : 0.0, Operation.ADD_VALUE);
+        SetBonus.set(p, "heat_boots", Attributes.MOVEMENT_SPEED, (wears(p, EquipmentSlot.FEET, HEAT) || fireBoots(p)) && level.dimension() == Level.NETHER ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         float wet = wet(p);
         // 숨이 줄 확률은 1/(1+보너스): 0.5 면 2/3, 1 이면 1/2 (줄이는 몫 1/3 의 1.5배)
-        SetBonus.set(p, "ink_head", Attributes.OXYGEN_BONUS, wears(p, EquipmentSlot.HEAD, INK) ? wet > 1.0f ? 1.0 : 0.5 : 0.0, Operation.ADD_VALUE);
+        SetBonus.set(p, "ink_head", Attributes.OXYGEN_BONUS, wears(p, EquipmentSlot.HEAD, INK) ? wet > 1.0f ? 1.0 : 0.5 : wears(p, EquipmentSlot.HEAD, TURTLE) ? SetBonus.of(p) == SetBonus.TURTLE ? 3.0 : 2.0 : 0.0, Operation.ADD_VALUE);
         if (p.tickCount % 60 == 0 && p.isInWaterOrRain() && wears(p, EquipmentSlot.CHEST, INK)) p.heal(wet);
-        if (p.tickCount % 20 == 0 && !p.isSpectator() && wears(p, EquipmentSlot.FEET, INK)) slow(level, p);
+        if (p.hasEffect(ModEffects.BLEEDING) && wears(p, EquipmentSlot.CHEST, LUWU)) p.removeEffect(ModEffects.BLEEDING);
+        if (p.tickCount % 20 != 0 || p.isSpectator()) return;
+        if (wears(p, EquipmentSlot.FEET, INK)) slow(level, p, SLOW_RADIUS * wet);
+        else if (turtleBoots(p)) slow(level, p, AURA_RADIUS);
+        else if (wears(p, EquipmentSlot.FEET, RAIJU)) crackle(level, p);
     }
 
-    /** 먹빛 신: 둘레 3블록의 적을 느리게 (길들인 몹 제외, 중립 몹은 이쪽을 노릴 때만). */
-    private static int slow(ServerLevel level, Player p) {
+    /** 라이주 장화: 둘레 4블록의 보이는 적에게 1초마다 번개 2. */
+    private static void crackle(ServerLevel level, Player p) {
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(AURA_RADIUS), x -> hostile(x, p) && x.hasLineOfSight(p)))
+            if (strike(level, m, DamageRules.source(level, DamageTypes.LIGHTNING_BOLT, p, p), AURA_DAMAGE))
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(), 6, m.getBbWidth() * 0.3, m.getBbHeight() * 0.25, m.getBbWidth() * 0.3, 0.05);
+    }
+
+    /** 대지거북 상의: 체력 40% 이하에서 받는 회복 +10%. */
+    private static void onHeal(LivingHealEvent event) {
+        if (event.getEntity() instanceof Player p && p.getHealth() <= p.getMaxHealth() * 0.4f && wears(p, EquipmentSlot.CHEST, TURTLE)) event.setAmount(event.getAmount() * MORE);
+    }
+
+    /** 육오 신발을 신은 사람 둘레 4블록의 적인가: 누구에게든 5% 더 다친다. */
+    private static boolean exposed(LivingEntity victim) {
+        if (!(victim instanceof Mob m) || !(victim.level() instanceof ServerLevel level)) return false;
+        for (Player q : level.players()) if (nearLuwu(q, m)) return true;
+        return false;
+    }
+
+    private static boolean nearLuwu(Player q, Mob m) {
+        return !q.isSpectator() && q.getBoundingBox().inflate(AURA_RADIUS).intersects(m.getBoundingBox()) && wears(q, EquipmentSlot.FEET, LUWU) && hostile(m, q);
+    }
+
+    /** 둘레의 적을 느리게 (길들인 몹 제외, 중립 몹은 이쪽을 노릴 때만). */
+    private static int slow(ServerLevel level, Player p, double radius) {
         int n = 0;
-        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(SLOW_RADIUS * wet(p)), x -> hostile(x, p)))
+        for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(radius), x -> hostile(x, p)))
             if (m.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0, true, true), p)) n++;
         return n;
     }
@@ -123,13 +185,15 @@ public final class PieceBonus {
     private static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
         DamageSource src = event.getSource();
-        if (src.is(DamageTypes.HOT_FLOOR) && wears(p, EquipmentSlot.FEET, HEAT)) {
+        if (src.is(DamageTypes.HOT_FLOOR) && wears(p, EquipmentSlot.FEET, HEAT) || src.is(DamageTypes.ON_FIRE) && wears(p, EquipmentSlot.LEGS, BIFANG)) {
             event.setCanceled(true);
             return;
         }
-        if (p.invulnerableTime <= 10 && wears(p, EquipmentSlot.LEGS, INK) && melee(src, p) && p.getRandom().nextFloat() < DODGE * wet(p)) {
+        boolean flame = wears(p, EquipmentSlot.CHEST, BIFANG);
+        float dodge = (flame ? FLEET : 0.0f) + (wears(p, EquipmentSlot.LEGS, INK) ? DODGE * wet(p) : 0.0f);
+        if (dodge > 0.0f && p.invulnerableTime <= 10 && melee(src, p) && p.getRandom().nextFloat() < dodge) {
             event.setCanceled(true);
-            level.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.35, 0.6, 0.35, 0.02);
+            level.sendParticles(flame ? ParticleTypes.FLAME : ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.35, 0.6, 0.35, 0.02);
             level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 0.8f, 1.4f);
         }
     }
@@ -140,12 +204,25 @@ public final class PieceBonus {
         if (src.is(DamageRules.TRUE_DAMAGE)) return;
         if (wears(victim, EquipmentSlot.HEAD, BRISTLE) && victim instanceof Player && src.getEntity() instanceof LivingEntity by && by != victim && by.hasEffect(ModEffects.BLEEDING))
             event.setNewDamage(event.getNewDamage() * LESS);
+        if (victim instanceof Player && victim.getHealth() >= victim.getMaxHealth() && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && wears(victim, EquipmentSlot.CHEST, TURTLE)) event.setNewDamage(event.getNewDamage() * WHOLE);
+        if (exposed(victim)) event.setNewDamage(event.getNewDamage() * EXPOSED);
         if (!(src.getEntity() instanceof Player p) || p == victim) return;
+        if (src.is(DamageRules.MAGIC)) event.setNewDamage(event.getNewDamage() * magic(p));
+        if (victim.isOnFire() && wears(p, EquipmentSlot.HEAD, BIFANG) || victim.hasEffect(ModEffects.BLEEDING) && wears(p, EquipmentSlot.HEAD, LUWU)) event.setNewDamage(event.getNewDamage() * HUNT);
         if (src.is(DamageTypeTags.IS_PROJECTILE) && wears(p, EquipmentSlot.HEAD, SKY) || victim.isOnFire() && wears(p, EquipmentSlot.HEAD, HEAT)) event.setNewDamage(event.getNewDamage() * MORE);
     }
 
     private static void onDamaged(LivingDamageEvent.Post event) {
         if (!(event.getEntity() instanceof Player p) || event.getNewDamage() <= 0.0f || !(p.level() instanceof ServerLevel level) || !(event.getSource().getEntity() instanceof LivingEntity by) || by == p) return;
+        if (event.getSource().is(DamageRules.TRUE_DAMAGE)) return;
+        if (wears(p, EquipmentSlot.CHEST, RAIJU)) {
+            if (p.getRandom().nextFloat() < BOLT) {
+                com.example.animalfolklore.craft.SkyEvents.arc(level, p.getBoundingBox().getCenter(), by.getBoundingBox().getCenter());
+                strike(level, by, DamageRules.source(level, DamageTypes.LIGHTNING_BOLT, p, p), BOLT_DAMAGE);
+            }
+        } else if (wears(p, EquipmentSlot.CHEST, LUWU)) {
+            if (p.getRandom().nextFloat() < WOUND) BleedingEffect.apply(by, 100, p);
+        }
         if (wears(p, EquipmentSlot.CHEST, SKY)) {
             if (p.getRandom().nextFloat() < GUST) gust(level, p);
         } else if (melee(event.getSource(), p)) {
@@ -201,15 +278,24 @@ public final class PieceBonus {
             p.setHealth(5.0f);
             Mob near = husk(level, 42.0, 40.5), far = husk(level, 46.5, 40.5);
             onTick(new PlayerTickEvent.Post(p));
-            out.append(String.format(" | %s armor %.0f/%.0f speed %.4f jump %.2f kb %.2f air %.1f slow %s/%s", set, p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS),
+            out.append(String.format(" | %s armor %.0f/%.0f speed %.4f jump %.2f kb %.2f air %.1f slow %s/%s aura %.2f/%.2f hit %.1f swim %.2f", set, p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS),
                     p.getAttributeValue(Attributes.MOVEMENT_SPEED), p.getAttributeValue(Attributes.JUMP_STRENGTH), p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), p.getAttributeValue(Attributes.OXYGEN_BONUS),
-                    near.hasEffect(MobEffects.SLOWNESS), far.hasEffect(MobEffects.SLOWNESS)));
+                    near.hasEffect(MobEffects.SLOWNESS), far.hasEffect(MobEffects.SLOWNESS),
+                    near.getMaxHealth() - near.getHealth(), far.getMaxHealth() - far.getHealth(), p.getAttributeValue(Attributes.ATTACK_DAMAGE), p.getAttributeValue(NeoForgeMod.SWIM_SPEED)));
+            p.setHealth(5.0f);
+            p.heal(1.0f);
+            out.append(String.format(" heal@5 %.2f", p.getHealth() - 5.0f));
+            p.setHealth(p.getMaxHealth());
+            var whole = new LivingDamageEvent.Pre(p, new DamageContainer(level.damageSources().mobAttack(near), 10.0f));
+            onDamage(whole);
+            out.append(String.format(" full %.1f magic %.2f", whole.getNewDamage(), dealt(level, p, level.damageSources().indirectMagic(p, p), m -> {})));
+            p.setHealth(5.0f);
             var hit = level.damageSources().playerAttack(p);
             var arrow = EntityType.ARROW.create(level, EntitySpawnReason.COMMAND);
-            out.append(String.format(" deal plain %.0f arrow %.0f burning %.0f bleeding %.0f", dealt(level, p, hit, m -> {}), dealt(level, p, level.damageSources().arrow((net.minecraft.world.entity.projectile.arrow.AbstractArrow) arrow, p), m -> {}),
+            out.append(String.format(" deal plain %.2f arrow %.2f burning %.2f bleeding %.2f", dealt(level, p, hit, m -> {}), dealt(level, p, level.damageSources().arrow((net.minecraft.world.entity.projectile.arrow.AbstractArrow) arrow, p), m -> {}),
                     dealt(level, p, hit, m -> m.igniteForSeconds(5)), dealt(level, p, hit, m -> BleedingEffect.apply(m, 60, p))));
             var bite = level.damageSources().mobAttack(near);
-            int dodged = 0, burned = 0, blown = 0, bled = 0, trued = 0, resisted = 0;
+            int dodged = 0, burned = 0, blown = 0, bled = 0, trued = 0, resisted = 0, struck = 0;
             float back = 0;
             for (int i = 0; i < 1000; i++) {
                 var in = new LivingIncomingDamageEvent(p, new DamageContainer(bite, 10.0f));
@@ -224,6 +310,7 @@ public final class PieceBonus {
                 if (near.getDeltaMovement().horizontalDistanceSqr() > 0.2) blown++;
                 if (near.hasEffect(ModEffects.BLEEDING)) bled++;
                 back = near.getMaxHealth() - near.getHealth();
+                if (back > 0) struck++;
                 near.invulnerableTime = 0;
                 near.setHealth(near.getMaxHealth());
                 SetBonus.onDamaged(new LivingDamageEvent.Post(p, new DamageContainer(bite, 10.0f)));
@@ -239,7 +326,7 @@ public final class PieceBonus {
             onDamage(taken);
             float cool = DamageRules.accessoryPower(p, ElementCycle.Element.FIRE);
             p.igniteForSeconds(3);
-            out.append(String.format(" fromBleeding %.0f fire+%.2f burningfire+%.2f bled %d true10 %d resist %d", taken.getNewDamage(), cool, DamageRules.accessoryPower(p, ElementCycle.Element.FIRE), bled, trued, resisted));
+            out.append(String.format(" fromBleeding %.0f fire+%.2f burningfire+%.2f bled %d true10 %d resist %d struck %d", taken.getNewDamage(), cool, DamageRules.accessoryPower(p, ElementCycle.Element.FIRE), bled, trued, resisted, struck));
             p.clearFire();
             out.append(String.format(" dodge %d scorch %d gust %d /1000 back %.2f nomagma %s nolava %s", dodged, burned, blown, back, magma.isCanceled(), lava.isCanceled()));
             near.discard();

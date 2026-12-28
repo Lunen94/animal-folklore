@@ -110,7 +110,7 @@ public final class StatSheet {
         int sharp = DamageRules.level(level, w, net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
         double hit = p.getAttributeValue(Attributes.ATTACK_DAMAGE) + (sharp > 0 ? 0.5 * sharp + 0.5 : 0.0), speed = p.getAttributeValue(Attributes.ATTACK_SPEED);
         put.accept(Stat.ATTACK, hit);
-        put.accept(Stat.MAGIC, DamageRules.magicOf(w) * (1.0 + DamageRules.AMPLIFY * DamageRules.level(level, w, GearRegistry.MAGIC_AMPLIFY)));
+        put.accept(Stat.MAGIC, PieceBonus.magic(p) * DamageRules.magicOf(w) * (1.0 + DamageRules.AMPLIFY * DamageRules.level(level, w, GearRegistry.MAGIC_AMPLIFY)));
         DamageRules.Infusion in = DamageRules.infusionOf(w);
         double melee = hit + DamageRules.fixedDamage(w);
         if (in != null) {
