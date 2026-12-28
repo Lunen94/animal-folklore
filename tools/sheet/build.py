@@ -8,7 +8,7 @@ from openpyxl.utils import get_column_letter
 
 D = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "data.json")))
 VAN = {"diamond_sword": "다이아몬드 검", "diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
-       "bamboo": "대나무", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
+       "bamboo": "대나무", "ghast_tear": "가스트의 눈물", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
        "heart_of_the_sea": "바다의 심장", "blue_ice": "푸른 얼음", "iron_ingot": "철 주괴", "stick": "막대기", "string": "실",
        "iron_sword": "철 검", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료",
        "gold_ingot": "금 주괴", "honey_bottle": "꿀이 든 병", "golden_apple": "황금 사과", "blaze_powder": "블레이즈 가루",

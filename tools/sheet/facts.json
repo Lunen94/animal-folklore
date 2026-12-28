@@ -3308,10 +3308,6 @@
         {
           "translate": "tooltip.animalfolklore.four_leaf_clover_ring.1",
           "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_leaf_clover_ring.2",
-          "color": "gray"
         }
       ]
     },
@@ -3486,6 +3482,43 @@
         },
         {
           "translate": "tooltip.animalfolklore.mokele_hide_gloves.3",
+          "color": "gray"
+        }
+      ]
+    },
+    "simurgh_feather_necklace": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.simurgh_feather_necklace"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.simurgh_feather_necklace.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.simurgh_feather_necklace.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.simurgh_feather_necklace.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.simurgh_feather_necklace.3",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.simurgh_feather_necklace.4",
           "color": "gray"
         }
       ]
@@ -7349,10 +7382,6 @@
         },
         {
           "translate": "tooltip.animalfolklore.mermaid_tear_bracelet.2",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.mermaid_tear_bracelet.3",
           "color": "gray"
         }
       ]
