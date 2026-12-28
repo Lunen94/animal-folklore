@@ -4633,6 +4633,39 @@
         }
       ]
     },
+    "worm_hide_bracelet": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.worm_hide_bracelet"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.worm_hide_bracelet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.worm_hide_bracelet.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.worm_hide_bracelet.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.worm_hide_bracelet.3",
+          "color": "gray"
+        }
+      ]
+    },
     "minotaur_horn_spear": {
       "durability": 1561,
       "stack": 1,
