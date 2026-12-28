@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:curupira_mane_spear"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.red_spear.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.red_spear.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.minecraft.iron_ingot"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.stick"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.curupira_mane"
+                    },
+                    "2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.curupira"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.curupira"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "curupira_mane_spear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:curupira_mane_spear"
+          }
+        ]
+      }
+    }
+  }
+}

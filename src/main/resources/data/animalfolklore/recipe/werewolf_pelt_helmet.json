@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LWL",
+    "W L"
+  ],
+  "key": {
+    "W": "animalfolklore:werewolf_pelt",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "animalfolklore:werewolf_pelt_helmet",
+    "count": 1
+  }
+}

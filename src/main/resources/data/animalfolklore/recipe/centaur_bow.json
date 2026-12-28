@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " SH",
+    "I H",
+    " SH"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "H": "animalfolklore:centaur_horsehair",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:centaur_bow",
+    "count": 1
+  }
+}

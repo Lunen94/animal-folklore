@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public final class WornGear {
     private WornGear() {}
 
-    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "jormungandr", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "wendigo_antler", "ampaengi_shoes", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape"};
+    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "jormungandr", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "werewolf_pelt", "wendigo_antler", "ampaengi_shoes", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape"};
     public static final Identifier[] TEXTURES = new Identifier[SETS.length];
     static {
         for (int i = 0; i < SETS.length; i++) TEXTURES[i] = AnimalFolklore.id("textures/entity/beast_armor/" + SETS[i] + ".png");
@@ -51,6 +51,7 @@ public final class WornGear {
             (Supplier<LayerDefinition>) BeastArmorModels::deadCaptain,
             (Supplier<LayerDefinition>) BeastArmorModels::ghostSailor,
             (Supplier<LayerDefinition>) BeastArmorModels::nurikabe,
+            (Supplier<LayerDefinition>) BeastArmorModels::werewolfPelt,
             (Supplier<LayerDefinition>) BeastArmorModels::wendigoAntler,
             (Supplier<LayerDefinition>) BeastArmorModels::ampaengiShoes,
             (Supplier<LayerDefinition>) BeastArmorModels::mermaidScale,
@@ -93,6 +94,7 @@ public final class WornGear {
             {"dead_captain_hat", "dead_captain_coat", "dead_captain_trousers", "dead_captain_boots"},
             {"ghost_sailor_cap", "ghost_sailor_shirt", "ghost_sailor_trousers", "ghost_sailor_boots"},
             {"nurikabe_helmet"},
+            {"werewolf_pelt_helmet", "werewolf_pelt_chestplate", "werewolf_pelt_leggings", "werewolf_pelt_boots"},
             {"wendigo_antler_helmet"},
             {"ampaengi_odd_shoes"},
             {"mermaid_scale_leggings"},

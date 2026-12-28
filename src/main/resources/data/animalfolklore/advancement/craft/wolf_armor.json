@@ -1,0 +1,103 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:werewolf_pelt_chestplate"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.wolf_armor.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.wolf_armor.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "item.animalfolklore.werewolf_pelt"
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.leather"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.werewolf"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.werewolf"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "werewolf_pelt_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:werewolf_pelt_helmet"
+          }
+        ]
+      }
+    },
+    "werewolf_pelt_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:werewolf_pelt_chestplate"
+          }
+        ]
+      }
+    },
+    "werewolf_pelt_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:werewolf_pelt_leggings"
+          }
+        ]
+      }
+    },
+    "werewolf_pelt_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:werewolf_pelt_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "werewolf_pelt_helmet",
+      "werewolf_pelt_chestplate",
+      "werewolf_pelt_leggings",
+      "werewolf_pelt_boots"
+    ]
+  ]
+}

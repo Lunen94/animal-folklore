@@ -135,6 +135,13 @@ def trinkets():
     p.tube([(18.6, 18.6), (23, 21.4)], 3, C("8a92a2"))
     for k in range(8): a = math.radians(k * 45 + 12); p.tube([(24.4, 22.6), (24.4 + 6.4 * math.cos(a), 22.6 + 6.4 * math.sin(a))], lambda t: 3.4 * (1 - t) + .5, C("e8c860"))
     p.ell(24.4, 22.6, 2, 2, C("fff0b0"), False); p.done("pooka_hoof_spurs")
+    # 누레온나의 젖은 비늘: 겹친 뱀 비늘 석 장, 젖은 윤기와 물방울
+    p = P()
+    for cx, cy, r, k in ((20.6, 9.6, 6.6, .78), (10.6, 12.6, 6.8, .9), (17.6, 19.6, 8, 1.04)):
+        q = P(); q.poly([(cx - r * .9, cy - r * .7), (cx, cy - r * 1.15), (cx + r * .9, cy - r * .7), (cx + r, cy + r * .1), (cx + r * .55, cy + r * .85), (cx, cy + r * 1.2), (cx - r * .55, cy + r * .85), (cx - r, cy + r * .1)],
+            lambda x, y, cx=cx, cy=cy, r=r, k=k: sh(C("d8f0e4") if abs(x - cx + (y - cy) * .1 + r * .45) < .8 and y < cy + r * .3 else mix(C("3e6e64"), C("16302e"), max(0, min(1, (y - cy + r) / (2.2 * r)))) if abs(x - cx) > .7 else C("68a090"), k * (1.12 - .05 * (int(math.hypot(x - cx, (y - cy + r) * .8)) % 3))))
+        q.done("nure_onna_scale"); p.im.alpha_composite(q.im)
+    p.ell(8.4, 25.4, 2, 2.6, C("9ce4ff")); p.ell(26.4, 27, 1.4, 1.8, C("7cc8f0")); p.done("nure_onna_scale")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)

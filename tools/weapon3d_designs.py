@@ -308,10 +308,50 @@ def karakasa_umbrella():
         L += [B(8, 23.8, 8 + s * 9.3, 5.4, 3.6, .7, "fff8e8"), B(8, 24.5, 8 + s * 9.7, 2.4, 2.3, .5, "2a1c18"), B(8.6, 25.8, 8 + s * 9.95, .7, .7, .3, "ffffff"), B(8, 19.8, 8 + s * 10.2, 2.6, 4, .5, "e04858"), B(8, 18.6, 8 + s * 10.2, 1.7, 1.4, .5, "b02c40")]
     return L
 
-NEW = {f.__name__: f for f in (kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
+def black_shuck_dagger():
+    """그림자 단검: 검은 털을 감은 손잡이, 붉은 외눈 코등이, 연기처럼 갈라진 먹빛 날."""
+    cv = Cv(.6); cv.path([(8, 6.6), (7.7, 11), (8.3, 15.4), (9.6, 20.4)], lambda t: (3.9 if t < .3 else 3.9 * (1 - t) ** .6 * 1.24) + .3, lambda t, o: "b8b0d0" if o > .62 else "2a2438" if o > .1 else "191424" if o > -.5 else "4a3e68", 1)
+    L = cv.boxes() + grip(-1.6, 4.4, ("1a1620", "2c2636", "100c16"), 1.9, 1.9, .8)
+    for q, (x, y, s) in enumerate(((5.6, 13.6, 1.2), (5, 15.6, .8), (10.8, 10.6, 1), (11.4, 12.4, .7), (10.8, 19.6, .7))): L.append(B(x, y, 8, s, s * 1.3, s * .7, ("4a3e68", "2a2438")[q % 2]))
+    L += [B(8, 4.4, 8, 6.4, 1.6, 2.4, "2c2636"), B(4.6, 5, 8, 1.4, 2.2, 1.6, "191424"), B(11.4, 5, 8, 1.4, 2.2, 1.6, "191424"), B(8, 4.5, 8, 1.7, 1.5, 3, "e02828"), B(8, 4.9, 8, .7, .7, 3.2, "ffb0a0"), B(8, -3.2, 8, 2.4, 1.7, 2.4, "2c2636")]
+    for q in range(4): L.append(B(8 + (q - 1.5) * .7, -5.4 - (q % 2) * .8, 8, .8, 2.6, 1.1, ("1a1620", "3a3248")[q % 2]))
+    return L
+
+def curupira_mane_spear():
+    """붉은 갈기 창: 덩굴 감은 나무 자루, 흑요석빛 잎사귀 날, 날 밑에 불꽃 같은 갈기."""
+    L = [B(8, -8, 8, 1.3, 25, 1.3, "6e4a2c"), B(8, -9, 8, 1.8, 1.4, 1.8, "4a3020")]
+    for q in range(9): L.append(B(8 + (-1, 1)[q % 2] * .4, -6 + q * 2.3, 8, 1.1, .8, 1.7, ("5c8a34", "3f6a26")[q % 2]))
+    cv = Cv(.6); cv.path([(8, 18.6), (7.8, 23), (8, 30.4)], lambda t: (1.6 + t * 9 if t < .32 else 4.5 * (1 - t) ** .8 * 1.36 + .2), lambda t, o: "8cb8a0" if o > .6 else "3c5c50" if abs(o) < .18 else "2a4038" if o > 0 else "4e7464", 1)
+    L += cv.boxes() + [B(8, 17, 8, 2.4, 1.8, 2.2, "4a3020"), B(8, 17.6, 8, 2.6, .6, 2.4, "e8c060")]
+    cs = ("c8281c", "e8481c", "ff8a2a", "a81c18")
+    for s in (-1, 1):
+        for q in range(5): L.append(B(8 + s * (1.4 + q * .55), 13.2 - q * 1.1 + (q % 2) * .6, 8, 1.3, 4.6 - q * .3, 1.6 - q * .12, cs[(q + (s > 0)) % 4], rot=s * 22.5, pivot=(8 + s * 1.2, 17, 8)))
+    for z in (-1, 1): L += [B(8, 12.4, 8 + z * 1.2, 1.8, 4.8, .9, cs[0]), B(8.3, 10.8, 8 + z * 1.5, 1.1, 3, .7, cs[2])]
+    return L
+
+def centaur_bow(stage):
+    """켄타우로스의 활: 물소뿔과 밤나무를 겹친 되휜 활, 밤색 말털 술, 말굽쇠 줌통."""
+    pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]; k_b = .2 + pull * .02; xat = lambda y: 8 + 2.8 - k_b * (y - 8) ** 2 / 3.0 + max(0, abs(y - 8) - 7) * 1.1; L = []
+    for q in range(13):
+        y = -1.6 + q * 1.5; n = abs(y + .75 - 8); x = xat(y + .75); wd = 1.9 - n * .07
+        L += [B(x, y, 8, wd, 1.6, 1.5, "3a241a" if n < 1.6 else ("8a5630", "74461f")[q % 2]), B(x + wd * .55, y, 8, .6, 1.6, 1.1, "2a2620" if q % 3 else "d8c08a")]
+        if q in (3, 9): L += [B(x, y + .3, 8, wd + .7, .8, 2, "c89a3c")]
+    top, bot = 17.5, -1.5; tx = xat(top)
+    for y, s in ((top, 1), (bot - .6, -1)): L += [B(tx, y, 8, 1.6, 1.1, 1.6, "d8c08a"), B(tx + .7, y + s * 1, 8, 1.2, 1.3, 1.1, "f0e0b0")]
+    L += [B(xat(8) - .1, 6.2, 8, 2.2, 3.6, 2, "5c3a26"), B(xat(8) + 1.3, 6.4, 8, .8, 3.2, 2.2, "a4acba")]
+    for q in range(4): L.append(B(xat(8) + 1.2 + q * .35, 2.6 - q * .6, 8, .8, 3.6, 1 - q * .12, ("5a3a20", "7c5230", "3c2614", "9a6a40")[q]))
+    st = col("3a2c20")
+    if pull == 0: L.append(g["Box"](tx - .95, bot, 7.9, .3, top - bot + .5, .2, st))
+    else:
+        nx = tx - .8 - 9.5 * math.tan(math.radians(22.5)); ln = 9.5 / math.cos(math.radians(22.5)); X = g["Box"]
+        L += [X(nx - .15, 8, 7.9, .3, ln, .2, st, rot=-22.5, pivot=(nx, 8, 8)), X(nx - .15, 8 - ln, 7.9, .3, ln, .2, st, rot=22.5, pivot=(nx, 8, 8))]
+        al = 12 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("dfe4ec")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("a84830"))]
+    return L
+
+NEW = {f.__name__: f for f in (black_shuck_dagger, curupira_mane_spear, kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
        black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
 def register(gg):
     g.update(gg)
     for n, f in NEW.items(): f(); gg["WEAPONS"][n] = f      # 한 번 불러 색을 팔레트에 넣는다
-    for s in (None, 0, 1, 2): celestial_bow(s)
+    for s in (None, 0, 1, 2): celestial_bow(s); centaur_bow(s)
     gg["tiger_claws"]()

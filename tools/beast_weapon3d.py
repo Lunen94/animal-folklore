@@ -448,7 +448,7 @@ def write():
     icon_model("four_guardian_sword", "four_guardian_sword")
     item_def("four_guardian_sword", {"type": "minecraft:model", "model": f"{NS}:item/four_guardian_sword_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
-    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow)):
+    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow), ("centaur_bow", W2.centaur_bow)):
         model3d(nm, mirror(f(None)), -45.0, BOW)
         for k in range(3): model3d(f"{nm}_pulling_{k}", mirror(f(k)), -45.0, BOW)
         icon_model(nm, nm)
@@ -505,7 +505,7 @@ def preview(path):
         return Image.fromarray(cb, "RGBA")
     if path == "ICONS":
         out = {}
-        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None))]:
+        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None)), ("centaur_bow", lambda: W2.centaur_bow(None))]:
             yaw = 1.3 if name == "white_tiger_claws" else 0.0001     # 클로: 손등 호랑이 얼굴이 보이게
             bx = fn()
             if name.endswith("_bow"):   # 가는 활시위가 줄이면서 사라지지 않게 그림에서만 굵게

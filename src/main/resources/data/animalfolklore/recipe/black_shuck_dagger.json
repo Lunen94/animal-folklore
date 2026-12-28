@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    "FPF",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "animalfolklore:black_shuck_fur",
+    "P": "animalfolklore:shadow_fragment",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:black_shuck_dagger",
+    "count": 1
+  }
+}

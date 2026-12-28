@@ -130,12 +130,14 @@ public final class CraftRegistry {
         List<DeferredItem<? extends Item>> out = new java.util.ArrayList<>(List.<DeferredItem<? extends Item>>of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, MOKELE_GLOVES, SIMURGH_NECKLACE, KRAMPUS_BRACELET, HELL_WARDEN_BELT, POOKA_SPURS, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
                 STORY_SAPLING_ITEM, CLOUD_LEAVES_ITEM, STORY_FRUIT));
         out.addAll(CommonGear.tabItems());
+        out.addAll(EliteGear.tabItems());
         return out;
     }
 
     public static void init(IEventBus modBus) {
         BLOCK_ENTITIES.register(modBus);
         CommonGear.init(modBus);
+        EliteGear.init();
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(FolkTrinkets::onTick);

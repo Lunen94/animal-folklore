@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_ingot",
+    "animalfolklore:black_shuck_fur",
+    "animalfolklore:shadow_fragment"
+  ]
+}

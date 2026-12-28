@@ -145,7 +145,7 @@ public final class CommonGear {
         if (h != null) p.getItemInHand(h).hurtAndBreak(1, p, h == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
     }
 
-    private static boolean night(Level level) {
+    static boolean night(Level level) {
         long t = level.getDayTime() % 24000L;
         return level.dimensionType().hasSkyLight() && t >= 13000 && t < 23000;
     }

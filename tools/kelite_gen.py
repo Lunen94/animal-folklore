@@ -306,7 +306,7 @@ def data():
     loot("yongma", [])
     loot("wanyudo", [drop("minecraft:acacia_stairs", 0, 1), drop("minecraft:blaze_powder", 0, 2)])
     loot("kui", [drop(f"{NS}:kui_bone", 1, 2), drop(f"{NS}:kui_hide", 1, 2)])
-    loot("nure_onna", [drop("minecraft:mud", 1, 2), drop("minecraft:prismarine_shard", 0, 2)])
+    loot("nure_onna", [drop(f"{NS}:nure_onna_scale", 1, 2), drop("minecraft:mud", 1, 2), drop("minecraft:prismarine_shard", 0, 2)])
     book = {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.08}],
             "entries": [{"type": "minecraft:item", "name": "minecraft:book", "functions": [
                 {"function": "minecraft:enchant_randomly", "options": ["minecraft:power", "minecraft:punch", "minecraft:flame", "minecraft:infinity"]}]}]}

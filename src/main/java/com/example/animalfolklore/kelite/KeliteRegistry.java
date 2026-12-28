@@ -114,6 +114,8 @@ public final class KeliteRegistry {
     public static final DeferredItem<TooltipItem> POOKA_MANE = material("pooka_mane", 1);
     public static final DeferredItem<TooltipItem> KRAMPUS_CHAIN = material("krampus_chain", 1);
     public static final DeferredItem<TooltipItem> CURUPIRA_MANE = material("curupira_mane", 1);
+    /** 누레온나의 젖은 비늘 (아직 쓰는 곳 없음). */
+    public static final DeferredItem<TooltipItem> NURE_SCALE = material("nure_onna_scale", 1);
     public static final DeferredItem<TooltipItem> BUNYIP_HIDE = material("bunyip_hide", 1);
     public static final DeferredItem<TooltipItem> GU_SAC = material("gu_venom_sac", 1);
     public static final DeferredItem<TooltipItem> SKOLL_FUR = material("skoll_fur", 1);
@@ -128,7 +130,7 @@ public final class KeliteRegistry {
 
     private static List<DeferredItem<? extends Item>> materials() {
         return List.of(SAPSAL_ARMOR, BUCKWHEAT_JELLY, GAMTU, JIHA_FACE, CHEONHA_FACE, KUI_BONE, KUI_HIDE, KUI_DRUM, KUI_DRUMSTICK, HORSEHAIR,
-                SHUCK_FUR, POOKA_MANE, KRAMPUS_CHAIN, CURUPIRA_MANE, BUNYIP_HIDE, GU_SAC, SKOLL_FUR, HATI_FUR);
+                SHUCK_FUR, POOKA_MANE, KRAMPUS_CHAIN, CURUPIRA_MANE, BUNYIP_HIDE, NURE_SCALE, GU_SAC, SKOLL_FUR, HATI_FUR);
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {

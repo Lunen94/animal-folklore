@@ -35,6 +35,13 @@ SHAPES = {
  "jangseung_shield": (["WIW", "WWW", " W "], {"W": a+"jangseung_wood", "I": m+"iron_ingot"}),
  "ampaengi_odd_shoes": (["S S", "L L"], {"S": a+"ampaengi_shoe", "L": m+"leather"}),
  "karakasa_umbrella": (["PPP", "BBB", "KT "], {"P": m+"paper", "B": m+"bamboo", "T": m+"string", "K": m+"stick"}),
+ "centaur_bow": ([" SH", "I H", " SH"], {"S": m+"stick", "H": a+"centaur_horsehair", "I": m+"iron_ingot"}),
+ "black_shuck_dagger": ([" I ", "FPF", " S "], {"I": m+"iron_ingot", "F": a+"black_shuck_fur", "P": a+"shadow_fragment", "S": m+"stick"}),
+ "curupira_mane_spear": (["  I", " SM", "SM "], {"I": m+"iron_ingot", "S": m+"stick", "M": a+"curupira_mane"}),
+ "werewolf_pelt_helmet": (["LWL", "W L"], {"W": a+"werewolf_pelt", "L": m+"leather"}),
+ "werewolf_pelt_chestplate": (["L L", "WWW", "LLL"], {"W": a+"werewolf_pelt", "L": m+"leather"}),
+ "werewolf_pelt_leggings": (["WWW", "L L", "L L"], {"W": a+"werewolf_pelt", "L": m+"leather"}),
+ "werewolf_pelt_boots": (["W W", "L L"], {"W": a+"werewolf_pelt", "L": m+"leather"}),
  "fungal_hat": (["FKC", "BSR", "S S"], {"K": a+"borovik_cap", "S": a+"milk_cap_sap", "F": a+"fly_agaric_cap", "C": a+"chanterelle", "B": m+"brown_mushroom", "R": m+"red_mushroom"}),
  "elixir_of_life": ([" F ", "GBP", " A "], {"F": a+"phoenix_feather", "G": a+"wild_ginseng", "B": m+"honey_bottle", "P": a+"peach_of_immortality", "A": m+"golden_apple"}),
  # 굽이치는 끈

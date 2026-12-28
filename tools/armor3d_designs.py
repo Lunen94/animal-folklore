@@ -731,6 +731,25 @@ def set_wendigo_antler():
           S(Cube("helm", -5, -9.2, -1.8, 2, 1.6, 2.6, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 12, 0)))]
     return c + [S(side("helm", -5.4, -3.4, 0, 5, 4.6, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 13, 3, ICE), rz=.12)), hang("helm", 0, -3.4, 5.2, 9, 5, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 14, 3, ICE), rx=.12)]
 
+# ---- 늑대인간 털가죽 (늑대 머리 두건 · 갈기 어깨 · 찢긴 바지 · 발톱 신)
+def set_werewolf_pelt():
+    W, G = [C("6a6058"), C("7e7268"), C("564c46")], C("a89c8c"); BL = [C("b0a290"), C("c4b6a2"), C("988a7a")]; LT, LD = C("5c3e2a"), C("3a261a"); f = lambda s, jag=2: fur(W, s, jag, G); b = lambda s, jag=2: fur(BL, s, jag); lea = lambda s: leather(LT, s, C("8a6444")); NOSE = solid(C("1e1a1c")); TH = plate(C("ece4d0"), C("ffffff"), C("b0a488"), 9)
+    c = [skull(fur(W, 1, 0, None), 1.0, (1, 6), (3, 7)), torso(lea(1)), arm(lea(2)), hips(lea(3)), leg(lea(4), 11, .6), boot(lea(5))]
+    # 두건: 늑대 주둥이가 이마 위로, 귀, 노란 눈, 뒷갈기
+    c += [Cube("helm", -5.2, -10, -5.6, 10.4, 4.2, 4, f(2, 0)), Cube("helm", -2.7, -8.6, -9.4, 5.4, 2.8, 4.4, f(3, 0)), Cube("helm", -1.1, -9, -10, 2.2, 1.5, 1.4, NOSE), S(Cube("helm", -2.6, -6, -9.1, .8, 1.6, .8, TH)), S(Cube("helm", -1.4, -6, -9.3, .6, .9, .6, TH)),
+          S(Cube("helm", -4.2, -8.8, -5.95, 1.8, .9, .6, solid(C("ffcc30")))), S(Cube("helm", -1.5, -4.4, -.8, 3, 4.6, 1.6, f(4, 0), 0, pivot=(-3.8, -9.6, -2.6), rot=(-.1, 0, -.22), local=True)), S(Cube("helm", -.8, -3.2, -1.1, 1.6, 3.2, .8, solid(C("4a3430")), 0, pivot=(-3.8, -9.6, -2.6), rot=(-.1, 0, -.22), local=True))]
+    for r in range(3): c += fringe("helm", -5 - r * .15, -1.6, 5 + r * .15, 5 + r * .3, -8.6 + r * 2.9, 4.6, lambda s: f(s + 7, 3), .3, "BRL", 1.2, r * 4)
+    # 어깨 갈기 · 배 털 · 가죽끈과 발톱 목걸이
+    c += [S(hang("chest", -2.8, -1.2, -3.5, 5, 6, f(20, 3), rx=-.14, rz=-.4, d=1.4)), hang("chest", 0, -1.4, 3.5, 10.4, 7, f(21, 3), rx=.24, d=1.5), hang("chest", 0, 4, 3.3, 7.6, 6.4, f(22, 3), rx=.12, d=1.1), hang("chest", 0, 2.6, -3.8, 4.6, 7.6, b(23, 3), rx=-.06, d=1), S(Cube("chest", -5, -2.2, -3.6, 3.6, 2, 7.2, f(24, 0)))]
+    c += [S(Cube("chest", -4.4, 6.4, -3.6, 3, .9, .8, solid(LD))), S(Cube("chest", -4.4, 9, -3.6, 3, .9, .8, solid(LD)))] + [Cube("chest", x - .4, 1.6 + abs(x) * -.3, -4.6, .8, 2.2, .8, TH) for x in (-2.4, -.8, .8, 2.4)]
+    for r in range(2): c += fringe("rarm", -4.4 + r * .1, -3.2, 1.2, 3.2, -3.8 + r * 2.1, 4.4, lambda s: f(s + 30, 3), .55 - r * .15, "FBR", 1.3, r * 4)
+    c += [Cube("rarm", -4.6, -4.4, -3.4, 6, 1.7, 6.8, f(43, 0))] + fringe("rarm", -4, -3, 2, 3, 4.6, 3.6, lambda s: f(s + 45), .24, "FBRL", 1.1) + [Cube("rarm", -4.1, 5.6, -3.1, 6.2, .9, 6.2, solid(LD)), Cube("rarm", -4.1, 8.2, -3.1, 6.2, .9, 6.2, solid(LD))]
+    # 허리: 늑대 꼬리
+    c += [Cube("belt", -5, 9.4, -3.2, 10, 1.8, 6.4, leather(LD, 6)), Cube("belt", -1.3, 9.1, -4.2, 2.6, 2.4, 1.2, bone(7)), Cube("belt", -1.6, 0, -1.2, 3.2, 8.4, 2.4, f(60, 3), 0, pivot=(1, 11, 3.6), rot=(.32, 0, -.12), local=True), S(hang("belt", -3.2, 10.8, -3.3, 3.8, 5, f(61, 3), rx=-.16, rz=.1, d=1))]
+    c += fringe("rgreave", -2.7, -2.7, 2.3, 2.7, 6.2, 4, lambda s: f(s + 65, 3), .22, "FBR", 1.1) + [Cube("rgreave", -2.8, 2.6, -2.8, 5.2, .9, 5.4, solid(LD)), side("rgreave", -2.6, -.8, 0, 5, 5.4, f(66, 3), rz=.24, d=1.1)]
+    c += toe(f(74, 0), leather(LD, 7)) + fringe("rboot", -3.1, -3, 2.9, 3, 6.4, 3.4, lambda s: f(s + 75), .18, "FBRL", 1.1) + [Cube("rboot", x - .45, 10.6, -6.6, .9, 1.3, 2, TH) for x in (-1.6, 0, 1.6)]
+    return c
+
 # ---- 암팽이의 짝짝이 신 (한 짝은 헌 짚신, 한 짝은 붉은 꽃신)
 def set_ampaengi_shoes():
     ST, SD = C("c8a45c"), C("8c6c34"); straw = lambda s: (lambda face, i, j, w, h: sh(ST if (i + j * 2 + s) % 4 else SD, 1.08 - .2 * rnd(i, j, s))); R, RD, G = cloth(C("b8303c"), C("7c1c2c"), 1, 3), cloth(C("8c2030"), C("5c1420"), 2, 3), plate(C("e8c050"), C("fff0a0"), C("a07820"), 3)

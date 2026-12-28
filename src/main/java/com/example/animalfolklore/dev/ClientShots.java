@@ -81,9 +81,9 @@ public final class ClientShots {
             shot(s + "7_curios_only");
         }
         // 장비: 1인칭, 3인칭 앞·뒤
-        gear(mc, "sickle", com.example.animalfolklore.craft.CommonGear.SICKLE.get(), null, false);
-        gear(mc, "umbrella", com.example.animalfolklore.craft.CommonGear.UMBRELLA.get(), null, false);
-        gear(mc, "armor_shield", net.minecraft.world.item.Items.STICK, com.example.animalfolklore.craft.CommonGear.JANGSEUNG_SHIELD.get(), true);
+        gear(mc, "dagger", com.example.animalfolklore.craft.EliteGear.SHUCK_DAGGER.get(), null, true);
+        gear(mc, "spear", com.example.animalfolklore.craft.EliteGear.CURUPIRA_SPEAR.get(), null, true);
+        gear(mc, "bow", com.example.animalfolklore.craft.EliteGear.CENTAUR_BOW.get(), null, false);
         STEPS.add(() -> System.out.println("SHOTS done"));
     }
 
@@ -97,8 +97,9 @@ public final class ClientShots {
                 p.setXRot(cam.isFirstPerson() ? 0 : 8);
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(main));
                 p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, off == null ? net.minecraft.world.item.ItemStack.EMPTY : new net.minecraft.world.item.ItemStack(off));
-                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, armor ? new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.CommonGear.WENDIGO_HELMET.get()) : net.minecraft.world.item.ItemStack.EMPTY);
-                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, armor ? new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.CommonGear.AMPAENGI_SHOES.get()) : net.minecraft.world.item.ItemStack.EMPTY);
+                var wear = java.util.Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD, com.example.animalfolklore.craft.EliteGear.WOLF_HELMET, net.minecraft.world.entity.EquipmentSlot.CHEST, com.example.animalfolklore.craft.EliteGear.WOLF_CHESTPLATE,
+                        net.minecraft.world.entity.EquipmentSlot.LEGS, com.example.animalfolklore.craft.EliteGear.WOLF_LEGGINGS, net.minecraft.world.entity.EquipmentSlot.FEET, com.example.animalfolklore.craft.EliteGear.WOLF_BOOTS);
+                wear.forEach((slot, item) -> p.setItemSlot(slot, armor ? new net.minecraft.world.item.ItemStack(item.get()) : net.minecraft.world.item.ItemStack.EMPTY));
             });
             STEPS.add(() -> save("gear_" + name + "_" + cam.name().toLowerCase()));
         }
