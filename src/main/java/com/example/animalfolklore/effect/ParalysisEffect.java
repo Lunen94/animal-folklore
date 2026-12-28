@@ -37,6 +37,7 @@ public class ParalysisEffect extends MobEffect {
                     3, 0.3, 0.4, 0.3, 0.05);
             return; // 바지의 마비 면역이 흘려보냈다
         }
+        if (com.example.animalfolklore.craft.SkyEvents.resistsParalysis(entity)) return;   // 번개구슬 목걸이, 붉은 벌레 가죽 팔찌
         MobEffectInstance current = entity.getEffect(ModEffects.PARALYSIS);
         int stacks = current == null ? 1 : current.getAmplifier() + 2;
         if (stacks >= MAX_STACKS) {

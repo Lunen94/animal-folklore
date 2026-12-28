@@ -53,12 +53,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * 쓸 곳이 없던 재료 여섯으로 만든 것 (사용자 결정 2026-12-28, 말씀이 없던 수치는 우리가 정함).
+ * 쓸 곳이 없던 재료 일곱으로 만든 것 (사용자 결정 2026-12-28, 말씀이 없던 수치는 우리가 정함).
  * <ul>
  *   <li>바실리스크의 왕관 반지: 독·시듦 60% 버팀, 그 피해 -30%</li>
  *   <li>코카트리스의 볏 부적: 기절·느려짐·속박 60% 버팀, 밀치기 저항 +10%</li>
  *   <li>가루다의 금빛 날개(등): 공중에서 웅크리면 느린 낙하, 낙하 피해 -50%, 바람 속성 +10</li>
  *   <li>구미호의 여우구슬 장식(기타): 이동 속도 +3%, 근접 회피 +5% (gear/PieceBonus), 경험치 +10%</li>
+ *   <li>붉은 벌레 가죽 팔찌: 근접으로 때리면 15% 독 II 3초, 10% 마비 1겹, 마비 저항 30%</li>
  *   <li>미노타우로스의 뿔 창: 공격 8 · 속도 1.1 · 사거리 +1, 때리면 15% 기절 1초</li>
  *   <li>누레온나의 젖은 비늘: 투구 물 속성 +5·숨 -30%, 상의 물속 이동 +5%·물속에서 때리면 20% 속박 2초, 두 벌이면 물 속성 +5·물속에서 공격력 +1·받는 피해 -5% (사용자 결정)</li>
  * </ul>
@@ -75,7 +76,7 @@ public final class FolkGear2 {
     }
 
     public static final DeferredItem<TooltipItem> BASILISK_RING = trinket("basilisk_crown_ring", 3), COCKATRICE_CHARM = trinket("cockatrice_comb_charm", 3),
-            GARUDA_WINGS = trinket("garuda_golden_wings", 4), FOX_BEAD = trinket("gumiho_bead_charm", 4);
+            GARUDA_WINGS = trinket("garuda_golden_wings", 4), FOX_BEAD = trinket("gumiho_bead_charm", 4), WORM_BRACELET = trinket("worm_hide_bracelet", 4);
 
     private static final ToolMaterial HORN = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 8.0f, 3.0f, 14, TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_minotaur_horn_spear")));
 
@@ -105,7 +106,7 @@ public final class FolkGear2 {
     public static final DeferredItem<TooltipItem> NURE_HELMET = piece(ArmorType.HELMET), NURE_CHESTPLATE = piece(ArmorType.CHESTPLATE);
 
     static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(BASILISK_RING, COCKATRICE_CHARM, GARUDA_WINGS, FOX_BEAD, HORN_SPEAR, NURE_HELMET, NURE_CHESTPLATE);
+        return List.of(BASILISK_RING, COCKATRICE_CHARM, GARUDA_WINGS, FOX_BEAD, WORM_BRACELET, HORN_SPEAR, NURE_HELMET, NURE_CHESTPLATE);
     }
 
     static void init() {
@@ -127,6 +128,10 @@ public final class FolkGear2 {
     /** 여우구슬의 근접 회피 (PieceBonus 의 회피에 더한다). */
     public static float dodge(Player p) {
         return wears(p, "curio", FOX_BEAD) ? FOX_DODGE : 0.0f;
+    }
+
+    static boolean shrugsParalysis(LivingEntity e) {
+        return wears(e, "bracelet", WORM_BRACELET) && e.getRandom().nextFloat() < 0.30f;
     }
 
     private static boolean helmet(LivingEntity e) {
@@ -188,6 +193,10 @@ public final class FolkGear2 {
         var src = event.getSource();
         LivingEntity victim = event.getEntity();
         if (event.getNewDamage() <= 0.0f || !src.is(DamageTypes.PLAYER_ATTACK) || !(src.getEntity() instanceof Player p) || src.getDirectEntity() != p || victim == p) return;
+        if (wears(p, "bracelet", WORM_BRACELET) && victim.isAlive()) {
+            if (p.getRandom().nextFloat() < 0.15f) victim.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1), p);
+            if (p.getRandom().nextFloat() < 0.10f) com.example.animalfolklore.effect.ParalysisEffect.addStack((ServerLevel) p.level(), victim);
+        }
         if (p.getMainHandItem().is(HORN_SPEAR.get()) && p.getRandom().nextFloat() < STUN) victim.addEffect(new MobEffectInstance(ModEffects.STUN, 20, 0), p);
         if (p.isInWater() && chest(p) && p.getRandom().nextFloat() < BIND) victim.addEffect(new MobEffectInstance(ModEffects.BINDING, 40, 0), p);
     }
@@ -212,6 +221,17 @@ public final class FolkGear2 {
             p.removeAllEffects();
             p.addEffect(new MobEffectInstance(effect, 40, 0));
             if (p.hasEffect(effect)) n++;
+        }
+        p.removeAllEffects();
+        return n;
+    }
+
+    private static int stacked(ServerLevel level, Player p) {
+        int n = 0;
+        for (int i = 0; i < 1000; i++) {
+            p.removeAllEffects();
+            com.example.animalfolklore.effect.ParalysisEffect.addStack(level, p);
+            if (p.hasEffect(ModEffects.PARALYSIS)) n++;
         }
         p.removeAllEffects();
         return n;
@@ -249,6 +269,24 @@ public final class FolkGear2 {
                     p.getAttributeValue(Attributes.MOVEMENT_SPEED), dodge(p), xp, com.example.animalfolklore.gear.DamageRules.elementDefense(p, com.example.animalfolklore.gear.ElementCycle.Element.WATER)));
         }
         for (String s : new String[]{"ring", "charm", "back", "curio"}) Accessories.wearForTest(p, s, ItemStack.EMPTY);
+        // 붉은 벌레 가죽 팔찌: 때리기, 버티기 (번개구슬 목걸이도 함께)
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        Accessories.wearForTest(p, "bracelet", new ItemStack(WORM_BRACELET.get()));
+        int venom = 0, numb = 0;
+        for (int i = 0; i < 1000; i++) {
+            var m = EntityType.CREEPER.create(level, EntitySpawnReason.COMMAND);
+            m.setPos(40.5, 210, 42.5);
+            m.hurtServer(level, level.damageSources().playerAttack(p), 1.0f);
+            if (m.hasEffect(MobEffects.POISON)) venom++;
+            if (m.hasEffect(ModEffects.PARALYSIS)) numb++;
+            m.discard();
+        }
+        out.append(" | worm poison ").append(venom).append(" paralysis ").append(numb).append("/1000 stack taken bracelet ").append(stacked(level, p));
+        Accessories.wearForTest(p, "bracelet", ItemStack.EMPTY);
+        out.append(" none ").append(stacked(level, p));
+        Accessories.wearForTest(p, "necklace", new ItemStack(SkyRegistry.THUNDER_ORB_NECKLACE.get()));
+        out.append(" necklace ").append(stacked(level, p));
+        Accessories.wearForTest(p, "necklace", ItemStack.EMPTY);
         // 창
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(HORN_SPEAR.get()));
         int stunned = 0;

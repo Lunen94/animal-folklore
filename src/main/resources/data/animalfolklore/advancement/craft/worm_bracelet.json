@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:worm_hide_bracelet"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.worm_bracelet.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.worm_bracelet.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.olgoi_khorkhoi_hide"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.copper_ingot"
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.redstone"
+                    },
+                    "2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.olgoi_khorkhoi"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.olgoi_khorkhoi"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "worm_hide_bracelet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:worm_hide_bracelet"
+          }
+        ]
+      }
+    }
+  }
+}

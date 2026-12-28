@@ -43,9 +43,9 @@ public final class SkyEvents {
         return e instanceof Player p && Accessories.isWearing(p, "necklace", SkyRegistry.THUNDER_ORB_NECKLACE.get());
     }
 
-    /** 번개구슬 목걸이: 마비가 걸리려 할 때 60% 확률로 버틴다. */
+    /** 마비가 걸리려 할 때: 번개구슬 목걸이 60%, 붉은 벌레 가죽 팔찌 30% 확률로 버틴다 (따로 굴린다). */
     public static boolean resistsParalysis(LivingEntity e) {
-        return wearsNecklace(e) && e.getRandom().nextFloat() < 0.60f;
+        return wearsNecklace(e) && e.getRandom().nextFloat() < 0.60f || FolkGear2.shrugsParalysis(e);
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {

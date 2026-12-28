@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "R R",
+    "W W"
+  ],
+  "key": {
+    "W": "animalfolklore:olgoi_khorkhoi_hide",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "animalfolklore:worm_hide_bracelet",
+    "count": 1
+  }
+}

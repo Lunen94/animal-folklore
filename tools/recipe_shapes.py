@@ -41,6 +41,7 @@ SHAPES = {
  "cockatrice_comb_charm": ([" S ", "CFC", " N "], {"S": m+"string", "C": a+"cockatrice_comb", "F": m+"feather", "N": m+"iron_nugget"}),
  "garuda_golden_wings": (["F F", "FGF", "FLF"], {"F": a+"garuda_feather", "G": m+"gold_ingot", "L": m+"leather"}),
  "gumiho_bead_charm": ([" S ", "BNB", " S "], {"S": m+"string", "B": a+"gumiho_bead", "N": m+"gold_nugget"}),
+ "worm_hide_bracelet": (["WCW", "R R", "W W"], {"W": a+"olgoi_khorkhoi_hide", "C": m+"copper_ingot", "R": m+"redstone"}),
  "minotaur_horn_spear": ([" DH", " SH", "S  "], {"D": m+"diamond", "H": a+"minotaur_horn", "S": m+"stick"}),
  "nure_onna_scale_helmet": (["NDN", "N N"], {"N": a+"nure_onna_scale", "D": m+"diamond"}),
  "nure_onna_scale_chestplate": (["N N", "NDN", "INI"], {"N": a+"nure_onna_scale", "D": m+"diamond", "I": m+"iron_ingot"}),

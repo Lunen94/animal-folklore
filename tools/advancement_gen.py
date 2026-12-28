@@ -156,6 +156,7 @@ TABS["craft"] = ("minecraft:block/spruce_planks", "celestial_bow", "장신구·�
   ("comb_charm", "clover", ["cockatrice_comb_charm"], T, "굳지 않는 몸", "코카트리스의 볏으로 엮은 부적", "Never Petrified", "A charm of cockatrice combs"),
   ("golden_wings", "clover", ["garuda_golden_wings"], G, "새들의 왕처럼", "가루다의 금빛 깃을 엮은 날개. 공중에서 웅크려 보자", "Like the King of Birds", "Wings of garuda feathers. Try sneaking in the air"),
   ("fox_bead", "clover", ["gumiho_bead_charm"], T, "여우의 속삭임", "구미호의 여우구슬을 엮은 장식", "Whispers of the Fox", "An ornament of gumiho beads"),
+  ("worm_bracelet", "clover", ["worm_hide_bracelet"], T, "고비의 붉은 악몽", "알르고이 코르코이의 가죽을 감은 팔찌. 때리면 독과 전기가 옮는다", "Red Nightmare of the Gobi", "A bracelet of death worm hide. Hits spread venom and sparks"),
   ("horn_spear", "antler", ["minotaur_horn_spear"], T, "미궁의 뿔", "미노타우로스의 뿔을 세운 창. 멀리서 찌르고 가끔 기절시킨다", "Horn of the Labyrinth", "A spear crowned with minotaur horns. Long reach, and it sometimes stuns"),
   ("wet_scale", "antler", ["nure_onna_scale_helmet", "nure_onna_scale_chestplate"], T, "마르지 않는 비늘", "누레온나의 젖은 비늘로 지은 갑옷. 물속에서 깨어난다", "Scales That Never Dry", "Armor of nure-onna scales that wakes under water"),
   ("gloves", "clover", ["mokele_hide_gloves"], T, "강을 멈추는 손", "모켈레음벰베의 가죽으로 만든 장갑. 물속에서도 땅처럼 캔다", "River-stopping Hands", "Gloves of mokele-mbembe hide. Mine underwater as if on land"),

@@ -157,6 +157,12 @@ def trinkets():
     for x, y, w, l in ((9.6, 21, 6.4, 10), (22.4, 21, 6.4, 10), (16, 21.6, 7, 10)): p.tube([(x, y - 3), (x + (x - 16) * .12, y + l * .5), (x + (x - 16) * .3, y + l)], lambda t, w=w: w * math.sin(math.pi * min(1, t * .75 + .22)), lambda t: C("ff9a4a") if t > .72 else C("fff4e4") if int(t * 11) % 3 else C("e0ccb8"))
     for x, y, r in ((11.4, 14, 5), (20.6, 14, 5)): p.ell(x, y, r, r, lambda u, v: mix(C("d8f8ff"), C("2a5ae0"), max(0, min(1, math.hypot(u + .3, v + .3) * .85))))
     p.ell(16, 10.4, 1.9, 1.6, C("ffe08c"), False); p.ell(16, 18.6, 1.9, 1.7, C("ffd75a"), False); p.done("gumiho_bead_charm")
+    # 붉은 벌레 가죽 팔찌: 마디진 핏빛 가죽 고리, 구리 죔쇠, 튀는 불꽃과 독방울
+    p = P(); p.tube(circ(16, 17, 10.4, 9.6), 6.4, lambda t: C("5c1014") if int(t * 60) % 4 == 0 else mix(C("d8423a"), C("9c2024"), abs(math.sin(t * 9))))
+    p.tube(circ(16, 17, 12.2, 11.4), 1, lambda t: C("f08a78") if int(t * 60) % 4 else C("7c1a1c"))
+    p.poly([(11.6, 3.6), (20.4, 3.6), (21.4, 11.4), (10.6, 11.4)], lambda x, y: sh(C("d88a50"), 1.3 - (x + y) / 60)); p.poly([(17.4, 4.4), (13.4, 8), (15.6, 8), (14.4, 11), (18.8, 7.2), (16.4, 7.2)], lambda x, y: C("fff08a"))
+    for x, y in ((4.6, 13), (27.4, 13), (6, 23), (26, 23)): p.ell(x, y, 1.5, 1.5, C("ff5a3c"))
+    p.ell(16, 28.6, 1.9, 2.4, C("a4e04a")); p.done("worm_hide_bracelet")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)
