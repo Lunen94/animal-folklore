@@ -1,0 +1,100 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:hell_warden_belt"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.warden.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.warden.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.garm_collar"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.leather"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.muspel_ember"
+                    },
+                    "2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.garm"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.garm"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.muspel_minion"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.muspel_minion"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "hell_warden_belt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:hell_warden_belt"
+          }
+        ]
+      }
+    }
+  }
+}

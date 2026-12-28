@@ -67,6 +67,16 @@ public final class CraftRegistry {
     public static final DeferredItem<TooltipItem> SIMURGH_NECKLACE = ModItems.ITEMS.registerItem("simurgh_feather_necklace",
             p -> new TooltipItem(p, "simurgh_feather_necklace", 5), p -> p.stacksTo(1).rarity(Rarity.RARE));
 
+    /** 크람푸스의 사슬 팔찌 ({@link FolkTrinkets}). */
+    public static final DeferredItem<TooltipItem> KRAMPUS_BRACELET = ModItems.ITEMS.registerItem("krampus_chain_bracelet",
+            p -> new TooltipItem(p, "krampus_chain_bracelet", 4), p -> p.stacksTo(1).rarity(Rarity.RARE));
+    /** 지옥 파수꾼의 허리띠 ({@link FolkTrinkets}). */
+    public static final DeferredItem<TooltipItem> HELL_WARDEN_BELT = ModItems.ITEMS.registerItem("hell_warden_belt",
+            p -> new TooltipItem(p, "hell_warden_belt", 4), p -> p.stacksTo(1).rarity(Rarity.RARE));
+    /** 푸카의 말발굽 박차 ({@link FolkTrinkets}). */
+    public static final DeferredItem<TooltipItem> POOKA_SPURS = ModItems.ITEMS.registerItem("pooka_hoof_spurs",
+            p -> new TooltipItem(p, "pooka_hoof_spurs", 4), p -> p.stacksTo(1).rarity(Rarity.RARE));
+
     // ---- 무기·방패 ----
     /** 철 검(6) + 2 = 8, 도끼 공격 속도 0.9. */
     public static final DeferredItem<TooltipItem> TROLL_TUSK_SWORD = ModItems.ITEMS.registerItem("troll_tusk_sword",
@@ -117,7 +127,7 @@ public final class CraftRegistry {
             BLOCK_ENTITIES.register("anansi_story_crown", () -> new BlockEntityType<>(StoryCrownBlockEntity::new, java.util.Set.of(STORY_CROWN.get())));
 
     public static List<DeferredItem<? extends Item>> tabItems() {
-        return List.of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, MOKELE_GLOVES, SIMURGH_NECKLACE, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
+        return List.<DeferredItem<? extends Item>>of(FUR_COAT, MAMMOTH_BONE_ARMOR, HALO, MOKELE_GLOVES, SIMURGH_NECKLACE, KRAMPUS_BRACELET, HELL_WARDEN_BELT, POOKA_SPURS, TROLL_TUSK_SWORD, SCALE_SHIELD, VENOM_SCALE_SHIELD,
                 STORY_SAPLING_ITEM, CLOUD_LEAVES_ITEM, STORY_FRUIT);
     }
 
@@ -125,6 +135,8 @@ public final class CraftRegistry {
         BLOCK_ENTITIES.register(modBus);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onBreakSpeed);
+        NeoForge.EVENT_BUS.addListener(FolkTrinkets::onTick);
+        NeoForge.EVENT_BUS.addListener(FolkTrinkets::onDamaged);
         NeoForge.EVENT_BUS.addListener(SimurghNecklace::onTick);
         NeoForge.EVENT_BUS.addListener(SimurghNecklace::onHeal);
         NeoForge.EVENT_BUS.addListener(SimurghNecklace::onDamaged);

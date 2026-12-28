@@ -1,6 +1,7 @@
 package com.example.animalfolklore.gear;
 
 import com.example.animalfolklore.AnimalFolklore;
+import com.example.animalfolklore.craft.FolkTrinkets;
 import com.example.animalfolklore.craft.GuardianLineRegistry;
 import com.example.animalfolklore.craft.SkyRegistry;
 import com.example.animalfolklore.effect.BleedingEffect;
@@ -142,6 +143,7 @@ public final class DamageRules {
             if (w.element().beats(attack)) n += w.points();
             else if (w.element() == attack) n += w.points() * 0.5f;
         }
+        if (FolkTrinkets.wearsBelt(e)) n += Element.FIRE.beats(attack) ? FolkTrinkets.BELT_FIRE : attack == Element.FIRE ? FolkTrinkets.BELT_FIRE * 0.5f : 0.0f;   // 지옥 파수꾼의 허리띠: 불 속성 +10
         return n / 100.0f;
     }
 
@@ -379,7 +381,7 @@ public final class DamageRules {
     }
 
     /** 이 장신구가 올리는 속성. */
-    static float accessoryPower(Player p, Element e) {
+    public static float accessoryPower(Player p, Element e) {
         boolean on = switch (e) {
             case FIRE -> Accessories.isWearing(p, "ring", GuardianLineRegistry.BIFANG_BEAK_RING.get());
             case WATER -> Accessories.isWearing(p, "back", GuardianLineRegistry.BLACK_WAVE_CAPE.get());
@@ -387,7 +389,9 @@ public final class DamageRules {
             case METAL -> Accessories.isWearing(p, "belt", GuardianLineRegistry.WHITE_TIGER_BELT.get());
             case GOLD -> false;
         };
-        return on ? ACCESSORY_POWER : 0.0f;
+        float n = on ? ACCESSORY_POWER : 0.0f;
+        if (e == Element.FIRE && FolkTrinkets.wearsBelt(p)) n += FolkTrinkets.BELT_POWER;
+        return n;
     }
 
     // ------------------------------------------------------------------ 피해 계산

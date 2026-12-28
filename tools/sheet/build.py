@@ -8,7 +8,7 @@ from openpyxl.utils import get_column_letter
 
 D = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "data.json")))
 VAN = {"diamond_sword": "다이아몬드 검", "diamond_helmet": "다이아몬드 투구", "diamond_chestplate": "다이아몬드 흉갑", "diamond_leggings": "다이아몬드 레깅스", "diamond_boots": "다이아몬드 부츠", "white_wool": "흰색 양털", "lightning_rod": "피뢰침", "lapis_block": "청금석 블록", "diamond_block": "다이아몬드 블록",
-       "bamboo": "대나무", "ghast_tear": "가스트의 눈물", "coal": "석탄", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
+       "bamboo": "대나무", "ghast_tear": "가스트의 눈물", "coal": "석탄", "iron_chain": "쇠사슬", "nautilus_shell": "앵무조개 껍데기", "prismarine_crystals": "프리즈머린 수정", "turtle_scute": "거북 인갑",
        "heart_of_the_sea": "바다의 심장", "blue_ice": "푸른 얼음", "iron_ingot": "철 주괴", "stick": "막대기", "string": "실",
        "iron_sword": "철 검", "glowstone": "발광석", "sunflower": "해바라기", "blue_dye": "파란색 염료", "pink_dye": "분홍색 염료",
        "gold_ingot": "금 주괴", "honey_bottle": "꿀이 든 병", "golden_apple": "황금 사과", "blaze_powder": "블레이즈 가루",
@@ -483,6 +483,9 @@ IT = {
  "bloody_sickle": ("무기 / 도구", "손", "폴루드니차 (플레이어가 잡을 때 50%)", "피해 4.5, 공격 속도 2.1, 내구도 철. 작물에 우클릭하면 3x3 다 자란 작물을 거두고 씨앗 하나로 다시 심음"),
  "mokele_hide_gloves": ("장신구", "손 칸", "조합", "물속에서도 땅 위와 같은 채굴 속도(친수성과 함께면 1.5배), 물에 떠 있어도 채굴이 느려지지 않음"),
  "simurgh_feather_necklace": ("장신구", "목걸이 칸", "조합", "5초마다 체력 1 회복, 다른 데서 받는 회복량 +20%, 맞아서 체력이 30% 이하가 되면 최대 체력의 50% 즉시 회복 + 재생 I 1분 (10분마다)"),
+ "krampus_chain_bracelet": ("장신구", "", "조합", "때리면 20% 확률로 속박 1.5초, 추운 지역에서 공격 속도 +8%, 받는 냉기 피해 -20%"),
+ "hell_warden_belt": ("장신구", "", "조합", "방어 +1 · 밀치기 저항 +20%, 불 속성 +10 (쇠 피해 -10%, 불 피해 -5%), 주는 불 피해 +15%"),
+ "pooka_hoof_spurs": ("장신구", "", "조합", "탈것 이동 속도 +15%, 탈것이 5초마다 체력 1 회복 (전투 중에도), 탈것 낙하 피해 -30%"),
  "lucky_antler_charm": ("장신구", "부적 칸", "조합", "늘 행운 I"),
  "cursed_claw_blade": ("무기", "손", "조합",
     "피해 7, 내구도 320. 밤에 벤 상대를 0.3초 느려짐+실명 (발동할 때 휘두른 사람 허기). 강시 손톱으로 수리"),

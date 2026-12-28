@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CHC",
+    "H H",
+    "NHN"
+  ],
+  "key": {
+    "C": "minecraft:iron_chain",
+    "H": "animalfolklore:krampus_chain",
+    "N": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "animalfolklore:krampus_chain_bracelet",
+    "count": 1
+  }
+}

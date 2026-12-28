@@ -118,6 +118,23 @@ def trinkets():
         p.tube([(x0, y0), (x1, y1 - 1)], 1, C("f4ecd0")); p.ell(x0, y0, 1.7, 1.6, C("ffd75a"), False)
     p.tube([(16, 15.4), (16, 21)], lambda t: 1.4 + 4 * t, C("e8ffff")); p.ell(16, 22, 3.3, 3.5, lambda u, v: mix(C("d6fbff"), C("3fa4c4"), max(0, min(1, (u + v + 1) / 2))))
     p.ell(16, 15.2, 2, 1.7, C("ffd75a"), False); p.done("simurgh_feather_necklace")
+    # 크람푸스의 사슬 팔찌: 서리 낀 쇠고리를 엮은 고리, 아래 붉은 방울
+    p = P()
+    for k in range(10):
+        a = math.radians(k * 36 + 90); cx, cy = 16 + 10.6 * math.cos(a), 14.6 + 9.4 * math.sin(a)
+        if k % 2: p.tube([(cx - 2.6 * math.sin(a), cy + 2.6 * math.cos(a)), (cx + 2.6 * math.sin(a), cy - 2.6 * math.cos(a))], 2, C("6f7888"))
+        else: p.tube([(cx + 3.7 * math.cos(b) * -math.sin(a) + 2.5 * math.sin(b) * math.cos(a), cy + 3.7 * math.cos(b) * math.cos(a) + 2.5 * math.sin(b) * math.sin(a)) for b in [math.radians(q * 30) for q in range(13)]], 1.8, lambda t: C("c9e6f4") if .1 < t < .3 else C("98a2b4"))
+    p.ell(16, 27.4, 3, 2.9, C("b02822")); p.tube([(14.4, 28.6), (17.6, 28.6)], 1, C("3a0c0c")); p.done("krampus_chain_bracelet")
+    # 지옥 파수꾼의 허리띠: 핏빛 가죽띠, 쇠징, 가운데 불씨를 문 버클
+    p = P(); p.tube(circ(16, 11, 13, 4.4, 180, 360), 3, C("4a0e10")); p.tube(circ(16, 12, 13.2, 7, 0, 180), 6, lambda t: C("d8b060") if int(t * 18) % 3 == 1 and not .36 < t < .64 else C("8c1a1c") if int(t * 40) % 2 else C("741416"))
+    p.poly([(16, 10.4), (23, 14.4), (22, 22), (16, 26.6), (10, 22), (9, 14.4)], lambda x, y: sh(C("5a5660"), 1.25 - (x + y) / 80 + .1 * rnd(int(x), int(y)))); p.tube([(9.6, 14.6), (8, 9.6)], lambda t: 3 * (1 - t) + .6, C("8a8494")); p.tube([(22.4, 14.6), (24, 9.6)], lambda t: 3 * (1 - t) + .6, C("8a8494"))
+    p.ell(16, 19, 3.9, 4.6, lambda u, v: C("fff0a0") if math.hypot(u, v - .3) < .4 else C("ffa02c") if math.hypot(u, v - .15) < .75 else C("e0481c"), False); p.tube([(16, 15.6), (16.6, 12.4)], lambda t: 3.4 * (1 - t) + .5, C("f06a20")); p.done("hell_warden_belt")
+    # 푸카의 말발굽 박차: 말발굽 쇠, 뒤꿈치 톱니바퀴, 검은 갈기 술
+    p = P(); p.tube(circ(13, 12.6, 8.6, 9.4, 40, 320), 4.4, lambda t: C("3c4048") if int(t * 24) % 4 == 2 else C("a4acba"))
+    p.tube([(4.6, 13), (2.6, 20), (4.4, 28)], lambda t: 4.6 * math.sin(math.pi * min(1, t * .7 + .25)), lambda t: C("241c30") if int(t * 9) % 2 else C("4a3a5e")); p.tube([(8.4, 21), (8, 26), (10, 30)], lambda t: 3.4 * math.sin(math.pi * min(1, t * .7 + .25)), lambda t: C("5a4026") if int(t * 9) % 2 else C("7c5a36"))
+    p.tube([(18.6, 18.6), (23, 21.4)], 3, C("8a92a2"))
+    for k in range(8): a = math.radians(k * 45 + 12); p.tube([(24.4, 22.6), (24.4 + 6.4 * math.cos(a), 22.6 + 6.4 * math.sin(a))], lambda t: 3.4 * (1 - t) + .5, C("e8c860"))
+    p.ell(24.4, 22.6, 2, 2, C("fff0b0"), False); p.done("pooka_hoof_spurs")
     # 영혼 노리개: 매듭 + 옥 + 술 세 갈래
     p = P(); p.tube([(16, 1), (16, 5)], 1.6, C("e84a44")); p.tube(circ(16, 6, 3, 2.4), 1.8, C("d02428")); p.tube(circ(11.8, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.tube(circ(20.2, 9.6, 2.4, 2.2), 1.7, C("e84a44")); p.ell(16, 9.6, 2.6, 2.6, C("d02428"), False)
     p.ell(16, 16, 5.4, 4.2, lambda u, v: None if math.hypot(u, v) < .3 else C("4cd0a0") if math.hypot(u, v) > .8 else C("9cf0cc")); p.ell(16, 16, 1.6, 1.3, C("e8fff4"), False)

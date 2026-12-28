@@ -41,6 +41,7 @@ public final class CraftEvents {
         if (wearsCoat(e)) r += 0.30f;
         if (wearsMammoth(e)) r += 0.60f;
         if (GuardianLineEvents.wearsCape(e)) r += 0.60f;   // 검은 물결비단 망토
+        if (FolkTrinkets.wearsChain(e)) r += 0.20f;   // 크람푸스의 사슬 팔찌
         r += com.example.animalfolklore.gear.MythicEvents.COLD_RESIST * com.example.animalfolklore.gear.MythicEvents.pieces(e);
         MobEffectInstance cold = e.getEffect(CraftRegistry.COLD_RESISTANCE);
         if (cold != null) r += 0.10f * (cold.getAmplifier() + 1);
