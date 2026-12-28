@@ -127,7 +127,7 @@ configurations {
 }
 
 dependencies {
-    // Curios는 선택 의존: 설치돼 있을 때만 장신구 효과를 켠다 (CuriosCompat)
+    // Curios는 필수 의존 (neoforge.mods.toml): 장신구 칸 (CuriosCompat)
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     // JEI는 선택 의존: 설치돼 있으면 compat/jei 플러그인이 아이템 설명 탭을 추가한다

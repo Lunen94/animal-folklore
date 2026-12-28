@@ -66,7 +66,7 @@ public final class VerminRegistry {
             p -> new TooltipItem(p.sword(ToolMaterial.IRON, 3.0f, -2.4f).repairable(com.example.animalfolklore.gear.GearRegistry.repairs("qalupalik_nail_sword")), "qalupalik_nail_sword", 2));
     /** 네잎클로버 반지 (장신구 반지 칸): 늘 행운 I, 잡은 몹의 약탈 +1. */
     public static final DeferredItem<TooltipItem> CLOVER_RING = ModItems.ITEMS.registerItem("four_leaf_clover_ring",
-            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "four_leaf_clover_ring", 3));
+            p -> new TooltipItem(p.stacksTo(1).rarity(Rarity.UNCOMMON), "four_leaf_clover_ring", 2));
 
     private static final ArmorMaterial SLOUGH = new ArmorMaterial(ArmorMaterials.IRON.durability(), ArmorMaterials.IRON.defense(),
             ArmorMaterials.IRON.enchantmentValue(), ArmorMaterials.IRON.equipSound(), ArmorMaterials.IRON.toughness(), ArmorMaterials.IRON.knockbackResistance(),

@@ -140,7 +140,6 @@ LANG = {
     "tooltip.animalfolklore.mermaid_tear_bracelet.0": ("인어의 눈물을 프리즈머린과 함께 꿴 팔찌", "Mermaid's tears strung with prismarine"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.1": ("장신구 팔찌 칸: 물속에서 야간 투시", "Bracelet slot: night vision underwater"),
     "tooltip.animalfolklore.mermaid_tear_bracelet.2": ("공기가 줄어드는 속도 -50% (호흡 인챈트와 겹침)", "Air runs out 50% slower (stacks with Respiration)"),
-    "tooltip.animalfolklore.mermaid_tear_bracelet.3": ("Curios가 없으면 왼손에 들고 있을 때 효과", "Without Curios, works while held in the off hand"),
     "item.animalfolklore.mermaid_scale_leggings": ("인어의 비늘 바지", "Mermaid Scale Leggings"),
     "tooltip.animalfolklore.mermaid_scale_leggings.0": ("인어의 비늘을 엮은 바지 (철 방어구보다 방어 +1)", "Leggings woven with mermaid scales (armor +1 over iron)"),
     "tooltip.animalfolklore.mermaid_scale_leggings.1": ("물속에서 헤엄 속도 증가, 방어 +2", "In water: faster swimming, armor +2"),

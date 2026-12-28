@@ -295,7 +295,6 @@ LANG = {  # 키: (한국어, 영어)
     "item.animalfolklore.four_leaf_clover_ring": ("네잎클로버 반지", "Four-Leaf Clover Ring"),
     "tooltip.animalfolklore.four_leaf_clover_ring.0": ("네잎클로버 두 잎을 실로 엮은 반지", "Two four-leaf clovers knotted into a ring with string"),
     "tooltip.animalfolklore.four_leaf_clover_ring.1": ("장신구 반지 칸에 끼면 늘 행운 I, 잡은 몹이 약탈 I만큼 더 떨군다", "In the ring slot: always Luck I, and mobs you kill drop as if with Looting +1"),
-    "tooltip.animalfolklore.four_leaf_clover_ring.2": ("Curios가 없으면 왼손에 들고 있을 때 효과", "Without Curios, works while held in the off hand"),
     "item.animalfolklore.giant_slough_wings": ("거대 허물 날개", "Giant Slough Wings"),
     "tooltip.animalfolklore.giant_slough_wings.0": ("구렁이 허물에 독나방 날개를 붙인 날개옷 (철 갑옷급 상의)", "A wing-cloak of serpent slough and venom-moth wings (iron-tier chest)"),
     "tooltip.animalfolklore.giant_slough_wings.1": ("독 내성 +1: 독 Ⅰ은 걸리지 않고, Ⅱ 이상은 한 단계 약하게", "Poison resistance +1: immune to Poison I, higher levels one step weaker"),

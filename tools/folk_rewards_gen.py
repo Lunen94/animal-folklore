@@ -141,7 +141,7 @@ TEXT = {
     "tooltip.animalfolklore.reaper_scythe.1": ("휘두를 때마다 내 체력이 반 칸 줄어든다 (이것으로 죽지는 않는다)", "Every swing costs you half a heart (it cannot kill you)"),
     "tooltip.animalfolklore.reaper_scythe.2": ("죽음이 드리운 검은 대낫", "A black great scythe in the shadow of death"),
     "item.animalfolklore.fungal_hat": ("합성 버섯 모자", "Fungal Patchwork Hat"),
-    "tooltip.animalfolklore.fungal_hat.0": ("장신구 머리 칸 (Curios가 없으면 왼손)", "Accessory head slot (off hand without Curios)"),
+    "tooltip.animalfolklore.fungal_hat.0": ("머리 장신구", "Head accessory"),
     "tooltip.animalfolklore.fungal_hat.1": ("주변의 버섯 백성이 공격하지 않는다", "Mushroom folk nearby will not attack you"),
     "tooltip.animalfolklore.fungal_hat.2": ("30초마다 10초 동안 재생 II · 힘 I · 신속 I", "Every 30 s: Regeneration II, Strength I, Speed I for 10 s"),
 }
