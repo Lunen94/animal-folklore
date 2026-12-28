@@ -4660,6 +4660,15 @@
           ],
           "color": "green"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.sky_feather"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -4732,6 +4741,15 @@
             "2"
           ],
           "color": "green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.sky_feather"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -4806,6 +4824,15 @@
           ],
           "color": "green"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.sky_feather"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -4878,6 +4905,15 @@
             "2"
           ],
           "color": "green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.sky_feather"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -4959,6 +4995,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.raiju_hide"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -5038,6 +5083,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.raiju_hide"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -5119,6 +5173,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.raiju_hide"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -5198,6 +5261,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.raiju_hide"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -5686,6 +5758,15 @@
           ],
           "color": "red"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.heat_scale"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -5758,6 +5839,15 @@
             "2"
           ],
           "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.heat_scale"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -5832,6 +5922,15 @@
           ],
           "color": "red"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.heat_scale"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -5904,6 +6003,15 @@
             "2"
           ],
           "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.heat_scale"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -5985,6 +6093,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bifang_flame"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -6064,6 +6181,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bifang_flame"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -6145,6 +6271,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bifang_flame"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -6225,6 +6360,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bifang_flame"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.feet",
@@ -6297,6 +6441,15 @@
             "2"
           ],
           "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.ink_silk"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -6371,6 +6524,15 @@
           ],
           "color": "blue"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.ink_silk"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.chest",
@@ -6444,6 +6606,15 @@
           ],
           "color": "blue"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.ink_silk"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -6516,6 +6687,15 @@
             "2"
           ],
           "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.ink_silk"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -6597,6 +6777,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.earth_turtle"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -6697,6 +6886,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.earth_turtle"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.chest",
@@ -6795,6 +6993,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.earth_turtle"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -6895,6 +7102,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.earth_turtle"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.feet",
@@ -6986,6 +7202,15 @@
           ],
           "color": "white"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bristle_white_fur"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -7058,6 +7283,15 @@
             "2"
           ],
           "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bristle_white_fur"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -7132,6 +7366,15 @@
           ],
           "color": "white"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bristle_white_fur"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -7204,6 +7447,15 @@
             "2"
           ],
           "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.bristle_white_fur"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -7285,6 +7537,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.luwu_pelt"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -7364,6 +7625,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.luwu_pelt"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -7445,6 +7715,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.luwu_pelt"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -7524,6 +7803,15 @@
             2
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.luwu_pelt"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -13807,6 +14095,15 @@
           "translate": "tooltip.animalfolklore.frozen_orichalcum_helmet.1",
           "color": "gray"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.frozen_orichalcum"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -13895,6 +14192,15 @@
           "translate": "tooltip.animalfolklore.frozen_orichalcum_chestplate.1",
           "color": "gray"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.frozen_orichalcum"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.chest",
@@ -13977,6 +14283,15 @@
         },
         {
           "translate": "tooltip.animalfolklore.frozen_orichalcum_leggings.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.frozen_orichalcum"
+            }
+          ],
           "color": "gold"
         },
         "",
@@ -14067,6 +14382,15 @@
         {
           "translate": "tooltip.animalfolklore.frozen_orichalcum_boots.1",
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.frozen_orichalcum"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14744,6 +15068,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.qilin_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -14842,6 +15175,15 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.qilin_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14942,6 +15284,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.qilin_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -15040,6 +15391,15 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.qilin_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -15140,6 +15500,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.azure_dragon_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -15238,6 +15607,15 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.azure_dragon_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -15338,6 +15716,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.azure_dragon_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -15436,6 +15823,15 @@
             5
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.azure_dragon_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -15536,6 +15932,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.black_tortoise_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -15634,6 +16039,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.black_tortoise_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -15734,6 +16148,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.black_tortoise_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -15832,6 +16255,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.black_tortoise_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -15932,6 +16364,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.vermilion_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -16030,6 +16471,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.vermilion_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -16130,6 +16580,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.vermilion_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -16228,6 +16687,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.vermilion_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -16328,6 +16796,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.white_tiger_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.head",
@@ -16426,6 +16903,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.white_tiger_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -16526,6 +17012,15 @@
           ],
           "color": "light_purple"
         },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.white_tiger_guard"
+            }
+          ],
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.legs",
@@ -16624,6 +17119,15 @@
             3
           ],
           "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.white_tiger_guard"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
