@@ -4697,6 +4697,10 @@
           "color": "green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.sky_feather_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -4777,6 +4781,10 @@
             "2"
           ],
           "color": "green"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.sky_feather_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -4861,6 +4869,10 @@
           "color": "green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.sky_feather_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -4941,6 +4953,10 @@
             "2"
           ],
           "color": "green"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.sky_feather_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -5769,8 +5785,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|3.0|ADD_VALUE|HEAD",
-        "armor_toughness|2.5|ADD_VALUE|HEAD"
+        "armor|4.0|ADD_VALUE|HEAD",
+        "armor_toughness|3.25|ADD_VALUE|HEAD"
       ],
       "tip": [
         {
@@ -5795,6 +5811,10 @@
           "color": "red"
         },
         {
+          "translate": "piece_bonus.animalfolklore.heat_scale_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -5814,7 +5834,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3"
+                "4"
               ]
             },
             {
@@ -5832,7 +5852,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3.25"
               ]
             },
             {
@@ -5852,7 +5872,7 @@
       "enchantable": true,
       "attributes": [
         "armor|8.0|ADD_VALUE|CHEST",
-        "armor_toughness|2.5|ADD_VALUE|CHEST"
+        "armor_toughness|3.25|ADD_VALUE|CHEST"
       ],
       "tip": [
         {
@@ -5875,6 +5895,10 @@
             "2"
           ],
           "color": "red"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.heat_scale_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -5914,7 +5938,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3.25"
               ]
             },
             {
@@ -5933,8 +5957,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|6.0|ADD_VALUE|LEGS",
-        "armor_toughness|2.5|ADD_VALUE|LEGS"
+        "armor|7.0|ADD_VALUE|LEGS",
+        "armor_toughness|3.25|ADD_VALUE|LEGS"
       ],
       "tip": [
         {
@@ -5959,6 +5983,10 @@
           "color": "red"
         },
         {
+          "translate": "piece_bonus.animalfolklore.heat_scale_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -5978,7 +6006,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "6"
+                "7"
               ]
             },
             {
@@ -5996,7 +6024,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3.25"
               ]
             },
             {
@@ -6015,8 +6043,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|3.0|ADD_VALUE|FEET",
-        "armor_toughness|2.5|ADD_VALUE|FEET"
+        "armor|4.0|ADD_VALUE|FEET",
+        "armor_toughness|3.25|ADD_VALUE|FEET"
       ],
       "tip": [
         {
@@ -6041,6 +6069,10 @@
           "color": "red"
         },
         {
+          "translate": "piece_bonus.animalfolklore.heat_scale_boots",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6060,7 +6092,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3"
+                "4"
               ]
             },
             {
@@ -6078,7 +6110,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3.25"
               ]
             },
             {
@@ -6453,8 +6485,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|4.0|ADD_VALUE|HEAD",
-        "armor_toughness|3.25|ADD_VALUE|HEAD"
+        "armor|3.0|ADD_VALUE|HEAD",
+        "armor_toughness|2.5|ADD_VALUE|HEAD"
       ],
       "tip": [
         {
@@ -6479,6 +6511,10 @@
           "color": "blue"
         },
         {
+          "translate": "piece_bonus.animalfolklore.ink_silk_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6498,7 +6534,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3"
               ]
             },
             {
@@ -6516,7 +6552,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3.25"
+                "2.5"
               ]
             },
             {
@@ -6536,7 +6572,7 @@
       "enchantable": true,
       "attributes": [
         "armor|8.0|ADD_VALUE|CHEST",
-        "armor_toughness|3.25|ADD_VALUE|CHEST"
+        "armor_toughness|2.5|ADD_VALUE|CHEST"
       ],
       "tip": [
         {
@@ -6559,6 +6595,10 @@
             "2"
           ],
           "color": "blue"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.ink_silk_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -6598,7 +6638,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3.25"
+                "2.5"
               ]
             },
             {
@@ -6617,8 +6657,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|7.0|ADD_VALUE|LEGS",
-        "armor_toughness|3.25|ADD_VALUE|LEGS"
+        "armor|6.0|ADD_VALUE|LEGS",
+        "armor_toughness|2.5|ADD_VALUE|LEGS"
       ],
       "tip": [
         {
@@ -6643,6 +6683,10 @@
           "color": "blue"
         },
         {
+          "translate": "piece_bonus.animalfolklore.ink_silk_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6662,7 +6706,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "7"
+                "6"
               ]
             },
             {
@@ -6680,7 +6724,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3.25"
+                "2.5"
               ]
             },
             {
@@ -6699,8 +6743,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|4.0|ADD_VALUE|FEET",
-        "armor_toughness|3.25|ADD_VALUE|FEET"
+        "armor|3.0|ADD_VALUE|FEET",
+        "armor_toughness|2.5|ADD_VALUE|FEET"
       ],
       "tip": [
         {
@@ -6725,6 +6769,10 @@
           "color": "blue"
         },
         {
+          "translate": "piece_bonus.animalfolklore.ink_silk_boots",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -6744,7 +6792,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3"
               ]
             },
             {
@@ -6762,7 +6810,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3.25"
+                "2.5"
               ]
             },
             {
@@ -7239,6 +7287,10 @@
           "color": "white"
         },
         {
+          "translate": "piece_bonus.animalfolklore.bristle_white_fur_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7319,6 +7371,10 @@
             "2"
           ],
           "color": "white"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.bristle_white_fur_chestplate",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
@@ -7403,6 +7459,10 @@
           "color": "white"
         },
         {
+          "translate": "piece_bonus.animalfolklore.bristle_white_fur_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.set_bonus",
           "with": [
             {
@@ -7483,6 +7543,10 @@
             "2"
           ],
           "color": "white"
+        },
+        {
+          "translate": "piece_bonus.animalfolklore.bristle_white_fur_boots",
+          "color": "aqua"
         },
         {
           "translate": "tooltip.animalfolklore.set_bonus",
