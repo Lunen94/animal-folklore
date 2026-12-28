@@ -4509,6 +4509,350 @@
         }
       ]
     },
+    "basilisk_crown_ring": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.basilisk_crown_ring"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.basilisk_crown_ring.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.basilisk_crown_ring.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.basilisk_crown_ring.2",
+          "color": "gray"
+        }
+      ]
+    },
+    "cockatrice_comb_charm": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.cockatrice_comb_charm"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cockatrice_comb_charm.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cockatrice_comb_charm.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cockatrice_comb_charm.2",
+          "color": "gray"
+        }
+      ]
+    },
+    "garuda_golden_wings": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.garuda_golden_wings"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.garuda_golden_wings.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.garuda_golden_wings.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.garuda_golden_wings.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.garuda_golden_wings.3",
+          "color": "gray"
+        }
+      ]
+    },
+    "gumiho_bead_charm": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.gumiho_bead_charm"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.gumiho_bead_charm.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.gumiho_bead_charm.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.gumiho_bead_charm.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.gumiho_bead_charm.3",
+          "color": "gray"
+        }
+      ]
+    },
+    "minotaur_horn_spear": {
+      "durability": 1561,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|7.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.9|ADD_VALUE|MAINHAND",
+        "entity_interaction_range|1.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.minotaur_horn_spear"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.minotaur_horn_spear.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.minotaur_horn_spear.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "7",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.9",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.entity_interaction_range"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "nure_onna_scale_helmet": {
+      "durability": 242,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|3.0|ADD_VALUE|HEAD",
+        "armor_toughness|1.0|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.nure_onna_scale_helmet"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nure_onna_scale_helmet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nure_onna_scale_helmet.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "3"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "nure_onna_scale_chestplate": {
+      "durability": 352,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|6.0|ADD_VALUE|CHEST",
+        "armor_toughness|1.0|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.nure_onna_scale_chestplate"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nure_onna_scale_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nure_onna_scale_chestplate.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "6"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
     "luwu_claw": {
       "durability": 0,
       "stack": 64,
