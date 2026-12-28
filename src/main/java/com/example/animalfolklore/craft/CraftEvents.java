@@ -41,6 +41,7 @@ public final class CraftEvents {
         if (wearsCoat(e)) r += 0.30f;
         if (wearsMammoth(e)) r += 0.60f;
         if (GuardianLineEvents.wearsCape(e)) r += 0.60f;   // 검은 물결비단 망토
+        if (CommonGear.wearsHorns(e)) r += CommonGear.HELMET_COLD;   // 웬디고의 뿔투구
         if (FolkTrinkets.wearsChain(e)) r += 0.20f;   // 크람푸스의 사슬 팔찌
         r += com.example.animalfolklore.gear.MythicEvents.COLD_RESIST * com.example.animalfolklore.gear.MythicEvents.pieces(e);
         MobEffectInstance cold = e.getEffect(CraftRegistry.COLD_RESISTANCE);
@@ -140,9 +141,14 @@ public final class CraftEvents {
         if (!(defender.level() instanceof ServerLevel level)) return;
         ItemStack shield = defender.getUseItem();
         boolean scale = shield.is(CraftRegistry.SCALE_SHIELD.get()), venom = shield.is(CraftRegistry.VENOM_SCALE_SHIELD.get());
-        if (!scale && !venom) return;
+        boolean post = shield.is(CommonGear.JANGSEUNG_SHIELD.get());
+        if (!scale && !venom && !post) return;
         DamageSource src = event.getDamageSource();
         if (!(src.getEntity() instanceof LivingEntity attacker) || attacker == defender) return;
+        if (post) {   // 장승 방패: 상대에게 느려짐 3초
+            attacker.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), defender);
+            return;
+        }
         if (venom) {
             attacker.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), defender);
             attacker.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), defender);

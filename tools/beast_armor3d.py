@@ -290,7 +290,7 @@ def mirror_arm(cubes):
                      None if c.pivot is None else (-c.pivot[0], c.pivot[1], c.pivot[2]), (c.rot[0], -c.rot[1], -c.rot[2]), c.front, c.faces, local=True)
             m.mirror = True
             out.append(m)
-        if c.group in ("rgreave", "rboot"):
+        if c.group in ("rgreave", "rboot") and not getattr(c, "single", False):   # single: 짝짝이 (암팽이의 신)
             m = Cube("l" + c.group[1:], -(c.x + c.w), c.y, c.z, c.w, c.h, c.d, c.mat, c.inf,
                      None if c.pivot is None else (-c.pivot[0], c.pivot[1], c.pivot[2]), (c.rot[0], -c.rot[1], -c.rot[2]), c.front, c.faces, local=True)
             m.mirror = True

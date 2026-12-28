@@ -44,7 +44,8 @@ TAGS = {
     "repairs_lesser_guardian_sword": (["lesser_guardian_sword"], (NETHERITE,)),
     "repairs_guardian_sword": (["guardian_sword"], (NETHERITE, A + "lesser_four_soul")),
     **{f"repairs_{w}": ([w], ()) for w in ("qilin_staff", "azure_dragon_staff", "black_tortoise_hammer", "white_tiger_claws", "vermilion_bow", "bifang_flame_fan", "thunder_orb_wand",
-                                          "celestial_bow", "cursed_claw_blade", "frozen_war_mace", "phoenix_wings", "reaper_scythe", "scale_shield", "venom_scale_shield")},
+                                          "celestial_bow", "cursed_claw_blade", "frozen_war_mace", "phoenix_wings", "reaper_scythe", "scale_shield", "venom_scale_shield",
+                                          "kamaitachi_sickle", "wendigo_antler_helmet", "jangseung_shield", "ampaengi_odd_shoes", "karakasa_umbrella")},
     "repairs_norse_divine_weapon": ([], (A + "orichalcum_ingot",)),   # 묠니르·궁니르: 조합법이 없다
 }
 

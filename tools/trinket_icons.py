@@ -217,4 +217,25 @@ def shields():
     bx += [([-2.6, 10.8, .7], [2.6, 11.9, 3], "rim", None), ([-2.6, -11.9, .7], [2.6, -10.8, 3], "rim", None)]
     shield("earth_turtle_shield", hx, C("dcc48c"), C("a88850"), C("8c9c44"), C("c0d06c"), C("6e4c30"), {"plates": pl, "boxes": bx})
 
-if __name__ == "__main__": trinkets(); shields()
+def jangseung_shield():
+    """장승 방패: 굵은 통나무 널 + 부릅뜬 눈·주먹코·앞니, 붉고 푸른 물감, 머리 위 관모."""
+    W, WL, WD = C("a87848"), C("c89a64"), C("6e4a2a")
+    def face(x, y):
+        c = sh(mix(W, WD, .55 if (x * 3 + int(3 * rnd(x, 0, 1))) % 8 == 0 else .12 * rnd(x, y // 5, 2)), 1.06 - .1 * abs(x - 11.5) / 11.5 + .12 * (rnd(x, y, 3) - .5))
+        d = lambda cx, cy, rx, ry: ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2
+        for cx in (6.5, 17.5):
+            e = d(cx, 16.5, 4.2, 4.2)
+            if e < 1: return C("1c1410") if d(cx + (.6 if cx < 12 else -.6), 16.8, 1.7, 1.7) < 1 else C("fff4dc") if e < .72 else C("b82c24")
+            if d(cx, 10.6, 5.2, 1.9) < 1 and y < 11.4: return C("221814")
+        if d(12, 23.4, 3.6, 4) < 1: return sh(C("c45838"), 1.15 - (x + y - 30) * .02)
+        if 28 <= y <= 35 and abs(x - 11.5) < 8.4 - max(0, y - 32) * 1.1:
+            return C("8c1c1c") if y in (28, 35) or abs(x - 11.5) > 7.2 - max(0, y - 32) * 1.1 else (C("fff4dc") if x % 3 else C("b8a47c")) if y < 31 or y > 32 else C("3a0c0c")
+        if y >= 37: return sh(C("34508c") if (x // 3) % 2 else C("28406e"), 1.05 - .1 * rnd(x, y, 4))
+        if y <= 4: return sh(C("2c2830"), 1.1 - .1 * rnd(x, y, 5))
+        return c
+    pl = [(-5.6, -11, 5.6, 7, 2.2), (-5.2, 7, 5.2, 9, 2.4), (-4, 9, 4, 11, 2.4)]
+    bx = [([-6.4, -11.4, .6], [-5.4, 7.4, 2.7], "rim", None), ([5.4, -11.4, .6], [6.4, 7.4, 2.7], "rim", None), ([-6.4, 6.6, .6], [6.4, 7.7, 3.4], "acc", None), ([-6.4, -11.8, .6], [6.4, -10.6, 2.7], "rim", None),
+          ([-1.7, -3, 2.2], [1.7, .6, 3.9], "acc", None), ([-4.6, 5.2, 2.2], [-1, 6.3, 3.3], "rim", {"angle": -22.5, "axis": "z", "origin": [-2.8, 5.7, 2.7]}), ([1, 5.2, 2.2], [4.6, 6.3, 3.3], "rim", {"angle": 22.5, "axis": "z", "origin": [2.8, 5.7, 2.7]})]
+    shield("jangseung_shield", face, WL, WD, C("c45838"), C("e88858"), C("6e4c30"), {"plates": pl, "boxes": bx})
+
+if __name__ == "__main__": trinkets(); shields(); jangseung_shield()

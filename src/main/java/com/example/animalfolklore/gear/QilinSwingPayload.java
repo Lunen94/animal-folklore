@@ -22,6 +22,7 @@ public record QilinSwingPayload() implements CustomPacketPayload {
         ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) {
                 if (QilinStaff.holds(sp)) QilinStaff.swing(sp);
+                else if (com.example.animalfolklore.craft.CommonGear.holdsSickle(sp)) com.example.animalfolklore.craft.CommonGear.swing(sp);
                 else if (AzureStaff.holds(sp)) AzureStaff.swing(sp, null);
                 else if (com.example.animalfolklore.craft.SkyEvents.holdsWand(sp)) com.example.animalfolklore.craft.SkyEvents.swing(sp, null);
                 else if (com.example.animalfolklore.craft.GuardianLineEvents.holdsFan(sp)) com.example.animalfolklore.craft.GuardianLineEvents.fanShot(sp);

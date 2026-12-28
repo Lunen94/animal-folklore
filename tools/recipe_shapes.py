@@ -30,6 +30,11 @@ SHAPES = {
  "krampus_chain_bracelet": (["CHC", "H H", "NHN"], {"C": m+"iron_chain", "H": a+"krampus_chain", "N": m+"iron_nugget"}),
  "hell_warden_belt": (["GLG", "MLM"], {"G": a+"garm_collar", "L": m+"leather", "M": a+"muspel_ember"}),
  "pooka_hoof_spurs": (["H H", "MIM"], {"H": a+"centaur_horsehair", "M": a+"pooka_mane", "I": m+"iron_ingot"}),
+ "kamaitachi_sickle": (["CC", "LS", " S"], {"C": a+"kamaitachi_claw", "L": m+"lead", "S": m+"stick"}),
+ "wendigo_antler_helmet": (["AIA", "I I"], {"A": a+"wendigo_antler", "I": m+"iron_ingot"}),
+ "jangseung_shield": (["WIW", "WWW", " W "], {"W": a+"jangseung_wood", "I": m+"iron_ingot"}),
+ "ampaengi_odd_shoes": (["S S", "L L"], {"S": a+"ampaengi_shoe", "L": m+"leather"}),
+ "karakasa_umbrella": (["PPP", "BBB", "KT "], {"P": m+"paper", "B": m+"bamboo", "T": m+"string", "K": m+"stick"}),
  "fungal_hat": (["FKC", "BSR", "S S"], {"K": a+"borovik_cap", "S": a+"milk_cap_sap", "F": a+"fly_agaric_cap", "C": a+"chanterelle", "B": m+"brown_mushroom", "R": m+"red_mushroom"}),
  "elixir_of_life": ([" F ", "GBP", " A "], {"F": a+"phoenix_feather", "G": a+"wild_ginseng", "B": m+"honey_bottle", "P": a+"peach_of_immortality", "A": m+"golden_apple"}),
  # 굽이치는 끈

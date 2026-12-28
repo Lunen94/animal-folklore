@@ -285,7 +285,30 @@ def laevateinn():
     for s in (-1, 1): L += [B(8 + s * 2.9, 4, 8, 2.4, 1.6, 1.8, "3e2e32"), B(8 + s * 4.6, 3.2, 8, 1.6, 2.2, 1.5, "2c2024", rot=-s * 22.5, pivot=(8 + s * 4, 4, 8)), B(8 + s * 5.5, 1.4, 8, 1.1, 2.4, 1.1, "2c2024"), B(8 + s * 5.5, .4, 8, .7, 1.2, .7, "ff9a24"), B(8 + s * 4.4, 5.4, 8, 1, 2.6, .8, "ff9a24", rot=s * 22.5, pivot=(8 + s * 4.2, 5.4, 8)), B(8 + s * 5.4, 7.2, 8, .7, 1.8, .6, "ffd24a", rot=s * 22.5, pivot=(8 + s * 5, 7.2, 8))]
     return L + [B(4, 25, 8, .8, .8, .8, "ff9a24"), B(12.4, 27.6, 8, .7, .7, .7, "ffd24a"), B(11.4, 30.4, 8, .6, .6, .6, "f05a18")]
 
-NEW = {f.__name__: f for f in (cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
+def kamaitachi_sickle():
+    """카마이타치의 낫: 낫발톱 둘을 겹친 희푸른 초승달 날, 족제비 털을 감은 자루, 바람 술."""
+    cv = Cv(.7); cx, cy, r = 11.6, 19, 7.6
+    arc = lambda r, a0, a1: [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in [math.radians(a0 + (a1 - a0) * q / 15) for q in range(16)]]
+    cv.path(arc(r, 205, -18), lambda t: 2.6 * max(.1, 1 - t) ** .55 + .3, lambda t, o: "f6fdff" if o > .4 else "c4e4ec" if o > -.2 else "7fb0c0" if o > -.6 else "4c7486", .8)
+    cv.path(arc(r - 3, 190, 20), lambda t: 1.7 * max(.1, 1 - t) ** .6 + .2, lambda t, o: "e8f8fc" if o > .2 else "94c4d2", .6)
+    L = cv.boxes() + [B(8, -5, 8, 1.4, 17.4, 1.4, "6a4a30"), B(8, -6.2, 8, 1.9, 1.4, 1.9, "4a3020")] + grip(-1.4, 4.4, ("b8864c", "9a6c38", "d4a868"), 1.8, 1.8, .7)
+    L += [B(8, 11, 8, 2.3, 1.6, 2.3, "b8864c"), B(6.6, 11.8, 8, 3, 2, 1.9, "4c7486"), B(5.6, 13, 8, 1.8, 3.6, 1.3, "7fb0c0"), B(8, 7, 8, 1.7, 1, 1.7, "e8f8fc"), B(8, 8.6, 8, 1.7, .7, 1.7, "94c4d2")]
+    for q, c in enumerate(("d4a868", "b8864c", "9a6c38", "f2e4c8")): L.append(B(9.3 + q * .25, -8.2 - q * 1.2, 8, 1.7 - q * .25, 2.2, 1.3 - q * .15, c))
+    return L
+
+def karakasa_umbrella():
+    """가라카사 우산: 대나무 자루, 층층이 좁아지는 기름종이 갓, 갓 앞에 외눈과 늘어진 혀."""
+    L = [B(8, -6, 8, 1.3, 26, 1.3, "8a9a48"), B(8, -7, 8, 2, 1.4, 2, "5a4028")] + [B(8, y, 8, 1.6, .6, 1.6, "a8b85c") for y in (-1, 5, 11)] + grip(-5.4, -1.4, ("8a2028", "5c1218"), 1.7, 1.7, .8)
+    A_, B_, D_, R_ = "b8402c", "d86a44", "8a2a20", "f0dcb0"
+    for k, (y, w) in enumerate(((14.4, 21), (15.8, 18.4), (17.2, 14.8), (18.6, 10.4), (20, 5.6))):   # 갓: 한 층마다 팔각 (엇갈린 두 상자)
+        c = (A_, B_)[k % 2]
+        L += [B(8, y, 8, w, 1.5, w * .62, c), B(8, y, 8, w * .62, 1.5, w, c), B(8, y + .02, 8, w * .84, 1.46, w * .84, c)]
+    L += [B(8, 14, 8, 21.4, .5, 1, R_), B(8, 14, 8, 1, .5, 21.4, R_), B(8, 14.1, 8, 17.4, .4, 17.4, D_), B(8, 21.4, 8, 2, 2.2, 2, "5a4028"), B(8, 23.4, 8, 1.1, 1.2, 1.1, "a8b85c")]
+    for s in (-1, 1):   # 앞뒤로 눈과 혀
+        L += [B(8, 14.9, 8 + s * 9.3, 5.4, 3.6, .7, "fff8e8"), B(8, 15.6, 8 + s * 9.7, 2.4, 2.3, .5, "2a1c18"), B(8.6, 16.9, 8 + s * 9.95, .7, .7, .3, "ffffff"), B(8, 10.8, 8 + s * 10.2, 2.6, 4, .5, "e04858"), B(8, 9.6, 8 + s * 10.2, 1.7, 1.4, .5, "b02c40")]
+    return L
+
+NEW = {f.__name__: f for f in (kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
        black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
 def register(gg):
     g.update(gg)

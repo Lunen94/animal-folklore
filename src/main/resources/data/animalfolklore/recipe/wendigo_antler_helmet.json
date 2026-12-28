@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AIA",
+    "I I"
+  ],
+  "key": {
+    "A": "animalfolklore:wendigo_antler",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "animalfolklore:wendigo_antler_helmet",
+    "count": 1
+  }
+}

@@ -720,6 +720,25 @@ def set_nurikabe():
     c += [hang("helm", -4.4, -8.2, -6.1, 3, 4, fur(MS, 14, 2), rx=0), side("helm", 6.2, -6, 2, 4, 5, fur(MS, 15, 3)), Cube("helm", 2.8, -1.2, -6.4, 3, 2, 1, fur(MS, 16, 0)), Cube("helm", -5.4, -9.6, 1, 3, .8, 3.4, fur(MS, 17, 0))]
     return c
 
+# ---- 웬디고의 뿔투구 (쇠 투구 · 서리 낀 사슴뿔 · 이마의 두개골)
+def set_wendigo_antler():
+    ST = plate(C("7c8694"), C("b4c0d0"), C("4a5260"), 1); DK = plate(C("545c6a"), C("8490a0"), C("343a46"), 2); BN = lambda s: plate(C("d4ccb8"), C("f4f0e0"), C("8c8470"), s); ICE = C("bfeaff")
+    horn = lambda s: (lambda face, i, j, w, h: sh(mix(mix(C("5c4a3c"), C("9a8468"), rnd(i, j, s)), ICE, max(0, .85 - j / max(1, h - 1) * 1.2)), 1.04))
+    c = [skull(ST, 1.0, (1, 6), (4, 7)), Cube("helm", -5.3, -4.8, -5.3, 10.6, 1.4, 10.6, DK), Cube("helm", -.8, -9.4, -4.8, 1.6, 1.2, 9.8, DK)]
+    c += [Cube("helm", -2.6, -9, -6.2, 5.2, 4.2, 1.6, BN(3)), S(Cube("helm", -2.1, -7.6, -6.4, 1.4, 1.5, .5, solid(C("1c1820")))), Cube("helm", -1.4, -5, -6.8, 2.8, 2.6, 1.6, BN(4)), Cube("helm", -1.1, -2.6, -6.6, .5, 1, .5, BN(5)), Cube("helm", .6, -2.6, -6.6, .5, 1, .5, BN(6))]
+    c += [S(Cube("helm", -1, -6.4, -1, 2, 6.8, 2, horn(7), 0, pivot=(-4, -8, -.6), rot=(.1, 0, -.72), local=True)), S(Cube("helm", -.85, -7, -.85, 1.7, 7.2, 1.7, horn(8), 0, pivot=(-8.1, -12.6, -1.2), rot=(.05, 0, -.12), local=True)),
+          S(Cube("helm", -.6, -4.4, -.6, 1.2, 4.4, 1.2, horn(9), 0, pivot=(-6.2, -10.4, -.9), rot=(-.5, 0, .28), local=True)), S(Cube("helm", -.6, -4.2, -.6, 1.2, 4.2, 1.2, horn(10), 0, pivot=(-8.3, -14.6, -1.2), rot=(.1, 0, -.95), local=True)), S(Cube("helm", -.5, -3.4, -.5, 1, 3.4, 1, horn(11), 0, pivot=(-8.6, -17, -1.4), rot=(-.55, 0, .5), local=True)),
+          S(Cube("helm", -5, -9.2, -1.8, 2, 1.6, 2.6, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 12, 0)))]
+    return c + [S(side("helm", -5.4, -3.4, 0, 5, 4.6, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 13, 3, ICE), rz=.12)), hang("helm", 0, -3.4, 5.2, 9, 5, fur([C("8a8074"), C("a89c8c"), C("6a6056")], 14, 3, ICE), rx=.12)]
+
+# ---- 암팽이의 짝짝이 신 (한 짝은 헌 짚신, 한 짝은 붉은 꽃신)
+def set_ampaengi_shoes():
+    ST, SD = C("c8a45c"), C("8c6c34"); straw = lambda s: (lambda face, i, j, w, h: sh(ST if (i + j * 2 + s) % 4 else SD, 1.08 - .2 * rnd(i, j, s))); R, RD, G = cloth(C("b8303c"), C("7c1c2c"), 1, 3), cloth(C("8c2030"), C("5c1420"), 2, 3), plate(C("e8c050"), C("fff0a0"), C("a07820"), 3)
+    c = [Cube("rboot", -2, 9, -2, 4, 3, 4, straw(1), .9), Cube("rboot", -2.6, 10.2, -5, 5.2, 1.9, 2.6, straw(2)), Cube("rboot", -1, 8.4, -3.6, 2, 2.2, 1, straw(3)), Cube("rboot", -3.1, 8.2, -.6, 6.2, 1, 1.2, straw(4)), Cube("rboot", -2.9, 11.6, -4.8, 5.8, .8, 7.8, solid(C("6c5028")))]
+    for q in c: q.single = True
+    c += [Cube("lboot", -2, 9, -2, 4, 3, 4, R, .85), Cube("lboot", -2.4, 9.8, -5.2, 4.8, 2.2, 2.8, R), Cube("lboot", -1.2, 8.6, -6.2, 2.4, 2, 1.6, RD), Cube("lboot", -.6, 7.8, -6.6, 1.2, 1.4, 1, G), Cube("lboot", -3, 8.4, -2.9, 6, .9, 5.8, G), Cube("lboot", -1.4, 9.4, -5.5, 2.8, 1.6, .6, art([".w.", "wyw", ".w."], {"w": C("ffe8f0"), "y": C("ffd040")}, None)), Cube("lboot", -2.8, 11.6, -5, 5.6, .8, 8, solid(C("f4ecd8")))]
+    return c
+
 # ---- 인어 비늘 바지
 def set_mermaid_scale():
     T, TH, TD = C("2fa39a"), C("8cf0d8"), C("1a5e6c"); PK, PH = C("d888b0"), C("ffc4dc"); PR = plate(C("ece8f4"), C("ffffff"), C("b0a8c4"), 1); G, GH, GL = C("d8b45c"), C("fce49c"), C("94702c")

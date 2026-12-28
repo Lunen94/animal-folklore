@@ -58,6 +58,7 @@ public final class BeastGearClient {
     @SubscribeEvent
     static void leftClickEmpty(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickEmpty event) {
         if ((event.getItemStack().is(BeastGear.QILIN_STAFF.get()) || event.getItemStack().is(BeastGear.AZURE_DRAGON_STAFF.get()) || event.getItemStack().is(com.example.animalfolklore.craft.SkyRegistry.THUNDER_WAND.get())
+                || event.getItemStack().is(com.example.animalfolklore.craft.CommonGear.SICKLE.get())
                 || event.getItemStack().is(com.example.animalfolklore.craft.GuardianLineRegistry.BIFANG_FAN.get())
                 || event.getItemStack().is(com.example.animalfolklore.craft.GuardianLineRegistry.HELLFIRE_SPEAR.get())) && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
             net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(com.example.animalfolklore.gear.QilinSwingPayload.INSTANCE);

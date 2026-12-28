@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -33,18 +34,19 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * 쓸 곳이 없던 재료로 만든 장신구 셋 (사용자 결정 2026-12-28).
  * <ul>
  *   <li>크람푸스의 사슬 팔찌: 근접으로 때리면 20% 속박 1.5초, 추운 지역에서 공격 속도 +8%, 받는 냉기 피해 -20% ({@link CraftEvents#coldReduction})</li>
- *   <li>지옥 파수꾼의 허리띠: 방어 +1, 밀치기 저항 +20%, 불 속성 +10, 주는 불 피해 +15% ({@link DamageRules})</li>
+ *   <li>지옥 파수꾼의 허리띠: 방어 +1, 밀치기 저항 +20%, 불 속성 +10, 주는 불 피해 +5% ({@link DamageRules})</li>
  *   <li>푸카의 말발굽 박차: 타고 있는 동물의 이동 속도 +15%, 5초마다 체력 1, 낙하 피해 -30%</li>
  * </ul>
  */
 public final class FolkTrinkets {
     public static final int BELT_FIRE = 10;
-    public static final float BELT_POWER = 0.15f;
+    public static final float BELT_POWER = 0.05f;
     private static final float BIND_CHANCE = 0.20f;
     private static final int BIND_TICKS = 30;
     private static final Identifier CHAIN_SPEED = AnimalFolklore.id("krampus_chain_speed"), BELT_ARMOR = AnimalFolklore.id("hell_warden_belt_armor"),
             BELT_HOLD = AnimalFolklore.id("hell_warden_belt_hold"), SPUR = AnimalFolklore.id("pooka_hoof_spurs");
-    private static final TagKey<Biome> SNOWY = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy"));
+    private static final TagKey<Biome> SNOWY = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_snowy")),
+            ICY = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_icy"));
     /** 지금 박차가 듣고 있는 탈것 (내리거나 박차를 빼면 되돌린다). */
     private static final Map<Player, LivingEntity> MOUNTS = new WeakHashMap<>();
 
@@ -62,10 +64,10 @@ public final class FolkTrinkets {
         return wears(e, "belt", CraftRegistry.HELL_WARDEN_BELT.get());
     }
 
-    /** 추운 지역: 눈 덮인 바이옴이거나 눈이 내릴 만큼 추운 곳(높은 산 위 포함). */
+    /** 추운 지역: 눈 덮인 바이옴, 빙하(언 바다·언 강·역고드름)이거나 눈이 내릴 만큼 추운 곳(높은 산 위 포함). */
     static boolean cold(Level level, BlockPos pos) {
         Holder<Biome> b = level.getBiome(pos);
-        return b.is(SNOWY) || level.dimension() == Level.OVERWORLD && b.value().coldEnoughToSnow(pos, level.getSeaLevel());
+        return b.is(SNOWY) || b.is(ICY) || b.is(Biomes.FROZEN_OCEAN) || b.is(Biomes.DEEP_FROZEN_OCEAN) || b.is(Biomes.FROZEN_RIVER) || b.is(Biomes.ICE_SPIKES) || level.dimension() == Level.OVERWORLD && b.value().coldEnoughToSnow(pos, level.getSeaLevel());
     }
 
     private static void set(LivingEntity e, Holder<Attribute> attr, Identifier id, double amount, Operation op, boolean on) {
@@ -134,7 +136,9 @@ public final class FolkTrinkets {
         }
         // 추운 지역: 가까운 눈 바이옴을 찾아 공격 속도를 잰다
         var snow = level.findClosestBiome3d(b -> b.is(SNOWY), new BlockPos(0, 80, 0), 6400, 64, 64);
-        for (BlockPos at : new BlockPos[]{new BlockPos(40, 70, 40), snow == null ? null : snow.getFirst()}) {
+        var ice = level.findClosestBiome3d(b -> b.is(Biomes.DEEP_FROZEN_OCEAN) || b.is(Biomes.FROZEN_OCEAN), new BlockPos(0, 62, 0), 6400, 64, 64);
+        var warm = level.findClosestBiome3d(b -> b.is(Biomes.PLAINS) || b.is(Biomes.FOREST), new BlockPos(0, 70, 0), 6400, 64, 64);
+        for (BlockPos at : new BlockPos[]{warm == null ? null : warm.getFirst(), snow == null ? null : snow.getFirst(), ice == null ? null : ice.getFirst()}) {
             if (at == null) continue;
             p.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
             onTick(new PlayerTickEvent.Post(p));

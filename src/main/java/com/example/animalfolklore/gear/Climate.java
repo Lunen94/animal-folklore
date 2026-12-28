@@ -183,7 +183,7 @@ public final class Climate {
     }
 
     static State look(Player p, Region region, Weather weather) {
-        int shield = weather == Weather.CLEAR ? 0 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
+        int shield = weather == Weather.CLEAR ? 0 : com.example.animalfolklore.craft.CommonGear.holdsUmbrella(p) ? 2 : Math.min(2, pieces(p, weather.wards, weather == Weather.COLD));
         return new State(region, region.element != null && pieces(p, List.of(region.element), false) >= 2, weather, shield,
                 weather == Weather.COLD && shield < 2 && campfire(p, p.level()));
     }
@@ -226,6 +226,13 @@ public final class Climate {
             if (weather != before && weather != Weather.CLEAR) tell(p, t, level.getGameTime());
         } else t.state = look(p, t.state.region(), t.state.weather());
         apply(p, t.state);
+        // 가라카사 우산: 날씨를 막는 동안 10초마다 내구도 1
+        if (t.state.weather() != Weather.CLEAR && p.tickCount % 200 == 7) com.example.animalfolklore.craft.CommonGear.wearUmbrella(p);
+    }
+
+    /** 자동 시험: 뇌우에서 우산이 막는 부위 수 (2 = 다 막음). */
+    public static int umbrellaShield(Player p) {
+        return look(p, Region.NONE, Weather.STORM).shield();
     }
 
     /** 날씨가 몸에 닿기 시작하면 화면 아래에 한 줄. 같은 날씨는 5분에 한 번만. */

@@ -159,7 +159,7 @@ public final class GuardianArmor {
         int[] last = LAST.computeIfAbsent(p.getUUID(), k -> new int[2]);
         int fire = p.getRemainingFireTicks(), frozen = p.getTicksFrozen();
         if (fire > Math.max(0, last[0]) && resists(p, Line.FIRE, false)) p.setRemainingFireTicks(fire = Math.max(0, last[0]));
-        if (frozen > last[1] && resists(p, Line.WATER, false)) p.setTicksFrozen(frozen = last[1]);
+        if (frozen > last[1] && (resists(p, Line.WATER, false) || com.example.animalfolklore.craft.CommonGear.resistsFreezing(p))) p.setTicksFrozen(frozen = last[1]);
         last[0] = fire;
         last[1] = frozen;
         for (Line l : Line.values()) {

@@ -71,9 +71,9 @@ public final class KfolkRegistry {
     /** 토끼 간: 토끼·잭알로프가 드물게 떨굼 (플레이어가 잡을 때). 별주부 심부름의 마지막 물건. */
     public static final DeferredItem<TooltipItem> RABBIT_LIVER = ModItems.ITEMS.registerItem("rabbit_liver", p -> new TooltipItem(
             p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()), "rabbit_liver", 2));   // 먹으면 허기 1.5칸 (효과 없음)
-    public static final DeferredItem<TooltipItem> CENTIPEDE_FANG = material("giant_centipede_fang", 1);
+    public static final DeferredItem<TooltipItem> CENTIPEDE_FANG = material("giant_centipede_fang", 2);
     public static final DeferredItem<TooltipItem> SERPENT_SLOUGH = material("giant_serpent_slough", 1);
-    public static final DeferredItem<TooltipItem> TOAD_VENOM = material("giant_toad_venom", 1);
+    public static final DeferredItem<TooltipItem> TOAD_VENOM = material("giant_toad_venom", 2);
 
     private static DeferredItem<SpawnEggItem> egg(String id, java.util.function.Supplier<? extends EntityType<? extends Mob>> type) {
         return ModItems.ITEMS.registerItem(id + "_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(type.get())));

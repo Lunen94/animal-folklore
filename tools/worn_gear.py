@@ -26,7 +26,7 @@ WORN = {
     "bristle_fur": {"bristle_fur_boots": "boots"}, "luwu_bristle_fur": {"luwu_bristle_fur_boots": "boots"},
     "dead_captain": {"dead_captain_hat": "helmet", "dead_captain_coat": "chestplate", "dead_captain_trousers": "leggings", "dead_captain_boots": "boots"},
     "ghost_sailor": {"ghost_sailor_cap": "helmet", "ghost_sailor_shirt": "chestplate", "ghost_sailor_trousers": "leggings", "ghost_sailor_boots": "boots"},
-    "nurikabe": {"nurikabe_helmet": "helmet"}, "mermaid_scale": {"mermaid_scale_leggings": "leggings"},
+    "nurikabe": {"nurikabe_helmet": "helmet"}, "wendigo_antler": {"wendigo_antler_helmet": "helmet"}, "ampaengi_shoes": {"ampaengi_odd_shoes": "boots"}, "mermaid_scale": {"mermaid_scale_leggings": "leggings"},
     "odin": {"odin_helm": "helmet", "odin_cloak": "chestplate"}, "dokkaebi_gamtu": {"dokkaebi_gamtu": "helmet"},
     # 장신구 겉옷: 장신구 칸이라 WornGear 표에는 아이템이 없고 CraftWearLayer 가 이름으로 부른다
     "mammoth_bone_armor": {}, "crimson_white_fur_coat": {}, "amarok_claw_gloves": {}, "light_white_tiger_belt": {}, "black_wave_silk_cape": {},

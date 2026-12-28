@@ -112,9 +112,12 @@ public final class RelicEvents {
             return;
         }
         if (player.tickCount % 20 == 0) {
-            if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) {
-                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, true, false, true));
-            }
+            // 레드캡의 쇠장화: 이동 속도 +10% (신속 I 대신, 사용자 결정 2026-12-28)
+            var speed = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            var redcap = com.example.animalfolklore.AnimalFolklore.id("redcap_boots_speed");
+            if (Accessories.isWearing(player, "feet", ModItems.REDCAP_BOOTS.get())) speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(redcap, 0.10,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            else speed.removeModifier(redcap);
             // 흐르는 물의 냉기 투구: 물속에서 숨 쉰다
             if (player.isInWater() && (player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.FLOWING_FROST_HELMET.get()) || player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.EARTH_FROST_HELMET.get()))) {
                 player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0, true, false, true));

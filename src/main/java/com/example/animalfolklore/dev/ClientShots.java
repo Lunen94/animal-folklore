@@ -24,6 +24,8 @@ public final class ClientShots {
     private static final boolean ON = Boolean.getBoolean("animalfolklore.shots");
     private static final List<Runnable> STEPS = new ArrayList<>();
     private static int tick;
+    /** 인벤토리 배치도 찍을지 (배치를 고쳤을 때만 켠다). */
+    private static final boolean INVENTORY = false;
 
     private ClientShots() {}
 
@@ -46,7 +48,7 @@ public final class ClientShots {
     }
 
     private static void plan(Minecraft mc) {
-        for (int scale : new int[]{2, 3, 4}) {
+        for (int scale : INVENTORY ? new int[]{2, 3, 4} : new int[0]) {
             STEPS.add(() -> {
                 mc.setScreen(null);
                 mc.options.guiScale().set(scale);
@@ -78,7 +80,40 @@ public final class ClientShots {
             STEPS.add(() -> { if (StatPanel.bounds(mc.screen) != null) press("Toggle"); });
             shot(s + "7_curios_only");
         }
+        // 장비: 1인칭, 3인칭 앞·뒤
+        gear(mc, "sickle", com.example.animalfolklore.craft.CommonGear.SICKLE.get(), null, false);
+        gear(mc, "umbrella", com.example.animalfolklore.craft.CommonGear.UMBRELLA.get(), null, false);
+        gear(mc, "armor_shield", net.minecraft.world.item.Items.STICK, com.example.animalfolklore.craft.CommonGear.JANGSEUNG_SHIELD.get(), true);
         STEPS.add(() -> System.out.println("SHOTS done"));
+    }
+
+    private static void gear(Minecraft mc, String name, net.minecraft.world.item.Item main, net.minecraft.world.item.Item off, boolean armor) {
+        for (var cam : net.minecraft.client.CameraType.values()) {
+            for (int again = 0; again < 2; again++) STEPS.add(() -> {
+                var p = mc.player;
+                mc.setScreen(null);
+                mc.options.hideGui = true;
+                mc.options.setCameraType(cam);
+                p.setXRot(cam.isFirstPerson() ? 0 : 8);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(main));
+                p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, off == null ? net.minecraft.world.item.ItemStack.EMPTY : new net.minecraft.world.item.ItemStack(off));
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, armor ? new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.CommonGear.WENDIGO_HELMET.get()) : net.minecraft.world.item.ItemStack.EMPTY);
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, armor ? new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.CommonGear.AMPAENGI_SHOES.get()) : net.minecraft.world.item.ItemStack.EMPTY);
+            });
+            STEPS.add(() -> save("gear_" + name + "_" + cam.name().toLowerCase()));
+        }
+    }
+
+    private static void save(String name) {
+        java.io.File dir = new java.io.File("shots");
+        dir.mkdirs();
+        Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget(), image -> {
+            try (image) {
+                image.writeToFile(new java.io.File(dir, name + ".png"));
+            } catch (java.io.IOException e) {
+                System.out.println("SHOTS " + e);
+            }
+        });
     }
 
     private static void click(String what) {

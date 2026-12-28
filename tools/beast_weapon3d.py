@@ -426,6 +426,11 @@ STAFF_HAND = dict(HANDHELD,
                   thirdperson_righthand={"rotation": [-110, -180, -140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]},
                   thirdperson_lefthand={"rotation": [-110, 180, 140], "translation": [0.47, 1.84, 5.06], "scale": [0.85, 0.85, 0.85]})
 
+# 우산: 기린 지팡이처럼 곧게 세워 들되 조금 높이. 1인칭은 갓이 앞을 가리지 않게 작고 비스듬히
+UMBRELLA_HAND = dict(STAFF_HAND,
+                     firstperson_righthand={"rotation": [0, -90, 38], "translation": [3.4, 4.2, 0], "scale": [0.5, 0.5, 0.5]},
+                     firstperson_lefthand={"rotation": [0, 90, -38], "translation": [3.4, 4.2, 0], "scale": [0.5, 0.5, 0.5]})
+
 def write():
     palette().save(os.path.join(A, "textures/item/beast_weapon_palette.png"))
     for name, ic in preview("ICONS").items(): ic.save(os.path.join(A, "textures/item", name + ".png"))
@@ -433,7 +438,7 @@ def write():
         if name == "white_tiger_claws":
             model3d(name, fn(), 0.0, CLAW_HAND)
         else:
-            model3d(name, fn(), -45.0, STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
+            model3d(name, fn(), -45.0, UMBRELLA_HAND if name == "karakasa_umbrella" else STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
     # 사신검 (진화 무기): 손에는 입체, 가방·바닥·액자에는 사용자 그림 그대로 옮긴 아이콘 (tools/art/four_guardian_sword_icon.png)
