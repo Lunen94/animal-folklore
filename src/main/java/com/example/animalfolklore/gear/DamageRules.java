@@ -391,7 +391,7 @@ public final class DamageRules {
         };
         float n = on ? ACCESSORY_POWER : 0.0f;
         if (e == Element.FIRE && FolkTrinkets.wearsBelt(p)) n += FolkTrinkets.BELT_POWER;
-        return n;
+        return n + SetBonus.power(p, e);   // 신수 갑주 세트
     }
 
     // ------------------------------------------------------------------ 피해 계산
@@ -546,10 +546,14 @@ public final class DamageRules {
         if (in != null) out.accept(Component.translatable("tooltip.animalfolklore.damage.element", name(in.element()), (int) in.amount()).withStyle(color(in.element())));
         GuardianArmor.tooltip(stack, out);
         Ward w = ward(stack);
-        if (w == null) return;
+        if (w == null) {
+            SetBonus.tooltip(stack, out);
+            return;
+        }
         if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));
         if (w.magic() > 0) out.accept(Component.translatable("tooltip.animalfolklore.magic_defense", w.magic()).withStyle(ChatFormatting.LIGHT_PURPLE));
         if (w.poison() > 0) out.accept(Component.translatable("tooltip.animalfolklore.poison_resistance", w.poison()).withStyle(ChatFormatting.DARK_GREEN));
         GuardianArmor.tooltipEnd(stack, out);
+        SetBonus.tooltip(stack, out);
     }
 }

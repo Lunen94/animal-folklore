@@ -35,7 +35,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * 신수 갑주 5벌 (기린·청룡·현무·주작·백호, 투구·갑옷·각반·장화) + 신수 무기 5종 (기린 지팡이·청룡 지팡이·현무 전투망치·주작 활·백호 클로).
  * 일반 제작법: 그 신수의 드롭 재료 + 진기 (data/animalfolklore/recipe/*_guard_*.json, tools/beast_gear_data.py).
  * 입은 모습은 바닐라 평면 방어구 대신 입체 모델 (gear/client/BeastArmorLayer): 장비 자산은 빈 층이라 바닐라는 아무것도 그리지 않는다.
- * 특수 능력·세트 효과는 아직 없음 (사용자 결정 대기). 기존 진화 장비(GearRegistry)와는 따로.
+ * 세트 효과는 SetBonus. 기존 진화 장비(GearRegistry)와는 따로.
  */
 public final class BeastGear {
     private BeastGear() {}

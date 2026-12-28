@@ -265,6 +265,7 @@ public final class GearRegistry {
     }
 
     public static void init(IEventBus modBus) {
+        SetBonus.init();
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(DivineGearEvents::onApplicable);

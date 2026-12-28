@@ -2709,5 +2709,20 @@
   "advancements.animalfolklore.craft.sailboat.desc": "Build the bow, cabin and stern first",
   "advancements.animalfolklore.tag.minecraft.wooden_fences": "wooden fences",
   "advancements.animalfolklore.craft.galleon.title": "Galleon",
-  "advancements.animalfolklore.craft.galleon.desc": "Grow the sailboat into a galleon"
+  "advancements.animalfolklore.craft.galleon.desc": "Grow the sailboat into a galleon",
+  "tooltip.animalfolklore.set_bonus": "Full set: %s",
+  "set_bonus.animalfolklore.sky_feather": "No fall damage",
+  "set_bonus.animalfolklore.heat_scale": "+1 attack damage in the Nether",
+  "set_bonus.animalfolklore.bristle_white_fur": "20% chance to make attackers bleed for 3 seconds",
+  "set_bonus.animalfolklore.ink_silk": "+15% speed in water and rain",
+  "set_bonus.animalfolklore.frozen_orichalcum": "-5% damage taken",
+  "set_bonus.animalfolklore.raiju_hide": "Hits have a 15% chance to arc lightning to another nearby enemy (3 wind damage)",
+  "set_bonus.animalfolklore.bifang_flame": "Hits set enemies on fire for 3 seconds",
+  "set_bonus.animalfolklore.luwu_pelt": "+8% attack speed",
+  "set_bonus.animalfolklore.earth_turtle": "A shield of 4 after 10 seconds without being hurt",
+  "set_bonus.animalfolklore.azure_dragon_guard": "+10% wind damage dealt",
+  "set_bonus.animalfolklore.vermilion_guard": "+10% fire damage dealt",
+  "set_bonus.animalfolklore.white_tiger_guard": "+10% metal damage dealt",
+  "set_bonus.animalfolklore.black_tortoise_guard": "-8% damage taken",
+  "set_bonus.animalfolklore.qilin_guard": "+10% to all elemental damage dealt, -5% damage taken"
 }

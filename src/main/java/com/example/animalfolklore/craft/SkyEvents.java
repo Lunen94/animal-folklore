@@ -69,7 +69,7 @@ public final class SkyEvents {
         return p.getMainHandItem().is(SkyRegistry.THUNDER_WAND.get());
     }
 
-    static boolean foe(Entity e, Player p) {
+    public static boolean foe(Entity e, Player p) {
         return e instanceof LivingEntity && e.isAlive() && e != p && !e.isSpectator()
                 && !com.example.animalfolklore.entity.Allies.ownedBy(e, p) && !com.example.animalfolklore.entity.Allies.sharesMount(p, e) && !Allies.tamedMonster(e);
     }
@@ -87,7 +87,7 @@ public final class SkyEvents {
      * 완드에서 적까지 꺾이며 뻗는 전기 줄기와 맞은 자리의 불꽃. 마크 낙뢰(LightningBolt)와 천둥소리는 쓰지 않는다
      * (사용자 요청 2026-12-25: 피해를 줄 때마다 낙뢰가 떨어져 너무 시끄럽다).
      */
-    static void arc(ServerLevel level, Vec3 from, Vec3 to) {
+    public static void arc(ServerLevel level, Vec3 from, Vec3 to) {
         var rnd = level.getRandom();
         int joints = Math.max(2, (int) Math.ceil(from.distanceTo(to) / 1.2));
         Vec3 a = from;

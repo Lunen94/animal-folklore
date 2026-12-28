@@ -45,8 +45,14 @@ for _row in _ws.iter_rows(min_row=2, max_row=len(_a) + 1):
     for _c in (5, 8, 9): _row[_c].number_format = "0%"
 _n = len(_a) + 1
 _sets = list(dict.fromkeys(x[1] for x in _a if x[1] not in ("-", "진화 갑옷")))
-_rowsS = [[x] + [None] * 7 for x in _sets]
-_ws = sheet("방어구 세트", ["세트", "속성", "방어 합", "강도 합", "밀치기 저항 합", "속성치 합", "마법 방어 합", "내구도 합"], _rowsS, [24, 8, 9, 9, 13, 10, 12, 11])
+_lang = __import__("json").load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../src/main/resources/assets/animalfolklore/lang/ko_kr.json"), encoding="utf-8"))
+_bon = {}
+for _k, _v in _lang.items():
+    if _k.startswith("set_bonus.animalfolklore."):
+        _hn = _lang["item.animalfolklore." + _k.split(".")[2] + "_helmet"]; _bon[next(y[1] for y in _a if y[0] == _hn)] = _v
+_bon.update({"이무기 가죽": "독에 걸리지 않음", "요르문간드의 맹독": "용암에 다치지 않고, 독에 걸리지 않음", "늑대인간 털가죽": "없음 (부위마다 효과)"})
+_rowsS = [[x] + [None] * 7 + [_bon.get(x, "")] for x in _sets]
+_ws = sheet("방어구 세트", ["세트", "속성", "방어 합", "강도 합", "밀치기 저항 합", "속성치 합", "마법 방어 합", "내구도 합", "세트 효과 (네 부위)"], _rowsS, [24, 8, 9, 9, 13, 10, 12, 11, 60])
 for _r, _x in enumerate(_sets, 2):
     _ws.cell(_r, 2, next(y[6] for y in _a if y[1] == _x))
     for _c, _col, _fmt in ((3, "D", "0"), (4, "E", "0.0"), (5, "F", "0%"), (6, "H", "0"), (7, "I", "0%"), (8, "K", "#,##0")):
