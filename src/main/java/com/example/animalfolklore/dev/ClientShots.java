@@ -82,11 +82,11 @@ public final class ClientShots {
         }
         // 장비: 1인칭, 3인칭 앞·뒤
         gear(mc, "shell", com.example.animalfolklore.craft.EliteGear.SHUCK_DAGGER.get(), com.example.animalfolklore.aspido.AspidoRegistry.EARTH_TURTLE_SHIELD.get(), true);
-        for (float left : new float[]{13.0f, 28.0f}) {
+        for (float left : new float[]{0.0f, 7.0f, 13.0f, 28.0f}) {
             STEPS.add(() -> {
                 mc.options.hideGui = false;
                 mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-                com.example.animalfolklore.gear.client.ShellShieldHud.now = new com.example.animalfolklore.gear.ShellShield.Show(left, left == 13.0f ? 21.0f : 28.0f);
+                com.example.animalfolklore.gear.client.ShellShieldHud.now = new com.example.animalfolklore.gear.ShellShield.Show(left, 28.0f);
             });
             STEPS.add(() -> save("shield_hud_" + (int) left));
         }

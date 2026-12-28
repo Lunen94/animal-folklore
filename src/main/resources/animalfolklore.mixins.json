@@ -12,7 +12,8 @@
   "client": [
     "HumanoidModelMixin",
     "ItemInHandLayerMixin",
-    "RecipeBookLayoutMixin"
+    "RecipeBookLayoutMixin",
+    "HealthBarMixin"
   ],
   "injectors": {
     "defaultRequire": 0
