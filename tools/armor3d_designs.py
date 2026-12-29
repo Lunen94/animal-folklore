@@ -902,7 +902,7 @@ def set_humbaba_radiant_mantle():
     for r in range(2): c += ring("chest", -5 - r * .5, -3.6 - r * .4, 5 + r * .5, 3.6 + r * .4, -1.8 + r * .6, 3.6, 4.6 - r * .6, [mn(r * 9 + q) for q in range(8)], .42 + r * .14, 3, 2, "FBRL", .25)
     c += [Cube("chest", -2.2, 2.6, -4.6, 4.4, 4.4, 1.1, G), Cube("chest", -1.2, 3.6, -5.1, 2.4, 2.4, .9, gem(C("fff0a0"))), Cube("chest", -5, 7.4, -3.3, 10, 1.4, 6.6, G)]
     for q in range(7):   # 일곱 광휘: 등 뒤로 부채꼴
-        a = (q - 3) * .42; c.append(Cube("chest", -1.1, -9.5 - (3 - abs(q - 3)) * .9, -.35, 2.2, 8.4 + (3 - abs(q - 3)) * .9, .7, (lambda f: (lambda face, i, j, w, h: f(face, i, h - 1 - j, w, h)))(ray(q)), 0, pivot=(0, 3, 4.2), rot=(-.16, 0, a), local=True))
+        a = (q - 3) * .42; c.append(Cube("chest", -1.1, -9.5 - (3 - abs(q - 3)) * .9, -.35, 2.2, 8.4 + (3 - abs(q - 3)) * .9, .7, (lambda f: (lambda face, i, j, w, h: None if face == "up" else C("e8a424") if face == "down" else f(face, i, h - 1 - j, w, h)))(ray(q)), 0, pivot=(0, 3, 4.2), rot=(-.16, 0, a), local=True))
     c += [Cube("chest", -2, 1.2, 3.4, 4, 4, 1.2, G), Cube("chest", -1, 2.2, 4.4, 2, 2, .7, gem(C("fff0a0")))]
     return c
 
