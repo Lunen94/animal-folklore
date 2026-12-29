@@ -4886,6 +4886,119 @@
         }
       ]
     },
+    "humbaba_radiant_mantle": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.humbaba_radiant_mantle"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_radiant_mantle.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_radiant_mantle.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_radiant_mantle.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_radiant_mantle.3",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_radiant_mantle.4",
+          "color": "gray"
+        }
+      ]
+    },
+    "humbaba_face_charm": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.humbaba_face_charm"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_face_charm.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_face_charm.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_face_charm.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_face_charm.3",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.humbaba_face_charm.4",
+          "color": "gray"
+        }
+      ]
+    },
+    "cedar_forest_longbow": {
+      "durability": 1200,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.cedar_forest_longbow"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cedar_forest_longbow.0",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cedar_forest_longbow.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.cedar_forest_longbow.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.gold"
+            },
+            5
+          ],
+          "color": "gold"
+        }
+      ]
+    },
     "luwu_claw": {
       "durability": 0,
       "stack": 64,
@@ -24512,7 +24625,8 @@
       "water": 0.2,
       "wind": 0.2,
       "metal": 0.2,
-      "gold": 0.2
+      "gold": 0.4,
+      "element": "gold"
     },
     "garuda": {
       "attributes": {

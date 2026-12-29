@@ -85,18 +85,17 @@ public final class ClientShots {
         gear(mc, "mantle", com.example.animalfolklore.craft.HumbabaGear.BOW.get(), null, false);
         // 얼굴 부적: 돌벽 뒤의 허스크
         STEPS.add(() -> {
-            var server = mc.getSingleplayerServer();
+            // 따로 돌아가는 서버에 붙은 화면이라, 벽과 허스크를 이 화면에만 놓는다
             var at = mc.player.blockPosition();
             var dir = mc.player.getDirection();
-            if (server != null) server.execute(() -> {
-                var w = server.getLevel(mc.player.level().dimension());
-                for (int s = -2; s <= 2; s++) for (int y = 0; y < 4; y++) w.setBlockAndUpdate(at.relative(dir, 5).relative(dir.getClockWise(), s).above(y), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-                var h = net.minecraft.world.entity.EntityType.HUSK.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-                var b = at.relative(dir, 8);
-                h.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
-                h.setNoAi(true);
-                w.addFreshEntity(h);
-            });
+            for (int s = -2; s <= 2; s++) for (int y = 0; y < 4; y++) mc.level.setBlock(at.relative(dir, 5).relative(dir.getClockWise(), s).above(y), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+            var h = net.minecraft.world.entity.EntityType.HUSK.create(mc.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var b = at.relative(dir, 8);
+            h.setId(-4242);
+            h.setNoAi(true);
+            h.setNoGravity(true);
+            h.snapTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 180.0f, 0.0f);
+            mc.level.addEntity(h);
             mc.options.hideGui = true;
             mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
