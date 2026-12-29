@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CAC",
+    "CAC"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "C": "minecraft:clay_ball",
+    "A": "animalfolklore:humbaba_aura"
+  },
+  "result": {
+    "id": "animalfolklore:humbaba_face_charm",
+    "count": 1
+  }
+}

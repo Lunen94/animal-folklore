@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:humbaba_radiant_mantle"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.radiant_mantle.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.radiant_mantle.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.leather"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.humbaba_aura"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.gold_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.humbaba"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.humbaba"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "humbaba_radiant_mantle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:humbaba_radiant_mantle"
+          }
+        ]
+      }
+    }
+  }
+}

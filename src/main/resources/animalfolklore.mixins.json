@@ -13,7 +13,8 @@
     "HumanoidModelMixin",
     "ItemInHandLayerMixin",
     "RecipeBookLayoutMixin",
-    "HealthBarMixin"
+    "HealthBarMixin",
+    "HearingMixin"
   ],
   "injectors": {
     "defaultRequire": 0

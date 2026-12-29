@@ -10,11 +10,11 @@ _w = []
 for _i, _v in _F.ITEMS.items():
     _mg = _inum(_i, r"마법 피해 (\d+)"); _el = _inum(_i, r"(불|물|바람|쇠|황금) 속성 피해 \+(\d+)"); _tr = _inum(_i, r"고정 피해 \+(\d+)")
     if not (_F.attr(_i, "attack_damage") or _mg or _el): continue
-    _ph = None if _mg or _i == "vermilion_bow" else round(_F.attr(_i, "attack_damage") + 1, 2)
-    _sp = None if _i == "vermilion_bow" else round(_F.attr(_i, "attack_speed") + 4, 2)
+    _ph = None if _mg or _i in ("vermilion_bow", "cedar_forest_longbow") else round(_F.attr(_i, "attack_damage") + 1, 2)
+    _sp = None if _i in ("vermilion_bow", "cedar_forest_longbow") else round(_F.attr(_i, "attack_speed") + 4, 2)
     _spec = [t for t in _F.tips(_i) if not _re2.fullmatch(r"마법 피해 \d+|(불|물|바람|쇠|황금) 속성 피해 \+\d+|고정 피해 \+\d+", t)]
     if _i == "kamaitachi_sickle": _el = (None, "바람", "2")   # 칼날이 맞붙은 상대에게도 맞는다 (CommonGear.BLADE_DAMAGE)
-    _w.append([_iname.get(_i, _i), "마법" if _mg else "활" if _i == "vermilion_bow" else "근접", _ph, int(_mg[1]) if _mg else None, _el[1] if _el else "-", int(_el[2]) if _el else None, int(_tr[1]) if _tr else None, _sp, None, _v["durability"], "\n".join(_spec)])
+    _w.append([_iname.get(_i, _i), "마법" if _mg else "활" if _i in ("vermilion_bow", "cedar_forest_longbow") else "근접", _ph, int(_mg[1]) if _mg else None, _el[1] if _el else "-", int(_el[2]) if _el else None, int(_tr[1]) if _tr else None, _sp, None, _v["durability"], "\n".join(_spec)])
 _w.sort(key=lambda x: -((x[2] or 0) + (x[3] or 0) + (x[5] or 0) + (x[6] or 0)) * (x[7] or 1))
 _ws = sheet("무기", ["무기", "종류", "물리", "마법", "속성", "속성 피해", "고정", "공격 속도", "초당 피해", "내구도", "특수 능력"], _w, [22, 8, 8, 8, 8, 9, 8, 9, 10, 9, 80])
 for _r in range(2, len(_w) + 2):

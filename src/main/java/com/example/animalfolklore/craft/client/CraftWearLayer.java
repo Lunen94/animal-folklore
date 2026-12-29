@@ -12,9 +12,9 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 /** 몸 장신구 겉옷(털옷·매머드 뼈 갑옷)과 머리 뒤 광배({@link HaloEffect})를 그린다. */
 public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
     /** 입체 겉옷 (tools/armor3d_designs.py): 털옷, 매머드 뼈 갑옷, 발톱 장갑, 물결비단 망토, 흰 범 허리띠. */
-    private final BeastArmorModel coat, mammoth, gloves, cape, belt, wings;
+    private final BeastArmorModel coat, mammoth, gloves, cape, belt, wings, mantle;
 
-    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt, BeastArmorModel wings) {
+    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt, BeastArmorModel wings, BeastArmorModel mantle) {
         super(parent);
         this.coat = coat;
         this.mammoth = mammoth;
@@ -22,6 +22,7 @@ public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidMod
         this.cape = cape;
         this.belt = belt;
         this.wings = wings;
+        this.mantle = mantle;
     }
 
     private void draw(BeastArmorModel model, String name, PoseStack pose, SubmitNodeCollector collector, int light, S state) {
@@ -35,6 +36,7 @@ public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidMod
         Integer kind = state.getRenderData(CraftRenderData.TOP);
         if (kind != null && kind == 1) draw(this.coat, "crimson_white_fur_coat", pose, collector, light, state);
         if (kind != null && kind == 2) draw(this.mammoth, "mammoth_bone_armor", pose, collector, light, state);
+        if (kind != null && kind == 3) draw(this.mantle, "humbaba_radiant_mantle", pose, collector, light, state);
         Boolean halo = state.getRenderData(CraftRenderData.HALO);
         if (halo != null && halo) {
             HaloEffect.submit(pose, collector, this.getParentModel().head, state.ageInTicks);

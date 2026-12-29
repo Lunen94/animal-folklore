@@ -145,6 +145,8 @@ public final class DamageRules {
         }
         if (FolkTrinkets.wearsBelt(e)) n += Element.FIRE.beats(attack) ? FolkTrinkets.BELT_FIRE : attack == Element.FIRE ? FolkTrinkets.BELT_FIRE * 0.5f : 0.0f;   // 지옥 파수꾼의 허리띠: 불 속성 +10
         if (com.example.animalfolklore.craft.FolkGear2.wearsWings(e)) n += Element.WIND.beats(attack) ? com.example.animalfolklore.craft.FolkGear2.WING_WIND : attack == Element.WIND ? com.example.animalfolklore.craft.FolkGear2.WING_WIND * 0.5f : 0.0f;   // 가루다의 금빛 날개
+        int humbaba = com.example.animalfolklore.craft.HumbabaGear.gold(e);   // 일곱 광휘의 겉옷, 훔바바의 얼굴 부적
+        if (humbaba > 0) n += Element.GOLD.beats(attack) ? humbaba : humbaba * 0.5f;
         int wet = com.example.animalfolklore.craft.FolkGear2.water(e);   // 누레온나의 젖은 비늘
         if (wet > 0) n += Element.WATER.beats(attack) ? wet : attack == Element.WATER ? wet * 0.5f : 0.0f;
         n += SetBonus.ward(e, attack);   // 세트와 신발의 속성
@@ -185,6 +187,7 @@ public final class DamageRules {
         adjust(Element.METAL, 55, "white_tiger");
         adjust(Element.WIND, 55, "azure_dragon");
         adjust(Element.GOLD, 10, "qilin");               // 70
+        adjust(Element.GOLD, 20, "humbaba");             // 40: 황금이되 낮게 (사용자 결정 2026-12-29)
         adjust(Element.FIRE, 60, "surtr");               // 80
         adjust(Element.WIND, 45, "thor");
         adjust(Element.WATER, 45, "dragon_king");
@@ -287,6 +290,7 @@ public final class DamageRules {
         INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 5.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
         INFUSED.put("mjolnir", new Infusion(Element.WIND, 6.0f, 0.0f));
         INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 7.0f, 9.0f));
+        INFUSED.put("cedar_forest_longbow", new Infusion(Element.GOLD, 5.0f, 7.5f));
         INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 4.0f, 0.0f));
     }
 

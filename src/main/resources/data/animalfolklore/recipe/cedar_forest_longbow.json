@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AWS",
+    "W S",
+    "AWS"
+  ],
+  "key": {
+    "A": "animalfolklore:humbaba_aura",
+    "W": "minecraft:spruce_log",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "animalfolklore:cedar_forest_longbow",
+    "count": 1
+  }
+}

@@ -894,6 +894,18 @@ def set_garuda_golden_wings():
         c.append(S(hang("chest", -1.8 - t * 5.4, 1.2 - t * 3.4, 5.2 + t * 2.6, 3, 7 - t, feather(a, b, None, None, seed=q + 20), rx=.2, rz=.1 + t * 1.0, d=.8)))
     return c
 
+# ---- 일곱 광휘의 겉옷 (몸 장신구): 삼나무 껍질빛 겉옷, 사자 갈기 깃, 등 뒤 일곱 갈래 빛살, 가슴의 광휘
+def set_humbaba_radiant_mantle():
+    H = leather(C("6a4426"), 1, C("a8783c")); G = plate(C("f0bc3c"), C("fff2a8"), C("a87418"), 1); M = [C("9a5a24"), C("c07c34"), C("6e3c18")]; mn = lambda s, j=3: fur(M, s, j, C("e0a850")); LF = [C("2f5a34"), C("4c8044"), C("1e3c24")]; ray = lambda s: feather(C("e8a424"), C("fff8d0"), None, C("ffffff"), seed=s)
+    c = [torso(H, 1.0), arm(leather(C("6a4426"), 2, C("a8783c")), -2, 7, 1.0)]
+    c += fringe("chest", -4.9, -3.1, 4.9, 3.1, 8.6, 5.6, lambda s: fur(LF, s + 3, 3, C("7cb05c")), .14, "FBRL", 1) + fringe("rarm", -4.1, -3, 2, 3, 3.4, 3, lambda s: fur(LF, s + 13, 2, C("7cb05c")), .2, "FBRL", 1)
+    for r in range(2): c += ring("chest", -5 - r * .5, -3.6 - r * .4, 5 + r * .5, 3.6 + r * .4, -1.8 + r * .6, 3.6, 4.6 - r * .6, [mn(r * 9 + q) for q in range(8)], .42 + r * .14, 3, 2, "FBRL", .25)
+    c += [Cube("chest", -2.2, 2.6, -4.6, 4.4, 4.4, 1.1, G), Cube("chest", -1.2, 3.6, -5.1, 2.4, 2.4, .9, gem(C("fff0a0"))), Cube("chest", -5, 7.4, -3.3, 10, 1.4, 6.6, G)]
+    for q in range(7):   # 일곱 광휘: 등 뒤로 부채꼴
+        a = (q - 3) * .42; c.append(Cube("chest", -1.1, -9.5 - (3 - abs(q - 3)) * .9, -.35, 2.2, 8.4 + (3 - abs(q - 3)) * .9, .7, (lambda f: (lambda face, i, j, w, h: f(face, i, h - 1 - j, w, h)))(ray(q)), 0, pivot=(0, 3, 4.2), rot=(-.16, 0, a), local=True))
+    c += [Cube("chest", -2, 1.2, 3.4, 4, 4, 1.2, G), Cube("chest", -1, 2.2, 4.4, 2, 2, .7, gem(C("fff0a0")))]
+    return c
+
 #DESIGNS#
 
 def register(g):

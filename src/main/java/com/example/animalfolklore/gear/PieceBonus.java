@@ -160,7 +160,7 @@ public final class PieceBonus {
     }
 
     /** 바로 곁에서 몸으로 한 공격 (보스의 속성 공격도 붙어서 때리면 친다). 가시·폭발·고정 피해는 아니다. */
-    static boolean melee(DamageSource src, LivingEntity victim) {
+    public static boolean melee(DamageSource src, LivingEntity victim) {
         return src.getEntity() instanceof LivingEntity by && by != victim && src.getDirectEntity() == by && !src.is(DamageTypes.THORNS) && !src.is(DamageTypeTags.IS_EXPLOSION)
                 && !src.is(DamageRules.TRUE_DAMAGE) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && by.getBoundingBox().inflate(3.0).intersects(victim.getBoundingBox());
     }

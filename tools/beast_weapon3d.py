@@ -448,7 +448,7 @@ def write():
     icon_model("four_guardian_sword", "four_guardian_sword")
     item_def("four_guardian_sword", {"type": "minecraft:model", "model": f"{NS}:item/four_guardian_sword_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
-    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow), ("centaur_bow", W2.centaur_bow)):
+    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow), ("centaur_bow", W2.centaur_bow), ("cedar_forest_longbow", W2.cedar_forest_longbow)):
         model3d(nm, mirror(f(None)), -45.0, BOW)
         for k in range(3): model3d(f"{nm}_pulling_{k}", mirror(f(k)), -45.0, BOW)
         icon_model(nm, nm)
@@ -505,13 +505,13 @@ def preview(path):
         return Image.fromarray(cb, "RGBA")
     if path == "ICONS":
         out = {}
-        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None)), ("centaur_bow", lambda: W2.centaur_bow(None))]:
+        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None)), ("centaur_bow", lambda: W2.centaur_bow(None)), ("cedar_forest_longbow", lambda: W2.cedar_forest_longbow(None))]:
             yaw = 1.3 if name == "white_tiger_claws" else 0.0001     # 클로: 손등 호랑이 얼굴이 보이게
             bx = fn()
-            if name.endswith("_bow"):   # 가는 활시위가 줄이면서 사라지지 않게 그림에서만 굵게
+            if name.endswith(("_bow", "_longbow")):   # 가는 활시위가 줄이면서 사라지지 않게 그림에서만 굵게
                 for b in bx:
                     if b.t[0] - b.f[0] < 0.35 and b.t[1] - b.f[1] > 8: b.f = (b.f[0] - 0.3, b.f[1], b.f[2]); b.t = (b.t[0] + 0.3, b.t[1], b.t[2])
-            img = draw(bx, 45.0 if name.endswith("_bow") else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
+            img = draw(bx, 45.0 if name.endswith(("_bow", "_longbow")) else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
             bb = img.getbbox(); img = img.crop(bb)
             side = max(img.width, img.height); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
             small = sq.resize((30, 30), Image.LANCZOS)

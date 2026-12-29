@@ -81,9 +81,30 @@ public final class ClientShots {
             shot(s + "7_curios_only");
         }
         // 장비: 1인칭, 3인칭 앞·뒤
-        gear(mc, "nure", com.example.animalfolklore.craft.FolkGear2.HORN_SPEAR.get(), null, true);
-        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "back", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.FolkGear2.GARUDA_WINGS.get())));
-        gear(mc, "wings", com.example.animalfolklore.craft.FolkGear2.HORN_SPEAR.get(), null, false);
+        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "body", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.HumbabaGear.MANTLE.get())));
+        gear(mc, "mantle", com.example.animalfolklore.craft.HumbabaGear.BOW.get(), null, false);
+        // 얼굴 부적: 돌벽 뒤의 허스크
+        STEPS.add(() -> {
+            var server = mc.getSingleplayerServer();
+            var at = mc.player.blockPosition();
+            var dir = mc.player.getDirection();
+            if (server != null) server.execute(() -> {
+                var w = server.getLevel(mc.player.level().dimension());
+                for (int s = -2; s <= 2; s++) for (int y = 0; y < 4; y++) w.setBlockAndUpdate(at.relative(dir, 5).relative(dir.getClockWise(), s).above(y), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                var h = net.minecraft.world.entity.EntityType.HUSK.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                var b = at.relative(dir, 8);
+                h.setPos(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+                h.setNoAi(true);
+                w.addFreshEntity(h);
+            });
+            mc.options.hideGui = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        for (int k = 0; k < 4; k++) STEPS.add(() -> {});
+        STEPS.add(() -> save("hearing_off"));
+        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "charm", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.HumbabaGear.CHARM.get())));
+        STEPS.add(() -> {});
+        STEPS.add(() -> save("hearing_on"));
         STEPS.add(() -> System.out.println("SHOTS done"));
     }
 

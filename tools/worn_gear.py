@@ -29,9 +29,9 @@ WORN = {
     "nurikabe": {"nurikabe_helmet": "helmet"}, "werewolf_pelt": four("werewolf_pelt"), "nure_onna_scale": {"nure_onna_scale_helmet": "helmet", "nure_onna_scale_chestplate": "chestplate"}, "wendigo_antler": {"wendigo_antler_helmet": "helmet"}, "ampaengi_shoes": {"ampaengi_odd_shoes": "boots"}, "mermaid_scale": {"mermaid_scale_leggings": "leggings"},
     "odin": {"odin_helm": "helmet", "odin_cloak": "chestplate"}, "dokkaebi_gamtu": {"dokkaebi_gamtu": "helmet"},
     # 장신구 겉옷: 장신구 칸이라 WornGear 표에는 아이템이 없고 CraftWearLayer 가 이름으로 부른다
-    "mammoth_bone_armor": {}, "crimson_white_fur_coat": {}, "amarok_claw_gloves": {}, "light_white_tiger_belt": {}, "black_wave_silk_cape": {}, "garuda_golden_wings": {},
+    "mammoth_bone_armor": {}, "humbaba_radiant_mantle": {}, "crimson_white_fur_coat": {}, "amarok_claw_gloves": {}, "light_white_tiger_belt": {}, "black_wave_silk_cape": {}, "garuda_golden_wings": {},
 }
-EXTRA = {"mammoth_bone_armor": "chestplate", "crimson_white_fur_coat": "chestplate", "amarok_claw_gloves": "gloves", "light_white_tiger_belt": "chestplate", "black_wave_silk_cape": "chestplate", "garuda_golden_wings": "chestplate",
+EXTRA = {"mammoth_bone_armor": "chestplate", "humbaba_radiant_mantle": "chestplate", "crimson_white_fur_coat": "chestplate", "amarok_claw_gloves": "gloves", "light_white_tiger_belt": "chestplate", "black_wave_silk_cape": "chestplate", "garuda_golden_wings": "chestplate",
          "shadow_cloak": "chestplate", "taowu_tusk_mask": "mask", "fungal_hat": "mask", "sapsal_armor": "chestplate", "redcap_boots": "boots", "saci_cap": "mask"}
 GROUPS = {"gloves": ("rarm", "larm"), "mask": ("helm",), "helmet": ("helm",), "chestplate": ("chest", "rarm", "larm"), "leggings": ("belt", "rgreave", "lgreave"), "boots": ("rboot", "lboot")}
 

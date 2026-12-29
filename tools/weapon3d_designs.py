@@ -363,10 +363,30 @@ def centaur_bow(stage):
         al = 12 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("dfe4ec")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("a84830"))]
     return L
 
+def cedar_forest_longbow(stage):
+    """삼나무 숲의 장궁: 결 고운 삼나무 장궁, 감아 오른 뿌리와 바늘잎, 줌통의 광휘 구슬과 금 고리 일곱."""
+    pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]; k_b = .2 + pull * .02; xat = lambda y: 8 + 2.8 - k_b * (y - 8) ** 2 / 3.4; L = []
+    for q in range(16):
+        y = -4 + q * 1.5; n = abs(y + .75 - 8); x = xat(y + .75); wd = 2.1 - n * .075
+        L += [B(x, y, 8, wd, 1.6, 1.6, ("8a4a2a", "9c5a34")[q % 2]), B(x - wd * .4, y, 8, .5, 1.6, 1.2, "c88850")]
+        if q % 2 and not 5 < q < 10: L += [B(x, y + .5, 8, wd + .5, .5, 1.9, "f0c040")]
+        if q % 3 == 0: L += [B(x + wd * .6, y + .2, 8.5, .7, 1.5, .7, "3e6a38"), B(x + wd * .9, y + .9, 7.5, .6, 1.3, .6, "5c8c48")]
+    cv = Cv(.6); cv.path([(xat(2) + 1, 2), (xat(5) - .6, 4.6), (xat(7) + 1.3, 7), (xat(9.4) - .8, 9.4), (xat(12) + 1.1, 12), (xat(14.6) - .3, 14.6)], lambda t: 1.3 - .7 * t, lambda t, o: "4c3420" if o < 0 else "6c4c2e", 1.2); L += cv.boxes()
+    top, bot = 19.6, -3.6; tx = xat(top)
+    for y, s in ((top, 1), (bot - .4, -1)): L += [B(tx, y, 8, 1.5, 1, 1.5, "f0c040"), B(tx + .7, y + s * .9, 8, .9, 1.3, .9, "fff0a0"), B(tx + 1.3, y + s * .2, 8, 1.4, 1.1, .5, "4c8044")]
+    L += [B(xat(8), 5.8, 8, 2.4, 4.4, 2.1, "5a3420"), B(xat(8) + 1.1, 6.8, 8, 1.6, 2.4, 2.4, "f0c040"), B(xat(8) + 1.5, 7.2, 8, 1.5, 1.6, 1.6, "fffbe0")]
+    st = col("f4e6b0")
+    if pull == 0: L.append(g["Box"](tx - .95, bot, 7.9, .3, top - bot + .5, .2, st))
+    else:
+        h = (top - bot) / 2; nx = tx - .8 - h * math.tan(math.radians(22.5)); ln = h / math.cos(math.radians(22.5)); X = g["Box"]
+        L += [X(nx - .15, 8, 7.9, .3, ln, .2, st, rot=-22.5, pivot=(nx, 8, 8)), X(nx - .15, 8 - ln, 7.9, .3, ln, .2, st, rot=22.5, pivot=(nx, 8, 8))]
+        al = 13 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("ffe070")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("4c8044"))]
+    return L
+
 NEW = {f.__name__: f for f in (black_shuck_dagger, curupira_mane_spear, minotaur_horn_spear, kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
        black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
 def register(gg):
     g.update(gg)
     for n, f in NEW.items(): f(); gg["WEAPONS"][n] = f      # 한 번 불러 색을 팔레트에 넣는다
-    for s in (None, 0, 1, 2): celestial_bow(s); centaur_bow(s)
+    for s in (None, 0, 1, 2): celestial_bow(s); centaur_bow(s); cedar_forest_longbow(s)
     gg["tiger_claws"]()

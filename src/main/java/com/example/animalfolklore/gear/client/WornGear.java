@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public final class WornGear {
     private WornGear() {}
 
-    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "jormungandr", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "werewolf_pelt", "nure_onna_scale", "wendigo_antler", "ampaengi_shoes", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape", "garuda_golden_wings"};
+    public static final String[] SETS = {"qilin", "azure_dragon", "black_tortoise", "vermilion", "white_tiger", "evo_guardian", "imugi_metalhide", "frozen_orichalcum", "jormungandr", "qilin_divine", "heat_scale", "bifang_flame", "ink_silk", "earth_turtle", "bristle_white_fur", "luwu_pelt", "sky_feather", "raiju_hide", "heatproof_scale", "blazing_heatproof_scale", "flowing_frost", "earth_turtle_flowing_frost", "storm_feather", "thunder_storm_feather", "bristle_fur", "luwu_bristle_fur", "dead_captain", "ghost_sailor", "nurikabe", "werewolf_pelt", "nure_onna_scale", "wendigo_antler", "ampaengi_shoes", "mermaid_scale", "odin", "dokkaebi_gamtu", "mammoth_bone_armor", "humbaba_radiant_mantle", "crimson_white_fur_coat", "amarok_claw_gloves", "light_white_tiger_belt", "black_wave_silk_cape", "garuda_golden_wings"};
     public static final Identifier[] TEXTURES = new Identifier[SETS.length];
     static {
         for (int i = 0; i < SETS.length; i++) TEXTURES[i] = AnimalFolklore.id("textures/entity/beast_armor/" + SETS[i] + ".png");
@@ -59,6 +59,7 @@ public final class WornGear {
             (Supplier<LayerDefinition>) BeastArmorModels::odin,
             (Supplier<LayerDefinition>) BeastArmorModels::dokkaebiGamtu,
             (Supplier<LayerDefinition>) BeastArmorModels::mammothBoneArmor,
+            (Supplier<LayerDefinition>) BeastArmorModels::humbabaRadiantMantle,
             (Supplier<LayerDefinition>) BeastArmorModels::crimsonWhiteFurCoat,
             (Supplier<LayerDefinition>) BeastArmorModels::amarokClawGloves,
             (Supplier<LayerDefinition>) BeastArmorModels::lightWhiteTigerBelt,
@@ -103,6 +104,7 @@ public final class WornGear {
             {"mermaid_scale_leggings"},
             {"odin_helm", "odin_cloak"},
             {"dokkaebi_gamtu"},
+            {},
             {},
             {},
             {},

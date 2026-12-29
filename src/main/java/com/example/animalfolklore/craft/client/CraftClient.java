@@ -28,7 +28,7 @@ public final class CraftClient {
             if (player != null) player.addLayer(new CraftWearLayer<>(player,
                     BeastGearClient.bake(event, "crimson_white_fur_coat"), BeastGearClient.bake(event, "mammoth_bone_armor"),
                     BeastGearClient.bake(event, "amarok_claw_gloves"), BeastGearClient.bake(event, "black_wave_silk_cape"),
-                    BeastGearClient.bake(event, "light_white_tiger_belt"), BeastGearClient.bake(event, "garuda_golden_wings")));
+                    BeastGearClient.bake(event, "light_white_tiger_belt"), BeastGearClient.bake(event, "garuda_golden_wings"), BeastGearClient.bake(event, "humbaba_radiant_mantle")));
         }
     }
 
@@ -41,7 +41,7 @@ public final class CraftClient {
     static void modify(LivingEntity e, LivingEntityRenderState s) {
         if (!(e instanceof Player p) || !(s instanceof HumanoidRenderState)) return;
         int top = Accessories.isWearing(p, "body", CraftRegistry.FUR_COAT.get()) ? 1
-                : Accessories.isWearing(p, "body", CraftRegistry.MAMMOTH_BONE_ARMOR.get()) ? 2 : 0;
+                : Accessories.isWearing(p, "body", CraftRegistry.MAMMOTH_BONE_ARMOR.get()) ? 2 : com.example.animalfolklore.craft.HumbabaGear.wearsMantle(p) ? 3 : 0;
         s.setRenderData(CraftRenderData.TOP, top);
         s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "curio", CraftRegistry.HALO.get()));
         s.setRenderData(CraftRenderData.GLOVES, p.getMainHandItem().is(com.example.animalfolklore.craft.GuardianLineRegistry.AMAROK_CLAW_GLOVES.get()));
