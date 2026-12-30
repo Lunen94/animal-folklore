@@ -73,35 +73,21 @@ public final class ImugiRegistry {
         Map<ArmorType, Integer> d = new EnumMap<>(ArmorType.class);
         d.put(ArmorType.HELMET, 4);
         d.put(ArmorType.CHESTPLATE, 9);
-        d.put(ArmorType.LEGGINGS, 8);
+        d.put(ArmorType.LEGGINGS, 7);
         d.put(ArmorType.BOOTS, 4);
         d.put(ArmorType.BODY, 12);
-        return new ArmorMaterial(60, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 4.0f, 0.1f,
+        return new ArmorMaterial(60, d, 18, SoundEvents.ARMOR_EQUIP_LEATHER, 3.75f, 0.1f,
                 TagKey.create(Registries.ITEM, AnimalFolklore.id("repairs_imugi_gear")), IMUGI_ASSET);
     }
 
-    /** 투구: 물속에서 숨 쉬고 밝게 보인다. 네 벌 모두 독 저항 (합 115%). 각반: 물속에서 빨리 헤엄친다. 장화: 물속에서 땅처럼 걷는다. */
+    /** 방어·강도는 사방신 갑주 중 가장 낮은 청룡 갑주와 같다 (24/15). 능력은 gear/ImugiSet, 독 저항은 네 벌 합 115%. */
     public static final DeferredItem<TooltipItem> IMUGI_HELMET = piece("imugi_helmet", ArmorType.HELMET);
     public static final DeferredItem<TooltipItem> IMUGI_CHESTPLATE = piece("imugi_chestplate", ArmorType.CHESTPLATE);
     public static final DeferredItem<TooltipItem> IMUGI_LEGGINGS = piece("imugi_leggings", ArmorType.LEGGINGS);
     public static final DeferredItem<TooltipItem> IMUGI_BOOTS = piece("imugi_boots", ArmorType.BOOTS);
 
     private static DeferredItem<TooltipItem> piece(String name, ArmorType type) {
-        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 2), p -> {
-            Item.Properties q = p.humanoidArmor(IMUGI_ARMOR, type).rarity(Rarity.EPIC).fireResistant();
-            if (type == ArmorType.BOOTS) {
-                EquipmentSlotGroup g = EquipmentSlotGroup.FEET;
-                var add = AttributeModifier.Operation.ADD_VALUE;
-                net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.withDefaultNamespace("armor.boots");
-                q = q.attributes(ItemAttributeModifiers.builder()
-                        .add(Attributes.ARMOR, new AttributeModifier(id, 4, add), g)
-                        .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, 4.0, add), g)
-                        .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, 0.1, add), g)
-                        .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(AnimalFolklore.id("imugi_boots_water"), 1.0, add), g)
-                        .build());
-            }
-            return q;
-        });
+        return ModItems.ITEMS.registerItem(name, p -> new TooltipItem(p, name, 1), p -> p.humanoidArmor(IMUGI_ARMOR, type).rarity(Rarity.EPIC).fireResistant());
     }
 
     public static boolean wears(LivingEntity e, EquipmentSlot slot, DeferredItem<TooltipItem> item) {
@@ -140,7 +126,6 @@ public final class ImugiRegistry {
             e.put(IMUGI.get(), ImugiEntity.createAttributes().build());
             e.put(DIVINE_DRAGON.get(), DivineDragonEntity.createAttributes().build());
         });
-        NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onHurt);
         NeoForge.EVENT_BUS.addListener(ImugiGearEvents::onEffect);
         NeoForge.EVENT_BUS.addListener(DivineBlessing::onPlayerTick);

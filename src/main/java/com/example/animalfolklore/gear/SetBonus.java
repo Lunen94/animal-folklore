@@ -34,12 +34,12 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 네 부위 세트 효과 (사용자 결정 2026-12-28). 진화 갑옷은 세트 효과가 없는 대신 부위마다 강하다.
- * 이무기·요르문간드의 세트 효과는 전부터 각자 코드에 있다.
+ * 이무기는 ImugiSet, 요르문간드의 세트 효과는 전부터 각자 코드에 있다.
  */
 public enum SetBonus {
     WEREWOLF("werewolf_pelt"), SKY_FEATHER("sky_feather"), HEAT_SCALE("heat_scale"), BRISTLE("bristle_white_fur"), INK_SILK("ink_silk"), ORICHALCUM("frozen_orichalcum"),
     RAIJU("raiju_hide"), BIFANG("bifang_flame"), LUWU("luwu_pelt"), TURTLE("earth_turtle"),
-    AZURE_DRAGON("azure_dragon_guard"), VERMILION("vermilion_guard"), WHITE_TIGER("white_tiger_guard"), BLACK_TORTOISE("black_tortoise_guard"), QILIN("qilin_guard");
+    AZURE_DRAGON("azure_dragon_guard"), VERMILION("vermilion_guard"), WHITE_TIGER("white_tiger_guard"), BLACK_TORTOISE("black_tortoise_guard"), QILIN("qilin_guard"), IMUGI("imugi");
 
     private static final float BRISTLE_BLEED = 0.15f, BRISTLE_BACK = 0.20f, BRISTLE_TRUE = 10.0f, HEAT = 0.05f, RAIJU_CHANCE = 0.20f, RAIJU_DAMAGE = 5.0f, RAIJU_POWER = 0.15f, RAIJU_CHARGE = 1.10f, LUWU_BLEED = 0.20f, ELEMENT = 0.10f, WOLF_CHANCE = 0.30f, WOLF_HEAL = 1.0f;
     private static final int RAIJU_TARGETS = 3, CHARGE_TICKS = 200;
@@ -109,7 +109,7 @@ public enum SetBonus {
 
     private static final String[] PARTS = {"_helmet", "_chestplate", "_leggings", "_boots"};
 
-    /** 만드는 갑옷 세트의 마법부여 최대 단계: 상급 엘리트 +1, 중간보스·요르문간드·이무기 +2, 사방신 +3, 기린 +5 (사용자 결정 2026-12-28: 하늘 깃털부터 +1). */
+    /** 만드는 갑옷 세트의 마법부여 최대 단계: 상급 엘리트 +1, 중간보스·요르문간드 +2, 사방신·이무기 +3, 기린 +5 (사용자 결정 2026-12-28: 하늘 깃털부터 +1). */
     public static int enchant(ItemStack s) {
         if (s.isEmpty()) return 0;
         for (String part : PARTS) {
@@ -118,11 +118,11 @@ public enum SetBonus {
                 case WEREWOLF -> 0;
                 case SKY_FEATHER, HEAT_SCALE, BRISTLE, INK_SILK, ORICHALCUM -> 1;
                 case RAIJU, BIFANG, LUWU, TURTLE -> 2;
-                case AZURE_DRAGON, VERMILION, WHITE_TIGER, BLACK_TORTOISE -> 3;
+                case AZURE_DRAGON, VERMILION, WHITE_TIGER, BLACK_TORTOISE, IMUGI -> 3;
                 case QILIN -> 5;
             };
             Identifier id = BuiltInRegistries.ITEM.getKey(s.getItem());
-            if (id.getNamespace().equals(AnimalFolklore.MODID) && (id.getPath().equals("imugi" + part) || id.getPath().equals("jormungandr" + part))) return 2;
+            if (id.getNamespace().equals(AnimalFolklore.MODID) && id.getPath().equals("jormungandr" + part)) return 2;
         }
         return 0;
     }
@@ -134,6 +134,7 @@ public enum SetBonus {
         for (String part : new String[]{"_helmet", "_chestplate", "_leggings", "_boots"}) {
             SetBonus b = piece(stack, part);
             if (b == null) continue;
+            if (b == IMUGI) out.accept(Component.translatable("tooltip.animalfolklore.set_bonus_two", Component.translatable("set_bonus_two.animalfolklore.imugi")).withStyle(ChatFormatting.GOLD));
             out.accept(Component.translatable("tooltip.animalfolklore.set_bonus", Component.translatable("set_bonus.animalfolklore." + b.prefix)).withStyle(ChatFormatting.GOLD));
             return;
         }

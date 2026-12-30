@@ -44,8 +44,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class PieceBonus {
     private static final String SKY = "sky_feather", HEAT = "heat_scale", BRISTLE = "bristle_white_fur", INK = "ink_silk",
             RAIJU = "raiju_hide", BIFANG = "bifang_flame", LUWU = "luwu_pelt", TURTLE = "earth_turtle",
-            AZURE = "azure_dragon_guard", VERMILION = "vermilion_guard", TIGER = "white_tiger_guard", TORTOISE = "black_tortoise_guard", QILIN = "qilin_guard";
-    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK, RAIJU, BIFANG, LUWU, TURTLE, AZURE, VERMILION, TIGER, TORTOISE, QILIN);
+            AZURE = "azure_dragon_guard", VERMILION = "vermilion_guard", TIGER = "white_tiger_guard", TORTOISE = "black_tortoise_guard", QILIN = "qilin_guard", IMUGI = "imugi";
+    private static final List<String> SETS = List.of(SKY, HEAT, BRISTLE, INK, RAIJU, BIFANG, LUWU, TURTLE, AZURE, VERMILION, TIGER, TORTOISE, QILIN, IMUGI);
     private static final float MORE = 1.10f, LESS = 0.90f, GUST = 0.15f, BLEED = 0.15f, RESIST = 0.20f, FLAME = 0.05f, SCORCH = 0.25f, RETURN = 0.20f, DODGE = 0.10f;
     private static final float BOLT = 0.20f, BOLT_DAMAGE = 5.0f, AURA_DAMAGE = 2.0f, FLEET = 0.35f, HUNT = 1.15f, WOUND = 0.20f, EXPOSED = 1.05f, WHOLE = 0.70f;
     private static final double AURA_RADIUS = 4.0, GUST_RADIUS = 3.0, SLOW_RADIUS = 3.0;
@@ -72,7 +72,7 @@ public final class PieceBonus {
 
     /** 내열 비늘 각반: 몸에 불이 붙어 있으면 주는 불 피해 +5%. 필방 각반: 늘 +10%, 주작 각반: +15%. */
     static float power(Player p, ElementCycle.Element e) {
-        if (e != ElementCycle.Element.FIRE) return 0.0f;
+        if (e != ElementCycle.Element.FIRE) return ImugiSet.power(p, e);
         return wears(p, EquipmentSlot.LEGS, VERMILION) ? 0.15f : wears(p, EquipmentSlot.LEGS, BIFANG) ? 0.10f : p.isOnFire() && wears(p, EquipmentSlot.LEGS, HEAT) ? FLAME : 0.0f;
     }
 
@@ -126,7 +126,7 @@ public final class PieceBonus {
 
     /** 주는 마법 피해: 라이주 투구 1.1배, 청룡 투구 1.15배, 기린 투구 1.2배. */
     static float magic(LivingEntity e) {
-        return wears(e, EquipmentSlot.HEAD, RAIJU) ? MORE : wears(e, EquipmentSlot.HEAD, AZURE) ? HUNT : qilinHelmet(e) ? 1.20f : 1.0f;
+        return ImugiSet.magic(e) * (wears(e, EquipmentSlot.HEAD, RAIJU) ? MORE : wears(e, EquipmentSlot.HEAD, AZURE) ? HUNT : qilinHelmet(e) ? 1.20f : 1.0f);
     }
 
     /** 무적 시간에 막히지 않고, 칼의 피해를 막지도 않는 덧피해. */
@@ -152,6 +152,7 @@ public final class PieceBonus {
     }
 
     public static void init() {
+        ImugiSet.init();
         NeoForge.EVENT_BUS.addListener(PieceBonus::onTick);
         NeoForge.EVENT_BUS.addListener(PieceBonus::onIncoming);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, PieceBonus::onDamage);   // 무기에 덧붙은 속성 피해까지 더한 뒤
@@ -222,7 +223,7 @@ public final class PieceBonus {
         return n;
     }
 
-    private static boolean hostile(Mob m, LivingEntity to) {
+    static boolean hostile(Mob m, LivingEntity to) {
         return m.isAlive() && m instanceof Enemy && !Allies.tamedMonster(m) && !(m instanceof NeutralMob && m.getTarget() != to);
     }
 
@@ -254,9 +255,10 @@ public final class PieceBonus {
         if (victim instanceof Player && victim.isShiftKeyDown() && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && wears(victim, EquipmentSlot.CHEST, TORTOISE)) event.setNewDamage(event.getNewDamage() * 0.70f);
         if (exposed(victim)) event.setNewDamage(event.getNewDamage() * EXPOSED);
         if (!(src.getEntity() instanceof Player p) || p == victim) return;
-        if (src.is(DamageRules.MAGIC)) event.setNewDamage(event.getNewDamage() * magic(p));
+        if (src.is(DamageRules.MAGIC)) event.setNewDamage((event.getNewDamage() + (event.getNewDamage() > 0.0f ? ImugiSet.magicFlat(p) : 0.0f)) * magic(p));
         else if (src.is(DamageTypeTags.IS_LIGHTNING) && wears(p, EquipmentSlot.HEAD, AZURE)) event.setNewDamage(event.getNewDamage() * HUNT);
         if (victim.isOnFire() && wears(p, EquipmentSlot.HEAD, VERMILION) || victim.hasEffect(ModEffects.BLEEDING) && wears(p, EquipmentSlot.HEAD, TIGER)) event.setNewDamage(event.getNewDamage() * 1.20f);
+        event.setNewDamage(event.getNewDamage() * ImugiSet.venom(p, victim));
         // 백호 신: 뛰어내리며 덮치기
         if (src.is(DamageTypes.PLAYER_ATTACK) && !p.onGround() && p.fallDistance > 0.0 && !p.isInWater() && !p.isFallFlying() && wears(p, EquipmentSlot.FEET, TIGER)) event.setNewDamage(event.getNewDamage() * 1.20f);
         if (victim.isOnFire() && wears(p, EquipmentSlot.HEAD, BIFANG) || victim.hasEffect(ModEffects.BLEEDING) && wears(p, EquipmentSlot.HEAD, LUWU)) event.setNewDamage(event.getNewDamage() * HUNT);

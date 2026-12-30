@@ -100,7 +100,7 @@ public final class DamageRules {
         set("raiju_hide", Element.WIND, 6, 2, false);
         set("luwu_pelt", Element.METAL, 6, 2, false);
         set("jormungandr", Element.WATER, 6, 2, true);
-        set("imugi", Element.WATER, 7, 3, true);
+        set("imugi", Element.WATER, 5, 5, true);   // 불·바람·쇠 +2 는 ImugiSet
         set("vermilion_guard", Element.FIRE, 10, 3, false);
         set("black_tortoise_guard", Element.WATER, 10, 3, false);
         set("azure_dragon_guard", Element.WIND, 10, 5, false);
@@ -149,6 +149,7 @@ public final class DamageRules {
         if (humbaba > 0) n += Element.GOLD.beats(attack) ? humbaba : humbaba * 0.5f;
         int wet = com.example.animalfolklore.craft.FolkGear2.water(e);   // 누레온나의 젖은 비늘
         if (wet > 0) n += Element.WATER.beats(attack) ? wet : attack == Element.WATER ? wet * 0.5f : 0.0f;
+        n += ImugiSet.ward(e, attack);
         n += SetBonus.ward(e, attack);   // 세트와 신발의 속성
         return n / 100.0f;
     }
@@ -251,6 +252,16 @@ public final class DamageRules {
         if (p == null) return !id.getNamespace().equals("minecraft") ? 0 : VANILLA_BOSSES.contains(id.getPath()) ? 20 : common;
         Grade g = MOBS.get(p);
         return (g == null ? common : g.element()) + ADJUST.getOrDefault(p, Map.of()).getOrDefault(attack, 0);
+    }
+
+    /** 중간보스급 이상인가 (다른 모드의 큰 몹은 최대 체력 400 으로 가른다). */
+    static boolean midboss(LivingEntity e) {
+        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        String p = path(id);
+        if (p == null) return VANILLA_BOSSES.contains(id.getPath()) || e.getMaxHealth() >= 400.0f;
+        if (p.equals("haetae") || p.equals("kraken") || p.equals("aspidochelone")) return true;   // 저항은 상급 엘리트와 같지만 등급은 중간보스
+        Grade g = MOBS.get(p);
+        return g != null && g.element() >= 20;
     }
 
     /** 마법 방어 (0..1): 몹은 표, 사람은 입은 방어구의 합. */
@@ -559,6 +570,7 @@ public final class DamageRules {
             return;
         }
         if (w.element() != null) out.accept(Component.translatable("tooltip.animalfolklore.element.armor." + w.element().key(), w.points(), w.points() % 2 == 0 ? String.valueOf(w.points() / 2) : w.points() / 2 + ".5").withStyle(color(w.element())));
+        if (p != null && p.startsWith("imugi_")) out.accept(Component.translatable("tooltip.animalfolklore.imugi_elements").withStyle(ChatFormatting.GRAY));
         if (w.magic() > 0) out.accept(Component.translatable("tooltip.animalfolklore.magic_defense", w.magic()).withStyle(ChatFormatting.LIGHT_PURPLE));
         if (w.poison() > 0) out.accept(Component.translatable("tooltip.animalfolklore.poison_resistance", w.poison()).withStyle(ChatFormatting.DARK_GREEN));
         GuardianArmor.tooltipEnd(stack, out);

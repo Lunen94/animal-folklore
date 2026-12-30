@@ -30,9 +30,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * 화면에는 그만큼 하트가 하늘색으로 덮인다 (client/ShellShieldHud). 바닐라의 노란 체력(흡수)과는 따로다. 겹마다 따로 차고, 이지러진 겹은 처음 깎인 때나 마지막으로 다친 때부터 정한 시간이 지나야 다시 찬다.
  */
 public final class ShellShield {
-    /** 겹: 크기와 다시 차는 데 걸리는 틱. 0 = 대지거북 네 벌, 1 = 대지거북 각반, 2 = 현무 네 벌, 3 = 현무 각반, 4 = 대지거북의 방패(어느 손이든), 5 = 기린 네 벌, 6·7·8 = 진화 투구 2·3·4단계. */
-    private static final float[] SIZE = {8.0f, 5.0f, 12.0f, 8.0f, 8.0f, 20.0f, 4.0f, 9.0f, 12.0f};
-    private static final int[] CALM = {160, 300, 160, 240, 200, 200, 200, 200, 180};
+    /** 겹: 크기와 다시 차는 데 걸리는 틱. 0 = 대지거북 네 벌, 1 = 대지거북 각반, 2 = 현무 네 벌, 3 = 현무 각반, 4 = 대지거북의 방패(어느 손이든), 5 = 기린 네 벌, 6·7·8 = 진화 투구 2·3·4단계, 9 = 이무기 하의. */
+    private static final float[] SIZE = {8.0f, 5.0f, 12.0f, 8.0f, 8.0f, 20.0f, 4.0f, 9.0f, 12.0f, 10.0f};
+    private static final int[] CALM = {160, 300, 160, 240, 200, 200, 200, 200, 180, 200};
 
     /** 서버 → 클라: 남은 보호막과 가득 찼을 때의 크기. */
     public record Show(float left, float max) implements CustomPacketPayload {
@@ -88,6 +88,7 @@ public final class ShellShield {
             case 2 -> SetBonus.of(p) == SetBonus.BLACK_TORTOISE;
             case 3 -> PieceBonus.tortoiseLegs(p);
             case 5 -> SetBonus.of(p) == SetBonus.QILIN;
+            case 9 -> ImugiSet.legs(p);
             case 6, 7, 8 -> GuardianArmor.level(p, GuardianArmor.Line.WATER) == layer - 5;
             default -> p.getOffhandItem().is(AspidoRegistry.EARTH_TURTLE_SHIELD.get()) || p.getMainHandItem().is(AspidoRegistry.EARTH_TURTLE_SHIELD.get());
         };
