@@ -316,7 +316,8 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             this.dashCooldown--;
         }
         if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.AZURE_DRAGON_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.PLATEAU
-                : level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.MIDBOSS_NEST.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.SHRINE : null, this.lair);
+                : level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.MIDBOSS_NEST.get()) ? (level.getBlockState(this.lair.offset(11, 6, 8)).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD) || level.getBlockState(this.lair.offset(-11, 6, -8)).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)
+                        ? com.example.animalfolklore.arena.ArenaDevices.Layout.SHRINE_OLD : com.example.animalfolklore.arena.ArenaDevices.Layout.SHRINE) : null, this.lair);
         if (!fighting && this.desperation.active()) this.desperation.cancel(level, this);   // 상대가 사라졌다: 잠깐 세운 피뢰침을 거둔다
         if (fighting && this.desperation.tick(level, this)) return;
         this.stateTicks++;

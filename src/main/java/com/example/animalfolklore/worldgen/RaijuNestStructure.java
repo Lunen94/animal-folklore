@@ -16,6 +16,8 @@ public class RaijuNestStructure extends Structure {
         super(settings);
     }
 
+    static final int[][] CORNERS = {{-28, -41}, {28, -41}, {-28, 34}, {28, 34}, {0, -41}, {0, 35}, {-28, 0}, {28, 0}};
+
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         int x = context.chunkPos().getMiddleBlockX();
@@ -24,9 +26,9 @@ public class RaijuNestStructure extends Structure {
         int floor = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
         if (top != floor) return Optional.empty();   // 물 위엔 안 생김
         // 마당 네 귀퉁이가 너무 들쭉날쭉하면 피한다
-        for (int[] o : new int[][]{{-12, -26}, {12, -26}, {-12, 21}, {12, 21}, {0, -20}, {0, 18}}) {
+        for (int[] o : CORNERS) {
             int h = context.chunkGenerator().getBaseHeight(x + o[0], z + o[1], Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
-            if (Math.abs(h - top) > 4) return Optional.empty();
+            if (Math.abs(h - top) > 5) return Optional.empty();
         }
         BlockPos center = new BlockPos(x, top - 1, z);
         return Optional.of(new GenerationStub(center, builder -> builder.addPiece(new RaijuNestPiece(center))));

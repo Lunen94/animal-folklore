@@ -23,24 +23,34 @@ import org.jspecify.annotations.Nullable;
  * 라이주의 뇌신 신사 (사방신 신전 밖 라이주 전용 자리): 들판의 신사.
  * 남쪽 큰 붉은 문(가미나리몬: 가운데 거대한 붉은 등롱, 좌우 칸에 뇌신·풍신 석상) → 돌길 → 둥근 난간을 두른 소용돌이 연못,
  * 그 가운데 구리 테 북 모양 돌단(둥지 돌) → 북쪽 돌다리 → 돌 기단 위의 본전. 하늘에는 검은 먹구름이 걸려 있다.
+ * 2026-12-30: 연못이 싸울 땅을 다 차지해 신사 밖으로 밀려나던 것을 고쳤다. 마당 61×80, 가운데는 평평한 소용돌이 문양 돌바닥, 둘레는 담장.
+ * 예전 크기로 이미 만들어지기 시작한 신사(big = false)는 예전 모양 그대로 이어 짓는다.
  * 둥지 돌({@link com.example.animalfolklore.block.MidbossNestBlock}, 종류 2)이 라이주를 부른다.
  */
 public class RaijuNestPiece extends StructurePiece {
     static final int HALF = 24, DRUM_R = 5, POOL_R = 9, LO = -6, HI = 30;
     static final int GATE_Z0 = 17, GATE_Z1 = 20, SHRINE_Z0 = -25, SHRINE_Z1 = -14;
 
+    /** 넓은 마당: 폭 ±BX, 북 BZ0 ~ 남 BZ1. 문은 예전보다 GATE_SHIFT 남쪽, 본전은 HALL_SHIFT 북쪽. */
+    static final int BX = 30, BZ0 = -43, BZ1 = 36, GATE_SHIFT = 14, HALL_SHIFT = 16, BLO = -10;
+    /** 피뢰침 돌기둥 (±x, ±z). ArenaDevices 의 SHRINE 배치와 같아야 한다. */
+    static final int ROD_X = 17, ROD_Z = 13;
+
     private final BlockPos center;   // 둥지 돌 아래 땅 높이
+    private final boolean big;
 
     public RaijuNestPiece(BlockPos center) {
         super(ModStructures.RAIJU_NEST_PIECE.get(), 0, new BoundingBox(
-                center.getX() - HALF, center.getY() + LO, center.getZ() - HALF - 4,
-                center.getX() + HALF, center.getY() + HI, center.getZ() + HALF));
+                center.getX() - BX - 4, center.getY() + BLO, center.getZ() + BZ0 - 1,
+                center.getX() + BX + 4, center.getY() + HI, center.getZ() + BZ1 + 1));
         this.center = center;
+        this.big = true;
     }
 
     public RaijuNestPiece(CompoundTag tag) {
         super(ModStructures.RAIJU_NEST_PIECE.get(), tag);
         this.center = new BlockPos(tag.getIntOr("CX", 0), tag.getIntOr("CY", 0), tag.getIntOr("CZ", 0));
+        this.big = tag.getBooleanOr("Big", false);
     }
 
     @Override
@@ -48,6 +58,7 @@ public class RaijuNestPiece extends StructurePiece {
         tag.putInt("CX", this.center.getX());
         tag.putInt("CY", this.center.getY());
         tag.putInt("CZ", this.center.getZ());
+        tag.putBoolean("Big", this.big);
     }
 
     @Override
@@ -59,8 +70,8 @@ public class RaijuNestPiece extends StructurePiece {
         for (int x = Math.max(chunkBox.minX(), box.minX()); x <= Math.min(chunkBox.maxX(), box.maxX()); x++) {
             for (int z = Math.max(chunkBox.minZ(), box.minZ()); z <= Math.min(chunkBox.maxZ(), box.maxZ()); z++) {
                 int dx = x - cx, dz = z - cz;
-                for (int dy = LO; dy <= HI; dy++) {
-                    BlockState s = this.blockAt(dx, dy, dz);
+                for (int dy = this.big ? BLO : LO; dy <= HI; dy++) {
+                    BlockState s = this.big ? this.bigAt(dx, dy, dz) : this.blockAt(dx, dy, dz);
                     if (s != null) level.setBlock(pos.set(x, cy + dy, z), s, 2);
                 }
             }
@@ -75,11 +86,11 @@ public class RaijuNestPiece extends StructurePiece {
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     /** 먹구름 두께 (0 이하면 없음). */
-    static double cloud(int dx, int dz) {
+    static double cloud(int dx, int dz, int reach) {
         double r = Math.sqrt(dx * dx + dz * dz);
-        if (r > 22) return 0;
+        if (r > reach) return 0;
         double n = Math.sin(dx * 0.31 + dz * 0.17) + Math.sin(dz * 0.29 - dx * 0.13) + Math.sin((dx + dz) * 0.21 + 1.3) * 0.8;
-        return (n - 0.3) * 1.6 - Math.max(0, r - 17) * 0.5;
+        return (n - 0.3) * 1.6 - Math.max(0, r - reach + 5) * 0.5;
     }
 
     /** 나무 자리: x, z, 종류(0 벚나무, 1 소나무). */
@@ -95,8 +106,8 @@ public class RaijuNestPiece extends StructurePiece {
         return null;
     }
 
-    private @Nullable BlockState trees(int dx, int dy, int dz) {
-        for (int[] t : TREES) {
+    private @Nullable BlockState trees(int[][] where, int dx, int dy, int dz) {
+        for (int[] t : where) {
             int ox = dx - t[0], oz = dz - t[1];
             if (Math.abs(ox) > 3 || Math.abs(oz) > 3) continue;
             boolean cherry = t[2] == 0;
@@ -112,12 +123,85 @@ public class RaijuNestPiece extends StructurePiece {
         return null;
     }
 
+    /** 넓은 신사의 나무와 바위: 싸울 자리를 비우고 담장 가까이에만 둔다. */
+    private static final int[][] BIG_TREES = {{-26, 30, 0}, {25, 29, 1}, {27, 17, 0}, {-27, 18, 1}, {-27, -14, 0}, {27, -16, 1}, {-25, -27, 1}, {25, -28, 0}, {-19, -38, 0}, {19, -38, 1}, {-17, 32, 1}, {16, 32, 0}};
+    private static final int[][] BIG_ROCKS = {{-24, 25, 1}, {21, 33, 0}, {-28, 11, 0}, {28, 9, 1}, {28, -22, 0}, {-22, -33, 1}};
+
+    /** 2026-12-30 넓은 신사. */
+    private @Nullable BlockState bigAt(int dx, int dy, int dz) {
+        int ax = Math.abs(dx), adz = Math.abs(dz);
+        double r = Math.sqrt(dx * dx + dz * dz);
+        if (dy >= 20) {   // 먹구름
+            double t = cloud(dx, dz, 34);
+            if (t <= 0) return null;
+            int lo = 24 - (int) Math.round(t), hi = 24 + (int) Math.round(t * 0.6);
+            if (dy < lo || dy > hi) return null;
+            return dy == lo ? Blocks.GRAY_WOOL.defaultBlockState() : Blocks.BLACK_WOOL.defaultBlockState();
+        }
+        if (ax > BX || dz < BZ0 || dz > BZ1) return null;
+        boolean rim = ax == BX || dz == BZ0 || dz == BZ1;
+        if (dy < -4) return rim ? ((dx * 3 + dz * 7 + dy) & 3) == 0 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : null;
+        // 동서 물가의 작은 연못 (담장 곁)
+        double px = ax - 25, pz = dz;
+        double pr = Math.sqrt(px * px + pz * pz * 0.5);
+        if (dy <= 0 && pr <= 3.2) {
+            if (pr > 2.4) return dy == 0 ? Blocks.POLISHED_ANDESITE.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState();
+            return dy >= -1 ? Blocks.WATER.defaultBlockState() : Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState();
+        }
+        if (dy < 0) return rim ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.DIRT.defaultBlockState();
+        boolean path = ax <= 2 && (dz > 0 ? dz < GATE_Z0 + GATE_SHIFT : dz > SHRINE_Z1 - HALL_SHIFT);
+        if (dy == 0) {
+            if (rim) return Blocks.STONE_BRICKS.defaultBlockState();
+            if (r <= 9.5) {   // 소용돌이 문양 돌바닥
+                double a = Math.atan2(dz, dx);
+                int band = Math.floorMod((int) Math.floor(a * 2 / Math.PI + r * 0.5), 4);
+                return band == 0 ? Blocks.WHITE_CONCRETE.defaultBlockState() : band == 2 ? Blocks.CYAN_TERRACOTTA.defaultBlockState() : Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState();
+            }
+            if (r <= 10.5) return Blocks.WAXED_CUT_COPPER.defaultBlockState();
+            if (r <= 12.5) return Blocks.POLISHED_ANDESITE.defaultBlockState();
+            if (path || ax <= 7 && dz >= GATE_Z0 + GATE_SHIFT && dz <= GATE_Z1 + GATE_SHIFT) return ((dx * 5 + dz * 3) & 7) == 0 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState();
+            if (Math.abs(ax - ROD_X) <= 2 && Math.abs(adz - ROD_Z) <= 2) return Blocks.STONE_BRICKS.defaultBlockState();
+            return Blocks.GRASS_BLOCK.defaultBlockState();
+        }
+        if (dx == 0 && dz == 0 && dy == 1) return ModBlocks.MIDBOSS_NEST.get().defaultBlockState().setValue(com.example.animalfolklore.block.MidbossNestBlock.KIND, 2);
+        int gz = dz - GATE_SHIFT, hz = dz + HALL_SHIFT;
+        if (ax <= 9 && gz >= GATE_Z0 - 2 && gz <= GATE_Z1 + 2) {
+            BlockState g = this.gate(ax, dx, dy, gz);
+            if (g != null) return g;
+        }
+        if (ax <= 9 && hz >= SHRINE_Z0 - 2 && hz <= SHRINE_Z1 + 2) {
+            BlockState h = this.hall(ax, dx, dy, hz);
+            if (h != null) return h;
+        }
+        if (rim && !(dz == BZ1 && ax <= 9) && dy <= 4) {   // 담장: 돌 아래단, 붉은 기둥, 기와
+            boolean post = (dz == BZ0 || dz == BZ1 ? ax : adz) % 6 == 0 || ax == BX && (dz == BZ0 || dz == BZ1) || dz == BZ1 && ax == 10;
+            if (dy == 4) return Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState();
+            if (dy == 1) return Blocks.STONE_BRICKS.defaultBlockState();
+            return post ? RED : Blocks.WHITE_TERRACOTTA.defaultBlockState();
+        }
+        BlockState tree = this.trees(BIG_TREES, dx, dy, dz);
+        if (tree != null) return tree;
+        for (int[] b : BIG_ROCKS) {
+            if (dx == b[0] && dz == b[1] && dy == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+            if (dx == b[0] + 1 && dz == b[1] && dy == 1) return Blocks.COBBLESTONE.defaultBlockState();
+            if (dx == b[0] && dz == b[1] && dy == 2 && b[2] == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+        }
+        // 돌길 옆 석등
+        if (ax == 4 && (dz == 17 || dz == 26 || dz == -17 || dz == -25) && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
+        // 피뢰침 돌기둥
+        if (ax == ROD_X && adz == ROD_Z) {
+            if (dy <= 6) return Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState();
+            if (dy == 7) return Blocks.LIGHTNING_ROD.defaultBlockState();
+        }
+        return AIR;
+    }
+
     private @Nullable BlockState blockAt(int dx, int dy, int dz) {
         int ax = Math.abs(dx);
         double r = Math.sqrt(dx * dx + dz * dz);
         // 하늘의 먹구름
         if (dy >= 20) {
-            double t = cloud(dx, dz);
+            double t = cloud(dx, dz, 22);
             if (t <= 0) return null;
             int lo = 24 - (int) Math.round(t), hi = 24 + (int) Math.round(t * 0.6);
             if (dy < lo || dy > hi) return null;
@@ -219,7 +303,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (h != null) return h;
         }
         // 벚나무와 소나무, 바위
-        BlockState tree = this.trees(dx, dy, dz);
+        BlockState tree = this.trees(TREES, dx, dy, dz);
         if (tree != null) return tree;
         for (int[] b : ROCKS) {
             if (dx == b[0] && dz == b[1] && dy == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();

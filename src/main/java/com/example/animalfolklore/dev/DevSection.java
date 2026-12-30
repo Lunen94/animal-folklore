@@ -331,7 +331,7 @@ public final class DevSection {
                         piece = new com.example.animalfolklore.worldgen.BlackTortoiseTemplePiece(at, sea, rot); r = 72; lo = at.getY() - 14; hi = at.getY() + 48;
                     }
                     case 5 -> { int t = level.getHeight(hm, x, z); at = new BlockPos(x, t - 6, z); piece = new com.example.animalfolklore.worldgen.LuwuNestPiece(at); r = 28; lo = at.getY() - 30; hi = at.getY() + 24; }
-                    case 6 -> { at = new BlockPos(x, level.getHeight(hm, x, z) - 1, z); piece = new com.example.animalfolklore.worldgen.RaijuNestPiece(at); r = 28; lo = at.getY() - 6; hi = at.getY() + 30; }
+                    case 6 -> { at = new BlockPos(x, level.getHeight(hm, x, z) - 1, z); piece = new com.example.animalfolklore.worldgen.RaijuNestPiece(at); r = 46; lo = at.getY() - 6; hi = at.getY() + 30; }
                     case 4 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.BifangNestPiece(at, 99L); r = 58; lo = at.getY() - 4; hi = at.getY() + 40; }
                     case 2 -> { at = new BlockPos(x, level.getHeight(hm, x, z), z); piece = new com.example.animalfolklore.worldgen.WhiteTigerShrinePiece(at); r = 92; lo = at.getY() - 46; hi = at.getY() + 112; }
                     default -> {
@@ -341,7 +341,26 @@ public final class DevSection {
                     }
                 }
                 build(level, piece, at);
-                if (kind == 6) raijuNest = at;
+                if (kind == 6) {
+                    raijuNest = at;
+                    // 넓힌 뒤에도 자리가 나는가: 평지 바이옴 자리에서 예전 규칙과 새 규칙을 통과한 수
+                    var gen = level.getChunkSource().getGenerator();
+                    var rs = level.getChunkSource().randomState();
+                    int land = 0, before = 0, now = 0;
+                    for (int i = 0; i < 400; i++) {
+                        int sx = (i % 20 - 10) * 768 + 8, sz = (i / 20 - 10) * 768 + 8;
+                        int t = gen.getBaseHeight(sx, sz, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                        if (t != gen.getBaseHeight(sx, sz, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, level, rs)) continue;
+                        if (!st.biomes().contains(gen.getBiomeSource().getNoiseBiome(sx >> 2, t >> 2, sz >> 2, rs.sampler()))) continue;
+                        land++;
+                        int[] worst = {0, 0};
+                        int[][][] sets = {{{-12, -26}, {12, -26}, {-12, 21}, {12, 21}, {0, -20}, {0, 18}}, {{-28, -41}, {28, -41}, {-28, 34}, {28, 34}, {0, -41}, {0, 35}, {-28, 0}, {28, 0}}};
+                        for (int k = 0; k < 2; k++) for (int[] o : sets[k]) worst[k] = Math.max(worst[k], Math.abs(t - gen.getBaseHeight(sx + o[0], sz + o[1], net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs)));
+                        if (worst[0] <= 4) before++;
+                        if (worst[1] <= 5) now++;
+                    }
+                    System.out.println("SMOKE raiju shrine sites land " + land + " old " + before + " new " + now);
+                }
                 System.out.println("SMOKE sasin " + kind + " at " + at.toShortString() + " in " + found.getSecond().getRegisteredName());
                 dumpBlocks(level, new BlockPos(x - r, lo, z - r), new BlockPos(x + r, hi, z + (kind == 0 ? 126 : r)), "sasin_" + kind);
             } catch (Exception e) {

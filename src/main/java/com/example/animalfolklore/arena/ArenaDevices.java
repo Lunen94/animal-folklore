@@ -50,7 +50,9 @@ public final class ArenaDevices {
         /** 예전의 작은 섬 둥지. */
         NEST_OLD(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(0, 3, Shape.PUDDLE), new Site(90, 3, Shape.PUDDLE), new Site(180, 3, Shape.PUDDLE), new Site(270, 3, Shape.PUDDLE)),
         /** 라이주의 뇌신 신사: 피뢰침 기둥은 이미 있다. */
-        SHRINE(Blocks.STONE_BRICKS, new Site(36.03, 13.6, Shape.ROD_PADS), new Site(143.97, 13.6, Shape.ROD_PADS), new Site(216.03, 13.6, Shape.ROD_PADS), new Site(323.97, 13.6, Shape.ROD_PADS)),
+        SHRINE(Blocks.STONE_BRICKS, new Site(37.41, 21.40, Shape.ROD_PADS), new Site(142.59, 21.40, Shape.ROD_PADS), new Site(217.41, 21.40, Shape.ROD_PADS), new Site(322.59, 21.40, Shape.ROD_PADS)),
+        /** 2026-12-30 전의 좁은 신사. */
+        SHRINE_OLD(Blocks.STONE_BRICKS, new Site(36.03, 13.6, Shape.ROD_PADS), new Site(143.97, 13.6, Shape.ROD_PADS), new Site(216.03, 13.6, Shape.ROD_PADS), new Site(323.97, 13.6, Shape.ROD_PADS)),
 
         /** 궁기의 동굴. */
         PEAK(Blocks.TUFF, new Site(45, 13, Shape.ROCK), new Site(135, 13, Shape.ROCK), new Site(225, 13, Shape.ROCK), new Site(315, 13, Shape.ROCK)),
@@ -85,6 +87,7 @@ public final class ArenaDevices {
     private final List<Built> built = new ArrayList<>();
     private boolean @Nullable [] done;
     private int tries;
+    private @Nullable ArenaDevices extra;
     private final List<BlockPos> raised = new ArrayList<>();
     /** 잠깐 솟는 장치: 바꾼 칸과 원래 블록 (끝나면 되돌린다). */
     private java.util.@Nullable LinkedHashMap<BlockPos, BlockState> undo;
@@ -315,6 +318,12 @@ public final class ArenaDevices {
 
     /** 써야 할 장치를 부른다: 발판이 초록으로 빛나고, 바위가 솟는다. 초록 원 표시를 marks 에 넣는다. */
     public void call(ServerLevel level, Mob boss, int time, List<AttackMark> marks, Kind... kinds) {
+        // 라이주가 싸움터 밖으로 나갔다: 20칸 안에 피뢰침이 없으면 지금 자리 둘레에 따로 세운다
+        if (this.layout != null && this.extra == null && boss instanceof com.example.animalfolklore.entity.RaijuEntity && java.util.Arrays.asList(kinds).contains(Kind.ROD)
+                && this.built.stream().noneMatch(b -> b.kind == Kind.ROD && b.ground.closerToCenterThan(boss.position(), 20.0))) {
+            this.extra = new ArenaDevices();
+            this.extra.call(level, boss, time, marks, kinds);
+        }
         if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.SHELTER) && boss instanceof com.example.animalfolklore.peril.HumbabaEntity) this.spring(level, boss.blockPosition(), Layout.FOREST);
         if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.ROD) && boss instanceof com.example.animalfolklore.entity.RaijuEntity) this.spring(level, boss.blockPosition(), Layout.STORM);
         for (Built b : this.built) {
@@ -351,6 +360,10 @@ public final class ArenaDevices {
 
     /** 끝났다: 빛을 끄고 바위를 가라앉힌다. */
     public void quiet(ServerLevel level) {
+        if (this.extra != null) {
+            this.extra.quiet(level);
+            this.extra = null;
+        }
         for (Built b : this.built) this.pads(level, b, p -> level.setBlock(p, level.getBlockState(p).setValue(GimmickPadBlock.GLOW, GimmickPadBlock.OFF), Block.UPDATE_CLIENTS));
         for (BlockPos g : this.raised) this.sink(level, g);
         this.raised.clear();
@@ -424,9 +437,9 @@ public final class ArenaDevices {
                 BlockState want = (p.getY() <= y ? Blocks.STONE : Blocks.AIR).defaultBlockState();
                 if (level.getBlockState(p) != want) level.setBlock(p, want, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
-            if (l == Layout.COLOSSEUM || l == Layout.SHRINE) for (Site s : l.sites) if (s.shape == Shape.ROD_PADS) {
+            if (l == Layout.COLOSSEUM || l == Layout.SHRINE || l == Layout.SHRINE_OLD) for (Site s : l.sites) if (s.shape == Shape.ROD_PADS) {
                 BlockPos r = new BlockPos(ox + (int) Math.round(Math.cos(Math.toRadians(s.angle)) * s.radius), y, oz + (int) Math.round(Math.sin(Math.toRadians(s.angle)) * s.radius));
-                int h = l == Layout.SHRINE ? 6 : 5;
+                int h = l == Layout.COLOSSEUM ? 5 : 6;
                 for (int k = 1; k <= h; k++) level.setBlock(r.above(k), Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState(), 2);
                 level.setBlock(r.above(h + 1), Blocks.LIGHTNING_ROD.defaultBlockState(), 2);
             }
@@ -486,7 +499,7 @@ public final class ArenaDevices {
     public static void selfTestReal(ServerLevel end) {
         int n = 0;
         for (Layout l : Layout.values()) {
-            if (l == Layout.NEST_OLD || l == Layout.FOREST || l == Layout.STORM) continue;
+            if (l == Layout.NEST_OLD || l == Layout.FOREST || l == Layout.STORM || l == Layout.SHRINE_OLD) continue;
             BlockPos c = new BlockPos(-600, 70, -1800 + 300 * n++);
             var piece = switch (l) {
                 case VOLCANO -> new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(c, 7L);
