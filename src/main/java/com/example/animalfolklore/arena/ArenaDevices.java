@@ -63,7 +63,9 @@ public final class ArenaDevices {
         /** 이무기의 소 물가. */
         SHORE(Blocks.MOSSY_COBBLESTONE, new Site(45, 20, Shape.TOWER), new Site(135, 20, Shape.TOWER), new Site(225, 20, Shape.TOWER), new Site(315, 20, Shape.TOWER)),
         /** 훔바바: 정해진 싸움터가 없으므로 발악 때 둘레에 솟았다가 사라진다. */
-        FOREST(Blocks.MOSSY_COBBLESTONE, new Site(20, 9, Shape.SHELTER), new Site(110, 9, Shape.SHELTER), new Site(200, 9, Shape.SHELTER), new Site(290, 9, Shape.SHELTER));
+        FOREST(Blocks.MOSSY_COBBLESTONE, new Site(20, 9, Shape.SHELTER), new Site(110, 9, Shape.SHELTER), new Site(200, 9, Shape.SHELTER), new Site(290, 9, Shape.SHELTER)),
+        /** 들판에서 만난 라이주: 발악 때 둘레에 피뢰침 기둥이 솟았다가 사라진다. */
+        STORM(Blocks.STONE_BRICKS, new Site(45, 9, Shape.ROD), new Site(135, 9, Shape.ROD), new Site(225, 9, Shape.ROD), new Site(315, 9, Shape.ROD));
 
         final BlockState stone;
         final Site[] sites;
@@ -198,7 +200,7 @@ public final class ArenaDevices {
     }
 
     private boolean clear(ServerLevel level, BlockPos p) {
-        return free(level, p) || this.layout == Layout.FOREST && level.getBlockState(p).is(net.minecraft.tags.BlockTags.LEAVES);
+        return free(level, p) || (this.layout == Layout.FOREST || this.layout == Layout.STORM) && level.getBlockState(p).is(net.minecraft.tags.BlockTags.LEAVES);
     }
 
     /** 홀 바닥의 얕은 용암은 돌로 메운다. */
@@ -313,7 +315,8 @@ public final class ArenaDevices {
 
     /** 써야 할 장치를 부른다: 발판이 초록으로 빛나고, 바위가 솟는다. 초록 원 표시를 marks 에 넣는다. */
     public void call(ServerLevel level, Mob boss, int time, List<AttackMark> marks, Kind... kinds) {
-        if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.SHELTER) && boss instanceof com.example.animalfolklore.peril.HumbabaEntity) this.spring(level, boss.blockPosition());
+        if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.SHELTER) && boss instanceof com.example.animalfolklore.peril.HumbabaEntity) this.spring(level, boss.blockPosition(), Layout.FOREST);
+        if (this.layout == null && java.util.Arrays.asList(kinds).contains(Kind.ROD) && boss instanceof com.example.animalfolklore.entity.RaijuEntity) this.spring(level, boss.blockPosition(), Layout.STORM);
         for (Built b : this.built) {
             if (!java.util.Arrays.asList(kinds).contains(b.kind)) continue;
             this.pads(level, b, p -> {
@@ -329,9 +332,9 @@ public final class ArenaDevices {
         }
     }
 
-    /** 싸움터가 없는 보스: 지금 자리 둘레에 돌 지붕을 잠깐 세운다. */
-    private void spring(ServerLevel level, BlockPos at) {
-        this.layout = Layout.FOREST;
+    /** 싸움터가 없는 보스: 지금 자리 둘레에 돌 지붕이나 피뢰침을 잠깐 세운다. */
+    private void spring(ServerLevel level, BlockPos at, Layout l) {
+        this.layout = l;
         this.anchor = at.immutable();
         this.done = new boolean[this.layout.sites.length];
         this.undo = new java.util.LinkedHashMap<>();
@@ -483,7 +486,7 @@ public final class ArenaDevices {
     public static void selfTestReal(ServerLevel end) {
         int n = 0;
         for (Layout l : Layout.values()) {
-            if (l == Layout.NEST_OLD || l == Layout.FOREST) continue;
+            if (l == Layout.NEST_OLD || l == Layout.FOREST || l == Layout.STORM) continue;
             BlockPos c = new BlockPos(-600, 70, -1800 + 300 * n++);
             var piece = switch (l) {
                 case VOLCANO -> new com.example.animalfolklore.worldgen.VermilionVolcanoPiece(c, 7L);
@@ -553,11 +556,12 @@ public final class ArenaDevices {
         } catch (Exception e) {
             System.out.println("SMOKE arena dump failed " + e);
         }
-        springTest(end, c.offset(0, 60, 0));
+        springTest(end, c.offset(0, 60, 0), Layout.FOREST);
+        springTest(end, c.offset(0, 60, 0), Layout.STORM);
     }
 
-    /** 훔바바의 돌 지붕: 솟았다가 원래대로 돌아가는가. */
-    private static void springTest(ServerLevel end, BlockPos c) {
+    /** 훔바바의 돌 지붕, 라이주의 피뢰침: 솟았다가 원래대로 돌아가는가. */
+    private static void springTest(ServerLevel end, BlockPos c, Layout l0) {
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-16, -4, -16), c.offset(16, 9, 16))) {
             BlockState s = p.getY() < c.getY() ? Blocks.DIRT.defaultBlockState() : p.getY() == c.getY() + 6 && (p.getX() + p.getZ()) % 3 == 0 ? Blocks.SPRUCE_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true) : Blocks.AIR.defaultBlockState();
             end.setBlock(p, s, 2 | 16);
@@ -569,15 +573,15 @@ public final class ArenaDevices {
         };
         List<BlockState> before = look.get();
         ArenaDevices d = new ArenaDevices();
-        d.spring(end, c);
+        d.spring(end, c, l0);
         int n = d.built.size();
         var who = net.minecraft.world.entity.EntityType.VILLAGER.create(end, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         int safe = 0;
         for (Built b : d.built) {
-            who.setPos(Vec3.atBottomCenterOf(b.ground.above()));
-            if (com.example.animalfolklore.combat.Desperation.covered(2).test(end, who, who)) safe++;
+            who.setPos(Vec3.atBottomCenterOf(l0 == Layout.STORM ? b.ground.offset(2, 1, 2) : b.ground.above()));
+            if ((l0 == Layout.STORM ? com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3) : com.example.animalfolklore.combat.Desperation.covered(2)).test(end, who, who)) safe++;
         }
         d.quiet(end);
-        System.out.println("SMOKE devices FOREST spring " + n + " safe " + safe + " restored " + before.equals(look.get()));
+        System.out.println("SMOKE devices " + l0 + " spring " + n + " safe " + safe + " restored " + before.equals(look.get()));
     }
 }

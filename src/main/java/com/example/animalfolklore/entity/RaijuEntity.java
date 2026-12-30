@@ -83,10 +83,18 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     private static final float BOLT_DAMAGE = 10.0f, WEAK = 10.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
-    /** 발악: 천둥 폭풍 — 뇌운 총공격 (체력 30%, 6초, 반칸형). 구리 피뢰침 3칸 안이면 낙뢰가 그리로 빨려 감 */
-    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.raiju.0", 0.3f, 6, com.example.animalfolklore.combat.Desperation.Kind.HALF, 32)
+    /** 발악: 천둥 폭풍 — 뇌운 총공격 (체력 30%, 8초, 반칸형). 구리 피뢰침 3칸 안이면 낙뢰가 그리로 빨려 감.
+     *  시작할 때 떨어지던 벼락을 거두고 사람들의 마비·기절을 풀어 준다 (피하러 갈 수 있게, 2026-12-30) */
+    private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.raiju.0", 0.3f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 32)
             .devices(this.devices, com.example.animalfolklore.arena.GimmickPadBlock.Kind.ROD)
             .safe(com.example.animalfolklore.combat.Desperation.nearNamed("lightning_rod", 3))
+            .onStart((l, b, left, total) -> {
+                ((RaijuEntity) b).strikes.clear();
+                for (Player p : l.getEntitiesOfClass(Player.class, b.getBoundingBox().inflate(48.0))) {
+                    p.removeEffect(com.example.animalfolklore.registry.ModEffects.PARALYSIS);
+                    p.removeEffect(com.example.animalfolklore.registry.ModEffects.STUN);
+                }
+            })
             .onTick((l, b, left, total) -> {
                 if (left % Math.max(2, left / 8) == 0) l.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.getX(), b.getY() + 10, b.getZ(), 40, 16, 1, 16, 0.2);
                 if (left % 5 == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, b.getX(), b.getY() + 12, b.getZ(), 40, 16, 1, 16, 0.0);
@@ -309,6 +317,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
         }
         if (this.lair != null) this.devices.tick(level, this, level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.AZURE_DRAGON_ALTAR.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.PLATEAU
                 : level.getBlockState(this.lair).is(com.example.animalfolklore.registry.ModBlocks.MIDBOSS_NEST.get()) ? com.example.animalfolklore.arena.ArenaDevices.Layout.SHRINE : null, this.lair);
+        if (!fighting && this.desperation.active()) this.desperation.cancel(level, this);   // 상대가 사라졌다: 잠깐 세운 피뢰침을 거둔다
         if (fighting && this.desperation.tick(level, this)) return;
         this.stateTicks++;
         switch (this.getState()) {
@@ -587,6 +596,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     public void die(DamageSource source) {
         super.die(source);
         this.bossBar.clear();
+        if (this.level() instanceof ServerLevel l) this.desperation.cancel(l, this);
         if (this.level() instanceof ServerLevel sl) com.example.animalfolklore.midboss.MidbossLair.report(sl, this.lair);
     }
 
