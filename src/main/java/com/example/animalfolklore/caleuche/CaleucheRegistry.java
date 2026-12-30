@@ -54,7 +54,8 @@ public final class CaleucheRegistry {
     public static final DeferredItem<Item> DEAD_CAPTAIN_HAT = armor("dead_captain_hat", CAPTAIN, ArmorType.HELMET, Rarity.UNCOMMON);
     public static final DeferredItem<Item> DEAD_CAPTAIN_COAT = armor("dead_captain_coat", CAPTAIN, ArmorType.CHESTPLATE, Rarity.UNCOMMON);
     public static final DeferredItem<Item> DEAD_CAPTAIN_TROUSERS = armor("dead_captain_trousers", CAPTAIN, ArmorType.LEGGINGS, Rarity.UNCOMMON);
-    public static final DeferredItem<Item> DEAD_CAPTAIN_BOOTS = armor("dead_captain_boots", CAPTAIN, ArmorType.BOOTS, Rarity.UNCOMMON);
+    public static final DeferredItem<Item> DEAD_CAPTAIN_BOOTS = ModItems.ITEMS.<Item>registerItem("dead_captain_boots",
+            p -> new com.example.animalfolklore.item.TooltipItem(p, "dead_captain_boots", 1), p -> p.humanoidArmor(CAPTAIN, ArmorType.BOOTS).rarity(Rarity.UNCOMMON).fireResistant());
     public static final DeferredItem<Item> GHOST_SAILOR_CAP = armor("ghost_sailor_cap", SAILOR, ArmorType.HELMET, Rarity.COMMON);
     public static final DeferredItem<Item> GHOST_SAILOR_SHIRT = armor("ghost_sailor_shirt", SAILOR, ArmorType.CHESTPLATE, Rarity.COMMON);
     public static final DeferredItem<Item> GHOST_SAILOR_TROUSERS = armor("ghost_sailor_trousers", SAILOR, ArmorType.LEGGINGS, Rarity.COMMON);
@@ -85,6 +86,7 @@ public final class CaleucheRegistry {
     }
 
     public static void init(IEventBus modBus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(LavaBoots::onPreTick);
         modBus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(GHOST_SAILOR.get(), GhostSailorEntity.createAttributes().build());
             e.put(DEAD_CAPTAIN.get(), DeadCaptainEntity.createAttributes().build());

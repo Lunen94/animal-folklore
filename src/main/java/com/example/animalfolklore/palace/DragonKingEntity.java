@@ -87,7 +87,7 @@ public class DragonKingEntity extends PathfinderMob {
                 .add(Attributes.ARMOR, 22.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 12.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.28)
-                .add(Attributes.ATTACK_DAMAGE, 22.0)
+                .add(Attributes.ATTACK_DAMAGE, 30.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.STEP_HEIGHT, 1.5);
@@ -259,7 +259,7 @@ public class DragonKingEntity extends PathfinderMob {
         } else {
             int roll = this.random.nextInt(this.isPhaseTwo() ? 3 : 2);
             if (roll == 2) this.startCast(level, CAST_WRATH, 30);
-            else if (roll == 0 && dist < 11) this.startCast(level, CAST_WAVE, 20);
+            else if (roll == 0 && dist < 11) this.startCast(level, CAST_WAVE, 30);
             else this.startCast(level, CAST_GEYSER, 30);
         }
     }
@@ -355,7 +355,7 @@ public class DragonKingEntity extends PathfinderMob {
                     Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
                     if (to.length() > 10.5 || to.length() < 0.01) continue;
                     if (to.normalize().dot(look) < Math.cos(Math.toRadians(40))) continue;
-                    if (e.hurtServer(level, src, 20.0f)) {
+                    if (e.hurtServer(level, src, 50.0f)) {
                         e.knockback(2.2, -to.x, -to.z);
                         e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                     }
@@ -367,7 +367,7 @@ public class DragonKingEntity extends PathfinderMob {
                     level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, g.x, g.y + 0.5, g.z, 40, 0.5, 2.0, 0.5, 0.3);
                     level.playSound(null, g.x, g.y, g.z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.HOSTILE, 2.0f, 0.8f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.6, 3.0, 1.6), this::isFoe)) {
-                        if (e.hurtServer(level, src, 18.0f)) {
+                        if (e.hurtServer(level, src, 40.0f)) {
                             e.setDeltaMovement(e.getDeltaMovement().add(0, 1.1, 0));
                             e.hurtMarked = true;
                         }
@@ -378,7 +378,7 @@ public class DragonKingEntity extends PathfinderMob {
                 for (Vec3 g : this.geysers) {
                     Cue.bolt(level, g);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.8, 3.0, 1.8), this::isFoe)) {
-                        e.hurtServer(level, this.damageSources().lightningBolt(), 24.0f);
+                        e.hurtServer(level, this.damageSources().lightningBolt(), 62.0f);
                     }
                 }
             }

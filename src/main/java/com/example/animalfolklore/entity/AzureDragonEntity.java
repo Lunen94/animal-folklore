@@ -73,7 +73,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     public static final ResourceKey<DamageType> STORM_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, com.example.animalfolklore.AnimalFolklore.id("azure_dragon_storm"));
     private static final double ORBIT_RADIUS = 30.0;
-    private static final double ORBIT_HEIGHT = 16.0;
+    private static final double ORBIT_HEIGHT = 20.0;
     /** 날아갈 목표는 그 아래 땅보다 이만큼 위로. */
     private static final double CLEARANCE = 10.0;
     private static final double ARENA = 64.0;
@@ -225,7 +225,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     }
 
     private Vec3 mouth() {
-        return this.head.getBoundingBox().getCenter().add(this.forward().scale(2.0));
+        return this.head.getBoundingBox().getCenter().add(this.forward().scale(2.0 * BossScale.AZURE));
     }
 
     /** 여의주를 쥔 오른 앞발 근처 (둘째 마디 아래). */

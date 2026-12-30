@@ -85,7 +85,7 @@ public class QilinEntity extends PathfinderMob {
     /** 신전 마당 반지름 (템플릿과 같다). */
     public static final double ARENA = 24.0;
     private static final Identifier SLOW_ID = AnimalFolklore.id("qilin_golden_slow");
-    private static final float KICK_DAMAGE = 20, DASH_DAMAGE = 22, THUNDER_AMOUNT = 18, GALE_DAMAGE = 16, SCALE_DAMAGE = 12,
+    private static final float KICK_DAMAGE = 25, DASH_DAMAGE = 35, THUNDER_AMOUNT = 55, GALE_DAMAGE = 45, SCALE_DAMAGE = 20,
             MIASMA_DAMAGE = 2, FROST_AURA = 3, FROST_TRAIL = 2;
     /** 번개·출혈 막이를 무시하는 비율. */
     public static final float PIERCE = 0.3f;
@@ -124,7 +124,7 @@ public class QilinEntity extends PathfinderMob {
                 .add(Attributes.ARMOR, 24.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 14.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
-                .add(Attributes.ATTACK_DAMAGE, 20.0)
+                .add(Attributes.ATTACK_DAMAGE, 25.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 64.0)
                 .add(Attributes.STEP_HEIGHT, 2.0);

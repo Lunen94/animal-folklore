@@ -49,6 +49,7 @@ import net.minecraft.world.BossEvent;
  */
 public class HelEntity extends NorseBoss {
     private int drain = 80, call = 120, curseWind;
+    private net.minecraft.world.phys.Vec3 curseAt = net.minecraft.world.phys.Vec3.ZERO;
     // 기본 공격 20: 약패턴 = 10, 반쪽 저주 = 큰 패턴 ×1.4
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
     /** 발악: 죽음 선고 — 산 자의 몸 반쪽 (체력 25%, 6초, 반칸형). 흰 원 안이면 무사, 하녀 강글로트를 쓰러뜨리면 취소 */
@@ -90,7 +91,11 @@ public class HelEntity extends NorseBoss {
         if (this.curseWind > 0) {   // 썩은 반쪽 손을 든다
             this.getNavigation().stop();
             level.sendParticles(ParticleTypes.SCULK_SOUL, this.getX(), this.getY() + 2, this.getZ(), 4, 0.4, 0.4, 0.4, 0.02);
-            if (--this.curseWind == 0 && this.inRange(t, 0, 16 * this.reach())) {
+            if (this.curseWind == 24) {   // 여기서 자리가 정해진다: 1.2초 안에 원 밖으로 나가면 피한다 (2026-12-30)
+                this.curseAt = t.position();
+                Cue.circle(level, this, this.curseAt, 3.0, 24, Cue.DANGER);
+            }
+            if (--this.curseWind == 0 && Math.hypot(t.getX() - this.curseAt.x, t.getZ() - this.curseAt.z) <= 3.0) {
                 this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.SCULK_SOUL, 16);
                 if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f)) {
                     t.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1), this);
@@ -101,9 +106,8 @@ public class HelEntity extends NorseBoss {
         }
         if (this.bigGate.ready(this.tickCount) && this.inRange(t, 0, 16 * this.reach())) {   // 반쪽 저주 (큰 패턴)
             this.bigGate.bigUsed(this.tickCount);
-            this.curseWind = 24;
-            Cue.circle(level, t, 2.0, 24, Cue.DARK);
-            Cue.circle(level, this, this.position(), 16.0 * this.reach(), 24, Cue.DARK);
+            this.curseWind = 34;
+            Cue.circle(level, t, 3.0, 10, Cue.DARK);
             Cue.warn(level, this, true);
             this.playSound(SoundEvents.WITHER_AMBIENT, 2.0f, 0.5f);
             return;

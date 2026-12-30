@@ -54,6 +54,8 @@ public class NidhoggEntity extends NorseBoss {
     private int breath = 100, rain = 200, dash = 160, doom = 300, rearing, dashing;
     // 기본 공격 36: 약패턴 = 18, 돌진 물기 = 큰 패턴 ×1.4, 세계수 뿌리 갉기 = ×1.3
     private static final float WEAK = 18.0f;
+    /** 세상의 종말: 반경. 예고 3.5초 안에 가운데에서도 걸어 나갈 수 있게 (2026-12-30). */
+    private static final double DOOM = 16.0;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 뿌리 방 바닥 한가운데 (제단이 알려 준다). */
@@ -161,12 +163,12 @@ public class NidhoggEntity extends NorseBoss {
             this.doom = 500;
             this.bigGate.bigUsed(this.tickCount);
             Vec3 under = new Vec3(this.getX(), t.getY(), this.getZ());
-            Cue.circle(level, this, under, 24.0 + this.getBbWidth() * 0.5, 44, Cue.DARK);
+            Cue.circle(level, this, under, DOOM, 70, Cue.DARK);
             Cue.warn(level, this, true);
-            Cue.after(level, this, 44, true, () -> {
-                Cue.impact(level, this, under, 24.0, 2.2f, Cue.DARK);
-                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && e.isAlive() && !(e instanceof NidSerpentEntity))) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.3f);
-                this.endOfTheWorld(level);
+            Cue.after(level, this, 70, true, () -> {
+                Cue.impact(level, this, under, DOOM, 2.2f, Cue.DARK);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && e.isAlive() && !(e instanceof NidSerpentEntity) && Math.hypot(e.getX() - under.x, e.getZ() - under.z) <= DOOM)) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.3f);
+                this.endOfTheWorld(level, under);
             });
             return;
         }
@@ -204,16 +206,16 @@ public class NidhoggEntity extends NorseBoss {
     }
 
     /** 세상의 종말: 둘레 24블록의 모든 생물(일곱 뱀 제외)에게 시듦 5초. */
-    private void endOfTheWorld(ServerLevel level) {
+    private void endOfTheWorld(ServerLevel level, Vec3 at) {
         for (int i = 0; i < 48; i++) {
             double a = i * Math.PI * 2 / 48;
-            for (double r = 6; r <= 24; r += 6) {
-                level.sendParticles(ParticleTypes.SOUL, this.getX() + Math.cos(a) * r, this.getY() - 2, this.getZ() + Math.sin(a) * r, 1, 0.2, 0.4, 0.2, 0.01);
+            for (double r = 6; r <= DOOM; r += 5) {
+                level.sendParticles(ParticleTypes.SOUL, at.x + Math.cos(a) * r, at.y + 0.3, at.z + Math.sin(a) * r, 1, 0.2, 0.4, 0.2, 0.01);
             }
         }
         level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1, this.getZ(), 60, 3, 2, 3, 0.05);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0), e -> e != this && !(e instanceof NidSerpentEntity))) {
-            if (e.distanceToSqr(this) <= 24 * 24) e.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0), this);
+            if (Math.hypot(e.getX() - at.x, e.getZ() - at.z) <= DOOM) e.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0), this);
         }
         this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.4f);
         for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(32.0))) {

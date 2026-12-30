@@ -549,6 +549,7 @@ public final class ArenaDevices {
             for (int i = 0; i < d.done.length; i++) out.append(' ').append(l.sites[i].shape).append(d.done[i] ? "" : "-NONE");
             for (Built b : d.built) out.append(" [").append(b.ground.subtract(anchor).toShortString()).append(']');
             System.out.println("SMOKE arena " + l + " " + d.built.size() + "/" + l.sites.length + out);
+            fitTest(end, anchor, l);
             var golem = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(end, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             golem.setPos(Vec3.atBottomCenterOf(anchor));
             d.call(end, golem, 40, new ArrayList<>(), Kind.values());
@@ -571,6 +572,25 @@ public final class ArenaDevices {
         }
         springTest(end, c.offset(0, 60, 0), Layout.FOREST);
         springTest(end, c.offset(0, 60, 0), Layout.STORM);
+    }
+
+    /** 자동 시험: 커진 사방신의 몸 상자가 싸움터 가운데와 둘레 여덟 자리에 들어가는가 (장치에 막힌 자리도 센다). */
+    private static void fitTest(ServerLevel end, BlockPos anchor, Layout l) {
+        var type = switch (l) {
+            case CAVERN -> com.example.animalfolklore.registry.ModEntities.WHITE_TIGER.get();
+            case DOME -> com.example.animalfolklore.registry.ModEntities.BLACK_TORTOISE.get();
+            case VOLCANO -> com.example.animalfolklore.registry.ModEntities.VERMILION_BIRD.get();
+            case PLATEAU -> com.example.animalfolklore.registry.ModEntities.AZURE_DRAGON.get();
+            default -> null;
+        };
+        if (type == null) return;
+        double up = l == Layout.VOLCANO ? 30 : l == Layout.PLATEAU ? 20 : 0.05, ring = l == Layout.VOLCANO ? 18 : l == Layout.PLATEAU ? 30 : l == Layout.CAVERN ? 19 : 25;
+        StringBuilder out = new StringBuilder("SMOKE fit " + l + " " + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath() + " box " + type.getWidth() + "x" + type.getHeight());
+        for (int i = -1; i < 8; i++) {
+            double a = i * Math.PI / 4, r = i < 0 ? 0 : ring;
+            out.append(i < 0 ? " center " : " ").append(end.noCollision(type.getDimensions().makeBoundingBox(anchor.getX() + 0.5 + Math.cos(a) * r, anchor.getY() + up, anchor.getZ() + 0.5 + Math.sin(a) * r)) ? "ok" : "blocked");
+        }
+        System.out.println(out);
     }
 
     /** 훔바바의 돌 지붕, 라이주의 피뢰침: 솟았다가 원래대로 돌아가는가. */

@@ -38,7 +38,7 @@ public class WhiteTigerRenderer extends MobRenderer<WhiteTigerEntity, WhiteTiger
 
     @Override
     protected AABB getBoundingBoxForCulling(WhiteTigerEntity entity) {
-        return entity.getBoundingBox().inflate(12.0 * 1.4, 4.0 * 1.4, 12.0 * 1.4);
+        return entity.getBoundingBox().inflate(16.0 * com.example.animalfolklore.entity.BossScale.TIGER, 8.0 * com.example.animalfolklore.entity.BossScale.TIGER, 16.0 * com.example.animalfolklore.entity.BossScale.TIGER);
     }
 
     /** 쓰러질 때 옆으로 넘어가지 않고 엎드린 채 흩어진다. */

@@ -62,7 +62,7 @@ public class OdinEntity extends DuelBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(2700, 23, 24, 0.3).add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 13.0);
+        return base(2700, 23, 32, 0.3).add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS, 13.0);
     }
 
     @Override
@@ -124,10 +124,10 @@ public class OdinEntity extends DuelBoss {
             float boost = (float) Math.min(1.0, this.gallop() * 2.5);   // 슬레이프니르의 기세: 최대 2배
             Vec3 from = this.position(), to = t.position().subtract(from), aim = t.getEyePosition();   // 겨눈 줄 밖으로 비키면 빗나간다
             double len = to.horizontalDistance() + 2.0;
-            Cue.line(level, this, new Vec3(from.x, t.getY(), from.z), to, len, 2.2, 14, Cue.GOLD);
-            Cue.after(level, this, 14, false, () -> {
+            Cue.line(level, this, new Vec3(from.x, t.getY(), from.z), to, len, 2.2, 24, Cue.GOLD);
+            Cue.after(level, this, 24, false, () -> {
                 this.line(level, this.getEyePosition(), aim, boost > 0.3f ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD, 20 + (int) (boost * 20));
-                if (Cue.inLine(t, from, to, len, 2.2)) t.hurtServer(level, this.damageSources().indirectMagic(this, this), 14.0f * (1.0f + boost));
+                if (Cue.inLine(t, from, to, len, 2.2)) t.hurtServer(level, this.damageSources().indirectMagic(this, this), 22.0f * (1.0f + boost));
                 this.playSound(SoundEvents.TRIDENT_THROW.value(), 2.0f, 0.7f + boost * 0.4f);
             });
         }
@@ -171,7 +171,7 @@ public class OdinEntity extends DuelBoss {
             this.charging--;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, horse.getBoundingBox().inflate(0.8), e -> e != this && e != horse && !this.chargeHit.contains(e.getUUID()))) {
                 this.chargeHit.add(e.getUUID());
-                e.hurtServer(level, this.damageSources().mobAttack(this), 16.0f);
+                e.hurtServer(level, this.damageSources().mobAttack(this), 62.0f);
                 e.knockback(2.0, horse.getX() - e.getX(), horse.getZ() - e.getZ());
                 e.setDeltaMovement(e.getDeltaMovement().add(0, 0.4, 0));
             }
@@ -195,7 +195,7 @@ public class OdinEntity extends DuelBoss {
             Vec3 to = t.position().subtract(horse.position()).multiply(1, 0, 1).normalize();
             if (fwd.dot(to) < -0.2) {   // 말 뒤에 있으면 뒷발로 찬다
                 this.kick = 60;
-                t.hurtServer(level, this.damageSources().mobAttack(horse), 18.0f);
+                t.hurtServer(level, this.damageSources().mobAttack(horse), 40.0f);
                 t.knockback(3.0, horse.getX() - t.getX(), horse.getZ() - t.getZ());
                 t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
                 level.sendParticles(ParticleTypes.EXPLOSION, t.getX(), t.getY() + 0.8, t.getZ(), 1, 0, 0, 0, 0);

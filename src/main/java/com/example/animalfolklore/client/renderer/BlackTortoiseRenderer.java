@@ -40,7 +40,7 @@ public class BlackTortoiseRenderer extends MobRenderer<BlackTortoiseEntity, Blac
 
     @Override
     protected AABB getBoundingBoxForCulling(BlackTortoiseEntity entity) {
-        return entity.getBoundingBox().inflate(12.0 * 1.4, 10.0 * 1.4, 12.0 * 1.4);
+        return entity.getBoundingBox().inflate(16.0 * com.example.animalfolklore.entity.BossScale.TORTOISE, 11.0 * com.example.animalfolklore.entity.BossScale.TORTOISE, 16.0 * com.example.animalfolklore.entity.BossScale.TORTOISE);
     }
 
     @Override

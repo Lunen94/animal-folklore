@@ -43,7 +43,7 @@ public class AzureDragonRenderer extends MobRenderer<AzureDragonEntity, AzureDra
 
     @Override
     protected AABB getBoundingBoxForCulling(AzureDragonEntity entity) {
-        return entity.getBoundingBox().inflate(24.0 * 1.4, 10.0 * 1.4, 24.0 * 1.4);
+        return entity.getBoundingBox().inflate(26.0 * com.example.animalfolklore.entity.BossScale.AZURE, 10.0 * com.example.animalfolklore.entity.BossScale.AZURE, 26.0 * com.example.animalfolklore.entity.BossScale.AZURE);
     }
 
     @Override

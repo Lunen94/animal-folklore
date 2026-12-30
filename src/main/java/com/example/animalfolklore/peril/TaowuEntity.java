@@ -194,7 +194,7 @@ public class TaowuEntity extends PerilBoss {
         if (!this.berserk && this.getHealth() < this.getMaxHealth() * 0.3f) {
             this.berserk = true;   // 난훈: 죽을 때까지 싸운다
             var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
-            if (atk != null) atk.setBaseValue(24.0);
+            if (atk != null) atk.setBaseValue(31.0);   // 24 의 1.3배
             var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
             if (sp != null) sp.setBaseValue(0.36);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.PERIL_ROAR.get(), SoundSource.HOSTILE, 3.0f, 0.5f);

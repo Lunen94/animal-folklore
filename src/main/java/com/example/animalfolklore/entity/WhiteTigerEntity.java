@@ -366,7 +366,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
 
     private Vec3 clampArena(Vec3 p) {
         Vec3 c = this.center();
-        double dx = p.x - c.x, dz = p.z - c.z, d = Math.sqrt(dx * dx + dz * dz), max = R - 5.0;
+        double dx = p.x - c.x, dz = p.z - c.z, d = Math.sqrt(dx * dx + dz * dz), max = R - 9.0;   // 몸길이 35블록이 벽에 덜 박히게
         if (d > max) {
             dx *= max / d;
             dz *= max / d;
@@ -522,6 +522,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     private void tickEmerging(ServerLevel level) {
         Vec3 c = this.center();
         this.walkTowards(c, 0.5);
+        if (this.stateTicks > 10 && (this.horizontalCollision || !level.noCollision(this))) this.setPos(c.x, c.y, c.z);   // 커진 몸이 문에 걸리면 마당 가운데로 뛰쳐나온다
         if (this.tickCount % 3 == 0) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRAVEL.defaultBlockState()),
                     this.getX(), this.getY() + 0.2, this.getZ(), 10, 2.0, 0.1, 2.0, 0.1);
@@ -622,7 +623,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         LivingEntity target = this.getTarget();
         int t = this.stateTicks;
         if (t == 1 && target != null) {
-            Cue.circle(level, target, 5.5 * BossScale.TIGER_REACH, POUNCE_CROUCH, Cue.METAL);
+            Cue.circle(level, target, BossScale.TIGER_POUNCE, POUNCE_CROUCH, Cue.METAL);
             Cue.warn(level, this, true);
         }
         if (t < POUNCE_CROUCH) {
@@ -643,12 +644,12 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
             Vec3 land = this.clampArena(target.position());
             Vec3 d = land.subtract(this.position());
             double horiz = Math.sqrt(d.x * d.x + d.z * d.z);
-            double time = Mth.clamp(horiz / 1.1, 12.0, 26.0);
+            double time = Mth.clamp(horiz / 1.1, 24.0, 32.0)   /* 떨어질 자리가 정해지고 1.2초 넘게 */;
             this.leap = new Vec3(d.x / time, 0.04 * time + d.y / time, d.z / time);
             this.setDeltaMovement(this.leap);
             this.airborne = true;
             Vec3 ahead = new Vec3(d.x, 0.0, d.z).normalize().scale(3.0 * BossScale.TIGER_REACH);
-            Cue.circle(level, this, land.add(ahead), 5.5 * BossScale.TIGER_REACH, (int) time + 2, Cue.METAL);
+            Cue.circle(level, this, land.add(ahead), BossScale.TIGER_POUNCE, (int) time + 2, Cue.METAL);
             this.playSound(com.example.animalfolklore.registry.ModSounds.WHITE_TIGER_SNARL.get(), 4.0f, 0.9f);
         }
         Vec3 motion = this.getDeltaMovement();
@@ -657,7 +658,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         this.move(MoverType.SELF, motion);
         if ((this.onGround() && t > POUNCE_CROUCH + 3) || t > POUNCE_CROUCH + 40) {
             this.airborne = false;
-            this.impact(level, this.position().add(this.forward().scale(3.0 * BossScale.TIGER_REACH)), 5.5 * BossScale.TIGER_REACH, POUNCE_DAMAGE);
+            this.impact(level, this.position().add(this.forward().scale(3.0 * BossScale.TIGER_REACH)), BossScale.TIGER_POUNCE, POUNCE_DAMAGE);
             this.endAttack(40);
         }
     }

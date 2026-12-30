@@ -84,6 +84,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final float SNAKE_DAMAGE = 12.0f;
     private static final float BITE_DAMAGE = 31.2f;
     private static final float CHARGE_DAMAGE = 36.0f;
+    private static final int CHARGE_WIND = 44;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 얼음 감옥 — 북쪽의 겨울 (체력 60%, 8초, 반칸형). 불·용암 3칸 안이나 높은 곳(6칸 위) */
@@ -1091,24 +1092,24 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
     }
 
-    /** 돌진: 0.75초 겨눈 뒤 물살을 가르며 들이받는다. */
+    /** 돌진: 2.2초 겨눈 뒤(앞의 1.2초만 상대를 따라 돌고, 그 뒤로는 방향이 정해진다) 물살을 가르며 들이받는다. */
     private void tickCharge(ServerLevel level) {
         LivingEntity target = this.getTarget();
         int t = this.stateTicks;
         if (t == 1) {
-            Cue.line(level, this, this.getY(), 32.0, this.getBbWidth() + 2.0, 20, 0, Cue.DANGER);
+            Cue.line(level, this, this.getY(), 32.0, this.getBbWidth() + 2.0, CHARGE_WIND, 0, Cue.DANGER);
             Cue.warn(level, this, true);
         }
-        if (t < 20) {
+        if (t < CHARGE_WIND) {
             this.hold();
-            if (target != null) {
+            if (target != null && t <= CHARGE_WIND - 20) {
                 this.faceTowards(target.position(), 0.2f);
                 this.aim = target.position().add(0.0, 1.0, 0.0).subtract(this.position()).normalize();
             }
             level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 2.0, this.getZ(), 10, 3.0, 2.0, 3.0, 0.1);
             return;
         }
-        if (t == 20) {
+        if (t == CHARGE_WIND) {
             this.playSound(SoundEvents.RAVAGER_ROAR, 5.0f, 0.5f);
         }
         Vec3 motion = this.aim.scale(1.1);
@@ -1123,7 +1124,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         Vec3 c = this.center();
         double fromCenter = Math.sqrt(Math.pow(this.getX() - c.x, 2) + Math.pow(this.getZ() - c.z, 2));
-        if (t > 50 || this.horizontalCollision || this.verticalCollision || fromCenter > R - 7) {
+        if (t > CHARGE_WIND + 30 || this.horizontalCollision || this.verticalCollision || fromCenter > R - 7) {
             this.setDeltaMovement(Vec3.ZERO);
             this.endAttack(50);
         }

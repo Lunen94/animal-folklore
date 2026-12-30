@@ -55,8 +55,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final EntityDataAccessor<Boolean> DATA_PERCHED =
             SynchedEntityData.defineId(VermilionBirdEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private static final double ORBIT_RADIUS = 28.0;
-    private static final double ORBIT_HEIGHT = 22.0;
+    private static final double ORBIT_RADIUS = 18.0;   // 커진 날개(폭 46)가 분화구 벽에 박히지 않게 안쪽으로 좁히고 위로 올렸다. 가운데에서 잰 거리는 그대로 35
+    private static final double ORBIT_HEIGHT = 30.0;
     private static final double ARENA = 80.0;          // 이 범위의 플레이어와 싸운다
     // 기본 공격 30: 약패턴 = 15 (숨결은 0.5초마다 7.5), 급강하 = 큰 패턴 ×1.5, 불비 = 큰 패턴 ×1.3
     private static final float BREATH_DAMAGE = 7.5f;
@@ -448,7 +448,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     }
 
     private void tickCircling(ServerLevel level) {
-        this.orbitAngle += this.phaseTwo ? 0.022 : 0.016;
+        this.orbitAngle += this.phaseTwo ? 0.034 : 0.025;
         double bob = Math.sin(this.tickCount * 0.03) * 4.0;
         Vec3 orbit = this.homeCenter().add(Math.cos(this.orbitAngle) * ORBIT_RADIUS, ORBIT_HEIGHT + bob, Math.sin(this.orbitAngle) * ORBIT_RADIUS);
         this.flyTowards(orbit, this.phaseTwo ? 1.3 : 1.0);
@@ -493,7 +493,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             }
             return; // 숨을 들이켠다 (예고)
         }
-        Vec3 mouth = this.position().add(0.0, 2.0, 0.0).add(Vec3.directionFromRotation(0.0f, this.getYRot()).scale(4.0));
+        Vec3 mouth = this.position().add(0.0, 2.0 * BossScale.VERMILION, 0.0).add(Vec3.directionFromRotation(0.0f, this.getYRot()).scale(4.0 * BossScale.VERMILION));
         Vec3 to = target.getEyePosition();
         Vec3 step = to.subtract(mouth);
         int points = (int) (step.length() * 2);

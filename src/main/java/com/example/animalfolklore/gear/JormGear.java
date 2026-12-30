@@ -9,14 +9,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -90,7 +88,9 @@ public final class JormGear {
             p -> p.sword(SURTR_TOOL, 5.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
 
     private static final ResourceKey<DamageType> LAEVATEINN_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("laevateinn_fire"));
-    private static final float FIRE = 4.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.8f;
+    private static final float FIRE = 4.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.3f, WITHER_RESIST = 0.5f;
+    /** 바닐라가 용암에서 한 틱에 미는 힘(0.02)과 같다: 합쳐서 두 배. */
+    private static final float LAVA_PUSH = 0.02f;
     private static final int VENOM_TICKS = 200;
     /** 이번에 휘두른 힘이 얼마나 찼는지. */
     private static final Map<UUID, Float> CHARGE = new HashMap<>();
@@ -103,42 +103,25 @@ public final class JormGear {
         return wears(e, EquipmentSlot.HEAD, HELMET) && wears(e, EquipmentSlot.CHEST, CHESTPLATE) && wears(e, EquipmentSlot.LEGS, LEGGINGS) && wears(e, EquipmentSlot.FEET, BOOTS);
     }
 
-    /** 신발: 용암 위를 걷는다 (웅크리면 가라앉는다). 움직임은 클라이언트가 정하므로 양쪽에서 똑같이 한다. */
+    /** 신발: 용암 속에서 두 배로 빨리 움직인다. 움직임은 클라이언트가 정하므로 양쪽에서 똑같이 한다. */
     public static void onPreTick(PlayerTickEvent.Pre event) {
         Player p = event.getEntity();
-        if (p.isSpectator() || p.isPassenger() || p.isShiftKeyDown() || p.getAbilities().flying || !wears(p, EquipmentSlot.FEET, BOOTS)) return;
-        Vec3 v = p.getDeltaMovement();
-        if (v.y > 0.05) return;
-        BlockPos feet = BlockPos.containing(p.getX(), p.getY() + 0.01, p.getZ());
-        if (p.level().getFluidState(feet).is(FluidTags.LAVA)) {   // 잠겨 있으면 떠오른다
-            p.setDeltaMovement(v.x, 0.2, v.z);
-            p.resetFallDistance();
-            return;
-        }
-        double top = Math.floor(p.getY() - 0.05) + 1.0;
-        BlockPos under = BlockPos.containing(p.getX(), p.getY() - 0.05, p.getZ());
-        if (!p.level().getFluidState(under).is(FluidTags.LAVA) || p.getY() - top > 0.05) return;
-        p.setPos(p.getX(), top, p.getZ());
-        p.setDeltaMovement(v.x, 0.0, v.z);
-        p.setOnGround(true);
-        p.resetFallDistance();
-        if (p.level() instanceof ServerLevel level && p.tickCount % 5 == 0 && v.x * v.x + v.z * v.z > 0.001) {
-            level.sendParticles(ParticleTypes.LAVA, p.getX(), p.getY() + 0.1, p.getZ(), 1, 0.2, 0.0, 0.2, 0.0);
-        }
+        if (p.isSpectator() || p.isPassenger() || p.getAbilities().flying || !p.isInLava() || !wears(p, EquipmentSlot.FEET, BOOTS)) return;
+        p.moveRelative(LAVA_PUSH, new Vec3(p.xxa, 0.0, p.zza));
     }
 
-    /** 각반: 신속 I. */
+    /** 각반: 이동 속도 +12%. */
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
-        if (p.level().isClientSide() || p.tickCount % 20 != 0 || !wears(p, EquipmentSlot.LEGS, LEGGINGS)) return;
-        p.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 0, true, false, true));
+        if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel)) return;
+        SetBonus.set(p, "jorm_legs", net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, wears(p, EquipmentSlot.LEGS, LEGGINGS) ? 0.12 : 0.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
-    /** 투구: 시듦에 걸리지 않는다. */
+    /** 투구: 시듦을 50%로 버틴다. */
     public static void onEffect(MobEffectEvent.Applicable event) {
         MobEffectInstance in = event.getEffectInstance();
         if (in == null || event.getEntity().level().isClientSide()) return;
-        if (in.getEffect().is(MobEffects.WITHER) && wears(event.getEntity(), EquipmentSlot.HEAD, HELMET)) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        if (in.getEffect().is(MobEffects.WITHER) && wears(event.getEntity(), EquipmentSlot.HEAD, HELMET) && event.getEntity().getRandom().nextFloat() < WITHER_RESIST) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
 
     /** 네 벌: 용암과 그 불에 다치지 않는다. */
@@ -156,7 +139,7 @@ public final class JormGear {
         LivingEntity victim = event.getEntity();
         DamageSource src = event.getSource();
         if (event.getNewDamage() <= 0.0f || !(victim.level() instanceof ServerLevel level) || !(src.getEntity() instanceof LivingEntity by) || by == victim) return;
-        // 갑옷: 공격받으면 80% 확률로 상대에게 독 II 10초
+        // 갑옷: 공격받으면 30% 확률로 상대에게 독 II 10초
         if (victim.isAlive() && wears(victim, EquipmentSlot.CHEST, CHESTPLATE) && victim.getRandom().nextFloat() < VENOM_CHANCE) {
             by.addEffect(new MobEffectInstance(MobEffects.POISON, VENOM_TICKS, 1), victim);
         }
@@ -167,6 +150,52 @@ public final class JormGear {
         victim.igniteForSeconds(2.0f);
         victim.hurtServer(level, DamageRules.source(level, LAEVATEINN_FIRE, by, by), (FIRE + (by.hasEffect(LAEVATEINN_BLAZE) ? BLAZE_FIRE : 0.0f)) * charge);
         level.sendParticles(ParticleTypes.FLAME, victim.getX(), victim.getY(0.6), victim.getZ(), 10, 0.3, 0.3, 0.3, 0.03);
+    }
+
+    /** 자동 시험: 시듦 저항, 맞았을 때 독, 각반 속도, 용암 속 신발. */
+    public static void selfTest(ServerLevel level) {
+        Player p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        int age = p.tickCount;
+        p.setPos(40.5, 210, 40.5);
+        SetBonus.dress(p, null);
+        p.tickCount = 10;
+        onPlayerTick(new PlayerTickEvent.Post(p));
+        double walk = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        SetBonus.dress(p, "jormungandr");
+        onPlayerTick(new PlayerTickEvent.Post(p));
+        double fast = p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        var husk = net.minecraft.world.entity.EntityType.PIGLIN_BRUTE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        husk.setPos(41.5, 210, 40.5);
+        int withered = 0, venom = 0;
+        for (int i = 0; i < 1000; i++) {
+            var e = new MobEffectEvent.Applicable(p, new MobEffectInstance(MobEffects.WITHER, 40, 0), null);
+            onEffect(e);
+            if (e.getResult() != MobEffectEvent.Applicable.Result.DO_NOT_APPLY) withered++;
+            husk.removeAllEffects();
+            onDamaged(new LivingDamageEvent.Post(p, new net.neoforged.neoforge.common.damagesource.DamageContainer(level.damageSources().mobAttack(husk), 5.0f)));
+            if (husk.hasEffect(MobEffects.POISON)) venom++;
+        }
+        net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(40, 160, 40);
+        var was = level.getBlockState(at);
+        level.setBlock(at, net.minecraft.world.level.block.Blocks.LAVA.defaultBlockState(), 2 | 16);
+        p.setPos(40.5, 160.2, 40.5);
+        p.baseTick();
+        p.setDeltaMovement(Vec3.ZERO);
+        p.zza = 1.0f;
+        onPreTick(new PlayerTickEvent.Pre(p));
+        double push = p.getDeltaMovement().horizontalDistance();
+        boolean lava = p.isInLava();
+        p.zza = 0.0f;
+        p.setDeltaMovement(Vec3.ZERO);
+        level.setBlock(at, was, 2 | 16);
+        p.setPos(40.5, 210, 40.5);
+        p.baseTick();
+        p.clearFire();
+        p.setHealth(p.getMaxHealth());
+        SetBonus.dress(p, null);
+        onPlayerTick(new PlayerTickEvent.Post(p));
+        p.tickCount = age;
+        System.out.println(String.format("SMOKE jorm wither %d/1000 venom %d/1000 speed x%.2f lava %s push %.3f", withered, venom, fast / walk, lava, push));
     }
 
     public static List<DeferredItem<? extends Item>> tabItems() {

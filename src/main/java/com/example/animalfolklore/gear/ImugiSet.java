@@ -35,7 +35,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * 이무기 가죽 갑옷 (사용자 결정 2026-12-30).
  * <ul>
  *   <li>부위마다 물 속성 +5, 불·바람·쇠 속성 +2, 마법 방어 +5%, 마법부여 최대 단계 +3</li>
- *   <li>투구: 중독된 적에게 주는 피해 +20%, 숨이 줄어드는 속도 -40%</li>
+ *   <li>투구: 중독된 적에게 주는 피해 +20%, 숨이 줄어드는 속도 -40%, 물속이 밝게 보인다</li>
  *   <li>상의: 투사체에 맞으면 20%로 쏜 적을 내 앞으로 끌어온다(상급 엘리트까지), 근접으로 맞으면 20%로 속박 3초</li>
  *   <li>하의: 이동 속도 +10%, 10초 동안 다치지 않으면 보호막 다섯 칸(10), 마법 공격력 +1</li>
  *   <li>신발: 세 칸 넘게 떨어져 땅에 닿으면 꼬리 치기, 낙하 피해 -10%, 물속 이동 속도 +15%</li>
@@ -108,6 +108,7 @@ public final class ImugiSet {
         Player p = event.getEntity();
         if (p.tickCount % 10 != 0 || !(p.level() instanceof ServerLevel)) return;
         SetBonus.set(p, "imugi_head", Attributes.OXYGEN_BONUS, head(p) ? 1.0 / 0.6 - 1.0 : 0.0, Operation.ADD_VALUE);   // 숨이 줄 확률 1/(1+보너스) = 0.6
+        if (head(p) && p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
         SetBonus.set(p, "imugi_legs", Attributes.MOVEMENT_SPEED, legs(p) ? 0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         SetBonus.set(p, "imugi_swim", NeoForgeMod.SWIM_SPEED, feet(p) ? 0.15 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);
         SetBonus.set(p, "imugi_fall", Attributes.FALL_DAMAGE_MULTIPLIER, feet(p) ? -0.10 : 0.0, Operation.ADD_MULTIPLIED_TOTAL);

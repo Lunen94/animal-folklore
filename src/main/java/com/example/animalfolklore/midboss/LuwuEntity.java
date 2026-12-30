@@ -332,13 +332,13 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
                     Cue.warn(level, this, true);
                 }
                 if (this.stateTicks == 22) this.kunlunRoar(level);
-                if (this.stateTicks >= 30) this.setState(POUNCE_WIND);   // 굳은 상대에게 곧장 덮치기
+                if (this.stateTicks >= 52) this.setState(POUNCE_WIND);   // 굳은 상대가 풀려난 뒤에 덮친다: 보고 피할 수 있게 (2026-12-30)
             }
             default -> this.setState(PROWL);
         }
     }
 
-    /** 곤륜의 포효: 16블록 안 상대 2초 기절 + 어둠 4초. */
+    /** 곤륜의 포효: 16블록 안 상대 1.5초 기절 + 어둠 4초. */
     private void kunlunRoar(ServerLevel level) {
         this.playSound(ModSounds.WHITE_TIGER_ROAR.get(), 4.0f, 0.6f);
         for (int i = 0; i < 16; i++) {
@@ -348,7 +348,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
             }
         }
         for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0 * this.reach()), p -> !p.isCreative() && !p.isSpectator() && p.distanceTo(this) < 16.0 * this.reach())) {
-            p.addEffect(new MobEffectInstance(com.example.animalfolklore.registry.ModEffects.STUN, 40, 0), this);
+            p.addEffect(new MobEffectInstance(com.example.animalfolklore.registry.ModEffects.STUN, 30, 0), this);
             p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
         }
     }

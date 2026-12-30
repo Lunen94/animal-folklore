@@ -45,7 +45,7 @@ public class VermilionBirdRenderer extends MobRenderer<VermilionBirdEntity, Verm
     /** 몸(히트박스)보다 훨씬 큰 날개와 꼬리가 화면 가장자리에서 잘리지 않도록 넓게 잡는다. */
     @Override
     protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(VermilionBirdEntity entity) {
-        return entity.getBoundingBox().inflate(16.0 * 1.4, 8.0 * 1.4, 16.0 * 1.4);
+        return entity.getBoundingBox().inflate(17.0 * com.example.animalfolklore.entity.BossScale.VERMILION, 9.0 * com.example.animalfolklore.entity.BossScale.VERMILION, 17.0 * com.example.animalfolklore.entity.BossScale.VERMILION);
     }
 
     @Override
