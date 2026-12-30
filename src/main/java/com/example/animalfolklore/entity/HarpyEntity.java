@@ -128,7 +128,7 @@ public class HarpyEntity extends Monster {
             case WANDER -> this.tickWander(level);
             case CIRCLE -> {
                 this.orbitAngle += 0.06f;
-                Vec3 orbit = target.position().add(Mth.cos(this.orbitAngle) * 8.0, 6.0, Mth.sin(this.orbitAngle) * 8.0);
+                Vec3 orbit = com.example.animalfolklore.combat.Patterns.flyBase(this, target).add(Mth.cos(this.orbitAngle) * 8.0, 6.0, Mth.sin(this.orbitAngle) * 8.0);
                 this.flyTowards(orbit, 0.55);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
                 // 깃털 공격 (약패턴 2초): 깃털 하나를 날려 3

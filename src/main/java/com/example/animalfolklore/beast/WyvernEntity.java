@@ -323,7 +323,7 @@ public class WyvernEntity extends Monster {
             switch (this.phase) {
                 case CIRCLE -> {
                     this.angle += 0.045f;
-                    Vec3 c = t.position().add(Mth.cos(this.angle) * 10.0, 9.0, Mth.sin(this.angle) * 10.0);
+                    Vec3 c = com.example.animalfolklore.combat.Patterns.flyBase(me, t).add(Mth.cos(this.angle) * 10.0, 9.0, Mth.sin(this.angle) * 10.0);
                     me.getMoveControl().setWantedPosition(c.x, c.y, c.z, 1.0);
                     if (--this.spitTimer <= 0) {
                         this.spitTimer = 70;

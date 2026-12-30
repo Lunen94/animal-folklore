@@ -242,7 +242,7 @@ public class LokiEntity extends NorseBoss implements EliteVisual {
             return;
         }
         if (this.act <= -16) this.act = 40;
-        Vec3 goal = t.position().add(Math.sin(this.tickCount * 0.08) * 6, 5, Math.cos(this.tickCount * 0.08) * 6);
+        Vec3 goal = com.example.animalfolklore.combat.Patterns.flyBase(this, t).add(Math.sin(this.tickCount * 0.08) * 6, 5, Math.cos(this.tickCount * 0.08) * 6);
         Vec3 to = goal.subtract(this.position());
         this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(to.normalize().scale(Math.min(0.5, to.length() * 0.1))));
         if (this.tickCount % 4 == 0) level.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 1, 0.1, 0.1, 0.1, 0);

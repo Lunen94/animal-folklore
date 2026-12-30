@@ -252,7 +252,7 @@ public class GarudaEntity extends PerilBoss {
                 return;
             }
             this.angle += 0.06f;
-            Vec3 c = t.position().add(Mth.cos(this.angle) * 6.0, 7.0, Mth.sin(this.angle) * 6.0);
+            Vec3 c = com.example.animalfolklore.combat.Patterns.flyBase(me, t).add(Mth.cos(this.angle) * 6.0, 7.0, Mth.sin(this.angle) * 6.0);
             me.getMoveControl().setWantedPosition(c.x, c.y, c.z, 1.0);
             if (--this.timer <= 0) {
                 this.diving = true;

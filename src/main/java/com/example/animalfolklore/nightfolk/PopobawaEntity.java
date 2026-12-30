@@ -173,7 +173,7 @@ public class PopobawaEntity extends Monster {
                 return;
             }
             this.angle += 0.08f;
-            Vec3 c = t.position().add(Mth.cos(this.angle) * 5.0, 5.5, Mth.sin(this.angle) * 5.0);
+            Vec3 c = com.example.animalfolklore.combat.Patterns.flyBase(me, t).add(Mth.cos(this.angle) * 5.0, 5.5, Mth.sin(this.angle) * 5.0);
             me.getMoveControl().setWantedPosition(c.x, c.y, c.z, 1.0);
             if (--this.timer <= 0) {
                 this.diving = true;

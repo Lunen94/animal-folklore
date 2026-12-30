@@ -238,7 +238,7 @@ public class RocEntity extends Monster {
                 return;
             }
             this.angle += 0.025f;
-            Vec3 c = t.position().add(Mth.cos(this.angle) * 10.0, 14.0, Mth.sin(this.angle) * 10.0);
+            Vec3 c = com.example.animalfolklore.combat.Patterns.flyBase(me, t).add(Mth.cos(this.angle) * 10.0, 14.0, Mth.sin(this.angle) * 10.0);
             me.getMoveControl().setWantedPosition(c.x, c.y, c.z, 1.0);
             if (--this.rockTimer <= 0) {
                 this.rockTimer = 140;

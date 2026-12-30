@@ -145,7 +145,7 @@ public class NidhoggEntity extends NorseBoss {
         }
         if (Cue.busy(this)) return;   // 기술을 준비하는 중 (제자리에 떠 있는다)
         this.getLookControl().setLookAt(t, 20, 20);
-        Vec3 goal = t.position().add(Math.sin(this.tickCount * 0.03) * 8, 6, Math.cos(this.tickCount * 0.03) * 8);
+        Vec3 goal = com.example.animalfolklore.combat.Patterns.flyBase(this, t).add(Math.sin(this.tickCount * 0.03) * 8, 6, Math.cos(this.tickCount * 0.03) * 8);
         Vec3 to = goal.subtract(this.position());
         if (to.lengthSqr() > 1) this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(to.normalize().scale(0.35 * 0.4)));
         this.setYRot((float) (Math.atan2(to.z, to.x) * (180 / Math.PI)) - 90.0f);

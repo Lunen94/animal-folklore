@@ -79,6 +79,7 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
     private static final Identifier DRAGON_SWIM = com.example.animalfolklore.AnimalFolklore.id("utturi_dragon_swim");
     /** 순간이동 거리: 싸우지 않을 때 24블록, 싸우는 중이면 48블록 넘게 주인과 떨어져야 주인 곁으로 간다. */
     private static final double TELEPORT_IDLE = 24.0, TELEPORT_COMBAT = 48.0;
+    private static final double MAX_ABOVE_OWNER = 24.0;
     private Goal follow;
     private boolean dragonApplied;
 
@@ -308,6 +309,8 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         } else if (!this.level().getBlockState(this.blockPosition().below(2)).isAir() || this.isInWater()) {
             want = new Vec3(0.0, -0.15, 0.0);   // 땅 가까이: 천천히 내려앉기
         }
+        LivingEntity owner = this.getOwner();   // 주인보다 24칸 넘게 위로는 더 오르지 않는다 (나는 적을 하늘 끝까지 쫓지 않게)
+        if (want.y > 0 && owner != null && !com.example.animalfolklore.combat.Patterns.uncapped && this.getY() > owner.getY() + MAX_ABOVE_OWNER) want = want.multiply(1, 0, 1);
         Vec3 v = this.getDeltaMovement().lerp(want, 0.4);
         this.setDeltaMovement(v);
         this.move(net.minecraft.world.entity.MoverType.SELF, v);
@@ -419,6 +422,14 @@ public class UtturiEntity extends TamableAnimal implements EliteVisual {
         this.follow = this.makeFollow();
         this.goalSelector.addGoal(5, this.follow);
         this.refreshDimensions();
+    }
+
+    /** 시험용: 바로 용마 우투리로 만든다. */
+    void dragonForTest() {
+        this.applyFull();
+        this.entityData.set(DATA_DRAGON, true);
+        this.applyDragon();
+        this.setHealth(this.getMaxHealth());
     }
 
     private int bowCd = 60;

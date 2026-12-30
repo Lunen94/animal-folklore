@@ -252,7 +252,7 @@ public class NueEntity extends Monster {
                 return;
             }
             this.angle += 0.05f;
-            Vec3 c = t.position().add(Mth.cos(this.angle) * 4.0, 6.5, Mth.sin(this.angle) * 4.0);
+            Vec3 c = com.example.animalfolklore.combat.Patterns.flyBase(me, t).add(Mth.cos(this.angle) * 4.0, 6.5, Mth.sin(this.angle) * 4.0);
             me.getMoveControl().setWantedPosition(c.x, c.y, c.z, 0.9);
         }
     }

@@ -29,6 +29,23 @@ public final class Patterns {
         return base(m) * mult;
     }
 
+    /** 시험용: 켜면 높이 제한을 끈다 (예전 동작과 비교). */
+    public static boolean uncapped;
+
+    /**
+     * 나는 몹이 상대 위를 맴돌 때 높이를 재는 기준 자리. 상대가 플레이어면 그 자리 그대로.
+     * 나는 동료(용마 우투리 등)면 사람이 선 높이(또는 땅) + 3칸까지만 친다: 서로 위로 따라 올라가며 하늘 끝까지 가던 것을 막는다 (2026-12-30).
+     */
+    public static net.minecraft.world.phys.Vec3 flyBase(Mob self, LivingEntity t) {
+        net.minecraft.world.phys.Vec3 p = t.position();
+        if (uncapped || t instanceof net.minecraft.world.entity.player.Player) return p;
+        int ground = t.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, t.getBlockX(), t.getBlockZ());
+        var player = t.level().getNearestPlayer(self, 96.0);   // 관전자는 빼고 찾는다
+        if (player == null && ground <= t.level().getMinY()) return p;   // 허공 위
+        double floor = player == null ? ground : Math.max(player.getY(), ground);
+        return new net.minecraft.world.phys.Vec3(p.x, Math.min(p.y, floor + 3.0), p.z);
+    }
+
     /** 약패턴 피해를 준다. */
     public static boolean hitWeak(ServerLevel level, Mob m, LivingEntity t) {
         return t.hurtServer(level, m.damageSources().mobAttack(m), weak(m));

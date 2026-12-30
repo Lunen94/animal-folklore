@@ -126,4 +126,47 @@ final class GiveSpaceGoal extends Goal {
         owner.discard();
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-14, -1, -14), c.offset(14, 6, 14))) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
     }
+
+    /** 필방과 용마 우투리가 서로 따라 올라가지 않는지: 40초 동안 가장 높이 오른 높이 (예전 동작 / 지금). */
+    static void climbTest(net.minecraft.server.level.ServerLevel level) {
+        BlockPos c = new BlockPos(40, 120, 40);
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-30, -1, -30), c.offset(30, -1, 30))) level.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2 | 16);
+        StringBuilder out = new StringBuilder("SMOKE utturi climb");
+        for (int run = 0; run < 2; run++) {
+            com.example.animalfolklore.combat.Patterns.uncapped = run == 0;
+            try {
+                var owner = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                owner.setPos(Vec3.atBottomCenterOf(c));
+                level.addFreshEntity(owner);
+                UtturiEntity u = UeliteRegistry.UTTURI.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                u.setPos(c.getX() + 3.5, c.getY(), c.getZ() + 0.5);
+                u.setTame(true, true);
+                u.setOwner(owner);
+                u.dragonForTest();
+                level.addFreshEntity(u);
+                var boss = com.example.animalfolklore.midboss.MidbossRegistry.BIFANG.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                boss.setPos(c.getX() - 6.5, c.getY() + 3, c.getZ() + 0.5);
+                level.addFreshEntity(boss);
+                double topU = 0, topB = 0;
+                for (int t = 0; t < 800 && u.isAlive() && boss.isAlive(); t++) {
+                    u.setHealth(u.getMaxHealth());
+                    boss.setHealth(boss.getMaxHealth());
+                    boss.setTarget(u);
+                    u.setTarget(boss);
+                    boss.tick();
+                    u.tick();
+                    topU = Math.max(topU, u.getY() - c.getY());
+                    topB = Math.max(topB, boss.getY() - c.getY());
+                }
+                out.append(String.format(" | %s utturi %.0f bifang %.0f end %.0f/%.0f", run == 0 ? "old" : "new", topU, topB, u.getY() - c.getY(), boss.getY() - c.getY()));
+                u.discard();
+                boss.discard();
+                owner.discard();
+            } finally {
+                com.example.animalfolklore.combat.Patterns.uncapped = false;
+            }
+        }
+        System.out.println(out);
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-30, -1, -30), c.offset(30, -1, 30))) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+    }
 }

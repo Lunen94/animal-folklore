@@ -324,7 +324,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
         switch (this.getState()) {
             case CIRCLE -> {
                 this.orbitAngle += 0.045f;
-                Vec3 orbit = target.position().add(Mth.cos(this.orbitAngle) * 16.0, 11.0, Mth.sin(this.orbitAngle) * 16.0);
+                Vec3 orbit = com.example.animalfolklore.combat.Patterns.flyBase(this, target).add(Mth.cos(this.orbitAngle) * 16.0, 11.0, Mth.sin(this.orbitAngle) * 16.0);
                 this.flyTowards(orbit, 0.5);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
                 if (this.stateTicks >= this.circleTime && this.hasLineOfSight(target)) {

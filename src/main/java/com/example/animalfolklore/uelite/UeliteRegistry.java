@@ -31,6 +31,7 @@ public final class UeliteRegistry {
     /** 개발용 (CI 서버 시험). */
     public static void selfTest(net.minecraft.server.level.ServerLevel level) {
         GiveSpaceGoal.selfTest(level);
+        GiveSpaceGoal.climbTest(level);
     }
 
     private UeliteRegistry() {}

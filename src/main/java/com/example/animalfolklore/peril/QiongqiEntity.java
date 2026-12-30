@@ -99,7 +99,7 @@ public class QiongqiEntity extends PerilBoss {
             this.flyTicks--;
             this.setNoGravity(this.flyTicks > 0);
             if (t != null) {
-                Vec3 want = this.flyTicks > 20 ? t.position().add(0, 7, 0) : t.position().add(0, 0.5, 0);
+                Vec3 want = this.flyTicks > 20 ? com.example.animalfolklore.combat.Patterns.flyBase(this, t).add(0, 7, 0) : t.position().add(0, 0.5, 0);
                 Vec3 v = want.subtract(this.position());
                 double sp = this.flyTicks > 20 ? 0.6 : 1.4;
                 this.setDeltaMovement(v.length() > sp ? v.normalize().scale(sp) : v);

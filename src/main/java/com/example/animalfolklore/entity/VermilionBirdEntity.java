@@ -483,7 +483,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
             return;
         }
         Vec3 away = this.position().subtract(target.position()).multiply(1.0, 0.0, 1.0).normalize();
-        Vec3 hover = target.position().add(away.scale(18.0)).add(0.0, 10.0, 0.0);
+        Vec3 hover = com.example.animalfolklore.combat.Patterns.flyBase(this, target).add(away.scale(18.0)).add(0.0, 10.0, 0.0);
         this.flyTowards(hover, 0.9);
         this.faceTowards(target.position());
         if (this.stateTicks < 20) {
@@ -529,7 +529,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         if (this.stateTicks == 30) Cue.circle(level, this, this.diveTarget, 6.0, (int) Math.max(6, this.position().distanceTo(this.diveTarget) / 2.2), Cue.DANGER);
         if (target != null && this.stateTicks < 30) {
             this.diveTarget = target.position();
-            this.flyTowards(this.diveTarget.add(0.0, 24.0, 0.0), 1.6); // 솟구친다
+            this.flyTowards(com.example.animalfolklore.combat.Patterns.flyBase(this, target).add(0.0, 24.0, 0.0), 1.6); // 솟구친다
             if (this.stateTicks == 25) {
                 this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
             }
@@ -627,7 +627,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     /** 깃털 뿌리기: 높이 떠서 날개를 털며 불깃을 흩뿌린다. 절반은 상대 쪽으로, 절반은 주변 아무 데나. */
     private void tickFeatherScatter(ServerLevel level) {
         LivingEntity target = this.getTarget();
-        Vec3 over = target != null ? target.position().add(0.0, 16.0, 0.0) : this.homeCenter().add(0.0, ORBIT_HEIGHT, 0.0);
+        Vec3 over = target != null ? com.example.animalfolklore.combat.Patterns.flyBase(this, target).add(0.0, 16.0, 0.0) : this.homeCenter().add(0.0, ORBIT_HEIGHT, 0.0);
         this.flyTowards(over, 0.8);
         if (this.stateTicks == 10) {
             this.playSound(com.example.animalfolklore.registry.ModSounds.VERMILION_ROAR.get(), 5.0f, 0.9f + this.random.nextFloat() * 0.2f);
