@@ -40,14 +40,14 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LightningBolt;
 
 /**
- * 토르 (북유럽) — 번개를 부르는 망치 묠니르를 든 천둥의 신. 사방신급 중립, 체력 1300 · 방어 18 · 공격 22. 네더 어딘가의 콜로세움에 있다.
+ * 토르 (북유럽) — 번개를 부르는 망치 묠니르를 든 천둥의 신. 사방신급 중립, 체력 2200 · 방어 24 · 공격 24. 네더 어딘가의 콜로세움에 있다.
  * 호전적이라 말을 걸면 싸울지 묻는다(예 → 결투, 아니오 → 그대로 중립, 다시 말하면 또 묻는다).
  * <ul>
  *   <li>6초마다 상대 곁에 번개 (2단계는 둘), 10초마다 묠니르를 던져 맞힌다(12 피해 + 크게 밀침).</li>
  *   <li>20초마다 <b>천둥 내려찍기</b>: 묠니르를 치켜들고 하늘로 날아올랐다가 상대를 향해 내리꽂는다 —
- *       떨어진 곳에서 40블록 안 모두에게 14 피해 + 마비 2겹 + 번개.</li>
+ *       표시된 자리 7칸 안 36 + 마비 1겹, 14칸까지 18. 구덩이 속은 무사.</li>
  *   <li>2단계 (체력 절반 아래, 한 번): "내 이름은 토르, 오딘의 아들!"이라 외치며 갑옷을 입는다 —
- *       방어 18 → 28, 이동 속도 1.3배, 곁(6블록)에 1초마다 번개 피해 2.</li>
+ *       방어 24 → 28, 이동 속도 1.3배, 곁(6블록)에 1초마다 번개 피해 2.</li>
  * </ul>
  * 번개·불에는 다치지 않는다. 쓰러뜨리면 묠니르를 떨어뜨린다 — 그것을 가지고 오딘에게 가면 자격 있는 자로 인정받는다.
  */
@@ -55,8 +55,12 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_ARMORED =
             net.minecraft.network.syncher.SynchedEntityData.defineId(ThorEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks, burstWind;
-    // 기본 공격 38: 약패턴 = 19, 천둥 내려찍기 = 큰 패턴 ×1.5, 번개 갑옷 폭발(2단계) = ×1.4
-    private static final float WEAK = 19.0f, SLAM = 57.0f;
+    // 기본 공격 24 (오딘과 같게, 2026-12-30): 약패턴 = 12, 천둥 내려찍기 = 큰 패턴 ×1.5, 번개 갑옷 폭발(2단계) = ×1.4
+    private static final float WEAK = 12.0f, SLAM = 36.0f;
+    private static final double SLAM_INNER = 7.0, SLAM_OUTER = 14.0;
+    private static final int SLAM_WAIT = 50;
+    private Vec3 slamAt = Vec3.ZERO;
+    private double slamFloor;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private boolean burstNext;
     private final java.util.List<Vec3> marks = new java.util.ArrayList<>();
@@ -99,7 +103,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return base(2600, 24, 38, 0.3).add(Attributes.ARMOR_TOUGHNESS, 12.0);
+        return base(2200, 24, 24, 0.3).add(Attributes.ARMOR_TOUGHNESS, 12.0);
     }
 
     @Override
@@ -129,7 +133,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     private void armor(boolean on) {
         this.entityData.set(DATA_ARMORED, on);
         var a = this.getAttribute(Attributes.ARMOR);
-        if (a != null) a.setBaseValue(on ? 28.0 : 18.0);
+        if (a != null) a.setBaseValue(on ? 28.0 : 24.0);
         var sp = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (sp != null) sp.setBaseValue(on ? 0.39 : 0.3);
     }
@@ -206,8 +210,8 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             this.burstNext = true;
             this.slamPhase = 1;
             this.slamTicks = 20;
-            Cue.circle(level, this, this.position(), 40.0, 42, Cue.WIND);
-            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.CAST, 42);
+            this.slamFloor = this.getY();
+            Cue.pose(this, com.example.animalfolklore.combat.BossPosePayload.CAST, 20 + SLAM_WAIT);
             Cue.warn(level, this, true);
             this.setNoGravity(true);
             this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -250,23 +254,39 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         }
     }
 
-    /** 천둥 내려찍기: 1 날아오름(1초) → 2 머묾(0.5초) → 3 내리꽂힘 → 땅에 닿으면 40블록 안 모두에게. */
+    /** 떨어질 자리: 상대가 선 바닥. 구덩이 속이면 싸움터 바닥 높이. */
+    private Vec3 slamSpot(ServerLevel level, LivingEntity t) {
+        net.minecraft.core.BlockPos p = t.blockPosition();
+        for (int i = 0; i < 16 && level.getBlockState(p.below()).getCollisionShape(level, p.below()).isEmpty(); i++) p = p.below();
+        return new Vec3(t.getX(), Math.max(this.slamFloor, p.getY()), t.getZ());
+    }
+
+    /**
+     * 천둥 내려찍기: 1 날아오름(1초) → 2 떨어질 자리를 정해 표시하고 그 위에 머묾(2.5초) → 3 내리꽂힘.
+     * 자리는 한 번 정하면 따라가지 않는다 (2026-12-30 사용자 결정: 보고 피할 수 있게).
+     */
     private void slamStep(ServerLevel level, LivingEntity t) {
         this.getNavigation().stop();
         switch (this.slamPhase) {
             case 1 -> {
                 this.setDeltaMovement(0, 0.6, 0);
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY(), this.getZ(), 6, 0.4, 0.2, 0.4, 0.05);
-                if (--this.slamTicks <= 0) { this.slamPhase = 2; this.slamTicks = 10; }
+                if (--this.slamTicks <= 0) {
+                    this.slamPhase = 2;
+                    this.slamTicks = SLAM_WAIT;
+                    this.slamAt = this.slamSpot(level, t);
+                    Cue.circle(level, this, this.slamAt, SLAM_OUTER, SLAM_WAIT + 8, Cue.WIND);
+                    Cue.circle(level, this, this.slamAt, SLAM_INNER, SLAM_WAIT + 8, Cue.DANGER);
+                }
             }
             case 2 -> {
-                this.setDeltaMovement(0, 0, 0);
-                this.getLookControl().setLookAt(t, 30, 30);
+                Vec3 h = this.slamAt.subtract(this.position()).multiply(1, 0, 1);
+                this.setDeltaMovement(h.length() > 0.3 ? h.normalize().scale(Math.min(1.0, h.length() * 0.2)) : Vec3.ZERO);
+                this.getLookControl().setLookAt(this.slamAt.x, this.slamAt.y, this.slamAt.z, 30, 30);
                 if (--this.slamTicks <= 0) { this.slamPhase = 3; this.slamTicks = 40; }
             }
             default -> {
-                Vec3 to = t.position().subtract(this.position());
-                Vec3 h = to.multiply(1, 0, 1);
+                Vec3 h = this.slamAt.subtract(this.position()).multiply(1, 0, 1);
                 Vec3 v = (h.lengthSqr() > 1 ? h.normalize().scale(Math.min(1.2, h.length() * 0.15)) : Vec3.ZERO).add(0, -1.6, 0);
                 this.setDeltaMovement(v);
                 if (this.onGround() || --this.slamTicks <= 0) this.land(level);
@@ -274,20 +294,65 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         }
     }
 
+    /** 표시한 자리 7칸 안 큰 피해 + 마비 1겹, 14칸까지 절반, 그 밖과 구덩이 속은 무사. */
     private void land(ServerLevel level) {
-        Cue.impact(level, this, this.position(), 24.0, 2.5f, Cue.WIND);
+        Cue.impact(level, this, this.slamAt, SLAM_OUTER, 2.0f, Cue.WIND);
         this.slamPhase = 0;
         this.setNoGravity(false);
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0, 0, 0, 0);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 150, 6.0, 0.5, 6.0, 0.4);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.slamAt.x, this.slamAt.y, this.slamAt.z, 1, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.slamAt.x, this.slamAt.y + 0.5, this.slamAt.z, 150, 4.0, 0.5, 4.0, 0.4);
         this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 2.0f, 0.7f);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(40.0), e -> e != this && e.distanceToSqr(this) < 40 * 40)) {
-            if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.THUNDER.by(level, this), SLAM)) {
-                com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(this.slamAt, this.slamAt).inflate(SLAM_OUTER + 1, 12, SLAM_OUTER + 1), e -> e != this && e.isAlive())) {
+            double d = Math.hypot(e.getX() - this.slamAt.x, e.getZ() - this.slamAt.z);
+            if (d > SLAM_OUTER || e.getY() < this.slamAt.y - 2.0) continue;
+            boolean center = d <= SLAM_INNER;
+            if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), center ? SLAM : SLAM * 0.5f) && center) {
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
             }
             if (e instanceof Player) Cue.bolt(level, e.position());
         }
+    }
+
+    /** 자동 시험: 표시 가운데·바깥·그 밖·구덩이 속 상대가 받는 피해, 표시부터 떨어지기까지 틱, 결투 뒤 방어. */
+    public static void slamTest(ServerLevel level) {
+        net.minecraft.core.BlockPos c = new net.minecraft.core.BlockPos(40, 150, 40);
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-8, -1, -8), c.offset(8, -1, 8))) level.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2 | 16);
+        ThorEntity b = NorseRegistry.THOR.get().create(level, EntitySpawnReason.COMMAND);
+        b.setPos(c.getX() + 5.5, c.getY(), c.getZ() + 0.5);
+        double[][] at = {{0, 0}, {10, 0}, {18, 0}, {0, -4}};
+        LivingEntity[] v = new LivingEntity[4];
+        for (int i = 0; i < 4; i++) {
+            var g = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.COMMAND);
+            g.setNoAi(true);
+            g.setPos(c.getX() + 0.5 + at[i][0], c.getY() + at[i][1], c.getZ() + 0.5);
+            level.addFreshEntity(g);
+            v[i] = g;
+        }
+        b.slamFloor = c.getY();
+        b.slamPhase = 1;
+        b.slamTicks = 20;
+        b.setNoGravity(true);
+        int ticks = 0, mark = 0;
+        double top = 0;
+        while (b.slamPhase > 0 && ticks < 200) {
+            int was = b.slamPhase;
+            b.slamStep(level, v[0]);
+            if (was == 1 && b.slamPhase == 2) mark = ticks;
+            if (b.slamPhase > 0) b.move(net.minecraft.world.entity.MoverType.SELF, b.getDeltaMovement());
+            top = Math.max(top, b.getY() - c.getY());
+            ticks++;
+        }
+        StringBuilder out = new StringBuilder("SMOKE thor slam");
+        String[] n = {"center", "outer10", "far18", "pit"};
+        for (int i = 0; i < 4; i++) {
+            out.append(String.format(" %s %.1f paralysis %s", n[i], v[i].getMaxHealth() - v[i].getHealth(), v[i].hasEffect(com.example.animalfolklore.registry.ModEffects.PARALYSIS)));
+            v[i].discard();
+        }
+        b.armor(false);
+        out.append(String.format(" | mark->land %d ticks top %.1f landed %.1f,%.1f | hp %.0f attack %.0f armor %.0f", ticks - mark, top, b.getX() - c.getX() - 0.5, b.getY() - c.getY(), b.getMaxHealth(), b.getAttributeValue(Attributes.ATTACK_DAMAGE), b.getAttributeValue(Attributes.ARMOR)));
+        System.out.println(out);
+        b.discard();
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-8, -1, -8), c.offset(8, -1, 8))) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
     }
 
     @Override

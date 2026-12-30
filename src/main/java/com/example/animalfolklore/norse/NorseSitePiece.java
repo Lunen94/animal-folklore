@@ -31,22 +31,27 @@ public class NorseSitePiece extends StructurePiece {
     public static final int COLOSSEUM = 0, TEMPLE = 1, NAGLFAR = 2;
     private final BlockPos c;
     private final int kind;
+    /** 2026-12-30: 판을 지름 23 → 40 으로 넓힌 콜로세움. 예전에 만들어지기 시작한 것은 예전 크기로 이어 짓는다. */
+    private final boolean big;
+    private static final double WIDER = 8.5;
 
     public NorseSitePiece(int kind, BlockPos center) {
         super(NorseRegistry.SITE_PIECE.get(), 0, box(kind, center));
         this.kind = kind;
         this.c = center;
+        this.big = kind == COLOSSEUM;
     }
 
     public NorseSitePiece(CompoundTag tag) {
         super(NorseRegistry.SITE_PIECE.get(), tag);
         this.kind = tag.getIntOr("Kind", 0);
         this.c = new BlockPos(tag.getIntOr("CX", 0), tag.getIntOr("CY", 0), tag.getIntOr("CZ", 0));
+        this.big = tag.getBooleanOr("Big", false);
     }
 
     private static BoundingBox box(int kind, BlockPos c) {
         return switch (kind) {
-            case COLOSSEUM -> new BoundingBox(c.getX() - 21, c.getY() - 5, c.getZ() - 21, c.getX() + 21, c.getY() + 17, c.getZ() + 21);
+            case COLOSSEUM -> new BoundingBox(c.getX() - 30, c.getY() - 5, c.getZ() - 30, c.getX() + 30, c.getY() + 17, c.getZ() + 30);
             case TEMPLE -> new BoundingBox(c.getX() - 12, c.getY() - 5, c.getZ() - 17, c.getX() + 12, c.getY() + 16, c.getZ() + 17);
             default -> new BoundingBox(c.getX() - 52, c.getY() - 10, c.getZ() - 20, c.getX() + 52, c.getY() + 38, c.getZ() + 82);
         };
@@ -58,6 +63,7 @@ public class NorseSitePiece extends StructurePiece {
         tag.putInt("CX", this.c.getX());
         tag.putInt("CY", this.c.getY());
         tag.putInt("CZ", this.c.getZ());
+        tag.putBoolean("Big", this.big);
     }
 
     private void set(WorldGenLevel level, BoundingBox chunk, int dx, int dy, int dz, BlockState st) {
@@ -85,7 +91,7 @@ public class NorseSitePiece extends StructurePiece {
 
     private BlockState floorAt(int dx, int dz, double r) {
         if (r <= 2.7) return Blocks.GILDED_BLACKSTONE.defaultBlockState();
-        if ((r >= 10 && r < 11) || (r >= 6 && r < 6.8)) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
+        if ((r >= 18 && r < 19) || (r >= 10 && r < 11) || (r >= 6 && r < 6.8)) return Blocks.RED_NETHER_BRICKS.defaultBlockState();
         if ((dx == 0 || dz == 0) && r < 10) return Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
         return hash(dx, dz) % 9 == 0 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
     }
@@ -99,13 +105,16 @@ public class NorseSitePiece extends StructurePiece {
                 air = Blocks.AIR.defaultBlockState(), seatFill = Blocks.NETHER_BRICKS.defaultBlockState(),
                 chiseled = Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState(), gild = Blocks.GILDED_BLACKSTONE.defaultBlockState();
         BlockState seat = Blocks.RED_NETHER_BRICK_STAIRS.defaultBlockState(), aisle = Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState();
-        for (int dx = -21; dx <= 21; dx++) for (int dz = -21; dz <= 21; dz++) {
-            double r = Math.sqrt(dx * dx + dz * dz);
+        int reach = this.big ? 30 : 21, door = this.big ? 20 : 12;
+        double step = this.big ? 15.0 : 22.5;
+        for (int dx = -reach; dx <= reach; dx++) for (int dz = -reach; dz <= reach; dz++) {
+            double far = Math.sqrt(dx * dx + dz * dz);
+            double r = !this.big ? far : far <= 11.5 + WIDER ? Math.min(far, 11.5) : far - WIDER;   // 관중석과 벽은 모양 그대로 바깥으로 민다
             if (r > 21.5) continue;
-            boolean gateX = Math.abs(dz) <= 2 && Math.abs(dx) >= 12, gateZ = Math.abs(dx) <= 2 && Math.abs(dz) >= 12, gate = gateX || gateZ;
+            boolean gateX = Math.abs(dz) <= 2 && Math.abs(dx) >= door, gateZ = Math.abs(dx) <= 2 && Math.abs(dz) >= door, gate = gateX || gateZ;
             int perp = gateX ? Math.abs(dz) : Math.abs(dx);
             for (int dy = -4; dy <= -1; dy++) this.set(level, chunk, dx, dy, dz, base);
-            this.set(level, chunk, dx, 0, dz, r <= 11.5 ? this.floorAt(dx, dz, r) : (gate ? pbb : base));
+            this.set(level, chunk, dx, 0, dz, r <= 11.5 ? this.floorAt(dx, dz, far) : (gate ? pbb : base));
             int top = 0;
             if (r <= 11.5) {
                 top = 0;
@@ -129,10 +138,10 @@ public class NorseSitePiece extends StructurePiece {
                 for (int dy = gate ? 7 : 1; dy <= 9; dy++) this.set(level, chunk, dx, dy, dz, pbb);
                 top = 9;
             } else {                                                                  // 바깥벽
-                double ang = (Math.toDegrees(Math.atan2(dz, dx)) + 360) % 360, off = ang % 22.5, half = Math.toDegrees(1.5 / r);
-                boolean win = !gate && Math.abs(off - 11.25) <= half;
-                boolean win2 = !gate && Math.abs(off - 11.25) <= Math.toDegrees(0.6 / r);
-                boolean pier = !gate && (off < Math.toDegrees(0.8 / r) || off > 22.5 - Math.toDegrees(0.8 / r));
+                double ang = (Math.toDegrees(Math.atan2(dz, dx)) + 360) % 360, off = ang % step, half = Math.toDegrees(1.5 / far);
+                boolean win = !gate && Math.abs(off - step / 2) <= half;
+                boolean win2 = !gate && Math.abs(off - step / 2) <= Math.toDegrees(0.6 / far);
+                boolean pier = !gate && (off < Math.toDegrees(0.8 / far) || off > step - Math.toDegrees(0.8 / far));
                 for (int dy = 1; dy <= 13; dy++) {
                     BlockState st = pbb;
                     if (gate) {
@@ -158,12 +167,14 @@ public class NorseSitePiece extends StructurePiece {
             }
         }
         // 문 위에 매단 영혼 등불
-        for (int[] g : new int[][]{{20, 0}, {-20, 0}, {0, 20}, {0, -20}})
+        int hang = this.big ? 29 : 20;
+        for (int[] g : new int[][]{{hang, 0}, {-hang, 0}, {0, hang}, {0, -hang}})
             this.set(level, chunk, g[0], 6, g[1], Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
         // 단상 위 횃불 기둥 여덟
+        double wall = this.big ? 20.6 : 12;
         for (int k = 0; k < 8; k++) {
             double a = Math.toRadians(22.5 + k * 45);
-            int x = (int) Math.round(12 * Math.cos(a)), z = (int) Math.round(12 * Math.sin(a));
+            int x = (int) Math.round(wall * Math.cos(a)), z = (int) Math.round(wall * Math.sin(a));
             this.set(level, chunk, x, 4, z, pbb);
             this.set(level, chunk, x, 5, z, Blocks.NETHER_BRICK_FENCE.defaultBlockState());
             this.set(level, chunk, x, 6, z, Blocks.SOUL_CAMPFIRE.defaultBlockState());
