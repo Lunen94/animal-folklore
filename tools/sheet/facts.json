@@ -19212,6 +19212,10 @@
           ],
           "color": "yellow"
         },
+        {
+          "translate": "tooltip.animalfolklore.dead_captain_boots.0",
+          "color": "gold"
+        },
         "",
         {
           "translate": "item.modifiers.feet",
@@ -20191,8 +20195,8 @@
         "swim_speed": 1.0,
         "nametag_distance": 32.0
       },
-      "w": 3.12,
-      "h": 2.34,
+      "w": 7.2,
+      "h": 5.3999996,
       "magic": 0.5,
       "fire": 0.9,
       "water": 0.35,
@@ -20229,8 +20233,8 @@
         "swim_speed": 1.0,
         "nametag_distance": 32.0
       },
-      "w": 2.94,
-      "h": 2.94,
+      "w": 5.8500004,
+      "h": 5.8500004,
       "magic": 0.6,
       "fire": 0.35,
       "water": 0.35,
@@ -20266,8 +20270,8 @@
         "swim_speed": 1.0,
         "nametag_distance": 32.0
       },
-      "w": 3.2400002,
-      "h": 5.04,
+      "w": 9.900001,
+      "h": 15.400001,
       "magic": 0.4,
       "fire": 0.35,
       "water": 0.35,
@@ -20303,8 +20307,8 @@
         "swim_speed": 1.0,
         "nametag_distance": 32.0
       },
-      "w": 5.85,
-      "h": 4.5499997,
+      "w": 11.7,
+      "h": 9.099999,
       "magic": 0.7,
       "fire": 0.35,
       "water": 0.9,
@@ -20536,7 +20540,7 @@
       "attributes": {
         "armor": 22.0,
         "armor_toughness": 12.0,
-        "attack_damage": 22.0,
+        "attack_damage": 30.0,
         "attack_knockback": 0.0,
         "burning_time": 1.0,
         "camera_distance": 4.0,
@@ -23142,7 +23146,7 @@
       "attributes": {
         "armor": 23.0,
         "armor_toughness": 13.0,
-        "attack_damage": 24.0,
+        "attack_damage": 32.0,
         "attack_knockback": 0.0,
         "burning_time": 1.0,
         "camera_distance": 4.0,
@@ -25359,7 +25363,7 @@
       "attributes": {
         "armor": 24.0,
         "armor_toughness": 14.0,
-        "attack_damage": 20.0,
+        "attack_damage": 25.0,
         "attack_knockback": 0.0,
         "burning_time": 1.0,
         "camera_distance": 4.0,

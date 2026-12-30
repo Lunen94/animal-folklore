@@ -120,7 +120,7 @@ public final class SizeChart {
         add("jiangshi", "jiangshi", 0.97f, JiangshiModel.createBodyLayer(), JiangshiModel::new, JiangshiRenderState::new);
         add("redcap", "redcap", 0.72f, RedcapModel.createBodyLayer(), RedcapModel::new, RedcapRenderState::new);
         add("bulgasari", "bulgasari", 1f, BulgasariModel.createBodyLayer(), BulgasariModel::new, BulgasariRenderState::new);
-        add("vermilion_bird", "vermilion_bird", 6f * S, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, () -> {
+        add("vermilion_bird", "vermilion_bird", 6f * com.example.animalfolklore.entity.BossScale.VERMILION, VermilionBirdModel.createBodyLayer(), VermilionBirdModel::new, () -> {
             VermilionBirdRenderState s = new VermilionBirdRenderState();
             s.perched = true;
             return s;
@@ -130,8 +130,8 @@ public final class SizeChart {
         add("eodukshini", "eodukshini", 1f, EodukshiniModel.createBodyLayer(), EodukshiniModel::new, EodukshiniRenderState::new);
         add("jackalope", "jackalope", 0.5f, JackalopeModel.createBodyLayer(), JackalopeModel::new, JackalopeRenderState::new);
         add("fire_rat", "fire_rat", 0.86f, FireRatModel.createBodyLayer(), FireRatModel::new, FireRatRenderState::new);
-        add("black_tortoise", "black_tortoise", 10f * S, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new);
-        add("white_tiger", "white_tiger", 6f * S, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
+        add("black_tortoise", "black_tortoise", 10f * com.example.animalfolklore.entity.BossScale.TORTOISE, BlackTortoiseModel.createBodyLayer(), BlackTortoiseModel::new, BlackTortoiseRenderState::new);
+        add("white_tiger", "white_tiger", 6f * com.example.animalfolklore.entity.BossScale.TIGER, WhiteTigerModel.createBodyLayer(), WhiteTigerModel::new, WhiteTigerRenderState::new);
         add("azure_dragon", "azure_dragon", AzureDragonBody.SCALE, AzureDragonModel.createBodyLayer(), AzureDragonModel::new, AzureDragonRenderState::new);
         add("jangsanbeom", "jangsanbeom", 1.35f, JangsanbeomModel.createBodyLayer(), JangsanbeomModel::new, NightfolkRenderState::new);
         add("draugr", "draugr", 1.2f, DraugrModel.createBodyLayer(), DraugrModel::new, DraugrRenderState::new);
