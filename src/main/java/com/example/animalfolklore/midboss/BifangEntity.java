@@ -430,7 +430,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
                 if (this.stateTicks >= 32) this.backToCircle();
             }
             case CLIMB -> {
-                Vec3 up = this.position().add(0, 8.0, 0);
+                Vec3 up = com.example.animalfolklore.combat.Patterns.climbTo(this, target, this.position().add(0, 8.0, 0), 11.0);
                 this.flyTowards(up, 0.5);
                 if (this.stateTicks >= 20) this.backToCircle();
             }

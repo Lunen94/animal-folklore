@@ -197,6 +197,7 @@ public class HarpyEntity extends Monster {
             }
             case CLIMB -> {
                 Vec3 up = this.position().add(this.getDeltaMovement().multiply(1, 0, 1).normalize().scale(4.0)).add(0, 6.0, 0);
+                up = com.example.animalfolklore.combat.Patterns.climbTo(this, target, up, 6.0);
                 this.flyTowards(up, 0.6);
                 this.faceTowards(this.position().add(this.getDeltaMovement()));
                 if (this.stateTicks >= 20) {

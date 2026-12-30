@@ -127,7 +127,7 @@ final class GiveSpaceGoal extends Goal {
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-14, -1, -14), c.offset(14, 6, 14))) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
     }
 
-    /** 필방과 용마 우투리가 서로 따라 올라가지 않는지: 40초 동안 가장 높이 오른 높이 (예전 동작 / 지금). */
+    /** 필방과 용마 우투리가 서로 따라 올라가지 않는지: 80초 동안 가장 높이 오른 높이 (예전 동작 / 지금). */
     static void climbTest(net.minecraft.server.level.ServerLevel level) {
         BlockPos c = new BlockPos(40, 120, 40);
         for (BlockPos p : BlockPos.betweenClosed(c.offset(-30, -1, -30), c.offset(30, -1, 30))) level.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2 | 16);
@@ -147,18 +147,21 @@ final class GiveSpaceGoal extends Goal {
                 var boss = com.example.animalfolklore.midboss.MidbossRegistry.BIFANG.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 boss.setPos(c.getX() - 6.5, c.getY() + 3, c.getZ() + 0.5);
                 level.addFreshEntity(boss);
+                StringBuilder mid = new StringBuilder();
                 double topU = 0, topB = 0;
-                for (int t = 0; t < 800 && u.isAlive() && boss.isAlive(); t++) {
+                for (int t = 0; t < 1600 && u.isAlive() && boss.isAlive(); t++) {
                     u.setHealth(u.getMaxHealth());
                     boss.setHealth(boss.getMaxHealth());
                     boss.setTarget(u);
                     u.setTarget(boss);
+                    if (t % 5 == 0) u.getNavigation().moveTo(boss, 1.35);   // 한 틱 안에서 돌리면 게임 시간이 멈춰 추격 목표가 다시 켜지지 않는다
                     boss.tick();
                     u.tick();
                     topU = Math.max(topU, u.getY() - c.getY());
                     topB = Math.max(topB, boss.getY() - c.getY());
+                    if (t % 200 == 199) mid.append(String.format(" %.0f/%.0f", u.getY() - c.getY(), boss.getY() - c.getY()));
                 }
-                out.append(String.format(" | %s utturi %.0f bifang %.0f end %.0f/%.0f", run == 0 ? "old" : "new", topU, topB, u.getY() - c.getY(), boss.getY() - c.getY()));
+                out.append(String.format(" | %s utturi %.0f bifang %.0f every10s%s", run == 0 ? "old" : "new", topU, topB, mid));
                 u.discard();
                 boss.discard();
                 owner.discard();

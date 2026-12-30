@@ -46,6 +46,12 @@ public final class Patterns {
         return new net.minecraft.world.phys.Vec3(p.x, Math.min(p.y, floor + 3.0), p.z);
     }
 
+    /** 기술을 쓴 뒤 다시 오를 자리: up 만큼 오르되, 맴도는 높이(기준 + orbit)보다 위로는 가지 않는다. 이미 더 높으면 그 높이로 내려온다. */
+    public static net.minecraft.world.phys.Vec3 climbTo(Mob self, LivingEntity t, net.minecraft.world.phys.Vec3 up, double orbit) {
+        if (uncapped) return up;
+        return new net.minecraft.world.phys.Vec3(up.x, Math.min(up.y, flyBase(self, t).y + orbit), up.z);
+    }
+
     /** 약패턴 피해를 준다. */
     public static boolean hitWeak(ServerLevel level, Mob m, LivingEntity t) {
         return t.hurtServer(level, m.damageSources().mobAttack(m), weak(m));
