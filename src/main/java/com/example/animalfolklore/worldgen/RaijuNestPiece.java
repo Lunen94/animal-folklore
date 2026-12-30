@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * 라이주의 뇌신 신사 (사방신 신전 밖 라이주 전용 자리): 들판의 신사.
  * 남쪽 큰 붉은 문(가미나리몬: 가운데 거대한 붉은 등롱, 좌우 칸에 뇌신·풍신 석상) → 돌길 → 둥근 난간을 두른 소용돌이 연못,
  * 그 가운데 구리 테 북 모양 돌단(둥지 돌) → 북쪽 돌다리 → 돌 기단 위의 본전. 하늘에는 검은 먹구름이 걸려 있다.
- * 2026-12-30: 연못이 싸울 땅을 다 차지해 신사 밖으로 밀려나던 것을 고쳤다. 마당 61×80, 가운데는 평평한 소용돌이 문양 돌바닥, 둘레는 담장.
+ * 2026-12-30: 연못이 싸울 땅을 다 차지해 신사 밖으로 밀려나던 것을 고쳤다. 마당 51×70 (다른 중간보스 자리와 같은 폭 50칸쯤), 가운데는 평평한 소용돌이 문양 돌바닥, 둘레는 담장.
  * 예전 크기로 이미 만들어지기 시작한 신사(big = false)는 예전 모양 그대로 이어 짓는다.
  * 둥지 돌({@link com.example.animalfolklore.block.MidbossNestBlock}, 종류 2)이 라이주를 부른다.
  */
@@ -32,9 +32,9 @@ public class RaijuNestPiece extends StructurePiece {
     static final int GATE_Z0 = 17, GATE_Z1 = 20, SHRINE_Z0 = -25, SHRINE_Z1 = -14;
 
     /** 넓은 마당: 폭 ±BX, 북 BZ0 ~ 남 BZ1. 문은 예전보다 GATE_SHIFT 남쪽, 본전은 HALL_SHIFT 북쪽. */
-    static final int BX = 30, BZ0 = -43, BZ1 = 36, GATE_SHIFT = 14, HALL_SHIFT = 16, BLO = -10;
+    static final int BX = 25, BZ0 = -38, BZ1 = 31, GATE_SHIFT = 9, HALL_SHIFT = 11, BLO = -10, STEPS = 7;
     /** 피뢰침 돌기둥 (±x, ±z). ArenaDevices 의 SHRINE 배치와 같아야 한다. */
-    static final int ROD_X = 17, ROD_Z = 13;
+    static final int ROD_X = 15, ROD_Z = 12;
 
     private final BlockPos center;   // 둥지 돌 아래 땅 높이
     private final boolean big;
@@ -42,7 +42,7 @@ public class RaijuNestPiece extends StructurePiece {
     public RaijuNestPiece(BlockPos center) {
         super(ModStructures.RAIJU_NEST_PIECE.get(), 0, new BoundingBox(
                 center.getX() - BX - 4, center.getY() + BLO, center.getZ() + BZ0 - 1,
-                center.getX() + BX + 4, center.getY() + HI, center.getZ() + BZ1 + 1));
+                center.getX() + BX + 4, center.getY() + HI, center.getZ() + BZ1 + STEPS));
         this.center = center;
         this.big = true;
     }
@@ -72,10 +72,21 @@ public class RaijuNestPiece extends StructurePiece {
                 int dx = x - cx, dz = z - cz;
                 for (int dy = this.big ? BLO : LO; dy <= HI; dy++) {
                     BlockState s = this.big ? this.bigAt(dx, dy, dz) : this.blockAt(dx, dy, dz);
+                    if (this.big && dz > BZ1) s = this.steps(level, pos.set(x, cy + dy, z), Math.abs(dx), dy, dz - BZ1);
                     if (s != null) level.setBlock(pos.set(x, cy + dy, z), s, 2);
                 }
             }
         }
+    }
+
+    /** 문 앞이 마당보다 낮으면 돌계단으로 내려간다. 이미 땅이 있는 칸은 그대로 둔다. */
+    private @Nullable BlockState steps(WorldGenLevel level, BlockPos p, int ax, int dy, int out) {
+        if (ax > 3) return null;
+        if (dy >= 1) return dy <= 5 ? AIR : null;
+        if (dy > 1 - out) return null;
+        BlockState now = level.getBlockState(p);
+        if (!now.isAir() && !now.canBeReplaced() && now.getFluidState().isEmpty()) return null;
+        return dy == 1 - out ? stair(Direction.NORTH) : Blocks.STONE_BRICKS.defaultBlockState();
     }
 
     private static BlockState stair(Direction d) {
@@ -124,15 +135,15 @@ public class RaijuNestPiece extends StructurePiece {
     }
 
     /** 넓은 신사의 나무와 바위: 싸울 자리를 비우고 담장 가까이에만 둔다. */
-    private static final int[][] BIG_TREES = {{-26, 30, 0}, {25, 29, 1}, {27, 17, 0}, {-27, 18, 1}, {-27, -14, 0}, {27, -16, 1}, {-25, -27, 1}, {25, -28, 0}, {-19, -38, 0}, {19, -38, 1}, {-17, 32, 1}, {16, 32, 0}};
-    private static final int[][] BIG_ROCKS = {{-24, 25, 1}, {21, 33, 0}, {-28, 11, 0}, {28, 9, 1}, {28, -22, 0}, {-22, -33, 1}};
+    private static final int[][] BIG_TREES = {{-21, 26, 0}, {20, 25, 1}, {21, 13, 0}, {-21, 14, 1}, {-21, -12, 0}, {21, -13, 1}, {-20, -24, 1}, {20, -23, 0}, {-15, -33, 0}, {15, -33, 1}, {-14, 28, 1}};
+    private static final int[][] BIG_ROCKS = {{-17, 24, 1}, {15, 28, 0}, {-23, 8, 0}, {22, 7, 1}, {23, -18, 0}, {-20, -30, 1}};
 
     /** 2026-12-30 넓은 신사. */
     private @Nullable BlockState bigAt(int dx, int dy, int dz) {
         int ax = Math.abs(dx), adz = Math.abs(dz);
         double r = Math.sqrt(dx * dx + dz * dz);
         if (dy >= 20) {   // 먹구름
-            double t = cloud(dx, dz, 34);
+            double t = cloud(dx, dz, 30);
             if (t <= 0) return null;
             int lo = 24 - (int) Math.round(t), hi = 24 + (int) Math.round(t * 0.6);
             if (dy < lo || dy > hi) return null;
@@ -142,7 +153,7 @@ public class RaijuNestPiece extends StructurePiece {
         boolean rim = ax == BX || dz == BZ0 || dz == BZ1;
         if (dy < -4) return rim ? ((dx * 3 + dz * 7 + dy) & 3) == 0 ? Blocks.STONE_BRICKS.defaultBlockState() : Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : null;
         // 동서 물가의 작은 연못 (담장 곁)
-        double px = ax - 25, pz = dz;
+        double px = ax - 20.5, pz = dz;
         double pr = Math.sqrt(px * px + pz * pz * 0.5);
         if (dy <= 0 && pr <= 3.2) {
             if (pr > 2.4) return dy == 0 ? Blocks.POLISHED_ANDESITE.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState();
@@ -187,7 +198,7 @@ public class RaijuNestPiece extends StructurePiece {
             if (dx == b[0] && dz == b[1] && dy == 2 && b[2] == 1) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
         }
         // 돌길 옆 석등
-        if (ax == 4 && (dz == 17 || dz == 26 || dz == -17 || dz == -25) && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
+        if (ax == 4 && (dz == 15 || dz == 21 || dz == -15 || dz == -21) && dy <= 2) return dy == 1 ? Blocks.STONE_BRICK_WALL.defaultBlockState() : Blocks.LANTERN.defaultBlockState();
         // 피뢰침 돌기둥
         if (ax == ROD_X && adz == ROD_Z) {
             if (dy <= 6) return Blocks.POLISHED_DEEPSLATE_WALL.defaultBlockState();

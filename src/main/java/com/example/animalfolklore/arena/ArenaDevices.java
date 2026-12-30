@@ -50,7 +50,7 @@ public final class ArenaDevices {
         /** 예전의 작은 섬 둥지. */
         NEST_OLD(Blocks.POLISHED_BLACKSTONE_BRICKS, new Site(0, 3, Shape.PUDDLE), new Site(90, 3, Shape.PUDDLE), new Site(180, 3, Shape.PUDDLE), new Site(270, 3, Shape.PUDDLE)),
         /** 라이주의 뇌신 신사: 피뢰침 기둥은 이미 있다. */
-        SHRINE(Blocks.STONE_BRICKS, new Site(37.41, 21.40, Shape.ROD_PADS), new Site(142.59, 21.40, Shape.ROD_PADS), new Site(217.41, 21.40, Shape.ROD_PADS), new Site(322.59, 21.40, Shape.ROD_PADS)),
+        SHRINE(Blocks.STONE_BRICKS, new Site(38.66, 19.21, Shape.ROD_PADS), new Site(141.34, 19.21, Shape.ROD_PADS), new Site(218.66, 19.21, Shape.ROD_PADS), new Site(321.34, 19.21, Shape.ROD_PADS)),
         /** 2026-12-30 전의 좁은 신사. */
         SHRINE_OLD(Blocks.STONE_BRICKS, new Site(36.03, 13.6, Shape.ROD_PADS), new Site(143.97, 13.6, Shape.ROD_PADS), new Site(216.03, 13.6, Shape.ROD_PADS), new Site(323.97, 13.6, Shape.ROD_PADS)),
 

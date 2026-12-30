@@ -16,7 +16,7 @@ public class RaijuNestStructure extends Structure {
         super(settings);
     }
 
-    static final int[][] CORNERS = {{-28, -41}, {28, -41}, {-28, 34}, {28, 34}, {0, -41}, {0, 35}, {-28, 0}, {28, 0}};
+    static final int[][] CORNERS = {{-23, -36}, {23, -36}, {-23, 29}, {23, 29}, {0, -36}, {0, 30}, {-23, 0}, {23, 0}};
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
