@@ -32,6 +32,38 @@ public final class BossScale {
     private BossScale() {
     }
 
+    /**
+     * 거대한 몸이 화로·돌 지붕 같은 장치에 걸려 제자리걸음하지 않게, 막힌 만큼 그냥 넘어간다.
+     * 목적지는 싸움터 안으로만 잡히므로 벽 밖으로는 나가지 않는다. 움직이기 전 자리를 넘겨준다.
+     */
+    static void stride(net.minecraft.world.entity.Mob m, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 motion) {
+        if (!m.horizontalCollision) return;
+        m.setPos(from.x + motion.x, m.getY(), from.z + motion.z);
+        m.setDeltaMovement(motion.x, m.getDeltaMovement().y, motion.z);
+    }
+
+    /** 자동 시험: 싸움터를 가로질러 걷는다 (장치에 걸리지 않는가). 남은 거리와 바닥에서 뜬 높이. */
+    public static void walkTest(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos anchor, boolean tiger) {
+        net.minecraft.world.entity.Mob m = (tiger ? com.example.animalfolklore.registry.ModEntities.WHITE_TIGER : com.example.animalfolklore.registry.ModEntities.BLACK_TORTOISE).get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        double far = tiger ? 18 : 24;
+        StringBuilder out = new StringBuilder("SMOKE walk ").append(tiger ? "white_tiger" : "black_tortoise");
+        for (int i = 0; i < 4; i++) {
+            double a = i * Math.PI / 4;
+            var c = net.minecraft.world.phys.Vec3.atBottomCenterOf(anchor);
+            var way = new net.minecraft.world.phys.Vec3(Math.cos(a), 0, Math.sin(a)).scale(far);
+            m.setPos(c.subtract(way).add(0, 0.1, 0));
+            m.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            int t = 0;
+            while (t < 600 && m.position().multiply(1, 0, 1).distanceTo(c.add(way).multiply(1, 0, 1)) > 1.0) {
+                if (m instanceof WhiteTigerEntity w) w.walkTowards(c.add(way), 0.35);
+                else ((BlackTortoiseEntity) m).walkTowards(c.add(way), 0.18);
+                t++;
+            }
+            out.append(String.format(" %d ticks left %.1f up %.1f", t, m.position().multiply(1, 0, 1).distanceTo(c.add(way).multiply(1, 0, 1)), m.getY() - anchor.getY()));
+        }
+        System.out.println(out);
+    }
+
     static float part(LivingEntity boss) {
         return boss instanceof WhiteTigerEntity ? TIGER : boss instanceof BlackTortoiseEntity ? TORTOISE : boss instanceof VermilionBirdEntity ? VERMILION : boss instanceof AzureDragonEntity ? AZURE : S;
     }

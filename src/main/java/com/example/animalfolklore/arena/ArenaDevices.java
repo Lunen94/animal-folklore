@@ -550,6 +550,7 @@ public final class ArenaDevices {
             for (Built b : d.built) out.append(" [").append(b.ground.subtract(anchor).toShortString()).append(']');
             System.out.println("SMOKE arena " + l + " " + d.built.size() + "/" + l.sites.length + out);
             fitTest(end, anchor, l);
+            if (l == Layout.CAVERN || l == Layout.DOME) com.example.animalfolklore.entity.BossScale.walkTest(end, anchor, l == Layout.CAVERN);
             var golem = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(end, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             golem.setPos(Vec3.atBottomCenterOf(anchor));
             d.call(end, golem, 40, new ArrayList<>(), Kind.values());
@@ -584,7 +585,7 @@ public final class ArenaDevices {
             default -> null;
         };
         if (type == null) return;
-        double up = l == Layout.VOLCANO ? 30 : l == Layout.PLATEAU ? 20 : 0.05, ring = l == Layout.VOLCANO ? 18 : l == Layout.PLATEAU ? 30 : l == Layout.CAVERN ? 19 : 25;
+        double up = l == Layout.VOLCANO ? 30 : l == Layout.PLATEAU ? 20 : 0.3, ring = l == Layout.VOLCANO ? 18 : l == Layout.PLATEAU ? 30 : l == Layout.CAVERN ? 19 : 25;
         StringBuilder out = new StringBuilder("SMOKE fit " + l + " " + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath() + " box " + type.getWidth() + "x" + type.getHeight());
         for (int i = -1; i < 8; i++) {
             double a = i * Math.PI / 4, r = i < 0 ? 0 : ring;

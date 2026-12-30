@@ -490,7 +490,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     }
 
     /** 땅에서는 걷고(중력), 물이 찬 뒤에는 헤엄친다. */
-    private void walkTowards(Vec3 to, double speed) {
+    void walkTowards(Vec3 to, double speed) {
         Vec3 diff = to.subtract(this.position());
         Vec3 cur = this.getDeltaMovement();
         Vec3 motion;
@@ -505,7 +505,9 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
             motion = new Vec3(Mth.lerp(0.15, cur.x, wanted.x), this.onGround() ? -0.1 : Math.max(-1.5, cur.y - 0.08), Mth.lerp(0.15, cur.z, wanted.z));
         }
         this.setDeltaMovement(motion);
+        Vec3 from = this.position();
         this.move(MoverType.SELF, motion);
+        BossScale.stride(this, from, motion);
         if (motion.horizontalDistanceSqr() > 0.0004) {
             this.faceYaw((float) (Mth.atan2(motion.z, motion.x) * Mth.RAD_TO_DEG) - 90.0f, 0.06f);
         }
@@ -1114,7 +1116,9 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         Vec3 motion = this.aim.scale(1.1);
         this.setDeltaMovement(motion);
+        Vec3 from = this.position();
         this.move(MoverType.SELF, motion);
+        BossScale.stride(this, from, motion);
         level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 2.0, this.getZ(), 20, 3.0, 2.0, 3.0, 0.1);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0), e -> e != this && e.isAlive())) {
             if (this.hitOnce.add(hit.getUUID()) && hit.hurtServer(level, this.damageSources().mobAttack(this), CHARGE_DAMAGE)) {
@@ -1124,7 +1128,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         Vec3 c = this.center();
         double fromCenter = Math.sqrt(Math.pow(this.getX() - c.x, 2) + Math.pow(this.getZ() - c.z, 2));
-        if (t > CHARGE_WIND + 30 || this.horizontalCollision || this.verticalCollision || fromCenter > R - 7) {
+        if (t > CHARGE_WIND + 30 || this.verticalCollision || fromCenter > R - 7) {
             this.setDeltaMovement(Vec3.ZERO);
             this.endAttack(50);
         }

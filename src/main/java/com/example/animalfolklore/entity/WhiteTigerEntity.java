@@ -444,7 +444,7 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         return this.phaseTwo || this.getHealth() < this.getMaxHealth() * 0.5f;
     }
 
-    private void walkTowards(Vec3 to, double speed) {
+    void walkTowards(Vec3 to, double speed) {
         Vec3 diff = to.subtract(this.position());
         Vec3 flat = new Vec3(diff.x, 0.0, diff.z);
         double dist = flat.length();
@@ -452,7 +452,9 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
         Vec3 wanted = dist < 0.5 ? Vec3.ZERO : flat.scale(Math.min(speed, dist) / dist);
         Vec3 motion = new Vec3(Mth.lerp(0.25, cur.x, wanted.x), this.onGround() ? -0.1 : Math.max(-2.0, cur.y - 0.08), Mth.lerp(0.25, cur.z, wanted.z));
         this.setDeltaMovement(motion);
+        Vec3 from = this.position();
         this.move(MoverType.SELF, motion);
+        BossScale.stride(this, from, motion);
         if (motion.horizontalDistanceSqr() > 0.0004) {
             this.faceYaw((float) (Mth.atan2(motion.z, motion.x) * Mth.RAD_TO_DEG) - 90.0f, 0.18f);
         }
@@ -522,7 +524,6 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     private void tickEmerging(ServerLevel level) {
         Vec3 c = this.center();
         this.walkTowards(c, 0.5);
-        if (this.stateTicks > 10 && (this.horizontalCollision || !level.noCollision(this))) this.setPos(c.x, c.y, c.z);   // 커진 몸이 문에 걸리면 마당 가운데로 뛰쳐나온다
         if (this.tickCount % 3 == 0) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRAVEL.defaultBlockState()),
                     this.getX(), this.getY() + 0.2, this.getZ(), 10, 2.0, 0.1, 2.0, 0.1);
