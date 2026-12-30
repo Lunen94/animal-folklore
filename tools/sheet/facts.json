@@ -14371,7 +14371,7 @@
       "enchantable": true,
       "attributes": [
         "armor|4.0|ADD_VALUE|HEAD",
-        "armor_toughness|4.0|ADD_VALUE|HEAD",
+        "armor_toughness|3.75|ADD_VALUE|HEAD",
         "knockback_resistance|0.10000000149011612|ADD_VALUE|HEAD"
       ],
       "tip": [
@@ -14389,21 +14389,21 @@
           "color": "gold"
         },
         {
-          "translate": "tooltip.animalfolklore.imugi_helmet.1",
-          "color": "gray"
-        },
-        {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            7,
-            "3.5"
+            5,
+            "2.5"
           ],
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.imugi_elements",
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            5
           ],
           "color": "light_purple"
         },
@@ -14415,11 +14415,33 @@
           "color": "dark_green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.imugi_helmet",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.enchant",
           "with": [
-            2
+            3
           ],
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus_two",
+          "with": [
+            {
+              "translate": "set_bonus_two.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14450,7 +14472,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3.75"
               ]
             },
             {
@@ -14488,7 +14510,7 @@
       "enchantable": true,
       "attributes": [
         "armor|9.0|ADD_VALUE|CHEST",
-        "armor_toughness|4.0|ADD_VALUE|CHEST",
+        "armor_toughness|3.75|ADD_VALUE|CHEST",
         "knockback_resistance|0.10000000149011612|ADD_VALUE|CHEST"
       ],
       "tip": [
@@ -14506,21 +14528,21 @@
           "color": "gold"
         },
         {
-          "translate": "tooltip.animalfolklore.imugi_chestplate.1",
-          "color": "gray"
-        },
-        {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            7,
-            "3.5"
+            5,
+            "2.5"
           ],
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.imugi_elements",
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            5
           ],
           "color": "light_purple"
         },
@@ -14532,11 +14554,33 @@
           "color": "dark_green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.imugi_chestplate",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.enchant",
           "with": [
-            2
+            3
           ],
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus_two",
+          "with": [
+            {
+              "translate": "set_bonus_two.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14567,7 +14611,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3.75"
               ]
             },
             {
@@ -14604,8 +14648,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|8.0|ADD_VALUE|LEGS",
-        "armor_toughness|4.0|ADD_VALUE|LEGS",
+        "armor|7.0|ADD_VALUE|LEGS",
+        "armor_toughness|3.75|ADD_VALUE|LEGS",
         "knockback_resistance|0.10000000149011612|ADD_VALUE|LEGS"
       ],
       "tip": [
@@ -14623,21 +14667,21 @@
           "color": "gold"
         },
         {
-          "translate": "tooltip.animalfolklore.imugi_leggings.1",
-          "color": "gray"
-        },
-        {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            7,
-            "3.5"
+            5,
+            "2.5"
           ],
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.imugi_elements",
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            5
           ],
           "color": "light_purple"
         },
@@ -14649,11 +14693,33 @@
           "color": "dark_green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.imugi_leggings",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.enchant",
           "with": [
-            2
+            3
           ],
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus_two",
+          "with": [
+            {
+              "translate": "set_bonus_two.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14666,7 +14732,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "8"
+                "7"
               ]
             },
             {
@@ -14684,7 +14750,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3.75"
               ]
             },
             {
@@ -14722,9 +14788,8 @@
       "enchantable": true,
       "attributes": [
         "armor|4.0|ADD_VALUE|FEET",
-        "armor_toughness|4.0|ADD_VALUE|FEET",
-        "knockback_resistance|0.1|ADD_VALUE|FEET",
-        "water_movement_efficiency|1.0|ADD_VALUE|FEET"
+        "armor_toughness|3.75|ADD_VALUE|FEET",
+        "knockback_resistance|0.10000000149011612|ADD_VALUE|FEET"
       ],
       "tip": [
         {
@@ -14741,21 +14806,21 @@
           "color": "gold"
         },
         {
-          "translate": "tooltip.animalfolklore.imugi_boots.1",
-          "color": "gray"
-        },
-        {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            7,
-            "3.5"
+            5,
+            "2.5"
           ],
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.imugi_elements",
+          "color": "gray"
+        },
+        {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            5
           ],
           "color": "light_purple"
         },
@@ -14767,11 +14832,33 @@
           "color": "dark_green"
         },
         {
+          "translate": "piece_bonus.animalfolklore.imugi_boots",
+          "color": "aqua"
+        },
+        {
           "translate": "tooltip.animalfolklore.guardian.enchant",
           "with": [
-            2
+            3
           ],
           "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus_two",
+          "with": [
+            {
+              "translate": "set_bonus_two.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.set_bonus",
+          "with": [
+            {
+              "translate": "set_bonus.animalfolklore.imugi"
+            }
+          ],
+          "color": "gold"
         },
         "",
         {
@@ -14802,7 +14889,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "4"
+                "3.75"
               ]
             },
             {
@@ -14825,24 +14912,6 @@
             },
             {
               "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "1"
-              ]
-            },
-            {
-              "translate": "attribute.name.water_movement_efficiency"
             }
           ],
           "extra": [
@@ -23036,7 +23105,7 @@
       "attributes": {
         "armor": 24.0,
         "armor_toughness": 12.0,
-        "attack_damage": 38.0,
+        "attack_damage": 24.0,
         "attack_knockback": 0.0,
         "burning_time": 1.0,
         "camera_distance": 4.0,
@@ -23047,7 +23116,7 @@
         "jump_strength": 0.41999998688697815,
         "knockback_resistance": 1.0,
         "max_absorption": 0.0,
-        "max_health": 2600.0,
+        "max_health": 2200.0,
         "movement_efficiency": 0.0,
         "movement_speed": 0.3,
         "oxygen_bonus": 0.0,
