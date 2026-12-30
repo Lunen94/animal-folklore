@@ -18,9 +18,9 @@ public final class BossScale {
      * 사방신을 니드호그만 하게 다시 키움 (2026-12-30 사용자 결정): 백호 몸길이 약 35, 현무 약 34, 주작 날개폭 약 46, 청룡 몸길이 약 77블록.
      * 현무는 물 돔(안쪽 반지름 34)에 맞춰 처음 크기인 1.3 까지만.
      */
-    public static final float TIGER = 1.7f, TORTOISE = 1.3f, VERMILION = 1.8f, AZURE = 1.95f;
+    public static final float TIGER = 2.2f, TORTOISE = 1.3f, VERMILION = 1.8f, AZURE = 1.95f;
     /** 백호의 공격 거리·범위: 몸보다 덜 줄인다. */
-    public static final float TIGER_REACH = 1.5f;
+    public static final float TIGER_REACH = 1.8f;
     /** 백호 덮치기의 반경: 보고 피할 수 있게 몸만큼 키우지 않는다. */
     public static final double TIGER_POUNCE = 7.0;
 
