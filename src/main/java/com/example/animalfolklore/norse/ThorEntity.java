@@ -45,7 +45,7 @@ import net.minecraft.world.entity.LightningBolt;
  * <ul>
  *   <li>6초마다 상대 곁에 번개 (2단계는 둘), 10초마다 묠니르를 던져 맞힌다(12 피해 + 크게 밀침).</li>
  *   <li>20초마다 <b>천둥 내려찍기</b>: 묠니르를 치켜들고 하늘로 날아올랐다가 상대를 향해 내리꽂는다 —
- *       표시된 자리 7칸 안 36 + 마비 1겹, 14칸까지 18. 구덩이 속은 무사.</li>
+ *       표시된 자리 7칸 안 물리 30 + 번개 30 + 마비 1겹, 14칸까지 절반씩. 구덩이 속은 무사.</li>
  *   <li>2단계 (체력 절반 아래, 한 번): "내 이름은 토르, 오딘의 아들!"이라 외치며 갑옷을 입는다 —
  *       방어 24 → 28, 이동 속도 1.3배, 곁(6블록)에 1초마다 번개 피해 2.</li>
  * </ul>
@@ -55,8 +55,9 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_ARMORED =
             net.minecraft.network.syncher.SynchedEntityData.defineId(ThorEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks, burstWind;
-    // 기본 공격 24 (오딘과 같게, 2026-12-30): 약패턴 = 12, 천둥 내려찍기 = 큰 패턴 ×1.5, 번개 갑옷 폭발(2단계) = ×1.4
-    private static final float WEAK = 12.0f, SLAM = 36.0f;
+    // 기본 공격 24 (오딘과 같게, 2026-12-30): 약패턴 = 12, 번개 갑옷 폭발(2단계) = ×1.4
+    // 천둥 내려찍기 = 물리 30 + 번개 30 (사용자 결정 2026-12-30). 바깥은 절반씩
+    private static final float WEAK = 12.0f, SLAM_BODY = 30.0f, SLAM_BOLT = 30.0f;
     private static final double SLAM_INNER = 7.0, SLAM_OUTER = 14.0;
     private static final int SLAM_WAIT = 50;
     private Vec3 slamAt = Vec3.ZERO;
@@ -306,7 +307,11 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             double d = Math.hypot(e.getX() - this.slamAt.x, e.getZ() - this.slamAt.z);
             if (d > SLAM_OUTER || e.getY() < this.slamAt.y - 2.0) continue;
             boolean center = d <= SLAM_INNER;
-            if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), center ? SLAM : SLAM * 0.5f) && center) {
+            float part = center ? 1.0f : 0.5f;
+            boolean body = e.hurtServer(level, this.damageSources().mobAttack(this), SLAM_BODY * part);
+            if (body) e.invulnerableTime = 0;   // 둘은 한 번의 타격이다: 맞은 뒤 무적 시간이 번개 몫을 지우지 않게
+            boolean bolt = e.isAlive() && e.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), SLAM_BOLT * part);
+            if ((body || bolt) && center && e.isAlive()) {
                 com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
             }
             if (e instanceof Player) Cue.bolt(level, e.position());
@@ -319,12 +324,19 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
         for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(c.offset(-8, -1, -8), c.offset(8, -1, 8))) level.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2 | 16);
         ThorEntity b = NorseRegistry.THOR.get().create(level, EntitySpawnReason.COMMAND);
         b.setPos(c.getX() + 5.5, c.getY(), c.getZ() + 0.5);
-        double[][] at = {{0, 0}, {10, 0}, {18, 0}, {0, -4}};
-        LivingEntity[] v = new LivingEntity[4];
-        for (int i = 0; i < 4; i++) {
+        double[][] at = {{0, 0}, {10, 0}, {18, 0}, {0, -4}, {3, 0}};
+        LivingEntity[] v = new LivingEntity[5];
+        for (int i = 0; i < 5; i++) {
             var g = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.COMMAND);
             g.setNoAi(true);
             g.setPos(c.getX() + 0.5 + at[i][0], c.getY() + at[i][1], c.getZ() + 0.5);
+            if (i == 4) {   // 다이아 한 벌
+                g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_HELMET));
+                g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE));
+                g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_LEGGINGS));
+                g.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_BOOTS));
+                g.tick();
+            }
             level.addFreshEntity(g);
             v[i] = g;
         }
@@ -343,8 +355,8 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
             ticks++;
         }
         StringBuilder out = new StringBuilder("SMOKE thor slam");
-        String[] n = {"center", "outer10", "far18", "pit"};
-        for (int i = 0; i < 4; i++) {
+        String[] n = {"center", "outer10", "far18", "pit", "diamond"};
+        for (int i = 0; i < 5; i++) {
             out.append(String.format(" %s %.1f paralysis %s", n[i], v[i].getMaxHealth() - v[i].getHealth(), v[i].hasEffect(com.example.animalfolklore.registry.ModEffects.PARALYSIS)));
             v[i].discard();
         }
@@ -370,6 +382,12 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
         this.armor(in.getBooleanOr("Armored", false));
+        // 예전 수치(체력 2600 · 공격 38)로 저장된 토르도 지금 수치를 쓴다
+        var hp = this.getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) hp.setBaseValue(2200.0);
+        var atk = this.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (atk != null) atk.setBaseValue(24.0);
+        this.setHealth(Math.min(this.getHealth(), this.getMaxHealth()));
     }
 
     @Override
