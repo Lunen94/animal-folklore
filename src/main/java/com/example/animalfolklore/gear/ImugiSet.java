@@ -176,6 +176,17 @@ public final class ImugiSet {
 
     // ------------------------------------------------------------------ 자동 시험
 
+    /** 가짜 플레이어는 틱이 돌지 않아 입은 것의 능력치가 붙지 않는다: 손으로 붙였다 뗀다. */
+    private static void modifiers(Player p, boolean on) {
+        for (EquipmentSlot slot : EquipmentSlot.values())
+            p.getItemBySlot(slot).forEachModifier(slot, (attr, mod) -> {
+                var inst = p.getAttribute(attr);
+                if (inst == null) return;
+                if (on) inst.addOrUpdateTransientModifier(mod);
+                else inst.removeModifier(mod.id());
+            });
+    }
+
     public static void selfTest(ServerLevel level) {
         var p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
         int age = p.tickCount;
@@ -185,8 +196,10 @@ public final class ImugiSet {
         p.tickCount = 10;
         onTick(new PlayerTickEvent.Post(p));
         double walk = p.getAttributeValue(Attributes.MOVEMENT_SPEED), swim = p.getAttributeValue(NeoForgeMod.SWIM_SPEED), fall = p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER);
+        var held = p.getMainHandItem();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
         SetBonus.dress(p, "imugi");
-        p.detectEquipmentUpdates();
+        modifiers(p, true);
         onTick(new PlayerTickEvent.Post(p));
         StringBuilder out = new StringBuilder("SMOKE imugi set ").append(SetBonus.of(p) == SetBonus.IMUGI);
         out.append(String.format(" armor %.0f/%.1f durability %d speed x%.2f swim x%.2f fall x%.2f breath x%.2f enchant +%d magicdef %.2f poison %.2f", p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS),
@@ -232,8 +245,9 @@ public final class ImugiSet {
             g.discard();
         }
         out.append(String.format(" (attack %.1f)", p.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        modifiers(p, false);
         SetBonus.dress(p, null);
-        p.detectEquipmentUpdates();
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         onTick(new PlayerTickEvent.Post(p));
         TAIL.remove(p);
         p.tickCount = age;
