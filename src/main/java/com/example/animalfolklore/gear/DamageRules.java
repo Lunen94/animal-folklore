@@ -120,7 +120,7 @@ public final class DamageRules {
         suit("white_tiger_guard", Element.METAL, 60, 55, false);
         suit("qilin_guard", Element.GOLD, 28, 80, false);
         for (String q : PIECES) WARDS.computeIfPresent("qilin_guard_" + q, (k, w) -> new Ward(w.element(), 7, w.magic(), w.poison()));   // 속성치는 부위마다 7
-        set("qilin", Element.GOLD, 15, 19, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 속성 18 → 26 → 32 → 황금 15, 마법 방어는 2026-12-31 사용자 결정 7 → 8 → 15 → 19
+        set("qilin", Element.GOLD, 15, 19, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 속성 18 → 26 → 32 → 황금 15, 마법 방어는 2026-12-31 사용자 결정 7 → 8 → 13 → 19
         one(Element.GOLD, 15, 19, "qilin_winged_chestplate");
         one(Element.FIRE, 18, 7, "heatproof_scale_chestplate");
         one(Element.WATER, 18, 7, "flowing_frost_helmet");
@@ -130,10 +130,10 @@ public final class DamageRules {
         one(Element.WATER, 26, 8, "earth_turtle_flowing_frost_helmet");
         one(Element.WIND, 26, 8, "thunder_storm_feather_leggings");
         one(Element.METAL, 26, 8, "luwu_bristle_fur_boots");
-        one(Element.FIRE, 32, 15, "vermilion_chestplate", "vermilion_winged_chestplate");
-        one(Element.WATER, 32, 15, "black_tortoise_helmet");
-        one(Element.WIND, 32, 15, "azure_dragon_leggings");
-        one(Element.METAL, 32, 15, "white_tiger_boots");
+        one(Element.FIRE, 32, 13, "vermilion_chestplate", "vermilion_winged_chestplate");
+        one(Element.WATER, 32, 13, "black_tortoise_helmet");
+        one(Element.WIND, 32, 13, "azure_dragon_leggings");
+        one(Element.METAL, 32, 13, "white_tiger_boots");
     }
 
     private static @Nullable String path(@Nullable Identifier id) {
