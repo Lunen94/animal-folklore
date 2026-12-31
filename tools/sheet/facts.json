@@ -4993,7 +4993,7 @@
             {
               "translate": "element.animalfolklore.gold"
             },
-            5
+            8
           ],
           "color": "gold"
         }
@@ -5213,8 +5213,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "green"
         },
@@ -5306,8 +5306,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            4,
-            "2"
+            10,
+            "5"
           ],
           "color": "green"
         },
@@ -5399,8 +5399,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            4,
-            "2"
+            8,
+            "4"
           ],
           "color": "green"
         },
@@ -5492,8 +5492,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "green"
         },
@@ -5585,8 +5585,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "green"
         },
@@ -5685,8 +5685,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            6,
-            "3"
+            15,
+            "7.5"
           ],
           "color": "green"
         },
@@ -5785,8 +5785,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            6,
-            "3"
+            12,
+            "6"
           ],
           "color": "green"
         },
@@ -5885,8 +5885,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "green"
         },
@@ -6031,7 +6031,7 @@
             {
               "translate": "element.animalfolklore.wind"
             },
-            5
+            8
           ],
           "color": "green"
         },
@@ -6399,8 +6399,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "red"
         },
@@ -6492,8 +6492,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            4,
-            "2"
+            10,
+            "5"
           ],
           "color": "red"
         },
@@ -6585,8 +6585,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            4,
-            "2"
+            8,
+            "4"
           ],
           "color": "red"
         },
@@ -6678,8 +6678,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "red"
         },
@@ -6771,8 +6771,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "red"
         },
@@ -6871,8 +6871,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            6,
-            "3"
+            15,
+            "7.5"
           ],
           "color": "red"
         },
@@ -6971,8 +6971,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            6,
-            "3"
+            12,
+            "6"
           ],
           "color": "red"
         },
@@ -7071,8 +7071,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "red"
         },
@@ -7152,7 +7152,7 @@
       "enchantable": true,
       "attributes": [
         "armor|3.0|ADD_VALUE|HEAD",
-        "armor_toughness|2.5|ADD_VALUE|HEAD"
+        "armor_toughness|3.0|ADD_VALUE|HEAD"
       ],
       "tip": [
         {
@@ -7171,8 +7171,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "blue"
         },
@@ -7225,7 +7225,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3"
               ]
             },
             {
@@ -7245,7 +7245,7 @@
       "enchantable": true,
       "attributes": [
         "armor|8.0|ADD_VALUE|CHEST",
-        "armor_toughness|2.5|ADD_VALUE|CHEST"
+        "armor_toughness|3.0|ADD_VALUE|CHEST"
       ],
       "tip": [
         {
@@ -7264,8 +7264,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            4,
-            "2"
+            10,
+            "5"
           ],
           "color": "blue"
         },
@@ -7318,7 +7318,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3"
               ]
             },
             {
@@ -7337,8 +7337,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|6.0|ADD_VALUE|LEGS",
-        "armor_toughness|2.5|ADD_VALUE|LEGS"
+        "armor|7.0|ADD_VALUE|LEGS",
+        "armor_toughness|3.0|ADD_VALUE|LEGS"
       ],
       "tip": [
         {
@@ -7357,8 +7357,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            4,
-            "2"
+            8,
+            "4"
           ],
           "color": "blue"
         },
@@ -7393,7 +7393,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "6"
+                "7"
               ]
             },
             {
@@ -7411,7 +7411,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3"
               ]
             },
             {
@@ -7430,8 +7430,8 @@
       "stack": 1,
       "enchantable": true,
       "attributes": [
-        "armor|3.0|ADD_VALUE|FEET",
-        "armor_toughness|2.5|ADD_VALUE|FEET"
+        "armor|4.0|ADD_VALUE|FEET",
+        "armor_toughness|3.0|ADD_VALUE|FEET"
       ],
       "tip": [
         {
@@ -7450,8 +7450,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "blue"
         },
@@ -7486,7 +7486,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "3"
+                "4"
               ]
             },
             {
@@ -7504,7 +7504,7 @@
             {
               "translate": "neoforge.value.flat",
               "with": [
-                "2.5"
+                "3"
               ]
             },
             {
@@ -7544,8 +7544,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "blue"
         },
@@ -7663,8 +7663,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            15,
+            "7.5"
           ],
           "color": "blue"
         },
@@ -7782,8 +7782,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            12,
+            "6"
           ],
           "color": "blue"
         },
@@ -7901,8 +7901,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "blue"
         },
@@ -8019,8 +8019,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "white"
         },
@@ -8112,8 +8112,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            4,
-            "2"
+            10,
+            "5"
           ],
           "color": "white"
         },
@@ -8205,8 +8205,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            4,
-            "2"
+            8,
+            "4"
           ],
           "color": "white"
         },
@@ -8298,8 +8298,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            4,
-            "2"
+            6,
+            "3"
           ],
           "color": "white"
         },
@@ -8391,8 +8391,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "white"
         },
@@ -8491,8 +8491,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            6,
-            "3"
+            15,
+            "7.5"
           ],
           "color": "white"
         },
@@ -8591,8 +8591,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            6,
-            "3"
+            12,
+            "6"
           ],
           "color": "white"
         },
@@ -8691,8 +8691,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "white"
         },
@@ -8799,7 +8799,7 @@
             {
               "translate": "element.animalfolklore.fire"
             },
-            4
+            6
           ],
           "color": "red"
         },
@@ -9043,7 +9043,7 @@
             {
               "translate": "element.animalfolklore.metal"
             },
-            6
+            10
           ],
           "color": "white"
         },
@@ -9126,7 +9126,7 @@
             {
               "translate": "element.animalfolklore.fire"
             },
-            6
+            9
           ],
           "color": "red"
         },
@@ -9651,7 +9651,7 @@
             {
               "translate": "element.animalfolklore.wind"
             },
-            6
+            12
           ],
           "color": "green"
         },
@@ -14391,8 +14391,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            5,
-            "2.5"
+            8,
+            "4"
           ],
           "color": "blue"
         },
@@ -14530,8 +14530,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            5,
-            "2.5"
+            14,
+            "7"
           ],
           "color": "blue"
         },
@@ -14669,8 +14669,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            5,
-            "2.5"
+            10,
+            "5"
           ],
           "color": "blue"
         },
@@ -14808,8 +14808,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            5,
-            "2.5"
+            8,
+            "4"
           ],
           "color": "blue"
         },
@@ -14971,7 +14971,7 @@
             {
               "translate": "element.animalfolklore.water"
             },
-            6
+            10
           ],
           "color": "blue"
         },
@@ -15066,7 +15066,7 @@
             {
               "translate": "element.animalfolklore.water"
             },
-            5
+            7
           ],
           "color": "blue"
         },
@@ -15610,8 +15610,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "blue"
         },
@@ -15727,8 +15727,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            15,
+            "7.5"
           ],
           "color": "blue"
         },
@@ -15844,8 +15844,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            12,
+            "6"
           ],
           "color": "blue"
         },
@@ -15961,8 +15961,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            6,
-            "3"
+            9,
+            "4.5"
           ],
           "color": "blue"
         },
@@ -16084,7 +16084,7 @@
             {
               "translate": "element.animalfolklore.fire"
             },
-            4
+            7
           ],
           "color": "red"
         },
@@ -16627,8 +16627,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "green"
         },
@@ -16746,8 +16746,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            10,
-            "5"
+            20,
+            "10"
           ],
           "color": "green"
         },
@@ -16865,8 +16865,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            10,
-            "5"
+            16,
+            "8"
           ],
           "color": "green"
         },
@@ -16984,8 +16984,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.wind",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "green"
         },
@@ -17103,8 +17103,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "blue"
         },
@@ -17222,8 +17222,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            10,
-            "5"
+            20,
+            "10"
           ],
           "color": "blue"
         },
@@ -17341,8 +17341,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            10,
-            "5"
+            16,
+            "8"
           ],
           "color": "blue"
         },
@@ -17460,8 +17460,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.water",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "blue"
         },
@@ -17579,8 +17579,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "red"
         },
@@ -17698,8 +17698,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            10,
-            "5"
+            20,
+            "10"
           ],
           "color": "red"
         },
@@ -17817,8 +17817,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            10,
-            "5"
+            16,
+            "8"
           ],
           "color": "red"
         },
@@ -17936,8 +17936,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.fire",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "red"
         },
@@ -18055,8 +18055,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "white"
         },
@@ -18174,8 +18174,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            10,
-            "5"
+            20,
+            "10"
           ],
           "color": "white"
         },
@@ -18293,8 +18293,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            10,
-            "5"
+            16,
+            "8"
           ],
           "color": "white"
         },
@@ -18412,8 +18412,8 @@
         {
           "translate": "tooltip.animalfolklore.element.armor.metal",
           "with": [
-            10,
-            "5"
+            12,
+            "6"
           ],
           "color": "white"
         },
@@ -18640,7 +18640,7 @@
             {
               "translate": "element.animalfolklore.wind"
             },
-            8
+            14
           ],
           "color": "green"
         },
@@ -18709,7 +18709,7 @@
             {
               "translate": "element.animalfolklore.water"
             },
-            10
+            16
           ],
           "color": "blue"
         },
@@ -18778,7 +18778,7 @@
             {
               "translate": "element.animalfolklore.metal"
             },
-            5
+            9
           ],
           "color": "white"
         },
@@ -18844,7 +18844,7 @@
             {
               "translate": "element.animalfolklore.fire"
             },
-            7
+            12
           ],
           "color": "red"
         }
@@ -20270,8 +20270,8 @@
         "swim_speed": 1.0,
         "nametag_distance": 32.0
       },
-      "w": 9.900001,
-      "h": 15.400001,
+      "w": 7.65,
+      "h": 11.900001,
       "magic": 0.4,
       "fire": 0.35,
       "water": 0.35,
