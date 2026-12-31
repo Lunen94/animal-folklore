@@ -100,7 +100,7 @@ public class BifangEntity extends Monster implements MidbossLair.Bound, com.exam
 
     public static final int PERCH = 0, CIRCLE = 1, EMBERS = 2, BREATH = 3, DIVE = 4, LANDED = 5, CRY = 6, CLIMB = 7, SIT = 8, WAKE = 9, GLIDE = 10, PILLAR = 11;
     // 기본 공격 18: 약패턴 = 9, 외발 내려찍기 = 큰 패턴 ×1.5
-    private static final float PATCH_DAMAGE = 5.0f, BREATH_DAMAGE = 5.0f, STOMP_DAMAGE = 24.0f, WEAK_FIRE = 6.0f;
+    private static final float PATCH_DAMAGE = 9.0f, BREATH_DAMAGE = 9.0f, STOMP_DAMAGE = 27.0f, WEAK_FIRE = 9.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 6);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 화재 징조 — 불새의 대화재 (체력 40%, 7초, 전멸형). 물 칸에 서거나 화염 저항이면 무사 */

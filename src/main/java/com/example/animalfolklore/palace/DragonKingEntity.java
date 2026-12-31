@@ -355,7 +355,7 @@ public class DragonKingEntity extends PathfinderMob {
                     Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
                     if (to.length() > 10.5 || to.length() < 0.01) continue;
                     if (to.normalize().dot(look) < Math.cos(Math.toRadians(40))) continue;
-                    if (e.hurtServer(level, src, 36.0f)) {
+                    if (e.hurtServer(level, src, 50.0f)) {
                         e.knockback(2.2, -to.x, -to.z);
                         e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
                     }
@@ -367,7 +367,7 @@ public class DragonKingEntity extends PathfinderMob {
                     level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, g.x, g.y + 0.5, g.z, 40, 0.5, 2.0, 0.5, 0.3);
                     level.playSound(null, g.x, g.y, g.z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.HOSTILE, 2.0f, 0.8f);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.6, 3.0, 1.6), this::isFoe)) {
-                        if (e.hurtServer(level, src, 28.0f)) {
+                        if (e.hurtServer(level, src, 40.0f)) {
                             e.setDeltaMovement(e.getDeltaMovement().add(0, 1.1, 0));
                             e.hurtMarked = true;
                         }
@@ -378,7 +378,7 @@ public class DragonKingEntity extends PathfinderMob {
                 for (Vec3 g : this.geysers) {
                     Cue.bolt(level, g);
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(g, g).inflate(1.8, 3.0, 1.8), this::isFoe)) {
-                        e.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), 44.0f);
+                        e.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), 62.0f);
                     }
                 }
             }

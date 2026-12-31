@@ -83,8 +83,8 @@ public class WhiteTigerEntity extends Monster implements BossPart.Host {
     private static final float POUNCE_DAMAGE = 57.0f;
     private static final float CLAW_DAMAGE = 6.5f;
     private static final float TAIL_DAMAGE = 19.0f;
-    private static final float BLADE_DAMAGE = 32.0f;
-    private static final float SPIKE_DAMAGE = 32.0f;
+    private static final float BLADE_DAMAGE = 49.4f;
+    private static final float SPIKE_DAMAGE = 49.4f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private @Nullable LivingEntity marked;
     private Vec3 markDir = Vec3.ZERO;

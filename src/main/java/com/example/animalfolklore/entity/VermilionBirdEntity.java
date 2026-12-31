@@ -59,11 +59,11 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
     private static final double ORBIT_HEIGHT = 30.0;
     private static final double ARENA = 80.0;          // 이 범위의 플레이어와 싸운다
     // 기본 공격 30: 약패턴 = 15 (숨결은 0.5초마다 7.5), 급강하 = 큰 패턴 ×1.5, 불비 = 큰 패턴 ×1.3
-    private static final float BREATH_DAMAGE = 4.5f;
-    private static final float DIVE_DAMAGE = 32.0f;
-    private static final float METEOR_DAMAGE = 28.0f;
-    private static final float CONTACT_DAMAGE = 9.0f;
-    private static final float FEATHER_DAMAGE = 11.0f;
+    private static final float BREATH_DAMAGE = 7.5f;
+    private static final float DIVE_DAMAGE = 45.0f;
+    private static final float METEOR_DAMAGE = 39.0f;
+    private static final float CONTACT_DAMAGE = 15.0f;
+    private static final float FEATHER_DAMAGE = 15.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 불의 심판 — 붉은 하늘 (체력 60%, 8초, 반칸형). 물 칸에 서거나 화염 저항 */

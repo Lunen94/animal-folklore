@@ -78,9 +78,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     private static final double CLEARANCE = 10.0;
     private static final double ARENA = 64.0;
     // 기본 공격 32: 약패턴 = 16 (숨결은 0.25초마다 4), 낙뢰 = 큰 패턴 ×1.3
-    private static final float BREATH_DAMAGE = 2.5f;
-    private static final float BLADE_DAMAGE = 11.0f;
-    private static final float BOLT_DAMAGE = 30.0f;
+    private static final float BREATH_DAMAGE = 4.0f;
+    private static final float BLADE_DAMAGE = 16.0f;
+    private static final float BOLT_DAMAGE = 41.6f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 대홍수 번개 — 날씨 재앙 (체력 60%, 8초, 반칸형). 구리 피뢰침 곁(3칸)이나 건물 안 */

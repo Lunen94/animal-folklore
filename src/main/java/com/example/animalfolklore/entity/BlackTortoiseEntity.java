@@ -79,8 +79,8 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     private static final int H = BlackTortoiseTemplePiece.H;
     // 기본 공격 24: 약패턴 = 12, 소용돌이 = 큰 패턴 ×1.3, 돌진 ×1.5, 해일 구르기 ×1.4
     private static final float CONTACT_DAMAGE = 12.0f;
-    private static final float WAVE_DAMAGE = 24.0f;
-    private static final float SPIKE_DAMAGE = 9.0f;
+    private static final float WAVE_DAMAGE = 33.6f;
+    private static final float SPIKE_DAMAGE = 12.0f;
     private static final float SNAKE_DAMAGE = 12.0f;
     private static final float BITE_DAMAGE = 31.2f;
     private static final float CHARGE_DAMAGE = 36.0f;
@@ -102,7 +102,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
     }
     private static final float FROST_AMOUNT = 2.0f;
     private static final int SPIKE_FUSE = 30;
-    private static final float BREATH_DAMAGE = 2.5f;      // 0.25초마다
+    private static final float BREATH_DAMAGE = 4.0f;      // 0.25초마다
     private static final double BREATH_RANGE = 26.0;
     private static final int BREATH_WINDUP = 20;
     private static final int BREATH_TIME = 50;
@@ -729,7 +729,7 @@ public class BlackTortoiseEntity extends Monster implements BossPart.Host {
         }
         if (this.stateTicks >= 70) {
             this.playSound(SoundEvents.SHULKER_OPEN, 4.0f, 0.5f);
-            this.shockwave(level, this.position(), 10.0, 7.0f);
+            this.shockwave(level, this.position(), 10.0, 10.0f);
             this.endAttack(70);
         }
     }
