@@ -673,7 +673,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            7
           ],
           "color": "light_purple"
         },
@@ -807,7 +807,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            7
           ],
           "color": "light_purple"
         },
@@ -948,7 +948,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            10
+            8
           ],
           "color": "light_purple"
         },
@@ -1089,7 +1089,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            10
+            8
           ],
           "color": "light_purple"
         },
@@ -1227,7 +1227,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            7
           ],
           "color": "light_purple"
         },
@@ -1372,7 +1372,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            10
+            8
           ],
           "color": "light_purple"
         },
@@ -1557,7 +1557,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            7
           ],
           "color": "light_purple"
         },
@@ -1698,7 +1698,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            10
+            8
           ],
           "color": "light_purple"
         },
@@ -13250,7 +13250,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            15
+            19
           ],
           "color": "light_purple"
         },
@@ -13395,7 +13395,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            15
+            19
           ],
           "color": "light_purple"
         },
@@ -13544,7 +13544,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            15
+            19
           ],
           "color": "light_purple"
         },
@@ -13689,7 +13689,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            15
+            19
           ],
           "color": "light_purple"
         },
@@ -13836,7 +13836,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            15
+            19
           ],
           "color": "light_purple"
         },
