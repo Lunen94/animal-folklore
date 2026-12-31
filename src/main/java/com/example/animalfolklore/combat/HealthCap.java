@@ -25,6 +25,9 @@ public final class HealthCap {
 
     private static void raise() {
         if (Attributes.MAX_HEALTH.value() instanceof RangedAttribute a && a.maxValue < CAP) a.maxValue = CAP;
+        // 방어력 30·강도 20 상한도 올린다 (사용자 결정 2026-12-31)
+        if (Attributes.ARMOR.value() instanceof RangedAttribute a && a.maxValue < 100.0) a.maxValue = 100.0;
+        if (Attributes.ARMOR_TOUGHNESS.value() instanceof RangedAttribute a && a.maxValue < 50.0) a.maxValue = 50.0;
         LogUtils.getLogger().info("Max health cap: 3000 -> {}", Attributes.MAX_HEALTH.value().sanitizeValue(3000.0));
     }
 

@@ -86,8 +86,8 @@ public final class DevSection {
                     o.addProperty("h", mob.getBbHeight());
                     o.addProperty("magic", com.example.animalfolklore.gear.DamageRules.magicDefense(mob));
                     for (var e : com.example.animalfolklore.gear.ElementCycle.Element.values()) o.addProperty(e.key(), com.example.animalfolklore.gear.DamageRules.elementDefense(mob, e));
-                    var own = com.example.animalfolklore.gear.ElementCycle.kind(mob);
-                    if (own != null) o.addProperty("element", own.key());
+                    var own = com.example.animalfolklore.gear.ElementCycle.kinds(mob);
+                    if (!own.isEmpty()) o.addProperty("element", String.join(",", own.stream().map(k -> k.key()).toList()));
                     mob.discard();
                 } catch (Throwable t) {
                     o.addProperty("error", t.toString());

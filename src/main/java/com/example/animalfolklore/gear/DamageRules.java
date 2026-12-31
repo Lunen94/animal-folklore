@@ -86,11 +86,17 @@ public final class DamageRules {
         for (int i = 0; i < 4; i++) WARDS.put(name + "_" + PIECES[i], new Ward(e, points, magic, venom ? VENOM[i] : 0));
     }
 
-    /** 한 벌 합을 부위에 나눈다 (투구 20%, 갑옷 34%, 각반 26%, 신발 20%). 사용자 결정 2026-12-31: 1단계 30, 2단계 45, 사방신 60. */
+    /** 한 벌 합을 부위에 나눈다 (투구 20%, 갑옷 34%, 각반 26%, 신발 20%). 사용자 결정 2026-12-31: 1단계 30, 2단계 45, 사방신 60.
+     *  마법 방어 (한 벌, 사용자 결정 2026-12-31): 1단계 30, 2단계 35, 이무기 45, 사방신 55, 청룡 65, 기린 80. */
     private static void suit(String name, Element e, int total, int magic, boolean venom) {
+        int[] n = split(total), m = split(magic);
+        for (int i = 0; i < 4; i++) WARDS.put(name + "_" + PIECES[i], new Ward(e, n[i], m[i], venom ? VENOM[i] : 0));
+    }
+
+    /** 한 벌 합 → 투구·갑옷·각반·신발. */
+    private static int[] split(int total) {
         int side = total / 5, chest = Math.round(total * 0.34f);
-        int[] n = {side, chest, total - side * 2 - chest, side};
-        for (int i = 0; i < 4; i++) WARDS.put(name + "_" + PIECES[i], new Ward(e, n[i], magic, venom ? VENOM[i] : 0));
+        return new int[]{side, chest, total - side * 2 - chest, side};
     }
 
     private static void one(Element e, int points, int magic, String... items) {
@@ -98,21 +104,22 @@ public final class DamageRules {
     }
 
     static {
-        suit("heat_scale", Element.FIRE, 30, 0, false);
-        suit("ink_silk", Element.WATER, 30, 0, false);
-        suit("sky_feather", Element.WIND, 30, 0, false);
-        suit("bristle_white_fur", Element.METAL, 30, 0, false);
-        suit("bifang_flame", Element.FIRE, 45, 2, false);
-        suit("earth_turtle", Element.WATER, 45, 2, false);
-        suit("raiju_hide", Element.WIND, 45, 2, false);
-        suit("luwu_pelt", Element.METAL, 45, 2, false);
-        suit("jormungandr", Element.WATER, 45, 2, true);
-        suit("imugi", Element.WATER, 40, 5, true);   // 불·바람·쇠 +2 는 ImugiSet
-        suit("vermilion_guard", Element.FIRE, 60, 3, false);
-        suit("black_tortoise_guard", Element.WATER, 60, 3, false);
-        suit("azure_dragon_guard", Element.WIND, 60, 5, false);
-        suit("white_tiger_guard", Element.METAL, 60, 3, false);
-        set("qilin_guard", Element.GOLD, 7, 5, false);
+        suit("heat_scale", Element.FIRE, 30, 30, false);
+        suit("ink_silk", Element.WATER, 30, 30, false);
+        suit("sky_feather", Element.WIND, 30, 30, false);
+        suit("bristle_white_fur", Element.METAL, 30, 30, false);
+        suit("bifang_flame", Element.FIRE, 45, 35, false);
+        suit("earth_turtle", Element.WATER, 45, 35, false);
+        suit("raiju_hide", Element.WIND, 45, 35, false);
+        suit("luwu_pelt", Element.METAL, 45, 35, false);
+        suit("jormungandr", Element.WATER, 45, 35, true);
+        suit("imugi", Element.WATER, 40, 45, true);   // 불·바람·쇠 +2 는 ImugiSet
+        suit("vermilion_guard", Element.FIRE, 60, 55, false);
+        suit("black_tortoise_guard", Element.WATER, 60, 55, false);
+        suit("azure_dragon_guard", Element.WIND, 60, 65, false);
+        suit("white_tiger_guard", Element.METAL, 60, 55, false);
+        suit("qilin_guard", Element.GOLD, 28, 80, false);
+        for (String q : PIECES) WARDS.computeIfPresent("qilin_guard_" + q, (k, w) -> new Ward(w.element(), 7, w.magic(), w.poison()));   // 속성치는 부위마다 7
         set("qilin", Element.GOLD, 15, 15, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 18/5 → 26/10 → 32/15 → 황금 15/15
         one(Element.GOLD, 15, 15, "qilin_winged_chestplate");
         one(Element.FIRE, 18, 5, "heatproof_scale_chestplate");
@@ -430,8 +437,7 @@ public final class DamageRules {
     /** 속성 피해 하나가 이 상대에게 들어가는 양: 장신구 +5% · 상성 1.5배 · 속성 저항. */
     private static float elemental(ServerLevel level, LivingEntity victim, @Nullable LivingEntity by, Element attack, float amount) {
         if (by instanceof Player p) amount *= 1.0f + accessoryPower(p, attack);
-        Element target = ElementCycle.of(victim);
-        if (by != null && target != null && attack.beats(target)) {
+        if (by != null && ElementCycle.beaten(victim, attack)) {   // 속성이 둘이면 하나만 이겨도 된다, 겹치지는 않는다
             amount *= ElementCycle.BONUS;
             level.sendParticles(ElementCycle.particle(attack), victim.getX(), victim.getY() + victim.getBbHeight() * 0.6, victim.getZ(),
                     10, victim.getBbWidth() * 0.3, victim.getBbHeight() * 0.3, victim.getBbWidth() * 0.3, 0.1);
@@ -446,6 +452,11 @@ public final class DamageRules {
         float amount = event.getAmount();
         if (amount <= 0.0f || source.is(TRUE_DAMAGE) || source.is(GUNGNIR_THROW)) return;
         LivingEntity by = source.getEntity() instanceof LivingEntity l && l != victim ? l : null;
+        // 사람의 방어력은 80%에서 멈추지 않는다: 바닐라 상한(20)을 넘는 만큼 더 줄인다 (사용자 결정 2026-12-31)
+        if (victim instanceof Player) event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> {
+            float raw = rawArmor(victim, container.getNewDamage());
+            return raw > 20.0f ? reduction * overCut(raw) / 0.8f : reduction;
+        });
         Element element = ElementCycle.of(source);
         if (element != null) {   // 화염·냉기·번개 …: 속성 피해
             float left = elemental(level, victim, by, element, amount);
@@ -508,10 +519,51 @@ public final class DamageRules {
         }
     }
 
-    /** 바닐라 방어력 공식이 줄이는 비율 (0..0.8). */
+    /** 피해에 깎이고 남은 방어력 (바닐라 공식, 상한 없이). */
+    private static float rawArmor(LivingEntity e, float damage) {
+        float armor = (float) e.getAttributeValue(Attributes.ARMOR), tough = (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
+        return Math.max(armor * 0.2f, armor - damage / (2.0f + tough / 4.0f));
+    }
+
+    /** 남은 방어력 20(80%)을 넘으면: 25 → 87%, 30 → 91%. 100% 에는 닿지 않는다. */
+    private static float overCut(float raw) {
+        return 1.0f - 0.2f * (20.0f / raw) * (20.0f / raw);
+    }
+
+    /** 방어력이 줄이는 비율 (몹은 0.8 까지, 사람은 그 위로도). */
     static float armorCut(LivingEntity e, float damage) {
-        float armor = e.getArmorValue(), tough = (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
-        return Math.min(20.0f, Math.max(armor * 0.2f, armor - damage / (2.0f + tough / 4.0f))) / 25.0f;
+        float raw = rawArmor(e, damage);
+        return raw <= 20.0f ? raw / 25.0f : e instanceof Player ? overCut(raw) : 0.8f;
+    }
+
+    /** 자동 시험: 벌마다 방어력이 물리 12·30 을, 마법 방어가 마법을 줄이는 비율. 실제 피해 처리와 계산식이 같은지도. */
+    public static void capTest(ServerLevel level, LivingEntity boss) {
+        Player p = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        StringBuilder out = new StringBuilder("SMOKE armorcap max ").append(Attributes.ARMOR.value().sanitizeValue(999));
+        for (String kit : new String[]{"ink_silk", "earth_turtle", "imugi", "black_tortoise_guard", "azure_dragon_guard", "qilin_guard"}) {
+            SetBonus.dress(p, kit);
+            double a = 0, t = 0;
+            for (EquipmentSlot s : ARMOR) {
+                double[] v = new double[2];
+                p.getItemBySlot(s).forEachModifier(s, (attr, m) -> {
+                    if (attr.is(Attributes.ARMOR)) v[0] += m.amount();
+                    if (attr.is(Attributes.ARMOR_TOUGHNESS)) v[1] += m.amount();
+                });
+                a += v[0];
+                t += v[1];
+            }
+            double a0 = p.getAttribute(Attributes.ARMOR).getBaseValue(), t0 = p.getAttribute(Attributes.ARMOR_TOUGHNESS).getBaseValue();
+            p.getAttribute(Attributes.ARMOR).setBaseValue(a - (p.getAttributeValue(Attributes.ARMOR) - a0));
+            p.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(t - (p.getAttributeValue(Attributes.ARMOR_TOUGHNESS) - t0));
+            var box = new DamageContainer(boss.damageSources().mobAttack(boss), 12.0f);
+            onIncoming(new LivingIncomingDamageEvent(p, box), level);
+            box.setReduction(DamageContainer.Reduction.ARMOR, 12.0f - net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(p, 12.0f, box.getSource(), (float) p.getAttributeValue(Attributes.ARMOR), (float) p.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
+            out.append(String.format(" | %s %.0f/%.1f cut12 %.3f real %.3f cut30 %.3f magic %.2f", kit, p.getAttributeValue(Attributes.ARMOR), p.getAttributeValue(Attributes.ARMOR_TOUGHNESS), armorCut(p, 12.0f), 1.0f - box.getNewDamage() / 12.0f, armorCut(p, 30.0f), magicDefense(p)));
+            p.getAttribute(Attributes.ARMOR).setBaseValue(a0);
+            p.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(t0);
+        }
+        SetBonus.dress(p, null);
+        System.out.println(out);
     }
 
     /** 고정 피해와 속성 피해를 방어력·보호 마법부여를 거친 뒤에 더한다. */

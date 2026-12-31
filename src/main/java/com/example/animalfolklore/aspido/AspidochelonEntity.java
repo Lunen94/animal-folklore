@@ -520,7 +520,7 @@ public class AspidochelonEntity extends PathfinderMob implements IEntityWithComp
             level.sendParticles(ParticleTypes.SPLASH, g.x, g.y + 2, g.z, 80, 0.8, 3.0, 0.8, 0.4);
             level.playSound(null, g.x, g.y, g.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.0f, 0.5f);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(g, g).inflate(1.6, 3, 1.6), this::isFoe)) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), GEYSER_DMG);
+                com.example.animalfolklore.combat.BossElement.both(level, e, this.damageSources().mobAttack(this), GEYSER_DMG, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 8.0f);
                 e.setDeltaMovement(e.getDeltaMovement().x * 0.3, 1.7, e.getDeltaMovement().z * 0.3);
                 e.hurtMarked = true;
             }

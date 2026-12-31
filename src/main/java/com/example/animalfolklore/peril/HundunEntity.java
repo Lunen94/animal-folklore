@@ -182,8 +182,11 @@ public class HundunEntity extends PerilBoss {
             Cue.impact(level, this, this.position(), 3.0 * this.reach() + this.getBbWidth() * 0.5, 1.8f, Cue.EARTH);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 4, 1.5, 0.2, 1.5, 0.0);
+            var four = new com.example.animalfolklore.combat.BossElement[]{com.example.animalfolklore.combat.BossElement.FIRE, com.example.animalfolklore.combat.BossElement.WATER, com.example.animalfolklore.combat.BossElement.WIND, com.example.animalfolklore.combat.BossElement.METAL};
+            var chaos = four[this.random.nextInt(4)];   // 형체 없는 혼돈: 내려찍을 때마다 다른 속성
+            level.sendParticles(chaos == com.example.animalfolklore.combat.BossElement.FIRE ? ParticleTypes.FLAME : chaos == com.example.animalfolklore.combat.BossElement.WATER ? ParticleTypes.SPLASH : chaos == com.example.animalfolklore.combat.BossElement.WIND ? ParticleTypes.CLOUD : ParticleTypes.CRIT, this.getX(), this.getY() + 0.5, this.getZ(), 60, 2.5, 0.3, 2.5, 0.1);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach(), 1.0 * this.reach(), 3.0 * this.reach()), e -> e != this)) {
-                e.hurtServer(level, this.damageSources().mobAttack(this), SLAM);
+                com.example.animalfolklore.combat.BossElement.both(level, e, this.damageSources().mobAttack(this), SLAM, chaos.by(level, this), 8.0f);
             }
         }
     }

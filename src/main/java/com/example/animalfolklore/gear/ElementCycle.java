@@ -12,7 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 속성 상성 (사용자 결정 2026-12-23): 불 &lt; 물 &lt; 바람 &lt; 쇠 &lt; 불, 그리고 넷 다 &lt; 금(황금). 이기는 속성으로 때리면 피해 1.5배, 지는 속성은 그대로.
+ * 속성 상성 (사용자 결정 2026-12-23): 불 &lt; 물 &lt; 바람 &lt; 쇠 &lt; 불, 그리고 넷 다 &lt; 금(황금). 이기는 속성으로 때리면 피해 1.15배, 지는 속성은 그대로.
  * <ul>
  *   <li>상대 속성: 몹 태그 animalfolklore:element/&lt;속성&gt;.</li>
  *   <li>상성은 <b>속성 피해</b>에만 붙는다: 피해 종류 태그 animalfolklore:element/&lt;속성&gt; (화염·냉기·번개 …)와 무기에 덧붙은 속성 피해 ({@link DamageRules}).</li>
@@ -54,6 +54,16 @@ public final class ElementCycle {
     static @Nullable Element of(LivingEntity target) {
         for (Element e : Element.values()) if (target.getType().is(e.mobs)) return e;
         return null;
+    }
+
+    /** 이 몹의 속성들 (사용자 결정 2026-12-31: 둘 이상일 수 있다). */
+    public static java.util.List<Element> kinds(LivingEntity target) {
+        return java.util.Arrays.stream(Element.values()).filter(e -> target.getType().is(e.mobs)).toList();
+    }
+
+    static boolean beaten(LivingEntity target, Element attack) {
+        for (Element e : Element.values()) if (attack.beats(e) && target.getType().is(e.mobs)) return true;
+        return false;
     }
 
     /** 이 피해가 속성 피해이면 그 속성. 마법으로 정한 피해는 속성이 없다. */

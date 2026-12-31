@@ -140,7 +140,8 @@ public class FafnirEntity extends NorseBoss {
             this.setYRot((float) (Math.atan2(this.dir.z, this.dir.x) * (180 / Math.PI)) - 90.0f);
             this.yBodyRot = this.getYRot();
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.6, 0.5, 1.6), this::prey)) {
-                if (Patterns.hitBig(level, this, e, 1.5f)) {
+                if (e.invulnerableTime <= 10) com.example.animalfolklore.combat.BossElement.extra(level, e, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), 12.0f);
+                if (e.isAlive() && Patterns.hitBig(level, this, e, 1.5f)) {
                     e.knockback(2.2, -this.dir.x, -this.dir.z);
                     e.hurtMarked = true;
                 }
@@ -165,7 +166,9 @@ public class FafnirEntity extends NorseBoss {
             Cue.after(level, this, 16, true, () -> {
                         for (int i = 2; i <= 9; i++) level.sendParticles(ParticleTypes.SNEEZE, this.getX() + face.x * i, this.getEyeY() + face.y * i, this.getZ() + face.z * i, 5 + i * 2, 0.15 * i, 0.15 * i, 0.15 * i, 0.01);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(9.0), this::prey)) {
-                if (e.position().subtract(this.position()).normalize().dot(face) > 0.6 && Patterns.hitWeak(level, this, e)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
+                if (e.position().subtract(this.position()).normalize().dot(face) <= 0.6) continue;
+                com.example.animalfolklore.combat.BossElement.extra(level, e, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 6.0f);
+                if (e.isAlive() && Patterns.hitWeak(level, this, e)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1), this);
             }
             this.playSound(SoundEvents.ENDER_DRAGON_SHOOT, 2.0f, 0.7f);
             });

@@ -97,7 +97,8 @@ public class HelEntity extends NorseBoss {
             }
             if (--this.curseWind == 0 && Math.hypot(t.getX() - this.curseAt.x, t.getZ() - this.curseAt.z) <= 3.0) {
                 this.line(level, this.getEyePosition(), t.getEyePosition(), ParticleTypes.SCULK_SOUL, 16);
-                if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f)) {
+                com.example.animalfolklore.combat.BossElement.extra(level, t, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 10.0f);   // 니플헤임의 냉기
+                if (t.isAlive() && com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f)) {
                     t.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 1), this);
                     t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
                 }

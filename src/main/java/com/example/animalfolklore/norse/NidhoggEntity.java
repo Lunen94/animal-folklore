@@ -137,7 +137,8 @@ public class NidhoggEntity extends NorseBoss {
             this.setYRot((float) (Math.atan2(this.dashDir.z, this.dashDir.x) * (180 / Math.PI)) - 90.0f);
             level.sendParticles(ParticleTypes.SNEEZE, this.getX(), this.getY() + 1.0, this.getZ(), 4, 0.8, 0.5, 0.8, 0.01);
             if (this.distanceToSqr(t) < 3.5 * 3.5) {
-                com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f);   // 큰 패턴: 돌진 물기
+                com.example.animalfolklore.combat.BossElement.extra(level, t, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 12.0f);
+                if (t.isAlive()) com.example.animalfolklore.combat.Patterns.hitBig(level, this, t, 1.4f);   // 큰 패턴: 돌진 물기
                 t.knockback(2.0, this.getX() - t.getX(), this.getZ() - t.getZ());
                 this.dashing = 0;
             } else if (this.horizontalCollision || this.verticalCollision) {

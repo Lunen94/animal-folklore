@@ -47,6 +47,7 @@ public enum BossElement {
     public static void selfTest(ServerLevel level) {
         var boss = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         boss.setPos(44.5, 210, 40.5);
+        com.example.animalfolklore.gear.DamageRules.capTest(level, boss);
         for (int i = 0; i < 2; i++) {
             var v = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             v.setPos(40.5, 210, 40.5);

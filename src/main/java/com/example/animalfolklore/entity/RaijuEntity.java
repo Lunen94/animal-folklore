@@ -580,7 +580,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
             }
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(s.pos, s.pos).inflate(2.0, 3.0, 2.0),
                     e -> e != this && e.isAlive() && !(e instanceof RaijuEntity))) {
-                if (hit.hurtServer(level, bolt, BOLT_DAMAGE)) ParalysisEffect.addStack(level, hit);
+                if (com.example.animalfolklore.combat.BossElement.both(level, hit, bolt, BOLT_DAMAGE, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 6.0f)) ParalysisEffect.addStack(level, hit);
             }
         }
         this.strikes.clear();

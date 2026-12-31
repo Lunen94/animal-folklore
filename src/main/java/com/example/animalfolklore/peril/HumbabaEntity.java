@@ -161,6 +161,7 @@ public class HumbabaEntity extends PerilBoss {
 
     @Override
     public boolean doHurtTarget(ServerLevel level, net.minecraft.world.entity.Entity target) {
+        if (target instanceof LivingEntity bitten) com.example.animalfolklore.combat.BossElement.extra(level, bitten, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 6.0f);   // 입은 불
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity l) com.example.animalfolklore.effect.BleedingEffect.apply(l, 60, this);   // 사자 앞발
         return hit;
@@ -239,7 +240,7 @@ public class HumbabaEntity extends PerilBoss {
             for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16 * this.reach()), pl -> pl.isAlive() && !pl.isSpectator() && !pl.isCreative())) {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1), this);
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), this);
-                p.hurtServer(level, this.damageSources().mobAttack(this), ROAR);
+                com.example.animalfolklore.combat.BossElement.both(level, p, this.damageSources().mobAttack(this), ROAR, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 10.0f);
                 net.minecraft.world.phys.Vec3 out = p.position().subtract(this.position()).multiply(1, 0, 1);
                 out = out.lengthSqr() > 1.0e-4 ? out.normalize().scale(1.4) : new net.minecraft.world.phys.Vec3(1.4, 0, 0);
                 p.setDeltaMovement(out.x, 0.45, out.z);

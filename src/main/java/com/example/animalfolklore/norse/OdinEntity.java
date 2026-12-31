@@ -103,6 +103,12 @@ public class OdinEntity extends DuelBoss {
     }
 
     @Override
+    public boolean doHurtTarget(ServerLevel level, net.minecraft.world.entity.Entity target) {
+        if (target instanceof LivingEntity l) com.example.animalfolklore.combat.BossElement.extra(level, l, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), 8.0f);   // 폭풍을 이끄는 신
+        return super.doHurtTarget(level, target);
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
         if (!(this.level() instanceof ServerLevel level)) return;
