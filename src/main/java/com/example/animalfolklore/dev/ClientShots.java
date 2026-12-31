@@ -81,14 +81,27 @@ public final class ClientShots {
             shot(s + "7_curios_only");
         }
         // 장비: 1인칭, 3인칭 앞·뒤
-        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "back", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.SpoilsGear.WYVERN_CAPE.get())));
-        gear(mc, "blades", com.example.animalfolklore.craft.SpoilsGear.BLADES.get(), null, true);
-        gear(mc, "greatsword", com.example.animalfolklore.craft.SpoilsGear.GREATSWORD.get(), com.example.animalfolklore.craft.SpoilsGear.TAOTIE_SHIELD.get(), false);
-        gear(mc, "spear", com.example.animalfolklore.craft.SpoilsGear.SPEAR.get(), com.example.animalfolklore.craft.SpoilsGear.NIDHOGG_SHIELD.get(), false);
-        gear(mc, "crossbow", com.example.animalfolklore.craft.SpoilsGear.CROSSBOW.get(), null, true);
-        gear(mc, "wands", com.example.animalfolklore.craft.SpoilsGear.HUNDUN_WAND.get(), com.example.animalfolklore.craft.SpoilsGear.FOXFIRE_WAND.get(), false);
-        gear(mc, "antler_bow", com.example.animalfolklore.craft.SpoilsGear.ANTLER_BOW.get(), null, false);
+        talk(mc, "odin", "odin", com.example.animalfolklore.talk.Talk.GOLD, "duel", "talk.animalfolklore.odin.ask");
+        talk(mc, "thor", "thor", com.example.animalfolklore.talk.Talk.SKY, "duel", "talk.animalfolklore.thor.ask");
+        talk(mc, "byeoljubu", "byeoljubu", com.example.animalfolklore.talk.Talk.SEA, "", "message.animalfolklore.byeoljubu.ask_foot");
+        talk(mc, "invite", "byeoljubu", com.example.animalfolklore.talk.Talk.SEA, "palace", "message.animalfolklore.byeoljubu.invite");
+        talk(mc, "king", "dragon_king", com.example.animalfolklore.talk.Talk.GOLD, "", "message.animalfolklore.byeoljubu.king_thanks", "message.animalfolklore.byeoljubu.king_reward");
+        talk(mc, "catfish", "catfish_minister", com.example.animalfolklore.talk.Talk.SEA, "", "message.animalfolklore.catfish_minister.hint");
+        talk(mc, "shun", "shun", com.example.animalfolklore.talk.Talk.GOLD, "", "message.animalfolklore.shun.need");
         STEPS.add(() -> System.out.println("SHOTS done"));
+    }
+
+    /** 대화 창: 말하는 몹을 이 화면에만 만들어 초상을 본다. */
+    private static void talk(Minecraft mc, String name, String mob, int accent, String ask, String... lines) {
+        STEPS.add(() -> {
+            var id = AnimalFolklore.id(mob);
+            var e = (net.minecraft.world.entity.LivingEntity) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(id).create(mc.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            e.snapTo(mc.player.getX(), mc.player.getY(), mc.player.getZ() + 6, 180.0f, 0.0f);
+            var said = java.util.Arrays.stream(lines).map(k -> (net.minecraft.network.chat.Component) net.minecraft.network.chat.Component.translatable(k, "혼돈의 심장, 궁기의 날개깃, 도올의 엄니, 도철의 뿔", 3)).toList();
+            mc.setScreen(new com.example.animalfolklore.talk.client.TalkScreen(new com.example.animalfolklore.talk.Talk.Open(-1, id.toString(), accent, said, ask), e));
+        });
+        for (int k = 0; k < 5; k++) STEPS.add(() -> {});
+        STEPS.add(() -> save("talk_" + name));
     }
 
     private static void gear(Minecraft mc, String name, net.minecraft.world.item.Item main, net.minecraft.world.item.Item off, boolean armor) {

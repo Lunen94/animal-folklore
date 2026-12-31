@@ -112,9 +112,7 @@ public final class KfolkRegistry {
         NeoForge.EVENT_BUS.addListener(AgwiPouchItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ByeoljubuQuest::onClone);
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(ByeoljubuInvitePayload.TYPE, ByeoljubuInvitePayload.CODEC)
-                .playToClient(com.example.animalfolklore.combat.BossPosePayload.TYPE, com.example.animalfolklore.combat.BossPosePayload.CODEC)
-                .playToServer(ByeoljubuAnswerPayload.TYPE, ByeoljubuAnswerPayload.CODEC, ByeoljubuAnswerPayload::handle));
+                .playToClient(com.example.animalfolklore.combat.BossPosePayload.TYPE, com.example.animalfolklore.combat.BossPosePayload.CODEC));
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

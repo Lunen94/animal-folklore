@@ -171,7 +171,7 @@ public class ShunEntity extends PathfinderMob {
                 if (i > 0) names.append(", ");
                 names.append(lack.get(i).getName());
             }
-            this.say(player, "message.animalfolklore.shun.need", names);
+            com.example.animalfolklore.talk.Talk.say(player, this, com.example.animalfolklore.talk.Talk.GOLD, Component.translatable("message.animalfolklore.shun.need", names));
             return InteractionResult.SUCCESS;
         }
         for (Item it : tokens()) takeOne(player.getInventory(), it);
@@ -182,13 +182,8 @@ public class ShunEntity extends PathfinderMob {
         this.entityData.set(DATA_MODE, 1);
         level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 3.0, this.getZ(), 40, 0.8, 0.6, 0.8, 0.03);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), PerilRegistry.SHUN_SONG.get(), SoundSource.NEUTRAL, 2.0f, 1.0f);
-        this.say(player, "message.animalfolklore.shun.thanks");
+        com.example.animalfolklore.talk.Talk.say(player, this, com.example.animalfolklore.talk.Talk.GOLD, java.util.Arrays.stream(TALK).map(k -> (Component) Component.translatable("message.animalfolklore.shun." + k)).toArray(Component[]::new));   // 네 마디를 한 창에서 넘겨 본다
         return InteractionResult.SUCCESS;
-    }
-
-    private void say(Player player, String key, Object... args) {
-        player.displayClientMessage(Component.translatable("message.animalfolklore.shun.name").withStyle(ChatFormatting.GOLD)
-                .append(Component.translatable(key, args).withStyle(ChatFormatting.YELLOW)), false);
     }
 
     /** 보상: 순임금의 진기 1 · 마법이 부여된 황금 사과 3 · 다이아몬드 24 · 에메랄드 48 + 마을의 영웅 II (마크 하루) · 행운 (마크 사흘). */
@@ -219,10 +214,7 @@ public class ShunEntity extends PathfinderMob {
             }
             Player p = this.talkTo == null ? null : level.getPlayerByUUID(this.talkTo);
             this.entityData.set(DATA_MODE, this.talkStage == 1 ? 2 : 0);
-            if (p != null) {
-                if (this.talkStage == 1) reward(level, p);
-                this.say(p, "message.animalfolklore.shun." + TALK[this.talkStage]);
-            }
+            if (p != null && this.talkStage == 1) reward(level, p);
             return;
         }
         if (--this.stay <= 0) this.ascend(level);

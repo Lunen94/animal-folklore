@@ -165,8 +165,8 @@ public final class BeastGear {
                 .playToServer(StatSheet.Ask.TYPE, StatSheet.Ask.CODEC, StatSheet.Ask::handle)
                 .playToClient(StatSheet.Answer.TYPE, StatSheet.Answer.CODEC)
                 .playToClient(ShellShield.Show.TYPE, ShellShield.Show.CODEC)
-                .playToServer(com.example.animalfolklore.norse.DuelTalk.Accept.TYPE, com.example.animalfolklore.norse.DuelTalk.Accept.CODEC, com.example.animalfolklore.norse.DuelTalk.Accept::handle)
-                .playToClient(com.example.animalfolklore.norse.DuelTalk.Open.TYPE, com.example.animalfolklore.norse.DuelTalk.Open.CODEC));
+                .playToServer(com.example.animalfolklore.talk.Talk.Answer.TYPE, com.example.animalfolklore.talk.Talk.Answer.CODEC, com.example.animalfolklore.talk.Talk.Answer::handle)
+                .playToClient(com.example.animalfolklore.talk.Talk.Open.TYPE, com.example.animalfolklore.talk.Talk.Open.CODEC));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Climate::onTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Climate::onLogout);
     }

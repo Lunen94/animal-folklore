@@ -41,7 +41,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 
 /**
- * 토르·오딘 공통: 중립 결투 보스. 말을 걸면 대화 창(client/DuelScreen)이 열려 싸울지 묻는다.
+ * 토르·오딘 공통: 중립 결투 보스. 말을 걸면 대화 창(talk/Talk)이 열려 싸울지 묻는다.
  * 예 → 그 사람과 결투가 시작된다. 아니오 → 그대로 중립. 다시 말을 걸면 또 묻는다.
  * 결투 중이 아닐 때는 다치지 않는다. 결투 상대가 죽거나 48블록 넘게 떠나면 결투가 끝나고 체력을 모두 되찾는다.
  */
@@ -91,8 +91,22 @@ public abstract class DuelBoss extends NorseBoss {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer sp) || this.dueling()) return InteractionResult.SUCCESS;
-        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new DuelTalk.Open(this.getId(), this.key(), this.unworthy(player) == null));
+        boolean worthy = this.unworthy(player) == null;
+        com.example.animalfolklore.talk.Talk.ask(sp, this, this.accent(), worthy ? com.example.animalfolklore.talk.Talk.DUEL : com.example.animalfolklore.talk.Talk.NONE, this.line(worthy ? "ask" : "unworthy"));
         return InteractionResult.SUCCESS;
+    }
+
+    private int accent() {
+        return this.key().equals("thor") ? com.example.animalfolklore.talk.Talk.SKY : com.example.animalfolklore.talk.Talk.GOLD;
+    }
+
+    private net.minecraft.network.chat.Component line(String what) {
+        return net.minecraft.network.chat.Component.translatable("talk.animalfolklore." + this.key() + "." + what);
+    }
+
+    /** 대화 창에서 결투를 미뤘다. */
+    public void declined(ServerPlayer p) {
+        if (!this.dueling()) com.example.animalfolklore.talk.Talk.say(p, this, this.accent(), this.line("no"));
     }
 
     /** 대화 창에서 결투를 받아들였다. */

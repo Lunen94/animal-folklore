@@ -4,7 +4,7 @@ import com.example.animalfolklore.AnimalFolklore;
 import com.example.animalfolklore.palace.PalaceRegistry;
 import com.example.animalfolklore.palace.YonggungPiece;
 import com.example.animalfolklore.ship.ShipRegistry;
-import net.minecraft.ChatFormatting;
+import com.example.animalfolklore.talk.Talk;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -28,7 +28,6 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * 별주부 심부름 (별주부전): 토끼발 셋 (한 번마다 용궁의 영약 1) → 토끼 간 → 용궁 초대 (예/아니오 창)
@@ -50,12 +49,16 @@ public final class ByeoljubuQuest {
         p.getPersistentData().putInt(KEY, s);
     }
 
-    private static void say(Player p, String key, ChatFormatting color, Object... args) {
-        p.displayClientMessage(Component.translatable("message.animalfolklore.byeoljubu." + key, args).withStyle(color), false);
+    private static Component line(String key, Object... args) {
+        return Component.translatable("message.animalfolklore.byeoljubu." + key, args);
+    }
+
+    private static void say(Player p, ByeoljubuEntity turtle, Component... lines) {
+        Talk.say(p, turtle, Talk.SEA, lines);
     }
 
     public static InteractionResult interact(ByeoljubuEntity turtle, Player player, InteractionHand hand) {
-        if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer)) return InteractionResult.SUCCESS;
         if (turtle.getTarget() == player) return InteractionResult.PASS;   // 화가 나 있으면 말을 듣지 않는다
         ServerLevel level = (ServerLevel) turtle.level();
         turtle.setPersistenceRequired();   // 한 번 말을 건 별주부는 멀어져도 사라지지 않는다 (사용자 결정 2027-01-01)
@@ -64,15 +67,15 @@ public final class ByeoljubuQuest {
         int s = stage(player);
         if (s < FEET) {
             if (!stack.is(Items.RABBIT_FOOT)) {
-                say(player, s == 0 ? "ask_foot" : "ask_foot_more", ChatFormatting.AQUA, s, FEET);
+                say(player, turtle, line(s == 0 ? "ask_foot" : "ask_foot_more", s, FEET));
                 return InteractionResult.SUCCESS;
             }
             stack.consume(1, player);
             ItemStack elixir = new ItemStack(PalaceRegistry.YONGGUNG_ELIXIR.get());
             if (!player.getInventory().add(elixir)) player.drop(elixir, false);
             setStage(player, ++s);
-            say(player, s < FEET ? "got_foot" : "got_foot_last", ChatFormatting.AQUA, s, FEET);
-            if (s == FEET) say(player, "ask_liver", ChatFormatting.GOLD);
+            if (s < FEET) say(player, turtle, line("got_foot", s, FEET));
+            else say(player, turtle, line("got_foot_last", s, FEET), line("ask_liver"));
             level.sendParticles(ParticleTypes.BUBBLE, turtle.getX(), turtle.getY() + 0.6, turtle.getZ(), 16, 0.3, 0.2, 0.3, 0.05);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, turtle.getX(), turtle.getY() + 0.8, turtle.getZ(), 6, 0.3, 0.2, 0.3, 0.0);
             level.playSound(null, turtle.getX(), turtle.getY(), turtle.getZ(), SoundEvents.TURTLE_AMBIENT_LAND, SoundSource.NEUTRAL, 1.0f, 1.2f);
@@ -80,14 +83,13 @@ public final class ByeoljubuQuest {
         }
         if (s == FEET) {
             if (!stack.is(KfolkRegistry.RABBIT_LIVER.get())) {
-                say(player, "ask_liver", ChatFormatting.GOLD);
+                say(player, turtle, line("ask_liver"));
                 return InteractionResult.SUCCESS;
             }
-            say(player, "liver_thanks", ChatFormatting.GOLD);
-            PacketDistributor.sendToPlayer(sp, ByeoljubuInvitePayload.INSTANCE);
+            Talk.ask(player, turtle, Talk.SEA, Talk.PALACE, line("liver_thanks"), line("invite"));
             return InteractionResult.SUCCESS;
         }
-        say(player, "done", ChatFormatting.AQUA);
+        say(player, turtle, line("done"));
         return InteractionResult.SUCCESS;
     }
 
@@ -95,9 +97,11 @@ public final class ByeoljubuQuest {
     public static void answer(ServerPlayer player, boolean accept) {
         if (stage(player) != FEET) return;
         ServerLevel here = (ServerLevel) player.level();
-        if (here.getEntitiesOfClass(ByeoljubuEntity.class, player.getBoundingBox().inflate(10.0)).isEmpty()) return;
+        var near = here.getEntitiesOfClass(ByeoljubuEntity.class, player.getBoundingBox().inflate(10.0));
+        if (near.isEmpty()) return;
+        ByeoljubuEntity turtle = near.stream().min(java.util.Comparator.comparingDouble(player::distanceToSqr)).get();
         if (!accept) {
-            say(player, "declined", ChatFormatting.GRAY);
+            say(player, turtle, line("declined"));
             return;
         }
         int slot = -1;
@@ -105,13 +109,13 @@ public final class ByeoljubuQuest {
             if (player.getInventory().getItem(i).is(KfolkRegistry.RABBIT_LIVER.get())) { slot = i; break; }
         }
         if (slot < 0) {
-            say(player, "ask_liver", ChatFormatting.GOLD);
+            say(player, turtle, line("ask_liver"));
             return;
         }
         ServerLevel world = player.level().getServer().overworld();
         Target t = findPalace(world, player.blockPosition());
         if (t == null) {
-            say(player, "no_palace", ChatFormatting.GRAY);
+            say(player, turtle, line("no_palace"));
             return;
         }
         player.getInventory().getItem(slot).shrink(1);
@@ -121,11 +125,10 @@ public final class ByeoljubuQuest {
         world.playSound(null, BlockPos.containing(t.stand), SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.0f);
         world.sendParticles(ParticleTypes.BUBBLE, t.stand.x, t.stand.y + 1.0, t.stand.z, 40, 0.6, 1.0, 0.6, 0.05);
         setStage(player, FEET + 1);
-        say(player, "king_thanks", ChatFormatting.GOLD);
         give(player, new ItemStack(PalaceRegistry.YONGGUNG_ELIXIR.get(), 3));
         give(player, new ItemStack(PalaceRegistry.DRAGON_PEARL.get()));   // 용왕은 떨구지 않고 여기서만 준다
         give(player, new ItemStack(ShipRegistry.TURTLE_SHIP_CAPSULE.get()));
-        say(player, "king_reward", ChatFormatting.AQUA);
+        Talk.sayNear(player, PalaceRegistry.DRAGON_KING.get(), Talk.GOLD, line("king_thanks"), line("king_reward"));
     }
 
     private static void give(Player p, ItemStack stack) {

@@ -186,7 +186,7 @@ public class DragonKingEntity extends PathfinderMob {
         if (this.level() instanceof ServerLevel) {
             ItemStack stack = player.getItemInHand(hand);
             String key = stack.is(Items.RABBIT_FOOT) ? "rabbit_foot" : "talk." + (this.talk++ % 4);
-            player.displayClientMessage(Component.translatable("message.animalfolklore.dragon_king." + key).withStyle(ChatFormatting.AQUA), false);
+            com.example.animalfolklore.talk.Talk.say(player, this, com.example.animalfolklore.talk.Talk.GOLD, Component.translatable("message.animalfolklore.dragon_king." + key));
             this.getLookControl().setLookAt(player);
         }
         return InteractionResult.SUCCESS;
