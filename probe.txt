@@ -1,0 +1,1389 @@
+== candidate jars
+build/moddev/artifacts/neoforge-21.11.48.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-neoforge/0.5.3/a0919957808de97707c5fb4ce073e66aeef3e187/mixinextras-neoforge-0.5.3.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/82d14ef68875a9801c7b11de5b284439c89e5a82/curios-neoforge-14.0.0+1.21.11.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/c23444e29796bba001fb850e73f79dd433f9c9d6/curios-neoforge-14.0.0+1.21.11-api.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/21.11.48/483258eeecc2088f167da613569608457987ad44/neoforge-21.11.48-userdev.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/21.11.48/8097c6382d38648441484f58e1e95f9ac838ac18/neoforge-21.11.48-universal.jar
+== mc jar: build/moddev/artifacts/neoforge-21.11.48.jar
+== javap net.minecraft.client.gui.screens.recipebook.RecipeBookComponent
+Compiled from "RecipeBookComponent.java"
+public abstract class net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<T extends net.minecraft.world.inventory.RecipeBookMenu> implements net.minecraft.client.gui.components.Renderable, net.minecraft.client.gui.components.events.GuiEventListener, net.minecraft.client.gui.narration.NarratableEntry {
+  public static final net.minecraft.client.gui.components.WidgetSprites RECIPE_BUTTON_SPRITES;
+  protected static final net.minecraft.resources.Identifier RECIPE_BOOK_LOCATION;
+  private static final int BACKGROUND_TEXTURE_WIDTH;
+  private static final int BACKGROUND_TEXTURE_HEIGHT;
+  private static final net.minecraft.network.chat.Component SEARCH_HINT;
+  public static final int IMAGE_WIDTH;
+  public static final int IMAGE_HEIGHT;
+  private static final int OFFSET_X_POSITION;
+  private static final int BORDER_WIDTH;
+  private static final net.minecraft.network.chat.Component ALL_RECIPES_TOOLTIP;
+  private static final int TICKS_TO_SWAP_SLOT;
+  private int xOffset;
+  private int width;
+  private int height;
+  private float time;
+  private net.minecraft.world.item.crafting.display.RecipeDisplayId lastPlacedRecipe;
+  private final net.minecraft.client.gui.screens.recipebook.GhostSlots ghostSlots;
+  private final java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton> tabButtons;
+  private net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton selectedTab;
+  protected net.minecraft.client.gui.components.CycleButton<java.lang.Boolean> filterButton;
+  protected final T menu;
+  protected net.minecraft.client.Minecraft minecraft;
+  private net.minecraft.client.gui.components.EditBox searchBox;
+  private java.lang.String lastSearch;
+  private final java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo> tabInfos;
+  private net.minecraft.client.ClientRecipeBook book;
+  private final net.minecraft.client.gui.screens.recipebook.RecipeBookPage recipeBookPage;
+  private net.minecraft.world.item.crafting.display.RecipeDisplayId lastRecipe;
+  private net.minecraft.client.gui.screens.recipebook.RecipeCollection lastRecipeCollection;
+  private final net.minecraft.world.entity.player.StackedItemContents stackedContents;
+  private int timesInventoryChanged;
+  private boolean ignoreTextInput;
+  private boolean visible;
+  private boolean widthTooNarrow;
+  private net.minecraft.client.gui.navigation.ScreenRectangle magnifierIconPlacement;
+  public net.minecraft.client.gui.screens.recipebook.RecipeBookComponent(T, java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo>);
+  public void init(int, int, net.minecraft.client.Minecraft, boolean);
+  private void initVisuals();
+  private int getYOrigin();
+  private int getXOrigin();
+  protected abstract net.minecraft.client.gui.components.WidgetSprites getFilterButtonTextures();
+  public int updateScreenPosition(int, int);
+  public void toggleVisibility();
+  public boolean isVisible();
+  private boolean isVisibleAccordingToBookData();
+  protected void setVisible(boolean);
+  protected abstract boolean isCraftingSlot(net.minecraft.world.inventory.Slot);
+  public void slotClicked(net.minecraft.world.inventory.Slot);
+  private void selectMatchingRecipes();
+  protected abstract void selectMatchingRecipes(net.minecraft.client.gui.screens.recipebook.RecipeCollection, net.minecraft.world.entity.player.StackedItemContents);
+  private void updateCollections(boolean, boolean);
+  private void updateTabs(boolean);
+  public void tick();
+  private void updateStackedContents();
+  private boolean isFiltering();
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public void renderTooltip(net.minecraft.client.gui.GuiGraphics, int, int, net.minecraft.world.inventory.Slot);
+  protected abstract net.minecraft.network.chat.Component getRecipeFilterName();
+  public void renderGhostRecipe(net.minecraft.client.gui.GuiGraphics, boolean);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+  private boolean tryPlaceRecipe(net.minecraft.client.gui.screens.recipebook.RecipeCollection, net.minecraft.world.item.crafting.display.RecipeDisplayId, boolean);
+  private void onTabButtonPress(net.minecraft.client.gui.components.Button);
+  private void replaceSelected(net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton);
+  private void toggleFiltering();
+  public boolean hasClickedOutside(double, double, int, int, int, int);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean keyReleased(net.minecraft.client.input.KeyEvent);
+  public boolean charTyped(net.minecraft.client.input.CharacterEvent);
+  public boolean isMouseOver(double, double);
+  public void setFocused(boolean);
+  public boolean isFocused();
+  private void checkSearchStringUpdate();
+  private void pirateSpeechForThePeople(java.lang.String);
+  private boolean isOffsetNextToMainGUI();
+  public void recipesUpdated();
+  public void recipeShown(net.minecraft.world.item.crafting.display.RecipeDisplayId);
+  public void fillGhostRecipe(net.minecraft.world.item.crafting.display.RecipeDisplay);
+  protected abstract void fillGhostRecipe(net.minecraft.client.gui.screens.recipebook.GhostSlots, net.minecraft.world.item.crafting.display.RecipeDisplay, net.minecraft.util.context.ContextMap);
+  protected void sendUpdateSettings();
+  public net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority narrationPriority();
+  public void updateNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  private static void lambda$updateNarration$8(java.util.List, net.minecraft.client.gui.components.AbstractWidget);
+  private static boolean lambda$updateCollections$7(net.minecraft.client.gui.screens.recipebook.RecipeCollection);
+  private static boolean lambda$updateCollections$6(it.unimi.dsi.fastutil.objects.ObjectSet, net.minecraft.client.gui.screens.recipebook.RecipeCollection);
+  private static boolean lambda$updateCollections$5(net.minecraft.client.gui.screens.recipebook.RecipeCollection);
+  private boolean lambda$initVisuals$4(net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton);
+  private void lambda$initVisuals$3(net.minecraft.client.gui.components.CycleButton, java.lang.Boolean);
+  private net.minecraft.resources.Identifier lambda$initVisuals$2(net.minecraft.client.gui.components.CycleButton, java.lang.Boolean);
+  private net.minecraft.client.gui.components.Tooltip lambda$initVisuals$1(java.lang.Boolean);
+  private int lambda$new$0();
+  static {};
+}
+== javap net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen
+Compiled from "AbstractRecipeBookScreen.java"
+public abstract class net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen<T extends net.minecraft.world.inventory.RecipeBookMenu> extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<T> implements net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener {
+  public final net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<?> recipeBookComponent;
+  private boolean widthTooNarrow;
+  public net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen(T, net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<?>, net.minecraft.world.entity.player.Inventory, net.minecraft.network.chat.Component);
+  protected void init();
+  protected abstract net.minecraft.client.gui.navigation.ScreenPosition getRecipeBookButtonPosition();
+  private void initButton();
+  protected void onRecipeBookButtonClick();
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  protected void renderSlots(net.minecraft.client.gui.GuiGraphics, int, int);
+  protected boolean isBiggerResultSlot();
+  public boolean charTyped(net.minecraft.client.input.CharacterEvent);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+  protected boolean isHovering(int, int, int, int, double, double);
+  protected boolean hasClickedOutside(double, double, int, int);
+  protected void slotClicked(net.minecraft.world.inventory.Slot, int, int, net.minecraft.world.inventory.ClickType);
+  public void containerTick();
+  public void recipesUpdated();
+  public void fillGhostRecipe(net.minecraft.world.item.crafting.display.RecipeDisplay);
+  private void lambda$initButton$0(net.minecraft.client.gui.components.Button);
+}
+== javap net.minecraft.client.Screenshot
+Compiled from "Screenshot.java"
+public class net.minecraft.client.Screenshot {
+  private static final org.slf4j.Logger LOGGER;
+  public static final java.lang.String SCREENSHOT_DIR;
+  public net.minecraft.client.Screenshot();
+  public static void grab(java.io.File, com.mojang.blaze3d.pipeline.RenderTarget, java.util.function.Consumer<net.minecraft.network.chat.Component>);
+  public static void grab(java.io.File, java.lang.String, com.mojang.blaze3d.pipeline.RenderTarget, int, java.util.function.Consumer<net.minecraft.network.chat.Component>);
+  public static void takeScreenshot(com.mojang.blaze3d.pipeline.RenderTarget, java.util.function.Consumer<com.mojang.blaze3d.platform.NativeImage>);
+  public static void takeScreenshot(com.mojang.blaze3d.pipeline.RenderTarget, int, java.util.function.Consumer<com.mojang.blaze3d.platform.NativeImage>);
+  private static java.io.File getFile(java.io.File);
+  private static void lambda$takeScreenshot$4(com.mojang.blaze3d.systems.CommandEncoder, com.mojang.blaze3d.buffers.GpuBuffer, int, int, int, com.mojang.blaze3d.textures.GpuTexture, java.util.function.Consumer);
+  private static java.lang.String lambda$takeScreenshot$3();
+  private static void lambda$grab$2(java.io.File, java.lang.String, java.util.function.Consumer, com.mojang.blaze3d.platform.NativeImage);
+  private static void lambda$grab$1(com.mojang.blaze3d.platform.NativeImage, java.io.File, net.neoforged.neoforge.client.event.ScreenshotEvent, java.util.function.Consumer);
+  private static net.minecraft.network.chat.Style lambda$grab$0(java.io.File, net.minecraft.network.chat.Style);
+  static {};
+}
+== javap net.minecraft.client.gui.screens.Screen
+Compiled from "Screen.java"
+public abstract class net.minecraft.client.gui.screens.Screen extends net.minecraft.client.gui.components.events.AbstractContainerEventHandler implements net.minecraft.client.gui.components.Renderable {
+  private static final org.slf4j.Logger LOGGER;
+  private static final net.minecraft.network.chat.Component USAGE_NARRATION;
+  public static final net.minecraft.resources.Identifier MENU_BACKGROUND;
+  public static final net.minecraft.resources.Identifier HEADER_SEPARATOR;
+  public static final net.minecraft.resources.Identifier FOOTER_SEPARATOR;
+  private static final net.minecraft.resources.Identifier INWORLD_MENU_BACKGROUND;
+  public static final net.minecraft.resources.Identifier INWORLD_HEADER_SEPARATOR;
+  public static final net.minecraft.resources.Identifier INWORLD_FOOTER_SEPARATOR;
+  protected static final float FADE_IN_TIME;
+  protected final net.minecraft.network.chat.Component title;
+  private final java.util.List<net.minecraft.client.gui.components.events.GuiEventListener> children;
+  private final java.util.List<net.minecraft.client.gui.narration.NarratableEntry> narratables;
+  protected final net.minecraft.client.Minecraft minecraft;
+  private boolean initialized;
+  public int width;
+  public int height;
+  public final java.util.List<net.minecraft.client.gui.components.Renderable> renderables;
+  protected final net.minecraft.client.gui.Font font;
+  private static final long NARRATE_SUPPRESS_AFTER_INIT_TIME;
+  private static final long NARRATE_DELAY_NARRATOR_ENABLED;
+  private static final long NARRATE_DELAY_MOUSE_MOVE;
+  private static final long NARRATE_DELAY_MOUSE_ACTION;
+  private static final long NARRATE_DELAY_KEYBOARD_ACTION;
+  private final net.minecraft.client.gui.narration.ScreenNarrationCollector narrationState;
+  private long narrationSuppressTime;
+  private long nextNarrationTime;
+  protected net.minecraft.client.gui.components.CycleButton<net.minecraft.client.NarratorStatus> narratorButton;
+  private net.minecraft.client.gui.narration.NarratableEntry lastNarratable;
+  protected final java.util.concurrent.Executor screenExecutor;
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component);
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.client.Minecraft, net.minecraft.client.gui.Font, net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getTitle();
+  public net.minecraft.network.chat.Component getNarrationMessage();
+  public final void renderWithTooltipAndSubtitles(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  private net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation createTabEvent(boolean);
+  private net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation createArrowEvent(net.minecraft.client.gui.navigation.ScreenDirection);
+  protected void setInitialFocus();
+  protected void setInitialFocus(net.minecraft.client.gui.components.events.GuiEventListener);
+  public void clearFocus();
+  protected void changeFocus(net.minecraft.client.gui.ComponentPath);
+  public boolean shouldCloseOnEsc();
+  public void onClose();
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry> T addRenderableWidget(T);
+  protected <T extends net.minecraft.client.gui.components.Renderable> T addRenderableOnly(T);
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.narration.NarratableEntry> T addWidget(T);
+  protected void removeWidget(net.minecraft.client.gui.components.events.GuiEventListener);
+  protected void clearWidgets();
+  public static java.util.List<net.minecraft.network.chat.Component> getTooltipFromItem(net.minecraft.client.Minecraft, net.minecraft.world.item.ItemStack);
+  protected void insertText(java.lang.String, boolean);
+  protected static void defaultHandleGameClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+  protected static void defaultHandleClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+  protected static boolean clickUrlAction(net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen, java.net.URI);
+  protected static void clickCommandAction(net.minecraft.client.player.LocalPlayer, java.lang.String, net.minecraft.client.gui.screens.Screen);
+  public final void init(int, int);
+  protected void rebuildWidgets();
+  protected void fadeWidgets(float);
+  public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children();
+  protected void init();
+  public void tick();
+  public void removed();
+  public void added();
+  public void renderBackground(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  protected void renderBlurredBackground(net.minecraft.client.gui.GuiGraphics);
+  protected void renderPanorama(net.minecraft.client.gui.GuiGraphics, float);
+  protected void renderMenuBackground(net.minecraft.client.gui.GuiGraphics);
+  protected void renderMenuBackground(net.minecraft.client.gui.GuiGraphics, int, int, int, int);
+  public static void renderMenuBackgroundTexture(net.minecraft.client.gui.GuiGraphics, net.minecraft.resources.Identifier, int, int, float, float, int, int);
+  public void renderTransparentBackground(net.minecraft.client.gui.GuiGraphics);
+  public boolean isPauseScreen();
+  public boolean isInGameUi();
+  protected boolean panoramaShouldSpin();
+  public boolean isAllowedInPortal();
+  protected void repositionElements();
+  public void resize(int, int);
+  public void fillCrashDetails(net.minecraft.CrashReport);
+  protected boolean isValidCharacterForName(java.lang.String, int, int);
+  public boolean isMouseOver(double, double);
+  public void onFilesDrop(java.util.List<java.nio.file.Path>);
+  public net.minecraft.client.Minecraft getMinecraft();
+  private void scheduleNarration(long, boolean);
+  private void suppressNarration(long);
+  private void setNarrationSuppressTime(long);
+  public void afterMouseMove();
+  public void afterMouseAction();
+  public void afterKeyboardAction();
+  private boolean shouldRunNarration();
+  public void handleDelayedNarration();
+  public void triggerImmediateNarration(boolean);
+  private void runNarration(boolean);
+  protected boolean shouldNarrateNavigation();
+  protected void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected void updateNarratedWidget(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected net.minecraft.network.chat.Component getUsageNarration();
+  public static net.minecraft.client.gui.screens.Screen$NarratableSearchResult findNarratableWidget(java.util.List<? extends net.minecraft.client.gui.narration.NarratableEntry>, net.minecraft.client.gui.narration.NarratableEntry);
+  public void updateNarratorStatus(boolean);
+  public net.minecraft.client.gui.Font getFont();
+  public boolean showsActiveEffects();
+  public boolean canInterruptWithAnotherScreen();
+  public net.minecraft.client.gui.navigation.ScreenRectangle getRectangle();
+  public net.minecraft.sounds.Music getBackgroundMusic();
+  private void addEventWidget(net.minecraft.client.gui.components.events.GuiEventListener);
+  private static java.util.stream.Stream lambda$updateNarratedWidget$4(net.minecraft.client.gui.narration.NarratableEntry);
+  private java.lang.String lambda$fillCrashDetails$3() throws java.lang.Exception;
+  private static void lambda$clickUrlAction$2(java.net.URI, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen, boolean);
+  private void lambda$new$1(net.minecraft.client.Minecraft, java.lang.Runnable);
+  private void lambda$new$0(net.minecraft.client.Minecraft, java.lang.Runnable);
+  static {};
+}
+== javap net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+Compiled from "AbstractContainerScreen.java"
+public abstract class net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<T extends net.minecraft.world.inventory.AbstractContainerMenu> extends net.minecraft.client.gui.screens.Screen implements net.minecraft.client.gui.screens.inventory.MenuAccess<T> {
+  public static final net.minecraft.resources.Identifier INVENTORY_LOCATION;
+  private static final net.minecraft.resources.Identifier SLOT_HIGHLIGHT_BACK_SPRITE;
+  private static final net.minecraft.resources.Identifier SLOT_HIGHLIGHT_FRONT_SPRITE;
+  protected static final int BACKGROUND_TEXTURE_WIDTH;
+  protected static final int BACKGROUND_TEXTURE_HEIGHT;
+  private static final float SNAPBACK_SPEED;
+  private static final int QUICKDROP_DELAY;
+  protected int imageWidth;
+  protected int imageHeight;
+  protected int titleLabelX;
+  protected int titleLabelY;
+  protected int inventoryLabelX;
+  protected int inventoryLabelY;
+  private final java.util.List<net.minecraft.client.gui.ItemSlotMouseAction> itemSlotMouseActions;
+  protected final T menu;
+  protected final net.minecraft.network.chat.Component playerInventoryTitle;
+  protected net.minecraft.world.inventory.Slot hoveredSlot;
+  private net.minecraft.world.inventory.Slot clickedSlot;
+  private net.minecraft.world.inventory.Slot quickdropSlot;
+  private net.minecraft.world.inventory.Slot lastClickSlot;
+  private net.minecraft.client.gui.screens.inventory.AbstractContainerScreen$SnapbackData snapbackData;
+  protected int leftPos;
+  protected int topPos;
+  private boolean isSplittingStack;
+  private net.minecraft.world.item.ItemStack draggingItem;
+  private long quickdropTime;
+  protected final java.util.Set<net.minecraft.world.inventory.Slot> quickCraftSlots;
+  protected boolean isQuickCrafting;
+  private int quickCraftingType;
+  private int quickCraftingButton;
+  private boolean skipNextRelease;
+  private int quickCraftingRemainder;
+  private boolean doubleclick;
+  private net.minecraft.world.item.ItemStack lastQuickMoved;
+  protected int slotColor;
+  public net.minecraft.client.gui.screens.inventory.AbstractContainerScreen(T, net.minecraft.world.entity.player.Inventory, net.minecraft.network.chat.Component);
+  protected void init();
+  protected void addItemSlotMouseAction(net.minecraft.client.gui.ItemSlotMouseAction);
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public void renderContents(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public void renderCarriedItem(net.minecraft.client.gui.GuiGraphics, int, int);
+  public void renderSnapbackItem(net.minecraft.client.gui.GuiGraphics);
+  protected void renderSlots(net.minecraft.client.gui.GuiGraphics, int, int);
+  public void renderBackground(net.minecraft.client.gui.GuiGraphics, int, int, float);
+  public boolean mouseScrolled(double, double, double, double);
+  private void renderSlotHighlightBack(net.minecraft.client.gui.GuiGraphics);
+  private void renderSlotHighlightFront(net.minecraft.client.gui.GuiGraphics);
+  protected void renderTooltip(net.minecraft.client.gui.GuiGraphics, int, int);
+  private boolean showTooltipWithItemInHand(net.minecraft.world.item.ItemStack);
+  protected java.util.List<net.minecraft.network.chat.Component> getTooltipFromContainerItem(net.minecraft.world.item.ItemStack);
+  private void renderFloatingItem(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
+  protected void renderLabels(net.minecraft.client.gui.GuiGraphics, int, int);
+  protected abstract void renderBg(net.minecraft.client.gui.GuiGraphics, float, int, int);
+  protected void renderSlot(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.inventory.Slot, int, int);
+  protected void renderSlotContents(net.minecraft.client.gui.GuiGraphics, net.minecraft.world.item.ItemStack, net.minecraft.world.inventory.Slot, java.lang.String);
+  private void recalculateQuickCraftRemaining();
+  private net.minecraft.world.inventory.Slot getHoveredSlot(double, double);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  private void checkHotbarMouseClicked(net.minecraft.client.input.MouseButtonEvent);
+  protected boolean hasClickedOutside(double, double, int, int);
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent);
+  public void clearDraggingState();
+  private boolean isHovering(net.minecraft.world.inventory.Slot, double, double);
+  protected boolean isHovering(int, int, int, int, double, double);
+  private void onStopHovering(net.minecraft.world.inventory.Slot);
+  protected void slotClicked(net.minecraft.world.inventory.Slot, int, int, net.minecraft.world.inventory.ClickType);
+  void onMouseClickAction(net.minecraft.world.inventory.Slot, net.minecraft.world.inventory.ClickType);
+  protected void handleSlotStateChanged(int, int, boolean);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  protected boolean checkHotbarKeyPressed(net.minecraft.client.input.KeyEvent);
+  public void removed();
+  public boolean isPauseScreen();
+  public boolean isInGameUi();
+  public final void tick();
+  protected void containerTick();
+  public T getMenu();
+  public net.minecraft.world.inventory.Slot getSlotUnderMouse();
+  public int getGuiLeft();
+  public int getGuiTop();
+  public int getXSize();
+  public int getYSize();
+  public int getSlotColor(int);
+  public void onClose();
+  static {};
+}
+== javap net.minecraft.client.gui.screens.inventory.EffectsInInventory
+Compiled from "EffectsInInventory.java"
+public class net.minecraft.client.gui.screens.inventory.EffectsInInventory {
+  private static final net.minecraft.resources.Identifier EFFECT_BACKGROUND_SPRITE;
+  private static final net.minecraft.resources.Identifier EFFECT_BACKGROUND_AMBIENT_SPRITE;
+  private static final int ICON_SIZE;
+  public static final int SPACING;
+  private static final int TEXT_X_OFFSET;
+  public static final int SPRITE_SQUARE_SIZE;
+  private final net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen;
+  private final net.minecraft.client.Minecraft minecraft;
+  public net.minecraft.client.gui.screens.inventory.EffectsInInventory(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>);
+  public boolean canSeeEffects();
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int);
+  private void renderEffects(net.minecraft.client.gui.GuiGraphics, java.util.Collection<net.minecraft.world.effect.MobEffectInstance>, int, int, int, int, int);
+  private int renderBackground(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, int, int, boolean, int);
+  private void renderText(net.minecraft.client.gui.GuiGraphics, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.gui.Font, int, int, int, int, int, int);
+  private void renderText(net.minecraft.client.gui.GuiGraphics, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.gui.Font, int, int, int, int, int, int, net.minecraft.world.effect.MobEffectInstance);
+  private net.minecraft.network.chat.Component getEffectName(net.minecraft.world.effect.MobEffectInstance);
+  static {};
+}
+== javap net.minecraft.client.input.MouseButtonEvent
+Compiled from "MouseButtonEvent.java"
+public final class net.minecraft.client.input.MouseButtonEvent extends java.lang.Record implements net.minecraft.client.input.InputWithModifiers {
+  private final double x;
+  private final double y;
+  private final net.minecraft.client.input.MouseButtonInfo buttonInfo;
+  public net.minecraft.client.input.MouseButtonEvent(double, double, net.minecraft.client.input.MouseButtonInfo);
+  public int input();
+  public int button();
+  public int modifiers();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public double x();
+  public double y();
+  public net.minecraft.client.input.MouseButtonInfo buttonInfo();
+}
+== javap net.minecraft.client.input.MouseButtonInfo
+Compiled from "MouseButtonInfo.java"
+public final class net.minecraft.client.input.MouseButtonInfo extends java.lang.Record implements net.minecraft.client.input.InputWithModifiers {
+  private final int button;
+  private final int modifiers;
+  public net.minecraft.client.input.MouseButtonInfo(int, int);
+  public int input();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int button();
+  public int modifiers();
+}
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent init
+  public void init(int, int, net.minecraft.client.Minecraft, boolean);
+    Code:
+       0: aload_0
+       1: aload_3
+       2: putfield      #193                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       5: aload_0
+       6: iload_1
+       7: putfield      #195                // Field width:I
+      10: aload_0
+      11: iload_2
+      12: putfield      #197                // Field height:I
+      15: aload_0
+      16: iload         4
+      18: putfield      #199                // Field widthTooNarrow:Z
+      21: aload_0
+      22: aload_3
+      23: getfield      #205                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      26: invokevirtual #211                // Method net/minecraft/client/player/LocalPlayer.getRecipeBook:()Lnet/minecraft/client/ClientRecipeBook;
+      29: putfield      #213                // Field book:Lnet/minecraft/client/ClientRecipeBook;
+      32: aload_0
+      33: aload_3
+      34: getfield      #205                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      37: invokevirtual #217                // Method net/minecraft/client/player/LocalPlayer.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      40: invokevirtual #222                // Method net/minecraft/world/entity/player/Inventory.getTimesChanged:()I
+      43: putfield      #224                // Field timesInventoryChanged:I
+      46: aload_0
+      47: aload_0
+      48: invokevirtual #228                // Method isVisibleAccordingToBookData:()Z
+      51: putfield      #230                // Field visible:Z
+      54: aload_0
+      55: getfield      #230                // Field visible:Z
+      58: ifeq          65
+      61: aload_0
+      62: invokevirtual #233                // Method initVisuals:()V
+      65: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent initVisuals
+  private void initVisuals();
+    Code:
+       0: aload_0
+       1: invokevirtual #240                // Method isFiltering:()Z
+       4: istore_1
+       5: aload_0
+       6: aload_0
+       7: getfield      #199                // Field widthTooNarrow:Z
+      10: ifeq          17
+      13: iconst_0
+      14: goto          19
+      17: bipush        86
+      19: putfield      #242                // Field xOffset:I
+      22: aload_0
+      23: invokevirtual #245                // Method getXOrigin:()I
+      26: istore_2
+      27: aload_0
+      28: invokevirtual #248                // Method getYOrigin:()I
+      31: istore_3
+      32: aload_0
+      33: getfield      #145                // Field stackedContents:Lnet/minecraft/world/entity/player/StackedItemContents;
+      36: invokevirtual #251                // Method net/minecraft/world/entity/player/StackedItemContents.clear:()V
+      39: aload_0
+      40: getfield      #193                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      43: getfield      #205                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      46: invokevirtual #217                // Method net/minecraft/client/player/LocalPlayer.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      49: aload_0
+      50: getfield      #145                // Field stackedContents:Lnet/minecraft/world/entity/player/StackedItemContents;
+      53: invokevirtual #255                // Method net/minecraft/world/entity/player/Inventory.fillStackedContents:(Lnet/minecraft/world/entity/player/StackedItemContents;)V
+      56: aload_0
+      57: getfield      #147                // Field menu:Lnet/minecraft/world/inventory/RecipeBookMenu;
+      60: aload_0
+      61: getfield      #145                // Field stackedContents:Lnet/minecraft/world/entity/player/StackedItemContents;
+      64: invokevirtual #260                // Method net/minecraft/world/inventory/RecipeBookMenu.fillCraftSlotsStackedContents:(Lnet/minecraft/world/entity/player/StackedItemContents;)V
+      67: aload_0
+      68: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+      71: ifnull        84
+      74: aload_0
+      75: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+      78: invokevirtual #268                // Method net/minecraft/client/gui/components/EditBox.getValue:()Ljava/lang/String;
+      81: goto          86
+      84: ldc           #138                // String
+      86: astore        4
+      88: aload_0
+      89: new           #264                // class net/minecraft/client/gui/components/EditBox
+      92: dup
+      93: aload_0
+      94: getfield      #193                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      97: getfield      #274                // Field net/minecraft/client/Minecraft.font:Lnet/minecraft/client/gui/Font;
+     100: iload_2
+     101: bipush        25
+     103: iadd
+     104: iload_3
+     105: bipush        13
+     107: iadd
+     108: bipush        81
+     110: bipush        14
+     112: ldc_w         #282                // String itemGroup.search
+     115: invokestatic  #288                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     118: invokespecial #291                // Method net/minecraft/client/gui/components/EditBox."<init>":(Lnet/minecraft/client/gui/Font;IIIILnet/minecraft/network/chat/Component;)V
+     121: putfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     124: aload_0
+     125: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     128: bipush        50
+     130: invokevirtual #295                // Method net/minecraft/client/gui/components/EditBox.setMaxLength:(I)V
+     133: aload_0
+     134: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     137: iconst_1
+     138: invokevirtual #299                // Method net/minecraft/client/gui/components/EditBox.setVisible:(Z)V
+     141: aload_0
+     142: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     145: iconst_m1
+     146: invokevirtual #302                // Method net/minecraft/client/gui/components/EditBox.setTextColor:(I)V
+     149: aload_0
+     150: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     153: aload         4
+     155: invokevirtual #306                // Method net/minecraft/client/gui/components/EditBox.setValue:(Ljava/lang/String;)V
+     158: aload_0
+     159: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     162: getstatic     #308                // Field SEARCH_HINT:Lnet/minecraft/network/chat/Component;
+     165: invokevirtual #312                // Method net/minecraft/client/gui/components/EditBox.setHint:(Lnet/minecraft/network/chat/Component;)V
+     168: aload_0
+     169: getstatic     #318                // Field net/minecraft/client/gui/navigation/ScreenAxis.HORIZONTAL:Lnet/minecraft/client/gui/navigation/ScreenAxis;
+     172: iload_2
+     173: bipush        8
+     175: iadd
+     176: aload_0
+     177: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     180: invokevirtual #321                // Method net/minecraft/client/gui/components/EditBox.getY:()I
+     183: aload_0
+     184: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     187: invokevirtual #324                // Method net/minecraft/client/gui/components/EditBox.getX:()I
+     190: aload_0
+     191: invokevirtual #245                // Method getXOrigin:()I
+     194: isub
+     195: aload_0
+     196: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+     199: invokevirtual #327                // Method net/minecraft/client/gui/components/EditBox.getHeight:()I
+     202: invokestatic  #333                // Method net/minecraft/client/gui/navigation/ScreenRectangle.of:(Lnet/minecraft/client/gui/navigation/ScreenAxis;IIII)Lnet/minecraft/client/gui/navigation/ScreenRectangle;
+     205: putfield      #335                // Field magnifierIconPlacement:Lnet/minecraft/client/gui/navigation/ScreenRectangle;
+     208: aload_0
+     209: getfield      #182                // Field recipeBookPage:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookPage;
+     212: aload_0
+     213: getfield      #193                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     216: iload_2
+     217: iload_3
+     218: invokevirtual #338                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookPage.init:(Lnet/minecraft/client/Minecraft;II)V
+     221: aload_0
+     222: aload_0
+     223: invokevirtual #342                // Method getRecipeFilterName:()Lnet/minecraft/network/chat/Component;
+     226: getstatic     #344                // Field ALL_RECIPES_TOOLTIP:Lnet/minecraft/network/chat/Component;
+     229: iload_1
+     230: invokestatic  #348                // Method net/minecraft/client/gui/components/CycleButton.booleanBuilder:(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Z)Lnet/minecraft/client/gui/components/CycleButton$Builder;
+     233: aload_0
+     234: invokedynamic #360,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;)Lnet/minecraft/client/OptionInstance$TooltipSupplier;
+     239: invokevirtual #364                // Method net/minecraft/client/gui/components/CycleButton$Builder.withTooltip:(Lnet/minecraft/client/OptionInstance$TooltipSupplier;)Lnet/minecraft/client/gui/components/CycleButton$Builder;
+     242: aload_0
+     243: invokedynamic #375,  0            // InvokeDynamic #2:apply:(Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;)Lnet/minecraft/client/gui/components/CycleButton$SpriteSupplier;
+     248: invokevirtual #379                // Method net/minecraft/client/gui/components/CycleButton$Builder.withSprite:(Lnet/minecraft/client/gui/components/CycleButton$SpriteSupplier;)Lnet/minecraft/client/gui/components/CycleButton$Builder;
+     251: getstatic     #383                // Field net/minecraft/client/gui/components/CycleButton$DisplayState.HIDE:Lnet/minecraft/client/gui/components/CycleButton$DisplayState;
+     254: invokevirtual #387                // Method net/minecraft/client/gui/components/CycleButton$Builder.displayState:(Lnet/minecraft/client/gui/components/CycleButton$DisplayState;)Lnet/minecraft/client/gui/components/CycleButton$Builder;
+     257: iload_2
+     258: bipush        110
+     260: iadd
+     261: iload_3
+     262: bipush        12
+     264: iadd
+     265: bipush        26
+     267: bipush        16
+     269: getstatic     #392                // Field net/minecraft/network/chat/CommonComponents.EMPTY:Lnet/minecraft/network/chat/Component;
+     272: aload_0
+     273: invokedynamic #404,  0            // InvokeDynamic #3:onValueChange:(Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;)Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;
+     278: invokevirtual #408                // Method net/minecraft/client/gui/components/CycleButton$Builder.create:(IIIILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;)Lnet/minecraft/client/gui/components/CycleButton;
+     281: putfield      #410                // Field filterButton:Lnet/minecraft/client/gui/components/CycleButton;
+     284: aload_0
+     285: getfield      #136                // Field tabButtons:Ljava/util/List;
+     288: invokeinterface #413,  1          // InterfaceMethod java/util/List.clear:()V
+     293: aload_0
+     294: getfield      #149                // Field tabInfos:Ljava/util/List;
+     297: invokeinterface #417,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     302: astore        5
+     304: aload         5
+     306: invokeinterface #422,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     311: ifeq          356
+     314: aload         5
+     316: invokeinterface #426,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     321: checkcast     #18                 // class net/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo
+     324: astore        6
+     326: aload_0
+     327: getfield      #136                // Field tabButtons:Ljava/util/List;
+     330: new           #428                // class net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton
+     333: dup
+     334: iconst_0
+     335: iconst_0
+     336: aload         6
+     338: aload_0
+     339: invokedynamic #438,  0            // InvokeDynamic #4:onPress:(Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;)Lnet/minecraft/client/gui/components/Button$OnPress;
+     344: invokespecial #441                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton."<init>":(IILnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent$TabInfo;Lnet/minecraft/client/gui/components/Button$OnPress;)V
+     347: invokeinterface #445,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     352: pop
+     353: goto          304
+     356: aload_0
+     357: getfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     360: ifnull        399
+     363: aload_0
+     364: aload_0
+     365: getfield      #136                // Field tabButtons:Ljava/util/List;
+     368: invokeinterface #451,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     373: aload_0
+     374: invokedynamic #462,  0            // InvokeDynamic #5:test:(Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;)Ljava/util/function/Predicate;
+     379: invokeinterface #468,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     384: invokeinterface #472,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+     389: aconst_null
+     390: invokevirtual #477                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     393: checkcast     #428                // class net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton
+     396: putfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     399: aload_0
+     400: getfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     403: ifnonnull     423
+     406: aload_0
+     407: aload_0
+     408: getfield      #136                // Field tabButtons:Ljava/util/List;
+     411: iconst_0
+     412: invokeinterface #481,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     417: checkcast     #428                // class net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton
+     420: putfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     423: aload_0
+     424: getfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     427: invokevirtual #484                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.select:()V
+     430: aload_0
+     431: invokevirtual #487                // Method selectMatchingRecipes:()V
+     434: aload_0
+     435: iload_1
+     436: invokevirtual #490                // Method updateTabs:(Z)V
+     439: aload_0
+     440: iconst_0
+     441: iload_1
+     442: invokevirtual #494                // Method updateCollections:(ZZ)V
+     445: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent getXOrigin
+  private int getXOrigin();
+    Code:
+       0: aload_0
+       1: getfield      #195                // Field width:I
+       4: sipush        147
+       7: isub
+       8: iconst_2
+       9: idiv
+      10: aload_0
+      11: getfield      #242                // Field xOffset:I
+      14: isub
+      15: ireturn
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent updateScreenPosition
+  public int updateScreenPosition(int, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #506                // Method isVisible:()Z
+       4: ifeq          31
+       7: aload_0
+       8: getfield      #199                // Field widthTooNarrow:Z
+      11: ifne          31
+      14: sipush        177
+      17: iload_1
+      18: iload_2
+      19: isub
+      20: sipush        200
+      23: isub
+      24: iconst_2
+      25: idiv
+      26: iadd
+      27: istore_3
+      28: goto          37
+      31: iload_1
+      32: iload_2
+      33: isub
+      34: iconst_2
+      35: idiv
+      36: istore_3
+      37: iload_3
+      38: ireturn
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent toggleVisibility
+  public void toggleVisibility();
+    Code:
+       0: aload_0
+       1: aload_0
+       2: invokevirtual #506                // Method isVisible:()Z
+       5: ifne          12
+       8: iconst_1
+       9: goto          13
+      12: iconst_0
+      13: invokevirtual #510                // Method setVisible:(Z)V
+      16: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent setVisible
+  protected void setVisible(boolean);
+    Code:
+       0: iload_1
+       1: ifeq          8
+       4: aload_0
+       5: invokevirtual #233                // Method initVisuals:()V
+       8: aload_0
+       9: iload_1
+      10: putfield      #230                // Field visible:Z
+      13: aload_0
+      14: getfield      #213                // Field book:Lnet/minecraft/client/ClientRecipeBook;
+      17: aload_0
+      18: getfield      #147                // Field menu:Lnet/minecraft/world/inventory/RecipeBookMenu;
+      21: invokevirtual #514                // Method net/minecraft/world/inventory/RecipeBookMenu.getRecipeBookType:()Lnet/minecraft/world/inventory/RecipeBookType;
+      24: iload_1
+      25: invokevirtual #524                // Method net/minecraft/client/ClientRecipeBook.setOpen:(Lnet/minecraft/world/inventory/RecipeBookType;Z)V
+      28: iload_1
+      29: ifne          39
+      32: aload_0
+      33: getfield      #182                // Field recipeBookPage:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookPage;
+      36: invokevirtual #527                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookPage.setInvisible:()V
+      39: aload_0
+      40: invokevirtual #530                // Method sendUpdateSettings:()V
+      43: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent isVisible
+  public boolean isVisible();
+    Code:
+       0: aload_0
+       1: getfield      #230                // Field visible:Z
+       4: ireturn
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent render
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+       0: aload_0
+       1: invokevirtual #506                // Method isVisible:()Z
+       4: ifeq          154
+       7: aload_0
+       8: getfield      #193                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      11: invokevirtual #668                // Method net/minecraft/client/Minecraft.hasControlDown:()Z
+      14: ifne          28
+      17: aload_0
+      18: dup
+      19: getfield      #670                // Field time:F
+      22: fload         4
+      24: fadd
+      25: putfield      #670                // Field time:F
+      28: aload_0
+      29: invokevirtual #245                // Method getXOrigin:()I
+      32: istore        5
+      34: aload_0
+      35: invokevirtual #248                // Method getYOrigin:()I
+      38: istore        6
+      40: aload_1
+      41: getstatic     #676                // Field net/minecraft/client/renderer/RenderPipelines.GUI_TEXTURED:Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      44: getstatic     #678                // Field RECIPE_BOOK_LOCATION:Lnet/minecraft/resources/Identifier;
+      47: iload         5
+      49: iload         6
+      51: fconst_1
+      52: fconst_1
+      53: sipush        147
+      56: sipush        166
+      59: sipush        256
+      62: sipush        256
+      65: invokevirtual #684                // Method net/minecraft/client/gui/GuiGraphics.blit:(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V
+      68: aload_0
+      69: getfield      #262                // Field searchBox:Lnet/minecraft/client/gui/components/EditBox;
+      72: aload_1
+      73: iload_2
+      74: iload_3
+      75: fload         4
+      77: invokevirtual #686                // Method net/minecraft/client/gui/components/EditBox.render:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+      80: aload_0
+      81: getfield      #136                // Field tabButtons:Ljava/util/List;
+      84: invokeinterface #417,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      89: astore        7
+      91: aload         7
+      93: invokeinterface #422,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      98: ifeq          126
+     101: aload         7
+     103: invokeinterface #426,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     108: checkcast     #428                // class net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton
+     111: astore        8
+     113: aload         8
+     115: aload_1
+     116: iload_2
+     117: iload_3
+     118: fload         4
+     120: invokevirtual #687                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.render:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+     123: goto          91
+     126: aload_0
+     127: getfield      #410                // Field filterButton:Lnet/minecraft/client/gui/components/CycleButton;
+     130: aload_1
+     131: iload_2
+     132: iload_3
+     133: fload         4
+     135: invokevirtual #688                // Method net/minecraft/client/gui/components/CycleButton.render:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+     138: aload_0
+     139: getfield      #182                // Field recipeBookPage:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookPage;
+     142: aload_1
+     143: iload         5
+     145: iload         6
+     147: iload_2
+     148: iload_3
+     149: fload         4
+     151: invokevirtual #691                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookPage.render:(Lnet/minecraft/client/gui/GuiGraphics;IIIIF)V
+     154: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent hasClickedOutside
+  public boolean hasClickedOutside(double, double, int, int, int, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #506                // Method isVisible:()Z
+       4: ifne          9
+       7: iconst_1
+       8: ireturn
+       9: dload_1
+      10: iload         5
+      12: i2d
+      13: dcmpg
+      14: iflt          47
+      17: dload_3
+      18: iload         6
+      20: i2d
+      21: dcmpg
+      22: iflt          47
+      25: dload_1
+      26: iload         5
+      28: iload         7
+      30: iadd
+      31: i2d
+      32: dcmpl
+      33: ifge          47
+      36: dload_3
+      37: iload         6
+      39: iload         8
+      41: iadd
+      42: i2d
+      43: dcmpl
+      44: iflt          51
+      47: iconst_1
+      48: goto          52
+      51: iconst_0
+      52: istore        9
+      54: iload         5
+      56: sipush        147
+      59: isub
+      60: i2d
+      61: dload_1
+      62: dcmpg
+      63: ifge          97
+      66: dload_1
+      67: iload         5
+      69: i2d
+      70: dcmpg
+      71: ifge          97
+      74: iload         6
+      76: i2d
+      77: dload_3
+      78: dcmpg
+      79: ifge          97
+      82: dload_3
+      83: iload         6
+      85: iload         8
+      87: iadd
+      88: i2d
+      89: dcmpg
+      90: ifge          97
+      93: iconst_1
+      94: goto          98
+      97: iconst_0
+      98: istore        10
+     100: iload         9
+     102: ifeq          124
+     105: iload         10
+     107: ifne          124
+     110: aload_0
+     111: getfield      #447                // Field selectedTab:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookTabButton;
+     114: invokevirtual #838                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.isHoveredOrFocused:()Z
+     117: ifne          124
+     120: iconst_1
+     121: goto          125
+     124: iconst_0
+     125: ireturn
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent updateTabs
+  private void updateTabs(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #195                // Field width:I
+       4: sipush        147
+       7: isub
+       8: iconst_2
+       9: idiv
+      10: aload_0
+      11: getfield      #242                // Field xOffset:I
+      14: isub
+      15: bipush        30
+      17: isub
+      18: istore_2
+      19: aload_0
+      20: getfield      #197                // Field height:I
+      23: sipush        166
+      26: isub
+      27: iconst_2
+      28: idiv
+      29: iconst_3
+      30: iadd
+      31: istore_3
+      32: bipush        27
+      34: istore        4
+      36: iconst_0
+      37: istore        5
+      39: aload_0
+      40: getfield      #136                // Field tabButtons:Ljava/util/List;
+      43: invokeinterface #417,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      48: astore        6
+      50: aload         6
+      52: invokeinterface #422,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      57: ifeq          166
+      60: aload         6
+      62: invokeinterface #426,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      67: checkcast     #428                // class net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton
+      70: astore        7
+      72: aload         7
+      74: invokevirtual #561                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.getCategory:()Lnet/minecraft/world/item/crafting/ExtendedRecipeBookCategory;
+      77: astore        8
+      79: aload         8
+      81: instanceof    #645                // class net/minecraft/client/gui/screens/recipebook/SearchRecipeBookCategory
+      84: ifne          100
+      87: invokestatic  #1163               // Method net/neoforged/neoforge/client/RecipeBookManager.getSearchCategories:()Ljava/util/Map;
+      90: aload         8
+      92: invokeinterface #1168,  2         // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      97: ifeq          125
+     100: aload         7
+     102: iconst_1
+     103: putfield      #646                // Field net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.visible:Z
+     106: aload         7
+     108: iload_2
+     109: iload_3
+     110: bipush        27
+     112: iload         5
+     114: iinc          5, 1
+     117: imul
+     118: iadd
+     119: invokevirtual #650                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.setPosition:(II)V
+     122: goto          163
+     125: aload         7
+     127: aload_0
+     128: getfield      #213                // Field book:Lnet/minecraft/client/ClientRecipeBook;
+     131: invokevirtual #654                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.updateVisibility:(Lnet/minecraft/client/ClientRecipeBook;)Z
+     134: ifeq          163
+     137: aload         7
+     139: iload_2
+     140: iload_3
+     141: bipush        27
+     143: iload         5
+     145: iinc          5, 1
+     148: imul
+     149: iadd
+     150: invokevirtual #650                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.setPosition:(II)V
+     153: aload         7
+     155: aload_0
+     156: getfield      #213                // Field book:Lnet/minecraft/client/ClientRecipeBook;
+     159: iload_1
+     160: invokevirtual #658                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookTabButton.startAnimation:(Lnet/minecraft/client/ClientRecipeBook;Z)V
+     163: goto          50
+     166: return
+
+== code net.minecraft.client.gui.screens.recipebook.RecipeBookComponent isOffsetNextToMainGUI
+  private boolean isOffsetNextToMainGUI();
+    Code:
+       0: aload_0
+       1: getfield      #242                // Field xOffset:I
+       4: bipush        86
+       6: if_icmpne     13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+== code net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen init
+  protected void init();
+    Code:
+       0: aload_0
+       1: invokespecial #50                 // Method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.init:()V
+       4: aload_0
+       5: aload_0
+       6: getfield      #54                 // Field width:I
+       9: sipush        379
+      12: if_icmpge     19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: putfield      #56                 // Field widthTooNarrow:Z
+      23: aload_0
+      24: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      27: aload_0
+      28: getfield      #54                 // Field width:I
+      31: aload_0
+      32: getfield      #59                 // Field height:I
+      35: aload_0
+      36: getfield      #63                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+      39: aload_0
+      40: getfield      #56                 // Field widthTooNarrow:Z
+      43: invokevirtual #68                 // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.init:(IILnet/minecraft/client/Minecraft;Z)V
+      46: aload_0
+      47: aload_0
+      48: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      51: aload_0
+      52: getfield      #54                 // Field width:I
+      55: aload_0
+      56: getfield      #71                 // Field imageWidth:I
+      59: invokevirtual #75                 // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.updateScreenPosition:(II)I
+      62: putfield      #78                 // Field leftPos:I
+      65: aload_0
+      66: invokevirtual #81                 // Method initButton:()V
+      69: return
+
+== code net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen initButton
+  private void initButton();
+    Code:
+       0: aload_0
+       1: invokevirtual #85                 // Method getRecipeBookButtonPosition:()Lnet/minecraft/client/gui/navigation/ScreenPosition;
+       4: astore_1
+       5: aload_0
+       6: new           #87                 // class net/minecraft/client/gui/components/ImageButton
+       9: dup
+      10: aload_1
+      11: invokevirtual #93                 // Method net/minecraft/client/gui/navigation/ScreenPosition.x:()I
+      14: aload_1
+      15: invokevirtual #96                 // Method net/minecraft/client/gui/navigation/ScreenPosition.y:()I
+      18: bipush        20
+      20: bipush        18
+      22: getstatic     #100                // Field net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.RECIPE_BUTTON_SPRITES:Lnet/minecraft/client/gui/components/WidgetSprites;
+      25: aload_0
+      26: invokedynamic #117,  0            // InvokeDynamic #0:onPress:(Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;)Lnet/minecraft/client/gui/components/Button$OnPress;
+      31: invokespecial #120                // Method net/minecraft/client/gui/components/ImageButton."<init>":(IIIILnet/minecraft/client/gui/components/WidgetSprites;Lnet/minecraft/client/gui/components/Button$OnPress;)V
+      34: invokevirtual #124                // Method addRenderableWidget:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      37: pop
+      38: aload_0
+      39: aload_0
+      40: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      43: invokevirtual #127                // Method addWidget:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      46: pop
+      47: return
+
+== code net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen lambda$initButton$0
+  private void lambda$initButton$0(net.minecraft.client.gui.components.Button);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+       4: invokevirtual #277                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.toggleVisibility:()V
+       7: aload_0
+       8: aload_0
+       9: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      12: aload_0
+      13: getfield      #54                 // Field width:I
+      16: aload_0
+      17: getfield      #71                 // Field imageWidth:I
+      20: invokevirtual #75                 // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.updateScreenPosition:(II)I
+      23: putfield      #78                 // Field leftPos:I
+      26: aload_0
+      27: invokevirtual #85                 // Method getRecipeBookButtonPosition:()Lnet/minecraft/client/gui/navigation/ScreenPosition;
+      30: astore_2
+      31: aload_1
+      32: aload_2
+      33: invokevirtual #93                 // Method net/minecraft/client/gui/navigation/ScreenPosition.x:()I
+      36: aload_2
+      37: invokevirtual #96                 // Method net/minecraft/client/gui/navigation/ScreenPosition.y:()I
+      40: invokevirtual #281                // Method net/minecraft/client/gui/components/Button.setPosition:(II)V
+      43: aload_0
+      44: invokevirtual #283                // Method onRecipeBookButtonClick:()V
+      47: return
+}
+== code net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen render
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+       4: invokevirtual #136                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.isVisible:()Z
+       7: ifeq          29
+      10: aload_0
+      11: getfield      #56                 // Field widthTooNarrow:Z
+      14: ifeq          29
+      17: aload_0
+      18: aload_1
+      19: iload_2
+      20: iload_3
+      21: fload         4
+      23: invokevirtual #139                // Method renderBackground:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+      26: goto          38
+      29: aload_0
+      30: aload_1
+      31: iload_2
+      32: iload_3
+      33: fload         4
+      35: invokespecial #142                // Method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.renderContents:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+      38: aload_1
+      39: invokevirtual #147                // Method net/minecraft/client/gui/GuiGraphics.nextStratum:()V
+      42: aload_0
+      43: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      46: aload_1
+      47: iload_2
+      48: iload_3
+      49: fload         4
+      51: invokevirtual #149                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.render:(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+      54: aload_1
+      55: invokevirtual #147                // Method net/minecraft/client/gui/GuiGraphics.nextStratum:()V
+      58: aload_0
+      59: aload_1
+      60: iload_2
+      61: iload_3
+      62: invokevirtual #153                // Method renderCarriedItem:(Lnet/minecraft/client/gui/GuiGraphics;II)V
+      65: aload_0
+      66: aload_1
+      67: invokevirtual #157                // Method renderSnapbackItem:(Lnet/minecraft/client/gui/GuiGraphics;)V
+      70: aload_0
+      71: aload_1
+      72: iload_2
+      73: iload_3
+      74: invokevirtual #160                // Method renderTooltip:(Lnet/minecraft/client/gui/GuiGraphics;II)V
+      77: aload_0
+      78: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      81: aload_1
+      82: iload_2
+      83: iload_3
+      84: aload_0
+      85: getfield      #164                // Field hoveredSlot:Lnet/minecraft/world/inventory/Slot;
+      88: invokevirtual #167                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.renderTooltip:(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/inventory/Slot;)V
+      91: return
+
+== code net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen hasClickedOutside
+  protected boolean hasClickedOutside(double, double, int, int);
+    Code:
+       0: dload_1
+       1: iload         5
+       3: i2d
+       4: dcmpg
+       5: iflt          42
+       8: dload_3
+       9: iload         6
+      11: i2d
+      12: dcmpg
+      13: iflt          42
+      16: dload_1
+      17: iload         5
+      19: aload_0
+      20: getfield      #71                 // Field imageWidth:I
+      23: iadd
+      24: i2d
+      25: dcmpl
+      26: ifge          42
+      29: dload_3
+      30: iload         6
+      32: aload_0
+      33: getfield      #236                // Field imageHeight:I
+      36: iadd
+      37: i2d
+      38: dcmpl
+      39: iflt          46
+      42: iconst_1
+      43: goto          47
+      46: iconst_0
+      47: istore        7
+      49: aload_0
+      50: getfield      #35                 // Field recipeBookComponent:Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;
+      53: dload_1
+      54: dload_3
+      55: aload_0
+      56: getfield      #78                 // Field leftPos:I
+      59: aload_0
+      60: getfield      #239                // Field topPos:I
+      63: aload_0
+      64: getfield      #71                 // Field imageWidth:I
+      67: aload_0
+      68: getfield      #236                // Field imageHeight:I
+      71: invokevirtual #242                // Method net/minecraft/client/gui/screens/recipebook/RecipeBookComponent.hasClickedOutside:(DDIIII)Z
+      74: ifeq          86
+      77: iload         7
+      79: ifeq          86
+      82: iconst_1
+      83: goto          87
+      86: iconst_0
+      87: ireturn
+
+== code net.minecraft.client.gui.screens.Screen resize
+  public void resize(int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #679                // Field width:I
+       5: aload_0
+       6: iload_2
+       7: putfield      #681                // Field height:I
+      10: aload_0
+      11: invokevirtual #711                // Method repositionElements:()V
+      14: return
+
+== code net.minecraft.client.gui.screens.Screen rebuildWidgets
+  protected void rebuildWidgets();
+    Code:
+       0: aload_0
+       1: invokevirtual #728                // Method clearWidgets:()V
+       4: aload_0
+       5: invokevirtual #333                // Method clearFocus:()V
+       8: getstatic     #236                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      11: new           #75                 // class net/neoforged/neoforge/client/event/ScreenEvent$Init$Pre
+      14: dup
+      15: aload_0
+      16: aload_0
+      17: getfield      #170                // Field children:Ljava/util/List;
+      20: aload_0
+      21: invokedynamic #693,  0            // InvokeDynamic #4:accept:(Lnet/minecraft/client/gui/screens/Screen;)Ljava/util/function/Consumer;
+      26: aload_0
+      27: invokedynamic #697,  0            // InvokeDynamic #5:accept:(Lnet/minecraft/client/gui/screens/Screen;)Ljava/util/function/Consumer;
+      32: invokespecial #700                // Method net/neoforged/neoforge/client/event/ScreenEvent$Init$Pre."<init>":(Lnet/minecraft/client/gui/screens/Screen;Ljava/util/List;Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V
+      35: invokeinterface #245,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+      40: checkcast     #75                 // class net/neoforged/neoforge/client/event/ScreenEvent$Init$Pre
+      43: invokevirtual #703                // Method net/neoforged/neoforge/client/event/ScreenEvent$Init$Pre.isCanceled:()Z
+      46: ifne          57
+      49: aload_0
+      50: invokevirtual #705                // Method init:()V
+      53: aload_0
+      54: invokevirtual #707                // Method setInitialFocus:()V
+      57: getstatic     #236                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      60: new           #78                 // class net/neoforged/neoforge/client/event/ScreenEvent$Init$Post
+      63: dup
+      64: aload_0
+      65: aload_0
+      66: getfield      #170                // Field children:Ljava/util/List;
+      69: aload_0
+      70: invokedynamic #693,  0            // InvokeDynamic #4:accept:(Lnet/minecraft/client/gui/screens/Screen;)Ljava/util/function/Consumer;
+      75: aload_0
+      76: invokedynamic #697,  0            // InvokeDynamic #5:accept:(Lnet/minecraft/client/gui/screens/Screen;)Ljava/util/function/Consumer;
+      81: invokespecial #708                // Method net/neoforged/neoforge/client/event/ScreenEvent$Init$Post."<init>":(Lnet/minecraft/client/gui/screens/Screen;Ljava/util/List;Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V
+      84: invokeinterface #245,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+      89: pop
+      90: return
+
+== code net.minecraft.client.gui.screens.inventory.EffectsInInventory render
+  public void render(net.minecraft.client.gui.GuiGraphics, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+       4: getfield      #56                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.leftPos:I
+       7: aload_0
+       8: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+      11: getfield      #59                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.imageWidth:I
+      14: iadd
+      15: iconst_2
+      16: iadd
+      17: istore        4
+      19: aload_0
+      20: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+      23: getfield      #62                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.width:I
+      26: iload         4
+      28: isub
+      29: istore        5
+      31: aload_0
+      32: getfield      #46                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+      35: getfield      #70                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      38: invokevirtual #76                 // Method net/minecraft/client/player/LocalPlayer.getActiveEffects:()Ljava/util/Collection;
+      41: astore        6
+      43: aload         6
+      45: invokeinterface #81,  1           // InterfaceMethod java/util/Collection.isEmpty:()Z
+      50: ifne          225
+      53: iload         5
+      55: bipush        32
+      57: if_icmplt     225
+      60: iload         5
+      62: bipush        120
+      64: if_icmplt     71
+      67: iconst_1
+      68: goto          72
+      71: iconst_0
+      72: istore        7
+      74: aload_0
+      75: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+      78: iload         5
+      80: iload         7
+      82: ifne          89
+      85: iconst_1
+      86: goto          90
+      89: iconst_0
+      90: iload         4
+      92: invokestatic  #380                // Method net/neoforged/neoforge/client/ClientHooks.onScreenPotionSize:(Lnet/minecraft/client/gui/screens/Screen;IZI)Lnet/neoforged/neoforge/client/event/ScreenEvent$RenderInventoryMobEffects;
+      95: astore        8
+      97: aload         8
+      99: invokevirtual #383                // Method net/neoforged/neoforge/client/event/ScreenEvent$RenderInventoryMobEffects.isCanceled:()Z
+     102: ifeq          106
+     105: return
+     106: aload         8
+     108: invokevirtual #386                // Method net/neoforged/neoforge/client/event/ScreenEvent$RenderInventoryMobEffects.isCompact:()Z
+     111: ifne          118
+     114: iconst_1
+     115: goto          119
+     118: iconst_0
+     119: istore        7
+     121: aload         8
+     123: invokevirtual #389                // Method net/neoforged/neoforge/client/event/ScreenEvent$RenderInventoryMobEffects.getHorizontalOffset:()I
+     126: istore        4
+     128: aload         6
+     130: invokeinterface #393,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+     135: invokedynamic #412,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+     140: invokeinterface #418,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+     145: invokeinterface #421,  1          // InterfaceMethod java/util/stream/Stream.sorted:()Ljava/util/stream/Stream;
+     150: invokestatic  #427                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+     153: invokeinterface #431,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     158: checkcast     #78                 // class java/util/Collection
+     161: astore        6
+     163: iload         7
+     165: ifeq          176
+     168: iload         5
+     170: bipush        7
+     172: isub
+     173: goto          178
+     176: bipush        32
+     178: istore        9
+     180: bipush        33
+     182: istore        10
+     184: aload         6
+     186: invokeinterface #87,  1           // InterfaceMethod java/util/Collection.size:()I
+     191: iconst_5
+     192: if_icmple     210
+     195: sipush        132
+     198: aload         6
+     200: invokeinterface #87,  1           // InterfaceMethod java/util/Collection.size:()I
+     205: iconst_1
+     206: isub
+     207: idiv
+     208: istore        10
+     210: aload_0
+     211: aload_1
+     212: aload         6
+     214: iload         4
+     216: iload         10
+     218: iload_2
+     219: iload_3
+     220: iload         9
+     222: invokevirtual #91                 // Method renderEffects:(Lnet/minecraft/client/gui/GuiGraphics;Ljava/util/Collection;IIIII)V
+     225: return
+
+== code net.minecraft.client.gui.screens.inventory.EffectsInInventory canSeeEffects
+  public boolean canSeeEffects();
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+       4: getfield      #56                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.leftPos:I
+       7: aload_0
+       8: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+      11: getfield      #59                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.imageWidth:I
+      14: iadd
+      15: iconst_2
+      16: iadd
+      17: istore_1
+      18: aload_0
+      19: getfield      #38                 // Field screen:Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;
+      22: getfield      #62                 // Field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.width:I
+      25: iload_1
+      26: isub
+      27: istore_2
+      28: iload_2
+      29: bipush        32
+      31: if_icmplt     38
+      34: iconst_1
+      35: goto          39
+      38: iconst_0
+      39: ireturn
+
+== curios jar: /home/runner/.gradle/caches/modules-2/files-2.1/top.theillusivec4.curios/curios-neoforge/14.0.0+1.21.11/82d14ef68875a9801c7b11de5b284439c89e5a82/curios-neoforge-14.0.0+1.21.11.jar
+== curios data/curios/curios/slots/back.json
+{  "order": 80,  "icon": "curios:slot/empty_back_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/belt.json
+{  "order": 180,  "icon": "curios:slot/empty_belt_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/body.json
+{  "order": 100,  "icon": "curios:slot/empty_body_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/bracelet.json
+{  "order": 120,  "icon": "curios:slot/empty_bracelet_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/charm.json
+{  "order": 200,  "icon": "curios:slot/empty_charm_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/curio.json
+{  "order": 20,  "icon": "curios:slot/empty_curio_slot"}
+== curios data/curios/curios/slots/feet.json
+{  "order": 190,  "icon": "curios:slot/empty_feet_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/hands.json
+{  "order": 140,  "icon": "curios:slot/empty_hands_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/head.json
+{  "order": 40,  "icon": "curios:slot/empty_head_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/necklace.json
+{  "order": 60,  "icon": "curios:slot/empty_necklace_slot",  "validators": ["curios:tag"]}
+== curios data/curios/curios/slots/ring.json
+{  "order": 160,  "icon": "curios:slot/empty_ring_slot",  "validators": ["curios:tag"]}
