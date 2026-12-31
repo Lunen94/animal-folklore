@@ -58,6 +58,7 @@ public final class ByeoljubuQuest {
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         if (turtle.getTarget() == player) return InteractionResult.PASS;   // 화가 나 있으면 말을 듣지 않는다
         ServerLevel level = (ServerLevel) turtle.level();
+        turtle.setPersistenceRequired();   // 한 번 말을 건 별주부는 멀어져도 사라지지 않는다 (사용자 결정 2027-01-01)
         ItemStack stack = player.getItemInHand(hand);
         turtle.getLookControl().setLookAt(player);
         int s = stage(player);

@@ -9,7 +9,7 @@
   ],
   "spawners": {
     "type": "animalfolklore:byeoljubu",
-    "weight": 6,
+    "weight": 15,
     "minCount": 1,
     "maxCount": 1
   }
