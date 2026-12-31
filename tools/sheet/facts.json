@@ -5219,6 +5219,13 @@
           "color": "green"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.sky_feather_helmet",
           "color": "aqua"
         },
@@ -5310,6 +5317,13 @@
             "5"
           ],
           "color": "green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            10
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.sky_feather_chestplate",
@@ -5405,6 +5419,13 @@
           "color": "green"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            8
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.sky_feather_leggings",
           "color": "aqua"
         },
@@ -5496,6 +5517,13 @@
             "3"
           ],
           "color": "green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.sky_feather_boots",
@@ -5593,7 +5621,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -5693,7 +5721,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            12
           ],
           "color": "light_purple"
         },
@@ -5793,7 +5821,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            9
           ],
           "color": "light_purple"
         },
@@ -5893,7 +5921,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -6405,6 +6433,13 @@
           "color": "red"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.heat_scale_helmet",
           "color": "aqua"
         },
@@ -6496,6 +6531,13 @@
             "5"
           ],
           "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            10
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.heat_scale_chestplate",
@@ -6591,6 +6633,13 @@
           "color": "red"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            8
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.heat_scale_leggings",
           "color": "aqua"
         },
@@ -6682,6 +6731,13 @@
             "3"
           ],
           "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.heat_scale_boots",
@@ -6779,7 +6835,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -6879,7 +6935,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            12
           ],
           "color": "light_purple"
         },
@@ -6979,7 +7035,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            9
           ],
           "color": "light_purple"
         },
@@ -7079,7 +7135,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -7177,6 +7233,13 @@
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.ink_silk_helmet",
           "color": "aqua"
         },
@@ -7268,6 +7331,13 @@
             "5"
           ],
           "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            10
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.ink_silk_chestplate",
@@ -7363,6 +7433,13 @@
           "color": "blue"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            8
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.ink_silk_leggings",
           "color": "aqua"
         },
@@ -7454,6 +7531,13 @@
             "3"
           ],
           "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.ink_silk_boots",
@@ -7552,7 +7636,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -7671,7 +7755,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            12
           ],
           "color": "light_purple"
         },
@@ -7790,7 +7874,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            9
           ],
           "color": "light_purple"
         },
@@ -7909,7 +7993,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -8025,6 +8109,13 @@
           "color": "white"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_helmet",
           "color": "aqua"
         },
@@ -8116,6 +8207,13 @@
             "5"
           ],
           "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            10
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_chestplate",
@@ -8211,6 +8309,13 @@
           "color": "white"
         },
         {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            8
+          ],
+          "color": "light_purple"
+        },
+        {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_leggings",
           "color": "aqua"
         },
@@ -8302,6 +8407,13 @@
             "3"
           ],
           "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
         },
         {
           "translate": "piece_bonus.animalfolklore.bristle_white_fur_boots",
@@ -8399,7 +8511,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -8499,7 +8611,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            12
           ],
           "color": "light_purple"
         },
@@ -8599,7 +8711,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            9
           ],
           "color": "light_purple"
         },
@@ -8699,7 +8811,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -14403,7 +14515,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            9
           ],
           "color": "light_purple"
         },
@@ -14542,7 +14654,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            15
           ],
           "color": "light_purple"
         },
@@ -14681,7 +14793,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            12
           ],
           "color": "light_purple"
         },
@@ -14820,7 +14932,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            9
           ],
           "color": "light_purple"
         },
@@ -15618,7 +15730,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -15735,7 +15847,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            12
           ],
           "color": "light_purple"
         },
@@ -15852,7 +15964,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            9
           ],
           "color": "light_purple"
         },
@@ -15969,7 +16081,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            2
+            7
           ],
           "color": "light_purple"
         },
@@ -16159,7 +16271,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            16
           ],
           "color": "light_purple"
         },
@@ -16278,7 +16390,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            27
           ],
           "color": "light_purple"
         },
@@ -16397,7 +16509,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            21
           ],
           "color": "light_purple"
         },
@@ -16516,7 +16628,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            16
           ],
           "color": "light_purple"
         },
@@ -16635,7 +16747,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            13
           ],
           "color": "light_purple"
         },
@@ -16754,7 +16866,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            22
           ],
           "color": "light_purple"
         },
@@ -16873,7 +16985,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            17
           ],
           "color": "light_purple"
         },
@@ -16992,7 +17104,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            5
+            13
           ],
           "color": "light_purple"
         },
@@ -17111,7 +17223,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -17230,7 +17342,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            19
           ],
           "color": "light_purple"
         },
@@ -17349,7 +17461,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            14
           ],
           "color": "light_purple"
         },
@@ -17468,7 +17580,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -17587,7 +17699,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -17706,7 +17818,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            19
           ],
           "color": "light_purple"
         },
@@ -17825,7 +17937,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            14
           ],
           "color": "light_purple"
         },
@@ -17944,7 +18056,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -18063,7 +18175,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -18182,7 +18294,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            19
           ],
           "color": "light_purple"
         },
@@ -18301,7 +18413,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            14
           ],
           "color": "light_purple"
         },
@@ -18420,7 +18532,7 @@
         {
           "translate": "tooltip.animalfolklore.magic_defense",
           "with": [
-            3
+            11
           ],
           "color": "light_purple"
         },
@@ -19980,7 +20092,7 @@
       "wind": 0.7,
       "metal": 0.2,
       "gold": 0.2,
-      "element": "wind"
+      "element": "fire,wind"
     },
     "harpy": {
       "attributes": {
@@ -20571,7 +20683,7 @@
       "wind": 0.35,
       "metal": 0.35,
       "gold": 0.35,
-      "element": "water"
+      "element": "water,wind"
     },
     "catfish_minister": {
       "attributes": {
@@ -22268,7 +22380,7 @@
       "wind": 0.2,
       "metal": 0.2,
       "gold": 0.2,
-      "element": "fire"
+      "element": "fire,metal"
     },
     "dvergr": {
       "attributes": {
@@ -22630,7 +22742,7 @@
       "wind": 0.0,
       "metal": 0.2,
       "gold": 0.2,
-      "element": "water"
+      "element": "fire,water"
     },
     "surtr": {
       "attributes": {
@@ -22740,7 +22852,8 @@
       "water": 0.2,
       "wind": 0.2,
       "metal": 0.2,
-      "gold": 0.2
+      "gold": 0.2,
+      "element": "water"
     },
     "nidhogg": {
       "attributes": {
@@ -22778,7 +22891,7 @@
       "wind": 0.35,
       "metal": 0.35,
       "gold": 0.35,
-      "element": "wind"
+      "element": "water,wind"
     },
     "svadilfari": {
       "attributes": {
@@ -23103,7 +23216,7 @@
       "wind": 0.2,
       "metal": 0.2,
       "gold": 0.2,
-      "element": "fire"
+      "element": "fire,water"
     },
     "thor": {
       "attributes": {
@@ -23177,7 +23290,7 @@
       "wind": 0.6,
       "metal": 0.6,
       "gold": 0.6,
-      "element": "gold"
+      "element": "wind,gold"
     },
     "sleipnir": {
       "attributes": {
@@ -24702,7 +24815,7 @@
       "wind": 0.2,
       "metal": 0.2,
       "gold": 0.4,
-      "element": "gold"
+      "element": "fire,water,gold"
     },
     "garuda": {
       "attributes": {
