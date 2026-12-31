@@ -47,7 +47,7 @@ public final class ImugiSet {
     private static final double TAIL_RADIUS = 4.0, TAIL_FALL = 3.0;
     private static final int TAIL_STUN = 20, TAIL_WAIT = 160;
     /** 다른 속성: 부위마다. */
-    private static final float SIDE = 2.0f;
+    private static final float SIDE = 4.0f;
     private static final Map<Player, Long> TAIL = new WeakHashMap<>();
 
     private ImugiSet() {}

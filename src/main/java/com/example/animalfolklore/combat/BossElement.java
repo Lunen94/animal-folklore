@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 /**
  * 보스의 속성 공격 (사용자 결정 2026-12-27: 보스는 속성 피해로 한다). 피해 종류는 data/animalfolklore/damage_type/boss_*.json.
  * <ul>
- *   <li>예전에 물리(mobAttack)였던 공격: 방어력은 그대로 적용되고, 거기에 속성 저항·진화 갑옷의 속성 감소가 함께 듣는다. 난이도 배율도 물리 때와 같다.</li>
+ *   <li>모두 방어력을 무시하고 속성 저항으로만 줄인다 (2026-12-31 바로잡음, 규칙은 2026-12-23). 난이도 배율도 물리 때와 같다.</li>
  *   <li>LIGHTNING 은 is_lightning, FROST 는 is_freezing 이라 다른 모드의 번개·냉기 저항(음식)도 듣는다.</li>
  *   <li>FIRE·FLAME 은 일부러 is_fire 에 넣지 않는다: 넣으면 화염 저항 물약 하나로 주작·수르트의 큰 기술까지 0이 된다.</li>
  *   <li>THUNDER·FLAME: 예전에 마법이라 방어력을 무시하던 공격. 속성 저항으로만 줄인다.</li>
@@ -44,7 +44,9 @@ public enum BossElement {
 
     private static String hits(ServerLevel level, DamageSource source) {
         StringBuilder out = new StringBuilder();
-        String[][] kits = {{"bare"}, {"diamond", "minecraft:diamond_helmet", "minecraft:diamond_chestplate", "minecraft:diamond_leggings", "minecraft:diamond_boots"},
+        String[][] kits = {{"bare"}, {"protIV", "minecraft:diamond_helmet", "minecraft:diamond_chestplate", "minecraft:diamond_leggings", "minecraft:diamond_boots"}, {"ink", "animalfolklore:ink_silk_helmet", "animalfolklore:ink_silk_chestplate", "animalfolklore:ink_silk_leggings", "animalfolklore:ink_silk_boots"},
+                {"turtle", "animalfolklore:earth_turtle_helmet", "animalfolklore:earth_turtle_chestplate", "animalfolklore:earth_turtle_leggings", "animalfolklore:earth_turtle_boots"}, {"tortoise", "animalfolklore:black_tortoise_guard_helmet", "animalfolklore:black_tortoise_guard_chestplate", "animalfolklore:black_tortoise_guard_leggings", "animalfolklore:black_tortoise_guard_boots"},
+                {"diamond", "minecraft:diamond_helmet", "minecraft:diamond_chestplate", "minecraft:diamond_leggings", "minecraft:diamond_boots"},
                 {"evolved", "animalfolklore:black_tortoise_helmet", "animalfolklore:vermilion_chestplate", "animalfolklore:azure_dragon_leggings", "animalfolklore:white_tiger_boots"}};
         net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
         for (String[] kit : kits) {
@@ -53,6 +55,7 @@ public enum BossElement {
             v.setPos(40.5, 210, 40.5);
             for (int i = 1; i < kit.length; i++)
                 v.setItemSlot(slots[i - 1], new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(kit[i]))));
+            if (kit[0].equals("protIV")) for (var s : slots) v.getItemBySlot(s).enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.PROTECTION), 4);
             v.tick();
             float before = v.getHealth();
             v.hurtServer(level, source, 20.0f);

@@ -3,6 +3,7 @@
   "values": [
     "#minecraft:is_fire",
     "animalfolklore:boss_fire",
-    "animalfolklore:boss_flame"
+    "animalfolklore:boss_flame",
+    "animalfolklore:bifang_fire"
   ]
 }

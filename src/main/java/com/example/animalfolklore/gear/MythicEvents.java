@@ -41,7 +41,7 @@ public final class MythicEvents {
     public static final float BERSERK_CHANCE = 0.05f, BERSERK_DEALT = 1.30f, BERSERK_TAKEN = 1.10f;
     public static final int BERSERK_TICKS = 200;
     /** 둔기: 냉기 +5, 기절 15% (2초), 얼어붙음 25% (5초). */
-    public static final float MACE_COLD = 5.0f, MACE_STUN = 0.15f, MACE_FREEZE = 0.25f;
+    public static final float MACE_COLD = 7.0f, MACE_STUN = 0.15f, MACE_FREEZE = 0.25f;
     public static final int STUN_TICKS = 40, FREEZE_TICKS = 100;
 
     private static final ResourceKey<DamageType> FROST_BLADE = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("frost_blade"));

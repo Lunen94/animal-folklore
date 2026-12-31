@@ -57,7 +57,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
     private int bolt = 120, hammer = 200, slam = 400, slamPhase, slamTicks, burstWind;
     // 기본 공격 24 (오딘과 같게, 2026-12-30): 약패턴 = 12, 번개 갑옷 폭발(2단계) = ×1.4
     // 천둥 내려찍기 = 물리 30 + 번개 30 (사용자 결정 2026-12-30). 바깥은 절반씩
-    private static final float WEAK = 12.0f, SLAM_BODY = 30.0f, SLAM_BOLT = 30.0f;
+    private static final float WEAK = 9.0f, SLAM_BODY = 30.0f, SLAM_BOLT = 18.0f;
     private static final double SLAM_INNER = 7.0, SLAM_OUTER = 14.0;
     private static final int SLAM_WAIT = 50;
     private Vec3 slamAt = Vec3.ZERO;
@@ -192,7 +192,7 @@ public class ThorEntity extends DuelBoss implements com.example.animalfolklore.k
                 Cue.bolt(level, this.position());
                 Cue.impact(level, this, this.position(), 6.0 + this.getBbWidth() * 0.5, 1.6f, Cue.WIND);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6.0), e -> e != this && e.isAlive())) {
-                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f, com.example.animalfolklore.combat.BossElement.LIGHTNING)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.0f, com.example.animalfolklore.combat.BossElement.LIGHTNING)) com.example.animalfolklore.effect.ParalysisEffect.addStack(level, e);
                 }
             }
             return;

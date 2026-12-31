@@ -100,7 +100,7 @@ public class LuwuEntity extends Monster implements MidbossLair.Bound, com.exampl
     public static final int SIT = 0, WAKE = 1, PROWL = 2, POUNCE_WIND = 3, POUNCE = 4, TAIL_WIND = 5, TAIL_SWEEP = 6, BOUNDARY = 7, ROAR = 8, KUNLUN = 9;
     private static final double WAKE_RANGE = 24.0, TAIL_RADIUS = 7.5, POUNCE_RADIUS = 4.0;
     // 기본 공격 22: 약패턴 = 11, 덮치기 = 큰 패턴 ×1.6, 아홉 경계 칼날 = 큰 패턴 ×1.3
-    private static final float POUNCE_DAMAGE = 35.0f, TAIL_DAMAGE = 11.0f, BLADE_DAMAGE = 28.0f, ROAR_DAMAGE = 11.0f;
+    private static final float POUNCE_DAMAGE = 35.0f, TAIL_DAMAGE = 11.0f, BLADE_DAMAGE = 20.0f, ROAR_DAMAGE = 11.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 6);
     /** 발악: 곤륜의 심판 — 아홉 꼬리 소용돌이 (체력 40%, 8초 전조, 반칸형). 아홉 줄 쇠 문양 사이 틈이나 2칸 위는 무사 */
     private final com.example.animalfolklore.combat.Desperation desperation = new com.example.animalfolklore.combat.Desperation("desperation.animalfolklore.luwu.0", 0.4f, 8, com.example.animalfolklore.combat.Desperation.Kind.HALF, 28)

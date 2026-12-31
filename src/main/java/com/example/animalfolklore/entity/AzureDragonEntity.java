@@ -78,9 +78,9 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
     private static final double CLEARANCE = 10.0;
     private static final double ARENA = 64.0;
     // 기본 공격 32: 약패턴 = 16 (숨결은 0.25초마다 4), 낙뢰 = 큰 패턴 ×1.3
-    private static final float BREATH_DAMAGE = 4.0f;
-    private static final float BLADE_DAMAGE = 16.0f;
-    private static final float BOLT_DAMAGE = 41.6f;
+    private static final float BREATH_DAMAGE = 2.5f;
+    private static final float BLADE_DAMAGE = 11.0f;
+    private static final float BOLT_DAMAGE = 30.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(15, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악 1: 대홍수 번개 — 날씨 재앙 (체력 60%, 8초, 반칸형). 구리 피뢰침 곁(3칸)이나 건물 안 */
@@ -777,7 +777,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             Cue.impact(level, this, p, 3.0, 0.5f, Cue.WIND);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(p)).inflate(2.5, 4.0, 2.5),
                     e -> e != this && e.isAlive())) {
-                if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT), this), BOLT_DAMAGE)) {
+                if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), BOLT_DAMAGE)) {
                     ParalysisEffect.addStack(level, hit);
                     ParalysisEffect.addStack(level, hit);
                 }

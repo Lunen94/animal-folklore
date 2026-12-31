@@ -44,7 +44,7 @@ public final class ElementCycle {
         }
     }
 
-    public static final float BONUS = 1.5f;
+    public static final float BONUS = 1.15f;
 
     /** 이 몹의 속성 (없으면 null). */
     public static @Nullable Element kind(LivingEntity target) {

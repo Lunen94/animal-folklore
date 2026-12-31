@@ -60,7 +60,7 @@ public class JormungandrEntity extends NorseBoss {
     public static final int COIL = 0, REAR = 1, DIVE = 2, OUROBOROS = 3;
     private int spit = 60, sweep = 160, flood = 200, surge = 160, poseTicks, fightTicks;
     // 기본 공격 22: 약패턴 = 11, 용암 해일 = 큰 패턴 ×1.4
-    private static final float WEAK = 11.0f, FLOOD = 30.8f;
+    private static final float WEAK = 11.0f, FLOOD = 22.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 세계를 감은 고리 — 요르문간드의 포옹 (체력 25%, 8초, 전멸형). 고리 밖(36블록)으로 빠져나가거나 물속 깊이(4칸) 잠수 */
@@ -256,7 +256,7 @@ public class JormungandrEntity extends NorseBoss {
                 level.sendParticles(ParticleTypes.LAVA, t.getX(), t.getY() + 1, t.getZ(), 40, 2, 1.5, 2, 0.0);
                 this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 1.3f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.0), e -> e != this && e.isAlive())) {
-                    if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), WEAK)) {
+                    if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 8.0f)) {
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 1.2, 0));
                         e.hurtMarked = true;
                         nineSteps(e, this);

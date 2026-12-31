@@ -86,25 +86,32 @@ public final class DamageRules {
         for (int i = 0; i < 4; i++) WARDS.put(name + "_" + PIECES[i], new Ward(e, points, magic, venom ? VENOM[i] : 0));
     }
 
+    /** 한 벌 합을 부위에 나눈다 (투구 20%, 갑옷 34%, 각반 26%, 신발 20%). 사용자 결정 2026-12-31: 1단계 30, 2단계 45, 사방신 60. */
+    private static void suit(String name, Element e, int total, int magic, boolean venom) {
+        int side = total / 5, chest = Math.round(total * 0.34f);
+        int[] n = {side, chest, total - side * 2 - chest, side};
+        for (int i = 0; i < 4; i++) WARDS.put(name + "_" + PIECES[i], new Ward(e, n[i], magic, venom ? VENOM[i] : 0));
+    }
+
     private static void one(Element e, int points, int magic, String... items) {
         for (String s : items) WARDS.put(s, new Ward(e, points, magic, 0));
     }
 
     static {
-        set("heat_scale", Element.FIRE, 4, 0, false);
-        set("ink_silk", Element.WATER, 4, 0, false);
-        set("sky_feather", Element.WIND, 4, 0, false);
-        set("bristle_white_fur", Element.METAL, 4, 0, false);
-        set("bifang_flame", Element.FIRE, 6, 2, false);
-        set("earth_turtle", Element.WATER, 6, 2, false);
-        set("raiju_hide", Element.WIND, 6, 2, false);
-        set("luwu_pelt", Element.METAL, 6, 2, false);
-        set("jormungandr", Element.WATER, 6, 2, true);
-        set("imugi", Element.WATER, 5, 5, true);   // 불·바람·쇠 +2 는 ImugiSet
-        set("vermilion_guard", Element.FIRE, 10, 3, false);
-        set("black_tortoise_guard", Element.WATER, 10, 3, false);
-        set("azure_dragon_guard", Element.WIND, 10, 5, false);
-        set("white_tiger_guard", Element.METAL, 10, 3, false);
+        suit("heat_scale", Element.FIRE, 30, 0, false);
+        suit("ink_silk", Element.WATER, 30, 0, false);
+        suit("sky_feather", Element.WIND, 30, 0, false);
+        suit("bristle_white_fur", Element.METAL, 30, 0, false);
+        suit("bifang_flame", Element.FIRE, 45, 2, false);
+        suit("earth_turtle", Element.WATER, 45, 2, false);
+        suit("raiju_hide", Element.WIND, 45, 2, false);
+        suit("luwu_pelt", Element.METAL, 45, 2, false);
+        suit("jormungandr", Element.WATER, 45, 2, true);
+        suit("imugi", Element.WATER, 40, 5, true);   // 불·바람·쇠 +2 는 ImugiSet
+        suit("vermilion_guard", Element.FIRE, 60, 3, false);
+        suit("black_tortoise_guard", Element.WATER, 60, 3, false);
+        suit("azure_dragon_guard", Element.WIND, 60, 5, false);
+        suit("white_tiger_guard", Element.METAL, 60, 3, false);
         set("qilin_guard", Element.GOLD, 7, 5, false);
         set("qilin", Element.GOLD, 15, 15, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 18/5 → 26/10 → 32/15 → 황금 15/15
         one(Element.GOLD, 15, 15, "qilin_winged_chestplate");
@@ -293,16 +300,16 @@ public final class DamageRules {
     static {
         INFUSED.put("qilin_staff", new Infusion(Element.GOLD, 18.0f, QilinStaff.BOLT_DAMAGE));
         INFUSED.put("qilin_sword", new Infusion(Element.GOLD, 15.0f, 0.0f));
-        INFUSED.put("black_tortoise_hammer", new Infusion(Element.WATER, 10.0f, 0.0f));
-        INFUSED.put("imugi_spear", new Infusion(Element.WATER, 6.0f, 0.0f));
-        INFUSED.put("white_tiger_claws", new Infusion(Element.METAL, 5.0f, 0.0f));
-        INFUSED.put("luwu_claw_battleaxe", new Infusion(Element.METAL, 6.0f, 0.0f));
-        INFUSED.put("azure_dragon_staff", new Infusion(Element.WIND, 8.0f, AzureStaff.STRIKE_DAMAGE));
-        INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 5.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
-        INFUSED.put("mjolnir", new Infusion(Element.WIND, 6.0f, 0.0f));
-        INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 7.0f, 9.0f));
-        INFUSED.put("cedar_forest_longbow", new Infusion(Element.GOLD, 5.0f, 7.5f));
-        INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 4.0f, 0.0f));
+        INFUSED.put("black_tortoise_hammer", new Infusion(Element.WATER, 16.0f, 0.0f));
+        INFUSED.put("imugi_spear", new Infusion(Element.WATER, 10.0f, 0.0f));
+        INFUSED.put("white_tiger_claws", new Infusion(Element.METAL, 9.0f, 0.0f));
+        INFUSED.put("luwu_claw_battleaxe", new Infusion(Element.METAL, 10.0f, 0.0f));
+        INFUSED.put("azure_dragon_staff", new Infusion(Element.WIND, 14.0f, AzureStaff.STRIKE_DAMAGE));
+        INFUSED.put("thunder_orb_wand", new Infusion(Element.WIND, 8.0f, com.example.animalfolklore.craft.SkyEvents.SWING_DAMAGE));
+        INFUSED.put("mjolnir", new Infusion(Element.WIND, 12.0f, 0.0f));
+        INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 12.0f, 9.0f));
+        INFUSED.put("cedar_forest_longbow", new Infusion(Element.GOLD, 8.0f, 7.5f));
+        INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 6.0f, 0.0f));
     }
 
     private static @Nullable Infusion infusion(ItemStack weapon) {
@@ -330,8 +337,8 @@ public final class DamageRules {
     /** 마력 증폭 한 단계가 올리는 비율. */
     public static final float AMPLIFY = 0.06f;
     /** 필방의 불깃 부채: 불꽃은 마법 4 + 불 6, 소용돌이는 한 번에 마법 2 + 불 4 (사용자 결정 2026-12-26). */
-    private static final Infusion FAN_FLAME = new Infusion(Element.FIRE, 6.0f, com.example.animalfolklore.craft.FanFireball.DAMAGE),
-            FAN_VORTEX = new Infusion(Element.FIRE, 4.0f, com.example.animalfolklore.craft.GuardianLineEvents.VORTEX_DAMAGE);
+    private static final Infusion FAN_FLAME = new Infusion(Element.FIRE, 9.0f, com.example.animalfolklore.craft.FanFireball.DAMAGE),
+            FAN_VORTEX = new Infusion(Element.FIRE, 6.0f, com.example.animalfolklore.craft.GuardianLineEvents.VORTEX_DAMAGE);
 
     /** 이 피해가 부채의 것이면 거기 덧붙는 불 피해. */
     private static @Nullable Infusion fan(DamageSource source) {
@@ -444,6 +451,8 @@ public final class DamageRules {
             float left = elemental(level, victim, by, element, amount);
             if (left <= 0.0f) event.setCanceled(true);
             else event.setAmount(left);
+            // 적의 속성 공격에는 보호 마법부여가 절반만 듣는다 (사용자 결정 2026-12-31). 용암처럼 주인 없는 피해는 바닐라 그대로.
+            if (by != null) event.getContainer().addModifier(DamageContainer.Reduction.ENCHANTMENTS, (container, reduction) -> reduction * 0.5f);
             return;
         }
         boolean magic = source.is(MAGIC);
@@ -541,8 +550,8 @@ public final class DamageRules {
         if (in != null) return in;
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
         if ("bifang_flame_fan".equals(p)) return FAN_FLAME;
-        if ("frozen_war_mace".equals(p)) return new Infusion(Element.WATER, 5.0f, 0.0f);   // 따로 들어가는 냉기 피해
-        if ("laevateinn".equals(p)) return new Infusion(Element.FIRE, 4.0f, 0.0f);
+        if ("frozen_war_mace".equals(p)) return new Infusion(Element.WATER, 7.0f, 0.0f);   // 따로 들어가는 냉기 피해
+        if ("laevateinn".equals(p)) return new Infusion(Element.FIRE, 7.0f, 0.0f);
         return null;
     }
 

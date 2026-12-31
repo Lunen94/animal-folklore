@@ -45,7 +45,7 @@ import net.minecraft.world.BossEvent;
 public class SurtrEntity extends NorseBoss {
     private int swing = 80, call = 200, smashWind;
     // 기본 공격 25: 약패턴 = 12.5, 화염 내려찍기 = 큰 패턴 ×1.5
-    private static final float WEAK = 12.5f;
+    private static final float WEAK = 9.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 라그나로크의 불 — 세계를 태우는 검 (체력 30%, 9초, 전멸형). 땅속(머리 위 세 칸)이나 깊은 물속이면 무사 */
@@ -114,7 +114,7 @@ public class SurtrEntity extends NorseBoss {
                 level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 120, r * 0.6, 0.3, r * 0.6, 0.1);
                 this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0f, 0.6f);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(r, 3, r), e -> e != this && e.isAlive() && !(e instanceof MuspelMinionEntity) && e.distanceTo(this) < r + this.getBbWidth() * 0.5)) {
-                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.5f, com.example.animalfolklore.combat.BossElement.FIRE)) {
+                    if (com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.0f, com.example.animalfolklore.combat.BossElement.FIRE)) {
                         e.igniteForSeconds(6.0f);
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 0.9, 0));
                         e.hurtMarked = true;

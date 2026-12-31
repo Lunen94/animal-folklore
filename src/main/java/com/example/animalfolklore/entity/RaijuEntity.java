@@ -80,7 +80,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
     }
     private static final double WAKE_RANGE = 12.0;
     // 기본 공격 20: 약패턴 = 10, 번개 박치기 = 큰 패턴 ×1.5
-    private static final float BOLT_DAMAGE = 10.0f, WEAK = 10.0f;
+    private static final float BOLT_DAMAGE = 7.0f, WEAK = 7.0f;
     private final com.example.animalfolklore.combat.Patterns.BigGate bigGate = new com.example.animalfolklore.combat.Patterns.BigGate(18, 5);
     private final com.example.animalfolklore.arena.ArenaDevices devices = new com.example.animalfolklore.arena.ArenaDevices();
     /** 발악: 천둥 폭풍 — 뇌운 총공격 (체력 30%, 8초, 반칸형). 구리 피뢰침 3칸 안이면 낙뢰가 그리로 빨려 감.
@@ -113,7 +113,7 @@ public class RaijuEntity extends Monster implements com.example.animalfolklore.m
                 }
             });
     private static final int EVOLVE_AFTER = 200;
-    private static final float CHARGE_AMOUNT = 30.0f;
+    private static final float CHARGE_AMOUNT = 22.0f;
     private static final float DODGE_CHANCE = 0.4f;
     private static final EntityDimensions WOLF_SIZE = EntityDimensions.scalable(1.0f, 1.05f).withEyeHeight(0.85f);
 

@@ -88,7 +88,7 @@ public final class JormGear {
             p -> p.sword(SURTR_TOOL, 5.0f, -2.4f).fireResistant().rarity(Rarity.EPIC));
 
     private static final ResourceKey<DamageType> LAEVATEINN_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE, AnimalFolklore.id("laevateinn_fire"));
-    private static final float FIRE = 4.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.3f, WITHER_RESIST = 0.5f;
+    private static final float FIRE = 7.0f, BLAZE_FIRE = 5.0f, VENOM_CHANCE = 0.3f, WITHER_RESIST = 0.5f;
     /** 바닐라가 용암에서 한 틱에 미는 힘(0.02)과 같다: 합쳐서 두 배. */
     private static final float LAVA_PUSH = 0.02f;
     private static final int VENOM_TICKS = 200;
