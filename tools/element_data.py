@@ -14,10 +14,10 @@ for k in ("entity_type", "item"):
         f = D + f"animalfolklore/tags/{k}/element/{e}.json"
         if os.path.exists(f): os.remove(f)
 M, I, T = "animalfolklore/tags/entity_type/element/", "animalfolklore/tags/item/element/", "animalfolklore/tags/damage_type/"
-tag(M + "fire", "vermilion_bird", "salamander", "fire_rat", "bifang", "surtr", "muspel_minion", "loki", "fafnir", "phoenix", "bulgae", "dokkaebi_fire", "wanyudo")
+tag(M + "fire", "vermilion_bird", "salamander", "fire_rat", "bifang", "surtr", "muspel_minion", "loki", "fafnir", "phoenix", "bulgae", "dokkaebi_fire", "wanyudo", "taowu")
 tag(M + "water", "black_tortoise", "dragon_king", "draugr", "water_ghost", "imugi", "jormungandr", "haetae", "umibozu", "kraken", "aspidochelone", "qalupalik", "kappa", "kelpie", "siren", "ningen")
-tag(M + "wind", "azure_dragon", "raiju", "harpy", "thor", "nidhogg", "roc", "garuda", "wyvern")
-tag(M + "metal", "white_tiger", "bulgasari", "jangsanbeom", "luwu", "fenrir", "kamaitachi")
+tag(M + "wind", "azure_dragon", "raiju", "harpy", "thor", "nidhogg", "roc", "garuda", "wyvern", "qiongqi")
+tag(M + "metal", "white_tiger", "bulgasari", "jangsanbeom", "luwu", "fenrir", "kamaitachi", "taotie")
 tag(M + "gold", "qilin", "odin", "divine_dragon")
 tag(T + "element/fire", "#minecraft:is_fire")
 tag(T + "element/water", "#minecraft:is_freezing", "drowning_grip")

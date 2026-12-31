@@ -99,7 +99,10 @@ public class FenrirEntity extends NorseBoss {
         if (this.leap == 85) {
             Cue.impact(level, this, this.position(), 3.0 * this.reach() + this.getBbWidth() * 0.5, 1.8f, Cue.EARTH);
             level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY(), this.getZ(), 3, 1.0, 0.1, 1.0, 0.0);
-            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this)) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0 * this.reach()), e -> e != this && e.isAlive())) {
+                com.example.animalfolklore.combat.BossElement.extra(level, e, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), 14.0f);
+                if (e.isAlive()) com.example.animalfolklore.combat.Patterns.hitBig(level, this, e, 1.4f);
+            }
         }
         if (--this.howl <= 0) {
             this.howl = 200;
@@ -119,6 +122,7 @@ public class FenrirEntity extends NorseBoss {
 
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
+        if (target instanceof LivingEntity l) com.example.animalfolklore.combat.BossElement.extra(level, l, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), 6.0f);   // 쇠 이빨
         boolean hit = super.doHurtTarget(level, target);
         if (hit && target instanceof LivingEntity l) {
             BleedingEffect.apply(l, 160, this);

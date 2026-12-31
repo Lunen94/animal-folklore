@@ -223,7 +223,7 @@ public class TaotieEntity extends PerilBoss {
             this.setYRot((float) (Math.atan2(this.hornDir.z, this.hornDir.x) * 180 / Math.PI) - 90.0f);
             this.yBodyRot = this.getYRot();
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
-                if (this.gored.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), HORN)) {
+                if (this.gored.add(e.getId()) && com.example.animalfolklore.combat.BossElement.both(level, e, this.damageSources().mobAttack(this), HORN, com.example.animalfolklore.combat.BossElement.METAL.by(level, this), 12.0f)) {
                     e.push(this.hornDir.x * 1.6, 0.5, this.hornDir.z * 1.6);
                     e.hurtMarked = true;
                 }

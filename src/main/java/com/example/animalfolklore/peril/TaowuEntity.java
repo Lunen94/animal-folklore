@@ -164,12 +164,13 @@ public class TaowuEntity extends PerilBoss {
             this.setDeltaMovement(this.chargeDir.x, this.getDeltaMovement().y, this.chargeDir.z);
             this.setYRot((float) (Math.atan2(this.chargeDir.z, this.chargeDir.x) * 180 / Math.PI) - 90.0f);
             this.yBodyRot = this.getYRot();
+            level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.3, this.getZ(), 6, 1.0, 0.2, 1.0, 0.03);
             if (this.tickCount % 2 == 0) {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                         this.getX(), this.getY() + 0.1, this.getZ(), 8, 0.8, 0.1, 0.8, 0.1);
             }
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.6 * this.reach()), e -> e != this && e.isAlive())) {
-                if (this.rammed.add(e.getId()) && e.hurtServer(level, this.damageSources().mobAttack(this), RAM)) {
+                if (this.rammed.add(e.getId()) && com.example.animalfolklore.combat.BossElement.both(level, e, this.damageSources().mobAttack(this), RAM, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 12.0f)) {
                     e.push(this.chargeDir.x * 2.0, 0.7, this.chargeDir.z * 2.0);
                     e.hurtMarked = true;
                 }
@@ -207,12 +208,13 @@ public class TaowuEntity extends PerilBoss {
             this.getNavigation().stop();
             if (this.tickCount % 6 == 0) {
                 this.stompLeft--;
-                Cue.impact(level, this, this.position(), 4.0 * this.reach() + this.getBbWidth() * 0.5, 0.9f, Cue.EARTH);
+                Cue.impact(level, this, this.position(), 4.0 * this.reach() + this.getBbWidth() * 0.5, 0.9f, Cue.FIRE);
+                level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.2, this.getZ(), 40, 2.5, 0.1, 2.5, 0.05);
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0f, 0.6f);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(this.blockPosition().below())),
                         this.getX(), this.getY() + 0.1, this.getZ(), 30, 2.0, 0.1, 2.0, 0.1);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0 * this.reach(), 1.0 * this.reach(), 4.0 * this.reach()), e -> e != this && e.isAlive())) {
-                    e.hurtServer(level, this.damageSources().mobAttack(this), 6.0f);
+                    com.example.animalfolklore.combat.BossElement.both(level, e, this.damageSources().mobAttack(this), 6.0f, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), 4.0f);
                 }
             }
             return;

@@ -299,6 +299,7 @@ public class KrakenEntity extends PathfinderMob {
         level.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + 1, c.z, 200, 5, 1.5, 5, 0.05);
         level.playSound(null, c.x, c.y, c.z, SoundEvents.SQUID_SQUIRT, SoundSource.HOSTILE, 3.0f, 0.4f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(12), this::isFoe)) {
+            e.hurtServer(level, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 10.0f);
             e.addEffect(new MobEffectInstance(ModEffects.BLINDFOLD, 100, 0), this);
         }
     }
@@ -325,7 +326,7 @@ public class KrakenEntity extends PathfinderMob {
                 continue;
             }
             en.setValue(left);
-            if (left % 20 == 0) le.hurtServer(level, this.damageSources().mobAttack(this), 3.0f);
+            if (left % 20 == 0) com.example.animalfolklore.combat.BossElement.both(level, le, this.damageSources().mobAttack(this), 3.0f, com.example.animalfolklore.combat.BossElement.WATER.by(level, this), 3.0f);
             if (noShip && le.isInWater()) {
                 Vec3 pull = this.position().add(0, -2, 0).subtract(le.position());
                 Vec3 v = pull.lengthSqr() > 1 ? pull.normalize().scale(0.18) : Vec3.ZERO;

@@ -550,6 +550,11 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
 
     /** 폭발하는 불꽃 충격 (블록은 부수지 않는다). */
     private void impact(ServerLevel level, Vec3 at, double radius, float damage) {
+        this.impact(level, at, radius, damage, 0.0f);
+    }
+
+    /** magic: 불에 얹는 마법 피해 (불비). */
+    private void impact(ServerLevel level, Vec3 at, double radius, float damage, float magic) {
         Cue.impact(level, this, at, radius, radius > 4.0 ? 1.8f : 0.5f, Cue.FIRE);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 0.5, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         level.sendParticles(ParticleTypes.FLAME, at.x, at.y + 0.5, at.z, 120, radius * 0.5, 1.0, radius * 0.5, 0.15);
@@ -562,7 +567,8 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 continue;
             }
             float scaled = (float) (damage * (1.0 - d / radius * 0.6));
-            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), scaled)) {
+            if (magic > 0.0f) com.example.animalfolklore.combat.BossElement.extra(level, hit, this.damageSources().indirectMagic(this, this), magic);
+            if (hit.isAlive() && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), scaled)) {
                 Vec3 push = hit.position().subtract(at).normalize();
                 hit.push(push.x * 1.2, 0.8, push.z * 1.2);
                 hit.hurtMarked = true;
@@ -610,7 +616,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
                 for (int h = 0; h < 12; h++) {
                     level.sendParticles(ParticleTypes.FLAME, s.pos().x, s.pos().y + h, s.pos().z, 6, 0.4, 0.3, 0.4, 0.02);
                 }
-                this.impact(level, s.pos(), 3.0, METEOR_DAMAGE);
+                this.impact(level, s.pos(), 3.0, METEOR_DAMAGE, 12.0f);
             } else {
                 if (fuse % 5 == 0) {
                     // 예고: 땅에 불티가 맴돈다
@@ -701,7 +707,7 @@ public class VermilionBirdEntity extends Monster implements BossPart.Host {
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 1.5f);
         for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(at)).inflate(2.5),
                 e -> e != this && e.isAlive() && e.position().distanceTo(at) <= 2.5)) {
-            if (hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), FEATHER_DAMAGE)) {
+            if (com.example.animalfolklore.combat.BossElement.both(level, hit, com.example.animalfolklore.combat.BossElement.FIRE.by(level, this), FEATHER_DAMAGE, this.damageSources().indirectMagic(this, this), 8.0f)) {
                 Vec3 push = hit.position().subtract(at).normalize();
                 hit.push(push.x * 0.6, 0.4, push.z * 0.6);
                 hit.hurtMarked = true;

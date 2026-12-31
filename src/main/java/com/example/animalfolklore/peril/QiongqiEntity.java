@@ -104,7 +104,7 @@ public class QiongqiEntity extends PerilBoss {
                 double sp = this.flyTicks > 20 ? 0.6 : 1.4;
                 this.setDeltaMovement(v.length() > sp ? v.normalize().scale(sp) : v);
                 if (this.flyTicks <= 20 && this.getBoundingBox().inflate(0.5 * this.reach()).intersects(t.getBoundingBox())) {
-                    t.hurtServer(level, this.damageSources().mobAttack(this), POUNCE);
+                    com.example.animalfolklore.combat.BossElement.both(level, t, this.damageSources().mobAttack(this), POUNCE, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), 12.0f);
                     Vec3 away = t.position().subtract(this.position()).multiply(1, 0, 1).normalize();
                     t.push(away.x * 1.2, 0.5, away.z * 1.2);
                     t.hurtMarked = true;
@@ -173,7 +173,7 @@ public class QiongqiEntity extends PerilBoss {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(10.0 * this.reach(), 3.0 * this.reach(), 10.0 * this.reach()), e -> e != this && e.isAlive())) {
             Vec3 to = e.position().subtract(this.position()).multiply(1, 0, 1);
             if (to.length() > 10.0 || to.lengthSqr() < 1.0e-4 || fwd.dot(to.normalize()) < 0.6) continue;
-            if (e.hurtServer(level, this.damageSources().mobAttack(this), WEAK)) {
+            if (e.hurtServer(level, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), WEAK)) {
                 Vec3 push = to.normalize().scale(1.5);
                 e.setDeltaMovement(push.x, 0.6, push.z);
                 e.hurtMarked = true;

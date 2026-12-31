@@ -29,10 +29,35 @@ public enum BossElement {
         return new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(this.type), boss);
     }
 
+    /**
+     * 한 번의 타격에 두 종류의 피해를 준다 (물리 + 속성, 속성 + 마법. 사용자 결정 2026-12-31).
+     * 작은 쪽을 먼저 주고 무적 시간을 풀어, 뒤의 큰 피해가 온전히 들어가고 다음 공격의 무적 시간도 그대로 남는다.
+     */
+    public static boolean both(ServerLevel level, LivingEntity t, DamageSource main, float amount, DamageSource extra, float more) {
+        extra(level, t, extra, more);
+        return t.isAlive() ? t.hurtServer(level, main, amount) : true;
+    }
+
+    /** 곧바로 이어질 타격에 얹는 피해. */
+    public static void extra(ServerLevel level, LivingEntity t, DamageSource extra, float more) {
+        if (t.hurtServer(level, extra, more)) t.invulnerableTime = 0;
+    }
+
     /** 자동 시험: 종류마다 속성, 갑옷 없는 상대·다이아 갑옷·진화 갑옷을 입은 상대에게 들어가는 피해 (물리 20 과 견줌). */
     public static void selfTest(ServerLevel level) {
         var boss = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         boss.setPos(44.5, 210, 40.5);
+        for (int i = 0; i < 2; i++) {
+            var v = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            v.setPos(40.5, 210, 40.5);
+            float before = v.getHealth();
+            if (i == 0) both(level, v, boss.damageSources().mobAttack(boss), 20.0f, WIND.by(level, boss), 8.0f);
+            else both(level, v, FIRE.by(level, boss), 20.0f, boss.damageSources().indirectMagic(boss, boss), 8.0f);
+            float once = before - v.getHealth();
+            v.hurtServer(level, boss.damageSources().mobAttack(boss), 20.0f);   // 무적 시간 안의 다음 타격은 막힌다
+            System.out.println(String.format("SMOKE bosselement both %.1f then %.1f", once, before - v.getHealth()));
+            v.discard();
+        }
         System.out.println("SMOKE bosselement MOB" + hits(level, boss.damageSources().mobAttack(boss)));
         for (BossElement e : values()) {
             DamageSource s = e.by(level, boss);

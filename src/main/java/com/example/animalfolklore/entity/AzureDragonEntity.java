@@ -721,7 +721,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
                 done = true;
             }
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(bp).inflate(1.5), e -> e != this && e.isAlive())) {
-                if (hit.getBoundingBox().inflate(1.0).contains(p) && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), BLADE_DAMAGE)) {
+                if (hit.getBoundingBox().inflate(1.0).contains(p) && com.example.animalfolklore.combat.BossElement.both(level, hit, com.example.animalfolklore.combat.BossElement.WIND.by(level, this), BLADE_DAMAGE, this.damageSources().indirectMagic(this, this), 8.0f)) {
                     Vec3 push = b.vel().normalize();
                     hit.push(push.x * 1.2, 0.4, push.z * 1.2);
                     hit.hurtMarked = true;
@@ -777,7 +777,7 @@ public class AzureDragonEntity extends Monster implements BossPart.Host {
             Cue.impact(level, this, p, 3.0, 0.5f, Cue.WIND);
             for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, new AABB(BlockPos.containing(p)).inflate(2.5, 4.0, 2.5),
                     e -> e != this && e.isAlive())) {
-                if (hit.position().distanceTo(p) < 3.0 && hit.hurtServer(level, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), BOLT_DAMAGE)) {
+                if (hit.position().distanceTo(p) < 3.0 && com.example.animalfolklore.combat.BossElement.both(level, hit, com.example.animalfolklore.combat.BossElement.LIGHTNING.by(level, this), BOLT_DAMAGE, this.damageSources().indirectMagic(this, this), 12.0f)) {
                     ParalysisEffect.addStack(level, hit);
                     ParalysisEffect.addStack(level, hit);
                 }
