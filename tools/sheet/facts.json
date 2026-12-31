@@ -4999,6 +4999,2741 @@
         }
       ]
     },
+    "qiongqi_gale_blades": {
+      "durability": 1800,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|5.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qiongqi_gale_blades"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qiongqi_gale_blades.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qiongqi_gale_blades.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.wind"
+            },
+            6
+          ],
+          "color": "green"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "5",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "taowu_tusk_greatsword": {
+      "durability": 1800,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|12.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-3.1|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.taowu_tusk_greatsword"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.taowu_tusk_greatsword.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.taowu_tusk_greatsword.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.fire"
+            },
+            10
+          ],
+          "color": "red"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "12",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-3.1",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "fenrir_fang_spear": {
+      "durability": 1800,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|9.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.8|ADD_VALUE|MAINHAND",
+        "entity_interaction_range|1.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.fenrir_fang_spear"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.fenrir_fang_spear.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.fenrir_fang_spear.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.metal"
+            },
+            8
+          ],
+          "color": "white"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "9",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.8",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "1"
+              ]
+            },
+            {
+              "translate": "attribute.name.entity_interaction_range"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "hundun_wand": {
+      "durability": 700,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_speed|-3.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.hundun_wand"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hundun_wand.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hundun_wand.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.magic",
+          "with": [
+            6
+          ],
+          "color": "light_purple"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.take",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "-3"
+              ]
+            },
+            {
+              "translate": "attribute.name.attack_speed"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "red"
+        }
+      ]
+    },
+    "foxfire_wand": {
+      "durability": 400,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_speed|-3.0|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.foxfire_wand"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.foxfire_wand.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.foxfire_wand.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.magic",
+          "with": [
+            4
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.fire"
+            },
+            5
+          ],
+          "color": "red"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.take",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "-3"
+              ]
+            },
+            {
+              "translate": "attribute.name.attack_speed"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "red"
+        }
+      ]
+    },
+    "wendigo_antler_bow": {
+      "durability": 700,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.wendigo_antler_bow"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wendigo_antler_bow.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wendigo_antler_bow.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.water"
+            },
+            5
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "imugi_fang_crossbow": {
+      "durability": 1600,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.imugi_fang_crossbow"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.imugi_fang_crossbow.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.imugi_fang_crossbow.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.water"
+            },
+            11
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "venom_arrow": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.venom_arrow"
+            }
+          ],
+          "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.venom_arrow.0",
+          "color": "gray"
+        }
+      ]
+    },
+    "golden_plume_arrow": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.golden_plume_arrow"
+            }
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.golden_plume_arrow.0",
+          "color": "gray"
+        }
+      ]
+    },
+    "taotie_horn_shield": {
+      "durability": 1200,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.taotie_horn_shield"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.taotie_horn_shield.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.taotie_horn_shield.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "nidhogg_scale_shield": {
+      "durability": 1800,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.nidhogg_scale_shield"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nidhogg_scale_shield.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.nidhogg_scale_shield.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "black_tortoise_helmet": {
+      "durability": 814,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|5.0|ADD_VALUE|HEAD",
+        "armor_toughness|4.0|ADD_VALUE|HEAD",
+        "knockback_resistance|0.15|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.black_tortoise_helmet"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.black_tortoise_helmet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.water.3",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.haste",
+          "with": [
+            15
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.status1",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.status2",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.damage",
+          "with": [
+            20
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.water",
+          "with": [
+            32,
+            "16"
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            13
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            15
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "15"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "vermilion_chestplate": {
+      "durability": 1184,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|9.0|ADD_VALUE|CHEST",
+        "armor_toughness|4.0|ADD_VALUE|CHEST",
+        "knockback_resistance|0.15|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.vermilion_chestplate"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.3",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.haste",
+          "with": [
+            15
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status1",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status2",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.damage",
+          "with": [
+            20
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.fire",
+          "with": [
+            32,
+            "16"
+          ],
+          "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            13
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            15
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "9"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "15"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "vermilion_winged_chestplate": {
+      "durability": 1184,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|9.0|ADD_VALUE|CHEST",
+        "armor_toughness|4.0|ADD_VALUE|CHEST",
+        "knockback_resistance|0.15|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.vermilion_winged_chestplate"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_winged_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_winged_chestplate.1",
+          "color": "gray"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.3",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.haste",
+          "with": [
+            15
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status1",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status2",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.damage",
+          "with": [
+            20
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.fire",
+          "with": [
+            32,
+            "16"
+          ],
+          "color": "red"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            13
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            15
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "9"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "15"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "azure_dragon_leggings": {
+      "durability": 1110,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|8.0|ADD_VALUE|LEGS",
+        "armor_toughness|4.0|ADD_VALUE|LEGS",
+        "knockback_resistance|0.15|ADD_VALUE|LEGS"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.azure_dragon_leggings"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.azure_dragon_leggings.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.wind.3",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.haste",
+          "with": [
+            15
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.status1",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.status2",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.damage",
+          "with": [
+            20
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.wind",
+          "with": [
+            32,
+            "16"
+          ],
+          "color": "green"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            13
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            15
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.legs",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "8"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "15"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "white_tiger_boots": {
+      "durability": 962,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|4.0|ADD_VALUE|FEET",
+        "armor_toughness|4.0|ADD_VALUE|FEET",
+        "knockback_resistance|0.15|ADD_VALUE|FEET",
+        "step_height|0.5|ADD_VALUE|FEET",
+        "fall_damage_multiplier|-1.0|ADD_MULTIPLIED_TOTAL|FEET"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.white_tiger_boots"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.white_tiger_boots.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.white_tiger_boots.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.haste",
+          "with": [
+            15
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.status1",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.status2",
+          "with": [
+            40
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.damage",
+          "with": [
+            20
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            3
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.metal",
+          "with": [
+            32,
+            "16"
+          ],
+          "color": "white"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            13
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            15
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.feet",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "15"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "0.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.step_height"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.take",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "-100"
+              ]
+            },
+            {
+              "translate": "attribute.name.fall_damage_multiplier"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "qilin_helmet": {
+      "durability": 1023,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|5.0|ADD_VALUE|HEAD",
+        "armor_toughness|4.5|ADD_VALUE|HEAD",
+        "knockback_resistance|0.2|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_helmet"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_helmet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.water.4",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.haste",
+          "with": [
+            20
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.status1",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.status2",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.water.damage",
+          "with": [
+            30
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.gold",
+          "with": [
+            15,
+            "7.5"
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            19
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            20
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "20"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "qilin_chestplate": {
+      "durability": 1488,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|10.0|ADD_VALUE|CHEST",
+        "armor_toughness|4.5|ADD_VALUE|CHEST",
+        "knockback_resistance|0.2|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_chestplate"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.4",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.haste",
+          "with": [
+            20
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status1",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status2",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.damage",
+          "with": [
+            30
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.gold",
+          "with": [
+            15,
+            "7.5"
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            19
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            20
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "10"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "20"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "qilin_winged_chestplate": {
+      "durability": 1488,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|10.0|ADD_VALUE|CHEST",
+        "armor_toughness|4.5|ADD_VALUE|CHEST",
+        "knockback_resistance|0.2|ADD_VALUE|CHEST"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_winged_chestplate"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_winged_chestplate.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_winged_chestplate.1",
+          "color": "gray"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.fire.4",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.haste",
+          "with": [
+            20
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status1",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.status2",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.fire.damage",
+          "with": [
+            30
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.gold",
+          "with": [
+            15,
+            "7.5"
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            19
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            20
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.chest",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "10"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "20"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "qilin_leggings": {
+      "durability": 1395,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|8.0|ADD_VALUE|LEGS",
+        "armor_toughness|4.5|ADD_VALUE|LEGS",
+        "knockback_resistance|0.2|ADD_VALUE|LEGS"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_leggings"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_leggings.0",
+          "color": "gold"
+        },
+        {
+          "translate": "evo_bonus.animalfolklore.wind.4",
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.haste",
+          "with": [
+            20
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.status1",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.status2",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.wind.damage",
+          "with": [
+            30
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.gold",
+          "with": [
+            15,
+            "7.5"
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            19
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            20
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.legs",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "8"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "20"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "qilin_boots": {
+      "durability": 1209,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|5.0|ADD_VALUE|FEET",
+        "armor_toughness|4.5|ADD_VALUE|FEET",
+        "knockback_resistance|0.2|ADD_VALUE|FEET",
+        "step_height|0.5|ADD_VALUE|FEET",
+        "fall_damage_multiplier|-1.0|ADD_MULTIPLIED_TOTAL|FEET"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_boots"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_boots.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_boots.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.haste",
+          "with": [
+            20
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.status1",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.status2",
+          "with": [
+            60
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.metal.damage",
+          "with": [
+            30
+          ],
+          "color": "yellow"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.enchant",
+          "with": [
+            5
+          ],
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.gold",
+          "with": [
+            15,
+            "7.5"
+          ],
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            19
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian.knockback",
+          "with": [
+            20
+          ],
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.feet",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "20"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "0.5"
+              ]
+            },
+            {
+              "translate": "attribute.name.step_height"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.take",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "-100"
+              ]
+            },
+            {
+              "translate": "attribute.name.fall_damage_multiplier"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "lesser_four_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.lesser_four_soul"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.lesser_four_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.lesser_four_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "vermilion_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.vermilion_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.vermilion_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "black_tortoise_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.black_tortoise_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.black_tortoise_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.black_tortoise_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "white_tiger_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.white_tiger_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.white_tiger_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.white_tiger_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "azure_dragon_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.azure_dragon_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.azure_dragon_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.azure_dragon_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "guardian_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.guardian_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "four_guardian_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.four_guardian_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.four_guardian_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.four_guardian_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "qilin_soul": {
+      "durability": 0,
+      "stack": 64,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_soul"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_soul.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_soul.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "lesser_guardian_sword": {
+      "durability": 2031,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|9.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.lesser_guardian_sword"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.lesser_guardian_sword.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.lesser_guardian_sword.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "9",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.4",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "guardian_sword": {
+      "durability": 2031,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|10.5|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.guardian_sword"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian_sword.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.guardian_sword.1",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "10.5",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.4",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "four_guardian_sword": {
+      "durability": 3000,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|12.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.four_guardian_sword"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.four_guardian_sword.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.four_guardian_sword.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.four_guardian_sword.2",
+          "color": "gray"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "12",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.4",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "qilin_sword": {
+      "durability": 4000,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "attack_damage|19.0|ADD_VALUE|MAINHAND",
+        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.qilin_sword"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_sword.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_sword.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.qilin_sword.2",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.damage.element",
+          "with": [
+            {
+              "translate": "element.animalfolklore.gold"
+            },
+            15
+          ],
+          "color": "gold"
+        },
+        "",
+        {
+          "translate": "item.modifiers.mainhand",
+          "color": "gray"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "19",
+                {
+                  "translate": "attribute.name.attack_damage"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        },
+        {
+          "text": " ",
+          "extra": [
+            {
+              "translate": "attribute.modifier.equals.0",
+              "with": [
+                "-2.4",
+                {
+                  "translate": "attribute.name.attack_speed"
+                }
+              ]
+            }
+          ],
+          "color": "dark_green"
+        }
+      ]
+    },
+    "hel_half_helmet": {
+      "durability": 528,
+      "stack": 1,
+      "enchantable": true,
+      "attributes": [
+        "armor|4.0|ADD_VALUE|HEAD",
+        "armor_toughness|3.0|ADD_VALUE|HEAD",
+        "knockback_resistance|0.10000000149011612|ADD_VALUE|HEAD"
+      ],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.hel_half_helmet"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hel_half_helmet.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.hel_half_helmet.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.element.armor.water",
+          "with": [
+            12,
+            "6"
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "tooltip.animalfolklore.magic_defense",
+          "with": [
+            7
+          ],
+          "color": "light_purple"
+        },
+        "",
+        {
+          "translate": "item.modifiers.head",
+          "color": "gray"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "4"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.flat",
+              "with": [
+                "3"
+              ]
+            },
+            {
+              "translate": "attribute.name.armor_toughness"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        },
+        {
+          "translate": "neoforge.modifier.plus",
+          "with": [
+            {
+              "translate": "neoforge.value.percent",
+              "with": [
+                "10"
+              ]
+            },
+            {
+              "translate": "attribute.name.knockback_resistance"
+            }
+          ],
+          "extra": [
+            ""
+          ],
+          "color": "blue"
+        }
+      ]
+    },
+    "loki_trick_charm": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.loki_trick_charm"
+            }
+          ],
+          "color": "light_purple"
+        },
+        {
+          "translate": "tooltip.animalfolklore.loki_trick_charm.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.loki_trick_charm.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "troll_tusk_necklace": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.troll_tusk_necklace"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.troll_tusk_necklace.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.troll_tusk_necklace.1",
+          "color": "gray"
+        }
+      ]
+    },
+    "wyvern_scale_cape": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.wyvern_scale_cape"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wyvern_scale_cape.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wyvern_scale_cape.1",
+          "color": "gray"
+        },
+        {
+          "translate": "tooltip.animalfolklore.wyvern_scale_cape.2",
+          "color": "gray"
+        }
+      ]
+    },
+    "minotaur_war_horn": {
+      "durability": 0,
+      "stack": 1,
+      "enchantable": false,
+      "attributes": [],
+      "tip": [
+        {
+          "text": "",
+          "extra": [
+            {
+              "translate": "item.animalfolklore.minotaur_war_horn"
+            }
+          ],
+          "color": "aqua"
+        },
+        {
+          "translate": "tooltip.animalfolklore.minotaur_war_horn.0",
+          "color": "gold"
+        },
+        {
+          "translate": "tooltip.animalfolklore.minotaur_war_horn.1",
+          "color": "gray"
+        }
+      ]
+    },
     "luwu_claw": {
       "durability": 0,
       "stack": 64,
@@ -12407,2010 +15142,6 @@
             }
           ],
           "color": "light_purple"
-        }
-      ]
-    },
-    "black_tortoise_helmet": {
-      "durability": 814,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|5.0|ADD_VALUE|HEAD",
-        "armor_toughness|4.0|ADD_VALUE|HEAD",
-        "knockback_resistance|0.15|ADD_VALUE|HEAD"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.black_tortoise_helmet"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.black_tortoise_helmet.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.water.3",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.haste",
-          "with": [
-            15
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.status1",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.status2",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.damage",
-          "with": [
-            20
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            3
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.water",
-          "with": [
-            32,
-            "16"
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            13
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            15
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.head",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "15"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "vermilion_chestplate": {
-      "durability": 1184,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|9.0|ADD_VALUE|CHEST",
-        "armor_toughness|4.0|ADD_VALUE|CHEST",
-        "knockback_resistance|0.15|ADD_VALUE|CHEST"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.vermilion_chestplate"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.vermilion_chestplate.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.fire.3",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.haste",
-          "with": [
-            15
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status1",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status2",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.damage",
-          "with": [
-            20
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            3
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.fire",
-          "with": [
-            32,
-            "16"
-          ],
-          "color": "red"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            13
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            15
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.chest",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "9"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "15"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "vermilion_winged_chestplate": {
-      "durability": 1184,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|9.0|ADD_VALUE|CHEST",
-        "armor_toughness|4.0|ADD_VALUE|CHEST",
-        "knockback_resistance|0.15|ADD_VALUE|CHEST"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.vermilion_winged_chestplate"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.vermilion_winged_chestplate.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.vermilion_winged_chestplate.1",
-          "color": "gray"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.fire.3",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.haste",
-          "with": [
-            15
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status1",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status2",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.damage",
-          "with": [
-            20
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            3
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.fire",
-          "with": [
-            32,
-            "16"
-          ],
-          "color": "red"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            13
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            15
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.chest",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "9"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "15"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "azure_dragon_leggings": {
-      "durability": 1110,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|8.0|ADD_VALUE|LEGS",
-        "armor_toughness|4.0|ADD_VALUE|LEGS",
-        "knockback_resistance|0.15|ADD_VALUE|LEGS"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.azure_dragon_leggings"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.azure_dragon_leggings.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.wind.3",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.haste",
-          "with": [
-            15
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.status1",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.status2",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.damage",
-          "with": [
-            20
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            3
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.wind",
-          "with": [
-            32,
-            "16"
-          ],
-          "color": "green"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            13
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            15
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.legs",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "8"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "15"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "white_tiger_boots": {
-      "durability": 962,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|4.0|ADD_VALUE|FEET",
-        "armor_toughness|4.0|ADD_VALUE|FEET",
-        "knockback_resistance|0.15|ADD_VALUE|FEET",
-        "step_height|0.5|ADD_VALUE|FEET",
-        "fall_damage_multiplier|-1.0|ADD_MULTIPLIED_TOTAL|FEET"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.white_tiger_boots"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.white_tiger_boots.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.white_tiger_boots.1",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.haste",
-          "with": [
-            15
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.status1",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.status2",
-          "with": [
-            40
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.damage",
-          "with": [
-            20
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            3
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.metal",
-          "with": [
-            32,
-            "16"
-          ],
-          "color": "white"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            13
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            15
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.feet",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "15"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "0.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.step_height"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.take",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "-100"
-              ]
-            },
-            {
-              "translate": "attribute.name.fall_damage_multiplier"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "qilin_helmet": {
-      "durability": 1023,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|5.0|ADD_VALUE|HEAD",
-        "armor_toughness|4.5|ADD_VALUE|HEAD",
-        "knockback_resistance|0.2|ADD_VALUE|HEAD"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_helmet"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_helmet.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.water.4",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.haste",
-          "with": [
-            20
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.status1",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.status2",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.water.damage",
-          "with": [
-            30
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            5
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.gold",
-          "with": [
-            15,
-            "7.5"
-          ],
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            19
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            20
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.head",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "20"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "qilin_chestplate": {
-      "durability": 1488,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|10.0|ADD_VALUE|CHEST",
-        "armor_toughness|4.5|ADD_VALUE|CHEST",
-        "knockback_resistance|0.2|ADD_VALUE|CHEST"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_chestplate"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_chestplate.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.fire.4",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.haste",
-          "with": [
-            20
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status1",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status2",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.damage",
-          "with": [
-            30
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            5
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.gold",
-          "with": [
-            15,
-            "7.5"
-          ],
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            19
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            20
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.chest",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "10"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "20"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "qilin_winged_chestplate": {
-      "durability": 1488,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|10.0|ADD_VALUE|CHEST",
-        "armor_toughness|4.5|ADD_VALUE|CHEST",
-        "knockback_resistance|0.2|ADD_VALUE|CHEST"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_winged_chestplate"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_winged_chestplate.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_winged_chestplate.1",
-          "color": "gray"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.fire.4",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.haste",
-          "with": [
-            20
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status1",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.status2",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.fire.damage",
-          "with": [
-            30
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            5
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.gold",
-          "with": [
-            15,
-            "7.5"
-          ],
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            19
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            20
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.chest",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "10"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "20"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "qilin_leggings": {
-      "durability": 1395,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|8.0|ADD_VALUE|LEGS",
-        "armor_toughness|4.5|ADD_VALUE|LEGS",
-        "knockback_resistance|0.2|ADD_VALUE|LEGS"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_leggings"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_leggings.0",
-          "color": "gold"
-        },
-        {
-          "translate": "evo_bonus.animalfolklore.wind.4",
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.haste",
-          "with": [
-            20
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.status1",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.status2",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.wind.damage",
-          "with": [
-            30
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            5
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.gold",
-          "with": [
-            15,
-            "7.5"
-          ],
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            19
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            20
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.legs",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "8"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "20"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "qilin_boots": {
-      "durability": 1209,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "armor|5.0|ADD_VALUE|FEET",
-        "armor_toughness|4.5|ADD_VALUE|FEET",
-        "knockback_resistance|0.2|ADD_VALUE|FEET",
-        "step_height|0.5|ADD_VALUE|FEET",
-        "fall_damage_multiplier|-1.0|ADD_MULTIPLIED_TOTAL|FEET"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_boots"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_boots.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_boots.1",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.haste",
-          "with": [
-            20
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.status1",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.status2",
-          "with": [
-            60
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.metal.damage",
-          "with": [
-            30
-          ],
-          "color": "yellow"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.enchant",
-          "with": [
-            5
-          ],
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.element.armor.gold",
-          "with": [
-            15,
-            "7.5"
-          ],
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.magic_defense",
-          "with": [
-            19
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian.knockback",
-          "with": [
-            20
-          ],
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.feet",
-          "color": "gray"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "4.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.armor_toughness"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "20"
-              ]
-            },
-            {
-              "translate": "attribute.name.knockback_resistance"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.plus",
-          "with": [
-            {
-              "translate": "neoforge.value.flat",
-              "with": [
-                "0.5"
-              ]
-            },
-            {
-              "translate": "attribute.name.step_height"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        },
-        {
-          "translate": "neoforge.modifier.take",
-          "with": [
-            {
-              "translate": "neoforge.value.percent",
-              "with": [
-                "-100"
-              ]
-            },
-            {
-              "translate": "attribute.name.fall_damage_multiplier"
-            }
-          ],
-          "extra": [
-            ""
-          ],
-          "color": "blue"
-        }
-      ]
-    },
-    "lesser_four_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.lesser_four_soul"
-            }
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.lesser_four_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.lesser_four_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "vermilion_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.vermilion_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.vermilion_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.vermilion_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "black_tortoise_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.black_tortoise_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.black_tortoise_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.black_tortoise_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "white_tiger_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.white_tiger_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.white_tiger_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.white_tiger_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "azure_dragon_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.azure_dragon_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.azure_dragon_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.azure_dragon_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "guardian_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.guardian_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "four_guardian_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.four_guardian_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_guardian_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_guardian_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "qilin_soul": {
-      "durability": 0,
-      "stack": 64,
-      "enchantable": false,
-      "attributes": [],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_soul"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_soul.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_soul.1",
-          "color": "gray"
-        }
-      ]
-    },
-    "lesser_guardian_sword": {
-      "durability": 2031,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "attack_damage|9.0|ADD_VALUE|MAINHAND",
-        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.lesser_guardian_sword"
-            }
-          ],
-          "color": "aqua"
-        },
-        {
-          "translate": "tooltip.animalfolklore.lesser_guardian_sword.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.lesser_guardian_sword.1",
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.mainhand",
-          "color": "gray"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "9",
-                {
-                  "translate": "attribute.name.attack_damage"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "-2.4",
-                {
-                  "translate": "attribute.name.attack_speed"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        }
-      ]
-    },
-    "guardian_sword": {
-      "durability": 2031,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "attack_damage|10.5|ADD_VALUE|MAINHAND",
-        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.guardian_sword"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian_sword.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.guardian_sword.1",
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.mainhand",
-          "color": "gray"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "10.5",
-                {
-                  "translate": "attribute.name.attack_damage"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "-2.4",
-                {
-                  "translate": "attribute.name.attack_speed"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        }
-      ]
-    },
-    "four_guardian_sword": {
-      "durability": 3000,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "attack_damage|12.0|ADD_VALUE|MAINHAND",
-        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.four_guardian_sword"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_guardian_sword.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_guardian_sword.1",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.four_guardian_sword.2",
-          "color": "gray"
-        },
-        "",
-        {
-          "translate": "item.modifiers.mainhand",
-          "color": "gray"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "12",
-                {
-                  "translate": "attribute.name.attack_damage"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "-2.4",
-                {
-                  "translate": "attribute.name.attack_speed"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        }
-      ]
-    },
-    "qilin_sword": {
-      "durability": 4000,
-      "stack": 1,
-      "enchantable": true,
-      "attributes": [
-        "attack_damage|19.0|ADD_VALUE|MAINHAND",
-        "attack_speed|-2.4000000953674316|ADD_VALUE|MAINHAND"
-      ],
-      "tip": [
-        {
-          "text": "",
-          "extra": [
-            {
-              "translate": "item.animalfolklore.qilin_sword"
-            }
-          ],
-          "color": "light_purple"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_sword.0",
-          "color": "gold"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_sword.1",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.qilin_sword.2",
-          "color": "gray"
-        },
-        {
-          "translate": "tooltip.animalfolklore.damage.element",
-          "with": [
-            {
-              "translate": "element.animalfolklore.gold"
-            },
-            15
-          ],
-          "color": "gold"
-        },
-        "",
-        {
-          "translate": "item.modifiers.mainhand",
-          "color": "gray"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "19",
-                {
-                  "translate": "attribute.name.attack_damage"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
-        },
-        {
-          "text": " ",
-          "extra": [
-            {
-              "translate": "attribute.modifier.equals.0",
-              "with": [
-                "-2.4",
-                {
-                  "translate": "attribute.name.attack_speed"
-                }
-              ]
-            }
-          ],
-          "color": "dark_green"
         }
       ]
     },
