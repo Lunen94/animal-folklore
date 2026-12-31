@@ -120,16 +120,16 @@ public final class DamageRules {
         suit("white_tiger_guard", Element.METAL, 60, 55, false);
         suit("qilin_guard", Element.GOLD, 28, 80, false);
         for (String q : PIECES) WARDS.computeIfPresent("qilin_guard_" + q, (k, w) -> new Ward(w.element(), 7, w.magic(), w.poison()));   // 속성치는 부위마다 7
-        set("qilin", Element.GOLD, 15, 15, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 18/5 → 26/10 → 32/15 → 황금 15/15
-        one(Element.GOLD, 15, 15, "qilin_winged_chestplate");
-        one(Element.FIRE, 18, 5, "heatproof_scale_chestplate");
-        one(Element.WATER, 18, 5, "flowing_frost_helmet");
-        one(Element.WIND, 18, 5, "storm_feather_leggings");
-        one(Element.METAL, 18, 5, "bristle_fur_boots");
-        one(Element.FIRE, 26, 10, "blazing_heatproof_scale_chestplate");
-        one(Element.WATER, 26, 10, "earth_turtle_flowing_frost_helmet");
-        one(Element.WIND, 26, 10, "thunder_storm_feather_leggings");
-        one(Element.METAL, 26, 10, "luwu_bristle_fur_boots");
+        set("qilin", Element.GOLD, 15, 19, false);   // 진화 갑옷 (사용자 결정 2026-12-24): 속성 18 → 26 → 32 → 황금 15, 마법 방어는 2026-12-31 사용자 결정 7 → 8 → 15 → 19
+        one(Element.GOLD, 15, 19, "qilin_winged_chestplate");
+        one(Element.FIRE, 18, 7, "heatproof_scale_chestplate");
+        one(Element.WATER, 18, 7, "flowing_frost_helmet");
+        one(Element.WIND, 18, 7, "storm_feather_leggings");
+        one(Element.METAL, 18, 7, "bristle_fur_boots");
+        one(Element.FIRE, 26, 8, "blazing_heatproof_scale_chestplate");
+        one(Element.WATER, 26, 8, "earth_turtle_flowing_frost_helmet");
+        one(Element.WIND, 26, 8, "thunder_storm_feather_leggings");
+        one(Element.METAL, 26, 8, "luwu_bristle_fur_boots");
         one(Element.FIRE, 32, 15, "vermilion_chestplate", "vermilion_winged_chestplate");
         one(Element.WATER, 32, 15, "black_tortoise_helmet");
         one(Element.WIND, 32, 15, "azure_dragon_leggings");
