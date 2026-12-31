@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "AGA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:arrow",
+    "G": "animalfolklore:garuda_feather"
+  },
+  "result": {
+    "id": "animalfolklore:golden_plume_arrow",
+    "count": 8
+  }
+}

@@ -132,6 +132,7 @@ public final class DamageRules {
         one(Element.METAL, 26, 8, "luwu_bristle_fur_boots");
         one(Element.FIRE, 32, 13, "vermilion_chestplate", "vermilion_winged_chestplate");
         one(Element.WATER, 32, 13, "black_tortoise_helmet");
+        one(Element.WATER, 12, 7, "hel_half_helmet");   // 2단계 투구와 같은 마법 방어
         one(Element.WIND, 32, 13, "azure_dragon_leggings");
         one(Element.METAL, 32, 13, "white_tiger_boots");
     }
@@ -175,7 +176,7 @@ public final class DamageRules {
             Ward w = ward(e.getItemBySlot(s));
             if (w != null) n += w.poison();
         }
-        return n / 100.0f;
+        return n / 100.0f + (com.example.animalfolklore.craft.SpoilsGear.wearsCape(e) ? com.example.animalfolklore.craft.SpoilsGear.CAPE_POISON : 0.0f);
     }
 
     // ------------------------------------------------------------------ 몹의 등급: 마법 방어와 속성 저항
@@ -317,6 +318,13 @@ public final class DamageRules {
         INFUSED.put("vermilion_bow", new Infusion(Element.FIRE, 12.0f, 9.0f));
         INFUSED.put("cedar_forest_longbow", new Infusion(Element.GOLD, 8.0f, 7.5f));
         INFUSED.put("hellfire_spear", new Infusion(Element.FIRE, 6.0f, 0.0f));
+        INFUSED.put("qiongqi_gale_blades", new Infusion(Element.WIND, 6.0f, 0.0f));
+        INFUSED.put("taowu_tusk_greatsword", new Infusion(Element.FIRE, 10.0f, 0.0f));
+        INFUSED.put("fenrir_fang_spear", new Infusion(Element.METAL, 8.0f, 0.0f));
+        INFUSED.put("imugi_fang_crossbow", new Infusion(Element.WATER, 11.0f, 7.0f));   // 석궁 화살 약 7
+        INFUSED.put("wendigo_antler_bow", new Infusion(Element.WATER, 5.0f, 6.0f));
+        INFUSED.put("foxfire_wand", new Infusion(Element.FIRE, 5.0f, com.example.animalfolklore.craft.SpoilsGear.FOXFIRE_DAMAGE));
+        INFUSED.put("hundun_wand", new Infusion(Element.FIRE, com.example.animalfolklore.craft.SpoilsGear.CHAOS, com.example.animalfolklore.craft.SpoilsGear.HUNDUN_DAMAGE));   // 속성은 맞힐 때마다 다르다
     }
 
     private static @Nullable Infusion infusion(ItemStack weapon) {
@@ -468,7 +476,7 @@ public final class DamageRules {
         }
         boolean magic = source.is(MAGIC);
         Infusion fan = fan(source);
-        boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE) || fan != null;
+        boolean staff = source.is(QILIN_ENERGY) || source.is(AZURE_LIGHTNING) || source.is(SkyRegistry.THUNDER_ORB_DAMAGE) || source.is(com.example.animalfolklore.craft.SpoilsGear.HUNDUN) || source.is(com.example.animalfolklore.craft.SpoilsGear.FOXFIRE) || fan != null;
         ItemStack weapon = source.getWeaponItem();
         if ((weapon == null || weapon.isEmpty()) && by instanceof Player p && staff) weapon = magicWeapon(p);
         if (fan != null && by instanceof Player p) weapon = fanOf(p);
@@ -486,6 +494,7 @@ public final class DamageRules {
         if (by != null && weapon != null && (melee || staff || arrow)) {
             float fixed = melee ? fixedDamage(weapon) : 0.0f;
             Infusion in = fan != null ? fan : infusion(weapon);
+            if (in != null && source.is(com.example.animalfolklore.craft.SpoilsGear.HUNDUN)) in = new Infusion(com.example.animalfolklore.craft.SpoilsGear.chaos(by), in.amount(), in.base());
             if (in != null && (in.base() == 0.0f) != melee) in = null;   // 활로 때리기, 창을 든 채 쏜 화살 등은 뺀다
             if (fixed > 0.0f || in != null) {
                 float full = melee ? (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim) : in.base();
@@ -493,6 +502,8 @@ public final class DamageRules {
                 extra = fixed * ratio + (in == null ? 0.0f : elemental(level, victim, by, in.element(), in.amount() * ratio));
             }
         }
+
+        if (by != null && arrow && com.example.animalfolklore.craft.SpoilsGear.golden(source.getDirectEntity())) extra += elemental(level, victim, by, Element.GOLD, com.example.animalfolklore.craft.SpoilsGear.GOLD_ARROW * Math.min(1.0f, amount / 6.0f));   // 금빛 깃 화살
 
         Infusion own = fan != null || weapon == null ? fan : infusion(weapon);
         if (staff && by instanceof Player && own != null) amount = enchantMagic(level, weapon, victim, amount, own.base());
@@ -593,11 +604,12 @@ public final class DamageRules {
     /** 마법 무기의 기본 마법 피해 (아니면 0). */
     static int magicOf(ItemStack stack) {
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        return "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : "bifang_flame_fan".equals(p) ? 4 : 0;
+        return "qilin_staff".equals(p) ? 22 : "azure_dragon_staff".equals(p) ? 9 : "thunder_orb_wand".equals(p) ? 6 : "bifang_flame_fan".equals(p) ? 4 : "hundun_wand".equals(p) ? 6 : "foxfire_wand".equals(p) ? 4 : 0;
     }
 
     /** 이 무기가 덧붙이는 속성 피해 (설명 줄·상태창). */
     static @Nullable Infusion infusionOf(ItemStack stack) {
+        if (stack.is(com.example.animalfolklore.craft.SpoilsGear.HUNDUN_WAND.get())) return null;   // 제 설명 줄에 적는다
         Infusion in = infusion(stack);
         if (in != null) return in;
         String p = path(BuiltInRegistries.ITEM.getKey(stack.getItem()));

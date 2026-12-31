@@ -1,0 +1,99 @@
+{
+  "parent": "animalfolklore:craft/venom_shield",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:nidhogg_scale_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.nidhogg_shield.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.nidhogg_shield.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.nidhogg_scale"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.wyvern_scale"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.animalfolklore.orichalcum_ingot"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.nidhogg"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.nidhogg"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.wyvern"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.wyvern"
+            }
+          ],
+          "color": "dark_aqua"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.way.orichalcum_ingot",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "nidhogg_scale_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:nidhogg_scale_shield"
+          }
+        ]
+      }
+    }
+  }
+}

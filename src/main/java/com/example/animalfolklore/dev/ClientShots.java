@@ -81,29 +81,13 @@ public final class ClientShots {
             shot(s + "7_curios_only");
         }
         // 장비: 1인칭, 3인칭 앞·뒤
-        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "body", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.HumbabaGear.MANTLE.get())));
-        gear(mc, "mantle", com.example.animalfolklore.craft.HumbabaGear.BOW.get(), null, false);
-        // 얼굴 부적: 돌벽 뒤의 허스크
-        STEPS.add(() -> {
-            // 따로 돌아가는 서버에 붙은 화면이라, 벽과 허스크를 이 화면에만 놓는다
-            var at = mc.player.blockPosition();
-            var dir = mc.player.getDirection();
-            for (int s = -2; s <= 2; s++) for (int y = 0; y < 4; y++) mc.level.setBlock(at.relative(dir, 5).relative(dir.getClockWise(), s).above(y), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
-            var h = net.minecraft.world.entity.EntityType.HUSK.create(mc.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-            var b = at.relative(dir, 8);
-            h.setId(-4242);
-            h.setNoAi(true);
-            h.setNoGravity(true);
-            h.snapTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 180.0f, 0.0f);
-            mc.level.addEntity(h);
-            mc.options.hideGui = true;
-            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-        });
-        for (int k = 0; k < 4; k++) STEPS.add(() -> {});
-        STEPS.add(() -> save("hearing_off"));
-        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "charm", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.HumbabaGear.CHARM.get())));
-        STEPS.add(() -> {});
-        STEPS.add(() -> save("hearing_on"));
+        STEPS.add(() -> com.example.animalfolklore.compat.Accessories.wearForTest(mc.player, "back", new net.minecraft.world.item.ItemStack(com.example.animalfolklore.craft.SpoilsGear.WYVERN_CAPE.get())));
+        gear(mc, "blades", com.example.animalfolklore.craft.SpoilsGear.BLADES.get(), null, true);
+        gear(mc, "greatsword", com.example.animalfolklore.craft.SpoilsGear.GREATSWORD.get(), com.example.animalfolklore.craft.SpoilsGear.TAOTIE_SHIELD.get(), false);
+        gear(mc, "spear", com.example.animalfolklore.craft.SpoilsGear.SPEAR.get(), com.example.animalfolklore.craft.SpoilsGear.NIDHOGG_SHIELD.get(), false);
+        gear(mc, "crossbow", com.example.animalfolklore.craft.SpoilsGear.CROSSBOW.get(), null, true);
+        gear(mc, "wands", com.example.animalfolklore.craft.SpoilsGear.HUNDUN_WAND.get(), com.example.animalfolklore.craft.SpoilsGear.FOXFIRE_WAND.get(), false);
+        gear(mc, "antler_bow", com.example.animalfolklore.craft.SpoilsGear.ANTLER_BOW.get(), null, false);
         STEPS.add(() -> System.out.println("SHOTS done"));
     }
 
@@ -117,7 +101,7 @@ public final class ClientShots {
                 p.setXRot(cam.isFirstPerson() ? 0 : 8);
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(main));
                 p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, off == null ? net.minecraft.world.item.ItemStack.EMPTY : new net.minecraft.world.item.ItemStack(off));
-                var wear = java.util.Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD, com.example.animalfolklore.craft.FolkGear2.NURE_HELMET, net.minecraft.world.entity.EquipmentSlot.CHEST, com.example.animalfolklore.craft.FolkGear2.NURE_CHESTPLATE);
+                var wear = java.util.Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD, com.example.animalfolklore.craft.SpoilsGear.HEL_HELMET);
                 wear.forEach((slot, item) -> p.setItemSlot(slot, armor ? new net.minecraft.world.item.ItemStack(item.get()) : net.minecraft.world.item.ItemStack.EMPTY));
             });
             STEPS.add(() -> save("gear_" + name + "_" + cam.name().toLowerCase()));

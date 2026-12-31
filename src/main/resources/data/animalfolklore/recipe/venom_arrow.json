@@ -11,12 +11,7 @@
     "V": "#animalfolklore:gu_venoms"
   },
   "result": {
-    "id": "minecraft:tipped_arrow",
-    "count": 8,
-    "components": {
-      "minecraft:potion_contents": {
-        "potion": "minecraft:poison"
-      }
-    }
+    "id": "animalfolklore:venom_arrow",
+    "count": 8
   }
 }

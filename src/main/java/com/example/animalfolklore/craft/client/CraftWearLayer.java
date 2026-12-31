@@ -12,9 +12,9 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 /** 몸 장신구 겉옷(털옷·매머드 뼈 갑옷)과 머리 뒤 광배({@link HaloEffect})를 그린다. */
 public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
     /** 입체 겉옷 (tools/armor3d_designs.py): 털옷, 매머드 뼈 갑옷, 발톱 장갑, 물결비단 망토, 흰 범 허리띠. */
-    private final BeastArmorModel coat, mammoth, gloves, cape, belt, wings, mantle;
+    private final BeastArmorModel coat, mammoth, gloves, cape, belt, wings, mantle, wyvern;
 
-    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt, BeastArmorModel wings, BeastArmorModel mantle) {
+    public CraftWearLayer(RenderLayerParent<S, M> parent, BeastArmorModel coat, BeastArmorModel mammoth, BeastArmorModel gloves, BeastArmorModel cape, BeastArmorModel belt, BeastArmorModel wings, BeastArmorModel mantle, BeastArmorModel wyvern) {
         super(parent);
         this.coat = coat;
         this.mammoth = mammoth;
@@ -23,6 +23,7 @@ public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidMod
         this.belt = belt;
         this.wings = wings;
         this.mantle = mantle;
+        this.wyvern = wyvern;
     }
 
     private void draw(BeastArmorModel model, String name, PoseStack pose, SubmitNodeCollector collector, int light, S state) {
@@ -43,6 +44,8 @@ public class CraftWearLayer<S extends HumanoidRenderState, M extends HumanoidMod
         }
         Boolean gloves = state.getRenderData(CraftRenderData.GLOVES);
         if (gloves != null && gloves) draw(this.gloves, "amarok_claw_gloves", pose, collector, light, state);
+        Boolean scaly = state.getRenderData(CraftRenderData.WYVERN);
+        if (scaly != null && scaly) draw(this.wyvern, "wyvern_scale_cape", pose, collector, light, state);
         Boolean cape = state.getRenderData(CraftRenderData.CAPE);
         if (cape != null && cape) draw(this.cape, "black_wave_silk_cape", pose, collector, light, state);
         Boolean wings = state.getRenderData(CraftRenderData.WINGS);

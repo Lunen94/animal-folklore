@@ -1,0 +1,87 @@
+{
+  "parent": "animalfolklore:craft/clover",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:wyvern_scale_cape"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.wyvern_cape.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.wyvern_cape.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.string"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.wyvern_scale"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.leather"
+                    },
+                    "2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.wyvern"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.wyvern"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "wyvern_scale_cape": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:wyvern_scale_cape"
+          }
+        ]
+      }
+    }
+  }
+}

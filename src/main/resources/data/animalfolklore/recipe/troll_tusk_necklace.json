@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "S S",
+    "TET"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "T": "animalfolklore:troll_tusk",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "animalfolklore:troll_tusk_necklace",
+    "count": 1
+  }
+}

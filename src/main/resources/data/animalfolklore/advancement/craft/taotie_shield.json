@@ -1,0 +1,81 @@
+{
+  "parent": "animalfolklore:craft/scale_shield",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:taotie_horn_shield"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.taotie_shield.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.taotie_shield.desc"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.materials",
+          "with": [
+            {
+              "text": "",
+              "extra": [
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.animalfolklore.taotie_horn"
+                    },
+                    "2"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "advancements.animalfolklore.count",
+                  "with": [
+                    {
+                      "translate": "item.minecraft.copper_ingot"
+                    },
+                    "4"
+                  ]
+                },
+                " + ",
+                {
+                  "translate": "item.minecraft.diamond"
+                }
+              ]
+            }
+          ],
+          "color": "gray"
+        },
+        "\n",
+        {
+          "translate": "advancements.animalfolklore.found",
+          "with": [
+            {
+              "translate": "entity.animalfolklore.taotie"
+            },
+            {
+              "translate": "bestiary.animalfolklore.hint.taotie"
+            }
+          ],
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "frame": "goal",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "taotie_horn_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:taotie_horn_shield"
+          }
+        ]
+      }
+    }
+  }
+}

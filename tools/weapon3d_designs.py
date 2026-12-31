@@ -383,10 +383,98 @@ def cedar_forest_longbow(stage):
         al = 13 + pull; L += [X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col("ffe070")), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col("4c8044"))]
     return L
 
+# ================================================================= 한 재료로 여러 가지 (2026-12-31)
+def qiongqi_gale_blades():
+    """궁기의 돌풍 쌍검: 바람에 휜 깃날, 날개깃 코등이, 청록 바람결. 빈손에도 한 자루를 더 그린다 (CraftClient)."""
+    cv = Cv(.7)
+    cv.path([(8, 5), (8.2, 10), (9.4, 15.4), (11.8, 20), (15, 23.4)], lambda t: 3.6 * (1 - t) ** .5 + .5, lambda t, o: "f4fffc" if o > .55 else ("7ce0d0" if int(t * 26) % 4 else "c8fff4") if o > .05 else "3c8a90" if o > -.5 else "4a3a30", .9)
+    for k in range(5): cv.path([(6.8 + k * .5, 7 + k * 2.9), (4.6 + k * .7, 9.6 + k * 3)], lambda t: 1.6 * (1 - t) + .5, lambda t, o: "8a6440" if t < .5 else "d8b888", .7)
+    L = cv.boxes() + grip(-3, 3.8, ("3a4a50", "5c7478"), 1.4, 1.4, .8)
+    L += [B(8, 3.6, 8, 3.4, 1.8, 2.2, "c89a4c"), B(8, 4.2, 8, 1.3, 1.3, 2.7, "7ce0d0"), B(8, -4.4, 8, 2, 1.6, 2, "c89a4c"), B(8, -5.4, 8, 1, 1.2, 1, "7ce0d0")]
+    for k, (h, c) in enumerate(((4.6, "8a6440"), (3.6, "b08a5c"), (2.6, "e4cca0"))): L.append(B(10.2 + k * 1.1, 3.8 - k * .5, 8, 1.1, h, .9, c, rot=-45, pivot=(9.8 + k * .8, 3.8, 8)))
+    return L + [B(7.6, -8, 8, .5, 2.8, .4, "e4cca0"), B(8.5, -7.2, 8, .5, 2, .4, "8a6440")]
+
+def taowu_tusk_greatsword():
+    """도올의 엄니 대검: 넓게 휜 엄니를 통째로 날로 세우고, 금 간 틈으로 불길이 비친다. 붉은 갈기."""
+    cv = Cv(.8)
+    cv.path([(8, 5.4), (8.4, 12), (8.2, 19), (6.8, 25), (4.4, 29.4)], lambda t: 7.2 * (1 - t) ** .42 + .5, lambda t, o: "fff8e4" if o > .6 else "ecdcb4" if o > .1 else "d0b884" if o > -.45 else "8c6c44" if o > -.75 else "5c4028", lambda t: 1.6 - .7 * t)
+    for pts in ([(9, 8), (7.4, 11), (9, 13.6), (7.6, 16.4), (8.6, 19.4), (7.2, 22.4)], [(7.6, 11), (5.8, 12.6)], [(8.8, 13.6), (10.4, 15.2)], [(7.8, 16.4), (6, 17.8)]): cv.path(pts, .9, lambda t, o: "ffd060" if int(t * 12) % 3 == 0 else "ff6a1c", 1.9)
+    L = cv.boxes() + grip(-6, 3.4, ("5c1c18", "7c2c20", "3c1410"), 1.8, 1.8, .9)
+    L += [B(8, 3.2, 8, 7.4, 2, 2.8, "4c4038"), B(8, 5, 8, 5.6, 1.2, 2.4, "7c6a54"), B(8, 3.5, 8, 1.8, 1.6, 3.4, "ff6a1c"), B(8, -8, 8, 2.8, 2, 2.8, "4c4038"), B(8, -8.8, 8, 1.4, 1, 1.4, "ff6a1c")]
+    for s in (-1, 1): L += [B(8 + s * 4.4, 3, 8, 1.6, 3.4, 1.8, "d0b884", rot=-s * 22.5, pivot=(8 + s * 3.8, 3.4, 8)), B(8 + s * 5.2, 6, 8, .9, 2, 1, "fff8e4")]
+    for k, (x, h, c) in enumerate(((5.6, 4.2, "a82c1c"), (6.6, 5.4, "d8482c"), (9.4, 5, "a82c1c"), (10.5, 3.8, "d8482c"))): L.append(B(x, 3.2 - h, 8 + (.7 if k % 2 else -.7), .9, h, .8, c))
+    return L
+
+def fenrir_fang_spear():
+    """펜리르의 송곳니 창: 늑대 송곳니 촉, 끊어진 글레이프니르 사슬, 잿빛 갈기."""
+    cv = Cv(.6)
+    cv.path([(8, 18.6), (8.4, 22), (8, 26), (6.6, 30.4)], lambda t: 3.8 * (1 - t) ** .5 + .4, lambda t, o: "ffffff" if o > .5 else "e8ecf0" if o > -.1 else "b0bac6" if o > -.6 else "7c8896", lambda t: 1.6 - .9 * t)
+    cv.path([(9.6, 19), (11.8, 21), (12, 23.6)], lambda t: 1.8 * (1 - t) + .4, lambda t, o: "e8ecf0" if o > 0 else "9aa6b4", .9)
+    L = cv.boxes() + [B(8, -14, 8, 1.3, 32, 1.3, "3a3c46"), B(8, -15.4, 8, 1.9, 1.8, 1.9, "8a94a4")] + [B(8, y, 8, 1.7, 1, 1.7, "8a94a4") for y in (-8, -2, 6, 12)]
+    L += [B(8, 16.4, 8, 3.2, 2.4, 2.6, "545c6a"), B(8, 18.4, 8, 2.4, 1, 2.2, "8a94a4"), B(8, 16.8, 8, 1.2, 1.4, 3, "ff5a4a")]
+    for k, (x, y, h, c) in enumerate(((5.8, 11.4, 5, "5a6070"), (6.7, 10.2, 6.4, "8a92a4"), (9.4, 10.4, 6.2, "5a6070"), (10.3, 11.8, 4.6, "b4bccc"))): L.append(B(x, y, 8 + (.6 if k % 2 else -.6), 1, h, .8, c))
+    for k in range(5): L.append(B(9.6 + (.5 if k % 2 else 0), 15 - k * 1.6, 9.2, 1.1 if k % 2 else .6, 1.7, .6 if k % 2 else 1.1, "f0d070" if k % 2 else "c8a040"))
+    return L
+
+def hundun_wand():
+    """혼돈의 완드: 구멍 일곱 난 살덩이 심장, 네 속성 빛이 샌다. 자루는 뒤틀린 힘줄."""
+    L = []
+    for k in range(13): x = 8 + .7 * math.sin(k * .9); L.append(B(x, -6 + k * 1.6, 8 + .5 * math.cos(k * .9), 1.7, 1.8, 1.7, ("5a2c3c", "7c4050", "3c1c2c")[k % 3]))
+    L += [B(8, -7.4, 8, 2.4, 1.6, 2.4, "3c1c2c"), B(8, 14, 8, 3, 1.2, 3, "3c1c2c")] + ball(8, 19.4, 8, 4, "8c4a5c", "c88494", "6c3446")
+    for x, y, c in ((6.2, 21, "ff7a2c"), (9.8, 21, "48a8ff"), (6, 18.2, "9cf4c8"), (10, 18.2, "e8ecf4"), (8, 19.4, "fff4e0"), (7.2, 16.6, "ffd060"), (9, 16.6, "c078ff")): L += [B(x, y - .9, 8, 2, 2, 8.3, "1a0c14"), B(x, y - .6, 8, 1.5, 1.5, 8.7, c)]
+    for s in (-1, 1): L += [B(8 + s * 3.6, 21.6, 8, 1, 3.6, 1, "6c3446", rot=-s * 22.5, pivot=(8 + s * 3.4, 21.6, 8)), B(8 + s * 5, 24.4, 8, .8, 2.4, .8, "c88494"), B(8 + s * 3.8, 14.6, 8, .9, 2.6, .9, "5a2c3c", rot=s * 45, pivot=(8 + s * 3, 15.4, 8))]
+    return L
+
+def foxfire_wand():
+    """여우불 완드: 흰 자작 자루, 구슬을 감싼 여우 꼬리 셋과 푸른 여우불."""
+    L = [B(8, -6, 8, 1.4, 20, 1.4, "f0e8dc"), B(8, -7, 8, 2, 1.4, 2, "d8a040")] + [B(8, y, 8, 1.6, .8, 1.6, c) for y, c in ((-2, "8a5a34"), (1, "8a5a34"), (4, "d8a040"), (9, "8a5a34"), (12, "d8a040"))]
+    cv = Cv(.6)
+    for pts in ([(8, 13), (4.4, 15.6), (3.4, 20), (5.6, 24.4)], [(8, 13), (11.6, 15.6), (12.6, 20), (10.4, 24.4)]): cv.path(pts, lambda t: 1.4 + 2.2 * math.sin(math.pi * min(1, t * .9 + .05)), lambda t, o: "fff8f0" if t > .72 else "f09038" if o > -.3 else "c86420", 1.6)
+    L += cv.boxes() + ball(8, 19.2, 8, 2.6, "5cc8ff", "ffffff", "2c84e0") + [B(8, 22.4, 8, 2, 2, 1.8, "8ce0ff"), B(8.5, 24.2, 8, 1.3, 1.8, 1.2, "c8f4ff"), B(8, 25.8, 8, .7, 1.4, .7, "ffffff")]
+    return L + [B(6.4, 7.6, 8.8, .5, 4, .4, "e04838"), B(6.4, 6, 8.8, 1.1, 1.8, .8, "ff7a5c")]
+
+def wendigo_antler_bow(stage):
+    """언 뿔 활: 갈래 진 언 사슴뿔 한 쌍을 이은 활대, 서리 고드름, 푸른 시위."""
+    pull = {None: 0, 0: 1, 1: 2, 2: 3}[stage]; k_b = .2 + pull * .02; xat = lambda y: 8 + 2.8 - k_b * (y - 8) ** 2 / 3.4; L = []
+    for q in range(16):
+        y = -4 + q * 1.5; n = abs(y + .75 - 8); x = xat(y + .75); wd = 2.2 - n * .08; ice = n > 7
+        L += [B(x, y, 8, wd, 1.6, 1.6, ("a8d8ec" if ice else ("8c7458", "a08868")[q % 2])), B(x - wd * .4, y, 8, .5, 1.6, 1.2, "e4f8ff" if ice else "c4ae8c")]
+    for y, s, h in ((13, 1, 4.4), (16.4, 1, 3.4), (1.4, -1, 4.4), (-1.6, -1, 3)):
+        x = xat(y) + .6; L += [B(x, y if s > 0 else y - h, 8, 1.2, h, 1.2, "a08868", rot=-s * 45, pivot=(x, y, 8)), B(x + h * .72, y + (h * .72 if s > 0 else -h * .72 - 1.4), 8, .8, 1.6, .8, "d8f4ff")]
+    for y, h in ((10.4, 2.2), (4.2, 1.8), (14.4, 1.6)): L.append(B(xat(y) + .9, y - h, 8, .7, h, .7, "c8f0ff"))
+    top, bot = 19.6, -3.6; tx = xat(top); L += [B(xat(8), 5.8, 8, 2.4, 4.4, 2.1, "4c5c70"), B(xat(8), 6.6, 8, 2.6, .7, 2.3, "bfe8f8"), B(xat(8), 8.6, 8, 2.6, .7, 2.3, "bfe8f8")]
+    return L + bow_string(tx, top, bot, pull, "a8ecff", "d8f4ff", "7cb8d8")
+
+def bow_string(tx, top, bot, pull, string, tip, vane):
+    st = col(string)
+    if pull == 0: return [g["Box"](tx - .95, bot, 7.9, .3, top - bot + .5, .2, st)]
+    h = (top - bot) / 2; nx = tx - .8 - h * math.tan(math.radians(22.5)); ln = h / math.cos(math.radians(22.5)); X = g["Box"]; al = 13 + pull
+    return [X(nx - .15, 8, 7.9, .3, ln, .2, st, rot=-22.5, pivot=(nx, 8, 8)), X(nx - .15, 8 - ln, 7.9, .3, ln, .2, st, rot=22.5, pivot=(nx, 8, 8)),
+            X(nx, 7.8, 7.8, al, .4, .4, col("7c5234")), X(nx + al, 7.5, 7.7, 1.4, 1, .6, col(tip)), X(nx - .3, 7.3, 7.9, 1.8, 1.4, .2, col(vane))]
+
+def imugi_fang_crossbow(stage):
+    """이무기의 독니 석궁: 앞(+y)으로 뻗은 검푸른 틀, 활대 양 끝에 독니, 녹색 독 구슬. stage: None 쉬는 모습, 0·1·2 당김, 3 메긴 화살."""
+    L = [B(8, -3, 8, 1.6, 15, 2.2, "48708c"), B(8, -4.4, 8, 2.6, 4, 2.6, "2c3c4c"), B(8, -1.4, 8, 2.4, .9, 2.6, "aab6d6"), B(8, 5, 8, 2.4, .9, 2.6, "aab6d6"), B(8, -3.6, 6, 1.1, 1.6, 2.4, "1e2a38"), B(8, 12, 8, 3.4, 3.4, 2.6, "3c5468"), B(8, 13, 8, 1.8, 1.8, 3.2, "8ce03c"), B(8, 15.2, 8, 2.2, 1.6, 2, "aab6d6"), B(8, 16.6, 8, 1.2, 1.8, 1.2, "5f76a4")]
+    for y in (1, 3, 7.4, 9.4): L.append(B(8, y, 9.2, 1.4, 1, .5, "48708c"))
+    tense = {None: 0, 0: 0, 1: 1, 2: 2, 3: 2}[stage]; tipx, tipy = 9.4 - tense * .5, 10.4 - tense * .8
+    for s in (-1, 1):
+        for k in range(8):
+            t = (k + .5) / 8; L.append(B(8 + s * (1.4 + (tipx - 1.6) * t), 13.4 - (13.4 - tipy) * t * t, 8, 1.4, 2.4 - .6 * t, 1.7 - .5 * t, ("5c8ca8", "48708c")[k % 2]))
+        L += [B(8 + s * tipx, tipy - .6, 8, 1.6, 1.4, 1.5, "aab6d6"), B(8 + s * (tipx + .5), tipy + .6, 8, 1.3, 2, 1.2, "ece6d2"), B(8 + s * (tipx + .3), tipy + 2.4, 8, .8, 1.6, .8, "fff8e8"), B(8 + s * (tipx + .3), tipy + 3.8, 8, .4, .6, .4, "8ce03c")]
+    st = col("e8f0dc"); X = g["Box"]
+    if stage is None: L.append(X(8 - tipx, tipy - .2, 8.8, tipx * 2, .5, .5, st))
+    else:
+        a = 22.5 if tense < 2 else 45; ln = tipx / math.cos(math.radians(a)); ny = tipy - tipx * math.tan(math.radians(a))
+        L += [X(8, ny, 8.9, ln, .5, .5, st, rot=a, pivot=(8, ny, 9)), X(8 - ln, ny, 8.9, ln, .5, .5, st, rot=-a, pivot=(8, ny, 9))]
+        if stage == 3: L += [B(8, ny, 9.6, .5, 14, .5, "7c5234"), B(8, ny + 14, 9.6, 1.1, 1.8, .8, "8ce03c"), B(8, ny, 9.6, 1.5, 1.8, .3, "48708c")]
+    return L
+
 NEW = {f.__name__: f for f in (black_shuck_dagger, curupira_mane_spear, minotaur_horn_spear, kamaitachi_sickle, karakasa_umbrella, cursed_claw_blade, bloody_sickle, qilin_sword, dead_captain_cutlass, ghost_sailor_cutlass, qalupalik_nail_sword, troll_tusk_sword, hellfire_spear,
-       black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn)}
+       black_silk_whip, luwu_claw_battleaxe, lesser_guardian_sword, guardian_sword, bifang_flame_fan, thunder_orb_wand, reaper_scythe, gungnir, laevateinn,
+       qiongqi_gale_blades, taowu_tusk_greatsword, fenrir_fang_spear, hundun_wand, foxfire_wand)}
 def register(gg):
     g.update(gg)
     for n, f in NEW.items(): f(); gg["WEAPONS"][n] = f      # 한 번 불러 색을 팔레트에 넣는다
-    for s in (None, 0, 1, 2): celestial_bow(s); centaur_bow(s); cedar_forest_longbow(s)
+    for s in (None, 0, 1, 2): celestial_bow(s); centaur_bow(s); cedar_forest_longbow(s); wendigo_antler_bow(s)
+    for s in (None, 0, 1, 2, 3): imugi_fang_crossbow(s)
     gg["tiger_claws"]()

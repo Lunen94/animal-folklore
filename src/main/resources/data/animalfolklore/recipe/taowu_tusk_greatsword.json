@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "DTD",
+    "BSB"
+  ],
+  "key": {
+    "T": "animalfolklore:taowu_tusk",
+    "D": "minecraft:diamond",
+    "B": "minecraft:blaze_powder",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:taowu_tusk_greatsword",
+    "count": 1
+  }
+}

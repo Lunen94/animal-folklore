@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "D D",
+    "S S"
+  ],
+  "key": {
+    "F": "animalfolklore:qiongqi_wing",
+    "D": "minecraft:diamond",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:qiongqi_gale_blades",
+    "count": 1
+  }
+}

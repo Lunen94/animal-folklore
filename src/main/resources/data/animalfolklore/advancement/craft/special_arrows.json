@@ -1,0 +1,49 @@
+{
+  "parent": "animalfolklore:craft/antler",
+  "display": {
+    "icon": {
+      "id": "animalfolklore:venom_arrow"
+    },
+    "title": {
+      "translate": "advancements.animalfolklore.craft.special_arrows.title"
+    },
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "translate": "advancements.animalfolklore.craft.special_arrows.desc"
+        }
+      ]
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "venom_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:venom_arrow"
+          }
+        ]
+      }
+    },
+    "golden_plume_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animalfolklore:golden_plume_arrow"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "venom_arrow",
+      "golden_plume_arrow"
+    ]
+  ]
+}

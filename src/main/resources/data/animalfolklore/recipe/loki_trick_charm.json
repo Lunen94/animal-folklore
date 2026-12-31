@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "GMG",
+    " G "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "G": "minecraft:gold_ingot",
+    "M": "animalfolklore:loki_mask"
+  },
+  "result": {
+    "id": "animalfolklore:loki_trick_charm",
+    "count": 1
+  }
+}

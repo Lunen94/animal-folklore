@@ -397,13 +397,20 @@ BOW = {
     "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
 }
 
+CROSSBOW = {
+    "thirdperson_righthand": {"rotation": [-90, 0, -60], "translation": [2, 0.1, -3], "scale": [0.9, 0.9, 0.9]},
+    "thirdperson_lefthand": {"rotation": [-90, 0, 30], "translation": [2, 0.1, -3], "scale": [0.9, 0.9, 0.9]},
+    "firstperson_righthand": {"rotation": [-90, 0, -55], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+    "firstperson_lefthand": {"rotation": [-90, 0, 35], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+}
+
 def wjson(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
 
 def model3d(name, boxes, total, display):
     wjson(os.path.join(A, "models/item", name + "_3d.json"),
-          {"textures": {"0": f"{NS}:item/beast_weapon_palette", "particle": f"{NS}:item/{name.split('_3d')[0].replace('_pulling_0','').replace('_pulling_1','').replace('_pulling_2','')}"},
+          {"textures": {"0": f"{NS}:item/beast_weapon_palette", "particle": f"{NS}:item/{name.split('_3d')[0].replace('_pulling_0','').replace('_pulling_1','').replace('_pulling_2','').replace('crossbow_arrow','crossbow')}"},
            "elements": [{k: v for k, v in e.items() if k != "_c"} for e in elements(boxes, total)], "display": display})
 
 def icon_model(name, tex):
@@ -438,7 +445,7 @@ def write():
         if name == "white_tiger_claws":
             model3d(name, fn(), 0.0, CLAW_HAND)
         else:
-            model3d(name, fn(), -45.0, UMBRELLA_HAND if name == "karakasa_umbrella" else STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff") else HANDHELD)
+            model3d(name, fn(), -45.0, UMBRELLA_HAND if name == "karakasa_umbrella" else STAFF_HAND if name in ("qilin_staff", "azure_dragon_staff", "hundun_wand", "foxfire_wand") else HANDHELD)
         icon_model(name, name)
         item_def(name, {"type": "minecraft:model", "model": f"{NS}:item/{name}_3d"})
     # 사신검 (진화 무기): 손에는 입체, 가방·바닥·액자에는 사용자 그림 그대로 옮긴 아이콘 (tools/art/four_guardian_sword_icon.png)
@@ -448,7 +455,7 @@ def write():
     icon_model("four_guardian_sword", "four_guardian_sword")
     item_def("four_guardian_sword", {"type": "minecraft:model", "model": f"{NS}:item/four_guardian_sword_3d"})
     # 활: 쉬는 모습 + 당김 셋 (바닐라 활과 같은 시간 나눔)
-    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow), ("centaur_bow", W2.centaur_bow), ("cedar_forest_longbow", W2.cedar_forest_longbow)):
+    for nm, f in (("vermilion_bow", bow), ("celestial_bow", W2.celestial_bow), ("centaur_bow", W2.centaur_bow), ("cedar_forest_longbow", W2.cedar_forest_longbow), ("wendigo_antler_bow", W2.wendigo_antler_bow)):
         model3d(nm, mirror(f(None)), -45.0, BOW)
         for k in range(3): model3d(f"{nm}_pulling_{k}", mirror(f(k)), -45.0, BOW)
         icon_model(nm, nm)
@@ -456,6 +463,14 @@ def write():
         pulled = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
                   "entries": [{"threshold": 0.65, "model": m("_pulling_1")}, {"threshold": 0.9, "model": m("_pulling_2")}], "fallback": m("_pulling_0")}
         item_def(nm, {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": pulled, "on_false": m("")})
+
+    # 석궁: 앞이 왼쪽 위 (바닐라 석궁 그림과 같은 방향), 손에 든 자세도 바닐라 값
+    nm = "imugi_fang_crossbow"; m = lambda x: {"type": "minecraft:model", "model": f"{NS}:item/{nm}{x}_3d"}
+    for x, st in (("", None), ("_pulling_0", 0), ("_pulling_1", 1), ("_pulling_2", 2), ("_arrow", 3)): model3d(nm + x, W2.imugi_fang_crossbow(st), 45.0, CROSSBOW)
+    icon_model(nm, nm)
+    item_def(nm, {"type": "minecraft:select", "property": "minecraft:charge_type", "cases": [{"when": ["arrow", "rocket"], "model": m("_arrow")}],
+             "fallback": {"type": "minecraft:condition", "property": "minecraft:using_item", "on_false": m(""), "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:crossbow/pull",
+                          "entries": [{"threshold": 0.58, "model": m("_pulling_1")}, {"threshold": 1.0, "model": m("_pulling_2")}], "fallback": m("_pulling_0")}}})
 
 # ---------------------------------------------------------------- 미리보기 (앞에서 본 모습, 회전 적용)
 def preview(path):
@@ -505,13 +520,13 @@ def preview(path):
         return Image.fromarray(cb, "RGBA")
     if path == "ICONS":
         out = {}
-        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None)), ("centaur_bow", lambda: W2.centaur_bow(None)), ("cedar_forest_longbow", lambda: W2.cedar_forest_longbow(None))]:
+        for name, fn in list(WEAPONS.items()) + [("vermilion_bow", lambda: bow(None)), ("celestial_bow", lambda: W2.celestial_bow(None)), ("centaur_bow", lambda: W2.centaur_bow(None)), ("cedar_forest_longbow", lambda: W2.cedar_forest_longbow(None)), ("wendigo_antler_bow", lambda: W2.wendigo_antler_bow(None)), ("imugi_fang_crossbow", lambda: W2.imugi_fang_crossbow(3))]:
             yaw = 1.3 if name == "white_tiger_claws" else 0.0001     # 클로: 손등 호랑이 얼굴이 보이게
             bx = fn()
             if name.endswith(("_bow", "_longbow")):   # 가는 활시위가 줄이면서 사라지지 않게 그림에서만 굵게
                 for b in bx:
                     if b.t[0] - b.f[0] < 0.35 and b.t[1] - b.f[1] > 8: b.f = (b.f[0] - 0.3, b.f[1], b.f[2]); b.t = (b.t[0] + 0.3, b.t[1], b.t[2])
-            img = draw(bx, 45.0 if name.endswith(("_bow", "_longbow")) else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
+            img = draw(bx, 45.0 if name.endswith(("_bow", "_longbow", "_crossbow")) else -45.0, yaw=yaw, bg=(0, 0, 0, 0))
             bb = img.getbbox(); img = img.crop(bb)
             side = max(img.width, img.height); sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
             small = sq.resize((30, 30), Image.LANCZOS)

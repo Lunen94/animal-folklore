@@ -15,6 +15,7 @@ public final class CraftRenderData {
     /** 검은 물결비단 망토 (등 장신구). */
     public static final ContextKey<Boolean> WINGS = new ContextKey<>(AnimalFolklore.id("worn_garuda_wings"));
     public static final ContextKey<Boolean> CAPE = new ContextKey<>(AnimalFolklore.id("worn_cape"));
+    public static final ContextKey<Boolean> WYVERN = new ContextKey<>(AnimalFolklore.id("worn_wyvern_cape"));
     /** 가벼운 흰 범 허리띠 (허리 장신구). */
     public static final ContextKey<Boolean> BELT = new ContextKey<>(AnimalFolklore.id("worn_belt"));
 

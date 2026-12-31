@@ -133,6 +133,7 @@ public final class CraftRegistry {
         out.addAll(EliteGear.tabItems());
         out.addAll(FolkGear2.tabItems());
         out.addAll(HumbabaGear.tabItems());
+        out.addAll(SpoilsGear.tabItems());
         return out;
     }
 
@@ -142,6 +143,7 @@ public final class CraftRegistry {
         EliteGear.init();
         FolkGear2.init();
         HumbabaGear.init();
+        SpoilsGear.init();
         NeoForge.EVENT_BUS.addListener(CraftEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CraftEvents::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(FolkTrinkets::onTick);

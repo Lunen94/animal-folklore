@@ -28,7 +28,7 @@ public final class CraftClient {
             if (player != null) player.addLayer(new CraftWearLayer<>(player,
                     BeastGearClient.bake(event, "crimson_white_fur_coat"), BeastGearClient.bake(event, "mammoth_bone_armor"),
                     BeastGearClient.bake(event, "amarok_claw_gloves"), BeastGearClient.bake(event, "black_wave_silk_cape"),
-                    BeastGearClient.bake(event, "light_white_tiger_belt"), BeastGearClient.bake(event, "garuda_golden_wings"), BeastGearClient.bake(event, "humbaba_radiant_mantle")));
+                    BeastGearClient.bake(event, "light_white_tiger_belt"), BeastGearClient.bake(event, "garuda_golden_wings"), BeastGearClient.bake(event, "humbaba_radiant_mantle"), BeastGearClient.bake(event, "wyvern_scale_cape")));
         }
     }
 
@@ -46,6 +46,13 @@ public final class CraftClient {
         s.setRenderData(CraftRenderData.HALO, Accessories.isWearing(p, "curio", CraftRegistry.HALO.get()));
         s.setRenderData(CraftRenderData.GLOVES, p.getMainHandItem().is(com.example.animalfolklore.craft.GuardianLineRegistry.AMAROK_CLAW_GLOVES.get()));
         s.setRenderData(CraftRenderData.CAPE, Accessories.isWearing(p, "back", com.example.animalfolklore.craft.GuardianLineRegistry.BLACK_WAVE_CAPE.get()));
+        s.setRenderData(CraftRenderData.WYVERN, com.example.animalfolklore.craft.SpoilsGear.wearsCape(p));
+        // 궁기의 돌풍 쌍검: 빈손에 나머지 한 자루
+        if (p.getMainHandItem().is(com.example.animalfolklore.craft.SpoilsGear.BLADES.get()) && p.getOffhandItem().isEmpty() && s instanceof net.minecraft.client.renderer.entity.state.ArmedEntityRenderState a) {
+            boolean right = p.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT;
+            net.minecraft.client.Minecraft.getInstance().getItemModelResolver().updateForLiving(right ? a.leftHandItemState : a.rightHandItemState, p.getMainHandItem(),
+                    right ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND : net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, p);
+        }
         s.setRenderData(CraftRenderData.WINGS, com.example.animalfolklore.craft.FolkGear2.wearsWings(p));
         s.setRenderData(CraftRenderData.BELT, Accessories.isWearing(p, "belt", com.example.animalfolklore.craft.GuardianLineRegistry.WHITE_TIGER_BELT.get()));
     }

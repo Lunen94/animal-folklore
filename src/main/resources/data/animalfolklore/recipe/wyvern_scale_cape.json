@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "WLW",
+    "WLW"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "W": "animalfolklore:wyvern_scale",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "animalfolklore:wyvern_scale_cape",
+    "count": 1
+  }
+}

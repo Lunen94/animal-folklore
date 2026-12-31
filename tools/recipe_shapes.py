@@ -60,6 +60,23 @@ SHAPES = {
  # 갈라진 뿌리
  "gnawed_root": (["C W", " B ", "J S"], {"C": m+"crimson_stem", "W": m+"warped_stem", "B": m+"bone_block", "J": a+"jormungandr_scale", "S": a+"surtr_shard"}),
  "sleipnir_rune_barding": ([" R ", "SAS"], {"R": a+"return_rune", "S": a+"nidhogg_scale", "A": m+"diamond_horse_armor"}),
+ # 한 재료로 여러 가지 (2026-12-31)
+ "qiongqi_gale_blades": (["F F", "D D", "S S"], {"F": a+"qiongqi_wing", "D": m+"diamond", "S": m+"stick"}),
+ "taowu_tusk_greatsword": ([" T ", "DTD", "BSB"], {"T": a+"taowu_tusk", "D": m+"diamond", "B": m+"blaze_powder", "S": m+"stick"}),
+ "fenrir_fang_spear": ([" F ", "NIN", " S "], {"F": a+"fenrir_fang", "N": a+"iron_bristle", "I": m+"netherite_ingot", "S": m+"stick"}),
+ "hundun_wand": (["DHD", " B ", " B "], {"D": m+"diamond", "H": a+"hundun_heart", "B": m+"blaze_rod"}),
+ "imugi_fang_crossbow": (["FOF", "THT", " O "], {"F": a+"imugi_fang", "O": a+"orichalcum_ingot", "T": m+"string", "H": m+"tripwire_hook"}),
+ "taotie_horn_shield": (["HCH", "CDC", " C "], {"H": a+"taotie_horn", "C": m+"copper_ingot", "D": m+"diamond"}),
+ "nidhogg_scale_shield": (["NWN", "WOW", " W "], {"N": a+"nidhogg_scale", "W": a+"wyvern_scale", "O": a+"orichalcum_ingot"}),
+ "hel_half_helmet": (["CDF", "D F"], {"C": a+"hel_crown", "D": m+"diamond", "F": a+"frost_bone"}),
+ "loki_trick_charm": ([" S ", "GMG", " G "], {"S": m+"string", "G": m+"gold_ingot", "M": a+"loki_mask"}),
+ "foxfire_wand": (["BOB", " S ", " S "], {"B": m+"blaze_powder", "O": a+"gumiho_bead", "S": m+"stick"}),
+ "wendigo_antler_bow": ([" AS", "I S", " AS"], {"A": a+"wendigo_antler", "I": m+"blue_ice", "S": m+"string"}),
+ "venom_arrow": (["AAA", "AVA", "AAA"], {"A": m+"arrow", "V": "#animalfolklore:gu_venoms"}),
+ "golden_plume_arrow": (["AAA", "AGA", "AAA"], {"A": m+"arrow", "G": a+"garuda_feather"}),
+ "troll_tusk_necklace": (["SSS", "S S", "TET"], {"S": m+"string", "T": a+"troll_tusk", "E": m+"emerald"}),
+ "wyvern_scale_cape": (["S S", "WLW", "WLW"], {"S": m+"string", "W": a+"wyvern_scale", "L": m+"leather"}),
+ "minotaur_war_horn": (["  H", " HG", "LG "], {"H": a+"minotaur_horn", "G": m+"gold_ingot", "L": m+"leather"}),
 }
 for n, (pat, key) in SHAPES.items():
     d = json.load(open(D+n+".json"))

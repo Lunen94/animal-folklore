@@ -53,4 +53,12 @@ for x in range(4, 14):
     px(im, x, 6, (190, 190, 200, 120))
 star(4, 9, (255, 236, 120, 255)); star(13, 8, (255, 236, 120, 255)); star(8, 4, (255, 250, 200, 255))
 im.save(os.path.join(OUT, "stun.png"))
+# 뿔나팔의 함성: 황소뿔과 퍼지는 소리
+im = img()
+for (x, y, w) in [(2, 3, 2), (2, 5, 2), (3, 7, 3), (4, 9, 4), (6, 11, 4), (8, 12, 5), (10, 10, 5)]:
+    for dx in range(w):
+        for dy in range(3): px(im, x + dx, y + dy, (246, 226, 180, 255) if dy == 0 else (206, 166, 104, 255) if dy == 1 else (138, 98, 56, 255))
+for y in range(8, 14): px(im, 14, y, (240, 190, 80, 255))
+for (x, y) in [(12, 3), (13, 4), (14, 5), (14, 6), (14, 1), (15, 2), (16, 3), (17, 5), (17, 6)]: px(im, x, y, (255, 120, 60, 255))
+im.save(os.path.join(OUT, "horn_rally.png"))
 print("ok")

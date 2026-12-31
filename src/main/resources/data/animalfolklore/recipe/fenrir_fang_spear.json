@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " F ",
+    "NIN",
+    " S "
+  ],
+  "key": {
+    "F": "animalfolklore:fenrir_fang",
+    "N": "animalfolklore:iron_bristle",
+    "I": "minecraft:netherite_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animalfolklore:fenrir_fang_spear",
+    "count": 1
+  }
+}

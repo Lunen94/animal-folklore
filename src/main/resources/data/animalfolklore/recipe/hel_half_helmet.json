@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CDF",
+    "D F"
+  ],
+  "key": {
+    "C": "animalfolklore:hel_crown",
+    "D": "minecraft:diamond",
+    "F": "animalfolklore:frost_bone"
+  },
+  "result": {
+    "id": "animalfolklore:hel_half_helmet",
+    "count": 1
+  }
+}

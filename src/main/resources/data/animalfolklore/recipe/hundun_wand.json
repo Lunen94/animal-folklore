@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DHD",
+    " B ",
+    " B "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "H": "animalfolklore:hundun_heart",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "animalfolklore:hundun_wand",
+    "count": 1
+  }
+}

@@ -803,6 +803,28 @@ def set_light_white_tiger_belt():
     for q in range(3): c.append(S(Cube("chest", -2.7, 9 + q * .9, -4.2, .9, .9, .9, (RB, TB, RB)[q])))
     return c + [Cube("chest", -1.1, 8.8, -4.5, 2.2, 2.2, 1.3, bone(1)), Cube("chest", -.8, 0, -.5, 1.6, 2.4, 1.1, bone(2), 0, pivot=(0, 10.8, -4), rot=(0, 0, .12), local=True), Cube("chest", -.5, 0, -.45, 1, 1.4, .9, bone(3), 0, pivot=(-.2, 13, -4), rot=(0, 0, .3), local=True), S(Cube("chest", -1.8, 10.6, -4, .8, 2.6, .8, plate(C("6a5e74"), C("8a7e96"), C("453a4a"))))]
 
+def set_wyvern_scale_cape():
+    """와이번 비늘 망토: 겹친 독비늘 등판, 갈비뼈 같은 날개뼈 둘, 발톱 여밈, 삐죽한 자락."""
+    N, D, H, GL = C("3c5a3c"), C("1e3026"), C("8cb86c"), C("b4f04c"); k = lambda s: scales(N, D, H, GL, .1, s, 4, 3); BN = plate(C("c8bc98"), C("f4ecd0"), C("8a7c58"), 3); LT = leather(C("4a3424"), 2, C("8a6a44"))
+    c = [Cube("chest", -5.4, -1.8, -3.8, 10.8, 2.2, 8.4, k(1)), Cube("chest", -5.6, .3, -4, 11.2, .8, 8.8, LT)]
+    c += [hang("chest", 0, -.8, 4.6, 6.4, 18, k(3), rx=.03, d=1), S(hang("chest", -3.9, -.6, 4.4, 5, 17, k(5), rx=.04, ry=.25, rz=.08, d=1)), S(hang("chest", -5.6, -.4, 3.4, 3, 15, k(8), rx=0, ry=.7, rz=.14, d=1))]
+    for q in range(4): c.append(Cube("chest", -.7, 1.2 + q * 3.6, 5 + q * .1, 1.4, 1.8, 1.3, BN))
+    c += [S(Cube("chest", -.5, 0, -.5, 1, 14, 1, BN, 0, pivot=(-2.2, .4, 5.4), rot=(.04, 0, .2), local=True)), S(Cube("chest", -.6, -3.4, -.6, 1.2, 3.6, 1.2, BN, 0, pivot=(-5.2, -1.6, 2.4), rot=(-.3, 0, -.5), local=True)), S(Cube("chest", -.5, -2.6, -.5, 1, 2.8, 1, BN, 0, pivot=(-5.6, -1.4, 0), rot=(0, 0, -.8), local=True))]
+    return c + [Cube("chest", -1.2, -.6, -4.8, 2.4, 2.2, 1.1, gem(GL)), S(Cube("chest", -2.2, -.2, -4.7, .9, 2.8, .9, BN))]
+
+# ---- 헬의 반쪽 투구: 오른쪽은 고운 은관, 왼쪽은 드러난 해골 (거울 복사를 쓰지 않는다)
+def set_hel_half():
+    SV, SH, SD = C("8c98b4"), C("dce8ff"), C("4a5270"); st = plate(SV, SH, SD, 1); dk = plate(C("3c4058"), C("6c7498"), C("20222f"), 2); BN = lambda s: plate(C("d8ccb0"), C("fff6dc"), C("7c6c50"), s); IC = gem(C("7cd8ff")); BL = solid(C("120e16")); FL = solid(C("5cf0d0"))
+    c = [skull(dk, 1.0, (1, 6), (4, 7))]
+    # 살아 있는 쪽 (+x): 은관과 푸른 보석, 뺨가리개
+    c += [Cube("helm", .2, -6.2, -5.7, 5.4, 1.8, 1.2, st), Cube("helm", 4.6, -6.2, -5.4, 1.2, 1.8, 10.8, st), Cube("helm", 4.6, -4.4, -5.2, 1.2, 4.8, 3.2, st), Cube("helm", 1.8, -8.4, -5.6, 1.4, 2.4, 1, st), Cube("helm", 4, -10.2, -5.4, 1.4, 4.2, 1.2, st), Cube("helm", 4.8, -9, -2, 1.2, 3, 1.4, st), Cube("helm", 4.8, -8.4, 2, 1.2, 2.4, 1.4, st), Cube("helm", 4.2, -8, -5.9, 1, 1.2, .6, IC), Cube("helm", 2, -5.8, -6.1, 1, 1, .6, IC)]
+    # 죽은 쪽 (-x): 이마뼈·눈구멍·광대·이빨, 부러진 가시관
+    c += [Cube("helm", -5.6, -9, -5.7, 5.8, 3.8, 1.5, BN(3)), Cube("helm", -5.7, -9, -4.4, 1.4, 6.4, 7, BN(4)), Cube("helm", -4.2, -5.4, -5.5, 2.8, 2, .8, BL), Cube("helm", -3.3, -5, -5.9, 1, 1, .6, FL), Cube("helm", -5.4, -3.4, -5.7, 3.4, 1.5, 1.4, BN(5))]
+    c += [Cube("helm", -4.8 + q * 1.1, -1.9, -5.6, .8, 1.4, .8, BN(6 + q)) for q in range(4)]
+    for (x, z, h, rz) in ((-1.4, -5, 3.4, -.1), (-4, -4.8, 4.8, -.35), (-5.4, -1.4, 3.8, -.6), (-5.4, 2, 3, -.7)): c.append(Cube("helm", -.6, -h, -.6, 1.2, h, 1.2, BN(int(20 + h)), 0, pivot=(x, -8.6, z), rot=(0, 0, rz), local=True))
+    H1, H2 = [C("c8d0e8"), C("9aa4c4"), C("e8f0ff")], [C("3a3440"), C("544c5c"), C("241f2a")]
+    return c + [hang("helm", 2.6, -4, 5.1, 5, 7, fur(H1, 14, 2), rx=.1), hang("helm", -2.6, -4, 5.1, 5, 6, fur(H2, 15, 4), rx=.1)]
+
 def set_black_wave_silk_cape():
     N, D, G, W = C("2a2c4e"), C("191a32"), C("5470d0"), C("dcdcec"); k = lambda s, rag=2: silk(N, D, G, W, s, rag); T = plate(C("6c8a3c"), C("a4c464"), C("40581f"), 1)
     c = [Cube("chest", -5.4, -1.6, -3.8, 10.8, 2, 8.4, silk(N, D, G, None, 1)), Cube("chest", -5.6, .2, -4, 11.2, .7, 8.8, solid(W)), S(hang("chest", -4.6, .4, -3.9, 2.4, 6, k(2, 1), rx=-.06, rz=.12, d=.8))]

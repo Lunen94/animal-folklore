@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  H",
+    " HG",
+    "LG "
+  ],
+  "key": {
+    "H": "animalfolklore:minotaur_horn",
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "animalfolklore:minotaur_war_horn",
+    "count": 1
+  }
+}
