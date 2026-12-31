@@ -495,6 +495,7 @@ public final class DamageRules {
             float fixed = melee ? fixedDamage(weapon) : 0.0f;
             Infusion in = fan != null ? fan : infusion(weapon);
             if (in != null && source.is(com.example.animalfolklore.craft.SpoilsGear.HUNDUN)) in = new Infusion(com.example.animalfolklore.craft.SpoilsGear.chaos(by), in.amount(), in.base());
+            if (in != null && melee && by instanceof Player pl && weapon.is(com.example.animalfolklore.craft.SpoilsGear.GREATSWORD.get())) in = new Infusion(in.element(), in.amount() * com.example.animalfolklore.craft.SpoilsGear.rage(pl), in.base());   // 도올의 엄니 대검은 불 피해도 함께 는다
             if (in != null && (in.base() == 0.0f) != melee) in = null;   // 활로 때리기, 창을 든 채 쏜 화살 등은 뺀다
             if (fixed > 0.0f || in != null) {
                 float full = melee ? (float) by.getAttributeValue(Attributes.ATTACK_DAMAGE) + enchantBonus(level, weapon, victim) : in.base();

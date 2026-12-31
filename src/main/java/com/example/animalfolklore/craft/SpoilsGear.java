@@ -380,7 +380,7 @@ public final class SpoilsGear {
     }
 
     /** 도올의 엄니 대검: 잃은 체력만큼 주는 피해가 는다 (최대 +30%). */
-    static float rage(Player p) {
+    public static float rage(Player p) {
         return 1.0f + RAGE * (1.0f - Math.max(0.0f, Math.min(1.0f, p.getHealth() / p.getMaxHealth())));
     }
 

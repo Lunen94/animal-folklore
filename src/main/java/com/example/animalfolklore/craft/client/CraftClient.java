@@ -52,6 +52,8 @@ public final class CraftClient {
             boolean right = p.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT;
             net.minecraft.client.Minecraft.getInstance().getItemModelResolver().updateForLiving(right ? a.leftHandItemState : a.rightHandItemState, p.getMainHandItem(),
                     right ? net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_LEFT_HAND : net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, p);
+            if (right) a.leftArmPose = net.minecraft.client.model.HumanoidModel.ArmPose.ITEM;
+            else a.rightArmPose = net.minecraft.client.model.HumanoidModel.ArmPose.ITEM;
         }
         s.setRenderData(CraftRenderData.WINGS, com.example.animalfolklore.craft.FolkGear2.wearsWings(p));
         s.setRenderData(CraftRenderData.BELT, Accessories.isWearing(p, "belt", com.example.animalfolklore.craft.GuardianLineRegistry.WHITE_TIGER_BELT.get()));
