@@ -24590,7 +24590,8 @@
       "water": 0.2,
       "wind": 0.2,
       "metal": 0.2,
-      "gold": 0.2
+      "gold": 0.2,
+      "element": "wind"
     },
     "taowu": {
       "attributes": {
@@ -24626,7 +24627,8 @@
       "water": 0.2,
       "wind": 0.2,
       "metal": 0.2,
-      "gold": 0.2
+      "gold": 0.2,
+      "element": "fire"
     },
     "taotie": {
       "attributes": {
@@ -24662,7 +24664,8 @@
       "water": 0.2,
       "wind": 0.2,
       "metal": 0.2,
-      "gold": 0.2
+      "gold": 0.2,
+      "element": "metal"
     },
     "humbaba": {
       "attributes": {
